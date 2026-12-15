@@ -1,0 +1,51 @@
+{
+  "name": "@deckcode/harness-util",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./effect/layer-node": {
+      "types": "./dist/effect/layer-node.d.ts",
+      "import": "./dist/effect/layer-node.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js"
+    }
+  },
+  "scripts": {
+    "build": "effect-tsgo tsrs -p tsconfig.build.json",
+    "typecheck": "effect-tsgo tsrs --noEmit"
+  },
+  "imports": {
+    "#global-roots": {
+      "types": "./dist/global-roots.d.ts",
+      "default": "./dist/global-roots.js"
+    },
+    "#runtime-import": {
+      "types": "./dist/runtime/import.node.d.ts",
+      "default": "./dist/runtime/import.node.js"
+    }
+  },
+  "dependencies": {
+    "@effect/platform-node": "catalog:",
+    "@effect/platform-node-shared": "catalog:",
+    "@npmcli/arborist": "9.4.0",
+    "@npmcli/config": "10.8.1",
+    "cross-spawn": "7.1.2",
+    "effect": "catalog:",
+    "glob": "13.0.5",
+    "mime-types": "3.0.2",
+    "minimatch": "10.2.5",
+    "npm-package-arg": "13.0.2",
+    "open": "11.0.4",
+    "pacote": "21.5.1"
+  },
+  "devDependencies": {
+    "@types/cross-spawn": "6.0.6",
+    "@types/mime-types": "3.0.1",
+    "@types/node": "catalog:",
+    "@types/npm-package-arg": "6.1.4",
+    "@types/npmcli__arborist": "6.3.3",
+    "@types/pacote": "11.1.8"
+  }
+}

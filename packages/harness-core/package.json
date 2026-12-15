@@ -1,0 +1,98 @@
+{
+  "name": "@deckcode/harness-core",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js"
+    }
+  },
+  "scripts": {
+    "build": "effect-tsgo tsrs -p tsconfig.build.json",
+    "typecheck": "effect-tsgo tsrs --noEmit"
+  },
+  "imports": {
+    "#sqlite": {
+      "types": "./dist/database/sqlite.node.d.ts",
+      "default": "./dist/database/sqlite.node.js"
+    },
+    "#pty": {
+      "types": "./dist/pty/pty.node.d.ts",
+      "default": "./dist/pty/pty.node.js"
+    },
+    "#persistent-pty-binary": {
+      "types": "./dist/persistent-pty/binary.node.d.ts",
+      "default": "./dist/persistent-pty/binary.node.js"
+    },
+    "#fff": {
+      "types": "./dist/filesystem/fff.node.d.ts",
+      "default": "./dist/filesystem/fff.node.js"
+    },
+    "#photon-wasm": {
+      "types": "./dist/image/photon-wasm.node.d.ts",
+      "default": "./dist/image/photon-wasm.node.js"
+    },
+    "#client-tls": {
+      "types": "./dist/effect/client-tls/client-tls.node.d.ts",
+      "default": "./dist/effect/client-tls/client-tls.node.js"
+    },
+    "#websocket-constructor": {
+      "types": "./dist/effect/websocket-constructor/websocket-constructor.node.d.ts",
+      "default": "./dist/effect/websocket-constructor/websocket-constructor.node.js"
+    },
+    "#config-host": {
+      "types": "./dist/config/host.d.ts",
+      "default": "./dist/config/host.js"
+    },
+    "#x25519": {
+      "types": "./dist/machine/x25519.d.ts",
+      "default": "./dist/machine/x25519.js"
+    },
+    "#zstd": {
+      "types": "./dist/codemode/zstd.d.ts",
+      "default": "./dist/codemode/zstd.js"
+    },
+    "#v1-migration": {
+      "types": "./dist/database/v1-migration.noop.d.ts",
+      "default": "./dist/database/v1-migration.noop.js"
+    }
+  },
+  "dependencies": {
+    "@ai-sdk/provider": "3.0.19",
+    "@deckcode/harness-ai": "workspace:*",
+    "@deckcode/harness-codemode": "workspace:*",
+    "@deckcode/harness-computer": "workspace:*",
+    "@deckcode/harness-plugin": "workspace:*",
+    "@deckcode/harness-schema": "workspace:*",
+    "@deckcode/harness-util": "workspace:*",
+    "@effect/platform-node": "catalog:",
+    "@effect/platform-node-shared": "catalog:",
+    "@effect/sql-sqlite-node": "catalog:",
+    "@ff-labs/fff-node": "0.11.0",
+    "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/core": "2.4.0",
+    "@standard-schema/spec": "1.1.0",
+    "diff": "8.0.4",
+    "drizzle-orm": "catalog:",
+    "effect": "catalog:",
+    "fuzzysort": "3.1.0",
+    "gray-matter": "4.0.3",
+    "htmlparser2": "8.0.2",
+    "http-proxy-agent": "7.0.2",
+    "https-proxy-agent": "7.0.6",
+    "immer": "11.1.4",
+    "jose": "catalog:",
+    "jsonc-parser": "3.3.1",
+    "mime-types": "3.0.2",
+    "node-pty": "1.2.0-beta.15",
+    "undici": "catalog:",
+    "which": "6.0.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/mime-types": "3.0.1",
+    "@types/node": "catalog:",
+    "@types/which": "3.0.4"
+  }
+}

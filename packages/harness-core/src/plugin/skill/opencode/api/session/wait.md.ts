@@ -1,0 +1,1 @@
+export default "# session/wait\n\n## POST /api/experimental/session/{sessionID}/wait (experimental)\n\nWait until the session's agent stops running in this server process. Returns at once when idle.\n\nReturns: nothing\n";

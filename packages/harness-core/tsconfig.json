@@ -1,0 +1,6 @@
+{
+  "extends": "../../scripts/tsconfig.harness.json",
+  "include": [
+    "src"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "name": "@deckcode/harness-client",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/promise/index.d.ts",
+      "import": "./dist/promise/index.js"
+    },
+    "./promise": {
+      "types": "./dist/promise/index.d.ts",
+      "import": "./dist/promise/index.js"
+    },
+    "./promise/api": {
+      "types": "./dist/promise/api.d.ts",
+      "import": "./dist/promise/api.js"
+    },
+    "./service": {
+      "types": "./dist/promise/service.d.ts",
+      "import": "./dist/promise/service.js"
+    },
+    "./effect": {
+      "types": "./dist/effect/index.d.ts",
+      "import": "./dist/effect/index.js"
+    },
+    "./effect/api": {
+      "types": "./dist/effect/api.d.ts",
+      "import": "./dist/effect/api.js"
+    },
+    "./effect/service": {
+      "types": "./dist/effect/service.d.ts",
+      "import": "./dist/effect/service.js"
+    },
+    "./mcp": {
+      "types": "./dist/mcp.d.ts",
+      "import": "./dist/mcp.js"
+    }
+  },
+  "scripts": {
+    "build": "effect-tsgo tsrs -p tsconfig.build.json",
+    "typecheck": "effect-tsgo tsrs --noEmit"
+  },
+  "dependencies": {
+    "@deckcode/harness-protocol": "workspace:*",
+    "@deckcode/harness-schema": "workspace:*",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@effect/platform-node": "catalog:",
+    "@modelcontextprotocol/client": "2.4.0",
+    "@types/node": "catalog:"
+  }
+}
