@@ -79,6 +79,8 @@ import * as ProviderLatestVersions from "@deckcode/provider-core/server/Provider
 import * as McpProviderSessions from "@deckcode/provider-core/server/McpProviderSessions";
 import * as OpenCodeRuntime from "@deckcode/provider-opencode/server/OpenCodeRuntime";
 import * as OpenCodeServerLedger from "@deckcode/provider-opencode/server/OpenCodeServerLedger";
+import { HarnessRuntime } from "@deckcode/provider-harness/server";
+import * as Path from "effect/Path";
 import * as ProviderHostLive from "./provider/ProviderHostLive.ts";
 import * as ProviderMaintenanceRunner from "./provider/providerMaintenanceRunner.ts";
 import * as DocumentText from "./provider/DocumentText.ts";
@@ -109,6 +111,7 @@ import * as PeerMcpClient from "./peer/PeerMcpClient.ts";
 import * as PeerThreadRelay from "./peer/PeerThreadRelay.ts";
 import * as McpSessionRegistry from "./mcp/McpSessionRegistry.ts";
 import * as PreviewAutomationBroker from "./mcp/PreviewAutomationBroker.ts";
+import { makeHarnessBrowserSession } from "./preview/HarnessBrowserBridge.ts";
 import * as DeviceService from "./device/DeviceService.ts";
 import * as DeviceHubProxy from "./device/DeviceHubProxy.ts";
 import * as PreviewManager from "./preview/Manager.ts";
@@ -886,6 +889,22 @@ const layerRuntimeCoreDependencies = layerRuntimeCoreDependenciesBase.pipe(
         ),
       ),
     ),
+  ),
+  Layer.provideMerge(
+    Layer.unwrap(
+      Effect.gen(function* () {
+        const config = yield* ServerConfig.ServerConfig;
+        const path = yield* Path.Path;
+        const broker = yield* PreviewAutomationBroker.PreviewAutomationBroker;
+        const serverEnv = yield* ServerEnvironment.ServerEnvironment;
+        const environmentId = yield* serverEnv.getEnvironmentId;
+        return HarnessRuntime.layer({
+          stateDir: config.stateDir,
+          dbPath: path.join(config.stateDir, "harness.db"),
+          browserFactory: (input) => makeHarnessBrowserSession({ broker, environmentId }, input),
+        });
+      }),
+    ).pipe(Layer.provide(layerServerEnvironment), Layer.provide(PreviewAutomationBroker.layer)),
   ),
   Layer.provideMerge(layerWorkspace),
   Layer.provideMerge(ProjectEnrichmentService.layer),

@@ -54,7 +54,11 @@ export class DesktopBrowserChannel extends Context.Service<
     readonly endpoint: (key: DesktopTabKey) => Effect.Effect<string, never, Scope.Scope>;
     readonly pointer: (
       key: DesktopTabKey,
-      pointer: { readonly phase: "move" | "click"; readonly x: number; readonly y: number },
+      pointer: {
+        readonly phase: "move" | "click" | "scroll";
+        readonly x: number;
+        readonly y: number;
+      },
     ) => Effect.Effect<void>;
     /** Never fails. A failed write means a broken channel; the next backend starts with no turns. */
     readonly turn: (threadId: string, active: boolean) => Effect.Effect<void>;

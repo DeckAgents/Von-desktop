@@ -865,6 +865,51 @@
         "licenseId": "ISC",
         "copyrights": ["Copyright (c) Louis-Dominique Dubeau"]
       }
+    },
+    {
+      "name": "data-uri-to-buffer",
+      "version": "4.0.1",
+      "license": "MIT",
+      "generatedNotice": {
+        "licenseId": "MIT",
+        "copyrights": ["Copyright (c) Nathan Rajlich <nathan@tootallnate.net>"]
+      }
+    },
+    {
+      "name": "spdx-exceptions",
+      "version": "2.5.0",
+      "license": "CC-BY-3.0",
+      "generatedNotice": {
+        "licenseId": "CC-BY-3.0",
+        "copyrights": ["Copyright (c) The Linux Foundation"]
+      }
+    },
+    {
+      "name": "spdx-license-ids",
+      "version": "3.0.24",
+      "license": "CC0-1.0",
+      "generatedNotice": {
+        "licenseId": "CC0-1.0",
+        "copyrights": ["Copyright (c) Shinnosuke Watanabe"]
+      }
+    },
+    {
+      "name": "@npmcli/agent",
+      "version": "4.0.2",
+      "license": "ISC",
+      "generatedNotice": {
+        "licenseId": "ISC",
+        "copyrights": ["Copyright (c) GitHub Inc."]
+      }
+    },
+    {
+      "name": "drizzle-orm",
+      "version": "1.0.0-rc.5-169397b",
+      "license": "Apache-2.0",
+      "generatedNotice": {
+        "licenseId": "Apache-2.0",
+        "copyrights": ["Copyright (c) Drizzle Team"]
+      }
     }
   ]
 }

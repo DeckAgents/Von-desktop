@@ -36,6 +36,9 @@ const DiffPanel = lazy(() => import("../DiffPanel"));
 const DevicePanel = lazy(() =>
   import("../device/DevicePanel").then((module) => ({ default: module.DevicePanel })),
 );
+const AiScreenPanel = lazy(() =>
+  import("../computer/AiScreenPanel").then((module) => ({ default: module.AiScreenPanel })),
+);
 const FilePreviewPanel = lazy(() => import("../files/FilePreviewPanel"));
 
 type RightPanelTerminalProps = Omit<
@@ -251,6 +254,12 @@ export function RightPanelSurfaceContent(props: {
           surface={surface}
           visible={visible && props.activeSurfaceId === surface.id}
         />
+      );
+    case "computer":
+      return (
+        <Suspense fallback={null}>
+          <AiScreenPanel mode="embedded" threadRef={threadRef} />
+        </Suspense>
       );
     case "device":
       return (

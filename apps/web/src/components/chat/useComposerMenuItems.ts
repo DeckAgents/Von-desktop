@@ -271,6 +271,20 @@ export function useComposerMenuItems({
           label: "/research",
           description: gt("Research deeply before answering"),
         },
+        {
+          id: "slash:computer-use",
+          type: "slash-command",
+          command: "computer-use",
+          label: "/computer-use",
+          description: gt("Operate the virtual desktop with the computer tool"),
+        },
+        {
+          id: "slash:browser-use",
+          type: "slash-command",
+          command: "browser-use",
+          label: "/browser-use",
+          description: gt("Drive the shared sidebar browser with the browser tool"),
+        },
         ...(sideChatAvailable
           ? ([
               {

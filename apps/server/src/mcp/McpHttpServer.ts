@@ -120,6 +120,14 @@ import {
   DeviceScreenshotToolkit,
   DeviceStandardToolkit,
 } from "./toolkits/device/tools.ts";
+import * as ComputerHandlers from "./toolkits/computer/handlers.ts";
+import {
+  BrowserScreenshotTool,
+  ComputerScreenshotTool,
+  ComputerScreenshotToolkit,
+  ComputerStandardToolkit,
+} from "./toolkits/computer/tools.ts";
+import { HarnessRuntime } from "@deckcode/provider-harness/server";
 import * as HtmlHandlers from "./toolkits/html/handlers.ts";
 import { MessageToolkit } from "./toolkits/message/tools.ts";
 import * as MessageHandlers from "./toolkits/message/handlers.ts";
@@ -854,7 +862,7 @@ const registerPreviewSnapshot = Effect.fn("McpHttpServer.registerPreviewSnapshot
 
 interface ImageToolResult {
   readonly screenshot: {
-    readonly mimeType: "image/png";
+    readonly mimeType: string;
     readonly data: string;
     readonly width: number;
     readonly height: number;
@@ -1015,6 +1023,52 @@ const registerDeviceScreenshot = Effect.fn("McpHttpServer.registerDeviceScreensh
     },
   );
 });
+
+const registerBrowserScreenshot = Effect.fn("McpHttpServer.registerBrowserScreenshot")(
+  function* () {
+    const threads = yield* ThreadManagementService.ThreadManagementService;
+    const built = yield* decodeAsAdvertised(ComputerScreenshotToolkit);
+    yield* registerImageTool(
+      BrowserScreenshotTool,
+      (payload) =>
+        built
+          .handle("browser_screenshot", payload)
+          .pipe(Stream.unwrap, Stream.run(Sink.last()), Effect.flatMap(Effect.fromOption)),
+      (effect) =>
+        effect.pipe(
+          Effect.provideService(ThreadManagementService.ThreadManagementService, threads),
+        ),
+      "screenshot",
+      (error) =>
+        isOrchestratorMcpFailure(error) || AiError.isAiError(error)
+          ? error.message
+          : "Browser screenshot failed.",
+    );
+  },
+);
+
+const registerComputerScreenshot = Effect.fn("McpHttpServer.registerComputerScreenshot")(
+  function* () {
+    const threads = yield* ThreadManagementService.ThreadManagementService;
+    const built = yield* decodeAsAdvertised(ComputerScreenshotToolkit);
+    yield* registerImageTool(
+      ComputerScreenshotTool,
+      (payload) =>
+        built
+          .handle("computer_screenshot", payload)
+          .pipe(Stream.unwrap, Stream.run(Sink.last()), Effect.flatMap(Effect.fromOption)),
+      (effect) =>
+        effect.pipe(
+          Effect.provideService(ThreadManagementService.ThreadManagementService, threads),
+        ),
+      "screenshot",
+      (error) =>
+        isOrchestratorMcpFailure(error) || AiError.isAiError(error)
+          ? error.message
+          : "Computer screenshot failed.",
+    );
+  },
+);
 
 const isOrchestratorMcpFailure = Schema.is(OrchestratorMcpFailure);
 const isDeviceToolError = Schema.is(DeviceToolError);
@@ -1247,6 +1301,8 @@ const withToolAnalytics =
 const SCREENSHOT_TOOLS: ReadonlySet<string> = new Set([
   "preview_snapshot",
   "device_screenshot",
+  "browser_screenshot",
+  "computer_screenshot",
   "html_preview",
 ]);
 
@@ -1619,6 +1675,18 @@ export const layerDeviceToolkit = Layer.mergeAll(
   layerDeviceScreenshotRegistration,
 );
 
+export const layerComputerToolkit = Layer.unwrap(
+  Effect.map(Effect.serviceOption(HarnessRuntime), (runtime) =>
+    Layer.mergeAll(
+      toolkitRegistration(ComputerStandardToolkit, ComputerHandlers.makeLayerStandard(runtime)),
+      imageToolRegistration(
+        Effect.all([registerBrowserScreenshot(), registerComputerScreenshot()], { discard: true }),
+        ComputerHandlers.makeLayerScreenshot(runtime),
+      ),
+    ),
+  ),
+);
+
 /**
  * `McpServer` for in-process calls, which provide `McpInvocationContext`
  * around `callTool` as the auth middleware does for each /mcp request.
@@ -1666,6 +1734,7 @@ export const layerTools = Layer.mergeAll(
   layerConnectorsToolkit,
   layerSkillsToolkit,
   layerDeviceToolkit,
+  layerComputerToolkit,
   layerHtmlToolkit,
   layerMessageToolkit,
   layerDocumentToolkit,

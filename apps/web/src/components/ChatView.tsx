@@ -57,6 +57,7 @@ import { recallCheckoutIsRepo, rememberCheckoutIsRepo } from "./ChatView.logic";
 import { useLogicalProjectEnvironments } from "../hooks/useLogicalProjectEnvironments";
 import { useStableCallback } from "../hooks/useStableCallback";
 import { RightPanelSurfaceContent } from "./chat/RightPanelSurfaceContent";
+import { useComputerViewportSync } from "./computer/useComputerViewport";
 import { usePendingThreadRequests } from "./chat/usePendingThreadRequests";
 import { isScratchProject } from "@deckcode/client-runtime/state/projects";
 import { resolveWorktreeRepositorySelection } from "@deckcode/client-runtime/state/thread-repositories";
@@ -2553,6 +2554,7 @@ export default function ChatView(props: ChatViewProps) {
     : null;
   const {
     activateRightPanelSurfaceStable,
+    addComputerSurfaceStable,
     addDeviceSurfaceStable,
     addDiffSurfaceStable,
     addFilesSurfaceStable,
@@ -4357,6 +4359,9 @@ export default function ChatView(props: ChatViewProps) {
             !embedded ? (
               <PreviewSessionSync threadRef={activeThreadRef} />
             ) : null}
+            {activeThreadRef && !embedded ? (
+              <ComputerSessionSync threadRef={activeThreadRef} />
+            ) : null}
             {chromePolicy.showPreviewControls &&
             activeThreadRef &&
             shownPreviewMiniPlayer &&
@@ -4462,6 +4467,7 @@ export default function ChatView(props: ChatViewProps) {
           onAddFiles={addFilesSurfaceStable}
           onAddPullRequest={addPullRequestSurfaceStable}
           onAddPullRequests={addPullRequestsSurfaceStable}
+          onAddComputer={addComputerSurfaceStable}
           onAddDevice={addDeviceSurfaceStable}
           onAddSideChat={sideChatsOffered ? openSideChatStable : undefined}
           browserAvailable={canOperatePreview && browserAvailable}
@@ -4470,6 +4476,7 @@ export default function ChatView(props: ChatViewProps) {
           filesAvailable={activeProject !== null}
           pullRequestAvailable={pullRequestSurfaceAvailable}
           pullRequestsAvailable={linkedItemsSurfaceAvailable}
+          computerAvailable={activeThreadRef !== null}
           deviceAvailable={activeThreadRef !== null}
           sideChatAvailable={sideChat.available}
           sideChatDisabledReason={sideChatDisabledReason}
@@ -4512,5 +4519,10 @@ function preventMiddleClickPasteOutsideEditable(event: ReactMouseEvent) {
 
 function PreviewSessionSync(props: { readonly threadRef: ScopedThreadRef }) {
   usePreviewSession(props.threadRef);
+  return null;
+}
+
+function ComputerSessionSync(props: { readonly threadRef: ScopedThreadRef }) {
+  useComputerViewportSync(props.threadRef);
   return null;
 }

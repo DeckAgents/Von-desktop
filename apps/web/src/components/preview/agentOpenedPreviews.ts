@@ -49,10 +49,10 @@ export function revealServerTabs(
       .byThreadKey[scopedThreadKey(threadRef)]?.surfaces.find(
         (surface) => surface.kind === "preview" && surface.resourceId === session.tabId,
       );
-    if (surface && force) {
+    if (surface) {
       useRightPanelStore.getState().revealSurface(threadRef, surface.id);
-    } else if (!surface) {
-      usePreviewMiniPlayerStore.getState().open(threadRef, browserMiniPlayerSource(session.tabId));
+    } else {
+      useRightPanelStore.getState().openBrowser(threadRef, session.tabId);
     }
   }
 }

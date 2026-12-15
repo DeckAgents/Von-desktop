@@ -160,6 +160,13 @@ export const DEFAULT_MODEL_BY_PROVIDER: Partial<Record<ProviderDriverKind, strin
   [PI_DRIVER_KIND]: "default",
   [OPENCODE_DRIVER_KIND]: "openai/gpt-5",
   [ProviderDriverKind.make("antigravity")]: ANTIGRAVITY_DEFAULT_MODEL,
+  [ProviderDriverKind.make("anthropic")]: "claude-sonnet-5",
+  [ProviderDriverKind.make("openai")]: "gpt-5.4",
+  [ProviderDriverKind.make("google")]: "gemini-pro-latest",
+  [ProviderDriverKind.make("openrouter")]: "anthropic/claude-sonnet-5",
+  [ProviderDriverKind.make("xai")]: "grok-4.7",
+  [ProviderDriverKind.make("deepseek")]: "deepseek-v4-pro",
+  [ProviderDriverKind.make("openaiCompatible")]: "",
 };
 
 export const DEFAULT_TEXT_GENERATION_MODEL_BY_PROVIDER: Partial<
@@ -170,6 +177,12 @@ export const DEFAULT_TEXT_GENERATION_MODEL_BY_PROVIDER: Partial<
   [CLAUDE_DRIVER_KIND]: "claude-haiku-5-5",
   [CURSOR_DRIVER_KIND]: "composer-2",
   [OPENCODE_DRIVER_KIND]: "opencode/big-pickle",
+  [ProviderDriverKind.make("anthropic")]: "claude-haiku-4-5",
+  [ProviderDriverKind.make("openai")]: "gpt-5.4",
+  [ProviderDriverKind.make("google")]: "gemini-3.8-flash",
+  [ProviderDriverKind.make("openrouter")]: "anthropic/claude-haiku-4.5",
+  [ProviderDriverKind.make("xai")]: "grok-4.5",
+  [ProviderDriverKind.make("deepseek")]: "deepseek-flash",
 };
 
 export const MODEL_SLUG_ALIASES_BY_PROVIDER: Partial<
@@ -211,4 +224,10 @@ export const PROVIDER_DISPLAY_NAMES: Partial<Record<ProviderDriverKind, string>>
   [PI_DRIVER_KIND]: "Pi",
   [OPENCODE_DRIVER_KIND]: "OpenCode",
   [ProviderDriverKind.make("openaiCompatible")]: "OpenAI Compatible",
+  [ProviderDriverKind.make("anthropic")]: "Anthropic",
+  [ProviderDriverKind.make("openai")]: "OpenAI",
+  [ProviderDriverKind.make("google")]: "Google",
+  [ProviderDriverKind.make("openrouter")]: "OpenRouter",
+  [ProviderDriverKind.make("xai")]: "xAI",
+  [ProviderDriverKind.make("deepseek")]: "DeepSeek",
 };

@@ -12,8 +12,59 @@ import {
 
 import { ContextChipPopover } from "../contextChipParts";
 
+export function ComputerUseIcon(props: { className?: string | undefined }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={props.className}
+    >
+      <rect x="2.5" y="3.5" width="19" height="13.5" rx="2.5" />
+      <path d="M9 20.5h6M12 17v3.5" />
+      <path d="M9.5 7.5l6.5 2.5-2.6.95-.95 2.6L9.5 7.5z" fill="currentColor" strokeWidth="1.2" />
+    </svg>
+  );
+}
+
+export function BrowserUseIcon(props: { className?: string | undefined }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={props.className}
+    >
+      <rect x="2.5" y="3.5" width="19" height="17" rx="2.5" />
+      <path d="M2.5 8.5h19" />
+      <circle cx="5.5" cy="6" r="0.75" fill="currentColor" stroke="none" />
+      <circle cx="8" cy="6" r="0.75" fill="currentColor" stroke="none" />
+      <circle cx="10.5" cy="6" r="0.75" fill="currentColor" stroke="none" />
+      <path d="M9.5 11.5l6.5 2.5-2.6.95-.95 2.6L9.5 11.5z" fill="currentColor" strokeWidth="1.2" />
+    </svg>
+  );
+}
+
 export function SlashCommandIcon(props: { name: string; className?: string }) {
   switch (props.name.replace(/^\//, "").toLowerCase()) {
+    case "computer-use":
+      return <ComputerUseIcon className={props.className} />;
+    case "browser-use":
+      return <BrowserUseIcon className={props.className} />;
     case "goal":
       return <TimerIcon aria-hidden="true" className={props.className} />;
     case "model":

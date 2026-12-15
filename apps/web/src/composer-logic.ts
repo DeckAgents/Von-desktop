@@ -22,7 +22,14 @@ import {
 } from "./keybindings";
 
 export type ComposerTriggerKind = "path" | "pull-request" | "slash-command";
-export type ComposerSlashCommand = "model" | "side" | "btw" | "clear" | "research";
+export type ComposerSlashCommand =
+  | "model"
+  | "side"
+  | "btw"
+  | "clear"
+  | "research"
+  | "computer-use"
+  | "browser-use";
 export type ComposerSubmissionIntent = "foreground" | "background" | "alternate";
 
 export interface ComposerTrigger {

@@ -2192,24 +2192,21 @@ code {
   color: var(--contrast-foreground) !important;
 }
 
-/* Assistant replies reveal character by character while the model streams: each
-   newly mounted character runs the first-launch survey's fade, so existing text
-   never re-animates. ChatMarkdown renders the growing tail with stable character
-   spans and leaves data-streaming off a reply it already showed, so remounting it
-   (thread switch, virtualized scroll) never replays the fade. Code and diagrams
-   still fade in as whole blocks. Opacity only, one shot, no layout change. */
+/* Paragraphs and code blocks arrive in chunks while a response streams. Fade
+   each new block in so the chunk does not pop. @starting-style only applies
+   when an element is first inserted, and ChatMarkdown leaves data-streaming off
+   a reply it already showed until new text arrives, so remounting it (thread
+   switch, virtualized scroll) never replays the fade. Opacity only, one shot,
+   no layout change. */
 @media (prefers-reduced-motion: no-preference) {
+  .chat-markdown[data-streaming] > *,
   .chat-markdown[data-streaming] .chat-markdown-shiki,
   .chat-markdown[data-streaming] .chat-markdown-mermaid {
-    transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 600ms ease-out;
 
     @starting-style {
       opacity: 0;
     }
-  }
-
-  .chat-markdown-char-fade {
-    animation: onboarding-char-fade 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }
 

@@ -45,7 +45,13 @@ import * as Schema from "effect/Schema";
 import * as Rpc from "effect/rpc/Rpc";
 import * as RpcGroup from "effect/rpc/RpcGroup";
 import * as RpcMiddleware from "effect/rpc/RpcMiddleware";
-import { IsoDateTime, NonNegativeInt, ProjectId, ThreadId, TrimmedNonEmptyString } from "./baseSchemas.ts";
+import {
+  IsoDateTime,
+  NonNegativeInt,
+  ProjectId,
+  ThreadId,
+  TrimmedNonEmptyString,
+} from "./baseSchemas.ts";
 import { SecretSourceCheckResult } from "./settingsSecretValue.ts";
 import { SecretReference } from "./secretReference.ts";
 import {
@@ -414,6 +420,13 @@ import {
   DeviceShutdownInput,
 } from "./device.ts";
 import {
+  ComputerInputPayload,
+  ComputerRpcError,
+  ComputerSetControlPayload,
+  ComputerSubscribeInput,
+  ComputerViewportEvent,
+} from "./computer.ts";
+import {
   ServerConfigStreamEvent,
   DesktopUpdateCommitInput,
   OtlpEndpointCheckInput,
@@ -707,6 +720,10 @@ export const WS_METHODS = {
   deviceShutdown: "device.shutdown",
   deviceDetail: "device.detail",
   deviceAction: "device.action",
+
+  computerSubscribe: "computer.subscribe",
+  computerInput: "computer.input",
+  computerSetControl: "computer.setControl",
 
   serverProbe: "server.probe",
   serverGetConfig: "server.getConfig",
@@ -2536,6 +2553,23 @@ const WsSubscribePreviewEventsRpc = Rpc.make(WS_METHODS.subscribePreviewEvents, 
   stream: true,
 });
 
+const WsComputerSubscribeRpc = Rpc.make(WS_METHODS.computerSubscribe, {
+  payload: ComputerSubscribeInput,
+  success: ComputerViewportEvent,
+  error: EnvironmentAuthorizationError,
+  stream: true,
+});
+
+const WsComputerInputRpc = Rpc.make(WS_METHODS.computerInput, {
+  payload: ComputerInputPayload,
+  error: Schema.Union([ComputerRpcError, EnvironmentAuthorizationError]),
+});
+
+const WsComputerSetControlRpc = Rpc.make(WS_METHODS.computerSetControl, {
+  payload: ComputerSetControlPayload,
+  error: EnvironmentAuthorizationError,
+});
+
 const WsPreviewStopLocalServerRpc = Rpc.make(WS_METHODS.previewStopLocalServer, {
   payload: PreviewStopLocalServerInput,
   error: Schema.Union([PreviewStopLocalServerError, EnvironmentAuthorizationError]),
@@ -3526,6 +3560,9 @@ export const WsRpcGroup = RpcGroup.make(
   WsDeviceDetailRpc,
   WsDeviceActionRpc,
   WsSubscribeDeviceStateRpc,
+  WsComputerSubscribeRpc,
+  WsComputerInputRpc,
+  WsComputerSetControlRpc,
   WsSubscribeServerConfigRpc,
   WsSubscribeServerLifecycleRpc,
   WsSubscribeAuthAccessRpc,

@@ -331,6 +331,10 @@
       "types": "./src/state/preview.ts",
       "default": "./src/state/preview.ts"
     },
+    "./state/computer": {
+      "types": "./src/state/computer.ts",
+      "default": "./src/state/computer.ts"
+    },
     "./state/projects": {
       "types": "./src/state/projects.ts",
       "default": "./src/state/projects.ts"
@@ -684,6 +688,7 @@
     "@deckcode/provider-cursor": "workspace:*",
     "@deckcode/provider-fx": "workspace:*",
     "@deckcode/provider-grok": "workspace:*",
+    "@deckcode/provider-harness": "workspace:*",
     "@deckcode/provider-kiro": "workspace:*",
     "@deckcode/provider-muse": "workspace:*",
     "@deckcode/provider-openai-compatible": "workspace:*",

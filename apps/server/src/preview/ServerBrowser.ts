@@ -120,8 +120,6 @@ const RECORDING_SCREENCAST = { format: "jpeg", quality: 90, everyNthFrame: 1 } a
 const RECORDING_BINARY_EXPORT_MIN_BYTES = 8 * 1024 * 1024;
 const RECORDING_DOWNLOAD_TIMEOUT_MS = 5_000;
 const decodeViewportSetting = Schema.decodeUnknownSync(PreviewViewportSettingSchema);
-const AGENT_CURSOR_MOVE_MS = 160;
-const AGENT_CURSOR_CLICK_LEAD_MS = 40;
 /** A dialog blocks page script, so a desktop size read gives up after this. */
 const DESKTOP_VIEWPORT_READ_TIMEOUT = "1 second";
 /** A desktop page that keeps its size draws nothing on a resize, so the wait gives up. */
@@ -2566,10 +2564,16 @@ const make = Effect.gen(function* () {
       const encoder = tab.recording?.encoder;
 
       if (tab.viewers.size === 0 && !encoder && !tab.desktop) return;
-      const show = (next: "move" | "click") => {
+      const show = (next: "move" | "click" | "scroll") => {
         const sequence = ++pointerSequence;
         for (const viewer of tab.viewers)
-          viewer.push({ _tag: "pointer", phase: next, x, y, sequence });
+          viewer.push({
+            _tag: "pointer",
+            phase: next === "scroll" ? "move" : next,
+            x,
+            y,
+            sequence,
+          });
         if (tab.desktop)
           runFork(
             desktopChannel.pointer(
@@ -2586,10 +2590,7 @@ const make = Effect.gen(function* () {
           .catch(constVoid);
       };
       show("move");
-      await sleepUntil(Date.now() + AGENT_CURSOR_MOVE_MS);
-      if (phase !== "click") return;
-      show("click");
-      await sleepUntil(Date.now() + AGENT_CURSOR_CLICK_LEAD_MS);
+      if (phase === "click") show("click");
     };
 
   const recordAction = <A>(tab: ServerTab, action: string, run: () => Promise<A>): Promise<A> => {
@@ -2759,15 +2760,21 @@ const make = Effect.gen(function* () {
                   "A browser dialog is pending. Read preview_status and use preview_dialog first.",
                 reason: "dialogPending",
               });
+            const openReadiness = open.readiness ?? "load";
             if (existing) {
-              if (url) await navigate(tab, url, "load", navigationTimeout);
+              if (url) await navigate(tab, url, openReadiness, navigationTimeout);
             } else {
               // A failed open returns no tabId; a leftover hidden tab would block later reuse.
               await Promise.resolve(tab.initialNavigation)
                 .then(async () => {
-                  if (url) {
+                  if (url && openReadiness !== "none") {
                     await tab.page
-                      .waitForLoadState("load", { timeout: navigationTimeout })
+                      .waitForLoadState(
+                        openReadiness === "domContentLoaded" ? "domcontentloaded" : "load",
+                        {
+                          timeout: navigationTimeout,
+                        },
+                      )
                       .catch(constVoid);
                   }
                   assertNavigationSucceeded(tab);
@@ -3018,11 +3025,12 @@ const make = Effect.gen(function* () {
           renderScale: tab.desktop ? "display" : RENDER_SCALE,
           fullScreenshot: snapshotInput?.fullScreenshot,
         } as const;
-        const snapshot = await withScreencastsPaused(tab, () =>
-          snapshotInput?.pixelsRequired === false
-            ? ServerBrowserPage.snapshotMetadata(rendering)
-            : ServerBrowserPage.snapshot(rendering),
-        );
+        const snapshot =
+          snapshotInput?.fast === true
+            ? await ServerBrowserPage.snapshotFast(rendering)
+            : snapshotInput?.pixelsRequired === false
+              ? await ServerBrowserPage.snapshotMetadata(rendering)
+              : await withScreencastsPaused(tab, () => ServerBrowserPage.snapshot(rendering));
         const loadError = loadErrorOf(tab);
         return loadError ? { ...snapshot, url: loadError.url, loadError } : snapshot;
       }
@@ -3035,7 +3043,7 @@ const make = Effect.gen(function* () {
         await recordAction(tab, "click", () =>
           ServerBrowserPage.click(tab.page, clickInput, pointerFor(tab)),
         );
-        return undefined;
+        return { url: tab.page.url() };
       }
       case "hover":
         return recordAction(tab, "hover", () =>
@@ -3059,7 +3067,9 @@ const make = Effect.gen(function* () {
           ...(input as PreviewAutomationTypeInput),
           timeoutMs: Math.max(1, Math.floor(deadlineMs - performance.now())),
         };
-        return recordAction(tab, "type", () => ServerBrowserPage.type(tab.page, typeInput));
+        return recordAction(tab, "type", () =>
+          ServerBrowserPage.type(tab.page, typeInput, pointerFor(tab)),
+        );
       }
       case "press":
         return recordAction(tab, "press", () =>
@@ -3067,7 +3077,11 @@ const make = Effect.gen(function* () {
         );
       case "scroll":
         return recordAction(tab, "scroll", () =>
-          ServerBrowserPage.scroll(tab.page, input as PreviewAutomationScrollInput),
+          ServerBrowserPage.scroll(
+            tab.page,
+            input as PreviewAutomationScrollInput,
+            pointerFor(tab),
+          ),
         );
       case "evaluate":
         return ServerBrowserPage.evaluate(

@@ -24,6 +24,7 @@ import { museClient } from "@deckcode/provider-muse/client";
 import { openCodeClient } from "@deckcode/provider-opencode/client";
 import { openAICompatibleClient } from "@deckcode/provider-openai-compatible/client";
 import { piClient } from "@deckcode/provider-pi/client";
+import { HARNESS_PROVIDER_CLIENTS } from "@deckcode/provider-harness/client";
 import {
   readSecretFieldValues,
   SOURCE_CONTROL_HOST_SECRET_FIELDS,
@@ -46,6 +47,7 @@ const providerSecretFields = new Map([
     openAICompatibleClient,
     piClient,
     acpRegistryClient,
+    ...HARNESS_PROVIDER_CLIENTS,
   ].map(
     (definition) =>
       [definition.driverKind, secretSettingsFields(definition.settingsSchema)] as const,
@@ -310,6 +312,7 @@ const destination = (url: unknown) => {
 const providerSecretDestinations = new Map<string, readonly [secret: string, url: string]>([
   [openCodeClient.driverKind, ["serverPassword", "serverUrl"]],
   [openAICompatibleClient.driverKind, ["apiKey", "baseUrl"]],
+  ...HARNESS_PROVIDER_CLIENTS.map((client) => [client.driverKind, ["apiKey", "baseUrl"]] as const),
 ]);
 
 /**

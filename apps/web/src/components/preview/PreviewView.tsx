@@ -11,6 +11,7 @@ import {
 } from "@deckcode/client-runtime/state/runtime";
 import {
   AuthOrchestrationOperateScope,
+  type ComputerControlMode,
   DEFAULT_BROWSER_PROFILE_ID,
   INCOGNITO_BROWSER_PROFILE_ID,
   FILL_PREVIEW_VIEWPORT,
@@ -57,7 +58,11 @@ import {
   useEnvironmentHttpBaseUrl,
   usePrimaryEnvironmentId,
 } from "~/state/environments";
+import { Hand, MousePointer2, Pause, Play } from "lucide-react";
 import { previewEnvironment } from "~/state/preview";
+import { computerEnvironment } from "~/state/computer";
+import { selectThreadComputerViewport, useComputerViewportStore } from "~/computerViewportStore";
+import { Button } from "~/components/ui/button";
 import { usePreviewStreamAccess } from "~/state/previewStream";
 import { useAtomCommand } from "~/state/use-atom-command";
 import {
@@ -992,6 +997,27 @@ export function PreviewView({
     };
   }, [visible]);
 
+  const computerState = useComputerViewportStore((store) =>
+    selectThreadComputerViewport(store.byThreadKey, threadRef),
+  );
+  const setControlModeLocal = useComputerViewportStore((store) => store.setControlModeLocal);
+  const setComputerControl = useAtomCommand(computerEnvironment.setControl, {
+    reportFailure: false,
+  });
+  const aiBrowserActive = computerState.browser.active;
+  const aiWorking = aiBrowserActive && computerState.controlMode === "ai";
+  const aiPaused = computerState.controlMode === "paused";
+  const aiTakeover = computerState.controlMode === "takeover";
+  const aiLastAction = computerState.browser.lastAction;
+
+  const updateComputerControl = (nextMode: ComputerControlMode) => {
+    setControlModeLocal(threadRef, nextMode);
+    void setComputerControl({
+      environmentId: threadRef.environmentId,
+      input: { threadId: threadRef.threadId, mode: nextMode },
+    });
+  };
+
   const desktopSlotShown = Boolean(
     runtimeTabId && snapshot && !isServerTab && !showEmptyState && previewBridge,
   );
@@ -1006,6 +1032,7 @@ export function PreviewView({
           tabId={runtimeTabId}
           zoomFactor={layoutZoomFactor}
           controller={controller}
+          aiWorking={aiWorking}
         />
       ) : null}
       {find && canFindInPage && find.tabId === runtimeTabId ? (
@@ -1107,7 +1134,45 @@ export function PreviewView({
         }
       />
 
-      <div ref={serverBodyRef} className="relative min-h-0 flex-1 overflow-hidden">
+      <div
+        ref={serverBodyRef}
+        className={cn(
+          "relative min-h-0 flex-1 overflow-hidden",
+          aiWorking && "ring-2 ring-inset ring-primary/25",
+        )}
+      >
+        {aiBrowserActive ? (
+          <div className="pointer-events-auto absolute right-3 top-2.5 z-30 flex items-center gap-1.5 rounded-full border border-border/80 bg-background/95 px-2.5 py-1 shadow-md backdrop-blur-sm">
+            <MousePointer2 className="size-3 text-foreground" />
+            <span className="max-w-36 truncate text-2xs font-medium text-foreground">
+              {aiTakeover
+                ? gt("You have control")
+                : aiPaused
+                  ? gt("AI paused")
+                  : aiLastAction?.detail
+                    ? `${aiLastAction.action} · ${aiLastAction.detail}`
+                    : (aiLastAction?.action ?? gt("AI working"))}
+            </span>
+            <Button
+              type="button"
+              size="micro"
+              variant={aiPaused ? "default" : "ghost"}
+              onClick={() => updateComputerControl(aiPaused ? "ai" : "paused")}
+            >
+              {aiPaused ? <Play className="size-2.5" /> : <Pause className="size-2.5" />}
+              <span>{aiPaused ? gt("Resume") : gt("Pause")}</span>
+            </Button>
+            <Button
+              type="button"
+              size="micro"
+              variant={aiTakeover ? "default" : "ghost"}
+              onClick={() => updateComputerControl(aiTakeover ? "ai" : "takeover")}
+            >
+              <Hand className="size-2.5" />
+              <span>{aiTakeover ? gt("Hand Back") : gt("Take Control")}</span>
+            </Button>
+          </div>
+        ) : null}
         {runtimeTabId && snapshot && isServerTab ? (
           <>
             {viewport._tag !== "fill" && !showEmptyState && !isUnreachable ? (

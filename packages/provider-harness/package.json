@@ -1,0 +1,48 @@
+{
+  "name": "@deckcode/provider-harness",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./client": {
+      "types": "./src/client.ts",
+      "import": "./src/client.ts"
+    },
+    "./settings": {
+      "types": "./src/settings.ts",
+      "import": "./src/settings.ts"
+    },
+    "./server": {
+      "types": "./src/server.ts",
+      "import": "./src/server.ts"
+    },
+    "./providers": {
+      "types": "./src/providers.ts",
+      "import": "./src/providers.ts"
+    },
+    "./server/HarnessRuntime": {
+      "types": "./src/server/HarnessRuntime.ts",
+      "import": "./src/server/HarnessRuntime.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "effect-tsgo tsrs --noEmit",
+    "test": "vp test run --config ../../vite.config.ts --dir ."
+  },
+  "dependencies": {
+    "@deckcode/contracts": "workspace:*",
+    "@deckcode/harness-ai": "workspace:*",
+    "@deckcode/harness-core": "workspace:*",
+    "@deckcode/harness-plugin": "workspace:*",
+    "@deckcode/harness-schema": "workspace:*",
+    "@deckcode/harness-util": "workspace:*",
+    "@deckcode/provider-core": "workspace:*",
+    "@deckcode/shared": "workspace:*",
+    "@effect/platform-node": "catalog:",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@effect/vitest": "catalog:",
+    "@types/node": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

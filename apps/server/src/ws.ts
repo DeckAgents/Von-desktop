@@ -36,9 +36,11 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import { rpcInitialItems } from "./rpcInitialItems.ts";
 import { subscribeChatGptHandoff } from "./provider/CodexChatGptHandoff.ts";
+import { HarnessRuntime } from "@deckcode/provider-harness/server";
 import {
   AcpRegistryOperationError,
   CommandId,
+  ComputerRpcError,
   authScopeResponse,
   AuthAccessStreamError,
   type AuthAccessStreamEvent,
@@ -1614,6 +1616,7 @@ export const layerWsRpc = (
       const postTurnCheckService = yield* Effect.serviceOption(
         PostTurnCheckService.PostTurnCheckService,
       );
+      const harnessRuntime = yield* Effect.serviceOption(HarnessRuntime);
       const threadViewers = yield* ThreadViewers.ThreadViewers;
       const providerSessionManager = yield* ProviderSessionManager.ProviderSessionManagerV2;
       const scheduledTasks = yield* ScheduledTasks.ScheduledTaskService;
@@ -2232,101 +2235,101 @@ export const layerWsRpc = (
         { readonly threadId: ThreadId; readonly branch: string },
         IssueOperationError
       > {
-          const projects = yield* projectStore.list({ projectIds: [input.projectId] }).pipe(
-            Effect.mapError(
-              () =>
-                new IssueOperationError({
-                  operation: "sendToAgent",
-                  detail: "Failed to load project configuration.",
-                }),
-            ),
-          );
-          const project = projects[0];
-          if (!project) {
-            return yield* new IssueOperationError({
-              operation: "sendToAgent",
-              detail: "Project not found or not cloned locally.",
-              reason: "not-found",
-            });
-          }
-          const providers = yield* providerRegistry.getProviders;
-          const readyProvider = providers.find((p) => p.enabled && p.status === "ready");
-          const fallbackSelection =
-            readyProvider && readyProvider.models[0]
-              ? { instanceId: readyProvider.instanceId, model: readyProvider.models[0].slug }
-              : undefined;
-          const modelSelection = project.defaultModelSelection ?? fallbackSelection;
-          if (!modelSelection) {
-            return yield* new IssueOperationError({
-              operation: "sendToAgent",
-              detail: "No enabled model provider is configured for this project.",
-            });
-          }
-          const branch = buildIssueBranchName(input.key, input.title);
-          const commandId = yield* serverCommandId("issue-send-to-agent");
-          const localStatus = yield* gitWorkflow
-            .localStatus({ cwd: project.workspaceRoot })
-            .pipe(Effect.catchCause(() => Effect.succeed(null)));
-          if (!localStatus || !localStatus.isRepo) {
-            return yield* new IssueOperationError({
-              operation: "sendToAgent",
-              detail: "Repository is not cloned locally or access is missing.",
-            });
-          }
-          const baseRef = localStatus.refName ?? "main";
-          const launchResult = yield* ThreadMessageIntake.launchThread({
-            commandId,
-            projectId: input.projectId,
-            title: `${input.key}: ${input.title}`,
-            modelSelection,
-            runtimeMode: "full-access",
-            interactionMode: "default",
-            workspaceStrategy: {
-              type: "worktree",
-              baseRef,
-              branch,
-              startFromOrigin: true,
-            },
-            initialMessage: {
-              text: `Work on issue ${input.key}: ${input.title}\n\nURL: ${input.url}${input.body ? `\n\n${input.body}` : ""}\n\nWhen the implementation and tests are ready, open a pull request.`,
-              attachments: [],
-            },
-            createdBy: "user",
-            creationSource: "web",
-          }).pipe(
-            Effect.provide(intakeContext),
-            Effect.mapError(
-              (cause) =>
-                new IssueOperationError({
-                  operation: "sendToAgent",
-                  detail:
-                    cause instanceof Error && cause.message
-                      ? cause.message
-                      : "Repository is not cloned locally or branch creation failed.",
-                }),
-            ),
-          );
-          yield* threadIssues
-            .link({
-              threadId: launchResult.threadId,
-              ref: {
-                projectId: input.projectId,
-                tracker: input.tracker as IssueTrackerKind,
-                host: input.host,
-                scope: input.scope,
-                key: input.key,
-              },
-              url: input.url,
-              displayKey: input.key,
-              title: input.title,
-              source: "manual",
-            })
-            .pipe(Effect.ignore);
-          return {
-            threadId: launchResult.threadId,
+        const projects = yield* projectStore.list({ projectIds: [input.projectId] }).pipe(
+          Effect.mapError(
+            () =>
+              new IssueOperationError({
+                operation: "sendToAgent",
+                detail: "Failed to load project configuration.",
+              }),
+          ),
+        );
+        const project = projects[0];
+        if (!project) {
+          return yield* new IssueOperationError({
+            operation: "sendToAgent",
+            detail: "Project not found or not cloned locally.",
+            reason: "not-found",
+          });
+        }
+        const providers = yield* providerRegistry.getProviders;
+        const readyProvider = providers.find((p) => p.enabled && p.status === "ready");
+        const fallbackSelection =
+          readyProvider && readyProvider.models[0]
+            ? { instanceId: readyProvider.instanceId, model: readyProvider.models[0].slug }
+            : undefined;
+        const modelSelection = project.defaultModelSelection ?? fallbackSelection;
+        if (!modelSelection) {
+          return yield* new IssueOperationError({
+            operation: "sendToAgent",
+            detail: "No enabled model provider is configured for this project.",
+          });
+        }
+        const branch = buildIssueBranchName(input.key, input.title);
+        const commandId = yield* serverCommandId("issue-send-to-agent");
+        const localStatus = yield* gitWorkflow
+          .localStatus({ cwd: project.workspaceRoot })
+          .pipe(Effect.catchCause(() => Effect.succeed(null)));
+        if (!localStatus || !localStatus.isRepo) {
+          return yield* new IssueOperationError({
+            operation: "sendToAgent",
+            detail: "Repository is not cloned locally or access is missing.",
+          });
+        }
+        const baseRef = localStatus.refName ?? "main";
+        const launchResult = yield* ThreadMessageIntake.launchThread({
+          commandId,
+          projectId: input.projectId,
+          title: `${input.key}: ${input.title}`,
+          modelSelection,
+          runtimeMode: "full-access",
+          interactionMode: "default",
+          workspaceStrategy: {
+            type: "worktree",
+            baseRef,
             branch,
-          };
-        });
+            startFromOrigin: true,
+          },
+          initialMessage: {
+            text: `Work on issue ${input.key}: ${input.title}\n\nURL: ${input.url}${input.body ? `\n\n${input.body}` : ""}\n\nWhen the implementation and tests are ready, open a pull request.`,
+            attachments: [],
+          },
+          createdBy: "user",
+          creationSource: "web",
+        }).pipe(
+          Effect.provide(intakeContext),
+          Effect.mapError(
+            (cause) =>
+              new IssueOperationError({
+                operation: "sendToAgent",
+                detail:
+                  cause instanceof Error && cause.message
+                    ? cause.message
+                    : "Repository is not cloned locally or branch creation failed.",
+              }),
+          ),
+        );
+        yield* threadIssues
+          .link({
+            threadId: launchResult.threadId,
+            ref: {
+              projectId: input.projectId,
+              tracker: input.tracker as IssueTrackerKind,
+              host: input.host,
+              scope: input.scope,
+              key: input.key,
+            },
+            url: input.url,
+            displayKey: input.key,
+            title: input.title,
+            source: "manual",
+          })
+          .pipe(Effect.ignore);
+        return {
+          threadId: launchResult.threadId,
+          branch,
+        };
+      });
 
       const handlers = ServerWsRpcGroup.of({
         [WS_METHODS.issuesList]: (input) => issues.list(input),
@@ -3850,8 +3853,7 @@ export const layerWsRpc = (
         [WS_METHODS.gitDraftChanges]: (input) => gitWorkflow.draftChanges(input),
         [WS_METHODS.gitDraftReleaseNotes]: (input) => gitWorkflow.draftReleaseNotes(input),
         [WS_METHODS.gitPredictConflicts]: (input) => gitWorkflow.predictConflicts(input),
-        [WS_METHODS.projectsCheckHealth]: (input) =>
-          Effect.sync(() => checkRepoHealth(input.cwd)),
+        [WS_METHODS.projectsCheckHealth]: (input) => Effect.sync(() => checkRepoHealth(input.cwd)),
         [WS_METHODS.providerDetectLocal]: () =>
           Effect.promise(() => detectLocalProviders()).pipe(
             Effect.map((detected) => ({ detected })),
@@ -4050,6 +4052,30 @@ export const layerWsRpc = (
         [WS_METHODS.deviceDetail]: (input) => deviceService.detail(input),
         [WS_METHODS.deviceAction]: (input) => deviceService.action(input),
         [WS_METHODS.subscribeDeviceState]: (_input) => DeviceService.stateStream(deviceService),
+        [WS_METHODS.computerSubscribe]: (input) =>
+          Option.isSome(harnessRuntime)
+            ? harnessRuntime.value.computerViewport(input.threadId)
+            : Stream.empty,
+        [WS_METHODS.computerInput]: (input) =>
+          Option.isSome(harnessRuntime)
+            ? harnessRuntime.value.computerInput(input.threadId, input.input).pipe(
+                Effect.mapError(
+                  (cause) =>
+                    new ComputerRpcError({
+                      message: cause.message,
+                      cause,
+                    }),
+                ),
+              )
+            : Effect.fail(
+                new ComputerRpcError({
+                  message: "Harness runtime is unavailable on this server.",
+                }),
+              ),
+        [WS_METHODS.computerSetControl]: (input) =>
+          Option.isSome(harnessRuntime)
+            ? harnessRuntime.value.computerSetControl(input.threadId, input.mode)
+            : Effect.void,
         [WS_METHODS.previewStopLocalServer]: (input) => portDiscovery.stopServer(input),
         [WS_METHODS.subscribeDiscoveredLocalServers]: (input) =>
           Stream.callback<DiscoveredLocalServerList>((queue) =>
