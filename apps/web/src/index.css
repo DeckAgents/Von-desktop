@@ -1066,10 +1066,10 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(deck-mob
   );
   --code-background: #f5f0e8;
   --code-foreground: #141413;
-  --terminal-background: #181715;
-  --terminal-foreground: #faf9f5;
-  --terminal-cursor: #5db8a6;
-  --terminal-selection-background: color-mix(in srgb, #5db8a6 28%, transparent);
+  --terminal-background: #faf9f5;
+  --terminal-foreground: #141413;
+  --terminal-cursor: #3f8d7e;
+  --terminal-selection-background: color-mix(in srgb, #5db8a6 30%, transparent);
 
   @variant dark {
     color-scheme: dark;

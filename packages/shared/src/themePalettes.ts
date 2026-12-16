@@ -158,12 +158,12 @@ export const DECK_CODE_LIGHT_THEME_COLORS: ThemeColors = {
   sidebarRowActive: "#e8e0d2",
   sidebarRowSelected: "#e8e0d2",
   sidebarBorder: "#e6dfd8",
-  terminalBackground: "#181715",
-  terminalForeground: "#faf9f5",
-  terminalCursor: "#5db8a6",
-  terminalSelection: "color-mix(in srgb, #5db8a6 28%, transparent)",
-  terminalScrollbar: "#3a3733",
-  terminalScrollbarHover: "#55514a",
+  terminalBackground: "#faf9f5",
+  terminalForeground: "#141413",
+  terminalCursor: "#3f8d7e",
+  terminalSelection: "color-mix(in srgb, #5db8a6 30%, transparent)",
+  terminalScrollbar: "#c9c2b8",
+  terminalScrollbarHover: "#a8a29a",
 };
 
 export const DECK_CODE_DARK_THEME_COLORS: ThemeColors = {
