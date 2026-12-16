@@ -3,6 +3,7 @@ import { useGT } from "gt-react";
 import { useNavigate } from "@tanstack/react-router";
 import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
 import { scopeProjectRef, scopeThreadRef } from "@deckcode/client-runtime/environment";
+import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
 import {
   canCreateProjectInEnvironment,
   getAddProjectInitialQuery,
@@ -31,9 +32,11 @@ import { isDesktopLocalConnectionTarget, desktopLocalBackendId } from "../connec
 import { useDesktopLocalBootstraps } from "../connection/useDesktopLocalBootstraps";
 import { m } from "../i18n/messages";
 import { readLocalApi } from "../localApi";
+import { type DraftId } from "../composerDraftStore";
+import { moveDraftToProject } from "../lib/moveDraftToProject";
 import { newProjectId } from "../lib/utils";
 import { useEnvironments, usePrimaryEnvironmentId } from "../state/environments";
-import { useProjects, useVisibleThreadShells } from "../state/entities";
+import { useProjects, useVisibleThreadShells, waitForProject } from "../state/entities";
 import { projectEnvironment } from "../state/projects";
 import { readEnvironmentScope } from "../state/session";
 import { useAtomCommand } from "../state/use-atom-command";
@@ -77,10 +80,40 @@ export function useAddProjectFolder() {
   const [isPickingProjectFolder, setIsPickingProjectFolder] = useState(false);
   const pickingRef = useRef(false);
 
+  const openProjectAfterAdd = async (input: {
+    readonly projectRef: ReturnType<typeof scopeProjectRef>;
+    readonly project: EnvironmentProject | null;
+    readonly draftId: DraftId | null;
+    readonly failureTitle: string;
+  }) => {
+    if (input.draftId !== null) {
+      const project =
+        input.project ??
+        (await waitForProject(input.projectRef, 3_000).catch(() => null));
+      if (project && moveDraftToProject(input.draftId, project)) {
+        await navigate({ to: "/draft/$draftId", params: { draftId: input.draftId } });
+        return;
+      }
+    }
+    const navigationResult = await settlePromise(() => handleNewThread(input.projectRef));
+    if (navigationResult._tag === "Failure") {
+      toastManager.add(
+        stackedThreadToast({
+          type: "error",
+          title: input.failureTitle,
+          description:
+            thrownErrorMessage(squashAtomCommandFailure(navigationResult), m) ??
+            gt("An error occurred."),
+        }),
+      );
+    }
+  };
+
   const addAndOpenProject = async (input: {
     readonly environmentId: EnvironmentId;
     readonly rawCwd: string;
     readonly platform: string;
+    readonly draftId: DraftId | null;
   }) => {
     const environment = environments.find(
       (candidate) => candidate.environmentId === input.environmentId,
@@ -133,6 +166,16 @@ export function useAddProjectFolder() {
             }),
           );
         }
+      }
+
+      if (input.draftId !== null) {
+        await openProjectAfterAdd({
+          projectRef: scopeProjectRef(existing.environmentId, existing.id),
+          project: existing,
+          draftId: input.draftId,
+          failureTitle: gt("Failed to open project"),
+        });
+        return;
       }
 
       const latestThread = getLatestThreadForProject(
@@ -203,27 +246,20 @@ export function useAddProjectFolder() {
       return;
     }
 
-    const navigationResult = await settlePromise(() =>
-      handleNewThread(scopeProjectRef(input.environmentId, projectId)),
-    );
-    if (navigationResult._tag === "Failure") {
-      toastManager.add(
-        stackedThreadToast({
-          type: "error",
-          title: gt("Failed to add project"),
-          description:
-            thrownErrorMessage(squashAtomCommandFailure(navigationResult), m) ??
-            gt("An error occurred."),
-        }),
-      );
-    }
+    await openProjectAfterAdd({
+      projectRef: scopeProjectRef(input.environmentId, projectId),
+      project: null,
+      draftId: input.draftId,
+      failureTitle: gt("Failed to add project"),
+    });
   };
 
-  const pickAndAddProjectFolder = async () => {
+  const pickAndAddProjectFolder = async (input?: { readonly draftId?: DraftId | null }) => {
+    const draftId = input?.draftId ?? null;
     if (pickingRef.current) return;
 
     if (!window.desktopBridge) {
-      openCommandPalette({ open: "add-project" });
+      openCommandPalette({ open: "add-project", ...(draftId ? { draftId } : {}) });
       return;
     }
 
@@ -237,7 +273,7 @@ export function useAddProjectFolder() {
       null;
 
     if (!targetEnvironment) {
-      openCommandPalette({ open: "add-project" });
+      openCommandPalette({ open: "add-project", ...(draftId ? { draftId } : {}) });
       return;
     }
 
@@ -337,6 +373,7 @@ export function useAddProjectFolder() {
         environmentId: selection.environmentId,
         rawCwd: selection.linuxPath,
         platform: "Linux",
+        draftId,
       });
       return;
     }
@@ -345,6 +382,7 @@ export function useAddProjectFolder() {
       environmentId: targetEnvironmentId,
       rawCwd: pickedPath,
       platform: targetPlatform,
+      draftId,
     });
   };
 

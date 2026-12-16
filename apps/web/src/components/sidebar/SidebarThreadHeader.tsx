@@ -1,7 +1,6 @@
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { useGT, useMessages } from "gt-react";
 import {
-  ClockIcon,
   FileTextIcon,
   FolderPlusIcon,
   InboxIcon,
@@ -51,7 +50,7 @@ export function SidebarThreadHeader({
   );
   const waitingCount = reviewQuery.data?.waitingCount ?? 0;
 
-  const navigateTopRow = (to: "/review" | "/customize" | "/schedules" | "/artifacts") => {
+  const navigateTopRow = (to: "/review" | "/customize" | "/artifacts") => {
     if (isMobile) {
       setOpenMobile(false);
     }
@@ -100,15 +99,6 @@ export function SidebarThreadHeader({
         >
           <PlugIcon className="rotate-45" />
           <span>{gt("Plugins")}</span>
-        </SidebarMenuButton>
-      </SidebarMenuItem>
-      <SidebarMenuItem>
-        <SidebarMenuButton type="button" disabled aria-disabled="true">
-          <ClockIcon />
-          <span className="flex-1">{gt("Schedules")}</span>
-          <Badge variant="secondary" className="ml-auto">
-            {gt("Coming soon")}
-          </Badge>
         </SidebarMenuButton>
       </SidebarMenuItem>
       <SidebarMenuItem>

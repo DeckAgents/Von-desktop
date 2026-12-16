@@ -123,7 +123,7 @@ import {
 import { useHandleNewThread } from "../hooks/useHandleNewThread";
 import { useAddProjectFolder } from "../hooks/useAddProjectFolder";
 import { useScratchProject } from "../hooks/useScratchProject";
-import { useProjectPin } from "../hooks/useProjectGroupUpdate";
+import { useProjectContextMenu } from "../hooks/useProjectContextMenu";
 import { useSidebarProjectGroups } from "../hooks/useSidebarProjectGroups";
 import { isCommandPaletteOpen, openCommandPalette } from "../commandPaletteBus";
 import { registerSettleAndAdvance } from "../settleAndAdvance";
@@ -145,21 +145,12 @@ import {
   useProjects,
   useServerConfigs,
   useQuietThreadShells,
-  waitForProjectRemoval,
 } from "../state/entities";
 import { environmentPresentations } from "../state/presentation";
 import { primaryServerKeybindingsAtom } from "../state/server";
-import { environmentProjects, projectEnvironment } from "../state/projects";
+import { environmentProjects } from "../state/projects";
 import { threadEnvironment } from "../state/threads";
-import {
-  readUnloadedThreadCount,
-  useOlderSettledShelf,
-  useOlderSettledShelfGrowth,
-} from "../state/olderSettledShelf";
-import { planProjectRemoval } from "@deckcode/client-runtime/state/projects";
-import { mapAtomCommandResult } from "@deckcode/client-runtime/state/runtime";
-import { checkProjectAccess, reportProjectFailure } from "../hooks/useProjectGroupUpdate";
-import { releaseProjectDraftUploads } from "../lib/composerDraftUploads";
+import { useOlderSettledShelf, useOlderSettledShelfGrowth } from "../state/olderSettledShelf";
 import { threadTriagePermitted, useOrchestrationCommand } from "../state/use-orchestration-command";
 import { readEnvironmentScope, useEnvironmentScope } from "../state/session";
 import { appAtomRegistry } from "../rpc/atomRegistry";
@@ -418,7 +409,7 @@ function useSidebarThreads(input: {
   readonly departingThreadKey: string | null;
   // Set in boring mode: the project groups to fold active threads into, in order.
   readonly folderGroups: readonly SidebarProjectSnapshot[] | null;
-  // Keeps folders with no active threads, so a project the user filtered to or pinned can start one.
+  // Keeps project folders with no active threads, so every project stays listed and can start one.
   readonly keepEmptyFolders: (group: SidebarProjectSnapshot) => boolean;
 }) {
   const {
@@ -933,9 +924,6 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
   const regenerateThreadTitle = useOrchestrationCommand(threadEnvironment.regenerateTitle, {
     reportFailure: false,
   });
-  const deleteProject = useOrchestrationCommand(projectEnvironment.delete, {
-    reportFailure: false,
-  });
   const { copyToClipboard: copyPathToClipboard } = useCopyToClipboard<{ path: string }>({
     onError: (error) => {
       toastManager.add(
@@ -1189,7 +1177,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
       });
     },
   );
-  const { canPinProjectGroup: canPinProject, setProjectGroupPinned } = useProjectPin();
+  const openProjectContextMenu = useProjectContextMenu();
   const startThreadInProjectFolder = useStableCallback((group: SidebarProjectSnapshot) => {
     if (isMobile) setOpenMobile(false);
     const [entry] = buildSidebarProjectPickerEntries({
@@ -1208,104 +1196,13 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
       position: { x: number; y: number },
       source: ContextMenuSource,
     ) => {
-      const api = readLocalApi();
-      if (!api) return;
-      void (async () => {
-        const clicked = await settlePromise(() =>
-          api.contextMenu.show(
-            [
-              { id: "new-thread", label: gt("New thread"), icon: "message-square-plus" },
-              { id: "copy-path", label: gt("Copy path"), icon: "copy" },
-              ...(canPinProject(group)
-                ? [
-                    group.pinned
-                      ? { id: "unpin", label: gt("Unpin project"), icon: "pin-off" }
-                      : { id: "pin", label: gt("Pin project"), icon: "pin" },
-                  ]
-                : []),
-              ...(!group.isScratch
-                ? [
-                    {
-                      id: "delete-project",
-                      label: gt("Delete project"),
-                      icon: "trash" as const,
-                      destructive: true,
-                    },
-                  ]
-                : []),
-            ],
-            position,
-            source,
-          ),
-        );
-        if (clicked._tag === "Failure") return;
-        switch (clicked.value) {
-          case "new-thread":
-            startThreadInProjectFolder(group);
-            return;
-          case "copy-path":
-            copyPathToClipboard(group.workspaceRoot, { path: group.workspaceRoot });
-            return;
-          case "pin":
-          case "unpin":
-            setProjectGroupPinned(group, clicked.value === "pin");
-            return;
-          case "delete-project": {
-            const members = group.memberProjects;
-            if (checkProjectAccess(members, gt("Failed to delete project"))) return;
-            const { projectThreads, confirmationMessage } = planProjectRemoval(
-              {
-                members,
-                groupMemberCount: members.length,
-                hasOtherMembers: false,
-                displayName: group.displayName,
-                threads,
-                unloadedThreadCount: readUnloadedThreadCount(members, threads),
-              },
-              m,
-            );
-            const confirmed = await settlePromise(() =>
-              api.dialogs.confirm(confirmationMessage, { variant: "destructive" }),
-            );
-            if (confirmed._tag === "Failure" || !confirmed.value) return;
-            if (checkProjectAccess(members, gt("Failed to delete project"))) return;
-            const draftStore = useComposerDraftStore.getState();
-            for (const member of members) {
-              if (checkProjectAccess([member], gt("Failed to delete project"))) return;
-              const memberThreads = projectThreads.filter(
-                (thread) =>
-                  thread.environmentId === member.environmentId && thread.projectId === member.id,
-              );
-              const result = mapAtomCommandResult(
-                await deleteProject({
-                  environmentId: member.environmentId,
-                  input: { projectId: member.id, force: true },
-                }),
-                () => undefined,
-              );
-              if (result._tag === "Failure") {
-                reportProjectFailure(
-                  gt('Failed to delete "{title}"', { title: member.title }),
-                  result,
-                );
-                return;
-              }
-              const projectRef = scopeProjectRef(member.environmentId, member.id);
-              await waitForProjectRemoval(projectRef);
-              releaseProjectDraftUploads(
-                projectRef,
-                memberThreads.map((thread) => scopeThreadRef(thread.environmentId, thread.id)),
-              );
-              const projectDraftThread = draftStore.getDraftThreadByProjectRef(projectRef);
-              if (projectDraftThread) {
-                draftStore.clearDraftThread(projectDraftThread.draftId);
-              }
-              draftStore.clearProjectDraftThreadId(projectRef);
-            }
-            return;
-          }
-        }
-      })();
+      openProjectContextMenu({
+        group,
+        position,
+        source,
+        onNewThread: () => startThreadInProjectFolder(group),
+        onOpenSettings: () => openProjectSettings(group),
+      });
     },
   );
 
@@ -1361,10 +1258,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
         ? // An archived project keeps a folder for its active threads, below the rest.
           [...scopeGroups, ...projectGroups.filter((project) => project.archived)]
         : scopedProjectGroups,
-    keepEmptyFolders: (group) =>
-      scopedProjectGroups.length > 0 ||
-      (group.pinned && !group.archived) ||
-      (mode === "chat" && !group.archived && group.kind === "chat"),
+    keepEmptyFolders: (group) => scopedProjectGroups.length > 0 || !group.archived,
   });
 
   const orderedThreadKeysRef = useRef(orderedThreadKeys);

@@ -11,13 +11,15 @@ import { useRef, useState } from "react";
 import { useChatSideMode } from "~/chat-side/mode/useChatSideMode";
 import { NewNotebookDialog } from "~/chat-side/notebooks/NewNotebookDialog";
 import { useCreateNotebook } from "~/chat-side/notebooks/useCreateNotebook";
-import { openCommandPalette } from "~/commandPaletteBus";
+import { contextMenuSourceOf } from "~/contextMenuSource";
 import { shortcutLabelForCommand } from "~/keybindings";
 import { primaryServerKeybindingsAtom } from "~/state/server";
+import { useAddProjectFolder } from "~/hooks/useAddProjectFolder";
 import { useNewThreadHandler } from "~/hooks/useHandleNewThread";
 import { useOrderWhileOpen } from "~/hooks/useOrderWhileOpen";
-import { moveDraftToProject } from "~/lib/moveDraftToProject";
+import { useProjectContextMenu } from "~/hooks/useProjectContextMenu";
 import { useProjectPin } from "~/hooks/useProjectGroupUpdate";
+import { moveDraftToProject } from "~/lib/moveDraftToProject";
 import { useScratchProject } from "~/hooks/useScratchProject";
 import { isTriagePrompt } from "@deckcode/shared/triagePrompt";
 import { pickableProjectGroups } from "@deckcode/client-runtime/state/project-grouping";
@@ -81,7 +83,11 @@ export function DraftHeroHeadline({
   const isTriageDraftPrompt = useComposerDraftStore((store) =>
     draftId ? isTriagePrompt(store.getComposerDraft(draftId)?.prompt ?? "") : false,
   );
-  const openAddProject = () => openCommandPalette({ open: "add-project", draftId });
+  const { pickAndAddProjectFolder } = useAddProjectFolder();
+  const openProjectContextMenu = useProjectContextMenu();
+  const openAddProject = () => {
+    void pickAndAddProjectFolder({ draftId });
+  };
   const { scratchEnvironmentId, scratchWorkspaceRootFor, openScratchProject } = useScratchProject();
   const openProjectDraft = useNewThreadHandler();
   const keybindings = useAtomValue(primaryServerKeybindingsAtom);
@@ -296,7 +302,33 @@ export function DraftHeroHeadline({
           {(item: PickerItem) => {
             const entry = projectEntryByKey.get(item.value);
             return (
-              <ComboboxItem key={item.value} hideIndicator value={item}>
+              <ComboboxItem
+                key={item.value}
+                hideIndicator
+                value={item}
+                onContextMenu={
+                  entry
+                    ? (event) => {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        openProjectContextMenu({
+                          group: entry.group,
+                          position: { x: event.clientX, y: event.clientY },
+                          source: contextMenuSourceOf(event),
+                          onNewThread: () => {
+                            setPickerOpen(false);
+                            void openProjectDraft(
+                              scopeProjectRef(
+                                entry.targetProject.environmentId,
+                                entry.targetProject.id,
+                              ),
+                            );
+                          },
+                        });
+                      }
+                    : undefined
+                }
+              >
                 {item.value === ADD_PROJECT_VALUE ? (
                   <FolderPlusIcon className="size-4 shrink-0" />
                 ) : item.value === NO_NOTEBOOK_VALUE ? (
