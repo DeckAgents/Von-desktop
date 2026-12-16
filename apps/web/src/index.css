@@ -1601,10 +1601,6 @@ html[data-theme-id] [data-app-sidebar] {
   );
 }
 
-html:not(.dark) {
-  --message-surface: #ffffff;
-}
-
 [data-slot="sidebar"] {
   --sidebar-foreground: #000000;
   --sidebar-muted-foreground: #000000;

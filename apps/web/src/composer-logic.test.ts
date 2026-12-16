@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { detectComposerTrigger } from "./composer-logic";
+import { detectComposerTrigger, hasPlanSlashCommand } from "./composer-logic";
 
 describe("detectComposerTrigger", () => {
   it("detects slash-command triggers for / and /skill queries", () => {
@@ -37,5 +37,20 @@ describe("detectComposerTrigger", () => {
       rangeStart: 0,
       rangeEnd: 4,
     });
+  });
+});
+
+describe("hasPlanSlashCommand", () => {
+  it("matches /plan at the start or after whitespace", () => {
+    expect(hasPlanSlashCommand("/plan")).toBe(true);
+    expect(hasPlanSlashCommand("/plan refactor auth")).toBe(true);
+    expect(hasPlanSlashCommand("please /plan this first")).toBe(true);
+    expect(hasPlanSlashCommand("/PLAN\nadd tests")).toBe(true);
+  });
+
+  it("does not match partial words or paths containing plan", () => {
+    expect(hasPlanSlashCommand("make a plan")).toBe(false);
+    expect(hasPlanSlashCommand("/planner")).toBe(false);
+    expect(hasPlanSlashCommand("src/plan/index.ts")).toBe(false);
   });
 });

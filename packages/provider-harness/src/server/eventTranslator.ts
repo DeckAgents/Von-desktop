@@ -76,8 +76,10 @@ interface ActiveMessageState {
   readonly messageId: MessageId;
   readonly itemId: TurnItemId;
   readonly ordinal: PositiveIntValue;
+  readonly key: string;
   readonly createdAt: DateTime.Utc;
   text: string;
+  ended: boolean;
 }
 
 interface ActiveReasoningState {
@@ -244,6 +246,68 @@ export class HarnessEventTranslator {
     };
   }
 
+  private emitAssistantMessage(
+    turn: ActiveTurnState,
+    state: ActiveMessageState,
+    now: DateTime.Utc,
+    status: "running" | "completed" | "interrupted" | "failed",
+    emitted: Array<ProviderAdapterV2Event>,
+  ): void {
+    const streaming = status === "running";
+    const completedAt = streaming ? null : now;
+    emitted.push({
+      type: "message.updated",
+      driver: turn.driver,
+      message: {
+        id: state.messageId,
+        threadId: turn.threadId,
+        runId: turn.runId,
+        nodeId: turn.nodeId,
+        role: "assistant",
+        text: state.text,
+        attachments: [],
+        streaming,
+        createdBy: "agent",
+        creationSource: "provider",
+        createdAt: state.createdAt,
+        updatedAt: now,
+      },
+    });
+    emitted.push({
+      type: "turn_item.updated",
+      driver: turn.driver,
+      turnItem: {
+        ...this.buildBaseItem(turn, {
+          id: state.itemId,
+          ordinal: state.ordinal,
+          status,
+          title: null,
+          startedAt: state.createdAt,
+          completedAt,
+          updatedAt: now,
+          nativeItemId: `msg:${state.key}`,
+        }),
+        type: "assistant_message",
+        messageId: state.messageId,
+        text: state.text,
+        streaming,
+      },
+    });
+  }
+
+  private finalizeOpenMessages(
+    turn: ActiveTurnState,
+    now: DateTime.Utc,
+    status: "completed" | "interrupted" | "failed",
+    emitted: Array<ProviderAdapterV2Event>,
+  ): void {
+    for (const state of turn.messages.values()) {
+      if (state.ended) continue;
+      state.ended = true;
+      this.emitAssistantMessage(turn, state, now, status, emitted);
+    }
+  }
+
   private buildBaseItem(
     turn: ActiveTurnState,
     input: {
@@ -319,28 +383,13 @@ export class HarnessEventTranslator {
             messageId,
             itemId,
             ordinal,
+            key,
             createdAt: now,
             text: "",
+            ended: false,
           };
           turn.messages.set(key, state);
-          emitted.push({
-            type: "message.updated",
-            driver: turn.driver,
-            message: {
-              id: messageId,
-              threadId: turn.threadId,
-              runId: turn.runId,
-              nodeId: turn.nodeId,
-              role: "assistant",
-              text: "",
-              attachments: [],
-              streaming: true,
-              createdBy: "agent",
-              creationSource: "provider",
-              createdAt: now,
-              updatedAt: now,
-            },
-          });
+          this.emitAssistantMessage(turn, state, now, "running", emitted);
         }
         break;
       }
@@ -362,30 +411,15 @@ export class HarnessEventTranslator {
             messageId,
             itemId,
             ordinal: this.nextOrdinal(turn),
+            key,
             createdAt: now,
             text: "",
+            ended: false,
           };
           turn.messages.set(key, state);
         }
         state.text += payload.delta;
-        emitted.push({
-          type: "message.updated",
-          driver: turn.driver,
-          message: {
-            id: state.messageId,
-            threadId: turn.threadId,
-            runId: turn.runId,
-            nodeId: turn.nodeId,
-            role: "assistant",
-            text: state.text,
-            attachments: [],
-            streaming: true,
-            createdBy: "agent",
-            creationSource: "provider",
-            createdAt: state.createdAt,
-            updatedAt: now,
-          },
-        });
+        this.emitAssistantMessage(turn, state, now, "running", emitted);
         break;
       }
 
@@ -406,31 +440,17 @@ export class HarnessEventTranslator {
             messageId,
             itemId,
             ordinal: this.nextOrdinal(turn),
+            key,
             createdAt: now,
             text: payload.text,
+            ended: true,
           };
           turn.messages.set(key, state);
         } else {
           state.text = payload.text;
+          state.ended = true;
         }
-        emitted.push({
-          type: "message.updated",
-          driver: turn.driver,
-          message: {
-            id: state.messageId,
-            threadId: turn.threadId,
-            runId: turn.runId,
-            nodeId: turn.nodeId,
-            role: "assistant",
-            text: state.text,
-            attachments: [],
-            streaming: false,
-            createdBy: "agent",
-            creationSource: "provider",
-            createdAt: state.createdAt,
-            updatedAt: now,
-          },
-        });
+        this.emitAssistantMessage(turn, state, now, "completed", emitted);
         break;
       }
 
@@ -1231,6 +1251,7 @@ export class HarnessEventTranslator {
       case "session.execution.succeeded": {
         turn.settled = true;
         this.settledTurnCallback?.(sessionID);
+        this.finalizeOpenMessages(turn, now, "completed", emitted);
         for (const req of turn.requestsByNativeId.values()) {
           this.pendingRequests.delete(req.requestId);
         }
@@ -1274,6 +1295,7 @@ export class HarnessEventTranslator {
         const payload = (event as SessionEvent.Execution.Interrupted).data;
         turn.settled = true;
         this.settledTurnCallback?.(sessionID);
+        this.finalizeOpenMessages(turn, now, "interrupted", emitted);
         for (const req of turn.requestsByNativeId.values()) {
           this.pendingRequests.delete(req.requestId);
         }
@@ -1316,6 +1338,7 @@ export class HarnessEventTranslator {
         const payload = (event as SessionEvent.Execution.Failed).data;
         turn.settled = true;
         this.settledTurnCallback?.(sessionID);
+        this.finalizeOpenMessages(turn, now, "failed", emitted);
         for (const req of turn.requestsByNativeId.values()) {
           this.pendingRequests.delete(req.requestId);
         }

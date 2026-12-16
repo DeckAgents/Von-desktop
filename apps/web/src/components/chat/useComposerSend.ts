@@ -66,6 +66,7 @@ import {
 import {
   type ComposerSubmissionIntent,
   collapseExpandedComposerCursor,
+  hasPlanSlashCommand,
 } from "../../composer-logic";
 import { type ChatMessage, DEFAULT_INTERACTION_MODE } from "../../types";
 import { recordPromptSent } from "../GitHubStarPrompt";
@@ -1521,6 +1522,10 @@ export function useComposerSend(input: ComposerSendInput) {
       ctxSelectedModelSelection.options,
     );
     // A notebook creates a local conversation with no checkout and the project default model.
+    const turnInteractionMode: ProviderInteractionMode = hasPlanSlashCommand(outgoingMessageText)
+      ? "plan"
+      : DEFAULT_INTERACTION_MODE;
+
     const notebookThreadCreation =
       isLocalDraftThread &&
       activeProject !== null &&
@@ -1533,7 +1538,7 @@ export function useComposerSend(input: ComposerSendInput) {
             projectDefaultModelSelection: activeProjectDefaultModelSelection,
             fallbackModelSelection: threadCreateModelSelection,
             runtimeMode,
-            interactionMode: DEFAULT_INTERACTION_MODE,
+            interactionMode: turnInteractionMode,
           })
         : null;
     const threadCreatePayload = notebookThreadCreation ?? {
@@ -1552,7 +1557,7 @@ export function useComposerSend(input: ComposerSendInput) {
           ? { branch: localCheckoutBranchMismatch.currentBranch }
           : {}),
         runtimeMode,
-        interactionMode: DEFAULT_INTERACTION_MODE,
+        interactionMode: turnInteractionMode,
       });
       if (settingsResult._tag === "Failure") {
         failure = settingsResult;
@@ -1606,7 +1611,7 @@ export function useComposerSend(input: ComposerSendInput) {
                       title,
                       modelSelection: threadCreatePayload.modelSelection,
                       runtimeMode: isChatWorkspaceMode ? "full-access" : runtimeMode,
-                      interactionMode: DEFAULT_INTERACTION_MODE,
+                      interactionMode: turnInteractionMode,
                       ...(isChatWorkspaceMode ? { workspaceMode: "chat" as const } : {}),
                       branch: threadCreatePayload.branch,
                       worktreePath: threadCreatePayload.worktreePath,
@@ -1657,7 +1662,7 @@ export function useComposerSend(input: ComposerSendInput) {
           modelSelection: ctxSelectedModelSelection,
           titleSeed: title,
           runtimeMode,
-          interactionMode: DEFAULT_INTERACTION_MODE,
+          interactionMode: turnInteractionMode,
           dispatchMode: turnDispatchMode,
           ...(freshArm === undefined ? {} : { freshContext: true }),
           ...(bootstrap ? { bootstrap } : {}),

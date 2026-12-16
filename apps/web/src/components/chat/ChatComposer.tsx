@@ -1324,6 +1324,10 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
 
   const composerDirectiveSlashCommands = [
     {
+      name: "plan",
+      description: gt("Plan changes before building"),
+    },
+    {
       name: "research",
       description: gt("Research deeply before answering"),
     },
@@ -2235,6 +2239,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
         return;
       }
       if (
+        item.command === "plan" ||
         item.command === "research" ||
         item.command === "computer-use" ||
         item.command === "browser-use"

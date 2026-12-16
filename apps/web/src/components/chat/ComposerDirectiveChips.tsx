@@ -2,6 +2,7 @@ import { useGT } from "gt-react";
 import {
   CpuIcon,
   GlobeIcon,
+  ListTodoIcon,
   MessageSquareIcon,
   Minimize2Icon,
   PlugIcon,
@@ -76,6 +77,8 @@ export function SlashCommandIcon(props: { name: string; className?: string }) {
       return <MessageSquareIcon aria-hidden="true" className={props.className} />;
     case "compact":
       return <Minimize2Icon aria-hidden="true" className={props.className} />;
+    case "plan":
+      return <ListTodoIcon aria-hidden="true" className={props.className} />;
     case "research":
       return <GlobeIcon aria-hidden="true" className={props.className} />;
     default:

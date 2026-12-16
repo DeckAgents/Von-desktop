@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#f5f2ec" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Ride</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #0b0f14;
+        --paper: #f5f2ec;
+        --surface: #ffffff;
+        --muted: #5a6270;
+        --border: #d9d4ca;
+        --teal: #0e7c7b;
+        --teal-dark: #0a5e5d;
+        --sand: #e9e2d3;
+        --shadow: 0 4px 16px rgba(11, 15, 20, 0.1);
+        --safe-top: env(safe-area-inset-top, 0px);
+        --safe-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        font-family: "Inter", system-ui, sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+        overflow: hidden;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Space Grotesk", sans-serif;
+        letter-spacing: -0.02em;
+      }
+      button {
+        font-family: inherit;
+      }
+
+      .app {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        height: 100dvh;
+        position: relative;
+      }
+
+      /* Top bar */
+      .topbar {
+        padding: calc(12px + var(--safe-top)) 16px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--paper);
+        z-index: 20;
+      }
+      .logo {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+      }
+      .logo span {
+        color: var(--teal);
+      }
+      .avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--sand);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      /* Map */
+      .map {
+        flex: 1;
+        position: relative;
+        background: linear-gradient(160deg, #e7efe9 0%, #d4e2da 100%);
+        overflow: hidden;
+      }
+      .map-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(11, 15, 20, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(11, 15, 20, 0.05) 1px, transparent 1px);
+        background-size: 32px 32px;
+      }
+      .map-pin {
+        position: absolute;
+        top: 40%;
+        left: 50%;
+        transform: translate(-50%, -100%);
+      }
+      .map-pin .label {
+        position: absolute;
+        top: -32px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--surface);
+        padding: 5px 10px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+      }
+      .map-pin .dot {
+        width: 14px;
+        height: 14px;
+        background: var(--teal);
+        border-radius: 50%;
+        border: 3px solid #fff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      }
+      .map-loc {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        right: 16px;
+        background: var(--surface);
+        padding: 10px 14px;
+        border-radius: 10px;
+        font-size: 13px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .map-actions {
+        position: absolute;
+        right: 16px;
+        bottom: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .map-btn {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+      }
+
+      /* Bottom sheet */
+      .sheet {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-radius: 20px 20px 0 0;
+        box-shadow: 0 -8px 32px rgba(11, 15, 20, 0.12);
+        padding: 12px 16px calc(16px + var(--safe-bottom));
+        z-index: 30;
+        max-height: 78vh;
+        overflow-y: auto;
+      }
+      .handle {
+        width: 40px;
+        height: 4px;
+        background: var(--border);
+        border-radius: 2px;
+        margin: 0 auto 14px;
+      }
+      .sheet h2 {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+
+      .field {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 16px;
+        background: var(--paper);
+        border-radius: 10px;
+        margin-bottom: 10px;
+        border: 1px solid var(--border);
+      }
+      .field .icon {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+      .field .icon.pickup {
+        background: var(--teal);
+      }
+      .field .icon.dropoff {
+        background: var(--surface);
+        border: 2px solid var(--ink);
+      }
+      .field input {
+        flex: 1;
+        border: none;
+        background: transparent;
+        font-size: 15px;
+        outline: none;
+        color: var(--ink);
+      }
+
+      .vehicles {
+        margin: 16px 0 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .vehicle {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        cursor: pointer;
+        background: var(--surface);
+      }
+      .vehicle.selected {
+        border-color: var(--teal);
+        background: #f0f7f7;
+      }
+      .vehicle .emoji {
+        font-size: 22px;
+      }
+      .vehicle .info {
+        flex: 1;
+      }
+      .vehicle .name {
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .vehicle .meta {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .vehicle .price {
+        font-weight: 700;
+        font-size: 15px;
+      }
+
+      .estimate {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 0 6px;
+        border-top: 1px solid var(--border);
+        margin-top: 8px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .estimate strong {
+        color: var(--ink);
+        font-size: 20px;
+        font-family: "Space Grotesk", sans-serif;
+      }
+      .request-btn {
+        width: 100%;
+        padding: 16px;
+        font-size: 16px;
+        margin-top: 12px;
+        border-radius: 10px;
+        border: none;
+        background: var(--teal);
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .request-btn:active {
+        background: var(--teal-dark);
+        transform: scale(0.99);
+      }
+
+      /* Bottom nav */
+      .bottomnav {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-around;
+        padding: 8px 0 calc(8px + var(--safe-bottom));
+        z-index: 40;
+      }
+      .navitem {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        font-size: 11px;
+        color: var(--muted);
+        padding: 4px 12px;
+      }
+      .navitem.active {
+        color: var(--teal);
+      }
+      .navitem .ic {
+        font-size: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <div class="topbar">
+        <div class="logo">Ride<span>.</span></div>
+        <div class="avatar">A</div>
+      </div>
+
+      <div class="map">
+        <div class="map-grid"></div>
+        <div class="map-pin">
+          <div class="label">Market St & 4th</div>
+          <div class="dot"></div>
+        </div>
+        <div class="map-loc">
+          <span
+            style="
+              width: 8px;
+              height: 8px;
+              border-radius: 50%;
+              background: var(--teal);
+              display: inline-block;
+            "
+          ></span>
+          Your location · San Francisco
+        </div>
+        <div class="map-actions">
+          <button class="map-btn" aria-label="Recenter">◎</button>
+          <button class="map-btn" aria-label="Layers">☰</button>
+        </div>
+      </div>
+
+      <div class="sheet">
+        <div class="handle"></div>
+        <h2>Request a ride</h2>
+        <div class="field">
+          <span class="icon pickup"></span>
+          <input type="text" value="Market St & 4th St" readonly />
+        </div>
+        <div class="field">
+          <span class="icon dropoff"></span>
+          <input type="text" placeholder="Where to?" />
+        </div>
+
+        <div class="vehicles" id="vehicles">
+          <div class="vehicle selected" data-price="18.40">
+            <span class="emoji">🚗</span>
+            <div class="info">
+              <div class="name">Ride</div>
+              <div class="meta">4 seats · 3 min</div>
+            </div>
+            <div class="price">$18.40</div>
+          </div>
+          <div class="vehicle" data-price="24.10">
+            <span class="emoji">🚙</span>
+            <div class="info">
+              <div class="name">Comfort</div>
+              <div class="meta">4 seats · 5 min</div>
+            </div>
+            <div class="price">$24.10</div>
+          </div>
+          <div class="vehicle" data-price="29.80">
+            <span class="emoji">🚐</span>
+            <div class="info">
+              <div class="name">XL</div>
+              <div class="meta">6 seats · 7 min</div>
+            </div>
+            <div class="price">$29.80</div>
+          </div>
+          <div class="vehicle" data-price="41.20">
+            <span class="emoji">🖤</span>
+            <div class="info">
+              <div class="name">Black</div>
+              <div class="meta">Premium · 4 min</div>
+            </div>
+            <div class="price">$41.20</div>
+          </div>
+        </div>
+
+        <div class="estimate">
+          <span>Estimated fare</span>
+          <strong id="fare">$18.40</strong>
+        </div>
+        <button class="request-btn" id="requestBtn">Request Ride</button>
+      </div>
+
+      <nav class="bottomnav" aria-label="Bottom navigation">
+        <div class="navitem active"><span class="ic">🏠</span>Home</div>
+        <div class="navitem"><span class="ic">🕐</span>Activity</div>
+        <div class="navitem"><span class="ic">💳</span>Payment</div>
+        <div class="navitem"><span class="ic">👤</span>Account</div>
+      </nav>
+    </div>
+
+    <script>
+      const vehicles = document.querySelectorAll(".vehicle");
+      const fareEl = document.getElementById("fare");
+      const btn = document.getElementById("requestBtn");
+      vehicles.forEach((v) => {
+        v.addEventListener("click", () => {
+          vehicles.forEach((x) => x.classList.remove("selected"));
+          v.classList.add("selected");
+          fareEl.textContent = "$" + v.dataset.price;
+          btn.textContent = "Request " + v.querySelector(".name").textContent;
+        });
+      });
+    </script>
+  </body>
+</html>

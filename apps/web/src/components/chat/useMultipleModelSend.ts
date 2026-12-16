@@ -12,7 +12,7 @@ import { settlePromise, squashAtomCommandFailure } from "@deckcode/client-runtim
 import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
 import { useNavigate } from "@tanstack/react-router";
 import { newMessageId } from "~/lib/utils";
-import { collapseExpandedComposerCursor } from "../../composer-logic";
+import { collapseExpandedComposerCursor, hasPlanSlashCommand } from "../../composer-logic";
 import {
   type ComposerThreadTarget,
   composerDraftHasUserContent,
@@ -185,14 +185,18 @@ export function useMultipleModelSend(input: MultipleModelSendInput) {
                   modelSelection: target.selection,
                   titleSeed: title,
                   runtimeMode,
-                  interactionMode: DEFAULT_INTERACTION_MODE,
+                  interactionMode: hasPlanSlashCommand(target.text)
+                    ? "plan"
+                    : DEFAULT_INTERACTION_MODE,
                   bootstrap: {
                     createThread: {
                       projectId: project.id,
                       title,
                       modelSelection: target.selection,
                       runtimeMode,
-                      interactionMode: DEFAULT_INTERACTION_MODE,
+                      interactionMode: hasPlanSlashCommand(target.text)
+                        ? "plan"
+                        : DEFAULT_INTERACTION_MODE,
                       branch,
                       worktreePath: null,
                       createdAt: createdAt,

@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ride — Uber Clone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #0b0f14;
+        --paper: #f5f2ec;
+        --surface: #ffffff;
+        --muted: #5a6270;
+        --border: #d9d4ca;
+        --teal: #0e7c7b;
+        --teal-dark: #0a5e5d;
+        --sand: #e9e2d3;
+        --shadow: 0 8px 32px rgba(11, 15, 20, 0.08);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Inter", system-ui, sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+        line-height: 1.5;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Space Grotesk", sans-serif;
+        letter-spacing: -0.02em;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .container {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .skip {
+        position: absolute;
+        left: -9999px;
+      }
+      .skip:focus {
+        left: 16px;
+        top: 16px;
+        z-index: 100;
+        background: var(--ink);
+        color: #fff;
+        padding: 8px 12px;
+        border-radius: 6px;
+      }
+
+      /* Header */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: var(--paper);
+        border-bottom: 1px solid var(--border);
+      }
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 68px;
+      }
+      .logo {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 22px;
+        font-weight: 700;
+      }
+      .logo span {
+        color: var(--teal);
+      }
+      .nav {
+        display: flex;
+        gap: 28px;
+      }
+      .nav a {
+        font-size: 14px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .nav a:hover {
+        color: var(--ink);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 18px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        transition:
+          background 0.15s,
+          transform 0.15s;
+      }
+      .btn:focus-visible {
+        outline: 2px solid var(--teal);
+        outline-offset: 2px;
+      }
+      .btn-primary {
+        background: var(--ink);
+        color: #fff;
+      }
+      .btn-primary:hover {
+        background: #1a2028;
+      }
+      .btn-teal {
+        background: var(--teal);
+        color: #fff;
+      }
+      .btn-teal:hover {
+        background: var(--teal-dark);
+      }
+      .btn-ghost {
+        background: transparent;
+        color: var(--ink);
+      }
+      .btn-ghost:hover {
+        background: var(--sand);
+      }
+
+      /* Hero */
+      .hero {
+        padding: 48px 0 72px;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: 48px;
+        align-items: start;
+      }
+      @media (max-width: 900px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Map */
+      .map {
+        position: relative;
+        height: 540px;
+        border-radius: 12px;
+        overflow: hidden;
+        background: linear-gradient(160deg, #e7efe9 0%, #d4e2da 100%);
+        border: 1px solid var(--border);
+      }
+      .map-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(11, 15, 20, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(11, 15, 20, 0.05) 1px, transparent 1px);
+        background-size: 36px 36px;
+      }
+      .map-pin {
+        position: absolute;
+        top: 42%;
+        left: 52%;
+        transform: translate(-50%, -100%);
+      }
+      .map-pin .label {
+        position: absolute;
+        top: -34px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--surface);
+        padding: 5px 11px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+      }
+      .map-pin .dot {
+        width: 14px;
+        height: 14px;
+        background: var(--teal);
+        border-radius: 50%;
+        border: 3px solid #fff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      }
+      .map-loc {
+        position: absolute;
+        bottom: 18px;
+        left: 18px;
+        background: var(--surface);
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* Ride card */
+      .ride-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 28px;
+        box-shadow: var(--shadow);
+      }
+      .ride-card h2 {
+        font-size: 30px;
+        font-weight: 700;
+        margin-bottom: 22px;
+      }
+      .field {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 16px;
+        background: var(--paper);
+        border-radius: 8px;
+        margin-bottom: 10px;
+        border: 1px solid var(--border);
+      }
+      .field .icon {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+      .field .icon.pickup {
+        background: var(--teal);
+      }
+      .field .icon.dropoff {
+        background: var(--surface);
+        border: 2px solid var(--ink);
+      }
+      .field input {
+        flex: 1;
+        border: none;
+        background: transparent;
+        font-size: 15px;
+        outline: none;
+        color: var(--ink);
+      }
+      .field .add {
+        color: var(--muted);
+        font-size: 20px;
+        cursor: pointer;
+        line-height: 1;
+      }
+
+      .vehicles {
+        margin: 20px 0 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .vehicle {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        cursor: pointer;
+        transition:
+          border-color 0.15s,
+          background 0.15s;
+        background: var(--surface);
+      }
+      .vehicle:hover {
+        border-color: var(--muted);
+      }
+      .vehicle.selected {
+        border-color: var(--teal);
+        background: #f0f7f7;
+      }
+      .vehicle .emoji {
+        font-size: 24px;
+      }
+      .vehicle .info {
+        flex: 1;
+      }
+      .vehicle .name {
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .vehicle .meta {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .vehicle .price {
+        font-weight: 700;
+        font-size: 15px;
+      }
+
+      .estimate {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 0 4px;
+        border-top: 1px solid var(--border);
+        margin-top: 10px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .estimate strong {
+        color: var(--ink);
+        font-size: 20px;
+        font-family: "Space Grotesk", sans-serif;
+      }
+      .request-btn {
+        width: 100%;
+        padding: 16px;
+        font-size: 16px;
+        margin-top: 14px;
+        border-radius: 8px;
+      }
+
+      /* Sections */
+      section {
+        padding: 72px 0;
+      }
+      .section-title {
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 28px;
+      }
+      .trips {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 16px;
+      }
+      .trip {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 20px;
+      }
+      .trip .route {
+        font-weight: 600;
+        font-size: 15px;
+        margin-bottom: 4px;
+      }
+      .trip .when {
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 12px;
+      }
+      .trip .cost {
+        font-weight: 700;
+        font-family: "Space Grotesk", sans-serif;
+      }
+
+      .payments {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .pay {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 16px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 14px;
+        background: var(--surface);
+      }
+
+      /* Reveal animation */
+      .reveal {
+        opacity: 0;
+        transform: translateY(12px);
+        transition:
+          opacity 0.5s ease,
+          transform 0.5s ease;
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+      }
+
+      footer {
+        background: var(--ink);
+        color: #e8e6e1;
+        padding: 56px 0 24px;
+        margin-top: 40px;
+      }
+      footer .grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 28px;
+      }
+      @media (max-width: 700px) {
+        footer .grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      footer h4 {
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 14px;
+        text-transform: none;
+        color: #fff;
+      }
+      footer ul {
+        list-style: none;
+      }
+      footer li {
+        margin-bottom: 8px;
+        font-size: 13px;
+        color: #a9a6a0;
+      }
+      footer .copy {
+        margin-top: 36px;
+        padding-top: 18px;
+        border-top: 1px solid #2a2f36;
+        font-size: 12px;
+        color: #8a8782;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="container header-inner">
+        <div class="logo">Ride<span>.</span></div>
+        <nav class="nav" aria-label="Primary">
+          <a href="#">Ride</a>
+          <a href="#">Drive</a>
+          <a href="#">Business</a>
+          <a href="#">Eats</a>
+        </nav>
+        <div style="display: flex; gap: 8px">
+          <button class="btn btn-ghost">Log in</button>
+          <button class="btn btn-primary">Sign up</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="container hero">
+      <div class="hero-grid">
+        <div class="map reveal">
+          <div class="map-grid"></div>
+          <div class="map-pin">
+            <div class="label">Pickup: Market St</div>
+            <div class="dot"></div>
+          </div>
+          <div class="map-loc">
+            <span
+              style="
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: var(--teal);
+                display: inline-block;
+              "
+            ></span>
+            Your location · San Francisco, CA
+          </div>
+        </div>
+
+        <div class="ride-card reveal">
+          <h2>Request a ride</h2>
+          <div class="field">
+            <span class="icon pickup" aria-hidden="true"></span>
+            <input type="text" value="Market St & 4th St" aria-label="Pickup location" readonly />
+            <button class="add" aria-label="Add stop">+</button>
+          </div>
+          <div class="field">
+            <span class="icon dropoff" aria-hidden="true"></span>
+            <input type="text" placeholder="Where to?" aria-label="Dropoff location" />
+            <button class="add" aria-label="Add stop">+</button>
+          </div>
+
+          <div class="vehicles" id="vehicles" role="radiogroup" aria-label="Vehicle options">
+            <div
+              class="vehicle selected"
+              data-price="18.40"
+              role="radio"
+              aria-checked="true"
+              tabindex="0"
+            >
+              <span class="emoji" aria-hidden="true">🚗</span>
+              <div class="info">
+                <div class="name">Ride</div>
+                <div class="meta">4 seats · 3 min away</div>
+              </div>
+              <div class="price">$18.40</div>
+            </div>
+            <div class="vehicle" data-price="24.10" role="radio" aria-checked="false" tabindex="-1">
+              <span class="emoji" aria-hidden="true">🚙</span>
+              <div class="info">
+                <div class="name">Comfort</div>
+                <div class="meta">4 seats · newer cars · 5 min</div>
+              </div>
+              <div class="price">$24.10</div>
+            </div>
+            <div class="vehicle" data-price="29.80" role="radio" aria-checked="false" tabindex="-1">
+              <span class="emoji" aria-hidden="true">🚐</span>
+              <div class="info">
+                <div class="name">XL</div>
+                <div class="meta">6 seats · 7 min away</div>
+              </div>
+              <div class="price">$29.80</div>
+            </div>
+            <div class="vehicle" data-price="41.20" role="radio" aria-checked="false" tabindex="-1">
+              <span class="emoji" aria-hidden="true">🖤</span>
+              <div class="info">
+                <div class="name">Black</div>
+                <div class="meta">Premium · 4 min away</div>
+              </div>
+              <div class="price">$41.20</div>
+            </div>
+          </div>
+
+          <div class="estimate">
+            <span>Estimated fare</span>
+            <strong id="fare">$18.40</strong>
+          </div>
+          <button class="btn btn-teal request-btn" id="requestBtn">Request Ride</button>
+        </div>
+      </div>
+    </main>
+
+    <section>
+      <div class="container">
+        <h3 class="section-title reveal">Your recent trips</h3>
+        <div class="trips">
+          <div class="trip reveal">
+            <div class="route">Home → Office</div>
+            <div class="when">Today, 9:12 AM · Ride</div>
+            <div class="cost">$14.20</div>
+          </div>
+          <div class="trip reveal">
+            <div class="route">Airport → Hotel</div>
+            <div class="when">Yesterday · Comfort</div>
+            <div class="cost">$38.50</div>
+          </div>
+          <div class="trip reveal">
+            <div class="route">Gym → Home</div>
+            <div class="when">Mon · Ride</div>
+            <div class="cost">$9.80</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="background: var(--surface)">
+      <div class="container">
+        <h3 class="section-title reveal">Payment methods</h3>
+        <div class="payments">
+          <div class="pay">Card ending 4242</div>
+          <div class="pay">Apple Pay</div>
+          <button class="pay" style="cursor: pointer; background: transparent">
+            + Add payment method
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="grid">
+          <div>
+            <h4>Company</h4>
+            <ul>
+              <li>About us</li>
+              <li>Our offerings</li>
+              <li>Newsroom</li>
+              <li>Investors</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Products</h4>
+            <ul>
+              <li>Ride</li>
+              <li>Drive</li>
+              <li>Eats</li>
+              <li>Freight</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Travel</h4>
+            <ul>
+              <li>Reserve</li>
+              <li>Cities</li>
+              <li>Airports</li>
+              <li>Ski</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Social</h4>
+            <ul>
+              <li>Blog</li>
+              <li>Twitter</li>
+              <li>Instagram</li>
+              <li>Facebook</li>
+            </ul>
+          </div>
+        </div>
+        <div class="copy">© 2026 Ride — design demo. Not affiliated with Uber.</div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const vehicles = document.querySelectorAll(".vehicle");
+        const fareEl = document.getElementById("fare");
+        const btn = document.getElementById("requestBtn");
+        vehicles.forEach((v) => {
+          v.addEventListener("click", () => select(v));
+          v.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              select(v);
+            }
+          });
+        });
+        function select(v) {
+          vehicles.forEach((x) => {
+            x.classList.remove("selected");
+            x.setAttribute("aria-checked", "false");
+            x.tabIndex = -1;
+          });
+          v.classList.add("selected");
+          v.setAttribute("aria-checked", "true");
+          v.tabIndex = 0;
+          fareEl.textContent = "$" + v.dataset.price;
+          btn.textContent = "Request " + v.querySelector(".name").textContent;
+        }
+        // reveal on scroll
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("in");
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.15 },
+        );
+        document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+      })();
+    </script>
+  </body>
+</html>

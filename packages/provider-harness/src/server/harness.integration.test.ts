@@ -267,6 +267,20 @@ describe("provider-harness integration", () => {
               e.message.text.includes("Completed write, read, and shell."),
           );
           expect(assistantDone).toBeDefined();
+
+          const assistantItemStreaming = turnItems.find(
+            (e) => e.turnItem.type === "assistant_message" && e.turnItem.streaming,
+          );
+          expect(assistantItemStreaming).toBeDefined();
+
+          const assistantItemDone = turnItems.find(
+            (e) =>
+              e.turnItem.type === "assistant_message" &&
+              !e.turnItem.streaming &&
+              e.turnItem.status === "completed" &&
+              e.turnItem.text.includes("Completed write, read, and shell."),
+          );
+          expect(assistantItemDone).toBeDefined();
         }),
       ),
   );
@@ -296,11 +310,10 @@ describe("provider-harness integration", () => {
           }
           switch (toolStep++) {
             case 0:
-              return llmToolCall("call_nav", "browser_navigate", { url: page });
-            case 1:
-              return llmToolCall("call_click", "browser_click", { x: 100, y: 40 });
-            case 2:
-              return llmToolCall("call_shot", "browser_screenshot", {});
+              return llmToolCall("call_nav", "browser", {
+                url: page,
+                actions: [{ action: "click", x: 100, y: 40 }, { action: "screenshot" }],
+              });
             default:
               return llmText("The Deck browser works.", "msg_browser_done");
           }
@@ -366,15 +379,13 @@ describe("provider-harness integration", () => {
           (event): event is Extract<ProviderAdapterV2Event, { type: "turn_item.updated" }> =>
             event.type === "turn_item.updated",
         );
-        for (const name of ["browser_navigate", "browser_click", "browser_screenshot"]) {
-          const item = items.find(
-            (event) =>
-              event.turnItem.type === "dynamic_tool" &&
-              event.turnItem.toolName === name &&
-              event.turnItem.status === "completed",
-          );
-          expect(item, `${name} should complete`).toBeDefined();
-        }
+        const browserItem = items.find(
+          (event) =>
+            event.turnItem.type === "dynamic_tool" &&
+            event.turnItem.toolName === "browser" &&
+            event.turnItem.status === "completed",
+        );
+        expect(browserItem, "browser should complete").toBeDefined();
       }),
     ),
   );
@@ -834,17 +845,16 @@ describe("provider-harness integration", () => {
             }
             switch (toolStep++) {
               case 0:
-                return llmToolCall("call_nav_1", "browser_navigate", { url });
-              case 1:
-                return llmToolCall("call_snap_1", "browser_snapshot", {});
-              case 2: {
+                return llmToolCall("call_nav_1", "browser", {
+                  url,
+                  actions: [{ action: "snapshot" }],
+                });
+              case 1: {
                 const match = /button "Confirm" \[ref=(e\d+)\]/.exec(JSON.stringify(request));
-                return llmToolCall("call_click_1", "browser_click", {
-                  ref: match?.[1] ?? "e1",
+                return llmToolCall("call_click_1", "browser", {
+                  actions: [{ action: "click", ref: match?.[1] ?? "e1" }, { action: "snapshot" }],
                 });
               }
-              case 3:
-                return llmToolCall("call_snap_2", "browser_snapshot", {});
               default:
                 return llmText("Confirmed via snapshot ref.", "msg_loop_done");
             }
@@ -909,7 +919,7 @@ describe("provider-harness integration", () => {
             (event): event is Extract<ProviderAdapterV2Event, { type: "turn_item.updated" }> =>
               event.type === "turn_item.updated" &&
               event.turnItem.type === "dynamic_tool" &&
-              event.turnItem.toolName === "browser_snapshot" &&
+              event.turnItem.toolName === "browser" &&
               event.turnItem.status === "completed" &&
               JSON.stringify(event.turnItem.output).includes("confirmed"),
           );
@@ -1180,14 +1190,7 @@ describe("provider-harness integration", () => {
           if (terminal.type === "turn.terminal") {
             expect(terminal.status).toBe("completed");
           }
-          expect(observedToolNames).toEqual(
-            expect.arrayContaining([
-              "browser_navigate",
-              "browser_snapshot",
-              "browser_click",
-              "computer",
-            ]),
-          );
+          expect(observedToolNames).toEqual(expect.arrayContaining(["browser", "computer"]));
         }),
       ),
   );

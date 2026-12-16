@@ -265,6 +265,13 @@ export function useComposerMenuItems({
           description: gt("Switch response model for this thread"),
         },
         {
+          id: "slash:plan",
+          type: "slash-command",
+          command: "plan",
+          label: "/plan",
+          description: gt("Plan changes before building"),
+        },
+        {
           id: "slash:research",
           type: "slash-command",
           command: "research",

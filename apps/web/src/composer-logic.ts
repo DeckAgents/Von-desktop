@@ -27,9 +27,16 @@ export type ComposerSlashCommand =
   | "side"
   | "btw"
   | "clear"
+  | "plan"
   | "research"
   | "computer-use"
   | "browser-use";
+
+const PLAN_SLASH_COMMAND_PATTERN = /(?:^|\s)\/plan(?=\s|$)/i;
+
+export function hasPlanSlashCommand(text: string): boolean {
+  return PLAN_SLASH_COMMAND_PATTERN.test(text);
+}
 export type ComposerSubmissionIntent = "foreground" | "background" | "alternate";
 
 export interface ComposerTrigger {
