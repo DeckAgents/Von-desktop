@@ -1,6 +1,6 @@
 {
   "name": "deck",
-  "version": "0.2.29",
+  "version": "0.2.30",
   "description": "Local-first server and multi-provider AI agent orchestration runtime for Deck Code.",
   "keywords": [
     "acp",

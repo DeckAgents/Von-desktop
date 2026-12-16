@@ -1,15 +1,9 @@
 import type {
   ModelSelection,
   ProviderInstanceId,
-  ProviderOptionDescriptor,
   ProviderOptionSelection,
   RuntimeMode,
 } from "@deckcode/contracts";
-import {
-  isReasoningSelect,
-  selectableProviderOptionChoices,
-} from "@deckcode/client-runtime/model-traits";
-import { getProviderOptionDescriptors } from "@deckcode/shared/model";
 import { createModelSelection } from "@deckcode/shared/model";
 import { T, useGT, useMessages } from "gt-react";
 import { ChevronDownIcon } from "lucide-react";
@@ -22,11 +16,6 @@ import { ComposerControl, ComposerControlIcon } from "./ComposerControl";
 import { focusRequestedPermission, useComposerMenuProps } from "./composerEventScope";
 import { ComposerPrimaryActions } from "./ComposerPrimaryActions";
 import { resolveModelPickerSelectedModel } from "./ModelPickerContent";
-import { modelPickerModelKey } from "./modelPickerKeys";
-import { getProviderModelCapabilities } from "../../providerModels";
-import { useComposerDraftStore } from "../../composerDraftStore";
-import type { ProviderInstanceEntry } from "../../providerInstances";
-import type { ModelEsque } from "./providerIconUtils";
 import { ProviderModelPicker } from "./ProviderModelPicker";
 import { useChatSideMode } from "../../chat-side/mode/useChatSideMode";
 import {
@@ -311,53 +300,6 @@ export const ComposerFooterPrimaryActions = memo(function ComposerFooterPrimaryA
   );
 });
 
-const EMPTY_MODEL_TRAITS_BY_KEY: ReadonlyMap<
-  string,
-  ReadonlyArray<ProviderOptionDescriptor>
-> = new Map();
-
-/**
- * Each model's option descriptors, so the picker can show a reasoning flyout before a model is
- * selected. Only the active model has live options; every other model uses its remembered ones.
- */
-function buildModelTraitsByKey(input: {
-  instanceEntries: ReadonlyArray<ProviderInstanceEntry>;
-  modelOptionsByInstance: ReadonlyMap<ProviderInstanceId, ReadonlyArray<ModelEsque>>;
-  selectedModelSelection: ModelSelection;
-}): ReadonlyMap<string, ReadonlyArray<ProviderOptionDescriptor>> {
-  const remembered = useComposerDraftStore.getState().stickyOptionsByModelByProvider;
-  const traits = new Map<string, ReadonlyArray<ProviderOptionDescriptor>>();
-  for (const entry of input.instanceEntries) {
-    const options = input.modelOptionsByInstance.get(entry.instanceId) ?? [];
-    for (const option of options) {
-      const model = resolveModelPickerSelectedModel({
-        driverKind: entry.driverKind,
-        model: option.slug,
-        options,
-      });
-      const slug = model?.slug ?? option.slug;
-      const activeModel =
-        input.selectedModelSelection.instanceId === entry.instanceId
-          ? (resolveModelPickerSelectedModel({
-              driverKind: entry.driverKind,
-              model: input.selectedModelSelection.model,
-              options,
-            })?.slug ?? input.selectedModelSelection.model)
-          : null;
-      const selections =
-        slug === activeModel
-          ? input.selectedModelSelection.options
-          : remembered[entry.instanceId]?.[slug];
-      const caps = getProviderModelCapabilities(entry.models, slug, entry.driverKind);
-      const descriptors = getProviderOptionDescriptors({ caps, selections });
-      const reasoning = descriptors.find(isReasoningSelect);
-      if (!reasoning || selectableProviderOptionChoices(reasoning).length < 2) continue;
-      traits.set(modelPickerModelKey(entry.instanceId, slug), descriptors);
-    }
-  }
-  return traits;
-}
-
 /**
  * The composer's model picker. It owns the single- and multi-model selection
  * handlers so they are cached against the selection state, not rebuilt on
@@ -369,7 +311,7 @@ export function ComposerModelPicker({
   onMultipleModelSelectionsChange,
   selectedModelSelection,
   onProviderModelSelect,
-  onProviderModelEffortSelect,
+  onProviderModelEffortSelect: _onProviderModelEffortSelect,
   ...pickerProps
 }: Omit<
   ComponentProps<typeof ProviderModelPicker>,
@@ -386,21 +328,13 @@ export function ComposerModelPicker({
     model: string,
     options?: { focusComposer?: boolean },
   ) => void;
-  readonly onProviderModelEffortSelect: (
+  readonly onProviderModelEffortSelect?: (
     instanceId: ProviderInstanceId,
     model: string,
     options: ReadonlyArray<ProviderOptionSelection>,
   ) => void;
 }) {
   const { instanceEntries, modelOptionsByInstance } = pickerProps;
-  const modelTraitsByKey =
-    pickerProps.open === true
-      ? buildModelTraitsByKey({
-          instanceEntries,
-          modelOptionsByInstance,
-          selectedModelSelection,
-        })
-      : EMPTY_MODEL_TRAITS_BY_KEY;
   const toggleModel = (instanceId: ProviderInstanceId, model: string) => {
     const current = multipleModelSelections ?? [selectedModelSelection];
     const matchesModel = (selection: ModelSelection) => {
@@ -441,11 +375,6 @@ export function ComposerModelPicker({
       onInstanceModelChange={(instanceId, model) => {
         onMultipleModelSelectionsChange(null);
         onProviderModelSelect(instanceId, model);
-      }}
-      modelTraitsByKey={modelTraitsByKey}
-      onInstanceModelEffortChange={(instanceId, model, options) => {
-        onMultipleModelSelectionsChange(null);
-        onProviderModelEffortSelect(instanceId, model, options);
       }}
     />
   );

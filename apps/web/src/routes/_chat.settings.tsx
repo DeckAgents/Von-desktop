@@ -31,9 +31,13 @@ import {
 
 function RestoreDeviceDefaultsButton({ onRestored }: { onRestored: () => void }) {
   const { changedSettingLabels, restoreDefaults } = useSettingsRestore(onRestored);
-  if (changedSettingLabels.length === 0) return null;
   return (
-    <Button size="xs" variant="ghost" onClick={() => void restoreDefaults()}>
+    <Button
+      size="xs"
+      variant="ghost"
+      disabled={changedSettingLabels.length === 0}
+      onClick={() => void restoreDefaults()}
+    >
       <RotateCcwIcon className="size-3.5" />
       <span className="max-sm:sr-only">
         <T>Restore device defaults</T>
@@ -187,7 +191,7 @@ function SettingsRouteLayout() {
   return (
     <SettingsScopeProvider
       search={rawSearch}
-      singleEnvironment={pathname === "/settings/secrets"}
+      singleEnvironment={pathname === "/settings/providers" || pathname === "/settings/secrets"}
       deviceOnly={SETTINGS_DEVICE_ONLY_PATHS.has(pathname)}
       onChange={(next) => {
         // Send every axis so retain middleware recognizes "all" as an explicit target.

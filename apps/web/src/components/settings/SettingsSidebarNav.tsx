@@ -1,8 +1,14 @@
-import { useEffect, useRef, useState, type ComponentType, type KeyboardEvent } from "react";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+  type ComponentType,
+  type KeyboardEvent,
+} from "react";
 import {
   ArchiveIcon,
-  ArrowDownToLineIcon,
-  BrainIcon,
   FlaskConicalIcon,
   BotIcon,
   createLucideIcon,
@@ -36,6 +42,7 @@ import { Button } from "../ui/button";
 import { Kbd } from "../ui/kbd";
 import {
   SidebarContent,
+  SidebarFooter,
   SidebarGroup,
   SidebarMenu,
   SidebarMenuButton,
@@ -72,6 +79,17 @@ const SnapShotIcon = createLucideIcon("snap-shot", [
   ["circle", { cx: "12", cy: "12", r: "1.5", key: "lens" }],
 ]);
 
+const DeckConnectSidebarSignIn = lazy(() =>
+  import("../clerk/DeckConnectSidebarSignIn").then((module) => ({
+    default: module.DeckConnectSidebarSignIn,
+  })),
+);
+const DeckConnectSidebarAvatar = lazy(() =>
+  import("../clerk/DeckConnectSidebarSignIn").then((module) => ({
+    default: module.DeckConnectSidebarAvatar,
+  })),
+);
+
 const SETTINGS_SECTION_ICONS: Readonly<
   Record<SettingsPath, ComponentType<{ className?: string }>>
 > = {
@@ -80,27 +98,21 @@ const SETTINGS_SECTION_ICONS: Readonly<
   "/settings/voice": MicIcon,
   "/settings/appearance": PaletteIcon,
   "/settings/chat": MessageSquareTextIcon,
-  "/settings/memory": BrainIcon,
   "/settings/diffs": FileDiffIcon,
   "/settings/projects": PanelsTopLeftIcon,
   "/settings/keybindings": KeyboardIcon,
   "/settings/snap-shot": SnapShotIcon,
   "/settings/providers": BotIcon,
   "/settings/threads": MessagesSquareIcon,
-  "/settings/tools": WrenchIcon,
-  "/settings/safety": ShieldCheckIcon,
   "/settings/browser": GlobeIcon,
   "/settings/devices": SmartphoneIcon,
   "/settings/scheduled-tasks": CalendarClockIcon,
   "/settings/source-control": GitBranchIcon,
   "/settings/worktrees": FolderTreeIcon,
-  "/settings/environments": ServerIcon,
   "/settings/connections": ServerIcon,
   "/settings/access": ShieldCheckIcon,
   "/settings/secrets": KeyRoundIcon,
-  "/settings/system": Settings2Icon,
   "/settings/maintenance": WrenchIcon,
-  "/settings/import": ArrowDownToLineIcon,
   "/settings/labs": FlaskConicalIcon,
   "/settings/about": InfoIcon,
   "/settings/archived": ArchiveIcon,
@@ -108,8 +120,8 @@ const SETTINGS_SECTION_ICONS: Readonly<
 
 // Detail pages without a nav entry highlight the page that links to them.
 const SETTINGS_DETAIL_PAGE_PARENTS: Readonly<Record<string, SettingsPath>> = {
-  "/settings/diagnostics": "/settings/system",
-  "/settings/open-source-licenses": "/settings/system",
+  "/settings/diagnostics": "/settings/maintenance",
+  "/settings/open-source-licenses": "/settings/about",
 };
 
 // Attached only to the highlighted result, so it runs whenever the highlight lands on a row.
@@ -433,6 +445,14 @@ export function SettingsSidebarNav({ pathname }: { pathname: string }) {
           </div>
         </SidebarGroup>
       </SidebarContent>
+      <SidebarFooter className="max-md:hidden">
+        <Suspense fallback={null}>
+          <DeckConnectSidebarSignIn />
+        </Suspense>
+        <Suspense fallback={null}>
+          <DeckConnectSidebarAvatar />
+        </Suspense>
+      </SidebarFooter>
     </nav>
   );
 }

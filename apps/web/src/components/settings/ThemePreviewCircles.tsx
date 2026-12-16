@@ -41,10 +41,10 @@ const STANDARD_THEME_PREVIEW_COLORS: Record<
   Readonly<Record<ThemePreviewRole, string>>
 > = {
   light: {
-    sidebar: "#f5f0e8",
-    surface: "#faf9f5",
-    accentSurface: "#efe9de",
-    messageSurface: "#f5f0e8",
+    sidebar: "#f5f5f7",
+    surface: "#ffffff",
+    accentSurface: "#fafafc",
+    messageSurface: "#f5f5f7",
     ...SHARED_STANDARD_THEME_PREVIEW_COLORS.light,
   },
   dark: {

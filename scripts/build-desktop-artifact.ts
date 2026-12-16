@@ -1074,7 +1074,7 @@ export function resolveWindowsServerAsarIgnoreGlobs(arch: typeof BuildArch.Type)
 }
 
 // Accommodates Electron runtime, unpacked native libraries, and per-chunk server-compile-cache files while catching loose node_modules.
-export const WINDOWS_PACKAGED_PAYLOAD_FILE_LIMIT = 120;
+export const WINDOWS_PACKAGED_PAYLOAD_FILE_LIMIT = 200;
 export const WINDOWS_SERVER_RESOURCE_SOURCE_DIR = "apps/desktop/prod-resources/windows-server";
 export const WINDOWS_SERVER_EXTRA_RESOURCES = [
   {

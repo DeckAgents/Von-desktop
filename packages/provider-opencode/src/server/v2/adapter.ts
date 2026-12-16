@@ -635,13 +635,23 @@ const claudeUsageLimit = (message: string | undefined) =>
 
 // OpenCode types an empty balance as provider.quota too, but it answers
 // that with HTTP 402 and it never resets. Usage windows and budgets are 429.
+const USAGE_LIMIT_ERROR_TYPES: ReadonlySet<string> = new Set([
+  "provider.rate-limit",
+  "provider.free-limit",
+  "provider.go-limit",
+  "provider.budget-limit",
+  "provider.model-budget-limit",
+  "provider.chatgpt-limit",
+  "provider.chatgpt-workspace-limit",
+]);
+
 const isUsageLimit = (error: {
   readonly type: string;
   readonly status?: number | undefined;
   readonly message: string;
 }) =>
   (error.type === "provider.quota" && error.status !== 402) ||
-  error.type === "provider.rate-limit" ||
+  USAGE_LIMIT_ERROR_TYPES.has(error.type) ||
   claudeUsageLimit(error.message) !== undefined;
 
 const INTERRUPT_TIMEOUT = 10_000;

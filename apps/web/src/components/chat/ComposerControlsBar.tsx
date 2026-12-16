@@ -26,7 +26,11 @@ import { useApplyThreadModelPick } from "./useApplyThreadModelPick";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { ComposerContextCircle } from "./ComposerContextCircle";
 import type { ContextEstimate } from "./composerContextEstimate.logic";
-import { UnreachableProviderNotice, describeComposerEffort } from "./ComposerModelEffort";
+import {
+  ComposerPickerFooter,
+  UnreachableProviderNotice,
+  describeComposerEffort,
+} from "./ComposerModelEffort";
 import type { useComposerProviderModel } from "./useComposerProviderModel";
 import { resolveComposerControlsOwnership } from "./composerControlsOwnership";
 
@@ -244,6 +248,14 @@ export function ComposerControlsBar(props: {
       onOpenChange={onModelPickerOpenChange}
       getModelDisabledReason={getModelDisabledReason}
       onOpenProviderSetup={onOpenProviderSetup}
+      footer={
+        <ComposerPickerFooter
+          traits={traitsInput}
+          runtimeMode={compatibleRuntimeMode}
+          runtimeModeOptions={compatibleRuntimeModeOptions}
+          onRuntimeModeChange={handleRuntimeModeChange}
+        />
+      }
     />
   );
   return showProviderUnavailable ? (

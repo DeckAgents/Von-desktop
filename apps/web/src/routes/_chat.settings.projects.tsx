@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ConsolidatedProjectsSettingsPanel } from "../components/settings/ConsolidatedSettingsPanels";
+import { ProjectsSettings } from "../components/settings/ProjectsSettings";
 
 export const Route = createFileRoute("/_chat/settings/projects")({
-  component: ConsolidatedProjectsSettingsPanel,
+  component: ProjectsSettings,
 });

@@ -3,8 +3,6 @@ import {
   type ProviderInstanceId,
   type EnvironmentId,
   type ProviderDriverKind,
-  type ProviderOptionDescriptor,
-  type ProviderOptionSelection,
   type ResolvedKeybindingsConfig,
 } from "@deckcode/contracts";
 import { RegistryContext } from "@effect/atom-react";
@@ -109,14 +107,6 @@ export const ProviderModelPicker = memo(function ProviderModelPicker(props: {
   onOpenProviderSetup?: (instanceId: ProviderInstanceId) => void;
   getModelDisabledReason?: (instanceId: ProviderInstanceId, model: string) => string | null;
   onInstanceModelChange: (instanceId: ProviderInstanceId, model: string) => void;
-  /** Reasons a model can run at, keyed like the picker's model keys. */
-  modelTraitsByKey?: ReadonlyMap<string, ReadonlyArray<ProviderOptionDescriptor>>;
-  /** Selects a model with the options chosen in its hover effort flyout. */
-  onInstanceModelEffortChange?: (
-    instanceId: ProviderInstanceId,
-    model: string,
-    options: ReadonlyArray<ProviderOptionSelection>,
-  ) => void;
   /** Shown after the model name inside the same trigger, such as the effort level. */
   triggerSuffix?: ReactNode;
   /** Names the suffix for the tooltip and screen readers. */
@@ -202,18 +192,6 @@ export const ProviderModelPicker = memo(function ProviderModelPicker(props: {
   const handleInstanceModelChange = (instanceId: ProviderInstanceId, model: string) => {
     if (props.disabled) return;
     props.onInstanceModelChange(instanceId, model);
-    if (!docked) {
-      setIsMenuOpen(false);
-    }
-  };
-
-  const handleInstanceModelEffortChange = (
-    instanceId: ProviderInstanceId,
-    model: string,
-    options: ReadonlyArray<ProviderOptionSelection>,
-  ) => {
-    if (props.disabled) return;
-    props.onInstanceModelEffortChange?.(instanceId, model, options);
     if (!docked) {
       setIsMenuOpen(false);
     }
@@ -305,10 +283,6 @@ export const ProviderModelPicker = memo(function ProviderModelPicker(props: {
           : (props.getModelDisabledReason?.(instanceId, model) ?? null)
       }
       onInstanceModelChange={handleInstanceModelChange}
-      {...(props.modelTraitsByKey ? { modelTraitsByKey: props.modelTraitsByKey } : {})}
-      {...(props.onInstanceModelEffortChange
-        ? { onInstanceModelEffortChange: handleInstanceModelEffortChange }
-        : {})}
       {...(docked
         ? {
             docked,
@@ -454,22 +428,22 @@ export const ProviderModelPicker = memo(function ProviderModelPicker(props: {
             unlock?.();
           };
         }}
-        initialFocus={popupRef}
+        initialFocus={isCoarsePointer ? popupRef : searchInputRef}
         align={props.popupAlign ?? "start"}
         // Docked, the popup opens above the composer and slides over it when that space is short,
         // so a short window gets its full height (Floating UI sizes to the viewport) instead of a sliver.
         {...(docked
           ? { side: "top" as const, collisionAvoidance: { side: "shift", align: "shift" } as const }
           : {})}
-        className="before:hidden rounded-xl border border-border/80 bg-popover shadow-2xl"
+        className="before:hidden"
         padding="none"
         touchBackdrop
       >
         {props.footer ? (
-          <div className="flex w-[20.5rem] max-w-[calc(100vw-1.5rem)] max-h-(--available-height) flex-col">
+          <div className="flex max-h-(--available-height) flex-col">
             {/* One fixed height, so a model with more options never resizes the popup. Short
                 windows shrink it and keep the footer. */}
-            <div className="flex h-72 min-h-0 max-sm:h-auto max-sm:flex-col">{picker}</div>
+            <div className="flex h-86.5 min-h-0 max-sm:h-auto max-sm:flex-col">{picker}</div>
             {props.footer}
           </div>
         ) : (

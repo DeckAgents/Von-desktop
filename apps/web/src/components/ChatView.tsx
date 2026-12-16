@@ -1,4 +1,5 @@
 import { m } from "../i18n/messages";
+import * as DateTime from "effect/DateTime";
 import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
 import { T, useGT, useMessages } from "gt-react";
 import { ChildThreadApprovals } from "./chat/ChildThreadApprovals";
@@ -505,7 +506,8 @@ export default function ChatView(props: ChatViewProps) {
   const conversation = useConversationCapabilities();
   const chromePolicy = resolveConversationChromePolicy(conversation);
   const { available: chatSideAvailable, mode: chatSideMode } = useChatSideMode();
-  const workPanelEnabled = conversation.workPanel || (chatSideAvailable && chatSideMode === "chat");
+  const isChatMode = chatSideAvailable && chatSideMode === "chat";
+  const workPanelEnabled = conversation.workPanel || isChatMode;
   const panelHostShell = useQuietThreadShell(parentPanel?.hostRef ?? null);
   const canOperateThread = useEnvironmentScope(environmentId, AuthOrchestrationOperateScope);
   const canOperateTerminal = useEnvironmentScope(environmentId, AuthTerminalOperateScope);
@@ -1686,14 +1688,29 @@ export default function ChatView(props: ChatViewProps) {
     blobPreviews: optimisticBlobPreviews,
     setOptimisticUserMessages: setHeldOptimisticUserMessages,
   });
-  const anchoredTimelineMessages = feedbackSubmissions.flatMap((submission) =>
-    submission.status === "interrupted"
-      ? []
-      : [
-          { ...codexFeedbackMessage(submission, "user", messages), runId: null },
-          { ...codexFeedbackMessage(submission, "assistant", messages), runId: null },
-        ],
-  );
+  const anchoredTimelineMessages: ChatMessage[] = [
+    ...feedbackSubmissions.flatMap((submission) =>
+      submission.status === "interrupted"
+        ? []
+        : [
+            { ...codexFeedbackMessage(submission, "user", messages), runId: null },
+            { ...codexFeedbackMessage(submission, "assistant", messages), runId: null },
+          ],
+    ),
+    ...(serverProjection?.messages ?? [])
+      .filter((message) => message.role === "assistant")
+      .map((message) => ({
+        id: message.id,
+        role: message.role,
+        text: message.text,
+        runId: message.runId ?? null,
+        streaming: message.streaming,
+        createdBy: message.createdBy,
+        creationSource: message.creationSource,
+        createdAt: DateTime.formatIso(message.createdAt),
+        updatedAt: DateTime.formatIso(message.updatedAt),
+      })),
+  ];
   const latestTodoPlan =
     serverProjection?.plans.findLast(
       (plan): plan is Extract<OrchestrationV2PlanArtifact, { kind: "todo_list" }> =>
@@ -3593,14 +3610,15 @@ export default function ChatView(props: ChatViewProps) {
     />
   ) : null;
   const panelToggleControlProps = {
-    terminalAvailable: activeProject !== null,
+    showTerminalControl: !isChatMode,
+    terminalAvailable: activeProject !== null && !isChatMode,
     terminalOpen: terminalUiState.terminalOpen,
     terminalShortcutLabel: shortcutLabelForCommand(keybindings, "terminal.toggle"),
     threadPanelOpen,
     threadPanelPresentation,
     threadPanelPopoverHandle,
     threadPanelShortcutLabel: shortcutLabelForCommand(keybindings, "threadPanel.toggle"),
-    rightPanelAvailable: activeProject !== null,
+    rightPanelAvailable: isChatMode || activeProject !== null,
     rightPanelOpen,
     rightPanelShortcutLabel: shortcutLabelForCommand(keybindings, "rightPanel.toggle"),
     onToggleTerminal: toggleTerminalVisibilityStable,
@@ -3678,7 +3696,7 @@ export default function ChatView(props: ChatViewProps) {
                 className="pointer-events-none fixed top-[var(--workspace-controls-top)] right-[var(--workspace-controls-right)] h-[var(--workspace-topbar-height)] w-28 [-webkit-app-region:no-drag]"
               />
             ) : null}
-            {!rightPanelControlsAtRoot && !rightPanelControlsInPanel && conversation.workPanel
+            {!rightPanelControlsAtRoot && !rightPanelControlsInPanel && workPanelEnabled
               ? panelLayoutControls
               : null}
             <ChatHeader
@@ -3969,7 +3987,7 @@ export default function ChatView(props: ChatViewProps) {
                   className="group/composer-stack pointer-events-auto relative z-10 mx-auto w-full max-w-(--chat-content-max-width)"
                 >
                   {isDraftHeroState ? (
-                    <div className="absolute inset-x-0 bottom-full">
+                    <div className="absolute inset-x-0 bottom-full z-20">
                       <div
                         className="pb-4 group-has-data-[composer-shoulder-tab]/composer-stack:pb-0"
                         style={
@@ -4398,7 +4416,7 @@ export default function ChatView(props: ChatViewProps) {
           </ThreadFindCanvas>
         </div>
 
-        {embedded || !conversation.terminals ? null : (
+        {embedded || !conversation.terminals || isChatMode ? null : (
           <ChatTerminalDrawers
             activeThreadKey={activeThreadKey}
             activeTerminalOpen={Boolean(terminalUiState.terminalOpen)}

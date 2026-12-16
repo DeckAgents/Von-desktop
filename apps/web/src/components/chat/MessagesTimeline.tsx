@@ -672,6 +672,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
     ? timelineTurnFoldRunIdsByEntryId({
         timelineEntries,
         latestRun,
+        usageLimitRunId,
         runningRunId,
         isWorking,
         runlessWorkActive,
@@ -717,6 +718,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
       timelineTurnFoldRunIdsByEntryId({
         timelineEntries,
         latestRun,
+        usageLimitRunId,
         runningRunId,
         isWorking,
         runlessWorkActive,

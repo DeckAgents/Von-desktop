@@ -72,6 +72,49 @@ export function resolveReleaseChangelogUrl(version: string): string {
 
 function getCuratedReleases(): Record<string, Omit<ReleaseNotesEntry, "changelogUrl">> {
   return {
+    "0.2.30": {
+      version: "0.2.30",
+      dateLabel: m(msg("December 2026")),
+      summary: m(
+        msg(
+          "Classic model picker, refreshed settings and light theme polish, simplified sidebar, and usage-limit timeline folding.",
+        ),
+      ),
+      items: [
+        {
+          title: m(msg("Classic model picker & effort controls")),
+          description: m(
+            msg(
+              "Restored the sidebar provider-and-model picker layout with streamlined reasoning and effort controls in the composer.",
+            ),
+          ),
+        },
+        {
+          title: m(msg("Refreshed settings & light theme polish")),
+          description: m(
+            msg(
+              "Updated Appearance, Typography, Providers, and Chat settings panels, and rendered the terminal on a light surface in light mode.",
+            ),
+          ),
+        },
+        {
+          title: m(msg("Simplified sidebar & chat mode")),
+          description: m(
+            msg(
+              "Standardized project icons to a clean folder icon, streamlined project context menus, and refined chat mode panel controls.",
+            ),
+          ),
+        },
+        {
+          title: m(msg("Usage-limit timeline folding")),
+          description: m(
+            msg(
+              "Expanded usage-limit error detection and folded intermediate tool and thinking entries when a run hits a usage limit.",
+            ),
+          ),
+        },
+      ],
+    },
     "0.2.29": {
       version: "0.2.29",
       dateLabel: m(msg("December 2026")),

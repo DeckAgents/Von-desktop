@@ -1,6 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ConsolidatedAppearanceSettingsPanel } from "../components/settings/ConsolidatedSettingsPanels";
+
+import { AppearanceSettingsPanel } from "../components/settings/AppearanceSettingsPanel";
+
+function SettingsAppearanceRoute() {
+  return <AppearanceSettingsPanel />;
+}
 
 export const Route = createFileRoute("/_chat/settings/appearance")({
-  component: ConsolidatedAppearanceSettingsPanel,
+  component: SettingsAppearanceRoute,
 });

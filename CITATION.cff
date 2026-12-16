@@ -6,8 +6,8 @@ authors:
   - name: "Deck Code Contributors"
 repository-code: "https://github.com/ianimatethings12-stack/deck-code"
 license: MIT
-version: "0.2.29"
-date-released: "2026-12-15"
+version: "0.2.30"
+date-released: "2026-12-16"
 keywords:
   - ai-coding-agent
   - ai-workspace

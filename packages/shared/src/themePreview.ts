@@ -9,9 +9,9 @@ export type ThemePreviewColors = Readonly<{
 export const STANDARD_THEME_PREVIEW_COLORS: Readonly<Record<ThemeAppearance, ThemePreviewColors>> =
   {
     light: {
-      canvas: "#faf9f5",
-      accent: "#efe9de",
-      messageAction: "#4f46e5",
+      canvas: "#ffffff",
+      accent: "#f5f5f7",
+      messageAction: "#0066cc",
     },
     dark: {
       canvas: "#181715",

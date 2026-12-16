@@ -1201,7 +1201,6 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
         position,
         source,
         onNewThread: () => startThreadInProjectFolder(group),
-        onOpenSettings: () => openProjectSettings(group),
       });
     },
   );

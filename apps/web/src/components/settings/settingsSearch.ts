@@ -24,26 +24,20 @@ export type SettingsPath =
   | "/settings/voice"
   | "/settings/appearance"
   | "/settings/chat"
-  | "/settings/memory"
   | "/settings/diffs"
   | "/settings/keybindings"
   | "/settings/snap-shot"
   | "/settings/providers"
   | "/settings/threads"
-  | "/settings/tools"
-  | "/settings/safety"
   | "/settings/browser"
   | "/settings/devices"
   | "/settings/scheduled-tasks"
   | "/settings/source-control"
   | "/settings/worktrees"
-  | "/settings/environments"
   | "/settings/connections"
   | "/settings/access"
   | "/settings/secrets"
-  | "/settings/system"
   | "/settings/maintenance"
-  | "/settings/import"
   | "/settings/labs"
   | "/settings/about"
   | "/settings/archived";
@@ -104,30 +98,24 @@ export interface SettingsSearchAvailability {
 
 export const SETTINGS_SECTION_LABELS: Readonly<Record<SettingsPath, string>> = {
   "/settings/diagnostics": msg("Diagnostics"),
-  "/settings/projects": msg("Projects & Git"),
+  "/settings/projects": msg("Projects"),
   "/settings/general": msg("General"),
   "/settings/appearance": msg("Appearance"),
-  "/settings/chat": msg("Chat, Voice & Memory"),
-  "/settings/memory": msg("Memory"),
+  "/settings/chat": msg("Chat"),
   "/settings/diffs": msg("Diffs & pull requests"),
   "/settings/keybindings": msg("Keybindings"),
   "/settings/snap-shot": msg("SnapShots"),
-  "/settings/providers": msg("Providers & Models"),
+  "/settings/providers": msg("Providers"),
   "/settings/threads": msg("Threads"),
-  "/settings/tools": msg("Tools & Search"),
-  "/settings/safety": msg("Safety"),
   "/settings/browser": msg("Browser"),
   "/settings/devices": msg("Devices"),
   "/settings/scheduled-tasks": msg("Scheduled tasks"),
   "/settings/source-control": msg("Source control & issues"),
   "/settings/worktrees": msg("Worktrees"),
-  "/settings/environments": msg("Environments & Access"),
   "/settings/connections": msg("Environments"),
   "/settings/access": msg("Sharing & access"),
   "/settings/secrets": msg("Secrets"),
-  "/settings/system": msg("System & About"),
   "/settings/maintenance": msg("Maintenance"),
-  "/settings/import": msg("Import"),
   "/settings/labs": msg("Labs"),
   "/settings/about": msg("About"),
   "/settings/voice": msg("Voice"),
@@ -137,13 +125,6 @@ export const SETTINGS_SECTION_LABELS: Readonly<Record<SettingsPath, string>> = {
 /** Sidebar labels; an entry of its own lets a translator shorten one below its page title. */
 export const SETTINGS_NAV_LABELS: Readonly<Record<SettingsPath, string>> = {
   ...SETTINGS_SECTION_LABELS,
-  "/settings/chat": msg("Chat & Voice", { $context: "settings navigation item" }),
-  "/settings/providers": msg("Models", { $context: "settings navigation item" }),
-  "/settings/projects": msg("Projects & Git", { $context: "settings navigation item" }),
-  "/settings/tools": msg("Tools", { $context: "settings navigation item" }),
-  "/settings/safety": msg("Safety", { $context: "settings navigation item" }),
-  "/settings/environments": msg("Environments", { $context: "settings navigation item" }),
-  "/settings/system": msg("System", { $context: "settings navigation item" }),
   "/settings/source-control": msg("Source control & issues", {
     $context: "settings navigation item",
   }),
@@ -159,24 +140,42 @@ type SettingsNavGroup = {
 /** Sidebar order. A group with a hidden heading is set apart on screen by space alone. */
 const ALL_SETTINGS_NAV_GROUPS: ReadonlyArray<SettingsNavGroup> = [
   {
-    heading: msg("Settings"),
+    heading: msg("Preferences"),
     headingHidden: true,
     paths: [
       "/settings/general",
       "/settings/appearance",
       "/settings/chat",
-      "/settings/providers",
-      "/settings/projects",
-      "/settings/tools",
-      "/settings/safety",
-      "/settings/system",
+      "/settings/diffs",
+      "/settings/keybindings",
+      "/settings/voice",
+      "/settings/snap-shot",
     ],
+  },
+  {
+    heading: msg("Agents"),
+    paths: ["/settings/providers", "/settings/threads", "/settings/browser"],
+  },
+  {
+    heading: msg("Code"),
+    paths: ["/settings/projects", "/settings/source-control", "/settings/worktrees"],
+  },
+  {
+    heading: msg("Connections"),
+    paths: ["/settings/secrets"],
   },
 ];
 
-/** Sidebar groups. */
-export function settingsNavGroups(_hasSecretProvidersEnvironment: boolean) {
-  return ALL_SETTINGS_NAV_GROUPS;
+const SETTINGS_NAV_GROUPS_WITHOUT_SECRETS = ALL_SETTINGS_NAV_GROUPS.map((group) => ({
+  ...group,
+  paths: group.paths.filter((path) => path !== "/settings/secrets"),
+})).filter((group) => group.paths.length > 0);
+
+/** Sidebar groups; Secrets shows only when some environment's server enables secret providers. */
+export function settingsNavGroups(hasSecretProvidersEnvironment: boolean) {
+  return hasSecretProvidersEnvironment
+    ? ALL_SETTINGS_NAV_GROUPS
+    : SETTINGS_NAV_GROUPS_WITHOUT_SECRETS;
 }
 
 export function keybindingSearchAnchorId<Command extends KeybindingCommand>(command: Command) {
@@ -194,7 +193,7 @@ const KEYBINDING_SEARCH_ITEMS = STATIC_KEYBINDING_COMMANDS.toSorted((left, right
   return {
     id: keybindingSearchAnchorId(command),
     title: commandLabel(command, untranslated),
-    to: "/settings/general" as const,
+    to: "/settings/keybindings" as const,
     searchTerms: [command, ...defaultKeys],
     secondary: true,
     ...(defaultKeys.length === 0 ? { targetId: "keybindings" } : {}),
@@ -221,7 +220,7 @@ export function sourceControlHostSearchItems(
         title: credentials
           ? msg("{label} accounts and token", { label: definition.label })
           : msg("{label} credentials", { label: definition.label }),
-        to: "/settings/projects" as const,
+        to: "/settings/source-control" as const,
         searchTerms: [
           credentials
             ? `${names} ${credentials.cliName} account login user host switch multiple accounts disable sign in token personal access token pat api key credential`
@@ -247,7 +246,7 @@ export const SETTINGS_SEARCH_ITEMS = [
     id: "storage-worktree-keep-when",
     targetId: "storage-worktrees",
     title: msg("Keep worktrees with local changes"),
-    to: "/settings/projects",
+    to: "/settings/worktrees",
     scope: "project-defaults",
     searchTerms: [
       msg(
@@ -258,14 +257,14 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "storage-delete-now",
     title: msg("Delete now"),
-    to: "/settings/system",
+    to: "/settings/maintenance",
     scope: "environment-defaults",
     searchTerms: [msg("storage cleanup run now results report removed kept failed")],
   },
   {
     id: "storage-worktrees",
     title: msg("Worktree cleanup"),
-    to: "/settings/projects",
+    to: "/settings/worktrees",
     scope: "project-defaults",
     searchTerms: [
       msg(
@@ -276,14 +275,14 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "storage-worktrees-location",
     title: msg("Worktree location"),
-    to: "/settings/projects",
+    to: "/settings/worktrees",
     scope: "environment-defaults",
     searchTerms: [msg("worktree location folder directory path drive external disk")],
   },
   {
     id: "storage-artifacts",
     title: msg("Artifacts and logs"),
-    to: "/settings/system",
+    to: "/settings/maintenance",
     scope: "environment-defaults",
     searchTerms: [
       msg(
@@ -294,7 +293,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "project-defaults",
     title: msg("Project defaults and overrides"),
-    to: "/settings/providers",
+    to: "/settings/threads",
     scope: "project-defaults",
     searchTerms: [msg("model workspace environments projects inheritance checkout")],
   },
@@ -307,14 +306,14 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "default-model",
     title: msg("Default model"),
-    to: "/settings/providers",
+    to: "/settings/threads",
     scope: "project-defaults",
     searchTerms: [msg("new thread project provider reasoning effort")],
   },
   {
     id: "fallback-model",
     title: msg("Fallback model"),
-    to: "/settings/providers",
+    to: "/settings/threads",
     scope: "environment-defaults",
     searchTerms: [msg("fallback agent provider out of usage new threads")],
     environmentOnly: true,
@@ -322,7 +321,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "default-permissions",
     title: msg("Permissions"),
-    to: "/settings/providers",
+    to: "/settings/threads",
     scope: "project-defaults",
     searchTerms: [
       msg("new thread default runtime mode supervised approvals auto accept edits full access"),
@@ -339,7 +338,7 @@ export const SETTINGS_SEARCH_ITEMS = [
     id: "theme",
     title: msg("Themes"),
     to: "/settings/appearance",
-    searchTerms: [msg("appearance colors palette")],
+    searchTerms: [msg("appearance colors palette custom import")],
     targetId: "appearance",
   },
   {
@@ -350,9 +349,16 @@ export const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("colors borders interface")],
   },
   {
+    // Prefixed because the slider control already owns the `glass-opacity` id.
+    id: "setting-glass-opacity",
+    title: msg("Glass opacity"),
+    to: "/settings/appearance",
+    searchTerms: [msg("transparent transparency solid menus dialogs composer")],
+  },
+  {
     id: "diff-color-scheme",
     title: msg("Diff colors"),
-    to: "/settings/appearance",
+    to: "/settings/diffs",
     searchTerms: [
       msg("red green blue orange additions deletions changes counts palette colorblind"),
     ],
@@ -368,6 +374,40 @@ export const SETTINGS_SEARCH_ITEMS = [
     title: msg("HTML preview width"),
     to: "/settings/appearance",
     searchTerms: [msg("wide full width inline page render chart dashboard artifact centered")],
+  },
+  {
+    id: "thread-details-items",
+    title: msg("Thread details"),
+    to: "/settings/appearance",
+    searchTerms: [
+      msg(
+        "customize show hide panel card environment editor scripts branch pull request git changes servers automations lineage usage limits 5 hour weekly quota tokens context window",
+      ),
+    ],
+  },
+  {
+    id: "effort-display",
+    title: msg("Effort display"),
+    to: "/settings/appearance",
+    searchTerms: [msg("reasoning effort thinking bars graph word label level composer")],
+  },
+  {
+    id: "math-rendering",
+    title: msg("Render math"),
+    to: "/settings/appearance",
+    searchTerms: [msg("latex tex katex equations formulas markdown")],
+  },
+  {
+    id: "panel-animations",
+    title: msg("Panel animations"),
+    to: "/settings/appearance",
+  },
+  {
+    id: "environment-identification",
+    title: msg("Environment identification"),
+    to: "/settings/appearance",
+    searchTerms: [msg("dev nightly latest channel artwork pill label hide none")],
+    targetId: "appearance-interface",
   },
   {
     id: "interface-font",
@@ -413,6 +453,11 @@ export const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("long lines code blocks diffs file previews")],
   },
   {
+    id: "composer-context",
+    title: msg("Composer context"),
+    to: "/settings/appearance",
+  },
+  {
     id: "project-grouping",
     title: msg("Project grouping"),
     to: "/settings/general",
@@ -427,7 +472,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "snooze-options",
     title: msg("Snooze options"),
-    to: "/settings/providers",
+    to: "/settings/threads",
     searchTerms: [msg("snooze presets times later tonight tomorrow next week remind")],
     environmentOnly: true,
     scope: "environment-defaults",
@@ -435,28 +480,36 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "snooze-limited-threads",
     title: msg("Snooze until limits reset"),
-    to: "/settings/providers",
+    to: "/settings/threads",
     searchTerms: [msg("usage quota rate limit reset wake recover continue")],
   },
   {
     id: "auto-resume-limited-threads",
     title: msg("Resume after usage limits"),
-    to: "/settings/providers",
+    to: "/settings/threads",
     searchTerms: [msg("usage quota rate limit reset recover continue")],
+  },
+  {
+    id: "working-shelf",
+    title: msg("Working section"),
+    to: "/settings/general",
+    searchTerms: [msg("hide fold running monitoring threads inbox sidebar shelf")],
+  },
+  {
+    id: "boring-sidebar",
+    title: msg("Boring sidebar (group by project)"),
+    to: "/settings/labs",
+    searchTerms: [msg("beta folders project tree classic sidebar")],
   },
   {
     id: "boring-sidebar-multiline",
     title: msg("Two-line folder rows"),
-    to: "/settings/system",
+    to: "/settings/labs",
+    // Shown inside the boring sidebar row only while it is on, so search lands on the parent.
+    targetId: "boring-sidebar",
     searchTerms: [msg("beta boring sidebar folder rows multiline branch pull request details")],
   },
 
-  {
-    id: "memory-settings",
-    title: msg("Memory"),
-    to: "/settings/chat",
-    searchTerms: [msg("remember facts personal notebook forget everything")],
-  },
   {
     id: "tool-call-visibility",
     title: msg("Tool calls in chat"),
@@ -488,23 +541,30 @@ export const SETTINGS_SEARCH_ITEMS = [
     ],
   },
   {
+    id: "guest-links",
+    title: msg("Guest links"),
+    to: "/settings/labs",
+    scope: "environment",
+    searchTerms: [msg("beta share guest invite link teammate watch t3 connect tunnel")],
+  },
+  {
     id: "linked-environments-beta",
     title: msg("Linked environments"),
-    to: "/settings/system",
+    to: "/settings/labs",
     scope: "environment",
     searchTerms: [msg("beta link another machine vps peer agents work there delegate")],
   },
   {
     id: "workflows-beta",
     title: msg("Workflows"),
-    to: "/settings/system",
+    to: "/settings/labs",
     scope: "environment",
     searchTerms: [msg("beta workflow durable runs automation steps schedule webhook folder")],
   },
   {
     id: "workflow-skipped-runs",
     title: msg("Skipped runs kept"),
-    to: "/settings/system",
+    to: "/settings/labs",
     // Shown only while workflows are on, so search lands on the switch that turns them on.
     targetId: "workflows-beta",
     scope: "environment",
@@ -513,14 +573,14 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "prompt-suggestions-beta",
     title: msg("Suggest next prompt"),
-    to: "/settings/system",
+    to: "/settings/labs",
     scope: "environment",
     searchTerms: [msg("beta tab autocomplete predict next message claude codex ghost text")],
   },
   {
     id: "simlock-hosts",
     title: msg("Simlock device hosts (alpha)"),
-    to: "/settings/system",
+    to: "/settings/labs",
     scope: "environment",
     searchTerms: [
       msg("beta alpha simlock callstack simulator emulator ios android pool lease gateway"),
@@ -529,7 +589,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "worktree-fast-checkout",
     title: msg("Fast worktree checkout"),
-    to: "/settings/system",
+    to: "/settings/labs",
     scope: "environment",
     fastWorktreeCheckoutOnly: true,
     searchTerms: [msg("beta fast worktree checkout clone apfs copy-on-write cache macos speed")],
@@ -537,7 +597,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "voice-transcription-destination",
     title: msg("Transcribe with"),
-    to: "/settings/chat",
+    to: "/settings/voice",
     searchTerms: [
       msg(
         "send microphone audio dictation destination speech voice stt transcription environment machine consent privacy cloud OpenAI Grok OpenRouter",
@@ -547,25 +607,25 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "voice-microphone",
     title: msg("Microphone"),
-    to: "/settings/chat",
+    to: "/settings/voice",
     searchTerms: [msg("mic input audio device order priority preferred")],
   },
   {
     id: "dictation-shortcut-mode",
     title: msg("Dictation shortcut"),
-    to: "/settings/chat",
+    to: "/settings/voice",
     searchTerms: [msg("speech voice keyboard hotkey hold toggle auto")],
   },
   {
     id: "speech-language",
     title: msg("Transcription language"),
-    to: "/settings/chat",
+    to: "/settings/voice",
     searchTerms: [msg("speech voice translate english auto detect")],
   },
   {
     id: "speech-dictionary",
     title: msg("Dictionary"),
-    to: "/settings/chat",
+    to: "/settings/voice",
     searchTerms: [
       msg("Your dictionary"),
       msg("speech voice transcription vocabulary names glossary alias"),
@@ -574,7 +634,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "speech-project-dictionary",
     title: msg("Project dictionary"),
-    to: "/settings/chat",
+    to: "/settings/voice",
     scope: "project-defaults",
     searchTerms: [
       msg("speech voice transcription vocabulary shared dictionary team environment glossary"),
@@ -583,38 +643,38 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "speech-post-processing-model",
     title: msg("Cleanup model"),
-    to: "/settings/chat",
+    to: "/settings/voice",
     scope: "environment",
     searchTerms: [msg("speech voice transcript cleanup provider model post-processing")],
   },
   {
     id: "speech-correction-word",
     title: msg("Correction cue"),
-    to: "/settings/chat",
+    to: "/settings/voice",
     searchTerms: [msg("speech voice cleanup sorry scratch that fix mistake")],
   },
   {
     id: "speech-silence-filtering",
     title: msg("Silence filtering"),
-    to: "/settings/chat",
+    to: "/settings/voice",
     searchTerms: [msg("voice speech vad silero pauses noise")],
   },
   {
     id: "remove-filler-words",
     title: msg("Remove filler words"),
-    to: "/settings/chat",
+    to: "/settings/voice",
     searchTerms: [msg("voice speech transcription hesitation um uh cleanup")],
   },
   {
     id: "speech-post-processing",
     title: msg("Clean up transcripts"),
-    to: "/settings/chat",
+    to: "/settings/voice",
     searchTerms: [msg("speech transcription polish clean provider prompt post-processing")],
   },
   {
     id: "speech-models",
     title: msg("Transcription models"),
-    to: "/settings/chat",
+    to: "/settings/voice",
     searchTerms: [
       msg(
         "speech voice stt download whisper parakeet canary moonshine accuracy speed benchmark languages",
@@ -624,13 +684,13 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "speech-hardware",
     title: msg("Transcription hardware and model unloading"),
-    to: "/settings/chat",
+    to: "/settings/voice",
     searchTerms: [msg("speech voice stt advanced gpu cpu acceleration memory unload idle")],
   },
   {
     id: "speech-streaming",
     title: msg("Streaming transcription"),
-    to: "/settings/chat",
+    to: "/settings/voice",
     searchTerms: [
       msg("speech voice stt advanced native live preview batch after stopping slow lag"),
     ],
@@ -638,19 +698,19 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "microphone-test",
     title: msg("Test microphone"),
-    to: "/settings/chat",
+    to: "/settings/voice",
     searchTerms: [msg("test mic audio playback loopback record input level")],
   },
   {
     id: "transcription-test",
     title: msg("Test model"),
-    to: "/settings/chat",
+    to: "/settings/voice",
     searchTerms: [msg("test voice speech model transcription recognition")],
   },
   {
     id: "auto-settle-inactive-threads",
     title: msg("Auto-settle inactive threads"),
-    to: "/settings/providers",
+    to: "/settings/threads",
     searchTerms: [msg("sidebar inactivity days no activity automatically")],
     requiresThreadAutoSettlement: true,
     scope: "project-defaults",
@@ -665,7 +725,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "auto-settle-merged-threads",
     title: msg("Auto-settle merged threads"),
-    to: "/settings/providers",
+    to: "/settings/threads",
     searchTerms: [msg("pull request merge closed automatically sidebar")],
     requiresThreadAutoSettlement: true,
     scope: "project-defaults",
@@ -673,7 +733,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "keep-threads-with-pull-requests",
     title: msg("Keep threads with a PR"),
-    to: "/settings/providers",
+    to: "/settings/threads",
     targetId: "auto-settle-inactive-threads",
     searchTerms: [msg("pull request inactivity auto-settle merge close sidebar")],
     requiresThreadAutoSettlement: true,
@@ -682,7 +742,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "days-before-auto-settle",
     title: msg("Days of inactivity before auto-settle"),
-    to: "/settings/providers",
+    to: "/settings/threads",
     targetId: "auto-settle-inactive-threads",
     searchTerms: [msg("thread timeout activity sidebar")],
     requiresThreadAutoSettlement: true,
@@ -719,32 +779,32 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "response-streaming",
     title: msg("Response streaming"),
-    to: "/settings/providers",
+    to: "/settings/threads",
     scope: "project-defaults",
     searchTerms: [msg("output token paragraph buffered wait turn legacy")],
   },
   {
     id: "hide-whitespace-changes",
     title: msg("Hide whitespace changes"),
-    to: "/settings/appearance",
+    to: "/settings/diffs",
     searchTerms: [msg("diff ignore spaces edits default")],
   },
   {
     id: "default-diff-file-state",
     title: msg("Default diff file state"),
-    to: "/settings/appearance",
+    to: "/settings/diffs",
     searchTerms: [msg("collapsed expanded collapse expand files pull request pr code tab")],
   },
   {
     id: "diff-layout",
     title: msg("Diff layout"),
-    to: "/settings/appearance",
+    to: "/settings/diffs",
     searchTerms: [msg("stacked split side by side unified inline view")],
   },
   {
     id: "proactive-panels",
     title: msg("Open pull requests and changes panels proactively"),
-    to: "/settings/appearance",
+    to: "/settings/diffs",
     searchTerms: [
       msg("proactive automatically open diff pull request pr right panel agent completion"),
     ],
@@ -754,6 +814,12 @@ export const SETTINGS_SEARCH_ITEMS = [
     title: msg("Show skills in slash menu"),
     to: "/settings/chat",
     searchTerms: [msg("command menu dollar $ slash /")],
+  },
+  {
+    id: "composer-rich-text",
+    title: msg("Rich text composer"),
+    to: "/settings/chat",
+    searchTerms: [msg("composer rich text tiptap bold italic markdown styled wysiwyg")],
   },
   {
     id: "send-shortcut",
@@ -780,7 +846,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "provider-update-checks",
     title: msg("Provider update checks"),
-    to: "/settings/system",
+    to: "/settings/maintenance",
     searchTerms: [
       msg("installed cli versions newer available codex claude cursor grok fx kiro opencode"),
     ],
@@ -789,7 +855,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "continue-threads-after-server-update",
     title: msg("Continue threads after restarts"),
-    to: "/settings/system",
+    to: "/settings/maintenance",
     scope: "project-defaults",
     searchTerms: [
       msg(
@@ -800,14 +866,14 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "keep-awake-while-agents-work",
     title: msg("Keep awake while agents work"),
-    to: "/settings/system",
+    to: "/settings/maintenance",
     scope: "environment-defaults",
     searchTerms: [msg("caffeinate sleep prevent stay awake power laptop lid inhibit")],
   },
   {
     id: "background-activity",
     title: msg("Background activity"),
-    to: "/settings/system",
+    to: "/settings/maintenance",
     scope: "environment-defaults",
     searchTerms: [
       msg(
@@ -818,35 +884,35 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "new-threads",
     title: msg("New threads"),
-    to: "/settings/providers",
+    to: "/settings/threads",
     scope: "project-defaults",
     searchTerms: [msg("default workspace mode draft local worktree")],
   },
   {
     id: "worktree-submodules",
     title: msg("Submodules"),
-    to: "/settings/projects",
+    to: "/settings/worktrees",
     scope: "project-defaults",
-    searchTerms: [msg("git submodule init recursive top-level none worktree deck.json")],
+    searchTerms: [msg("git submodule init recursive top-level none worktree t3.json")],
   },
   {
     id: "start-from-origin",
     title: msg("Start from remote"),
-    to: "/settings/projects",
+    to: "/settings/worktrees",
     scope: "project-defaults",
     searchTerms: [msg("new worktrees start remote origin latest fetched branch local")],
   },
   {
     id: "add-project-starts-in",
     title: msg("Add project starts in"),
-    to: "/settings/providers",
+    to: "/settings/threads",
     scope: "environment-defaults",
     searchTerms: [msg("base directory folder browser path home")],
   },
   {
     id: "ghq-clone-layout",
     title: msg("Clone into host folders"),
-    to: "/settings/providers",
+    to: "/settings/threads",
     scope: "environment-defaults",
     searchTerms: [msg("ghq clone destination host owner repository root layout")],
   },
@@ -884,54 +950,54 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "text-generation-model",
     title: msg("Text generation model"),
-    to: "/settings/providers",
+    to: "/settings/threads",
     scope: "project-defaults",
     searchTerms: [msg("generated thread titles source control content default provider")],
   },
   {
     id: "thread-title-instructions",
     title: msg("Thread title instructions"),
-    to: "/settings/providers",
+    to: "/settings/threads",
     scope: "project-defaults",
     searchTerms: [msg("generated thread titles prompt custom style naming rename regenerate")],
   },
   {
     id: "app-version",
     title: msg("Version"),
-    to: "/settings/system",
+    to: "/settings/about",
     searchTerms: [msg("about check for updates download install upgrade release")],
   },
   {
     id: "update-track",
     title: msg("Update track"),
-    to: "/settings/system",
+    to: "/settings/about",
     searchTerms: [msg("release channel stable latest nightly prerelease")],
     releaseChannelOnly: true,
   },
   {
     id: "cli-command",
-    title: msg("deck command"),
-    to: "/settings/system",
+    title: msg("t3 command"),
+    to: "/settings/about",
     searchTerms: [msg("cli terminal shell path install command line")],
     desktopOnly: true,
   },
   {
     id: "mobile-app",
     title: msg("Mobile app"),
-    to: "/settings/system",
+    to: "/settings/about",
     searchTerms: [msg("phone tablet iPhone iPad iOS Android App Store Google Play QR")],
   },
   {
     id: "welcome-page",
     title: msg("Welcome page"),
-    to: "/settings/system",
+    to: "/settings/about",
     primaryEnvironmentOnly: true,
     searchTerms: [msg("onboarding setup first run getting started agents import projects")],
   },
   {
     id: "privacy-policy",
     title: msg("Privacy policy"),
-    to: "/settings/system",
+    to: "/settings/about",
     searchTerms: [msg("telemetry analytics usage data tracking legal opt out")],
   },
   {
@@ -945,28 +1011,28 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "diagnostics",
     title: msg("Diagnostics"),
-    to: "/settings/system",
+    to: "/settings/maintenance",
     searchTerms: [msg("logs traces processes resource history failures spans cpu memory")],
   },
   {
     id: "agent-feedback",
     title: msg("Agent feedback"),
-    to: "/settings/system",
+    to: "/settings/labs",
     scope: "environment-defaults",
     agentFeedbackOnly: true,
     searchTerms: [
-      msg("report bug problem deck team send feedback agents tools automatic when i ask"),
+      msg("report bug problem t3 team send feedback agents tools automatic when i ask"),
     ],
   },
   {
     id: "open-source-licenses",
     title: msg("Open source licenses"),
-    to: "/settings/system",
+    to: "/settings/about",
   },
   {
     id: "keybindings",
     title: msg("Keybindings"),
-    to: "/settings/general",
+    to: "/settings/keybindings",
     searchTerms: [msg("keyboard shortcuts hotkeys commands bindings json")],
   },
   ...KEYBINDING_SEARCH_ITEMS,
@@ -974,12 +1040,12 @@ export const SETTINGS_SEARCH_ITEMS = [
     id: "snap-shot-enabled",
     title: msg("SnapShots"),
     searchTerms: [msg("window capture screenshot")],
-    to: "/settings/tools",
+    to: "/settings/snap-shot",
   },
   {
     id: "snap-shot-accessibility",
     title: msg("Include app text"),
-    to: "/settings/tools",
+    to: "/settings/snap-shot",
     targetId: "snap-shot-enabled",
     searchTerms: [
       msg("capture accessibility data text UI structure elements privacy omit agent context"),
@@ -988,25 +1054,25 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "snap-shot-shortcut",
     title: msg("Capture shortcut"),
-    to: "/settings/tools",
+    to: "/settings/snap-shot",
     targetId: "snap-shot-enabled",
   },
   {
     id: "snap-shot-sound",
     title: msg("Capture sound"),
-    to: "/settings/tools",
+    to: "/settings/snap-shot",
     targetId: "snap-shot-enabled",
   },
   {
     id: "snap-shot-flash",
     title: msg("Capture flash"),
-    to: "/settings/tools",
+    to: "/settings/snap-shot",
     targetId: "snap-shot-enabled",
   },
   {
     id: "snap-shot-animations",
     title: msg("Capture animations"),
-    to: "/settings/tools",
+    to: "/settings/snap-shot",
     targetId: "snap-shot-enabled",
   },
   {
@@ -1054,19 +1120,19 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "scheduled-tasks",
     title: msg("Scheduled tasks"),
-    to: "/settings/tools",
+    to: "/settings/scheduled-tasks",
   },
   {
     id: "agent-browser-access",
     title: msg("Agent browser access"),
-    to: "/settings/tools",
+    to: "/settings/browser",
     scope: "project-defaults",
     searchTerms: [msg("allow disable enable open drive preview tools sessions project override")],
   },
   {
     id: "device-sources",
     title: msg("Device sources"),
-    to: "/settings/tools",
+    to: "/settings/devices",
     searchTerms: [
       msg(
         "device hosts ssh remote mac mini identity key connection eas expo cloud simlock pool gateway local simulators",
@@ -1076,87 +1142,87 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "agent-device-access",
     title: msg("Agents can use devices"),
-    to: "/settings/tools",
+    to: "/settings/devices",
     targetId: "devices",
     searchTerms: [msg("allow simulator emulator ios android drive tools sessions")],
   },
   {
     id: "device-hub",
     title: msg("Use devices"),
-    to: "/settings/tools",
+    to: "/settings/devices",
     targetId: "devices",
     searchTerms: [msg("device hub simulator emulator ios android install start version")],
   },
   {
     id: "device-platform-support",
     title: msg("Local simulators"),
-    to: "/settings/tools",
+    to: "/settings/devices",
     targetId: "device-sources",
     searchTerms: [msg("simulator support xcode android studio sdk avd runtime")],
   },
   {
     id: "browser-profiles",
     title: msg("Browser profiles"),
-    to: "/settings/tools",
+    to: "/settings/browser",
     targetId: "browser",
   },
   {
     id: "browser-default-profile",
     title: msg("Default browser profile"),
-    to: "/settings/tools",
+    to: "/settings/browser",
     targetId: "browser-profiles",
   },
   {
     id: "browser-default-viewport",
     title: msg("Default browser viewport"),
-    to: "/settings/tools",
+    to: "/settings/browser",
     searchTerms: [msg("preview size width height device desktop mobile rotate")],
   },
   {
     id: "browser-default-zoom",
     title: msg("Default browser zoom"),
-    to: "/settings/tools",
+    to: "/settings/browser",
     searchTerms: [msg("preview page scale tabs percent")],
   },
   {
     id: "browser-default-appearance",
     title: msg("Default browser appearance"),
-    to: "/settings/tools",
+    to: "/settings/browser",
     searchTerms: [msg("preview color scheme light dark system os")],
   },
   {
     id: "browser-recording-frame-rate",
     title: msg("Browser recording frame rate"),
-    to: "/settings/tools",
+    to: "/settings/browser",
   },
   {
     id: "browser-recording-key-presses",
     title: msg("Show key presses in recordings"),
-    to: "/settings/tools",
+    to: "/settings/browser",
     searchTerms: [msg("browser preview keyboard shortcuts keystrokes overlay capture")],
   },
   {
     id: "browser-recording-mouse-presses",
     title: msg("Show mouse presses in recordings"),
-    to: "/settings/tools",
+    to: "/settings/browser",
     searchTerms: [msg("browser preview clicks buttons drag overlay capture")],
   },
   {
     id: "browser-link-target",
     title: msg("Open links in"),
-    to: "/settings/tools",
+    to: "/settings/browser",
     searchTerms: [msg("links default browser in-app browser external open")],
   },
   {
     id: "browser-search-engine",
     title: msg("Search engine"),
-    to: "/settings/tools",
+    to: "/settings/browser",
     searchTerms: [msg("address bar duckduckgo google bing brave kagi ecosia custom url")],
   },
   {
     id: "pull-request-links-open-in-app",
-    title: msg("Open pull requests in Deck Code"),
-    to: "/settings/appearance",
+    title: msg("Open pull requests in T3 Code"),
+    to: "/settings/diffs",
     searchTerms: [
       `pr commit links ${SOURCE_CONTROL_HOST_LABELS} browser external click default pull request view panel`,
     ],
@@ -1164,20 +1230,20 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "browser-auto-show-floating-preview",
     title: msg("Auto-show floating preview"),
-    to: "/settings/tools",
+    to: "/settings/browser",
     searchTerms: [msg("agent opens browser device simulator pop into view hide")],
   },
   {
     id: "automatic-pull",
     title: msg("Automatically pull"),
-    to: "/settings/projects",
+    to: "/settings/source-control",
     scope: "project-defaults",
     searchTerms: [msg("auto pull default branch current checkout fast forward upstream")],
   },
   {
     id: "remove-agent-credits-on-merge",
     title: msg("Remove agent credits when merging"),
-    to: "/settings/projects",
+    to: "/settings/source-control",
     scope: "project-defaults",
     searchTerms: [
       `pull request ${SOURCE_CONTROL_HOST_LABELS} squash co-authored-by attribution claude codex generated`,
@@ -1186,21 +1252,21 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "pull-request-merge-method",
     title: msg("Default merge method"),
-    to: "/settings/projects",
+    to: "/settings/source-control",
     scope: "project-defaults",
     searchTerms: [msg("pull request merge squash rebase last selected")],
   },
   {
     id: "issue-trackers",
     title: msg("Issue trackers"),
-    to: "/settings/projects",
+    to: "/settings/source-control",
     scope: "environment-defaults",
     searchTerms: [msg("linear jira issues tracker team api key connect bind project")],
   },
   {
     id: "source-control",
     title: msg("Source control"),
-    to: "/settings/projects",
+    to: "/settings/source-control",
     scope: "environment-defaults",
     searchTerms: [
       `version control git ${SOURCE_CONTROL_HOST_TERMS} hosting integrations credentials scan server environment`,
@@ -1209,7 +1275,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "git-fetch-interval",
     title: msg("Git fetch interval"),
-    to: "/settings/system",
+    to: "/settings/maintenance",
     targetId: "background-activity",
     searchTerms: [
       msg("automatic remote branch refresh background credentials security keys seconds off"),
@@ -1220,7 +1286,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "worktree-branch-naming",
     title: msg("Worktree branch naming"),
-    to: "/settings/projects",
+    to: "/settings/worktrees",
     searchTerms: [msg("static semantic prefix custom prompt instructions feat fix refactor chore")],
     environmentOnly: true,
     scope: "project-defaults",
@@ -1229,7 +1295,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "source-control-writing-style",
     title: msg("Commit and pull request writing"),
-    to: "/settings/projects",
+    to: "/settings/source-control",
     searchTerms: [
       msg(
         "repository conventions conventional commits custom instructions commit messages change pr pull request merge request titles descriptions body style prompt write my own",
@@ -1240,7 +1306,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "follow-change-request-templates",
     title: msg("Follow pull request templates"),
-    to: "/settings/projects",
+    to: "/settings/source-control",
     searchTerms: [
       msg("repository pr pull request merge request change request description structure"),
     ],
@@ -1249,7 +1315,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "source-control-writer-model",
     title: msg("Source control writer model"),
-    to: "/settings/projects",
+    to: "/settings/source-control",
     searchTerms: [
       msg("override generated commit change request pr titles descriptions branch bookmark"),
     ],
@@ -1259,14 +1325,14 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "review-guides",
     title: msg("Review guides (beta)"),
-    to: "/settings/projects",
+    to: "/settings/source-control",
     searchTerms: [msg("pull request pr guided review guide tour beta experimental")],
     environmentOnly: true,
   },
   {
     id: "review-guide-model",
     title: msg("Review guide model"),
-    to: "/settings/projects",
+    to: "/settings/source-control",
     // Hidden until review guides are on, so a search lands on the switch that shows it.
     targetId: "review-guides",
     searchTerms: [msg("pull request pr guided review guide brief maintainer")],
@@ -1276,7 +1342,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "review-guide-instructions",
     title: msg("Review guide instructions"),
-    to: "/settings/projects",
+    to: "/settings/source-control",
     targetId: "review-guides",
     searchTerms: [msg("pull request pr guided review guide preferences taste prompt custom")],
     environmentOnly: true,
@@ -1286,7 +1352,7 @@ export const SETTINGS_SEARCH_ITEMS = [
     id: "project-actions",
     title: msg("Actions"),
     to: "/settings/projects",
-    searchTerms: [msg("commands scripts setup run dev server checkout worktree deck.json import")],
+    searchTerms: [msg("commands scripts setup run dev server checkout worktree t3.json import")],
   },
   {
     id: "project-repositories",
@@ -1297,21 +1363,21 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "environment-icon",
     title: msg("Environment icon"),
-    to: "/settings/environments",
+    to: "/settings/access",
     targetId: "connections-environment",
     searchTerms: [msg("machine glyph sidebar mac mini studio laptop desktop server cloud vm")],
   },
   {
     id: "local-environment",
     title: msg("Local environment"),
-    to: "/settings/environments",
+    to: "/settings/connections",
     searchTerms: [msg("turn off on disable enable local server agents remote only restart")],
     desktopOnly: true,
   },
   {
     id: "network-access",
     title: msg("Network access"),
-    to: "/settings/environments",
+    to: "/settings/access",
     targetId: "connections-environment",
     searchTerms: [msg("expose backend remote pairing local machine interfaces host restart")],
     localBackendManagementOnly: true,
@@ -1319,7 +1385,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "tailscale-https",
     title: msg("Tailscale HTTPS"),
-    to: "/settings/environments",
+    to: "/settings/access",
     targetId: "connections-environment",
     searchTerms: [msg("serve magicdns endpoint remote secure network")],
     desktopOnly: true,
@@ -1328,7 +1394,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "wsl-backend",
     title: msg("WSL backend"),
-    to: "/settings/environments",
+    to: "/settings/access",
     searchTerms: [
       msg(
         "windows subsystem linux distro second server projects stop windows backend restart wsl only",
@@ -1343,7 +1409,7 @@ export const SETTINGS_SEARCH_ITEMS = [
     id: "deck-connect",
     localEnvironmentOnly: true,
     title: msg("Deck Connect"),
-    to: "/settings/environments",
+    to: "/settings/access",
     targetId: "connections-environment",
     searchTerms: [msg("managed tunnel cloud other devices remote tunnels limit deck chat")],
     desktopOnly: true,
@@ -1352,10 +1418,10 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "connect-device-approval",
     title: msg("Require approval for new devices"),
-    to: "/settings/environments",
+    to: "/settings/access",
     targetId: "connections-environment",
     searchTerms: [
-      msg("deck connect devices approve deny trust revoke pairing code security account"),
+      msg("t3 connect devices approve deny trust revoke pairing code security account"),
     ],
     cloudOnly: true,
     managedTunnelOnly: true,
@@ -1364,9 +1430,9 @@ export const SETTINGS_SEARCH_ITEMS = [
     id: "hold-webhooks-while-offline",
     localEnvironmentOnly: true,
     title: msg("Hold webhooks while offline"),
-    to: "/settings/environments",
+    to: "/settings/access",
     targetId: "connections-environment",
-    searchTerms: [msg("webhook automations offline queue mailbox deck connect")],
+    searchTerms: [msg("webhook automations offline queue mailbox t3 connect")],
     cloudOnly: true,
     managedTunnelOnly: true,
   },
@@ -1374,7 +1440,7 @@ export const SETTINGS_SEARCH_ITEMS = [
     id: "publish-agent-activity",
     localEnvironmentOnly: true,
     title: msg("Publish agent activity"),
-    to: "/settings/environments",
+    to: "/settings/access",
     targetId: "connections-environment",
     searchTerms: [msg("mobile push notifications live activities cloud tunnel")],
     cloudOnly: true,
@@ -1382,7 +1448,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "preview-tunnel",
     title: msg("Preview tunnel"),
-    to: "/settings/environments",
+    to: "/settings/access",
     targetId: "connections-environment",
     searchTerms: [
       msg("localhost loopback port forwarding open on this device browser tabs stream security"),
@@ -1391,7 +1457,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "connections-environment",
     title: msg("This machine"),
-    to: "/settings/environments",
+    to: "/settings/access",
     searchTerms: [
       msg(
         "connections server backend local remote access administrative permissions scope pairing links qr code authorized clients sessions revoke endpoint",
@@ -1402,20 +1468,20 @@ export const SETTINGS_SEARCH_ITEMS = [
     id: "linked-environments",
     peerLinksOnly: true,
     title: msg("Linked environments"),
-    to: "/settings/environments",
+    to: "/settings/connections",
     targetId: "linked-environments",
     searchTerms: [msg("link peer another machine vps agents work there handoff pairing code")],
   },
   {
     id: "remote-environments",
     title: msg("Environments"),
-    to: "/settings/environments",
-    searchTerms: [msg("add pair backend host code ssh config agent tunnel saved deck connect")],
+    to: "/settings/connections",
+    searchTerms: [msg("add pair backend host code ssh config agent tunnel saved t3 connect")],
   },
   {
     id: "load-balancing",
     title: msg("Load balancing"),
-    to: "/settings/environments",
+    to: "/settings/connections",
     searchTerms: [
       msg(
         "automatic machine environment resources cpu memory capacity preference weight shared projects",
@@ -1425,7 +1491,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "pull-request-routing",
     title: msg("Pull request sharing"),
-    to: "/settings/environments",
+    to: "/settings/connections",
     searchTerms: [
       `pull request routing trusted environments shared credentials permissions read actions source control ${SOURCE_CONTROL_HOST_LABELS}`,
     ],
@@ -1433,14 +1499,14 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "secret-providers",
     title: msg("Secret providers"),
-    to: "/settings/environments",
+    to: "/settings/secrets",
     searchTerms: [msg("1password vault credentials api key")],
     secretProvidersOnly: true,
   },
   {
     id: "secret-providers-add",
     title: msg("Add secret provider"),
-    to: "/settings/environments",
+    to: "/settings/secrets",
     targetId: "secret-providers",
     searchTerms: [msg("new 1password vault op cli account")],
     secretProvidersOnly: true,
@@ -1448,7 +1514,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "archive",
     title: msg("Archived threads"),
-    to: "/settings/system",
+    to: "/settings/archived",
     searchTerms: [msg("restore reopen deleted history projects")],
   },
 ] as const satisfies ReadonlyArray<SettingsSearchItem>;
@@ -1464,55 +1530,29 @@ const SETTINGS_CATEGORY_SCOPES: Readonly<Record<SettingsPath, SettingsSearchScop
   "/settings/voice": null,
   "/settings/appearance": null,
   "/settings/chat": null,
-  "/settings/memory": null,
   "/settings/diffs": null,
   "/settings/snap-shot": null,
   "/settings/keybindings": null,
   "/settings/providers": null,
   "/settings/threads": null,
-  "/settings/tools": null,
-  "/settings/safety": null,
   "/settings/browser": null,
   "/settings/devices": null,
   "/settings/source-control": "environment-defaults",
   "/settings/worktrees": "project-defaults",
-  "/settings/environments": "connections",
   "/settings/connections": "connections",
   "/settings/access": "connections",
   "/settings/secrets": null,
   "/settings/scheduled-tasks": null,
-  "/settings/system": null,
   "/settings/maintenance": null,
-  "/settings/import": "environment",
   "/settings/labs": null,
   "/settings/about": null,
   "/settings/archived": "project-defaults",
 };
 
 const RENAMED_SETTINGS_PATHS: Readonly<Record<string, SettingsPath>> = {
-  "/settings/keybindings": "/settings/general",
-  "/settings/diffs": "/settings/appearance",
-  "/settings/voice": "/settings/chat",
-  "/settings/memory": "/settings/chat",
-  "/settings/threads": "/settings/providers",
-  "/settings/source-control": "/settings/projects",
-  "/settings/worktrees": "/settings/projects",
-  "/settings/browser": "/settings/system",
-  "/settings/scheduled-tasks": "/settings/system",
-  "/settings/snap-shot": "/settings/system",
-  "/settings/devices": "/settings/system",
-  "/settings/integrations": "/settings/system",
-  "/settings/environments": "/settings/system",
-  "/settings/connections": "/settings/system",
-  "/settings/access": "/settings/system",
-  "/settings/secrets": "/settings/system",
-  "/settings/maintenance": "/settings/system",
-  "/settings/storage": "/settings/system",
-  "/settings/import": "/settings/system",
-  "/settings/labs": "/settings/system",
-  "/settings/beta": "/settings/system",
-  "/settings/about": "/settings/system",
-  "/settings/archived": "/settings/system",
+  "/settings/integrations": "/settings/browser",
+  "/settings/storage": "/settings/maintenance",
+  "/settings/beta": "/settings/labs",
 };
 const SPLIT_SETTINGS_PATHS: ReadonlySet<string> = new Set([
   "/settings/general",
@@ -1523,10 +1563,9 @@ const SPLIT_SETTINGS_PATHS: ReadonlySet<string> = new Set([
 ]);
 // Section anchors that moved but are not search results themselves.
 const MOVED_SECTION_ANCHORS: Readonly<Record<string, SettingsPath>> = {
-  "authorized-clients": "/settings/system",
-  "text-generation": "/settings/providers",
-  about: "/settings/system",
-  keybindings: "/settings/general",
+  "authorized-clients": "/settings/access",
+  "text-generation": "/settings/threads",
+  about: "/settings/about",
 };
 
 /** Where an old settings link now lives. Its anchor finds the page its row moved to. */
@@ -1626,19 +1665,12 @@ export function useSearchableSetting() {
   };
 }
 
-const REMOVED_SETTINGS_PATHS = new Set<SettingsPath>([
-  "/settings/devices",
-  "/settings/connections",
-  "/settings/access",
-]);
-
 export function filterAvailableSettingsSearchItems(
   availability: SettingsSearchAvailability,
 ): ReadonlyArray<SettingsSearchItem> {
   const items: ReadonlyArray<SettingsSearchItem> = SETTINGS_SEARCH_ITEMS;
   return items.filter(
     (item) =>
-      !REMOVED_SETTINGS_PATHS.has(item.to) &&
       (!item.cloudOnly || availability.hasCloudPublicConfig) &&
       (!item.environmentOnly || availability.hasEnvironment) &&
       (!item.providerSettingsOnly || availability.hasProviderSettingsEnvironment) &&
@@ -1657,16 +1689,6 @@ export function filterAvailableSettingsSearchItems(
   );
 }
 
-const ACTIVE_SETTINGS_SEARCH_PATHS: ReadonlySet<SettingsPath> = new Set([
-  "/settings/general",
-  "/settings/appearance",
-  "/settings/chat",
-  "/settings/providers",
-  "/settings/projects",
-  "/settings/system",
-  "/settings/diagnostics",
-]);
-
 /** The settings that exist on this platform and app channel. */
 export function settingsForThisPlatform(
   items: ReadonlyArray<SettingsSearchItem>,
@@ -1674,7 +1696,6 @@ export function settingsForThisPlatform(
   const platform = typeof navigator === "undefined" ? "" : navigator.platform;
   return items.filter(
     (item) =>
-      ACTIVE_SETTINGS_SEARCH_PATHS.has(item.to) &&
       (isElectron || item.desktopOnly !== true) &&
       (!item.releaseChannelOnly || isElectron || HOSTED_APP_CHANNEL !== null) &&
       (!item.macOnly || isMacPlatform(platform)) &&
@@ -1689,6 +1710,17 @@ function titleMatchRank(title: string, query: string, queryTokens: ReadonlyArray
   return queryTokens.every((token) => title.includes(token)) ? 2 : 0;
 }
 
+const HIDDEN_SETTINGS_PATHS: ReadonlySet<SettingsPath> = new Set([
+  "/settings/devices",
+  "/settings/scheduled-tasks",
+  "/settings/connections",
+  "/settings/access",
+  "/settings/maintenance",
+  "/settings/labs",
+  "/settings/about",
+  "/settings/archived",
+]);
+
 export function searchSettings(
   query: string,
   items: ReadonlyArray<SettingsSearchItem> = SETTINGS_SEARCH_ITEMS,
@@ -1699,6 +1731,7 @@ export function searchSettings(
   const queryTokens = normalizedQuery.split(" ");
 
   return settingsForThisPlatform(items)
+    .filter((item) => !HIDDEN_SETTINGS_PATHS.has(item.to))
     .flatMap((item, index) => {
       const title = normalizeSearchText(decodeMsg(item.title));
       // The title as displayed, so search also works in the active language.

@@ -1,54 +1,37 @@
 import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
 import { scopeProjectRef, scopeThreadRef } from "@deckcode/client-runtime/environment";
-import { selectProjectGroupingSettings } from "@deckcode/client-runtime/state/project-grouping";
 import { planProjectRemoval } from "@deckcode/client-runtime/state/projects";
 import { mapAtomCommandResult, settlePromise } from "@deckcode/client-runtime/state/runtime";
-import type { ContextMenuSource, ScopedProjectRef } from "@deckcode/contracts";
-import { useRouter } from "@tanstack/react-router";
+import type { ContextMenuSource } from "@deckcode/contracts";
 import { useGT, useMessages } from "gt-react";
 
 import { stackedThreadToast, toastManager } from "../components/ui/toast";
 import { useComposerDraftStore } from "../composerDraftStore";
 import { readLocalApi } from "../localApi";
 import { releaseProjectDraftUploads } from "../lib/composerDraftUploads";
-import {
-  getSidebarProjectSettingsKey,
-  type SidebarProjectSnapshot,
-} from "../sidebarProjectGrouping";
-import { useProjects, useQuietThreadShells, waitForProjectRemoval } from "../state/entities";
+import { type SidebarProjectSnapshot } from "../sidebarProjectGrouping";
+import { useQuietThreadShells, waitForProjectRemoval } from "../state/entities";
 import { readUnloadedThreadCount } from "../state/olderSettledShelf";
 import { projectEnvironment } from "../state/projects";
 import { useOrchestrationCommand } from "../state/use-orchestration-command";
 import { useCopyToClipboard } from "./useCopyToClipboard";
 import { checkProjectAccess, reportProjectFailure, useProjectPin } from "./useProjectGroupUpdate";
-import { useClientSettings } from "./useSettings";
 import { useStableCallback } from "./useStableCallback";
 
 export interface ProjectContextMenuRequest {
   readonly group: SidebarProjectSnapshot;
   readonly position: { readonly x: number; readonly y: number };
   readonly source: ContextMenuSource;
-  readonly projectRef?: ScopedProjectRef | undefined;
   readonly onNewThread: () => void;
-  readonly onOpenSettings?: (() => void) | undefined;
 }
 
-type ProjectContextMenuAction =
-  | "new-thread"
-  | "project-settings"
-  | "copy-path"
-  | "pin"
-  | "unpin"
-  | "delete-project";
+type ProjectContextMenuAction = "new-thread" | "copy-path" | "pin" | "unpin" | "delete-project";
 
 /** The right-click project menu shared by sidebar folders and project pickers. */
 export function useProjectContextMenu() {
   const gt = useGT();
   const m = useMessages();
-  const router = useRouter();
-  const projects = useProjects();
   const threads = useQuietThreadShells();
-  const projectGroupingSettings = useClientSettings(selectProjectGroupingSettings);
   const deleteProject = useOrchestrationCommand(projectEnvironment.delete, {
     reportFailure: false,
   });
@@ -74,7 +57,6 @@ export function useProjectContextMenu() {
         api.contextMenu.show<ProjectContextMenuAction>(
           [
             { id: "new-thread", label: gt("New thread"), icon: "message-square-plus" },
-            { id: "project-settings", label: gt("Project settings"), icon: "settings" },
             { id: "copy-path", label: gt("Copy path"), icon: "copy" },
             ...(canPinProjectGroup(group)
               ? [
@@ -102,23 +84,6 @@ export function useProjectContextMenu() {
       switch (clicked.value) {
         case "new-thread":
           request.onNewThread();
-          return;
-        case "project-settings":
-          if (request.onOpenSettings) {
-            request.onOpenSettings();
-          } else {
-            void router.navigate({
-              to: "/projects/$projectKey",
-              params: {
-                projectKey: getSidebarProjectSettingsKey(
-                  group,
-                  projectGroupingSettings,
-                  projects,
-                  request.projectRef,
-                ),
-              },
-            });
-          }
           return;
         case "copy-path":
           copyPathToClipboard(group.workspaceRoot, { path: group.workspaceRoot });

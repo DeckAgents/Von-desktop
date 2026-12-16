@@ -470,7 +470,7 @@ function RightPanelEmptyState(props: {
   ] as const;
 
   const actions = chatMode
-    ? allActions.filter((action) => action.shortcut === "B" || action.shortcut === "F")
+    ? allActions.filter((action) => action.shortcut === "B" || action.shortcut === "S")
     : allActions;
 
   type SurfaceAction = (typeof allActions)[number];
@@ -1385,7 +1385,7 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
       : []),
   ] as const;
   const addSurfaceActions = chatMode
-    ? allAddSurfaceActions.filter((action) => action.shortcut === "B" || action.shortcut === "F")
+    ? allAddSurfaceActions.filter((action) => action.shortcut === "B" || action.shortcut === "S")
     : allAddSurfaceActions;
   const canAddSurface = addSurfaceActions.some((action) => action.available);
 
