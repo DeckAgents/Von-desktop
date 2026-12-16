@@ -34,7 +34,7 @@ export const DesktopBrowserCommand = Schema.Union([
   Schema.Struct({
     type: Schema.Literal("pointer"),
     ...TabKey,
-    phase: Schema.Literals(["move", "click", "scroll"]),
+    phase: Schema.Literals(["move", "click"]),
     x: Schema.Finite,
     y: Schema.Finite,
   }),

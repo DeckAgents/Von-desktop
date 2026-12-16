@@ -22,15 +22,7 @@ import {
 } from "./keybindings";
 
 export type ComposerTriggerKind = "path" | "pull-request" | "slash-command";
-export type ComposerSlashCommand =
-  | "model"
-  | "side"
-  | "btw"
-  | "clear"
-  | "plan"
-  | "research"
-  | "computer-use"
-  | "browser-use";
+export type ComposerSlashCommand = "model" | "side" | "btw" | "clear" | "plan" | "research";
 
 const PLAN_SLASH_COMMAND_PATTERN = /(?:^|\s)\/plan(?=\s|$)/i;
 

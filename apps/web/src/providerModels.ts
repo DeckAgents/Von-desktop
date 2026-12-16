@@ -13,15 +13,8 @@ import { createModelCapabilities, resolveSelectableModel } from "@deckcode/share
 const EMPTY_CAPABILITIES: ModelCapabilities = createModelCapabilities({
   optionDescriptors: [],
 });
-const DEFAULT_DRIVER_KIND = ProviderDriverKind.make("anthropic");
+const DEFAULT_DRIVER_KIND = ProviderDriverKind.make("codex");
 const RUNTIME_MODEL_CATALOG_DRIVERS: ReadonlySet<string> = new Set([
-  "anthropic",
-  "openai",
-  "google",
-  "openrouter",
-  "xai",
-  "deepseek",
-  "openaiCompatible",
   "codex",
   "opencode",
   "antigravity",

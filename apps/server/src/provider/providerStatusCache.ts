@@ -28,13 +28,6 @@ const mergeProviderModels = (
 };
 
 const BUILT_IN_DRIVER_ORDER: ReadonlyArray<string> = [
-  "anthropic",
-  "openai",
-  "google",
-  "openrouter",
-  "xai",
-  "deepseek",
-  "openaiCompatible",
   "codex",
   "claudeAgent",
   "cursor",

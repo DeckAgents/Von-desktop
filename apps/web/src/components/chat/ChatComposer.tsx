@@ -1331,14 +1331,6 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
       name: "research",
       description: gt("Research deeply before answering"),
     },
-    {
-      name: "computer-use",
-      description: gt("Operate the virtual desktop with the computer tool"),
-    },
-    {
-      name: "browser-use",
-      description: gt("Drive the shared sidebar browser with the browser tool"),
-    },
     ...(props.sideChatAvailable === true
       ? [
           {
@@ -2238,12 +2230,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
         if (applied) setComposerHighlightedItemId(null);
         return;
       }
-      if (
-        item.command === "plan" ||
-        item.command === "research" ||
-        item.command === "computer-use" ||
-        item.command === "browser-use"
-      ) {
+      if (item.command === "plan" || item.command === "research") {
         const replacement = `/${item.command} `;
         const applied = applyPromptReplacement(trigger.rangeStart, trigger.rangeEnd, replacement, {
           expectedText: snapshot.value.slice(trigger.rangeStart, trigger.rangeEnd),

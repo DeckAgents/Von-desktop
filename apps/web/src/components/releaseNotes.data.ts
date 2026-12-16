@@ -115,41 +115,6 @@ function getCuratedReleases(): Record<string, Omit<ReleaseNotesEntry, "changelog
         },
       ],
     },
-    "0.2.29": {
-      version: "0.2.29",
-      dateLabel: m(msg("December 2026")),
-      summary: m(
-        msg(
-          "Unified agent harness, /computer and /browser sidebar automation, and smooth paragraph fade-in streaming.",
-        ),
-      ),
-      items: [
-        {
-          title: m(msg("Unified agent harness")),
-          description: m(
-            msg(
-              "Providers now run through a shared Deck harness loop for consistent tool execution and behavior across models.",
-            ),
-          ),
-        },
-        {
-          title: m(msg("/computer and /browser in the sidebar")),
-          description: m(
-            msg(
-              "Added /computer and /browser composer commands, dedicated sidebar surfaces, and live browser cursor automation.",
-            ),
-          ),
-        },
-        {
-          title: m(msg("Smooth paragraph-by-paragraph streaming")),
-          description: m(
-            msg(
-              "Assistant replies now stream paragraph by paragraph with a smooth opacity fade-in as each block arrives.",
-            ),
-          ),
-        },
-      ],
-    },
     "0.2.28": {
       version: "0.2.28",
       dateLabel: m(msg("December 2026")),

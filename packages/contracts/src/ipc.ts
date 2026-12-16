@@ -624,7 +624,7 @@ export const DesktopPreviewTabIdSchema = Schema.String.check(Schema.isTrimmed())
 
 export interface DesktopPreviewPointerEvent {
   tabId: string;
-  phase: "move" | "click" | "scroll";
+  phase: "move" | "click";
   x: number;
   y: number;
   sequence: number;

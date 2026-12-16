@@ -8,7 +8,10 @@ import { CodexDriver, type CodexDriverEnv } from "./Drivers/CodexDriver.ts";
 import { CursorDriver, type CursorDriverEnv } from "@deckcode/provider-cursor/server";
 import { FxDriver, type FxDriverEnv } from "@deckcode/provider-fx/server";
 import { GrokDriver, type GrokDriverEnv } from "@deckcode/provider-grok/server";
-import { ALL_HARNESS_DRIVERS, type HarnessDriverEnv } from "@deckcode/provider-harness/server";
+import {
+  OpenAICompatibleDriver,
+  type OpenAICompatibleDriverEnv,
+} from "@deckcode/provider-openai-compatible/server";
 import { OpenCodeDriver, type OpenCodeDriverEnv } from "@deckcode/provider-opencode/server";
 import type { OpenCodeSettings } from "@deckcode/provider-opencode/settings";
 import { mergeProviderInstanceEnvironment } from "@deckcode/provider-core/server/instanceEnvironment";
@@ -25,7 +28,6 @@ import * as Option from "effect/Option";
 
 import type * as ServerConfig from "../config.ts";
 import { detectOpenCodeBinaryPath } from "./OpenCodeInstallation.ts";
-import { withHarnessAdapter } from "./withHarnessAdapter.ts";
 
 // Hoisted out of the driver object literal so Effect.fn stays top-level.
 const createManagedOpenCodeDriver: ProviderDriver<
@@ -70,30 +72,27 @@ export type BuiltInDriversEnv =
   | CursorDriverEnv
   | FxDriverEnv
   | GrokDriverEnv
-  | HarnessDriverEnv
   | KiroDriverEnv
   | OpenCodeDriverEnv
   | ServerConfig.ServerConfig
+  | OpenAICompatibleDriverEnv
   | PiDriverEnv
   | MuseDriverEnv;
 
-const RAW_BUILT_IN_DRIVERS: ReadonlyArray<AnyProviderDriver<BuiltInDriversEnv>> = [
-  ...ALL_HARNESS_DRIVERS,
+export const BUILT_IN_DRIVERS: ReadonlyArray<AnyProviderDriver<BuiltInDriversEnv>> = [
   CodexDriver,
   ClaudeDriver,
   CursorDriver,
   GrokDriver,
   FxDriver,
   ManagedOpenCodeDriver,
+  OpenAICompatibleDriver,
   AntigravityDriver,
   KiroDriver,
   PiDriver,
   MuseDriver,
   AcpRegistryDriver,
 ];
-
-export const BUILT_IN_DRIVERS: ReadonlyArray<AnyProviderDriver<BuiltInDriversEnv>> =
-  RAW_BUILT_IN_DRIVERS.map((driver) => withHarnessAdapter(driver));
 
 export type BuiltInUsageReadersEnv =
   | ProviderUsageReaderEnv<typeof ClaudeDriver>

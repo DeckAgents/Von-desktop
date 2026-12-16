@@ -1,1 +1,0 @@
-export default "# session/model\n\n## POST /api/session/{sessionID}/model\n\nChange the model the session uses from its next model call on.\n\nBody:\n- `model: Model.Ref`\n\nReturns: nothing\n\n## Types\n\n- `Model.Ref`: `{ id: string; providerID: string; variant?: string }`\n";

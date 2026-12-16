@@ -62,12 +62,6 @@ export function isModelSelectionProviderEnabled(
 }
 
 const TEXT_GENERATION_FALLBACK_DRIVERS = [
-  "anthropic",
-  "openai",
-  "google",
-  "openrouter",
-  "xai",
-  "deepseek",
   "codex",
   "claudeAgent",
   "cursor",

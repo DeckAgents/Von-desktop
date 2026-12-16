@@ -11,10 +11,10 @@ import { modelShortName } from "@deckcode/provider-core/modelShortName";
 import { cursorClient } from "@deckcode/provider-cursor/client";
 import { fxClient } from "@deckcode/provider-fx/client";
 import { grokClient } from "@deckcode/provider-grok/client";
-import { HARNESS_PROVIDER_CLIENTS } from "@deckcode/provider-harness/client";
 import { kiroClient } from "@deckcode/provider-kiro/client";
 import { museClient } from "@deckcode/provider-muse/client";
 import { openCodeClient } from "@deckcode/provider-opencode/client";
+import { openAICompatibleClient } from "@deckcode/provider-openai-compatible/client";
 import { piClient } from "@deckcode/provider-pi/client";
 
 // OpenRouter's Ink and Cloud glyphs from https://openrouter.ai/brand.
@@ -29,7 +29,6 @@ export const openRouterIcon: ProviderIcon = {
 };
 
 export const providerClients = makeProviderClientRegistry([
-  ...HARNESS_PROVIDER_CLIENTS,
   {
     driverKind: ProviderDriverKind.make("codex"),
     label: "Codex",
@@ -48,6 +47,7 @@ export const providerClients = makeProviderClientRegistry([
   grokClient,
   fxClient,
   openCodeClient,
+  openAICompatibleClient,
   {
     driverKind: ProviderDriverKind.make("antigravity"),
     label: "Antigravity",

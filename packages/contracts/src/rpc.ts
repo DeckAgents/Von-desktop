@@ -420,13 +420,6 @@ import {
   DeviceShutdownInput,
 } from "./device.ts";
 import {
-  ComputerInputPayload,
-  ComputerRpcError,
-  ComputerSetControlPayload,
-  ComputerSubscribeInput,
-  ComputerViewportEvent,
-} from "./computer.ts";
-import {
   ServerConfigStreamEvent,
   DesktopUpdateCommitInput,
   OtlpEndpointCheckInput,
@@ -720,10 +713,6 @@ export const WS_METHODS = {
   deviceShutdown: "device.shutdown",
   deviceDetail: "device.detail",
   deviceAction: "device.action",
-
-  computerSubscribe: "computer.subscribe",
-  computerInput: "computer.input",
-  computerSetControl: "computer.setControl",
 
   serverProbe: "server.probe",
   serverGetConfig: "server.getConfig",
@@ -2553,23 +2542,6 @@ const WsSubscribePreviewEventsRpc = Rpc.make(WS_METHODS.subscribePreviewEvents, 
   stream: true,
 });
 
-const WsComputerSubscribeRpc = Rpc.make(WS_METHODS.computerSubscribe, {
-  payload: ComputerSubscribeInput,
-  success: ComputerViewportEvent,
-  error: EnvironmentAuthorizationError,
-  stream: true,
-});
-
-const WsComputerInputRpc = Rpc.make(WS_METHODS.computerInput, {
-  payload: ComputerInputPayload,
-  error: Schema.Union([ComputerRpcError, EnvironmentAuthorizationError]),
-});
-
-const WsComputerSetControlRpc = Rpc.make(WS_METHODS.computerSetControl, {
-  payload: ComputerSetControlPayload,
-  error: EnvironmentAuthorizationError,
-});
-
 const WsPreviewStopLocalServerRpc = Rpc.make(WS_METHODS.previewStopLocalServer, {
   payload: PreviewStopLocalServerInput,
   error: Schema.Union([PreviewStopLocalServerError, EnvironmentAuthorizationError]),
@@ -3560,9 +3532,6 @@ export const WsRpcGroup = RpcGroup.make(
   WsDeviceDetailRpc,
   WsDeviceActionRpc,
   WsSubscribeDeviceStateRpc,
-  WsComputerSubscribeRpc,
-  WsComputerInputRpc,
-  WsComputerSetControlRpc,
   WsSubscribeServerConfigRpc,
   WsSubscribeServerLifecycleRpc,
   WsSubscribeAuthAccessRpc,

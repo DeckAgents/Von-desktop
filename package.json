@@ -26,8 +26,7 @@
   },
   "type": "module",
   "scripts": {
-    "prepare": "vp config --no-agent && node scripts/build-harness.ts",
-    "build:harness": "node scripts/build-harness.ts",
+    "prepare": "vp config --no-agent",
     "dev": "node scripts/dev-runner.ts dev",
     "dev:share": "node scripts/dev-runner.ts dev --share",
     "dev:server": "node scripts/dev-runner.ts dev:server",

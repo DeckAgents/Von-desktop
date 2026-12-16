@@ -157,7 +157,7 @@ const targetLocator = (
 
 export type PointerReporter = (
   point: { readonly x: number; readonly y: number },
-  phase: "move" | "click" | "scroll",
+  phase: "move" | "click",
 ) => Promise<void>;
 const noPointer: PointerReporter = async () => {};
 
@@ -683,9 +683,7 @@ const capture = async (
       else running.set(stage, count);
     }
   };
-  const { renderScale, viewport } = metadataOnly
-    ? { renderScale: 1, viewport: input.page.viewportSize() ?? { width: 1280, height: 800 } }
-    : await track("metrics", () => renderingOf(input));
+  const { renderScale, viewport } = await track("metrics", () => renderingOf(input));
   // A late metrics reply must not begin a capture after viewers have resumed.
   if (Date.now() >= deadline) throw snapshotTimedOut();
   const scale = Math.min(1, MAX_SCREENSHOT_WIDTH / (viewport.width * renderScale));
@@ -703,10 +701,14 @@ const capture = async (
           Pick<PreviewAutomationSnapshot, "url" | "title" | "loading" | "visibleText">
         >,
     ),
-    metadataOnly
-      ? Promise.resolve({ data: "", full: undefined })
-      : track("screenshot", () =>
-          captureViewport(input.cdp, { format: "png" }).then(async (full) =>
+    // A cheap real frame still sizes the screenshot; computing it from metrics drifted from the PNG.
+    track("screenshot", () =>
+      metadataOnly
+        ? captureViewport(input.cdp, { format: "jpeg", quality: 10 }).then((data) => ({
+            data,
+            full: undefined,
+          }))
+        : captureViewport(input.cdp, { format: "png" }).then(async (full) =>
             scale < 1
               ? {
                   data: await shrinkPng(input.cdp, full, scale),
@@ -714,14 +716,14 @@ const capture = async (
                 }
               : { data: full, full: undefined },
           ),
-        ),
+    ),
   ]);
   void pageAndScreenshot.catch(constVoid);
   // Leaves time for the second read; a frame that never loads holds the tree until then.
   const tree = await track("accessibility tree", () =>
     input.page.ariaSnapshot({
       mode: "ai",
-      boxes: !metadataOnly,
+      boxes: true,
       timeout: Math.max(1, deadline - Date.now() - 2_000),
     }),
   );
@@ -764,9 +766,9 @@ const capture = async (
     consoleEntries: [...input.consoleEntries],
     networkEntries: [...input.networkEntries],
     actionTimeline: [...input.actionTimeline],
-    // Reports the viewport size when pixels were skipped.
+    // Reports the size the PNG path would have shrunk to.
     screenshot: metadataOnly
-      ? scaledSize(input.page.viewportSize() ?? { width: 1280, height: 800 }, scale)
+      ? scaledSize(jpegSize(data), scale)
       : { mimeType: "image/png" as const, data, ...pngSize(data) },
     ...(full !== undefined ? { fullScreenshot: { data: full, ...pngSize(full) } } : {}),
   };
@@ -806,45 +808,6 @@ export const snapshot = (input: SnapshotInput) =>
 
 export const snapshotMetadata = (input: SnapshotInput) =>
   runSnapshot(input, true) as Promise<PreviewAutomationSnapshotMetadata>;
-
-/**
- * Ultra-fast snapshot for the autonomous browser micro-loop: skips frame-readers, `innerText` walks,
- * layout metrics, and screenshots—only capturing `url`, `title`, and the AI `ariaSnapshot` tree.
- */
-export const snapshotFast = async (
-  input: SnapshotInput,
-): Promise<PreviewAutomationSnapshotMetadata> => {
-  const state = refsFor(input.page);
-  invalidateRefs(input.page);
-  const generation = state.generation;
-  const [title, tree] = await Promise.all([
-    input.page.title().catch(() => ""),
-    input.page.ariaSnapshot({
-      mode: "ai",
-      boxes: false,
-      timeout: SNAPSHOT_TIMEOUT_MS,
-    }),
-  ]);
-  const accessibilityTree = withoutTreeDataPayloads(tree)
-    .slice(0, MAX_VISIBLE_TEXT_LENGTH)
-    .replace(/\[ref=((?:f\d+)?e\d+)\]/g, (_match, nativeRef: string) => {
-      const ref = `deck-${generation}-${nativeRef}`;
-      state.refs.set(ref, nativeRef);
-      return `[ref=${ref}]`;
-    });
-  const viewport = input.page.viewportSize() ?? { width: 1280, height: 800 };
-  return {
-    url: withoutDataPayload(input.page.url()),
-    title,
-    loading: false,
-    visibleText: "",
-    accessibilityTree,
-    consoleEntries: [],
-    networkEntries: [],
-    actionTimeline: [],
-    screenshot: { width: viewport.width, height: viewport.height },
-  };
-};
 
 /** Return when a dialog opens; waiting for the action to finish would block until dialog resolution. */
 export const click = async (
@@ -1035,20 +998,12 @@ const typeKeys = async (page: Page, text: string, timeoutMs: number, deadline: n
   }
 };
 
-export const type = async (
-  page: Page,
-  input: PreviewAutomationTypeInput,
-  pointer: PointerReporter = noPointer,
-) => {
+export const type = async (page: Page, input: PreviewAutomationTypeInput) => {
   // One deadline across steps keeps the reply inside the broker's grace; Playwright reads 0 as none.
   const timeoutMs = input.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   const deadline = Date.now() + timeoutMs;
   const remaining = () => Math.max(1, deadline - Date.now());
   const locator = targetLocator(page, input);
-  if (locator !== null) {
-    const point = await targetPoint(page, locator, input, remaining).catch(() => null);
-    if (point) await pointer(point, "click");
-  }
   if (locator !== null && input.clear) {
     // Pickers and sliders take a value such as 2026-01-31 only from fill, and some reject an empty one.
     const timeout = remaining();
@@ -1163,29 +1118,13 @@ export const press = async (page: Page, input: PreviewAutomationPressInput) => {
   await page.keyboard.press([...(input.modifiers ?? []), input.key].join("+"));
 };
 
-export const scroll = async (
-  page: Page,
-  input: PreviewAutomationScrollInput,
-  pointer: PointerReporter = noPointer,
-) => {
+export const scroll = async (page: Page, input: PreviewAutomationScrollInput) => {
   const delta = [input.deltaX ?? 0, input.deltaY ?? 0] as const;
   const locator = targetLocator(page, input);
   if (locator === null) {
-    const viewport = page.viewportSize() ?? { width: 1280, height: 800 };
-    await pointer(
-      { x: Math.round(viewport.width / 2), y: Math.round(viewport.height / 2) },
-      "scroll",
-    );
     // Page-side code is passed as source: the server compiles without DOM types.
     await page.evaluate(`scrollBy(${delta[0]}, ${delta[1]})`);
     return;
-  }
-  const box = await locator.boundingBox().catch(() => null);
-  if (box) {
-    await pointer(
-      { x: Math.round(box.x + box.width / 2), y: Math.round(box.y + box.height / 2) },
-      "scroll",
-    );
   }
   await locator.evaluate((element, [x, y]) => element.scrollBy(x, y), delta);
 };

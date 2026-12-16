@@ -36,11 +36,9 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import { rpcInitialItems } from "./rpcInitialItems.ts";
 import { subscribeChatGptHandoff } from "./provider/CodexChatGptHandoff.ts";
-import { HarnessRuntime } from "@deckcode/provider-harness/server";
 import {
   AcpRegistryOperationError,
   CommandId,
-  ComputerRpcError,
   authScopeResponse,
   AuthAccessStreamError,
   type AuthAccessStreamEvent,
@@ -1616,7 +1614,6 @@ export const layerWsRpc = (
       const postTurnCheckService = yield* Effect.serviceOption(
         PostTurnCheckService.PostTurnCheckService,
       );
-      const harnessRuntime = yield* Effect.serviceOption(HarnessRuntime);
       const threadViewers = yield* ThreadViewers.ThreadViewers;
       const providerSessionManager = yield* ProviderSessionManager.ProviderSessionManagerV2;
       const scheduledTasks = yield* ScheduledTasks.ScheduledTaskService;
@@ -4052,30 +4049,6 @@ export const layerWsRpc = (
         [WS_METHODS.deviceDetail]: (input) => deviceService.detail(input),
         [WS_METHODS.deviceAction]: (input) => deviceService.action(input),
         [WS_METHODS.subscribeDeviceState]: (_input) => DeviceService.stateStream(deviceService),
-        [WS_METHODS.computerSubscribe]: (input) =>
-          Option.isSome(harnessRuntime)
-            ? harnessRuntime.value.computerViewport(input.threadId)
-            : Stream.empty,
-        [WS_METHODS.computerInput]: (input) =>
-          Option.isSome(harnessRuntime)
-            ? harnessRuntime.value.computerInput(input.threadId, input.input).pipe(
-                Effect.mapError(
-                  (cause) =>
-                    new ComputerRpcError({
-                      message: cause.message,
-                      cause,
-                    }),
-                ),
-              )
-            : Effect.fail(
-                new ComputerRpcError({
-                  message: "Harness runtime is unavailable on this server.",
-                }),
-              ),
-        [WS_METHODS.computerSetControl]: (input) =>
-          Option.isSome(harnessRuntime)
-            ? harnessRuntime.value.computerSetControl(input.threadId, input.mode)
-            : Effect.void,
         [WS_METHODS.previewStopLocalServer]: (input) => portDiscovery.stopServer(input),
         [WS_METHODS.subscribeDiscoveredLocalServers]: (input) =>
           Stream.callback<DiscoveredLocalServerList>((queue) =>

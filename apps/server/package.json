@@ -1,6 +1,6 @@
 {
   "name": "deck",
-  "version": "0.2.31",
+  "version": "0.2.32",
   "description": "Local-first server and multi-provider AI agent orchestration runtime for Deck Code.",
   "keywords": [
     "acp",
@@ -49,7 +49,6 @@
     "@deckcode/provider-cursor": "workspace:*",
     "@deckcode/provider-fx": "workspace:*",
     "@deckcode/provider-grok": "workspace:*",
-    "@deckcode/provider-harness": "workspace:*",
     "@deckcode/provider-kiro": "workspace:*",
     "@deckcode/provider-muse": "workspace:*",
     "@deckcode/provider-openai-compatible": "workspace:*",
