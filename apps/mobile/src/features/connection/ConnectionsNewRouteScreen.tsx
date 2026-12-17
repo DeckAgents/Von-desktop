@@ -420,7 +420,7 @@ function DeckConnectSection() {
         />
       ) : (
         <ListRow
-          label={gt("Sign in to {product}", { product: "Deck Connect" })}
+          label={gt("Sign in to {product}", { product: "Von Connect" })}
           description={gt("Reach your machines from anywhere, no network setup.")}
           disabled={!isLoaded}
           onPress={() => navigation.navigate("SettingsAuth")}

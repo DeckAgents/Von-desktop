@@ -27,9 +27,9 @@ function makeDoc(
     fileName: overrides.fileName,
     format: overrides.format,
     template: overrides.template ?? null,
-    relativePath: overrides.relativePath ?? `Deck Code/Notebook/${overrides.fileName}`,
+    relativePath: overrides.relativePath ?? `Von/Notebook/${overrides.fileName}`,
     absolutePath:
-      overrides.absolutePath ?? `/Users/me/Documents/Deck Code/Notebook/${overrides.fileName}`,
+      overrides.absolutePath ?? `/Users/me/Documents/Von/Notebook/${overrides.fileName}`,
     sizeBytes: overrides.sizeBytes ?? 1024,
     buildId: overrides.buildId ?? `build-${overrides.documentId}`,
     createdAt: overrides.createdAt ?? "2026-01-10T10:00:00.000Z",
@@ -219,10 +219,10 @@ describe("artifactsPage.logic", () => {
     );
 
     expect(
-      fallbackWorkspaceRootFromAbsolutePath("C:\\Users\\me\\Documents\\Deck Code\\Chats\\a.md"),
-    ).toBe("C:\\Users\\me\\Documents\\Deck Code\\Chats");
-    expect(fallbackWorkspaceRootFromAbsolutePath("/Users/me/Documents/Deck Code/Chats/a.md")).toBe(
-      "/Users/me/Documents/Deck Code/Chats",
+      fallbackWorkspaceRootFromAbsolutePath("C:\\Users\\me\\Documents\\Von\\Chats\\a.md"),
+    ).toBe("C:\\Users\\me\\Documents\\Von\\Chats");
+    expect(fallbackWorkspaceRootFromAbsolutePath("/Users/me/Documents/Von/Chats/a.md")).toBe(
+      "/Users/me/Documents/Von/Chats",
     );
     expect(fallbackWorkspaceRootFromAbsolutePath("a.md")).toBeNull();
   });

@@ -33,7 +33,7 @@ function reportFailure(title: string, cause: unknown) {
   });
 }
 
-/** Starts and removes the Deck Chat link that raises the Deck Connect tunnel cap. */
+/** Starts and removes the Von Chat link that raises the Von Connect tunnel cap. */
 export function useDeckChatLink() {
   const linkState = useManagedRelayDeckChatLink();
   const createLinkRequest = useAtomCommand(createManagedRelayDeckChatLinkRequestCommand, {
@@ -69,7 +69,7 @@ export function useDeckChatLink() {
       setLinkUrl(null);
       linkState.refresh();
     } else if (!isAtomCommandInterrupted(result)) {
-      reportFailure(m(msg("Could not unlink Deck Chat")), squashAtomCommandFailure(result));
+      reportFailure(m(msg("Could not unlink Von Chat")), squashAtomCommandFailure(result));
     }
     setPending(null);
   };

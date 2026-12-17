@@ -373,7 +373,7 @@ export function SchedulesPage() {
 
       {!targetEnvironmentId ? (
         <div className="py-12 text-center text-muted-foreground text-sm">
-          <T>Connect to a Deck Code environment to manage scheduled tasks.</T>
+          <T>Connect to a Von environment to manage scheduled tasks.</T>
         </div>
       ) : (
         <div className="flex flex-col gap-6">

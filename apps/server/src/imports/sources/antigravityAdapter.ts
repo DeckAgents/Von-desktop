@@ -54,9 +54,7 @@ function rowText(row: Record<string, unknown>): string {
   return "";
 }
 
-async function readAntigravityDb(
-  dbPath: string,
-): Promise<{
+async function readAntigravityDb(dbPath: string): Promise<{
   messages: ImportedMessage[];
   title?: string;
   createdAt?: unknown;

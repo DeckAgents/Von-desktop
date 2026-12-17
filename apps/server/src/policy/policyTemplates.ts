@@ -53,7 +53,7 @@ const policies = (): ReadonlyArray<Policy> => [
   {
     id: "Organization",
     title: "Organization",
-    help: 'Required whenever any other Deck Code policy is set: Deck Code will not start with policies that do not name an organization.\n\nUsers see the name as "Managed by <organization>" beside every control the policy locks. The support URL is optional.',
+    help: 'Required whenever any other Von policy is set: Von will not start with policies that do not name an organization.\n\nUsers see the name as "Managed by <organization>" beside every control the policy locks. The support URL is optional.',
     elements: [
       { kind: "text", name: "Organization", label: "Organization name" },
       { kind: "text", name: "SupportUrl", label: "Support URL (optional)" },
@@ -76,7 +76,7 @@ const policies = (): ReadonlyArray<Policy> => [
   {
     id: "Clients",
     title: "Allowed clients",
-    help: "What may connect to Deck Code on this machine.\n\nWithout Remote, Deck Code only listens on this machine, does not create pairing links, signs out devices that paired earlier, and turns Deck Connect off. Check at least one client.\n\nDisabled or Not Configured: no restriction.",
+    help: "What may connect to Von on this machine.\n\nWithout Remote, Von only listens on this machine, does not create pairing links, signs out devices that paired earlier, and turns Von Connect off. Check at least one client.\n\nDisabled or Not Configured: no restriction.",
     elements: [
       {
         kind: "checkbox",
@@ -103,8 +103,8 @@ const policies = (): ReadonlyArray<Policy> => [
   },
   {
     id: "Connect",
-    title: "Allow Deck Connect",
-    help: "Disabled turns Deck Connect off and unlinks this machine. Other remote access still follows Allowed clients.\n\nEnabled or Not Configured leaves Deck Connect available.",
+    title: "Allow Von Connect",
+    help: "Disabled turns Von Connect off and unlinks this machine. Other remote access still follows Allowed clients.\n\nEnabled or Not Configured leaves Von Connect available.",
     toggle: "Connect",
   },
   {
@@ -116,25 +116,25 @@ const policies = (): ReadonlyArray<Policy> => [
   {
     id: "BrowserCookieImport",
     title: "Allow importing browser cookies",
-    help: "Disabled stops users from importing cookies from another browser into Deck Code's browser.",
+    help: "Disabled stops users from importing cookies from another browser into Von's browser.",
     toggle: "BrowserCookieImport",
   },
   {
     id: "PreviewTunnel",
     title: "Allow the preview tunnel",
-    help: "Disabled stops other devices from opening this machine's local servers through Deck Code: no in-app browser tabs loaded on the device, no Open on this device, no port forwarding. Browser tabs still stream from this machine.",
+    help: "Disabled stops other devices from opening this machine's local servers through Von: no in-app browser tabs loaded on the device, no Open on this device, no port forwarding. Browser tabs still stream from this machine.",
     toggle: "PreviewTunnel",
   },
   {
     id: "WorktreeLayoutCommands",
     title: "Allow project worktree layout commands",
-    help: "Disabled stops Deck Code from running the worktreeLayout commands a project's deck.json declares, whether or not a user approved them. Such a project gets no new worktree threads; existing thread folders are restored and removed without the project's commands.",
+    help: "Disabled stops Von from running the worktreeLayout commands a project's deck.json declares, whether or not a user approved them. Such a project gets no new worktree threads; existing thread folders are restored and removed without the project's commands.",
     toggle: "WorktreeLayoutCommands",
   },
   {
     id: "Telemetry",
     title: "Allow usage data",
-    help: "Disabled stops Deck Code from sending product usage data and relay connection traces. Enabled cannot turn them on for a user who turned them off.",
+    help: "Disabled stops Von from sending product usage data and relay connection traces. Enabled cannot turn them on for a user who turned them off.",
     toggle: "Telemetry",
   },
   {
@@ -152,7 +152,7 @@ const policies = (): ReadonlyArray<Policy> => [
   {
     id: "Updates",
     title: "Updates",
-    help: "Off stops Deck Code from checking for updates, for machines that receive Deck Code through device management.\n\nA feed URL makes the desktop app update from your own mirror of the release feed instead of GitHub; it must be https. Unchecking nightly makes the nightly channel unavailable.\n\nDisabled or Not Configured: no restriction.",
+    help: "Off stops Von from checking for updates, for machines that receive Von through device management.\n\nA feed URL makes the desktop app update from your own mirror of the release feed instead of GitHub; it must be https. Unchecking nightly makes the nightly channel unavailable.\n\nDisabled or Not Configured: no restriction.",
     elements: [
       {
         kind: "enum",
@@ -176,13 +176,13 @@ const policies = (): ReadonlyArray<Policy> => [
   {
     id: "Settings",
     title: "Managed settings (JSON)",
-    help: 'Defaults and locks for server settings, as the "settings" object of a Deck Code policy. Each key is a setting path; each value is {"value": ..., "locked": true|false}.\n\nExample: {"enableAgentBrowserAccess": {"value": false, "locked": true}}\n\nRun "deck policy check" on a policy file with the same object to validate it first.',
+    help: 'Defaults and locks for server settings, as the "settings" object of a Von policy. Each key is a setting path; each value is {"value": ..., "locked": true|false}.\n\nExample: {"enableAgentBrowserAccess": {"value": false, "locked": true}}\n\nRun "deck policy check" on a policy file with the same object to validate it first.',
     elements: [{ kind: "text", name: "Settings", label: "Settings JSON", json: true }],
   },
   {
     id: "ProviderInstances",
     title: "Provider settings (JSON)",
-    help: 'Fields set on every instance of a provider, as the "limits.providers.instances" object of a Deck Code policy: environment variables, binaryPath, launchArgs.\n\nExample: {"claudeAgent": {"locked": true, "environment": [{"name": "CLAUDE_CODE_USE_BEDROCK", "value": "1"}]}}\n\nEvery user on the machine can read this value, so do not put credentials in it.',
+    help: 'Fields set on every instance of a provider, as the "limits.providers.instances" object of a Von policy: environment variables, binaryPath, launchArgs.\n\nExample: {"claudeAgent": {"locked": true, "environment": [{"name": "CLAUDE_CODE_USE_BEDROCK", "value": "1"}]}}\n\nEvery user on the machine can read this value, so do not put credentials in it.',
     elements: [
       { kind: "text", name: "ProviderInstances", label: "Provider settings JSON", json: true },
     ],
@@ -282,8 +282,8 @@ const presentationElement = (element: Element) => {
 /** The en-US strings and dialog layouts for `windowsAdmx`. */
 export function windowsAdml(): string {
   const strings: Array<readonly [string, string]> = [
-    ["DeckCode", "Deck Code"],
-    ["SUPPORTED_DeckCode", "Deck Code with managed policy support"],
+    ["DeckCode", "Von"],
+    ["SUPPORTED_DeckCode", "Von with managed policy support"],
   ];
   const presentations: Array<string> = [];
   for (const policy of policies()) {
@@ -303,8 +303,8 @@ export function windowsAdml(): string {
   }
   return `<?xml version="1.0" encoding="utf-8"?>
 <policyDefinitionResources xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" revision="1.0" schemaVersion="1.0" xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions">
-  <displayName>Deck Code</displayName>
-  <description>Policies for Deck Code</description>
+  <displayName>Von</displayName>
+  <description>Policies for Von</description>
   <resources>
     <stringTable>
 ${strings.map(([id, text]) => `      <string id="${id}">${escapeXml(text)}</string>`).join("\n")}
@@ -369,7 +369,7 @@ export function macosProfile(
   const profile = {
     PayloadContent: [
       {
-        PayloadDisplayName: "Deck Code policy",
+        PayloadDisplayName: "Von policy",
         PayloadIdentifier: `com.deckcode.app.policy.${uuids.payload}`,
         PayloadType: "com.deckcode.app",
         PayloadUUID: uuids.payload,
@@ -377,8 +377,8 @@ export function macosProfile(
         ...document,
       },
     ],
-    PayloadDescription: "Configures Deck Code for every user on this Mac.",
-    PayloadDisplayName: `Deck Code policy for ${document.organization}`,
+    PayloadDescription: "Configures Von for every user on this Mac.",
+    PayloadDisplayName: `Von policy for ${document.organization}`,
     PayloadIdentifier: `com.deckcode.app.policy`,
     PayloadOrganization: document.organization,
     PayloadScope: "System",

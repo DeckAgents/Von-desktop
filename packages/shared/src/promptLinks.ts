@@ -112,15 +112,15 @@ export type PromptLinkError =
 function englishPromptLinkError(error: PromptLinkError): string {
   switch (error) {
     case "prompt-too-long":
-      return `This prompt is longer than ${PROMPT_LINK_MAX_PROMPT_LENGTH.toLocaleString("en-US")} characters, so Deck Code did not open it.`;
+      return `This prompt is longer than ${PROMPT_LINK_MAX_PROMPT_LENGTH.toLocaleString("en-US")} characters, so Von did not open it.`;
     case "prompt-only-hidden":
-      return "This prompt had only hidden characters, so it may be malicious. Deck Code did not open it.";
+      return "This prompt had only hidden characters, so it may be malicious. Von did not open it.";
     case "unreadable-pull-request":
-      return "This link names a pull request Deck Code cannot read.";
+      return "This link names a pull request Von cannot read.";
     case "missing-prompt":
       return "This link has no prompt.";
     case "unreadable-repository":
-      return "This link names a repository Deck Code cannot read.";
+      return "This link names a repository Von cannot read.";
   }
 }
 

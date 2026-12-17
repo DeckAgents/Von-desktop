@@ -41,7 +41,7 @@ const toWinAnsi = (text: string): string => {
 export const buildPdf = async (content: DocumentContent): Promise<Uint8Array> => {
   const document = await PdfLib.PDFDocument.create();
   document.setTitle(content.title);
-  document.setCreator("Deck Code");
+  document.setCreator("Von");
   const font = await document.embedFont(PdfLib.StandardFonts.Helvetica);
   const bold = await document.embedFont(PdfLib.StandardFonts.HelveticaBold);
 

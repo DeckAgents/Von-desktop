@@ -705,7 +705,7 @@ export const checkClaudeProviderStatus = Effect.fn("checkClaudeProviderStatus")(
         version: null,
         status: "warning",
         auth: { status: "unknown" },
-        message: "Claude is disabled in Deck Code settings.",
+        message: "Claude is disabled in Von settings.",
       },
     });
   }
@@ -949,7 +949,7 @@ export const makePendingClaudeProvider = Effect.fn("ClaudeProvider.makePendingCl
           version: null,
           status: "warning",
           auth: { status: "unknown" },
-          message: "Claude is disabled in Deck Code settings.",
+          message: "Claude is disabled in Von settings.",
         },
       });
     }

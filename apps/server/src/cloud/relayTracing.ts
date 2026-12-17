@@ -26,7 +26,7 @@ export const allowedFor = (
   env.DECKCODE_DESKTOP_SHELL_DISCOVERY_PENDING !== "1" &&
   isRelayTracingEnabled(env);
 
-/** Relay traces leave the machine for Deck Connect, so a policy with `telemetry: false` stops them. */
+/** Relay traces leave the machine for Von Connect, so a policy with `telemetry: false` stops them. */
 export const relayLayer = (
   resource: Omit<RelayTracing.RelayClientTracingResource, "serviceInstanceId">,
   tracingConfig = relayClientTracingConfig,

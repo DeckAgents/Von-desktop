@@ -15,22 +15,20 @@ function promptLinkErrorMessage(error: PromptLinkError, resolve: MFunctionType):
   switch (error) {
     case "prompt-too-long":
       return resolve(
-        msg("This prompt is longer than {maxLength} characters, so Deck Code did not open it.", {
+        msg("This prompt is longer than {maxLength} characters, so Von did not open it.", {
           maxLength: PROMPT_LINK_MAX_PROMPT_LENGTH.toLocaleString("en-US"),
         }),
       );
     case "prompt-only-hidden":
       return resolve(
-        msg(
-          "This prompt had only hidden characters, so it may be malicious. Deck Code did not open it.",
-        ),
+        msg("This prompt had only hidden characters, so it may be malicious. Von did not open it."),
       );
     case "unreadable-pull-request":
-      return resolve(msg("This link names a pull request Deck Code cannot read."));
+      return resolve(msg("This link names a pull request Von cannot read."));
     case "missing-prompt":
       return resolve(msg("This link has no prompt."));
     case "unreadable-repository":
-      return resolve(msg("This link names a repository Deck Code cannot read."));
+      return resolve(msg("This link names a repository Von cannot read."));
   }
 }
 

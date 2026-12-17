@@ -177,8 +177,8 @@ function ActiveSshPasswordPrompt({
               <code>
                 <Var>{target}</Var>
               </code>
-              . Deck Code passes your response to the local SSH process and keeps it in memory to
-              reuse for this host. Deck Code does not write it to disk.
+              . Von passes your response to the local SSH process and keeps it in memory to reuse
+              for this host. Von does not write it to disk.
             </T>
           </DialogDescription>
         </DialogHeader>

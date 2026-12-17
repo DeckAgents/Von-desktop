@@ -720,7 +720,7 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(deck-mob
     background-color: color-mix(in oklab, var(--primary) 45%, transparent);
   }
   :root {
-    /* Keep the original Deck Code artwork palettes as the defaults. Built-in
+    /* Keep the original Von artwork palettes as the defaults. Built-in
        themes override them with their own pigments in the components layer. */
     --stage-art-top: oklch(0.782169 0.123386 240.226);
     --stage-art-mid: oklch(0.616111 0.195824 259.735);
@@ -1149,7 +1149,7 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(deck-mob
 }
 
 /* Keep both sidebar implementations (default and legacy) on the same warm
-   Deck Code hierarchy. */
+   Von hierarchy. */
 [data-app-sidebar] {
   --background: #ffffff;
   --foreground: #1d1d1f;
@@ -1687,7 +1687,7 @@ body {
   --surface-grain-size: 256px 256px;
 }
 
-/* The live Deck Chat texture is a 128px grayscale tile with a constant 7/255
+/* The live Von Chat texture is a 128px grayscale tile with a constant 7/255
    alpha. Keep our procedural texture cheap while matching that scale and
    strength for the branded preset. */
 html[data-theme-id="deck-chat"] {

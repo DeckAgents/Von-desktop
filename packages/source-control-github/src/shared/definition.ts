@@ -47,9 +47,9 @@ function isRepositoryPath(repository: string): boolean {
   );
 }
 
-/** Signing in through the Deck Code for GitHub app lifts the per-user API rate limit to the app's. */
+/** Signing in through the Von for GitHub app lifts the per-user API rate limit to the app's. */
 export const APP_SIGN_IN: SourceControlAppSignIn = {
-  appName: "Deck Code for GitHub",
+  appName: "Von for GitHub",
   hosts: ["github.com"],
   installUrl: "https://github.com/apps/deck-code-for-github/installations/new",
   revokeUrl: "https://github.com/settings/apps/authorizations",

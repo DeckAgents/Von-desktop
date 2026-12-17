@@ -16,13 +16,13 @@ export const DECK_CONNECT_ACCOUNT_PAGES = [
     content: <MobileClientsUserProfilePage />,
   },
   {
-    label: "Deck Connect",
+    label: "Von Connect",
     url: "deck-connect",
     icon: <ServerIcon className="size-4" />,
     content: <DeckConnectUserProfilePage />,
   },
   {
-    label: "Deck Chat",
+    label: "Von Chat",
     url: "deck-chat",
     icon: <MessageSquareIcon className="size-4" />,
     content: <DeckChatUserProfilePage />,

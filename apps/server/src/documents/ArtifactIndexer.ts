@@ -171,7 +171,7 @@ export const make = Effect.gen(function* () {
   const chatDocuments = yield* ChatDocumentStore;
   const homeDir = yield* HostProcess.HomeDirectory;
   const platform = yield* HostProcess.Platform;
-  const documentsRoot = NodePath.resolve(NodePath.join(homeDir, "Documents", "Deck Code"));
+  const documentsRoot = NodePath.resolve(NodePath.join(homeDir, "Documents", "Von"));
 
   const indexCandidatePaths = Effect.fn("ArtifactIndexer.indexCandidatePaths")(function* (input: {
     readonly projectId: ProjectId;
@@ -217,7 +217,7 @@ export const make = Effect.gen(function* () {
       if (stat === null || !stat.isFile()) continue;
 
       const relativePath = inDocumentsRoot
-        ? `Deck Code/${NodePath.relative(documentsRoot, absPath).split(NodePath.sep).join("/")}`
+        ? `Von/${NodePath.relative(documentsRoot, absPath).split(NodePath.sep).join("/")}`
         : relFromWorkspace;
 
       yield* chatDocuments.register({

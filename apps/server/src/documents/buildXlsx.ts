@@ -76,7 +76,7 @@ const addTableBlock = (
 
 export const buildXlsx = async (content: DocumentContent): Promise<Uint8Array> => {
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = "Deck Code";
+  workbook.creator = "Von";
   // exceljs's workbook metadata wants a plain Date; this builder runs outside an Effect context.
   // @effect-diagnostics-next-line globalDate:off
   workbook.created = new Date();

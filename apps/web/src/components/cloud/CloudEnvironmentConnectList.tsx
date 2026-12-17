@@ -179,13 +179,13 @@ export function CloudEnvironmentConnectRows({
       toastManager.add({
         type: "success",
         title: savedWithoutRelay.has(environment.environmentId)
-          ? gt("Deck Connect route added")
+          ? gt("Von Connect route added")
           : gt("Environment added"),
         description: savedWithoutRelay.has(environment.environmentId)
-          ? gt("{environment} falls back to Deck Connect when its other routes are unreachable.", {
+          ? gt("{environment} falls back to Von Connect when its other routes are unreachable.", {
               environment: environment.label,
             })
-          : gt("Connecting to {environment} through Deck Connect.", {
+          : gt("Connecting to {environment} through Von Connect.", {
               environment: environment.label,
             }),
       });
@@ -196,7 +196,7 @@ export function CloudEnvironmentConnectRows({
     }
     const cause = squashAtomCommandFailure(result);
     const message =
-      thrownErrorMessage(cause, m) ?? gt("Could not connect the Deck Connect environment.");
+      thrownErrorMessage(cause, m) ?? gt("Could not connect the Von Connect environment.");
     const traceId = findErrorTraceId(cause);
     console.error("[deck-connect] Could not connect environment", { message, traceId, cause });
     toastManager.add({
@@ -215,7 +215,7 @@ export function CloudEnvironmentConnectRows({
     return false;
   };
 
-  // Omit machines saved over other routes; onboarding selection must not add a Deck Connect route.
+  // Omit machines saved over other routes; onboarding selection must not add a Von Connect route.
   const isVisibleEnvironment = (environmentId: EnvironmentId) =>
     (only === undefined || environmentId === only) &&
     environmentId !== primaryEnvironmentId &&
@@ -320,7 +320,7 @@ export function CloudEnvironmentConnectRows({
       return (
         <div className={ITEM_ROW_CLASSNAME}>
           <p className="text-sm font-medium text-destructive">
-            <T>Could not load Deck Connect environments</T>
+            <T>Could not load Von Connect environments</T>
           </p>
           <p className="mt-1 text-xs text-muted-foreground">{discoveryProblem}</p>
           <Button
@@ -383,23 +383,23 @@ export function CloudEnvironmentConnectRows({
             ? "bg-warning"
             : "bg-muted-foreground/35";
     const notAdded = savedWithoutRelay.has(environment.environmentId)
-      ? gt("Saved without Deck Connect")
+      ? gt("Saved without Von Connect")
       : gt("Not added");
     const statusText =
       unsupported && !savedEnvironment
-        ? `Deck Connect · ${notAdded} · ${gt("Client not supported")}`
+        ? `Von Connect · ${notAdded} · ${gt("Client not supported")}`
         : offlineReason !== null
           ? offlineReason
           : savedConnection
             ? savedConnection.statusText
             : availability === "online"
-              ? `Deck Connect · ${notAdded} · ${gt("Relay online")}`
+              ? `Von Connect · ${notAdded} · ${gt("Relay online")}`
               : availability === "offline"
-                ? `Deck Connect · ${notAdded} · ${gt("Relay offline")}`
+                ? `Von Connect · ${notAdded} · ${gt("Relay offline")}`
                 : availability === "checking"
-                  ? `Deck Connect · ${notAdded} · ${gt("Checking relay status…")}`
+                  ? `Von Connect · ${notAdded} · ${gt("Checking relay status…")}`
                   : (errorDisplayMessage(Option.getOrNull(error), m) ??
-                    `Deck Connect · ${notAdded} · ${gt("Relay status unavailable")}`);
+                    `Von Connect · ${notAdded} · ${gt("Relay status unavailable")}`);
     if (selection) {
       return (
         <label

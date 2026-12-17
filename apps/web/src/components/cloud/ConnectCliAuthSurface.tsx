@@ -83,8 +83,8 @@ export function ConnectCliAuthorizeSurface() {
         title={gt("Connecting your terminal")}
         description={
           isSignedIn
-            ? gt("Redirecting to authorize Deck Connect for your CLI…")
-            : gt("Sign in to continue authorizing Deck Connect for your CLI.")
+            ? gt("Redirecting to authorize Von Connect for your CLI…")
+            : gt("Sign in to continue authorizing Von Connect for your CLI.")
         }
       />
       {loadFailed ? (

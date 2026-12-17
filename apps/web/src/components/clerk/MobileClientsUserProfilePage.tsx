@@ -107,8 +107,8 @@ function EmptyMobileClients() {
         </EmptyTitle>
         <EmptyDescription>
           <T>
-            Install Deck Code on your phone and sign in to Deck Connect to get push notifications
-            and Live Activities.
+            Install Von on your phone and sign in to Von Connect to get push notifications and Live
+            Activities.
           </T>
         </EmptyDescription>
       </EmptyHeader>

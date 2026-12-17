@@ -62,7 +62,7 @@ function ConfiguredDeckConnectSidebarSignIn() {
           <SidebarMenuButton onClick={retryClerkLoad}>
             <RotateCwIcon />
             <span>
-              <T>Retry Deck Connect</T>
+              <T>Retry Von Connect</T>
             </span>
           </SidebarMenuButton>
         </SidebarMenuItem>
@@ -77,7 +77,7 @@ function ConfiguredDeckConnectSidebarSignIn() {
         <SidebarMenuButton onClick={openAuthPrompt}>
           <LogInIcon />
           <span>
-            <T>Sign in to Deck Connect</T>
+            <T>Sign in to Von Connect</T>
           </span>
         </SidebarMenuButton>
       </SidebarMenuItem>

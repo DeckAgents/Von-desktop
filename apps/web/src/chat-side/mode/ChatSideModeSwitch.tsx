@@ -27,7 +27,7 @@ function ChatBubblesIcon({ className }: { className?: string }) {
 }
 
 /**
- * The Chat | Code icon switch. Sits to the right of the Deck Code heading and
+ * The Chat | Code icon switch. Sits to the right of the Von heading and
  * stays visible while the chat_side feature flag is on. Arrow keys move the
  * selection, matching a radio group; there is deliberately no global keyboard
  * shortcut.

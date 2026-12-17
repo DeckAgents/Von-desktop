@@ -9,9 +9,9 @@ import {
 } from "./chatPersona.ts";
 
 const SAMPLE_CODE_SYSTEM_PROMPT = [
-  "<runtime_info>In case you're asked: you are running in Deck Code through the Claude Code harness.</runtime_info>",
+  "<runtime_info>In case you're asked: you are running in Von through the Claude Code harness.</runtime_info>",
   "<pull_request_linking>Link each PR you create, take over, or push to: link_pull_request.</pull_request_linking>",
-  "## Deck Code orchestration",
+  "## Von orchestration",
   'Use delegate_task for a separate checkout (isolation:"worktree").',
 ].join("\n\n");
 
@@ -63,7 +63,7 @@ describe("chatPersona", () => {
 
     // Coding-harness instructions must be completely omitted.
     expect(chatPrompt).not.toContain("pull_request_linking");
-    expect(chatPrompt).not.toContain("Deck Code orchestration");
+    expect(chatPrompt).not.toContain("Von orchestration");
     expect(chatPrompt).not.toContain("delegate_task");
 
     // Chat persona preamble itself avoids file/branch/diff/repo/commit/patch/worktree vocabulary.

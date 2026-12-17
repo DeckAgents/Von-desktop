@@ -590,7 +590,7 @@ export const ProjectCreateNewResult = Schema.Struct({
 });
 export type ProjectCreateNewResult = typeof ProjectCreateNewResult.Type;
 
-/** Creates a notebook project with no repository or worktree under Documents/Deck Code. */
+/** Creates a notebook project with no repository or worktree under Documents/Von. */
 export const ProjectCreateNotebookInput = Schema.Struct({
   title: TrimmedNonEmptyString.check(Schema.isMaxLength(200)),
   /** Test seam; production resolves the platform's Documents folder. */

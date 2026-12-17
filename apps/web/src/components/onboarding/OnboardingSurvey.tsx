@@ -341,14 +341,14 @@ export function OnboardingSurvey({
 
   const questionText =
     step === "use-case"
-      ? gt("What will you use Deck for?")
+      ? gt("What will you use Von for?")
       : step === "ai-experience"
         ? gt("Have you used any AI tools before?")
         : step === "ai-tools"
           ? gt("Which ones have you used?")
           : step === "username"
             ? gt("What should we call you?")
-            : gt("Make Deck yours");
+            : gt("Make Von yours");
 
   return (
     <div
@@ -453,7 +453,7 @@ export function OnboardingSurvey({
                   >
                     <Input
                       autoFocus
-                      placeholder={gt("Tell us what you'll use Deck for...")}
+                      placeholder={gt("Tell us what you'll use Von for...")}
                       value={customUseCase}
                       onChange={(e) => setCustomUseCase(e.target.value)}
                     />
@@ -659,7 +659,7 @@ export function OnboardingSurvey({
                   style={answersVisible ? { animationDelay: "150ms" } : undefined}
                 >
                   <Button type="submit" className="w-full" disabled={!username.trim() || launching}>
-                    {gt("Launch Deck")}
+                    {gt("Launch Von")}
                     <ArrowRightIcon className="size-4" />
                   </Button>
                 </div>

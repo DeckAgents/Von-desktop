@@ -18,7 +18,7 @@ function createProject(
       commandId: CommandId.make("command-1"),
       projectId: ProjectId.make("project-1"),
       title: options?.title ?? "Notes",
-      workspaceRoot: "/Users/example/Documents/Deck Code/Notes",
+      workspaceRoot: "/Users/example/Documents/Von/Notes",
       ...(kind === undefined ? {} : { kind }),
       ...(options?.isDefaultChat === undefined ? {} : { isDefaultChat: options.isDefaultChat }),
       ...(kind === "chat" ? { defaultThreadEnvMode: "local" as const } : {}),
@@ -36,7 +36,7 @@ function defaultChatRow(): ProjectRow {
     kind: "chat",
     isDefaultChat: true,
     hasCustomTitle: false,
-    workspaceRoot: "/Users/example/Documents/Deck Code/Chats",
+    workspaceRoot: "/Users/example/Documents/Von/Chats",
     defaultModelSelection: null,
     defaultThreadEnvMode: "local",
     autoPull: false,
@@ -64,7 +64,7 @@ describe("planProjectCommand project.create", () => {
         title: "Notes",
         kind: "chat",
         defaultThreadEnvMode: "local",
-        workspaceRoot: "/Users/example/Documents/Deck Code/Notes",
+        workspaceRoot: "/Users/example/Documents/Von/Notes",
       },
     });
   });

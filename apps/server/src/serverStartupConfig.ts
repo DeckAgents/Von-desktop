@@ -384,7 +384,7 @@ export const resolveServerConfig = Effect.fn("config.resolveServerConfig")(funct
         isServerOwnershipHeld(derivedPaths.serverRuntimeStatePath))
     ) {
       return yield* new ServerAlreadyRunningError({
-        message: `A Deck Code server is already running for ${baseDir} (pid ${runtime.value.pid}, ${runtime.value.origin}). Stop it first or set DECKCODE_HOME to a different directory.`,
+        message: `A Von server is already running for ${baseDir} (pid ${runtime.value.pid}, ${runtime.value.origin}). Stop it first or set DECKCODE_HOME to a different directory.`,
       });
     }
   }

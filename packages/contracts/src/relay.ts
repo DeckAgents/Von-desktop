@@ -382,7 +382,7 @@ export type RelayEnvironmentEndpointUnavailableReason =
 /**
  * Which part of the path from the relay to the environment failed. `tunnel_down`
  * means Cloudflare has no live connector for the tunnel; `origin_unreachable`
- * means the tunnel answered but Deck Code behind it did not. Optional on the wire
+ * means the tunnel answered but Von behind it did not. Optional on the wire
  * so old relays and old clients keep working.
  */
 export const RelayEnvironmentEndpointFailure = Schema.Literals([
@@ -671,7 +671,7 @@ export class RelayEnvironmentPrincipal extends Context.Service<
 const RelayClientBearerAuthorization = HttpApiSecurity.http({ scheme: "bearer" }).pipe(
   HttpApiSecurity.annotate(
     OpenApi.Description,
-    "Clerk session or OAuth bearer token for the signed-in Deck Connect user.",
+    "Clerk session or OAuth bearer token for the signed-in Von Connect user.",
   ),
 );
 
@@ -969,7 +969,7 @@ export type RelayDeckChatPlan = typeof RelayDeckChatPlan.Type;
 
 export const DEFAULT_MANAGED_TUNNEL_LIMIT = 3;
 
-// A linked paid Deck Chat plan raises the default managed tunnel cap.
+// A linked paid Von Chat plan raises the default managed tunnel cap.
 export const DECKCHAT_PLAN_TUNNEL_LIMITS = { pro: 10, premier: 100 } as const;
 
 export const RelayDeckChatLink = Schema.Struct({
@@ -979,10 +979,10 @@ export const RelayDeckChatLink = Schema.Struct({
 export type RelayDeckChatLink = typeof RelayDeckChatLink.Type;
 
 export const RelayDeckChatLinkResponse = Schema.Struct({
-  // False when this relay has no Deck Chat secret, so clients hide the feature.
+  // False when this relay has no Von Chat secret, so clients hide the feature.
   available: Schema.Boolean,
   link: Schema.NullOr(RelayDeckChatLink),
-  // A manual cap that replaces the plan's; Deck Chat upgrades do not raise it.
+  // A manual cap that replaces the plan's; Von Chat upgrades do not raise it.
   maxTunnelsOverride: Schema.optionalKey(Schema.Number),
 });
 export type RelayDeckChatLinkResponse = typeof RelayDeckChatLinkResponse.Type;
@@ -1140,17 +1140,17 @@ const RelayClientGroup = HttpApiGroup.make("client")
       headers: RelayBearerRequestHeaders,
       success: RelayDeckChatLinkResponse,
       error: RelayAuthAndInternalErrors,
-    }).annotate(OpenApi.Summary, "Get the linked Deck Chat account"),
+    }).annotate(OpenApi.Summary, "Get the linked Von Chat account"),
     HttpApiEndpoint.post("createDeckChatLinkRequest", "/v1/client/deckchat-link-requests", {
       headers: RelayBearerRequestHeaders,
       success: RelayDeckChatLinkRequestResponse,
       error: RelayAuthAndInternalErrors,
-    }).annotate(OpenApi.Summary, "Start linking a Deck Chat account"),
+    }).annotate(OpenApi.Summary, "Start linking a Von Chat account"),
     HttpApiEndpoint.delete("unlinkDeckChat", "/v1/client/deckchat-link", {
       headers: RelayBearerRequestHeaders,
       success: RelayOkResponse,
       error: RelayAuthAndInternalErrors,
-    }).annotate(OpenApi.Summary, "Unlink the Deck Chat account"),
+    }).annotate(OpenApi.Summary, "Unlink the Von Chat account"),
   )
   .annotate(OpenApi.Description, "Cloud-user environment links and registered devices.")
   .middleware(RelayClientAuth);
@@ -1340,7 +1340,7 @@ export const RelayApi = HttpApi.make("RelayApi")
     RelayMobileTelemetryGroup,
     RelayAccountWebhooksGroup,
   )
-  .annotate(OpenApi.Title, "Deck Code Relay API")
+  .annotate(OpenApi.Title, "Von Relay API")
   .annotate(OpenApi.Version, "1.0.0")
   .annotate(
     OpenApi.Description,

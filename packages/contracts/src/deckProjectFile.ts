@@ -25,10 +25,10 @@ const trimmedNonEmpty = (annotations: { readonly description: string }, maxLengt
 
 export const DeckProjectFileScript = Schema.Struct({
   name: trimmedNonEmpty({
-    description: "Display name for the script, shown in the Deck Code scripts menu.",
+    description: "Display name for the script, shown in the Von scripts menu.",
   }),
   command: trimmedNonEmpty({
-    description: "Shell command executed in a Deck Code terminal at the project root.",
+    description: "Shell command executed in a Von terminal at the project root.",
   }),
   icon: Schema.optionalKey(
     ProjectScriptIcon.annotate({
@@ -72,7 +72,7 @@ export const DeckProjectFileScript = Schema.Struct({
     }),
   ),
 }).annotate({
-  description: "A project script that team members can import into Deck Code.",
+  description: "A project script that team members can import into Von.",
 });
 export type DeckProjectFileScript = typeof DeckProjectFileScript.Type;
 
@@ -86,7 +86,7 @@ export const DeckProjectFile = Schema.Struct({
     trimmedNonEmpty(
       {
         description:
-          'Workspace-relative path to the project icon (e.g. "assets/logo.svg"). Checked before Deck Code\'s built-in icon locations.',
+          'Workspace-relative path to the project icon (e.g. "assets/logo.svg"). Checked before Von\'s built-in icon locations.',
       },
       DECK_PROJECT_FILE_PATH_MAX_LENGTH,
     ),
@@ -94,19 +94,19 @@ export const DeckProjectFile = Schema.Struct({
   defaultThreadEnvMode: Schema.optionalKey(
     ThreadEnvMode.annotate({
       description:
-        'Where new threads start for this repository: "worktree" for a fresh git worktree, "local" for the current checkout. A per-project setting in Deck Code overrides this; when neither is set, the global default applies.',
+        'Where new threads start for this repository: "worktree" for a fresh git worktree, "local" for the current checkout. A per-project setting in Von overrides this; when neither is set, the global default applies.',
     }),
   ),
   worktreeSubmodules: Schema.optionalKey(
     WorktreeSubmodules.annotate({
       description:
-        'How new worktrees populate git submodules: "recursive" (the default) initializes nested submodules too, "top-level" initializes only those declared by this repository, and "none" leaves every submodule empty for a setup script to handle. A project or environment setting in Deck Code overrides this.',
+        'How new worktrees populate git submodules: "recursive" (the default) initializes nested submodules too, "top-level" initializes only those declared by this repository, and "none" leaves every submodule empty for a setup script to handle. A project or environment setting in Von overrides this.',
     }),
   ),
   ignoreRepositories: Schema.optionalKey(
     Schema.Array(Schema.String).annotate({
       description:
-        "Repositories inside the project folder that Deck Code should leave out of the project, as paths relative to it, such as vendor/big. They are then neither reviewed on their own nor given worktrees.",
+        "Repositories inside the project folder that Von should leave out of the project, as paths relative to it, such as vendor/big. They are then neither reviewed on their own nor given worktrees.",
     }),
   ),
   worktreeLayout: Schema.optionalKey(
@@ -114,7 +114,7 @@ export const DeckProjectFile = Schema.Struct({
       create: trimmedNonEmpty(
         {
           description:
-            "Shell command that lays out a thread's folder for a project tracking several repositories, in place of Deck Code's own worktrees and links. It runs in the project folder with DECK_WORKTREE_ROOT (the folder to fill), DECK_WORKTREE_PROJECT_PATH (where the project folder goes inside it), DECK_WORKTREE_BRANCH, DECK_WORKTREE_BASE, DECK_WORKTREE_REPOSITORIES (the chosen repositories, one path per line) and DECK_PROJECT_ROOT set. Each of the project's repositories it checks out at the same relative place is adopted as the thread's checkout of it, and must be a git worktree of that repository on DECK_WORKTREE_BRANCH. It runs again when the folder goes missing, so it must cope with the branch already existing. It has ten minutes.",
+            "Shell command that lays out a thread's folder for a project tracking several repositories, in place of Von's own worktrees and links. It runs in the project folder with DECK_WORKTREE_ROOT (the folder to fill), DECK_WORKTREE_PROJECT_PATH (where the project folder goes inside it), DECK_WORKTREE_BRANCH, DECK_WORKTREE_BASE, DECK_WORKTREE_REPOSITORIES (the chosen repositories, one path per line) and DECK_PROJECT_ROOT set. Each of the project's repositories it checks out at the same relative place is adopted as the thread's checkout of it, and must be a git worktree of that repository on DECK_WORKTREE_BRANCH. It runs again when the folder goes missing, so it must cope with the branch already existing. It has ten minutes.",
         },
         DECK_PROJECT_FILE_COMMAND_MAX_LENGTH,
       ),
@@ -122,7 +122,7 @@ export const DeckProjectFile = Schema.Struct({
         trimmedNonEmpty(
           {
             description:
-              "Shell command that takes the thread's folder down again, with the same variables. It can run on a folder that is partly gone, and should delete what create generated. Deck Code removes the checkouts it leaves behind.",
+              "Shell command that takes the thread's folder down again, with the same variables. It can run on a folder that is partly gone, and should delete what create generated. Von removes the checkouts it leaves behind.",
           },
           DECK_PROJECT_FILE_COMMAND_MAX_LENGTH,
         ),
@@ -144,14 +144,14 @@ export const DeckProjectFile = Schema.Struct({
   scripts: Schema.optionalKey(
     Schema.Array(DeckProjectFileScript)
       .annotate({
-        description: "Project scripts shared with everyone who opens this repository in Deck Code.",
+        description: "Project scripts shared with everyone who opens this repository in Von.",
       })
       .check(Schema.isMaxLength(DECK_PROJECT_FILE_MAX_SCRIPTS)),
   ),
 }).annotate({
   title: "Deck project file",
   description:
-    "Checked-in project configuration for Deck Code (deck.json at the repository root). See https://deckcode.app for documentation.",
+    "Checked-in project configuration for Von (deck.json at the repository root). See https://deckcode.app for documentation.",
 });
 export type DeckProjectFile = typeof DeckProjectFile.Type;
 

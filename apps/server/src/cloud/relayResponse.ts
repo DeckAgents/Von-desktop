@@ -28,7 +28,7 @@ export function relayRequestError(cause: unknown): RelayRequestError {
     ? cause
     : new RelayRequestError({
         rejection: "unavailable",
-        description: `Could not complete the Deck Connect relay request. ${isHttpClientError(cause) ? `The relay request failed (${cause.reason._tag}).` : "The relay returned an unexpected response."} Check this machine's network connection and relay availability, then retry.`,
+        description: `Could not complete the Von Connect relay request. ${isHttpClientError(cause) ? `The relay request failed (${cause.reason._tag}).` : "The relay returned an unexpected response."} Check this machine's network connection and relay availability, then retry.`,
       });
 }
 
@@ -62,16 +62,16 @@ export function relayRetryAfterMillis(error: unknown): number | undefined {
 function recoveryHint(error: RelayProtectedError): string {
   switch (error._tag) {
     case "RelayEnvironmentLinkLimitExceededError":
-      return "Unlink an unused environment in Deck Connect, then restart Deck Code on this machine.";
+      return "Unlink an unused environment in Von Connect, then restart Von on this machine.";
     case "RelayAuthInvalidError":
-      return "Run `deck connect login` to check this machine's authorization. If the stored credential was revoked, sign out with `deck connect logout`, then run `deck connect` again. Restart Deck Code after signing in.";
+      return "Run `deck connect login` to check this machine's authorization. If the stored credential was revoked, sign out with `deck connect logout`, then run `deck connect` again. Restart Von after signing in.";
     case "RelayEnvironmentLinkProofInvalidError":
       if (error.reason === "environment_key_mismatch") {
-        return "Deck Connect already has this environment linked with a different key. Unlink it in Deck Connect, then restart Deck Code on this machine.";
+        return "Von Connect already has this environment linked with a different key. Unlink it in Von Connect, then restart Von on this machine.";
       }
-      return "Check this machine's date and time, update Deck Code, then restart it.";
+      return "Check this machine's date and time, update Von, then restart it.";
     case "RelayEnvironmentLinkProofExpiredError":
-      return "Check this machine's date and time, update Deck Code, then restart it.";
+      return "Check this machine's date and time, update Von, then restart it.";
     default:
       return "Retry when the relay is available. If this continues, include the trace ID when reporting it.";
   }
@@ -87,8 +87,8 @@ export const filterRelayResponse = Effect.fn("cloud.filter_relay_response")(func
   const ray = response.headers["cf-ray"];
   const requestId = ray && /^[a-zA-Z0-9-]{1,128}$/.test(ray) ? ` Cloudflare Ray ID: ${ray}.` : "";
   const description = Option.isSome(decoded)
-    ? `Deck Connect: ${decoded.value.message}. ${recoveryHint(decoded.value)} Trace ID: ${decoded.value.traceId}.`
-    : `Deck Connect relay returned HTTP ${response.status} without a recognized error response. Check relay access and any proxy or firewall restrictions, then restart Deck Code.${requestId}`;
+    ? `Von Connect: ${decoded.value.message}. ${recoveryHint(decoded.value)} Trace ID: ${decoded.value.traceId}.`
+    : `Von Connect relay returned HTTP ${response.status} without a recognized error response. Check relay access and any proxy or firewall restrictions, then restart Von.${requestId}`;
 
   // Only a schema-decoded expired-proof 401 is retryable for clock skew; every other 401 is permanent.
   if (

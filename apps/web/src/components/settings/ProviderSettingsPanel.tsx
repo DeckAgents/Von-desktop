@@ -222,7 +222,7 @@ function ProviderLastChecked({ environmentId }: { environmentId: EnvironmentId }
   );
 }
 
-const DECK_CONNECT_NAME = "Deck Connect";
+const DECK_CONNECT_NAME = "Von Connect";
 
 function providerEnvironmentDetail(
   environment: EnvironmentPresentation,

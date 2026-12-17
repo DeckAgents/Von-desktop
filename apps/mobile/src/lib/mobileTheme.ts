@@ -23,7 +23,7 @@ export const MOBILE_THEME_OPTIONS: ReadonlyArray<{
   readonly id: MobileThemeId;
   readonly label: string;
 }> = [
-  { id: DEFAULT_MOBILE_THEME_ID, label: "Deck Code" },
+  { id: DEFAULT_MOBILE_THEME_ID, label: "Von" },
   { id: "material-you", label: "Material You" },
 ];
 

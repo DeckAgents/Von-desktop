@@ -135,7 +135,7 @@ function SidebarBrand({ onBackdrop }: { onBackdrop: boolean }) {
   );
 
   return (
-    <Link aria-label={gt("Deck Code home")} className={brandLinkClassName} to="/">
+    <Link aria-label={gt("Von home")} className={brandLinkClassName} to="/">
       <SidebarBrandMark />
     </Link>
   );
@@ -151,7 +151,7 @@ function SidebarBrandMark() {
       }}
     >
       <span className="truncate [text-box:trim-both_cap_alphabetic] supports-[text-box:trim-both_cap_alphabetic]:py-1">
-        {"Deck"}
+        {"Von"}
       </span>
     </span>
   );

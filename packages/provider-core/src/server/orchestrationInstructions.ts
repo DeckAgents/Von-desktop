@@ -29,7 +29,7 @@ export const CHAT_MODE_SYSTEM_PROMPT = `You are a warm, welcoming, and deeply th
 
 // Codex truncates entries over 4,000 bytes; keep each section self-contained and below that limit.
 export const deckCodeOrchestrationSections = (nativeSubagents = true): ReadonlyArray<string> => [
-  `## Deck Code orchestration
+  `## Von orchestration
 
 Ordinary coding tasks need no Deck tools.
 
@@ -64,14 +64,14 @@ ${deckCodeOrchestrationSections().join("\n\n")}
 
 export const DECK_CODE_BROWSER_TOOL_INSTRUCTIONS = `
 
-## Deck Code browser
+## Von browser
 
 When browser work was asked, \`preview_*\` is the browser you share with the user: \`preview_status\` first, then \`preview_open\` if no tab can be automated. Prefer snapshot locators over coordinates. Switch browsers only if the tools are absent or \`preview_open\` says unsupported, the user asks, or two preview calls fail on one step. Then quote the error and switch.
 `;
 
 const DECK_CODE_DEVICE_TOOLS = ["device_list", "device_open", "device_screenshot", "device_close"];
 
-const deviceToolInstructions = (loadTools: string) => `## Deck Code devices
+const deviceToolInstructions = (loadTools: string) => `## Von devices
 
 When a task needs an iOS Simulator or Android Emulator, on this machine or on an SSH device host such as a remote Mac, use the device tools so the user can watch it in the Device panel.${loadTools}
 1. Call \`device_list\` unless you already have the device's \`hostId\` and \`id\`.
@@ -95,13 +95,13 @@ const DECK_CODE_ACP_DEFERRED_PROXY_INSTRUCTIONS =
 // its tools, so they need the terminal transport other harnesses never use.
 const DECK_CODE_ACP_MCP_FALLBACK_INSTRUCTIONS = `ACP fallback: if the Deck tools are absent and \`DECK_ACP_MCP_NODE\` is present, call them through the terminal: \`ELECTRON_RUN_AS_NODE=1 "$DECK_ACP_MCP_NODE" \${DECK_ACP_MCP_ENTRYPOINT:+"$DECK_ACP_MCP_ENTRYPOINT"} acp-mcp-call orchestrator_capabilities '{}'\` (\`DECK_ACP_MCP_ENTRYPOINT\` is unset for a standalone executable). Delegate with \`acp-mcp-call delegate_task '{"task":"...","target":{"providerInstanceId":"...","model":"..."},"mode":"async","clientRequestId":"..."}'\`. On Windows, run \`DECK_ACP_MCP_CALL\` instead and pipe the JSON to stdin, as in PowerShell \`'{}' | & $env:DECK_ACP_MCP_CALL orchestrator_capabilities -\`, writing non-ASCII characters as \`\\uXXXX\` escapes.`;
 
-const DECK_CODE_ACP_DEFAULT_MODE_INSTRUCTIONS = `## Deck Code interaction mode: Default
+const DECK_CODE_ACP_DEFAULT_MODE_INSTRUCTIONS = `## Von interaction mode: Default
 
-Prefer making reasonable assumptions and carrying out the user's request. Ask a concise question only when a missing user decision would materially change the result. Treat this mode as active until Deck Code supplies a different interaction-mode instruction.`;
+Prefer making reasonable assumptions and carrying out the user's request. Ask a concise question only when a missing user decision would materially change the result. Treat this mode as active until Von supplies a different interaction-mode instruction.`;
 
-const DECK_CODE_ACP_PLAN_MODE_INSTRUCTIONS = `## Deck Code interaction mode: Plan
+const DECK_CODE_ACP_PLAN_MODE_INSTRUCTIONS = `## Von interaction mode: Plan
 
-Investigate with read-only actions and do not edit files or otherwise execute the implementation. Resolve discoverable facts before asking questions. When the requirements are decision complete, return a concrete implementation plan and do not start implementing it. Treat this mode as active until Deck Code supplies a different interaction-mode instruction.`;
+Investigate with read-only actions and do not edit files or otherwise execute the implementation. Resolve discoverable facts before asking questions. When the requirements are decision complete, return a concrete implementation plan and do not start implementing it. Treat this mode as active until Von supplies a different interaction-mode instruction.`;
 
 export interface DeckAcpInstructionState {
   readonly interactionMode: ProviderInteractionMode;

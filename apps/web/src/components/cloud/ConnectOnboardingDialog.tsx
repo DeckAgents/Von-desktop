@@ -225,9 +225,9 @@ function ConfiguredConnectOnboardingDialog() {
     if (!ok) return;
     toastManager.add({
       type: "success",
-      title: gt("Deck Connect enabled"),
+      title: gt("Von Connect enabled"),
       description: exposeEnvironment
-        ? gt("This environment is available to your other devices through Deck Connect.")
+        ? gt("This environment is available to your other devices through Von Connect.")
         : gt("This environment publishes agent activity to your mobile clients."),
     });
     setStep("devices");
@@ -251,7 +251,7 @@ function ConfiguredConnectOnboardingDialog() {
     >
       <WizardPopup>
         <WizardHeader
-          title={gt("Set up Deck Connect")}
+          title={gt("Set up Von Connect")}
           description={
             <T>
               Mesh your devices together. Publish this environment and connect the rest, all in one
@@ -371,7 +371,7 @@ function PublishStep({
         <OnboardingToggleRow
           title={gt("Publish this environment")}
           description={gt(
-            "Make this environment available to your other devices through Deck Connect.",
+            "Make this environment available to your other devices through Von Connect.",
           )}
           checked={exposeEnvironment}
           disabled={disabled}
@@ -390,7 +390,7 @@ function PublishStep({
           <OnboardingToggleRow
             title={gt("Require approval for new devices")}
             description={gt(
-              "Devices that sign in to your Deck Connect account wait until someone already connected here approves them.",
+              "Devices that sign in to your Von Connect account wait until someone already connected here approves them.",
             )}
             checked={requireDeviceApproval}
             disabled={disabled || requireDeviceApprovalLocked}

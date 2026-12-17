@@ -105,9 +105,9 @@ export const ManagedRelayRequestAction = Schema.Literals([
   "unregister relay mobile device",
   "register relay live activity",
   "read relay agent activity snapshot",
-  "read linked Deck Chat account",
-  "start Deck Chat linking",
-  "unlink Deck Chat account",
+  "read linked Von Chat account",
+  "start Von Chat linking",
+  "unlink Von Chat account",
 ]);
 export type ManagedRelayRequestAction = typeof ManagedRelayRequestAction.Type;
 
@@ -124,9 +124,9 @@ export const ManagedRelayRequestActivity = Schema.Literals([
   "Relay mobile device unregistration",
   "Relay Live Activity registration",
   "Relay agent activity snapshot",
-  "Relay Deck Chat link lookup",
-  "Relay Deck Chat link request",
-  "Relay Deck Chat unlinking",
+  "Relay Von Chat link lookup",
+  "Relay Von Chat link request",
+  "Relay Von Chat unlinking",
 ]);
 export type ManagedRelayRequestActivity = typeof ManagedRelayRequestActivity.Type;
 
@@ -143,9 +143,9 @@ const REQUEST_TIMED_OUT_TEXT: Record<ManagedRelayRequestActivity, string> = {
   "Relay mobile device unregistration": msg("Relay mobile device unregistration timed out."),
   "Relay Live Activity registration": msg("Relay Live Activity registration timed out."),
   "Relay agent activity snapshot": msg("Relay agent activity snapshot timed out."),
-  "Relay Deck Chat link lookup": msg("Relay Deck Chat link lookup timed out."),
-  "Relay Deck Chat link request": msg("Relay Deck Chat link request timed out."),
-  "Relay Deck Chat unlinking": msg("Relay Deck Chat unlinking timed out."),
+  "Relay Von Chat link lookup": msg("Relay Von Chat link lookup timed out."),
+  "Relay Von Chat link request": msg("Relay Von Chat link request timed out."),
+  "Relay Von Chat unlinking": msg("Relay Von Chat unlinking timed out."),
 };
 
 export class ManagedRelayRequestTimeoutError extends Schema.TaggedError<ManagedRelayRequestTimeoutError>()(
@@ -232,17 +232,17 @@ const REQUEST_FAILED_TEXT: Record<
     failed: msg("Could not read relay agent activity snapshot."),
     failedWithDetail: msg("Could not read relay agent activity snapshot:"),
   },
-  "read linked Deck Chat account": {
-    failed: msg("Could not read linked Deck Chat account."),
-    failedWithDetail: msg("Could not read linked Deck Chat account:"),
+  "read linked Von Chat account": {
+    failed: msg("Could not read linked Von Chat account."),
+    failedWithDetail: msg("Could not read linked Von Chat account:"),
   },
-  "start Deck Chat linking": {
-    failed: msg("Could not start Deck Chat linking."),
-    failedWithDetail: msg("Could not start Deck Chat linking:"),
+  "start Von Chat linking": {
+    failed: msg("Could not start Von Chat linking."),
+    failedWithDetail: msg("Could not start Von Chat linking:"),
   },
-  "unlink Deck Chat account": {
-    failed: msg("Could not unlink Deck Chat account."),
-    failedWithDetail: msg("Could not unlink Deck Chat account:"),
+  "unlink Von Chat account": {
+    failed: msg("Could not unlink Von Chat account."),
+    failedWithDetail: msg("Could not unlink Von Chat account:"),
   },
 };
 
@@ -931,8 +931,8 @@ export const make = Effect.fn("ManagedRelayClient.make")(function* (
         return yield* client.client
           .getDeckChatLink({ headers: bearerHeaders(input.clerkToken) })
           .pipe(
-            Effect.mapError(relayRequestError("read linked Deck Chat account")),
-            timeoutRelayRequest("Relay Deck Chat link lookup"),
+            Effect.mapError(relayRequestError("read linked Von Chat account")),
+            timeoutRelayRequest("Relay Von Chat link lookup"),
           );
       },
       Effect.withSpan("clientRuntime.managedRelay.getDeckChatLink"),
@@ -943,8 +943,8 @@ export const make = Effect.fn("ManagedRelayClient.make")(function* (
         return yield* client.client
           .createDeckChatLinkRequest({ headers: bearerHeaders(input.clerkToken) })
           .pipe(
-            Effect.mapError(relayRequestError("start Deck Chat linking")),
-            timeoutRelayRequest("Relay Deck Chat link request"),
+            Effect.mapError(relayRequestError("start Von Chat linking")),
+            timeoutRelayRequest("Relay Von Chat link request"),
           );
       },
       Effect.withSpan("clientRuntime.managedRelay.createDeckChatLinkRequest"),
@@ -955,8 +955,8 @@ export const make = Effect.fn("ManagedRelayClient.make")(function* (
         return yield* client.client
           .unlinkDeckChat({ headers: bearerHeaders(input.clerkToken) })
           .pipe(
-            Effect.mapError(relayRequestError("unlink Deck Chat account")),
-            timeoutRelayRequest("Relay Deck Chat unlinking"),
+            Effect.mapError(relayRequestError("unlink Von Chat account")),
+            timeoutRelayRequest("Relay Von Chat unlinking"),
           );
       },
       Effect.withSpan("clientRuntime.managedRelay.unlinkDeckChat"),

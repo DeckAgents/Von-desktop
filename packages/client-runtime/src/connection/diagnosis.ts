@@ -28,7 +28,7 @@ export interface ConnectionDiagnosis {
   readonly hops: ReadonlyArray<ConnectionDiagnosisHop>;
   readonly steps: ReadonlyArray<string>;
   readonly facts: ReadonlyArray<readonly [label: string, value: string]>;
-  /** The troubleshooting guide section for this failure. Null for direct routes, except a pending Deck Connect sign-in. */
+  /** The troubleshooting guide section for this failure. Null for direct routes, except a pending Von Connect sign-in. */
   readonly moreInfoUrl: string | null;
 }
 
@@ -107,28 +107,28 @@ function headline(
     case "offline":
       return resolve(msg("This device is offline"));
     case "session_pending":
-      return resolve(msg("This device is still loading its Deck Connect sign-in"));
+      return resolve(msg("This device is still loading its Von Connect sign-in"));
     case "approval_pending":
       return resolve(msg("{host} is waiting for someone to approve this device", { host }));
     case "outdated":
-      return resolve(msg("{host} runs an older Deck Code", { host }));
+      return resolve(msg("{host} runs an older Von", { host }));
     case "clock_skew":
       return resolve(msg("This device's clock is off"));
     case "not_linked":
-      return resolve(msg("{host} is not linked to your Deck Connect account", { host }));
+      return resolve(msg("{host} is not linked to your Von Connect account", { host }));
     case "relay_error":
-      return resolve(msg("Deck Connect returned an error"));
+      return resolve(msg("Von Connect returned an error"));
     case "tunnel_pending":
       return resolve(msg("{host}'s tunnel is still being set up", { host }));
     case "tunnel_not_enabled":
-      return resolve(msg("Deck Connect is not turned on for {host}", { host }));
+      return resolve(msg("Von Connect is not turned on for {host}", { host }));
     case "released":
     case "tunnel_down":
       return resolve(msg("{host}'s tunnel is offline", { host }));
     case "origin_unreachable":
-      return resolve(msg("Tunnel works, but Deck Code on {host} did not answer", { host }));
+      return resolve(msg("Tunnel works, but Von on {host} did not answer", { host }));
     case "invalid_response":
-      return resolve(msg("Deck Code on {host} sent an unexpected answer", { host }));
+      return resolve(msg("Von on {host} sent an unexpected answer", { host }));
     case "dns":
       return resolve(msg("{host}'s tunnel address did not resolve", { host }));
     case "tls":
@@ -146,19 +146,19 @@ function headline(
       return resolve(msg("This device could not prepare the connection"));
     case "relay":
       return failure?.reason === "authentication"
-        ? resolve(msg("Deck Connect did not accept this device's sign-in"))
-        : resolve(msg("This device can't reach Deck Connect"));
+        ? resolve(msg("Von Connect did not accept this device's sign-in"))
+        : resolve(msg("This device can't reach Von Connect"));
     case "tunnel":
       // The relay already reached the host when this device fails on its own.
       return failure?.reason === "network" ||
         failure?.reason === "transport" ||
         failure?.reason === "timeout"
         ? resolve(msg("This device can't reach {host}'s tunnel", { host }))
-        : resolve(msg("Deck Connect could not reach {host}'s tunnel", { host }));
+        : resolve(msg("Von Connect could not reach {host}'s tunnel", { host }));
     case "server":
       return failure?.reason === "authentication" || failure?.reason === "permission"
-        ? resolve(msg("Deck Code on {host} did not accept this device", { host }))
-        : resolve(msg("Deck Code on {host} did not answer", { host }));
+        ? resolve(msg("Von on {host} did not accept this device", { host }))
+        : resolve(msg("Von on {host} did not answer", { host }));
   }
 }
 
@@ -173,13 +173,11 @@ function steps(
   );
   switch (located.cause) {
     case "offline":
-      return [
-        resolve(msg("Connect this device to the internet. Deck Code reconnects on its own.")),
-      ];
+      return [resolve(msg("Connect this device to the internet. Von reconnects on its own."))];
     case "session_pending":
       return [
-        resolve(msg("Wait a moment. Deck Code retries on its own.")),
-        resolve(msg("If it keeps waiting, reload or restart Deck Code on this device.")),
+        resolve(msg("Wait a moment. Von retries on its own.")),
+        resolve(msg("If it keeps waiting, reload or restart Von on this device.")),
       ];
     case "approval_pending": {
       const code =
@@ -207,7 +205,7 @@ function steps(
       ];
     }
     case "outdated":
-      return [resolve(msg("Update Deck Code on {host}.", { host }))];
+      return [resolve(msg("Update Von on {host}.", { host }))];
     case "clock_skew":
       return [
         resolve(
@@ -219,29 +217,29 @@ function steps(
     case "not_linked":
       return [
         resolve(
-          msg("Check that this device is signed in to the same Deck Connect account as the host."),
+          msg("Check that this device is signed in to the same Von Connect account as the host."),
         ),
         resolve(
-          msg("On {host}, open Settings > Sharing & access and turn Deck Connect on.", { host }),
+          msg("On {host}, open Settings > Sharing & access and turn Von Connect on.", { host }),
         ),
       ];
     case "tunnel_pending":
-      return [resolve(msg("Wait a minute. Deck Code retries on its own.")), checkHost];
+      return [resolve(msg("Wait a minute. Von retries on its own.")), checkHost];
     case "relay_error":
       return [
-        resolve(msg("Wait a few minutes. Deck Code retries on its own.")),
+        resolve(msg("Wait a few minutes. Von retries on its own.")),
         resolve(msg("If it keeps failing, copy the diagnostics and report it.")),
       ];
     case "tunnel_not_enabled":
       return [
         resolve(
-          msg("On {host}, open Settings > Sharing & access and turn Deck Connect on.", { host }),
+          msg("On {host}, open Settings > Sharing & access and turn Von Connect on.", { host }),
         ),
       ];
     case "released":
     case "tunnel_down":
       return [
-        resolve(msg("Make sure {host} is awake and Deck Code is running on it.", { host })),
+        resolve(msg("Make sure {host} is awake and Von is running on it.", { host })),
         checkHost,
         resolve(
           msg(
@@ -252,7 +250,7 @@ function steps(
       ];
     case "origin_unreachable":
     case "invalid_response":
-      return [resolve(msg("Open or restart Deck Code on {host}.", { host })), checkHost];
+      return [resolve(msg("Open or restart Von on {host}.", { host })), checkHost];
     // The relay saw these on its way to the host, so the fix is on the host.
     case "dns":
     case "tls":
@@ -266,17 +264,17 @@ function steps(
   switch (located.hop) {
     case "device":
       return [
-        resolve(msg("Restart Deck Code on this device.")),
+        resolve(msg("Restart Von on this device.")),
         resolve(
           msg("If it keeps failing, remove {host} from this device and add it again.", { host }),
         ),
       ];
     case "relay":
       return failure?.reason === "authentication"
-        ? [resolve(msg("Sign out of Deck Connect and sign in again."))]
+        ? [resolve(msg("Sign out of Von Connect and sign in again."))]
         : [
             resolve(msg("Check this device's internet connection.")),
-            resolve(msg("A VPN, firewall, or ad blocker on this device can block Deck Connect.")),
+            resolve(msg("A VPN, firewall, or ad blocker on this device can block Von Connect.")),
           ];
     case "tunnel":
       return failure?.reason === "network" ||
@@ -298,7 +296,7 @@ function steps(
             ),
           ]
         : [
-            resolve(msg("Make sure Deck Code is running on {host}.", { host })),
+            resolve(msg("Make sure Von is running on {host}.", { host })),
             resolve(msg("Retry. If it keeps failing, copy the diagnostics.")),
           ];
   }
@@ -358,7 +356,7 @@ function helpSection(
   }
 }
 
-const DECK_CONNECT_NAME = "Deck Connect";
+const DECK_CONNECT_NAME = "Von Connect";
 
 const HOP_ORDER = {
   relay: ["device", "relay", "tunnel", "server"],
@@ -374,7 +372,7 @@ function hopLabel(hop: ConnectionHop, host: string, resolve: MFunctionType): str
     case "tunnel":
       return resolve(msg("{host} tunnel", { host }));
     case "server":
-      return resolve(msg("Deck Code on {host}", { host }));
+      return resolve(msg("Von on {host}", { host }));
   }
 }
 
@@ -431,7 +429,7 @@ export function presentConnectionDiagnosis(
   );
   add(
     resolve(msg("Route", { $context: "diagnostics field label" })),
-    relayPath ? "Deck Connect" : resolve(msg("Direct", { $context: "connection route" })),
+    relayPath ? "Von Connect" : resolve(msg("Direct", { $context: "connection route" })),
   );
   add(resolve(msg("App version")), input.clientVersion);
   add(resolve(msg("Host version")), input.serverVersion);
@@ -455,7 +453,7 @@ const HOP_MARK = { ok: "ok", failed: "FAILED", unchecked: "not checked" } as con
 /** One plain-text block for bug reports. */
 export function connectionDiagnosisText(hostLabel: string, diagnosis: ConnectionDiagnosis): string {
   return [
-    `Deck Code connection to ${hostLabel}: ${diagnosis.headline}`,
+    `Von connection to ${hostLabel}: ${diagnosis.headline}`,
     "",
     ...diagnosis.hops.map((hop) => `${hop.label}: ${HOP_MARK[hop.result]}`),
     "",

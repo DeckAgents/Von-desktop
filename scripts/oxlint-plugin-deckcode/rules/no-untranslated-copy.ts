@@ -109,9 +109,12 @@ const WHOLE_TEXT_NAMES = new Set([
 
 // Names shown as-is in every language. Removed from the text before looking for words.
 const PROPER_NOUNS = [
-  "Deck Code",
-  "Deck Connect",
-  "Deck Chat",
+  "Von",
+  "Von Connect",
+  "Von Chat",
+  "Von",
+  "Von Connect",
+  "Von Chat",
   "Deck",
   "GitHub",
   "GitLab",

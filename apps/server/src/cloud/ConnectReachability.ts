@@ -84,21 +84,21 @@ export function classifyReachability(
     fix: string,
     hint: string | null = null,
   ): Unreachable => ({ status: "unreachable", checkedAt, cause, reason, hint, fix });
-  const restart = "Restart Deck Code. If it stays, run `deck connect` again.";
+  const restart = "Restart Von. If it stays, run `deck connect` again.";
 
   if (!facts.managedTunnelConfigured) {
     // A running server reads the link `deck connect` stores only at startup.
     return fail(
       "not_linked",
-      "The server has not set up a Deck Connect tunnel.",
-      "Run `deck connect`, then restart Deck Code so it applies the link.",
+      "The server has not set up a Von Connect tunnel.",
+      "Run `deck connect`, then restart Von so it applies the link.",
     );
   }
   if (connector === null) {
     return fail(
       "connector_not_running",
       "The tunnel client (cloudflared) is not running.",
-      "Restart Deck Code. If it stays down, check the server log for relay client errors.",
+      "Restart Von. If it stays down, check the server log for relay client errors.",
     );
   }
   const status = endpoint?.kind === "status" ? endpoint.status : null;
@@ -131,7 +131,7 @@ export function classifyReachability(
     return fail(
       "origin_unreachable",
       "The tunnel is up, but it cannot reach the Deck server on this machine.",
-      "Restart Deck Code so the tunnel uses the port the server listens on.",
+      "Restart Von so the tunnel uses the port the server listens on.",
     );
   }
   if (endpoint === null || connector.readyConnections === 0) {
@@ -154,15 +154,15 @@ export function classifyReachability(
   if (status === 530 && cloudflareError === "1016") {
     return fail(
       "dns_failed",
-      "The Deck Connect address no longer points to this machine's tunnel (Cloudflare error 1016). Deck Connect may have removed this environment.",
-      "Link this environment again. Turn Deck Connect off and on in Settings > Sharing & access, or run `deck connect link` and then restart Deck Code.",
+      "The Von Connect address no longer points to this machine's tunnel (Cloudflare error 1016). Von Connect may have removed this environment.",
+      "Link this environment again. Turn Von Connect off and on in Settings > Sharing & access, or run `deck connect link` and then restart Von.",
     );
   }
   if (status !== null) {
     const code = cloudflareError === undefined ? "" : ` (Cloudflare error ${cloudflareError})`;
     return fail(
       "unexpected_response",
-      `The Deck Connect address answered with HTTP ${status}${code}.`,
+      `The Von Connect address answered with HTTP ${status}${code}.`,
       restart,
     );
   }
@@ -172,7 +172,7 @@ export function classifyReachability(
     if (endpoint.existsPublicly === true) {
       return fail(
         "dns_failed",
-        "The Deck Connect address resolves in public DNS, but this network's DNS still has an old cached answer that it does not exist.",
+        "The Von Connect address resolves in public DNS, but this network's DNS still has an old cached answer that it does not exist.",
         "Wait. The cached answer usually clears within about 30 minutes.",
         exitNodeHint(exitNode),
       );
@@ -180,20 +180,20 @@ export function classifyReachability(
     if (endpoint.existsPublicly === false) {
       return fail(
         "dns_failed",
-        "The Deck Connect address is missing from public DNS. The relay did not publish it.",
+        "The Von Connect address is missing from public DNS. The relay did not publish it.",
         restart,
       );
     }
     return fail(
       "dns_failed",
-      "The Deck Connect address does not resolve from this machine.",
+      "The Von Connect address does not resolve from this machine.",
       "Check the DNS settings on this machine or its VPN.",
       exitNodeHint(exitNode),
     );
   }
   return fail(
     "timeout",
-    "The Deck Connect address did not answer from this machine.",
+    "The Von Connect address did not answer from this machine.",
     "Check the network, VPN, or proxy on this machine.",
     exitNodeHint(exitNode),
   );
@@ -202,7 +202,7 @@ export function classifyReachability(
 /** The loud diagnosis the CLI prints and the server logs. */
 export function formatReachabilityFailure(result: Unreachable): string {
   return [
-    "✕ Deck Connect is NOT reachable from other devices",
+    "✕ Von Connect is NOT reachable from other devices",
     `  ${result.reason}`,
     ...(result.hint ? [`  ${result.hint}`] : []),
     `  Fix: ${result.fix}`,
@@ -475,7 +475,7 @@ const make = Effect.gen(function* () {
       );
     } else {
       yield* Effect.logInfo(
-        `Deck Connect is reachable from other devices. ${formatConnectReachable(result)}`,
+        `Von Connect is reachable from other devices. ${formatConnectReachable(result)}`,
       );
     }
     return result;

@@ -114,7 +114,7 @@ function createWindow(
     resizable: false,
     show: false,
     skipTaskbar: true,
-    title: "Deck Code Snapshot Animation",
+    title: "Von Snapshot Animation",
     transparent: true,
     webPreferences: {
       backgroundThrottling: false,

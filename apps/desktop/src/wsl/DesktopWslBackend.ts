@@ -128,7 +128,7 @@ export const layer = Layer.effect(
                 Ref.set(
                   preflightErrorRef,
                   Option.some(
-                    "Another Deck Code server is using this distro's Deck home, or an older background service is set up for it. Stop that server or pair with it, or try `deck update` in the distro. If the older launcher cannot update, run `deck service uninstall` and optionally reinstall with `deck service install` from a current CLI in the distro. Use `npx deck@latest` if `deck` is missing or outdated, and pass `--base-dir` with the service's Deck home to each command.",
+                    "Another Von server is using this distro's Von home, or an older background service is set up for it. Stop that server or pair with it, or try `deck update` in the distro. If the older launcher cannot update, run `deck service uninstall` and optionally reinstall with `deck service install` from a current CLI in the distro. Use `npx deck@latest` if `deck` is missing or outdated, and pass `--base-dir` with the service's Von home to each command.",
                   ),
                 ),
               ),

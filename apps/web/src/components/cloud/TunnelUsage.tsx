@@ -24,20 +24,20 @@ export function tunnelUpgradeCopy(
   switch (upgrade) {
     case "link":
       return resolve(
-        msg("Link Deck Chat Pro for up to {pro} tunnels, or Premier for up to {premier}.", {
+        msg("Link Von Chat Pro for up to {pro} tunnels, or Premier for up to {premier}.", {
           pro,
           premier,
         }),
       );
     case "pro":
       return resolve(
-        msg("Upgrade to Deck Chat Pro for up to {pro} tunnels, or Premier for up to {premier}.", {
+        msg("Upgrade to Von Chat Pro for up to {pro} tunnels, or Premier for up to {premier}.", {
           pro,
           premier,
         }),
       );
     case "premier":
-      return resolve(msg("Upgrade to Deck Chat Premier for up to {premier} tunnels.", { premier }));
+      return resolve(msg("Upgrade to Von Chat Premier for up to {premier} tunnels.", { premier }));
   }
 }
 
@@ -78,7 +78,7 @@ export function TunnelUsageMeter({
       </div>
       <div
         role="meter"
-        aria-label={gt("Deck Connect tunnels in use")}
+        aria-label={gt("Von Connect tunnels in use")}
         aria-valuemin={0}
         aria-valuemax={limit}
         aria-valuenow={used}
@@ -118,14 +118,14 @@ export function TunnelLimitAlert({
   const action =
     upgrade === "link" && onLinkDeckChat ? (
       <Button size="sm" onClick={onLinkDeckChat}>
-        <T>Link Deck Chat</T>
+        <T>Link Von Chat</T>
       </Button>
     ) : upgrade === "pro" || upgrade === "premier" ? (
       <Button
         size="sm"
         render={<a href={DECKCHAT_SUBSCRIPTION_URL} target="_blank" rel="noopener noreferrer" />}
       >
-        <T>Upgrade on Deck Chat</T>
+        <T>Upgrade on Von Chat</T>
       </Button>
     ) : onManageTunnels ? (
       <Button size="sm" variant="outline" onClick={onManageTunnels}>
@@ -140,9 +140,9 @@ export function TunnelLimitAlert({
       </AlertTitle>
       <AlertDescription>
         {upgrade === "link"
-          ? gt("Switch to Tailscale or get more tunnels by linking your Deck Chat sub (sorry!)")
+          ? gt("Switch to Tailscale or get more tunnels by linking your Von Chat sub (sorry!)")
           : upgrade
-            ? gt("Switch to Tailscale or get more tunnels by upgrading your Deck Chat sub (sorry!)")
+            ? gt("Switch to Tailscale or get more tunnels by upgrading your Von Chat sub (sorry!)")
             : gt("Switch to Tailscale or deregister an environment you no longer use (sorry!)")}
       </AlertDescription>
       {action ? <AlertAction>{action}</AlertAction> : null}

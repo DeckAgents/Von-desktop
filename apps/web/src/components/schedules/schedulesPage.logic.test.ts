@@ -139,7 +139,7 @@ describe("webhook exclusion and tab/search filtering", () => {
         enabled: true,
         schedule: { type: "webhook", signature: null },
       }),
-      containerTitle: "Deck Code",
+      containerTitle: "Von",
     },
   ];
 

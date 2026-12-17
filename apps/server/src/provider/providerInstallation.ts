@@ -127,7 +127,7 @@ const make = Effect.fn("makeProviderInstallation")(function* () {
       return yield* new ProviderSetupError({
         instanceId,
         operation,
-        detail: "Choose managed setup to install Codex in Deck Code.",
+        detail: "Choose managed setup to install Codex in Von.",
       });
     }
     if (
@@ -140,7 +140,7 @@ const make = Effect.fn("makeProviderInstallation")(function* () {
         instanceId,
         operation,
         detail:
-          "This instance uses a custom executable. Clear its binary path to manage installation in Deck Code.",
+          "This instance uses a custom executable. Clear its binary path to manage installation in Von.",
       });
     }
     return { installation, driver: instance.driverKind };

@@ -1664,7 +1664,7 @@ function ScheduledTaskEditorForm({
       reportFailure(
         gt("Once is not available here"),
         gt(
-          "This environment runs an older Deck Code. Update it to schedule a one-time task, or pick another schedule.",
+          "This environment runs an older Von. Update it to schedule a one-time task, or pick another schedule.",
         ),
       );
       return;

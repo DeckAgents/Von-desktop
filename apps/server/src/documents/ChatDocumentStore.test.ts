@@ -68,7 +68,7 @@ layer(storeTestLayer, { buildPerTest: true })("ChatDocumentStore", (it) => {
       VALUES
         (${defaultProjectId}, 'Chats', 'chat', 1),
         (${notebookProjectId}, 'Q4 Planning', 'chat', 0),
-        (${codeProjectId}, 'Deck Code', 'code', 0)
+        (${codeProjectId}, 'Von', 'code', 0)
     `;
   });
 
@@ -87,8 +87,8 @@ layer(storeTestLayer, { buildPerTest: true })("ChatDocumentStore", (it) => {
           fileName: "summary.docx",
           format: "docx",
           template: "brief",
-          relativePath: "Deck Code/Chats/summary.docx",
-          absolutePath: "/Users/me/Documents/Deck Code/Chats/summary.docx",
+          relativePath: "Von/Chats/summary.docx",
+          absolutePath: "/Users/me/Documents/Von/Chats/summary.docx",
           sizeBytes: 1200,
         });
         const second = yield* store.register({
@@ -98,8 +98,8 @@ layer(storeTestLayer, { buildPerTest: true })("ChatDocumentStore", (it) => {
           fileName: "budget.xlsx",
           format: "xlsx",
           template: "budget",
-          relativePath: "Deck Code/Q4 Planning/budget.xlsx",
-          absolutePath: "/Users/me/Documents/Deck Code/Q4 Planning/budget.xlsx",
+          relativePath: "Von/Q4 Planning/budget.xlsx",
+          absolutePath: "/Users/me/Documents/Von/Q4 Planning/budget.xlsx",
           sizeBytes: 3400,
         });
         const third = yield* store.register({
@@ -109,8 +109,8 @@ layer(storeTestLayer, { buildPerTest: true })("ChatDocumentStore", (it) => {
           fileName: "architecture.pdf",
           format: "pdf",
           template: null,
-          relativePath: "Deck Code/Deck Code/architecture.pdf",
-          absolutePath: "/Users/me/Documents/Deck Code/Deck Code/architecture.pdf",
+          relativePath: "Von/Von/architecture.pdf",
+          absolutePath: "/Users/me/Documents/Von/Von/architecture.pdf",
           sizeBytes: 9800,
         });
 
@@ -127,7 +127,7 @@ layer(storeTestLayer, { buildPerTest: true })("ChatDocumentStore", (it) => {
         ]);
 
         expect(rows[0]).toMatchObject({
-          containerTitle: "Deck Code",
+          containerTitle: "Von",
           containerKind: "code",
           isDefaultChat: false,
         });
@@ -158,8 +158,8 @@ layer(storeTestLayer, { buildPerTest: true })("ChatDocumentStore", (it) => {
           fileName: "deck.pptx",
           format: "pptx",
           template: "deck",
-          relativePath: "Deck Code/Q4 Planning/deck.pptx",
-          absolutePath: "/Users/me/Documents/Deck Code/Q4 Planning/deck.pptx",
+          relativePath: "Von/Q4 Planning/deck.pptx",
+          absolutePath: "/Users/me/Documents/Von/Q4 Planning/deck.pptx",
           sizeBytes: 2000,
         });
 
@@ -171,8 +171,8 @@ layer(storeTestLayer, { buildPerTest: true })("ChatDocumentStore", (it) => {
           fileName: "deck.pptx",
           format: "pptx",
           template: "deck",
-          relativePath: "Deck Code/Q4 Planning/deck.pptx",
-          absolutePath: "/Users/me/Documents/Deck Code/Q4 Planning/deck.pptx",
+          relativePath: "Von/Q4 Planning/deck.pptx",
+          absolutePath: "/Users/me/Documents/Von/Q4 Planning/deck.pptx",
           sizeBytes: 4200,
         });
         expect(rebuilt.rebuilt).toBe(true);
@@ -185,8 +185,8 @@ layer(storeTestLayer, { buildPerTest: true })("ChatDocumentStore", (it) => {
           fileName: "notes.md",
           format: "md",
           template: null,
-          relativePath: "Deck Code/Chats/notes.md",
-          absolutePath: "/Users/me/Documents/Deck Code/Chats/notes.md",
+          relativePath: "Von/Chats/notes.md",
+          absolutePath: "/Users/me/Documents/Von/Chats/notes.md",
           sizeBytes: 512,
         });
 
@@ -222,8 +222,8 @@ layer(storeTestLayer, { buildPerTest: true })("ChatDocumentStore", (it) => {
         fileName: "page.html",
         format: "html",
         template: null,
-        relativePath: "Deck Code/Orphan/page.html",
-        absolutePath: "/Users/me/Documents/Deck Code/Orphan/page.html",
+        relativePath: "Von/Orphan/page.html",
+        absolutePath: "/Users/me/Documents/Von/Orphan/page.html",
         sizeBytes: 800,
       });
 

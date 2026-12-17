@@ -197,7 +197,7 @@ export function SettingsNotificationsRouteScreen() {
           contentContainerClassName="px-5 pt-4"
         >
           <Text className="text-base text-foreground-muted">
-            {gt("Notifications require {product} in this app build.", { product: "Deck Connect" })}
+            {gt("Notifications require {product} in this app build.", { product: "Von Connect" })}
           </Text>
         </ScrollView>
       </SettingsScreen>
@@ -281,7 +281,7 @@ function ConfiguredSettingsNotificationsRouteScreen() {
           gt("Couldn't finish enabling notifications"),
           gt(
             "Notification access was granted, but this device could not be registered with {product}. Notifications will start once registration succeeds.",
-            { product: "Deck Connect" },
+            { product: "Von Connect" },
           ),
         );
       }
@@ -312,9 +312,9 @@ function ConfiguredSettingsNotificationsRouteScreen() {
 
   const promptSignIn = () => {
     Dialog.alert(
-      gt("Sign in to {product}", { product: "Deck Connect" }),
+      gt("Sign in to {product}", { product: "Von Connect" }),
       gt("Live Activity updates require {product} so relay can deliver updates to this device.", {
-        product: "Deck Connect",
+        product: "Von Connect",
       }),
       [
         { text: gt("Cancel"), style: "cancel" },
@@ -440,7 +440,7 @@ function ConfiguredSettingsNotificationsRouteScreen() {
         gt("Couldn't finish enabling activity updates"),
         gt(
           "This device could not be registered with {product}, so activity updates won't appear yet. They'll start once registration succeeds.",
-          { product: "Deck Connect" },
+          { product: "Von Connect" },
         ),
       );
     }
@@ -458,7 +458,7 @@ function ConfiguredSettingsNotificationsRouteScreen() {
 
     Dialog.alert(
       gt("Disable notifications"),
-      gt("Open system Settings to disable notifications for {product}.", { product: "Deck Code" }),
+      gt("Open system Settings to disable notifications for {product}.", { product: "Von" }),
       [
         { text: gt("Cancel"), style: "cancel" },
         { text: gt("Open Settings"), onPress: () => void Linking.openSettings() },
@@ -619,7 +619,7 @@ function ConfiguredSettingsNotificationsRouteScreen() {
                     gt("Couldn't open Settings"),
                     gt(
                       "Open Android Settings, select {product}, then enable Live Updates in Notifications.",
-                      { product: "Deck Code" },
+                      { product: "Von" },
                     ),
                   );
                 });

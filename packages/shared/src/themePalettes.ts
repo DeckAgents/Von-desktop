@@ -232,7 +232,7 @@ export const DECK_CODE_DARK_THEME_COLORS: ThemeColors = {
 
 export const DECK_CODE_THEME: ThemeDefinition = {
   id: "deck-code",
-  label: "Deck Code",
+  label: "Von",
   appearance: "light",
   colors: DECK_CODE_LIGHT_THEME_COLORS,
   variants: {

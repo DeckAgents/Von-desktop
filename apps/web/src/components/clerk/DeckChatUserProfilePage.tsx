@@ -31,7 +31,7 @@ function planLabel(link: RelayDeckChatLink): ReactNode {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Upgrade on Deck Chat
+            Upgrade on Von Chat
           </a>{" "}
           to Premier for <Var>{DECKCHAT_PLAN_TUNNEL_LIMITS.premier}</Var>.
         </T>
@@ -45,7 +45,7 @@ function planLabel(link: RelayDeckChatLink): ReactNode {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Upgrade on Deck Chat
+            Upgrade on Von Chat
           </a>{" "}
           for more tunnels
         </T>
@@ -53,7 +53,7 @@ function planLabel(link: RelayDeckChatLink): ReactNode {
   }
 }
 
-/** Links a Deck Chat account so paid subscribers get more tunnels. */
+/** Links a Von Chat account so paid subscribers get more tunnels. */
 export function DeckChatUserProfilePage() {
   const { linkState, pending, linkUrl, link: handleLink, unlink: handleUnlink } = useDeckChatLink();
   const usage = useManagedTunnelUsage();
@@ -64,9 +64,9 @@ export function DeckChatUserProfilePage() {
 
   return (
     <ClerkUserProfilePage
-      title="Deck Chat"
+      title="Von Chat"
       description={gt(
-        "Link a paid Deck Chat account for more Deck Connect tunnels: up to {pro} with Pro, {premier} with Premier.",
+        "Link a paid Von Chat account for more Von Connect tunnels: up to {pro} with Pro, {premier} with Premier.",
         { pro: DECKCHAT_PLAN_TUNNEL_LIMITS.pro, premier: DECKCHAT_PLAN_TUNNEL_LIMITS.premier },
       )}
       action={
@@ -80,13 +80,13 @@ export function DeckChatUserProfilePage() {
       {linkState.error ? (
         <div className="border-t py-3 text-xs" role="alert">
           <p className="font-medium text-destructive-foreground">
-            <T>Could not load Deck Chat link</T>
+            <T>Could not load Von Chat link</T>
           </p>
           <p className="mt-0.5 text-muted-foreground">{linkState.error}</p>
         </div>
       ) : data === null ? null : !data.available ? (
         <p className="border-t py-4 text-xs text-muted-foreground">
-          <T>This Deck Connect server does not support Deck Chat linking.</T>
+          <T>This Von Connect server does not support Von Chat linking.</T>
         </p>
       ) : (
         <ul className="border-t">
@@ -128,7 +128,7 @@ export function DeckChatUserProfilePage() {
                 </Button>
               ) : (
                 <Button size="sm" disabled={pending !== null} onClick={() => void handleLink()}>
-                  {pending === "link" ? gt("Opening…") : gt("Link Deck Chat")}
+                  {pending === "link" ? gt("Opening…") : gt("Link Von Chat")}
                 </Button>
               )}
             </div>

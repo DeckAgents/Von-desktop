@@ -23,7 +23,7 @@ export class DatabaseMissingError extends Schema.TaggedError<DatabaseMissingErro
   { path: Schema.String },
 ) {
   override get message() {
-    return "No existing Deck Code database was found in this data directory.";
+    return "No existing Von database was found in this data directory.";
   }
 }
 
@@ -38,9 +38,9 @@ export class DatabaseInUseError extends Schema.TaggedError<DatabaseInUseError>()
 ) {
   override get message() {
     if (this.pid !== undefined) {
-      return `Stop Deck Code server process ${this.pid}${this.serviceManaged ? "" : ", which the background service did not start,"} before repairing the database.`;
+      return `Stop Von server process ${this.pid}${this.serviceManaged ? "" : ", which the background service did not start,"} before repairing the database.`;
     }
-    return "Stop the Deck Code server and desktop app, including any version before 0.1.0, before repairing the database.";
+    return "Stop the Von server and desktop app, including any version before 0.1.0, before repairing the database.";
   }
 }
 
@@ -353,7 +353,7 @@ export const runRequestedReclaim = Effect.fn("DatabaseMaintenance.runRequestedRe
             .writeFileString(
               files.failure,
               error._tag === "DatabaseInUseError"
-                ? "Another program kept the database open. Close other Deck Code apps and deck commands on this machine, then try again."
+                ? "Another program kept the database open. Close other Von apps and deck commands on this machine, then try again."
                 : error.message,
             )
             .pipe(

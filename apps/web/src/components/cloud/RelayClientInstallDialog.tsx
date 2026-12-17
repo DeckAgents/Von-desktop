@@ -73,11 +73,9 @@ export function RelayClientInstallDialog() {
           </DialogTitle>
           <DialogDescription>
             {isInstalling
-              ? gt(
-                  "Deck Code is preparing this environment for secure access through Deck Connect.",
-                )
+              ? gt("Von is preparing this environment for secure access through Von Connect.")
               : gt(
-                  "Deck Code needs the relay client to make this environment available through Deck Connect.",
+                  "Von needs the relay client to make this environment available through Von Connect.",
                 )}
           </DialogDescription>
         </DialogHeader>
@@ -102,7 +100,7 @@ export function RelayClientInstallDialog() {
                 value={activeStepIndex + 1}
               />
               <p className="text-xs leading-relaxed text-muted-foreground">
-                <T>Keep Deck Code open while the relay client is installed.</T>
+                <T>Keep Von open while the relay client is installed.</T>
               </p>
             </div>
           ) : (
@@ -112,7 +110,7 @@ export function RelayClientInstallDialog() {
               </p>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 <T>
-                  Deck Code will download and install version{" "}
+                  Von will download and install version{" "}
                   <Var>{view.status === "confirming" ? view.version : ""}</Var> locally.
                 </T>
               </p>

@@ -33,6 +33,6 @@ export function hostFreezeNotice(
               cpuCount,
             }),
           )
-        : resolve(msg("Deck Code on {host} was too busy to answer.", { host: hostLabel })),
+        : resolve(msg("Von on {host} was too busy to answer.", { host: hostLabel })),
   };
 }

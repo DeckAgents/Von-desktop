@@ -489,7 +489,7 @@ export function AddEnvironmentDialog({
       type: "success",
       title: gt("Route added"),
       description: gt(
-        "{environment} falls back to Deck Connect when its other routes are unreachable.",
+        "{environment} falls back to Von Connect when its other routes are unreachable.",
         { environment: routeTarget.label },
       ),
     });
@@ -499,7 +499,7 @@ export function AddEnvironmentDialog({
       {relayRouteOffer !== null ? (
         <div className="flex items-center justify-between gap-3 rounded-md border border-border px-3 py-2">
           <p className="text-xs text-muted-foreground">
-            <T>This machine is on your Deck Connect account. Use it as a fallback route.</T>
+            <T>This machine is on your Von Connect account. Use it as a fallback route.</T>
           </p>
           <Button
             size="xs"
@@ -507,7 +507,7 @@ export function AddEnvironmentDialog({
             disabled={isAddingSavedBackend}
             onClick={() => void addRelayRoute()}
           >
-            <T>Add Deck Connect</T>
+            <T>Add Von Connect</T>
           </Button>
         </div>
       ) : null}

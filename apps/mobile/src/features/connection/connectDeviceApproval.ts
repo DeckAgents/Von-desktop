@@ -41,7 +41,7 @@ export function connectDeviceApprovalPrompts(input: {
           {
             device: describeConnectDevice(device),
             environment: input.environmentLabel,
-            product: "Deck Connect",
+            product: "Von Connect",
             code: verificationCode,
           },
         ),

@@ -147,10 +147,10 @@ export function useManagedRelayDevices() {
   };
 }
 
-/** How this account can raise its tunnel cap: link Deck Chat, or upgrade the linked plan. */
+/** How this account can raise its tunnel cap: link Von Chat, or upgrade the linked plan. */
 export type ManagedTunnelUpgrade = "link" | "pro" | "premier" | null;
 
-// Mirrors the relay's cap: a manual override is exact, otherwise the Deck Chat plan raises the default.
+// Mirrors the relay's cap: a manual override is exact, otherwise the Von Chat plan raises the default.
 function managedTunnelCap(deckChat: RelayDeckChatLinkResponse): {
   readonly limit: number;
   readonly upgrade: ManagedTunnelUpgrade;
@@ -171,7 +171,7 @@ function managedTunnelCap(deckChat: RelayDeckChatLinkResponse): {
   }
 }
 
-/** Refetches the account's environments and Deck Chat plan after a tunnel changes. */
+/** Refetches the account's environments and Von Chat plan after a tunnel changes. */
 export function refreshManagedTunnelUsage() {
   const accountId = appAtomRegistry.get(managedRelaySessionAtom)?.accountId;
   if (!accountId) return;

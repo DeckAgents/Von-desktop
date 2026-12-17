@@ -225,8 +225,7 @@ export function CaptureShortcutConfig({
         <>
           <p className="text-muted-foreground">
             <T>
-              Allow Deck Code to read your desktop settings. You'll review any changes here before
-              saving.
+              Allow Von to read your desktop settings. You'll review any changes here before saving.
             </T>
           </p>
           <Button
@@ -247,7 +246,7 @@ export function CaptureShortcutConfig({
         <p role="status" className="text-muted-foreground">
           {state.shortcutPending
             ? gt("Connecting to your desktop…")
-            : gt("Restart Deck Code to finish connecting your shortcut.")}
+            : gt("Restart Von to finish connecting your shortcut.")}
         </p>
       ) : null}
       <details className="text-xs text-muted-foreground">
@@ -274,7 +273,7 @@ export function CaptureShortcutConfig({
             </p>
             {niri ? (
               <p>
-                <T>Deck Code also reads any files included by this file.</T>
+                <T>Von also reads any files included by this file.</T>
               </p>
             ) : null}
             {preview && preview.resolvedPath !== preview.path ? (
@@ -353,8 +352,8 @@ export function CaptureShortcutConfig({
           </Button>
           <p>
             <T>
-              Turn capture off in Deck Code to stop it. Remove the shortcut from{" "}
-              <Var>{desktop}</Var> to free up the keys.
+              Turn capture off in Von to stop it. Remove the shortcut from <Var>{desktop}</Var> to
+              free up the keys.
             </T>
           </p>
           {state.shortcutActionRegistered === false ? (

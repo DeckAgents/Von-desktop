@@ -1824,7 +1824,7 @@ function ThreadAutomationMessageRow(props: {
   );
 }
 
-/** Leads with why Deck Code compacted, when it did so without being asked. */
+/** Leads with why Von compacted, when it did so without being asked. */
 function compactionLabel(
   label: string,
   title: string | undefined,
@@ -2404,7 +2404,7 @@ function renderFeedEntry(
         >
           {presentation.attribution === "deckcode" ? (
             <Text className="mb-1 pr-1 font-deck-medium text-2xs text-foreground-muted opacity-60">
-              {m(msg("Sent by Deck Code"))}
+              {m(msg("Sent by Von"))}
             </Text>
           ) : null}
           {presentation.guestName !== undefined ? (

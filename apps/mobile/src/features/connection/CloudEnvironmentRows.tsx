@@ -102,7 +102,7 @@ function CloudEnvironmentRowsContent(
       {showHeader ? (
         <View className="px-1">
           <Text className="text-sm font-deck-bold uppercase text-foreground-muted">
-            Deck Connect
+            Von Connect
           </Text>
         </View>
       ) : null}
@@ -158,7 +158,7 @@ function CloudEnvironmentRowsContent(
       !controller.relayDiscovery.isRefreshing ? (
         <View collapsable={false} className="gap-3 rounded-[24px] bg-grouped-card p-5">
           <Text className="text-base font-deck-bold text-foreground">
-            {gt("Could not load {product} environments", { product: "Deck Connect" })}
+            {gt("Could not load {product} environments", { product: "Von Connect" })}
           </Text>
           <Text className="text-sm text-foreground-muted">{controller.relayDiscovery.error}</Text>
           {controller.relayDiscovery.errorTraceId ? (

@@ -993,7 +993,7 @@ const devRunnerCli = Command.make("dev-runner", {
   ),
   deckHome: Flag.String("home-dir").pipe(
     Flag.withDescription(
-      "Explicit Deck Code data directory; runtime state is stored under userdata (equivalent to DECKCODE_HOME). Inside a git worktree this defaults to that worktree's own .deck so dev state stays off the shared home.",
+      "Explicit Von data directory; runtime state is stored under userdata (equivalent to DECKCODE_HOME). Inside a git worktree this defaults to that worktree's own .deck so dev state stays off the shared home.",
     ),
     Flag.optional,
     Flag.map(Option.getOrUndefined),

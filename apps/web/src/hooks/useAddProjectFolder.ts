@@ -88,8 +88,7 @@ export function useAddProjectFolder() {
   }) => {
     if (input.draftId !== null) {
       const project =
-        input.project ??
-        (await waitForProject(input.projectRef, 3_000).catch(() => null));
+        input.project ?? (await waitForProject(input.projectRef, 3_000).catch(() => null));
       if (project && moveDraftToProject(input.draftId, project)) {
         await navigate({ to: "/draft/$draftId", params: { draftId: input.draftId } });
         return;

@@ -32,19 +32,19 @@ function makeProject(
 describe("defaultChatContainer", () => {
   it("excludes the default chat container from listed notebooks", () => {
     const projects = [
-      makeProject({ id: "code-1", title: "Deck Code", kind: "code" }),
+      makeProject({ id: "code-1", title: "Von", kind: "code" }),
       makeProject({
         id: "default-chat",
         title: "Chats",
         kind: "chat",
         isDefaultChat: true,
-        workspaceRoot: "/Users/me/Documents/Deck Code/Chats",
+        workspaceRoot: "/Users/me/Documents/Von/Chats",
       }),
       makeProject({
         id: "nb-1",
         title: "Trip planning",
         kind: "chat",
-        workspaceRoot: "/Users/me/Documents/Deck Code/Trip planning",
+        workspaceRoot: "/Users/me/Documents/Von/Trip planning",
       }),
       makeProject({
         id: "nb-archived",
@@ -64,20 +64,20 @@ describe("defaultChatContainer", () => {
       id: "fallback",
       title: "Chats",
       kind: "chat",
-      workspaceRoot: "C:\\Users\\me\\Documents\\Deck Code\\Chats\\",
+      workspaceRoot: "C:\\Users\\me\\Documents\\Von\\Chats\\",
     });
     const explicit = makeProject({
       id: "explicit",
       title: "Chats",
       kind: "chat",
       isDefaultChat: true,
-      workspaceRoot: "/Users/me/Documents/Deck Code/Chats",
+      workspaceRoot: "/Users/me/Documents/Von/Chats",
     });
     const unrelatedNotebookNamedChats = makeProject({
       id: "named-chats",
       title: "Chats",
       kind: "chat",
-      workspaceRoot: "/Users/me/Documents/Deck Code/Chats (2)",
+      workspaceRoot: "/Users/me/Documents/Von/Chats (2)",
     });
 
     expect(isDefaultChatContainerOrFallback(fallbackWin)).toBe(true);

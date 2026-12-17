@@ -18,7 +18,7 @@ import { imageMimeType } from "@deckcode/shared/image";
 import { videoMimeType } from "@deckcode/shared/video";
 import { msg } from "gt-i18n";
 
-/** The working row while Deck Code's own compaction runs. */
+/** The working row while Von's own compaction runs. */
 export const IDLE_COMPACTING_LABELS = {
   beforeCacheExpires: msg("Compacting before the cache expires…"),
   onReturn: msg("Compacting…"),

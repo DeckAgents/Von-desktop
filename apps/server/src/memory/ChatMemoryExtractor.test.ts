@@ -159,7 +159,7 @@ layer(makeTestLayer, { buildPerTest: true })("chat memory extractor container sc
         title: input.title,
         kind: input.kind,
         isDefaultChat: input.isDefaultChat,
-        workspaceRoot: `/Documents/Deck Code/${input.title}`,
+        workspaceRoot: `/Documents/Von/${input.title}`,
         defaultModelSelection: null,
         defaultThreadEnvMode: input.kind === "chat" ? "local" : null,
         scripts: [],

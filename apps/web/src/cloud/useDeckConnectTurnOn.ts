@@ -11,7 +11,7 @@ import { useCloudLinkState } from "./cloudLinkState";
 import { hasCloudPublicConfig } from "./publicConfig";
 import { resolveDeckConnectTurnOn } from "./deckConnectState";
 
-/** Whether this client can turn on Deck Connect for `environmentId`, and if not, why. */
+/** Whether this client can turn on Von Connect for `environmentId`, and if not, why. */
 export function useDeckConnectTurnOn(environmentId: EnvironmentId | null) {
   const canReadRelay = useEnvironmentScope(environmentId, AuthRelayReadScope);
   const canWriteRelay = useEnvironmentScope(environmentId, AuthRelayWriteScope);

@@ -1,4 +1,4 @@
-# Deck Code Mobile
+# Von Mobile
 
 > [!NOTE]
 > To install the released app from the App Store or Google Play, see [Mobile app](../../docs/user/install.md#mobile-app). This guide covers building it from source.
@@ -10,13 +10,13 @@
 
 This app has three variants:
 
-- `development`: Expo dev client, installable side-by-side as `Deck Code Dev`
-- `preview`: persistent internal preview build, installable side-by-side as `Deck Code Preview`
-- `production`: store/release build as `Deck Code`
+- `development`: Expo dev client, installable side-by-side as `Von Dev`
+- `preview`: persistent internal preview build, installable side-by-side as `Von Preview`
+- `production`: store/release build as `Von`
 
 Run commands from `apps/mobile`.
 
-Deck Connect is optional and disabled in a fresh clone. Public configuration belongs in the
+Von Connect is optional and disabled in a fresh clone. Public configuration belongs in the
 repository-root `.env` or `.env.local`, not an `apps/mobile/.env` file. See
 [`../../.env.example`](../../.env.example).
 

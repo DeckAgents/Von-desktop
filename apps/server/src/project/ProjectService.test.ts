@@ -48,7 +48,7 @@ const testLayer = RuntimeLayer.layerProjectService.pipe(
 
 layer(testLayer)("ProjectService.ensureDefaultChatContainer", (it) => {
   it.effect(
-    "creates the default Chats container when the Documents/Deck Code/Chats folder does not exist yet",
+    "creates the default Chats container when the Documents/Von/Chats folder does not exist yet",
     () =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;

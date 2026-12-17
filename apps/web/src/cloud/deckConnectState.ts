@@ -39,8 +39,8 @@ export function cloudChangeReplacesLink(
 const TUNNEL_HOSTNAME = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/i;
 
 /**
- * An environment's MCP URL on its Deck Connect tunnel, or null. This machine reports its own
- * tunnel hostname; a saved machine's comes from Deck Connect, and only a tunnel counts there,
+ * An environment's MCP URL on its Von Connect tunnel, or null. This machine reports its own
+ * tunnel hostname; a saved machine's comes from Von Connect, and only a tunnel counts there,
  * since a publish-only link registers its local address as `manual`.
  */
 export function deckConnectMcpUrl(input: {
@@ -58,7 +58,7 @@ export function deckConnectMcpUrl(input: {
     : null;
 }
 
-/** Where Deck Connect can be turned on for an environment: from here, only by policy, or on its host. */
+/** Where Von Connect can be turned on for an environment: from here, only by policy, or on its host. */
 export type DeckConnectTurnOn =
   | { readonly kind: "here" }
   | { readonly kind: "policy"; readonly reason: string }

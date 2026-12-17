@@ -20,7 +20,7 @@ export class ServerOwnsDatabaseError extends Schema.TaggedError<ServerOwnsDataba
   { stateDir: Schema.String },
 ) {
   override get message(): string {
-    return `Another Deck Code process, usually a running server, owns ${this.stateDir}, and this CLI would change its database schema. Use the \`deck\` that matches the running server, or stop that server, then retry. The database was not changed.`;
+    return `Another Von process, usually a running server, owns ${this.stateDir}, and this CLI would change its database schema. Use the \`deck\` that matches the running server, or stop that server, then retry. The database was not changed.`;
   }
 }
 
@@ -46,7 +46,7 @@ const damagedDatabaseError = (dbPath: string, cause: SqlError.SqlError) =>
     reason: new SqlError.UnknownError({
       cause,
       operation: "open",
-      message: `The Deck Code database at ${dbPath} is damaged or is not a SQLite database, so Deck Code cannot start. To recover, quit Deck Code, then move that file and any -wal and -shm files next to it out of the folder, or replace them with a backup. Deck Code creates a new database on the next start.`,
+      message: `The Von database at ${dbPath} is damaged or is not a SQLite database, so Von cannot start. To recover, quit Von, then move that file and any -wal and -shm files next to it out of the folder, or replace them with a backup. Von creates a new database on the next start.`,
     }),
   });
 

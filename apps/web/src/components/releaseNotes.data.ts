@@ -286,7 +286,7 @@ function getCuratedReleases(): Record<string, Omit<ReleaseNotesEntry, "changelog
           title: m(msg("Sign in, set up once")),
           description: m(
             msg(
-              "Use email or Google. A short first-run survey learns what you build and how you like Deck to look, then saves it to your account.",
+              "Use email or Google. A short first-run survey learns what you build and how you like Von to look, then saves it to your account.",
             ),
           ),
         },
@@ -354,7 +354,7 @@ function getCuratedReleases(): Record<string, Omit<ReleaseNotesEntry, "changelog
         {
           title: m(msg("Simplified sidebar heading")),
           description: m(
-            msg("Shortened the sidebar brand heading to Deck for a cleaner header layout."),
+            msg("Shortened the sidebar brand heading to Von for a cleaner header layout."),
           ),
         },
       ],
@@ -466,7 +466,7 @@ function getCuratedReleases(): Record<string, Omit<ReleaseNotesEntry, "changelog
           title: m(msg("Document creation and preview panel")),
           description: m(
             msg(
-              "Create Word, Excel, PowerPoint, PDF, CSV, Markdown, HTML, chart, diagram, and ZIP files saved under Documents/Deck Code and preview them in the right-hand panel.",
+              "Create Word, Excel, PowerPoint, PDF, CSV, Markdown, HTML, chart, diagram, and ZIP files saved under Documents/Von and preview them in the right-hand panel.",
             ),
           ),
         },
@@ -668,7 +668,7 @@ function getCuratedReleases(): Record<string, Omit<ReleaseNotesEntry, "changelog
           title: m(msg("Blue accent and serif typography")),
           description: m(
             msg(
-              "Unified the Deck Code color palette and Source Serif 4 typography across desktop and web.",
+              "Unified the Von color palette and Source Serif 4 typography across desktop and web.",
             ),
           ),
         },
@@ -724,13 +724,13 @@ export function getFallbackReleaseNotes(version: string): ReleaseNotesEntry {
     version: normalized,
     dateLabel: formatReleaseDate(new Date().toISOString()),
     summary: m(
-      msg("Deck Code v{version} is ready with the latest improvements, refinements, and fixes.", {
+      msg("Von v{version} is ready with the latest improvements, refinements, and fixes.", {
         version: normalized,
       }),
     ),
     items: [
       {
-        title: m(msg("Updated to Deck Code v{version}", { version: normalized })),
+        title: m(msg("Updated to Von v{version}", { version: normalized })),
         description: m(msg("Includes the latest stability, performance, and interface updates.")),
       },
     ],

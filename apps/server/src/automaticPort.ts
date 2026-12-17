@@ -72,7 +72,7 @@ export const make = Effect.gen(function* () {
     }
     return yield* new AutomaticPortSelectionError({
       message:
-        "Windows is already using every port Deck Code tried. Set DECKCODE_PORT to a port Windows is not using.",
+        "Windows is already using every port Von tried. Set DECKCODE_PORT to a port Windows is not using.",
     });
   });
 });

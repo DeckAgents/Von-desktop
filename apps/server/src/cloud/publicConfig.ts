@@ -118,7 +118,7 @@ export const hostedAppUrlConfig = makePublicValueConfig(
 const NIGHTLY_HOSTED_APP_URL = "https://nightly.app.deckcode.app";
 
 /**
- * Where agent sign-ins on the Deck Connect address are approved. A nightly build defaults to the
+ * Where agent sign-ins on the Von Connect address are approved. A nightly build defaults to the
  * nightly hosted app, which ships the same approval page; app.deckcode.app serves stable.
  */
 export const agentApprovalAppUrlConfig = makePublicValueConfig(

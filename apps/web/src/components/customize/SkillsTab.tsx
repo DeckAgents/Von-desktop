@@ -148,7 +148,7 @@ function getScopeMeta(
     case "builtin":
       return {
         label: gt("Built-in Skills"),
-        subtitle: gt("Pre-installed Deck Code capabilities."),
+        subtitle: gt("Pre-installed Von capabilities."),
       };
   }
 }
@@ -519,7 +519,7 @@ export function SkillsTab({
 
   const handleCreateWithAgent = () => {
     const prompt =
-      "Help me create a new reusable Deck Code skill. Ask me 2-3 quick questions about what workflow I want to automate, which connected apps it should use, and whether it should be global or project-scoped, then use skills_create to save it.";
+      "Help me create a new reusable Von skill. Ask me 2-3 quick questions about what workflow I want to automate, which connected apps it should use, and whether it should be global or project-scoped, then use skills_create to save it.";
     void navigate({
       href: `/new?prompt=${encodeURIComponent(prompt)}`,
     });

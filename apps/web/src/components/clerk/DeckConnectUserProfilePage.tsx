@@ -103,9 +103,8 @@ function DeckConnectEnvironmentRow(props: {
               </p>
               <p className="mt-4 max-w-xl text-xs leading-4.5 text-muted-foreground">
                 <T>
-                  Deck Connect access will be revoked, any managed tunnel will be removed, and a
-                  host space will become available. Local connections on your devices are not
-                  changed.
+                  Von Connect access will be revoked, any managed tunnel will be removed, and a host
+                  space will become available. Local connections on your devices are not changed.
                 </T>
               </p>
               <div className="mt-4 flex justify-end gap-2">
@@ -166,7 +165,7 @@ function DeckConnectTunnelUsage() {
                   disabled={deckChat.pending !== null}
                   onClick={() => void deckChat.link()}
                 >
-                  {deckChat.pending === "link" ? gt("Opening…") : gt("Link Deck Chat")}
+                  {deckChat.pending === "link" ? gt("Opening…") : gt("Link Von Chat")}
                 </InlineButton>
               ) : (
                 <a
@@ -175,7 +174,7 @@ function DeckConnectTunnelUsage() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <T>Upgrade on Deck Chat</T>
+                  <T>Upgrade on Von Chat</T>
                 </a>
               )}
             </>
@@ -231,7 +230,7 @@ export function DeckConnectUserProfilePage() {
       toastManager.add({
         type: "success",
         title: gt("Server deregistered"),
-        description: gt("Deck Connect access was revoked and a host space is now available."),
+        description: gt("Von Connect access was revoked and a host space is now available."),
       });
       return;
     }
@@ -282,7 +281,7 @@ export function DeckConnectUserProfilePage() {
 
   return (
     <ClerkUserProfilePage
-      title="Deck Connect"
+      title="Von Connect"
       description={gt(
         "Environments registered to your account. Connections on this device are managed in Settings.",
       )}
@@ -299,7 +298,7 @@ export function DeckConnectUserProfilePage() {
         {environmentsState.error ? (
           <div className="mb-4 border-t border-destructive/35 py-3 text-xs" role="alert">
             <p className="font-medium text-destructive-foreground">
-              <T>Could not load Deck Connect environments</T>
+              <T>Could not load Von Connect environments</T>
             </p>
             <p className="mt-1 text-xs text-muted-foreground">{environmentsState.error}</p>
           </div>
@@ -332,7 +331,7 @@ export function DeckConnectUserProfilePage() {
               </EmptyMedia>
               <EmptyHeader>
                 <EmptyTitle>
-                  <T>No Deck Connect environments</T>
+                  <T>No Von Connect environments</T>
                 </EmptyTitle>
                 <EmptyDescription>
                   <T>

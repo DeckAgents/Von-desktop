@@ -107,14 +107,14 @@ describe("memory fact filtering", () => {
         text: "Uses Vitest",
         scope: "work",
         ownerProjectId: "p1",
-        containerTitle: "Deck Code",
+        containerTitle: "Von",
       }),
       fact({ factId: "3", text: "api_key = supersecretvalue" }),
     ];
 
     expect(filterMemoryFacts(facts, "").map((row) => row.factId)).toEqual(["1", "2", "3"]);
     expect(filterMemoryFacts(facts, "dark").map((row) => row.factId)).toEqual(["1"]);
-    expect(filterMemoryFacts(facts, "deck").map((row) => row.factId)).toEqual(["2"]);
+    expect(filterMemoryFacts(facts, "von").map((row) => row.factId)).toEqual(["2"]);
     expect(filterMemoryFacts(facts, "chat: ui").map((row) => row.factId)).toEqual(["1"]);
     // Credential-like rows are never matched by their hidden raw secret text.
     expect(filterMemoryFacts(facts, "supersecretvalue")).toEqual([]);

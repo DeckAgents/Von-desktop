@@ -20,7 +20,7 @@ export const SkillsToolkit = Toolkit.make(
   Tool.make("skills_list", {
     ...shared,
     description:
-      "List installed Deck Code skills across global (~/.agents/skills, ~/.claude/skills) and project scopes.",
+      "List installed Von skills across global (~/.agents/skills, ~/.claude/skills) and project scopes.",
     parameters: Schema.Struct({
       projectPath: Schema.optional(Schema.String),
     }),

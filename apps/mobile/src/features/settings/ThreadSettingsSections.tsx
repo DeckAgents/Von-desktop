@@ -280,7 +280,7 @@ const AGENT_FEEDBACK_CHOICES: ReadonlyArray<{
   {
     mode: "auto",
     label: msg("Automatic"),
-    description: msg("Agents also report Deck Code problems they hit on their own."),
+    description: msg("Agents also report Von problems they hit on their own."),
   },
 ];
 

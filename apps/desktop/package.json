@@ -1,6 +1,6 @@
 {
   "name": "@deckcode/desktop",
-  "version": "0.2.34",
+  "version": "0.2.35",
   "private": true,
   "type": "module",
   "main": "dist-electron/boot.cjs",
@@ -44,5 +44,5 @@
     "tailwindcss": "^4.0.0",
     "vite-plus": "catalog:"
   },
-  "productName": "Deck Code (Beta)"
+  "productName": "Von (Beta)"
 }

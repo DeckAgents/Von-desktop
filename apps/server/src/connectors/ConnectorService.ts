@@ -199,7 +199,7 @@ const make = Effect.gen(function* () {
     if (!resolved.auth) {
       return yield* new CustomizeRpcError({
         message:
-          "Unable to authenticate with Deck Code Connectors service. Check your internet connection or add a Composio API key in Customize → Connectors.",
+          "Unable to authenticate with Von Connectors service. Check your internet connection or add a Composio API key in Customize → Connectors.",
       });
     }
     return { auth: resolved.auth, userId: resolved.userId };

@@ -16,14 +16,14 @@
   Push $1
   ${If} $IsPowerShellAvailable == 0
     System::Call 'kernel32::SetEnvironmentVariable(t "DECKCODE_INSTALL_DIR", t "$INSTDIR")'
-    nsExec::ExecToStack `"$PowerShellPath" -NoProfile -NonInteractive -C "Get-CimInstance -ClassName Win32_Process | Where-Object { $$_.ExecutablePath -and [IO.Path]::GetDirectoryName($$_.ExecutablePath) -eq $$env:DECKCODE_INSTALL_DIR } | ForEach-Object { [IO.Path]::GetFileNameWithoutExtension($$_.ExecutablePath) } | Where-Object { $$_ -in 'Deck Code (Alpha)', 'Deck Code (Beta)', 'Deck Code (Nightly)' } | Select-Object -First 1 | ForEach-Object { [Console]::Write($$_) }"`
+    nsExec::ExecToStack `"$PowerShellPath" -NoProfile -NonInteractive -C "Get-CimInstance -ClassName Win32_Process | Where-Object { $$_.ExecutablePath -and [IO.Path]::GetDirectoryName($$_.ExecutablePath) -eq $$env:DECKCODE_INSTALL_DIR } | ForEach-Object { [IO.Path]::GetFileNameWithoutExtension($$_.ExecutablePath) } | Where-Object { $$_ -in 'Von (Alpha)', 'Von (Beta)', 'Von (Nightly)' } | Select-Object -First 1 | ForEach-Object { [Console]::Write($$_) }"`
     Pop $0
     Pop $1
     System::Call 'kernel32::SetEnvironmentVariable(t "DECKCODE_INSTALL_DIR", p 0)'
     ${If} $0 == 0
-      ${If} $1 == "Deck Code (Alpha)"
-      ${OrIf} $1 == "Deck Code (Beta)"
-      ${OrIf} $1 == "Deck Code (Nightly)"
+      ${If} $1 == "Von (Alpha)"
+      ${OrIf} $1 == "Von (Beta)"
+      ${OrIf} $1 == "Von (Nightly)"
         ${DeckStrRep} $appRunningMessage $appRunningMessage "${PRODUCT_NAME}" $1
         ${DeckStrRep} $appClosingMessage $appClosingMessage "${PRODUCT_NAME}" $1
         ${DeckStrRep} $appCannotBeClosedMessage $appCannotBeClosedMessage "${PRODUCT_NAME}" $1

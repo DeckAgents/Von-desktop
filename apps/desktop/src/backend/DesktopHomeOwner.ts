@@ -13,7 +13,7 @@ import * as DesktopEnvironment from "../app/DesktopEnvironment.ts";
 import { m } from "../i18n/messages.ts";
 import { BACKEND_QUIT_STOP_TIMEOUT } from "./DesktopBackendManager.ts";
 
-// The fields of the server's `server-runtime.json` that identify the owner of a Deck home.
+// The fields of the server's `server-runtime.json` that identify the owner of a Von home.
 const HomeOwnerRuntimeState = Schema.Struct({
   pid: Schema.Int,
   port: Schema.Int,
@@ -36,7 +36,7 @@ const isProcessAlive = (pid: number): boolean => {
 };
 
 /**
- * Whether a server holds the Deck home's ownership lock (an exclusive transaction on
+ * Whether a server holds the Von home's ownership lock (an exclusive transaction on
  * `server-owner.sqlite`). A read-only read is refused with SQLITE_BUSY only while it is held.
  */
 const isHomeOwnershipLocked = Effect.fn("DesktopHomeOwner.isHomeOwnershipLocked")(function* () {
@@ -78,7 +78,7 @@ export const awaitHomeOwnershipRelease = Effect.fn("DesktopHomeOwner.awaitHomeOw
   }),
 );
 
-/** The live server recorded as owning the desktop's Deck home. Only call once the ownership lock is known held: a live PID alone may be reused. */
+/** The live server recorded as owning the desktop's Von home. Only call once the ownership lock is known held: a live PID alone may be reused. */
 export const readLiveHomeOwner = Effect.fn("DesktopHomeOwner.readLiveHomeOwner")(function* () {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
@@ -96,7 +96,7 @@ export const homeOwnedMessage = (owner: Option.Option<HomeOwner>): string =>
     onNone: () =>
       m(
         msg(
-          "Another Deck Code server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `deck update`. If the older launcher cannot update, run `deck service uninstall` and optionally reinstall with `deck service install` from a current CLI. Use `npx deck@latest` if `deck` is missing or outdated, and pass `--base-dir` with the service's Deck home to each command. Then reopen Deck Code. You can also set a separate DECKCODE_HOME and pair with the running server.",
+          "Another Von server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `deck update`. If the older launcher cannot update, run `deck service uninstall` and optionally reinstall with `deck service install` from a current CLI. Use `npx deck@latest` if `deck` is missing or outdated, and pass `--base-dir` with the service's Von home to each command. Then reopen Von. You can also set a separate DECKCODE_HOME and pair with the running server.",
         ),
       ),
     onSome: (owner) => {
@@ -109,13 +109,13 @@ export const homeOwnedMessage = (owner: Option.Option<HomeOwner>): string =>
         return owner.serverVersion
           ? m(
               msg(
-                "The Deck Code background service is using this Deck home (PID {pid}, port {port}, version {version}). Stop it with `deck service uninstall`, passing `--base-dir` with this Deck home, and reopen Deck Code. You can also set a separate DECKCODE_HOME and pair with the running server.",
+                "The Von background service is using this Von home (PID {pid}, port {port}, version {version}). Stop it with `deck service uninstall`, passing `--base-dir` with this Von home, and reopen Von. You can also set a separate DECKCODE_HOME and pair with the running server.",
               ),
               variables,
             )
           : m(
               msg(
-                "The Deck Code background service is using this Deck home (PID {pid}, port {port}). Stop it with `deck service uninstall`, passing `--base-dir` with this Deck home, and reopen Deck Code. You can also set a separate DECKCODE_HOME and pair with the running server.",
+                "The Von background service is using this Von home (PID {pid}, port {port}). Stop it with `deck service uninstall`, passing `--base-dir` with this Von home, and reopen Von. You can also set a separate DECKCODE_HOME and pair with the running server.",
               ),
               variables,
             );
@@ -123,13 +123,13 @@ export const homeOwnedMessage = (owner: Option.Option<HomeOwner>): string =>
       return owner.serverVersion
         ? m(
             msg(
-              "Another Deck Code server (for example `deck serve`, or one started over SSH) is using this Deck home (PID {pid}, port {port}, version {version}). If a Deck Code app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Deck Code. You can also set a separate DECKCODE_HOME and pair with the running server.",
+              "Another Von server (for example `deck serve`, or one started over SSH) is using this Von home (PID {pid}, port {port}, version {version}). If a Von app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Von. You can also set a separate DECKCODE_HOME and pair with the running server.",
             ),
             variables,
           )
         : m(
             msg(
-              "Another Deck Code server (for example `deck serve`, or one started over SSH) is using this Deck home (PID {pid}, port {port}). If a Deck Code app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Deck Code. You can also set a separate DECKCODE_HOME and pair with the running server.",
+              "Another Von server (for example `deck serve`, or one started over SSH) is using this Von home (PID {pid}, port {port}). If a Von app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Von. You can also set a separate DECKCODE_HOME and pair with the running server.",
             ),
             variables,
           );

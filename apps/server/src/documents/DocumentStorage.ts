@@ -22,14 +22,14 @@ import { ChatDocumentStore, layer as layerChatDocumentStore } from "./ChatDocume
 import { collisionCandidate, fallbackDocumentName, sanitizeFileBaseName } from "./sanitize.ts";
 
 /**
- * Document storage: files land in the notebook's folder under `<Documents>/Deck Code/`, hostile
+ * Document storage: files land in the notebook's folder under `<Documents>/Von/`, hostile
  * names are sanitized, a new name never overwrites anything (` (2)`, ` (3)`, …), and a rebuild of
  * an existing logical file overwrites its own path in place. Nothing here ever deletes a file.
  */
 
 export interface NotebookTarget {
   readonly projectId: ProjectId;
-  /** The notebook folder (under Documents/Deck Code) or code project workspace root. */
+  /** The notebook folder (under Documents/Von) or code project workspace root. */
   readonly workspaceRoot: string;
   /** Mode of the originating thread; defaults to "chat" for backwards compatibility. */
   readonly sourceMode?: ChatSideMode | undefined;
@@ -78,7 +78,7 @@ export const makeDocumentStorage = Effect.gen(function* () {
       let relativeFolderPrefix: string | null = null;
       if (sourceMode === "chat") {
         const documentsRoot = yield* Effect.map(HostProcess.HomeDirectory, (home) =>
-          path.join(home, "Documents", "Deck Code"),
+          path.join(home, "Documents", "Von"),
         );
         // The notebook folder must stay under the documents root, whatever the record says.
         const relativeNotebook = path.relative(path.resolve(documentsRoot), notebookFolder);
@@ -89,10 +89,10 @@ export const makeDocumentStorage = Effect.gen(function* () {
         ) {
           return yield* makeError(
             "path_outside_notebook",
-            "The notebook folder is not under the Documents/Deck Code root.",
+            "The notebook folder is not under the Documents/Von root.",
           );
         }
-        relativeFolderPrefix = `Deck Code/${relativeNotebook.split(path.sep).join("/")}`;
+        relativeFolderPrefix = `Von/${relativeNotebook.split(path.sep).join("/")}`;
       }
       yield* fileSystem
         .makeDirectory(notebookFolder, { recursive: true })

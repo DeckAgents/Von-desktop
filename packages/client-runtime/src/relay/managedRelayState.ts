@@ -135,14 +135,14 @@ export function createManagedRelaySession(input: ManagedRelaySessionInput): Mana
           try: () => readCachedClerkToken(nowMillis),
           catch: (cause) =>
             new ManagedRelaySessionError({
-              ...translatableMessage(msg("Could not obtain the Deck Connect session token.")),
+              ...translatableMessage(msg("Could not obtain the Von Connect session token.")),
               cause,
             }),
         }).pipe(Effect.timeoutOption(CLERK_TOKEN_READ_TIMEOUT_MS));
         if (Option.isSome(token)) return token.value;
       }
       return yield* new ManagedRelaySessionError(
-        translatableMessage(msg("Timed out obtaining the Deck Connect session token.")),
+        translatableMessage(msg("Timed out obtaining the Von Connect session token.")),
       );
     }),
   };
@@ -197,16 +197,16 @@ function readSessionClerkToken(
       (token): token is string => Boolean(token),
       () =>
         new ManagedRelaySessionError(
-          translatableMessage(msg("The Deck Connect session token is unavailable.")),
+          translatableMessage(msg("The Von Connect session token is unavailable.")),
         ),
     ),
   );
 }
 
 const SIGN_IN_BEFORE = {
-  deregister: msg("Sign in to Deck Connect before deregistering an environment."),
-  "link-deckchat": msg("Sign in to Deck Connect before linking Deck Chat."),
-  "unlink-deckchat": msg("Sign in to Deck Connect before unlinking Deck Chat."),
+  deregister: msg("Sign in to Von Connect before deregistering an environment."),
+  "link-deckchat": msg("Sign in to Von Connect before linking Von Chat."),
+  "unlink-deckchat": msg("Sign in to Von Connect before unlinking Von Chat."),
 };
 
 function requireSessionClerkToken(
@@ -232,7 +232,7 @@ export const deregisterManagedRelayEnvironment = Effect.fn(
   yield* relay.unlinkEnvironment({ clerkToken, environmentId: input.environmentId });
 });
 
-/** Returns the Deck Chat page URL where the signed-in user confirms the link. */
+/** Returns the Von Chat page URL where the signed-in user confirms the link. */
 export const createManagedRelayDeckChatLinkRequest = Effect.fn(
   "clientRuntime.managedRelaySession.createDeckChatLinkRequest",
 )(function* (registry: AtomRegistry.AtomRegistry, input: { readonly accountId: string }) {
@@ -257,7 +257,7 @@ function requireClerkToken(
   if (!session || session.accountId !== accountId) {
     return Effect.fail(
       new ManagedRelaySessionError(
-        translatableMessage(msg("Sign in to Deck Connect before loading relay data.")),
+        translatableMessage(msg("Sign in to Von Connect before loading relay data.")),
       ),
     );
   }
@@ -276,7 +276,7 @@ function describeManagedRelayFailure(cause: Cause.Cause<unknown>): {
   }
   return error instanceof Error
     ? { ...messageFromError(error), traceId }
-    : { ...translatableMessage(msg("Could not load Deck Connect data.")), traceId };
+    : { ...translatableMessage(msg("Could not load Von Connect data.")), traceId };
 }
 
 export function readManagedRelaySnapshotState<A>(

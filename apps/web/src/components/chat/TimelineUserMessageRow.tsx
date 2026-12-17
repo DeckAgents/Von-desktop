@@ -898,7 +898,7 @@ function UserTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "message" 
           className="me-1 text-2xs text-muted-foreground/70"
           data-user-message-attribution="deckcode"
         >
-          <T>Sent by Deck Code</T>
+          <T>Sent by Von</T>
         </p>
       ) : null}
       {/* The row's heading already names the guest for screen readers. */}

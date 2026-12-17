@@ -7,9 +7,9 @@ function resolveLoopbackAuthorizationStage(): LoopbackAuthorizationStage {
 }
 
 const stageBrands = {
-  dev: "Deck Code (Dev)",
-  nightly: "Deck Code (Nightly)",
-  latest: "Deck Code",
+  dev: "Von (Dev)",
+  nightly: "Von (Nightly)",
+  latest: "Von",
 } as const satisfies Record<LoopbackAuthorizationStage, string>;
 
 export function renderLoopbackAuthorizationCompleteHtml(
@@ -23,7 +23,7 @@ export function renderLoopbackAuthorizationCompleteHtml(
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>Deck Connect authorization complete</title>
+    <title>Von Connect authorization complete</title>
     <style>
       :root {
         color-scheme: light dark;
@@ -147,7 +147,7 @@ export function renderLoopbackAuthorizationCompleteHtml(
       <section class="content">
         <p class="eyebrow">Browser authorization complete</p>
         <h1>You're connected</h1>
-        <p class="description">Return to your terminal to finish setting up Deck Connect. You can close this window.</p>
+        <p class="description">Return to your terminal to finish setting up Von Connect. You can close this window.</p>
       </section>
     </main>
   </body>

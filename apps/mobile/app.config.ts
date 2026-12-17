@@ -79,7 +79,7 @@ const RELEASE_ASSETS = {
 
 const VARIANT_CONFIG = {
   development: {
-    appName: "Deck Code Dev",
+    appName: "Von Dev",
     scheme: "deckcode-dev",
     iosBundleIdentifier: "com.deckcode.app.dev",
     androidPackage: "com.deckcode.app.dev",
@@ -87,7 +87,7 @@ const VARIANT_CONFIG = {
     assets: DEVELOPMENT_ASSETS,
   },
   preview: {
-    appName: "Deck Code Preview",
+    appName: "Von Preview",
     scheme: "deckcode-preview",
     iosBundleIdentifier: "com.deckcode.app.preview",
     androidPackage: "com.deckcode.app.preview",
@@ -95,7 +95,7 @@ const VARIANT_CONFIG = {
     assets: PREVIEW_ASSETS,
   },
   production: {
-    appName: "Deck Code",
+    appName: "Von",
     scheme: "deckcode",
     iosBundleIdentifier: "com.deckcode.app",
     androidPackage: "com.deckcode.app",
@@ -148,7 +148,7 @@ const widgetsPlugin: NonNullable<ExpoConfig["plugins"]>[number] = [
       {
         name: "SubscriptionUsage",
         displayName: "Subscription usage",
-        description: "Subscription quotas from your connected Deck Code environments.",
+        description: "Subscription quotas from your connected Von environments.",
         ios: {
           configuration: {
             title: "Subscription usage",
@@ -200,7 +200,7 @@ const widgetsPlugin: NonNullable<ExpoConfig["plugins"]>[number] = [
       {
         name: "AgentActivity",
         displayName: "Agent Activity",
-        description: "Shows the current state of active Deck Code agents.",
+        description: "Shows the current state of active Von agents.",
         android: null,
         ios: {
           supportedFamilies: ["systemSmall", "systemMedium", "accessoryRectangular"],
@@ -283,10 +283,10 @@ const config: ExpoConfig = {
         NSAllowsArbitraryLoads: true,
       },
       NSLocalNetworkUsageDescription:
-        "Allow Deck Code to connect to Deck Code servers on your local network or tailnet.",
+        "Allow Von to connect to Von servers on your local network or tailnet.",
       // Built with the iOS 27 SDK, only view controllers can hide or style the status bar.
       UIViewControllerBasedStatusBarAppearance: true,
-      NSPhotoLibraryAddUsageDescription: "Allow Deck Code to save images to your photo library.",
+      NSPhotoLibraryAddUsageDescription: "Allow Von to save images to your photo library.",
       // System picture in picture needs background audio to start and survive outside the app.
       UIBackgroundModes: ["audio"],
       ITSAppUsesNonExemptEncryption: false,
@@ -411,7 +411,7 @@ const config: ExpoConfig = {
     [
       "expo-audio",
       {
-        microphonePermission: "Allow Deck Code to use your microphone for voice input.",
+        microphonePermission: "Allow Von to use your microphone for voice input.",
         recordAudioAndroid: true,
         enableBackgroundPlayback: false,
         enableBackgroundRecording: false,
@@ -420,7 +420,7 @@ const config: ExpoConfig = {
     [
       "expo-camera",
       {
-        cameraPermission: "Allow Deck Code to access your camera so you can scan pairing QR codes.",
+        cameraPermission: "Allow Von to access your camera so you can scan pairing QR codes.",
         microphonePermission: false,
         barcodeScannerEnabled: true,
         recordAudioAndroid: false,
@@ -431,7 +431,7 @@ const config: ExpoConfig = {
       {
         photosPermission: false,
         // `false` makes this plugin add RECORD_AUDIO to blockedPermissions, breaking Android dictation.
-        microphonePermission: "Allow Deck Code to use your microphone for voice input.",
+        microphonePermission: "Allow Von to use your microphone for voice input.",
       },
     ],
     [

@@ -13,7 +13,7 @@ const repoRoot = NodePath.resolve(desktopDir, "..", "..");
 const devBundleIdSuffix = NodePath.basename(repoRoot)
   .toLowerCase()
   .replaceAll(/[^a-z0-9]+/g, "");
-const APP_DISPLAY_NAME = isDevelopment ? "Deck Code (Dev)" : "Deck Code (Beta)";
+const APP_DISPLAY_NAME = isDevelopment ? "Von (Dev)" : "Von (Beta)";
 const APP_BUNDLE_ID = isDevelopment
   ? `com.deckcode.app.dev.${devBundleIdSuffix || "local"}`
   : "com.deckcode.app";
@@ -268,8 +268,8 @@ function resolveMacBundleInfoPlistStrings(executableName) {
     CFBundleExecutable: executableName,
     CFBundleIconFile: "icon.icns",
     NSScreenCaptureUsageDescription:
-      "Deck Code captures the active window when you use the snapshot shortcut.",
-    NSDocumentsFolderUsageDescription: "Deck Code reads project files you open in the desktop app.",
+      "Von captures the active window when you use the snapshot shortcut.",
+    NSDocumentsFolderUsageDescription: "Von reads project files you open in the desktop app.",
   };
 }
 

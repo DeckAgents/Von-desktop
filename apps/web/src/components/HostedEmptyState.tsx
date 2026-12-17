@@ -35,8 +35,8 @@ export function HostedEmptyState() {
             <EmptyDescription>
               {localEnvironmentOff ? (
                 <T>
-                  Deck Code is running in local-only mode. Re-enable the local environment and
-                  reload to continue.
+                  Von is running in local-only mode. Re-enable the local environment and reload to
+                  continue.
                 </T>
               ) : (
                 <T>

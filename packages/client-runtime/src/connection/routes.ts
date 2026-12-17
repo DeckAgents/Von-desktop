@@ -188,7 +188,7 @@ function routeAddressKey(route: ConnectionRoute): string | null {
   }
 }
 
-const DECK_CONNECT_NAME = "Deck Connect";
+const DECK_CONNECT_NAME = "Von Connect";
 
 /** The route's label in English. Display sites use `connectionRouteLabelText`. */
 export function connectionRouteLabel(route: ConnectionRoute): string {
@@ -456,7 +456,7 @@ export function isLearned(route: ConnectionRoute): boolean {
 
 /**
  * A learned route borrows the credential of the route it was learned over, so
- * it cannot outlive that route: removing Deck Connect also removes routes learned
+ * it cannot outlive that route: removing Von Connect also removes routes learned
  * through it, and removing a paired address removes routes that borrow its
  * token.
  */

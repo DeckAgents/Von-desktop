@@ -19,7 +19,7 @@ import * as DocumentStorageModule from "./DocumentStorage.ts";
 
 /**
  * Storage unit tests over an injectable Documents root: the HomeDirectory reference is pointed at
- * a temp folder, so generated files must land under `<temp>/Documents/Deck Code/<notebook>/` and
+ * a temp folder, so generated files must land under `<temp>/Documents/Von/<notebook>/` and
  * nowhere else. The store runs on an in-memory sqlite client with the real chat_documents schema.
  * The layer rebuilds per test, so each test gets a fresh temp home and a fresh database.
  */
@@ -94,7 +94,7 @@ layer(storageTestLayer, { buildPerTest: true })("DocumentStorage", (it) => {
   const threadId = ThreadId.make("thread_test");
 
   const notebookFolder = Effect.map(HostProcess.HomeDirectory, (home) =>
-    NodePath.join(home, "Documents", "Deck Code", "My Notebook"),
+    NodePath.join(home, "Documents", "Von", "My Notebook"),
   );
 
   const buildDocx = Effect.fn("DocumentStorage.test.buildDocx")(function* (
@@ -120,7 +120,7 @@ layer(storageTestLayer, { buildPerTest: true })("DocumentStorage", (it) => {
     );
   });
 
-  it.effect("lands generated files in Documents/Deck Code/<notebook>/ and registers them", () =>
+  it.effect("lands generated files in Documents/Von/<notebook>/ and registers them", () =>
     Effect.gen(function* () {
       const home = yield* HostProcess.HomeDirectory;
       const notebook = yield* notebookFolder;
@@ -130,7 +130,7 @@ layer(storageTestLayer, { buildPerTest: true })("DocumentStorage", (it) => {
       expect(document.documentId).toMatch(/^doc_/u);
       expect(document.fileName).toBe("report.docx");
       expect(document.absolutePath).toBe(NodePath.join(notebook, "report.docx"));
-      expect(document.relativePath).toBe("Deck Code/My Notebook/report.docx");
+      expect(document.relativePath).toBe("Von/My Notebook/report.docx");
       expect(document.sizeBytes).toBeGreaterThan(0);
       const bytes = yield* fsTry(() => NodeFSP.readFile(document.absolutePath));
       // A docx is a zip container: the magic bytes are the local file header.
@@ -170,10 +170,10 @@ layer(storageTestLayer, { buildPerTest: true })("DocumentStorage", (it) => {
         .sort();
       expect(escaped).toEqual(
         [
-          NodePath.join("Documents", "Deck Code", "My Notebook", "Document.docx"),
-          NodePath.join("Documents", "Deck Code", "My Notebook", "escape.docx"),
-          NodePath.join("Documents", "Deck Code", "My Notebook", "name -3.docx"),
-          NodePath.join("Documents", "Deck Code", "My Notebook", "Café Résumé ☕.docx"),
+          NodePath.join("Documents", "Von", "My Notebook", "Document.docx"),
+          NodePath.join("Documents", "Von", "My Notebook", "escape.docx"),
+          NodePath.join("Documents", "Von", "My Notebook", "name -3.docx"),
+          NodePath.join("Documents", "Von", "My Notebook", "Café Résumé ☕.docx"),
         ].sort(),
       );
     }),
@@ -216,7 +216,7 @@ layer(storageTestLayer, { buildPerTest: true })("DocumentStorage", (it) => {
     }),
   );
 
-  it.effect("refuses to build outside the Documents/Deck Code root", () =>
+  it.effect("refuses to build outside the Documents/Von root", () =>
     Effect.gen(function* () {
       const home = yield* HostProcess.HomeDirectory;
       const storage = yield* DocumentStorage;

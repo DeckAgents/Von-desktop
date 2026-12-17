@@ -104,13 +104,13 @@ export const AUTH_SCOPE_OPTIONS: ReadonlyArray<{
   {
     scope: AuthRelayWriteScope,
     title: msg("Manage relay"),
-    description: msg("Update relay preferences or unlink Deck Connect."),
+    description: msg("Update relay preferences or unlink Von Connect."),
   },
   {
     scope: AuthRelayConfigureScope,
     title: msg("Configure relay (admin)"),
     description: msg(
-      "Set up or replace Deck Connect, including its trusted pairing credential issuer.",
+      "Set up or replace Von Connect, including its trusted pairing credential issuer.",
     ),
   },
 ];

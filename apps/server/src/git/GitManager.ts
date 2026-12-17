@@ -230,7 +230,10 @@ export class GitManager extends Context.Service<
       readonly cwd: string;
       readonly baseBranch: string;
       readonly headBranch: string;
-    }) => Effect.Effect<{ readonly hasConflicts: boolean; readonly files: ReadonlyArray<string> }, GitManagerServiceError>;
+    }) => Effect.Effect<
+      { readonly hasConflicts: boolean; readonly files: ReadonlyArray<string> },
+      GitManagerServiceError
+    >;
     /** Pushes the checkout's branch when needed, then opens its PR or returns the one already open. */
     readonly createPullRequest: (input: {
       readonly cwd: string;
@@ -2994,38 +2997,38 @@ export const make = Effect.gen(function* () {
         customPr !== undefined
           ? Effect.succeed(customPr)
           : Effect.gen(function* () {
-          const terms = sourceControlDefinitions.get(provider.kind).changeRequest;
-          yield* emit({
-            kind: "phase_started",
-            phase: "pr",
-            label: `Generating ${terms.shortLabel} content...`,
-          });
-          const baseRangeRef = yield* resolveBaseRangeRef(cwd, baseRef);
-          const rangeContext = yield* gitCore.readRangeContext(cwd, baseRangeRef);
-          const policy = yield* resolveStylePolicy(cwd, settings);
-          const changeRequestTemplate =
-            settings.style.followChangeRequestTemplates && provider.readChangeRequestTemplate
-              ? Option.getOrUndefined(
-                  yield* provider.readChangeRequestTemplate({ cwd, treeish: baseRangeRef }),
-                )
-              : undefined;
-          const { history: threadContext, producedBy } = yield* readThreadContext(threadId);
+              const terms = sourceControlDefinitions.get(provider.kind).changeRequest;
+              yield* emit({
+                kind: "phase_started",
+                phase: "pr",
+                label: `Generating ${terms.shortLabel} content...`,
+              });
+              const baseRangeRef = yield* resolveBaseRangeRef(cwd, baseRef);
+              const rangeContext = yield* gitCore.readRangeContext(cwd, baseRangeRef);
+              const policy = yield* resolveStylePolicy(cwd, settings);
+              const changeRequestTemplate =
+                settings.style.followChangeRequestTemplates && provider.readChangeRequestTemplate
+                  ? Option.getOrUndefined(
+                      yield* provider.readChangeRequestTemplate({ cwd, treeish: baseRangeRef }),
+                    )
+                  : undefined;
+              const { history: threadContext, producedBy } = yield* readThreadContext(threadId);
 
-          return yield* textGeneration.generatePrContent({
-            cwd,
-            baseBranch,
-            headBranch,
-            commitSummary: limitContext(rangeContext.commitSummary, 20_000),
-            diffSummary: limitContext(rangeContext.diffSummary, 20_000),
-            diffPatch: limitContext(rangeContext.diffPatch, 60_000),
-            ...(changeRequestTemplate ? { changeRequestTemplate } : {}),
-            ...(threadContext ? { threadContext } : {}),
-            producedBy,
-            ...(policy ? { policy } : {}),
-            modelSelection: settings.modelSelection,
-            projectId: settings.projectId,
-          });
-        }),
+              return yield* textGeneration.generatePrContent({
+                cwd,
+                baseBranch,
+                headBranch,
+                commitSummary: limitContext(rangeContext.commitSummary, 20_000),
+                diffSummary: limitContext(rangeContext.diffSummary, 20_000),
+                diffPatch: limitContext(rangeContext.diffPatch, 60_000),
+                ...(changeRequestTemplate ? { changeRequestTemplate } : {}),
+                ...(threadContext ? { threadContext } : {}),
+                producedBy,
+                ...(policy ? { policy } : {}),
+                modelSelection: settings.modelSelection,
+                projectId: settings.projectId,
+              });
+            }),
     );
 
   const openPrivatePullRequest = Effect.fn("GitManager.openPrivatePullRequest")(function* (
@@ -4454,106 +4457,120 @@ export const make = Effect.gen(function* () {
     asUserAction,
   );
 
-  const draftChanges: GitManager["Service"]["draftChanges"] = Effect.fn("draftChanges")(function* (
-    input,
-  ) {
-    const statusResult = yield* gitCore
-      .status(input.cwd)
-      .pipe(Effect.mapError((cause) => new GitManagerError({ operation: "draftChanges", cwd: input.cwd, detail: cause.message, cause })));
+  const draftChanges: GitManager["Service"]["draftChanges"] = Effect.fn("draftChanges")(
+    function* (input) {
+      const statusResult = yield* gitCore
+        .status(input.cwd)
+        .pipe(
+          Effect.mapError(
+            (cause) =>
+              new GitManagerError({
+                operation: "draftChanges",
+                cwd: input.cwd,
+                detail: cause.message,
+                cause,
+              }),
+          ),
+        );
 
-    const projectId =
-      input.projectId ??
-      (input.threadId === undefined ? undefined : yield* readThreadProjectId(input.threadId));
-    const settings = yield* serverSettings.getSettings.pipe(
-      Effect.flatMap((s) =>
-        providerRegistry.list().pipe(
-          Effect.map((providers) => ({
-            modelSelection: ServerSettings.resolveSourceControlWriterModelSelection(
-              s,
-              providers,
+      const projectId =
+        input.projectId ??
+        (input.threadId === undefined ? undefined : yield* readThreadProjectId(input.threadId));
+      const settings = yield* serverSettings.getSettings.pipe(
+        Effect.flatMap((s) =>
+          providerRegistry.list().pipe(
+            Effect.map((providers) => ({
+              modelSelection: ServerSettings.resolveSourceControlWriterModelSelection(
+                s,
+                providers,
+                projectId,
+              ),
               projectId,
-            ),
-            projectId,
-            style: s.sourceControlWritingStyle,
-          })),
+              style: s.sourceControlWritingStyle,
+            })),
+          ),
         ),
-      ),
-      Effect.catchCause(() =>
-        Effect.succeed({
-          modelSelection: undefined,
-          projectId,
-          style: {
-            followCommitStyle: true,
-            followChangeRequestTemplates: true,
-          } as unknown as SourceControlWritingStyleSettings,
-        }),
-      ),
-    );
+        Effect.catchCause(() =>
+          Effect.succeed({
+            modelSelection: undefined,
+            projectId,
+            style: {
+              followCommitStyle: true,
+              followChangeRequestTemplates: true,
+            } as unknown as SourceControlWritingStyleSettings,
+          }),
+        ),
+      );
 
-    const changedNames = (
-      input.filePaths && input.filePaths.length > 0
-        ? [...input.filePaths]
-        : statusResult.workingTree.files.map((f) => f.path)
-    ).slice(0, 5);
-    const totalChanged =
-      input.filePaths && input.filePaths.length > 0
-        ? input.filePaths.length
-        : statusResult.workingTree.files.length;
-    const fallbackCommitMessage =
-      totalChanged === 0
-        ? "chore: update workspace"
-        : totalChanged === 1
-          ? `chore: update ${changedNames[0]}`
-          : `chore: update ${totalChanged} files (${changedNames.slice(0, 3).join(", ")})`;
+      const changedNames = (
+        input.filePaths && input.filePaths.length > 0
+          ? [...input.filePaths]
+          : statusResult.workingTree.files.map((f) => f.path)
+      ).slice(0, 5);
+      const totalChanged =
+        input.filePaths && input.filePaths.length > 0
+          ? input.filePaths.length
+          : statusResult.workingTree.files.length;
+      const fallbackCommitMessage =
+        totalChanged === 0
+          ? "chore: update workspace"
+          : totalChanged === 1
+            ? `chore: update ${changedNames[0]}`
+            : `chore: update ${totalChanged} files (${changedNames.slice(0, 3).join(", ")})`;
 
-    const suggestedCommit = yield* resolveCommitAndBranchSuggestion({
-      cwd: input.cwd,
-      branch: statusResult.branch,
-      ...(input.filePaths ? { filePaths: input.filePaths } : {}),
-      settings,
-    }).pipe(Effect.catchCause(() => Effect.succeed(null)));
-
-    const commitMessage = suggestedCommit?.commitMessage ?? fallbackCommitMessage;
-
-    if (!input.includePr) {
-      return { commitMessage };
-    }
-
-    const baseBranch = yield* resolveDefaultBaseBranch(input.cwd).pipe(
-      Effect.catchCause(() => Effect.succeed("main")),
-    );
-    const headBranch = statusResult.branch ?? "HEAD";
-    const rangeContext = yield* gitCore
-      .readRangeContext(input.cwd, baseBranch)
-      .pipe(Effect.catchCause(() => Effect.succeed({ commitSummary: "", diffSummary: "", diffPatch: "" })));
-
-    const generatedPr = yield* textGeneration
-      .generatePrContent({
+      const suggestedCommit = yield* resolveCommitAndBranchSuggestion({
         cwd: input.cwd,
-        baseBranch,
-        headBranch,
-        commitSummary: limitContext(rangeContext.commitSummary, 20_000),
-        diffSummary: limitContext(rangeContext.diffSummary, 20_000),
-        diffPatch: limitContext(rangeContext.diffPatch, 60_000),
-        modelSelection: settings.modelSelection,
-        projectId: settings.projectId,
-      })
-      .pipe(Effect.catchCause(() => Effect.succeed(null)));
+        branch: statusResult.branch,
+        ...(input.filePaths ? { filePaths: input.filePaths } : {}),
+        settings,
+      }).pipe(Effect.catchCause(() => Effect.succeed(null)));
 
-    const fallbackPrTitle =
-      suggestedCommit?.subject ??
-      (headBranch !== "HEAD" ? headBranch.replace(/[-_/]+/g, " ") : "Update changes");
-    const fallbackPrBody =
-      rangeContext.commitSummary.trim() !== ""
-        ? `## Changes\n${rangeContext.commitSummary.trim()}`
-        : `## Changes\n${changedNames.map((f) => `- ${f}`).join("\n")}`;
+      const commitMessage = suggestedCommit?.commitMessage ?? fallbackCommitMessage;
 
-    return {
-      commitMessage,
-      prTitle: generatedPr?.title ?? fallbackPrTitle,
-      prBody: generatedPr?.body ?? fallbackPrBody,
-    };
-  });
+      if (!input.includePr) {
+        return { commitMessage };
+      }
+
+      const baseBranch = yield* resolveDefaultBaseBranch(input.cwd).pipe(
+        Effect.catchCause(() => Effect.succeed("main")),
+      );
+      const headBranch = statusResult.branch ?? "HEAD";
+      const rangeContext = yield* gitCore
+        .readRangeContext(input.cwd, baseBranch)
+        .pipe(
+          Effect.catchCause(() =>
+            Effect.succeed({ commitSummary: "", diffSummary: "", diffPatch: "" }),
+          ),
+        );
+
+      const generatedPr = yield* textGeneration
+        .generatePrContent({
+          cwd: input.cwd,
+          baseBranch,
+          headBranch,
+          commitSummary: limitContext(rangeContext.commitSummary, 20_000),
+          diffSummary: limitContext(rangeContext.diffSummary, 20_000),
+          diffPatch: limitContext(rangeContext.diffPatch, 60_000),
+          modelSelection: settings.modelSelection,
+          projectId: settings.projectId,
+        })
+        .pipe(Effect.catchCause(() => Effect.succeed(null)));
+
+      const fallbackPrTitle =
+        suggestedCommit?.subject ??
+        (headBranch !== "HEAD" ? headBranch.replace(/[-_/]+/g, " ") : "Update changes");
+      const fallbackPrBody =
+        rangeContext.commitSummary.trim() !== ""
+          ? `## Changes\n${rangeContext.commitSummary.trim()}`
+          : `## Changes\n${changedNames.map((f) => `- ${f}`).join("\n")}`;
+
+      return {
+        commitMessage,
+        prTitle: generatedPr?.title ?? fallbackPrTitle,
+        prBody: generatedPr?.body ?? fallbackPrBody,
+      };
+    },
+  );
 
   const draftReleaseNotes: GitManager["Service"]["draftReleaseNotes"] = Effect.fn(
     "draftReleaseNotes",
@@ -4601,20 +4618,20 @@ export const make = Effect.gen(function* () {
     };
   });
 
-  const predictConflicts: GitManager["Service"]["predictConflicts"] = Effect.fn(
-    "predictConflicts",
-  )(function* (input) {
-    const mergeTreeResult = yield* gitCore
-      .execute({
-        operation: "GitManager.predictConflicts",
-        cwd: input.cwd,
-        args: ["merge-tree", "--write-tree", input.baseBranch, input.headBranch],
-        timeoutMs: 10_000,
-        allowNonZeroExit: true,
-      })
-      .pipe(Effect.catchCause(() => Effect.succeed({ stdout: "", stderr: "", code: 0 })));
-    return parseMergeTreeConflicts(mergeTreeResult.stdout);
-  });
+  const predictConflicts: GitManager["Service"]["predictConflicts"] = Effect.fn("predictConflicts")(
+    function* (input) {
+      const mergeTreeResult = yield* gitCore
+        .execute({
+          operation: "GitManager.predictConflicts",
+          cwd: input.cwd,
+          args: ["merge-tree", "--write-tree", input.baseBranch, input.headBranch],
+          timeoutMs: 10_000,
+          allowNonZeroExit: true,
+        })
+        .pipe(Effect.catchCause(() => Effect.succeed({ stdout: "", stderr: "", code: 0 })));
+      return parseMergeTreeConflicts(mergeTreeResult.stdout);
+    },
+  );
 
   return GitManager.of({
     createWorktree,

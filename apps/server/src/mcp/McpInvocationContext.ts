@@ -44,7 +44,7 @@ export interface McpClientCaller {
   readonly label: string;
   readonly access: AuthMcpClientAccess;
   /**
-   * Another Deck Code environment's peer link. What it starts here carries its
+   * Another Von environment's peer link. What it starts here carries its
    * session as `linkOrigin`, and it changes only that work (`linkOrigin.ts`).
    */
   readonly linked?: boolean | undefined;
@@ -165,7 +165,7 @@ export interface McpInvocationScope {
   /** True while Labs → Workflows is on here; `/mcp` reads it per request. Unset is off. */
   readonly workflows?: boolean;
   /**
-   * The origin this `/mcp` request reached, e.g. a Deck Connect tunnel. Hosted clients cannot
+   * The origin this `/mcp` request reached, e.g. a Von Connect tunnel. Hosted clients cannot
    * see the URL they were configured with, so links they must fetch carry it. Unset in-process.
    */
   readonly origin?: string | undefined;
@@ -178,7 +178,7 @@ export interface McpInvocationScope {
 }
 
 /**
- * Deck Code renders `deck-thread://` links as thread chips. Other MCP clients cannot open them, so
+ * Von renders `deck-thread://` links as thread chips. Other MCP clients cannot open them, so
  * they get the hosted link Copy thread copies, which opens the thread in either app or a browser.
  * A known `title` labels the chip for clients that cannot load this environment's threads.
  */
@@ -313,7 +313,7 @@ export const requireThreadMcpCapability = <const C extends "preview" | "device">
 const threadCallerRequired = (operation: string) =>
   new OrchestratorMcpFailure({
     code: "thread_credential_required",
-    message: `${operation} acts as the calling Deck thread, so it needs an agent running inside Deck Code. This MCP client signed in from outside a thread.`,
+    message: `${operation} acts as the calling Deck thread, so it needs an agent running inside Von. This MCP client signed in from outside a thread.`,
   });
 
 export type McpThreadInvocationScope = McpInvocationScope & { readonly thread: McpThreadCaller };

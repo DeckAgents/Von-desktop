@@ -17,7 +17,7 @@ const config = Config.all({
   /** Ships the Chat side (switch, notebooks, document panel, memory). Off restores the Code-only app. */
   chatSide: Config.Boolean("chat_side").pipe(Config.withDefault(true)),
   tanstackSource: Config.Boolean("tanstack_source").pipe(Config.withDefault(false)),
-  /** The public client ID of the Deck Code for GitHub app; unset turns its sign-in off. */
+  /** The public client ID of the Von for GitHub app; unset turns its sign-in off. */
   githubAppClientId: Config.option(Config.String("github_app_client_id")),
 });
 

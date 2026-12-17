@@ -59,7 +59,7 @@ export function CustomizePage() {
 
       {!primaryEnvironmentId ? (
         <div className="py-12 text-center text-muted-foreground text-sm">
-          <T>Connect to a Deck Code environment to manage plugins and skills.</T>
+          <T>Connect to a Von environment to manage plugins and skills.</T>
         </div>
       ) : activeTab === "connectors" ? (
         <ConnectorsTab environmentId={primaryEnvironmentId} searchQuery={searchQuery} />

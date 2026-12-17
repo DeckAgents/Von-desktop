@@ -3056,8 +3056,8 @@ export function resolvePackageManagerUserAgent(packageManager: string): string {
 
 export function resolveDesktopProductName(version: string): string {
   return resolveDesktopUpdateChannel(version) === "nightly"
-    ? "Deck Code (Nightly)"
-    : (desktopPackageJson.productName ?? "Deck Code");
+    ? "Von (Nightly)"
+    : (desktopPackageJson.productName ?? "Von");
 }
 
 export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
@@ -3146,23 +3146,22 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
         // macOS 26 offers Messages/Mail codes in every text field unless opted out.
         NSAutoFillRequiresTextContentTypeForOneTimeCodeOnMac: true,
         NSLocalNetworkUsageDescription:
-          "Deck Code connects to devices on your local network for remote environments and commands run by terminals and coding agents.",
-        NSCalendarsUsageDescription:
-          "Commands you run in Deck Code may need access to your calendars.",
+          "Von connects to devices on your local network for remote environments and commands run by terminals and coding agents.",
+        NSCalendarsUsageDescription: "Commands you run in Von may need access to your calendars.",
         NSCalendarsFullAccessUsageDescription:
-          "Commands you run in Deck Code may need to read and write your calendar events.",
+          "Commands you run in Von may need to read and write your calendar events.",
         NSCalendarsWriteOnlyAccessUsageDescription:
-          "Commands you run in Deck Code may need to add events to your calendars.",
+          "Commands you run in Von may need to add events to your calendars.",
         NSScreenCaptureUsageDescription:
-          "Deck Code captures the active window when you use the window capture shortcut.",
+          "Von captures the active window when you use the window capture shortcut.",
         NSCameraUsageDescription:
-          "Deck Code lets commands run by terminals and coding agents use the camera.",
+          "Von lets commands run by terminals and coding agents use the camera.",
         NSMicrophoneUsageDescription:
-          "Deck Code lets commands run by terminals and coding agents use the microphone.",
+          "Von lets commands run by terminals and coding agents use the microphone.",
         NSAppleEventsUsageDescription:
-          "Deck Code lets commands run by terminals and coding agents control other apps.",
+          "Von lets commands run by terminals and coding agents control other apps.",
         NSSpeechRecognitionUsageDescription:
-          "Deck Code transcribes your dictation on this Mac when you choose Apple Speech.",
+          "Von transcribes your dictation on this Mac when you choose Apple Speech.",
         // macOS lists an app under Default web browser only when it opens web
         // pages as documents as well as http and https links (see protocols).
         CFBundleDocumentTypes: [
@@ -3176,7 +3175,7 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
       },
       protocols: [
         {
-          name: "Deck Code",
+          name: "Von",
           schemes: ["deckcode", "deckcode-dev"],
         },
         {
@@ -3229,10 +3228,10 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
       icon: "icons",
       category: "Development",
       synopsis: "Desktop GUI for coding agents",
-      maintainer: "Deck Code <hello@deckcode.app>",
+      maintainer: "Von <hello@deckcode.app>",
       protocols: [
         {
-          name: "Deck Code",
+          name: "Von",
           schemes: ["deckcode", "deckcode-dev"],
         },
       ],
@@ -4245,10 +4244,10 @@ const buildDesktopArtifactUnlocked = Effect.fn("buildDesktopArtifactUnlocked")(f
     private: true,
     packageManager: rootPackageJson.packageManager,
     description:
-      "Deck Code is an open-source desktop app for coding agents. Work with your existing agent subscriptions, review code changes, and run commands in your projects. Connect from desktop, web, or mobile to continue working remotely.",
+      "Von is an open-source desktop app for coding agents. Work with your existing agent subscriptions, review code changes, and run commands in your projects. Connect from desktop, web, or mobile to continue working remotely.",
     license: "MIT",
     homepage: "https://deckcode.app",
-    author: "Deck Code",
+    author: "Von",
     main: "apps/desktop/dist-electron/boot.cjs",
     build: yield* createBuildConfig(
       options.platform,
@@ -4579,7 +4578,7 @@ const buildDesktopArtifactCli = Command.make("build-desktop-artifact", {
     Flag.optional,
   ),
 }).pipe(
-  Command.withDescription("Build a desktop artifact for Deck Code."),
+  Command.withDescription("Build a desktop artifact for Von."),
   Command.withHandler((input) => Effect.flatMap(resolveBuildOptions(input), buildDesktopArtifact)),
 );
 

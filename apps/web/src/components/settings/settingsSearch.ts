@@ -1408,7 +1408,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "deck-connect",
     localEnvironmentOnly: true,
-    title: msg("Deck Connect"),
+    title: msg("Von Connect"),
     to: "/settings/access",
     targetId: "connections-environment",
     searchTerms: [msg("managed tunnel cloud other devices remote tunnels limit deck chat")],

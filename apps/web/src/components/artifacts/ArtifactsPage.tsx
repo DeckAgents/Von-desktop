@@ -666,7 +666,7 @@ export function ArtifactsPage() {
 
       {!primaryEnvironmentId ? (
         <div className="py-12 text-center text-muted-foreground text-sm">
-          <T>Connect to a Deck Code environment to view artifacts.</T>
+          <T>Connect to a Von environment to view artifacts.</T>
         </div>
       ) : (
         <ArtifactsPageBody

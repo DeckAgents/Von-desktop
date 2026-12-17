@@ -30,7 +30,7 @@ export function UseInAnotherAppDialogHost() {
 function UseInAnotherAppDialog({ requested }: { readonly requested: EnvironmentId | null }) {
   const { environment, label } = useAccessEnvironment(requested);
   const gt = useGT();
-  const title = `${gt("Use Deck Code in another app (MCP)")} · ${label ?? "Deck Code"}`;
+  const title = `${gt("Use Von in another app (MCP)")} · ${label ?? "Von"}`;
   const message =
     environment === null
       ? gt("Connect to an environment first.")

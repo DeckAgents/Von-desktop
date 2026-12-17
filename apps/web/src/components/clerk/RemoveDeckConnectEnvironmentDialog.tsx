@@ -48,10 +48,10 @@ export function RemoveDeckConnectEnvironmentDialog({
         openAccountPage();
       }}
     >
-      <T>Deck Connect settings</T>
+      <T>Von Connect settings</T>
     </InlineButton>
   ) : (
-    gt("Deck Connect settings")
+    gt("Von Connect settings")
   );
 
   return (
@@ -75,14 +75,14 @@ export function RemoveDeckConnectEnvironmentDialog({
             <AlertDialogDescription>
               {shown.registration === "registered" ? (
                 <T>
-                  It stays on your Deck Connect account and keeps its host space. Deregister it in{" "}
+                  It stays on your Von Connect account and keeps its host space. Deregister it in{" "}
                   <Var>{accountPageLink}</Var> to free it.
                 </T>
               ) : shown.registration === "unregistered" ? (
-                gt("It's no longer on your Deck Connect account.")
+                gt("It's no longer on your Von Connect account.")
               ) : (
                 <T>
-                  This doesn't change your Deck Connect account. To deregister it there, use{" "}
+                  This doesn't change your Von Connect account. To deregister it there, use{" "}
                   <Var>{accountPageLink}</Var>.
                 </T>
               )}

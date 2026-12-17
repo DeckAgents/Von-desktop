@@ -69,7 +69,7 @@ const ensureRelayClientAvailable = Effect.fn("linkEnvironment.ensureRelayClientA
     if (status.status === "unsupported") {
       return yield* new CloudEnvironmentLinkError({
         message: m(
-          msg("Deck Code cannot install the relay client automatically on {platform}-{arch}.", {
+          msg("Von cannot install the relay client automatically on {platform}-{arch}.", {
             platform: status.platform,
             arch: status.arch,
           }),
@@ -110,13 +110,10 @@ const ensureRelayClientAvailable = Effect.fn("linkEnvironment.ensureRelayClientA
         message:
           installedStatus.status === "unsupported"
             ? m(
-                msg(
-                  "Deck Code cannot install the relay client automatically on {platform}-{arch}.",
-                  {
-                    platform: installedStatus.platform,
-                    arch: installedStatus.arch,
-                  },
-                ),
+                msg("Von cannot install the relay client automatically on {platform}-{arch}.", {
+                  platform: installedStatus.platform,
+                  arch: installedStatus.arch,
+                }),
               )
             : m(msg("The relay client is still unavailable after installation.")),
       });
@@ -288,7 +285,7 @@ export const readCloudLinkState: (input: {
     );
   });
 
-/** Runs the environment's Deck Connect reachability check now; the link state then reports it. */
+/** Runs the environment's Von Connect reachability check now; the link state then reports it. */
 export const checkCloudReachability: (input: {
   readonly target: CloudLinkTarget;
 }) => Effect.Effect<EnvironmentConnectReachability, CloudEnvironmentLinkError, CloudLinkServices> =
@@ -303,8 +300,8 @@ export const checkCloudReachability: (input: {
         request: ({ client, headers }) => client.checkReachability({ headers }),
       },
       {
-        message: msg("Could not check Deck Connect."),
-        withDetail: msg("Could not check Deck Connect: {detail}"),
+        message: msg("Could not check Von Connect."),
+        withDetail: msg("Could not check Von Connect: {detail}"),
       },
     );
   });
@@ -372,7 +369,7 @@ export const unlinkEnvironmentFromCloud: (input: {
           decodedRelayClientError(
             m(
               msg(
-                "Disconnected locally, but Deck Connect did not confirm it removed this environment",
+                "Disconnected locally, but Von Connect did not confirm it removed this environment",
               ),
             ),
           ),

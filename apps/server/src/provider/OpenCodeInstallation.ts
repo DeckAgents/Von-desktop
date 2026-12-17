@@ -523,7 +523,7 @@ export const makeOpenCodeInstallation = Effect.fn("makeOpenCodeInstallation")(fu
     },
   );
 
-  /** 4) Managed install in Deck Code's tools/opencode directory. */
+  /** 4) Managed install in Von's tools/opencode directory. */
   const resolveManaged = Effect.fn("OpenCodeInstallation.resolveManaged")(function* (
     probeEnv: NodeJS.ProcessEnv,
   ): Effect.fn.Return<OpenCodeExecutable | null> {
@@ -567,7 +567,7 @@ export const makeOpenCodeInstallation = Effect.fn("makeOpenCodeInstallation")(fu
     if (detected !== null) return detected;
     return yield* installationError(
       "resolve",
-      "OpenCode is not installed. Deck Code will install it automatically or use your configured provider.",
+      "OpenCode is not installed. Von will install it automatically or use your configured provider.",
     );
   });
 
@@ -976,7 +976,7 @@ export const makeOpenCodeInstallation = Effect.fn("makeOpenCodeInstallation")(fu
     Effect.mapError(
       wrapFailure(
         "install",
-        "Could not install OpenCode. Deck Code will fall back to your configured provider.",
+        "Could not install OpenCode. Von will fall back to your configured provider.",
       ),
     ),
   );

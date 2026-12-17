@@ -163,7 +163,7 @@ const layerCapabilities = Layer.effectContext(
               reason: "authentication",
               detail: m(
                 msg("Sign in to {product} to connect this environment.", {
-                  product: "Deck Connect",
+                  product: "Von Connect",
                 }),
               ),
             });
@@ -180,7 +180,7 @@ const layerCapabilities = Layer.effectContext(
           if (token === null) {
             return yield* new ConnectionBlockedError({
               reason: "authentication",
-              detail: m(msg("The {product} session is unavailable.", { product: "Deck Connect" })),
+              detail: m(msg("The {product} session is unavailable.", { product: "Von Connect" })),
             });
           }
           return token;

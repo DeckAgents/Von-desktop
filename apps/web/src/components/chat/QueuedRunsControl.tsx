@@ -518,7 +518,7 @@ function QueuedMessage(props: {
     <>
       {attribution === "deckcode" ? (
         <p className="me-1 text-2xs text-muted-foreground/70">
-          <T>Sent by Deck Code</T>
+          <T>Sent by Von</T>
         </p>
       ) : null}
       {presentation?.guestName === undefined ? null : (

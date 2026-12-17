@@ -36,7 +36,7 @@ export function isDefaultChatContainer(
 
 /**
  * Matches an explicitly flagged default chat container, or a fallback `Chats` container
- * created under `Documents/Deck Code/Chats` before the dedicated default-container RPC lands.
+ * created under `Documents/Von/Chats` before the dedicated default-container RPC lands.
  */
 export function isDefaultChatContainerOrFallback(
   project:
