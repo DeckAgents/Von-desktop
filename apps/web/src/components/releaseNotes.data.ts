@@ -325,7 +325,7 @@ function getCuratedReleases(): Record<string, Omit<ReleaseNotesEntry, "changelog
         {
           title: m(msg("A calmer start")),
           description: m(
-            msg("The splash is a clean DECK CODE wordmark, and the app fades in behind it."),
+            msg("The splash is a clean VON wordmark, and the app fades in behind it."),
           ),
         },
         {
