@@ -2918,6 +2918,7 @@ export function stageLinuxIconSize(
 const stageWindowsIcons = Effect.fn("build-desktop-artifact.stageWindowsIcons")(function* (
   stageResourcesDir: string,
   sourceIco: string,
+  sourcePng: string,
 ) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
@@ -2927,9 +2928,17 @@ const stageWindowsIcons = Effect.fn("build-desktop-artifact.stageWindowsIcons")(
       sourcePath: sourceIco,
     });
   }
+  if (!(yield* fs.exists(sourcePng))) {
+    return yield* new DesktopIconSourceMissingError({
+      platform: "win",
+      sourcePath: sourcePng,
+    });
+  }
 
   const iconPath = path.join(stageResourcesDir, "icon.ico");
   yield* fs.copyFile(sourceIco, iconPath);
+  const iconPngPath = path.join(stageResourcesDir, "icon.png");
+  yield* fs.copyFile(sourcePng, iconPngPath);
 });
 
 const validateBundledClientAssets = Effect.fn("build-desktop-artifact.validateBundledClientAssets")(
@@ -3322,7 +3331,7 @@ const assertPlatformBuildResources = Effect.fn("assertPlatformBuildResources")(f
   }
 
   if (platform === "win") {
-    yield* stageWindowsIcons(stageResourcesDir, iconAssets.windowsIconIco);
+    yield* stageWindowsIcons(stageResourcesDir, iconAssets.windowsIconIco, iconAssets.linuxIconPng);
   }
 });
 

@@ -8,7 +8,12 @@ import {
 import { isShownUnderParent } from "@deckcode/client-runtime/state/threads";
 import type { AnyRouter } from "@tanstack/react-router";
 import { parseThreadKey, threadKey } from "@deckcode/client-runtime/state/entities";
-import type { EnvironmentId, OrchestrationV2ThreadShell, ThreadId } from "@deckcode/contracts";
+import type {
+  DesktopNotificationKind,
+  EnvironmentId,
+  OrchestrationV2ThreadShell,
+  ThreadId,
+} from "@deckcode/contracts";
 import { monitorHoldsWakeCompletion } from "@deckcode/shared/orchestrationV2PendingBackgroundWork";
 import type { ClientSettings } from "@deckcode/contracts/settings";
 import * as Option from "effect/Option";
@@ -20,6 +25,7 @@ import {
   ShieldQuestionIcon,
 } from "lucide-react";
 
+import appIconUrl from "../../../../assets/prod/deck-black-web-apple-touch-180.png";
 import { getClientSettings, subscribeClientSettings } from "../hooks/useSettings";
 import { isWindowsPlatform } from "../lib/utils";
 import { chatSideModeStore } from "../chat-side/mode/chatSideMode";
@@ -71,17 +77,24 @@ export function startThreadNotifications(
 ): () => void {
   const pending = new Map<
     string,
-    { environmentId: EnvironmentId; threadId: ThreadId; notification: Notification }
+    {
+      environmentId: EnvironmentId;
+      threadId: ThreadId;
+      close: () => void;
+      onClick?: () => void;
+    }
   >();
   const watched = new Map<EnvironmentId, WatchedEnvironment>();
 
   const trackNotification = (
+    tag: string,
     environmentId: EnvironmentId,
     threadId: ThreadId,
-    notification: Notification,
+    close: () => void,
+    onClick?: () => void,
   ) => {
-    pending.get(notification.tag)?.notification.close();
-    pending.set(notification.tag, { environmentId, threadId, notification });
+    pending.get(tag)?.close();
+    pending.set(tag, { environmentId, threadId, close, ...(onClick ? { onClick } : {}) });
     setNotificationBadge(pending.size);
   };
   // Toast ids by thread key, so hiding or opening a thread, or removing its environment, closes them.
@@ -121,13 +134,13 @@ export function startThreadNotifications(
     const count = pending.size;
     for (const [tag, entry] of pending) {
       if (!shouldClose(threadKey(entry))) continue;
-      entry.notification.close();
+      entry.close();
       pending.delete(tag);
     }
     if (count !== pending.size) setNotificationBadge(pending.size);
   };
   const clearPending = () => {
-    for (const { notification } of pending.values()) notification.close();
+    for (const entry of pending.values()) entry.close();
     pending.clear();
     setNotificationBadge(0);
   };
@@ -213,35 +226,99 @@ export function startThreadNotifications(
     }
     if (
       !hasDesktopNotifications(mode) ||
-      (document.visibilityState === "visible" && document.hasFocus()) ||
-      typeof Notification === "undefined" ||
-      Notification.permission !== "granted"
+      (document.visibilityState === "visible" && document.hasFocus())
     )
       return;
+    const tag = threadNotificationTag(environmentId, thread.id);
+    const notificationKind: DesktopNotificationKind =
+      kind === "completion"
+        ? "success"
+        : status === "failed"
+          ? "error"
+          : status === "input" || status === "request"
+            ? "info"
+            : "warning";
+    const openThreadFromNotification = () => {
+      window.focus();
+      void window.desktopBridge?.revealWindow().catch(() => undefined);
+      const project = registry
+        .get(environmentProjects.projectsAtom)
+        .find(
+          (candidate) =>
+            candidate.environmentId === environmentId && candidate.id === thread.projectId,
+        );
+      chatSideModeStore.set(project?.kind === "chat" ? "chat" : "code");
+      void router.navigate({
+        to: "/$environmentId/$threadId",
+        params: { environmentId, threadId: thread.id },
+      });
+    };
+
+    const showCustom = window.desktopBridge?.showDesktopNotification;
+    if (showCustom) {
+      const closeCustom = () => {
+        void window.desktopBridge?.closeDesktopNotification?.(tag).catch(() => undefined);
+      };
+      void showCustom({
+        tag,
+        title,
+        body: thread.title,
+        kind: notificationKind,
+        actionLabel: m(msg("Open thread")),
+        requireInteraction: kind === "completion" && isWindowsPlatform(navigator.platform),
+      })
+        .then((result) => {
+          if (result.shown) {
+            trackNotification(
+              tag,
+              environmentId,
+              thread.id,
+              closeCustom,
+              openThreadFromNotification,
+            );
+            return;
+          }
+          showNativeFallback();
+        })
+        .catch(() => {
+          showNativeFallback();
+        });
+      function showNativeFallback() {
+        if (typeof Notification === "undefined" || Notification.permission !== "granted") return;
+        try {
+          const notification = new Notification(title, {
+            body: thread.title,
+            icon: appIconUrl,
+            tag,
+            silent: true,
+            requireInteraction: kind === "completion" && isWindowsPlatform(navigator.platform),
+          });
+          trackNotification(tag, environmentId, thread.id, () => notification.close());
+          notification.addEventListener("click", () => {
+            notification.close();
+            openThreadFromNotification();
+          });
+        } catch {
+          // Some browsers expose Notification but reject desktop presentation.
+        }
+      }
+      return;
+    }
+
+    if (typeof Notification === "undefined" || Notification.permission !== "granted") return;
     try {
       const notification = new Notification(title, {
         body: thread.title,
-        tag: threadNotificationTag(environmentId, thread.id),
+        icon: appIconUrl,
+        tag,
         silent: true,
         // Windows drops clicks after a toast moves into Notification Center.
         requireInteraction: kind === "completion" && isWindowsPlatform(navigator.platform),
       });
-      trackNotification(environmentId, thread.id, notification);
+      trackNotification(tag, environmentId, thread.id, () => notification.close());
       notification.addEventListener("click", () => {
         notification.close();
-        window.focus();
-        void window.desktopBridge?.revealWindow().catch(() => undefined);
-        const project = registry
-          .get(environmentProjects.projectsAtom)
-          .find(
-            (candidate) =>
-              candidate.environmentId === environmentId && candidate.id === thread.projectId,
-          );
-        chatSideModeStore.set(project?.kind === "chat" ? "chat" : "code");
-        void router.navigate({
-          to: "/$environmentId/$threadId",
-          params: { environmentId, threadId: thread.id },
-        });
+        openThreadFromNotification();
       });
     } catch {
       // Some browsers expose Notification but reject desktop presentation.
@@ -398,7 +475,7 @@ export function startThreadNotifications(
     const count = pending.size;
     for (const [tag, entry] of pending) {
       if (activeIds.has(entry.environmentId)) continue;
-      entry.notification.close();
+      entry.close();
       pending.delete(tag);
     }
     if (count !== pending.size) setNotificationBadge(pending.size);
@@ -455,6 +532,13 @@ export function startThreadNotifications(
     registry.subscribe(environmentThreadShells.anyEnvironmentHidingAtom, closeHiddenPending),
     registry.subscribe(environmentThreadShells.threadRefsAtom, closeHiddenPending),
   ];
+  const unsubscribeDesktopEvents = window.desktopBridge?.onDesktopNotificationEvent?.((event) => {
+    const entry = pending.get(event.tag);
+    if (!entry) return;
+    pending.delete(event.tag);
+    setNotificationBadge(pending.size);
+    if (event.type === "click") entry.onClick?.();
+  });
   const unsubscribeRoute = router.subscribe("onResolved", closeOpenedThreadToasts);
   onSettings();
 
@@ -462,6 +546,7 @@ export function startThreadNotifications(
     unsubscribeSettings();
     unsubscribeEnvironmentIds();
     for (const unsubscribe of unsubscribeHidden) unsubscribe();
+    unsubscribeDesktopEvents?.();
     unsubscribeRoute();
     for (const entry of watched.values()) entry.unsubscribe();
     watched.clear();

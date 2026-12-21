@@ -4,6 +4,7 @@ import type { PullRequestReviewGuideResult } from "@deckcode/contracts";
 import { CircleAlertIcon, CircleCheckIcon } from "lucide-react";
 import { AsyncResult, type AtomRegistry } from "effect/reactivity";
 
+import appIconUrl from "../../../../../../assets/prod/deck-black-web-apple-touch-180.png";
 import { getClientSettings } from "~/hooks/useSettings";
 import { observedPullRequestTitle, pullRequestEnvironment } from "~/state/pullRequests";
 import {
@@ -140,14 +141,57 @@ function watchGuideRun(
       });
       return;
     }
-    if (
-      !hasDesktopNotifications(mode) ||
-      typeof Notification === "undefined" ||
-      Notification.permission !== "granted"
-    )
+    if (!hasDesktopNotifications(mode)) return;
+    const guideTag = `guide:${runKey}`;
+    const showCustom = window.desktopBridge?.showDesktopNotification;
+    if (showCustom) {
+      pendingGuideOpen = () => {
+        window.focus();
+        void window.desktopBridge?.revealWindow().catch(() => undefined);
+        open();
+      };
+      void showCustom({
+        tag: guideTag,
+        title,
+        body: failure === null ? body : `${body}: ${failure}`,
+        kind: failure === null ? "success" : "error",
+        actionLabel: m(msg("Open guide")),
+      })
+        .then((result) => {
+          if (result.shown) return;
+          showNativeFallback();
+        })
+        .catch(() => {
+          showNativeFallback();
+        });
+      function showNativeFallback() {
+        if (typeof Notification === "undefined" || Notification.permission !== "granted") return;
+        try {
+          const notification = new Notification(title, {
+            body,
+            icon: appIconUrl,
+            tag: guideTag,
+            silent: true,
+          });
+          notification.addEventListener("click", () => {
+            notification.close();
+            window.focus();
+            open();
+          });
+        } catch {
+          // Some browsers expose Notification but reject desktop presentation.
+        }
+      }
       return;
+    }
+    if (typeof Notification === "undefined" || Notification.permission !== "granted") return;
     try {
-      const notification = new Notification(title, { body, tag: `guide:${runKey}`, silent: true });
+      const notification = new Notification(title, {
+        body,
+        icon: appIconUrl,
+        tag: guideTag,
+        silent: true,
+      });
       notification.addEventListener("click", () => {
         notification.close();
         window.focus();
@@ -169,9 +213,17 @@ function watchGuideRun(
     { immediate: true },
   );
   subscribing = false;
+  const guideTag = `guide:${runKey}`;
+  let pendingGuideOpen: (() => void) | null = null;
+  const unsubscribeDesktopEvent = window.desktopBridge?.onDesktopNotificationEvent?.((event) => {
+    if (event.tag !== guideTag) return;
+    if (event.type === "click") pendingGuideOpen?.();
+    pendingGuideOpen = null;
+  });
   const timer = setInterval(() => registry.refresh(atom), RUN_POLL_MS);
   return () => {
     clearInterval(timer);
+    unsubscribeDesktopEvent?.();
     unsubscribe();
   };
 }

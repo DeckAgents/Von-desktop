@@ -127,11 +127,11 @@ function errorDescriptionClampClass(type: unknown, description: unknown): string
   return "line-clamp-4";
 }
 
-const toastCornerDismissClass = "absolute z-20 -top-1.5 -right-1.5";
+const toastCornerDismissClass = "absolute z-20 top-2 right-2";
 const toastCornerOrbClass = cn(
-  "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border/60 bg-popover/92 text-muted-foreground shadow-sm outline-none backdrop-blur-sm",
-  "transition-[color,background-color,box-shadow] hover:bg-popover hover:text-foreground",
-  "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background",
+  "inline-flex size-5.5 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground/70 outline-none",
+  "transition-[color,background-color] hover:bg-muted/80 hover:text-foreground",
+  "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
 );
 
 function handleToastDismissClick(
@@ -335,7 +335,7 @@ function deriveToastBodyDescriptor(toast: {
     hasVisibleToastAction(toast.actionProps) ||
     hasAdditionalActions ||
     hasSecondaryAction;
-  const inlineContentEndPad = hasTrailingControls ? "pr-6" : "pr-3.5";
+  const inlineContentEndPad = hasTrailingControls ? "pr-8" : "pr-3.5";
   return {
     Icon,
     stackedActionLayout,
@@ -372,42 +372,48 @@ function ToastBodyContent({
   const { className: secondaryActionClassName, ...secondaryActionRest } =
     secondaryActionProps ?? {};
 
+  const iconWellClass =
+    "flex size-7 shrink-0 items-center justify-center rounded-lg border in-data-[type=error]:border-destructive/20 in-data-[type=error]:bg-destructive/10 in-data-[type=info]:border-info/20 in-data-[type=info]:bg-info/10 in-data-[type=success]:border-success/20 in-data-[type=success]:bg-success/10 in-data-[type=warning]:border-warning/20 in-data-[type=warning]:bg-warning/10 in-data-[type=loading]:border-border/60 in-data-[type=loading]:bg-muted/60";
+
   return (
     <>
       <div
         className={cn(
-          "flex min-h-0 min-w-0 flex-col gap-0.5",
-          stackedActionLayout ? "pr-5" : "flex-1",
+          "flex min-h-0 min-w-0 items-start gap-2.5",
+          stackedActionLayout ? "pr-6" : "flex-1",
         )}
       >
+        {leadingIcon ? (
+          <div className={cn(iconWellClass, "mt-0.5")} data-slot="toast-icon">
+            {leadingIcon}
+          </div>
+        ) : Icon ? (
+          <div
+            className={cn(
+              iconWellClass,
+              "mt-0.5 [&>svg]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+            )}
+            data-slot="toast-icon"
+          >
+            <Icon className="in-data-[type=error]:text-destructive in-data-[type=info]:text-info in-data-[type=success]:text-success in-data-[type=warning]:text-warning in-data-[type=loading]:opacity-80" />
+          </div>
+        ) : null}
         <div
           className={cn(
-            "flex min-w-0 gap-2",
-            !stackedActionLayout && !hasTrailingControls && "pr-6",
+            "flex min-h-0 min-w-0 flex-1 flex-col gap-0.5",
+            !stackedActionLayout && !hasTrailingControls && "pr-5",
           )}
         >
-          {leadingIcon ? (
-            <div
-              className="flex h-lh w-4 shrink-0 items-center justify-center"
-              data-slot="toast-icon"
-            >
-              {leadingIcon}
-            </div>
-          ) : Icon ? (
-            <div
-              className="[&>svg]:h-lh [&>svg]:w-4 [&_svg]:pointer-events-none [&_svg]:shrink-0"
-              data-slot="toast-icon"
-            >
-              <Icon className="in-data-[type=error]:text-destructive in-data-[type=info]:text-info in-data-[type=success]:text-success in-data-[type=warning]:text-warning in-data-[type=loading]:opacity-80" />
-            </div>
-          ) : null}
-          <Toast.Title className="min-w-0 wrap-break-word font-medium" data-slot="toast-title" />
+          <Toast.Title
+            className="min-w-0 wrap-break-word text-[13px] font-medium leading-snug text-foreground"
+            data-slot="toast-title"
+          />
+          <ToastDescriptionAndExpandable
+            toastData={toastData}
+            toastDescription={toastDescription}
+            toastType={toastType}
+          />
         </div>
-        <ToastDescriptionAndExpandable
-          toastData={toastData}
-          toastDescription={toastDescription}
-          toastType={toastType}
-        />
       </div>
       {hasTrailingControls ? (
         <div
@@ -619,7 +625,7 @@ function Toasts({ position }: { position: ToastPosition }) {
           return (
             <Toast.Root
               className={cn(
-                "dropdown-glass absolute z-[calc(9999-var(--toast-index))] w-full overflow-visible select-none rounded-lg text-popover-foreground shadow-xl shadow-black/25 [transition:transform_.5s_cubic-bezier(.22,1,.36,1),opacity_.5s,height_.15s]",
+                "dropdown-glass absolute z-[calc(9999-var(--toast-index))] w-full overflow-visible select-none rounded-xl text-popover-foreground shadow-xl shadow-black/20 ring-1 ring-border/40 dark:shadow-black/50 [transition:transform_.5s_cubic-bezier(.22,1,.36,1),opacity_.5s,height_.15s]",
                 "data-[position*=right]:right-0 data-[position*=right]:left-auto",
                 "data-[position*=left]:right-auto data-[position*=left]:left-0",
                 "data-[position*=center]:right-0 data-[position*=center]:left-0",

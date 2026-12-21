@@ -1115,11 +1115,39 @@ export type DesktopTrayCommand =
       readonly threadId: string;
     };
 
+export const DesktopNotificationKindSchema = Schema.Literals([
+  "success",
+  "info",
+  "warning",
+  "error",
+]);
+export type DesktopNotificationKind = typeof DesktopNotificationKindSchema.Type;
+
+export const DesktopNotificationRequestSchema = Schema.Struct({
+  tag: Schema.String,
+  title: Schema.String,
+  body: Schema.String,
+  kind: DesktopNotificationKindSchema,
+  actionLabel: Schema.optionalKey(Schema.String),
+  durationMs: Schema.optionalKey(Schema.Number),
+  requireInteraction: Schema.optionalKey(Schema.Boolean),
+});
+export type DesktopNotificationRequest = typeof DesktopNotificationRequestSchema.Type;
+
+export type DesktopNotificationEvent =
+  | { readonly type: "click"; readonly tag: string }
+  | { readonly type: "close"; readonly tag: string };
+
 export interface DesktopBridge {
   getLoginItemSettings?: () => Promise<{ readonly openAtLogin: boolean }>;
   setLoginItemSettings?: (openAtLogin: boolean) => Promise<void>;
   setTrayRecentItems?: (items: readonly DesktopTrayRecentItem[]) => Promise<void>;
   onTrayCommand?: (listener: (command: DesktopTrayCommand) => void) => () => void;
+  showDesktopNotification?: (
+    request: DesktopNotificationRequest,
+  ) => Promise<{ readonly shown: boolean }>;
+  closeDesktopNotification?: (tag: string) => Promise<void>;
+  onDesktopNotificationEvent?: (listener: (event: DesktopNotificationEvent) => void) => () => void;
   getAppBranding: () => DesktopAppBranding | null;
   getDatabaseMigrationProgress?: () => Promise<DatabaseMigrationProgress | null>;
   /** `null` until the desktop host has read the login shell's environment; ask again later. */

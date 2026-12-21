@@ -10,6 +10,10 @@ import {
 import * as DesktopIpc from "./DesktopIpc.ts";
 import { installNotificationBadge } from "./methods/notificationBadge.ts";
 import {
+  closeDesktopNotification,
+  showDesktopNotification,
+} from "./methods/desktopNotifications.ts";
+import {
   getLoginItemSettings,
   setLoginItemSettings,
   setTrayRecentItems,
@@ -182,6 +186,8 @@ export const installDesktopIpcHandlers = Effect.fn("desktop.ipc.installHandlers"
   yield* ipc.handle(getLoginItemSettings);
   yield* ipc.handle(setLoginItemSettings);
   yield* ipc.handle(setTrayRecentItems);
+  yield* ipc.handle(showDesktopNotification);
+  yield* ipc.handle(closeDesktopNotification);
   for (const previewMethod of PreviewIpc.methods) {
     // Explicit types preserve the error/service union of these heterogeneous preview methods.
     yield* ipc.handle<

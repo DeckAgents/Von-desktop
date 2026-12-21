@@ -72,6 +72,49 @@ export function resolveReleaseChangelogUrl(version: string): string {
 
 function getCuratedReleases(): Record<string, Omit<ReleaseNotesEntry, "changelogUrl">> {
   return {
+    "0.2.38": {
+      version: "0.2.38",
+      dateLabel: m(msg("December 2026")),
+      summary: m(
+        msg(
+          "Fixed the missing Windows system tray logo, redesigned the tray popup to be instant and minimal, added custom desktop notification overlays, and polished in-app toast notifications.",
+        ),
+      ),
+      items: [
+        {
+          title: m(msg("Windows system tray logo fix")),
+          description: m(
+            msg(
+              "The Von icon now renders crisply in the Windows system tray and overflow menu by staging icon assets on Windows and using multi-size ICO and Retina PNG representations.",
+            ),
+          ),
+        },
+        {
+          title: m(msg("Instant minimal tray menu")),
+          description: m(
+            msg(
+              "Replaced the plain native tray menu on Windows and macOS with a pre-warmed, monochrome popup featuring subtle rounded corners, clean icons, and zero recent-chat clutter.",
+            ),
+          ),
+        },
+        {
+          title: m(msg("Custom desktop notifications")),
+          description: m(
+            msg(
+              "Background alerts now appear as compact, opaque, non-focus-stealing cards above the taskbar with the Von logo, status indicator dot, click-to-open navigation, and a subtle dismiss timer.",
+            ),
+          ),
+        },
+        {
+          title: m(msg("Polished in-app toasts")),
+          description: m(
+            msg(
+              "Updated in-app notifications with rounded glass surfaces, tinted icon badges, tucked-in dismiss buttons, and cleaner spacing.",
+            ),
+          ),
+        },
+      ],
+    },
     "0.2.37": {
       version: "0.2.37",
       dateLabel: m(msg("December 2026")),

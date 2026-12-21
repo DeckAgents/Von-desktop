@@ -119,6 +119,30 @@ contextBridge.exposeInMainWorld("desktopBridge", {
     ipcRenderer.on(IpcChannels.TRAY_COMMAND_CHANNEL, handler);
     return () => ipcRenderer.removeListener(IpcChannels.TRAY_COMMAND_CHANNEL, handler);
   },
+  showDesktopNotification: (request) =>
+    ipcRenderer.invoke(IpcChannels.SHOW_DESKTOP_NOTIFICATION_CHANNEL, request),
+  closeDesktopNotification: (tag) =>
+    ipcRenderer.invoke(IpcChannels.CLOSE_DESKTOP_NOTIFICATION_CHANNEL, tag),
+  onDesktopNotificationEvent: (listener) => {
+    const handler = (_event: Electron.IpcRendererEvent, payload: unknown) => {
+      if (
+        typeof payload !== "object" ||
+        payload === null ||
+        !("type" in payload) ||
+        !("tag" in payload)
+      ) {
+        return;
+      }
+      const event = payload as { type: unknown; tag: unknown };
+      if ((event.type !== "click" && event.type !== "close") || typeof event.tag !== "string") {
+        return;
+      }
+      listener({ type: event.type, tag: event.tag });
+    };
+    ipcRenderer.on(IpcChannels.DESKTOP_NOTIFICATION_EVENT_CHANNEL, handler);
+    return () =>
+      ipcRenderer.removeListener(IpcChannels.DESKTOP_NOTIFICATION_EVENT_CHANNEL, handler);
+  },
   getAppBranding: () => {
     const result = ipcRenderer.sendSync(IpcChannels.GET_APP_BRANDING_CHANNEL);
     if (typeof result !== "object" || result === null) {
