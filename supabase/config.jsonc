@@ -399,7 +399,7 @@
       },
       "google": {
         "enabled": true,
-        "client_id": "909002410936-1g04drabj5eqri88rk2spdf5m2sgk8kg.apps.googleusercontent.com",
+        "client_id": "909002410936-vkc70je4ok5hfeedgvfcuv6qo66jnp5t.apps.googleusercontent.com",
         "secret": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)",
       },
     },

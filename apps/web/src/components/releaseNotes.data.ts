@@ -72,6 +72,41 @@ export function resolveReleaseChangelogUrl(version: string): string {
 
 function getCuratedReleases(): Record<string, Omit<ReleaseNotesEntry, "changelogUrl">> {
   return {
+    "0.2.40": {
+      version: "0.2.40",
+      dateLabel: m(msg("December 2026")),
+      summary: m(
+        msg(
+          "Redesigned the password setup, sign-in, and reset screen with proper input polish, confirmation and strength checks, and Forgot password support, and simplified the activity log back to its clean layout while keeping smooth open and close animations.",
+        ),
+      ),
+      items: [
+        {
+          title: m(msg("Polished password screen & reset flow")),
+          description: m(
+            msg(
+              "Rebuilt the password step inside a clean card with a 3-step progress bar, verified email pill, native eye-toggle inputs, confirm password matching, a 3-segment strength bar, Caps Lock indicator, inline validation, and a Forgot password reset flow.",
+            ),
+          ),
+        },
+        {
+          title: m(msg("Simplified activity log with smooth animations")),
+          description: m(
+            msg(
+              "Reverted the experimental AI work-group summaries, syntax-colored code viewer, inline diffs, and custom phase labels back to the clean original layout while keeping smooth open and close transitions.",
+            ),
+          ),
+        },
+        {
+          title: m(msg("Google OAuth client configuration updated")),
+          description: m(
+            msg(
+              "Updated the Supabase Google OAuth configuration to use the new Web application client ID for desktop sign-in.",
+            ),
+          ),
+        },
+      ],
+    },
     "0.2.39": {
       version: "0.2.39",
       dateLabel: m(msg("December 2026")),

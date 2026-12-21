@@ -307,10 +307,7 @@ import * as SqlClient from "effect/sql/SqlClient";
 import * as PullRequestSyncReactor from "./orchestration-v2/PullRequestSyncReactor.ts";
 import * as SourceControlDiscovery from "./sourceControl/SourceControlDiscovery.ts";
 import * as OtlpEndpointCheck from "./observability/OtlpEndpointCheck.ts";
-import * as TextGeneration from "./textGeneration/TextGeneration.ts";
 import * as TextGenerators from "./textGeneration/TextGenerators.ts";
-import { summarizeWorkGroup } from "./textGeneration/WorkGroupSummary.ts";
-import { resolveProjectSettings } from "@deckcode/shared/projectSettings";
 import * as SourceControlRepositoryService from "./sourceControl/SourceControlRepositoryService.ts";
 import * as SourceControlSignIn from "./sourceControl/SourceControlSignIn.ts";
 import * as SourceControlBuiltInDrivers from "./sourceControl/builtInDrivers.ts";
@@ -1739,7 +1736,6 @@ export const layerWsRpc = (
       const secretCheck = yield* SecretCheck.SecretCheck;
       const otlpEndpointCheck = yield* OtlpEndpointCheck.OtlpEndpointCheck;
       const textGenerators = yield* TextGenerators.TextGenerators;
-      const textGeneration = yield* TextGeneration.TextGeneration;
       const sourceControlRepositories =
         yield* SourceControlRepositoryService.SourceControlRepositoryService;
       const sourceControlSignIn = yield* SourceControlSignIn.SourceControlSignIn;
@@ -2610,37 +2606,6 @@ export const layerWsRpc = (
                 }),
             ),
           ),
-        [ORCHESTRATION_V2_WS_METHODS.summarizeWorkGroup]: Effect.fn(
-          "ws.orchestration.summarizeWorkGroup",
-        )(
-          function* (input) {
-            const shell = yield* threadManagement
-              .getThreadShell(input.threadId)
-              .pipe(Effect.orElseSucceed(() => null));
-            const settings = yield* serverSettings.getSettings;
-            const resolvedSettings = resolveProjectSettings(
-              settings,
-              shell?.projectId ?? null,
-            ).settings;
-            const projectList = yield* projectStore
-              .listShells()
-              .pipe(Effect.orElseSucceed(() => []));
-            const project = shell?.projectId
-              ? projectList.find((candidate) => candidate.id === shell.projectId)
-              : undefined;
-            const cwd = shell?.worktreePath ?? project?.workspaceRoot ?? process.cwd();
-            return yield* summarizeWorkGroup({
-              request: input,
-              cwd,
-              projectTitle: project?.title ?? "",
-              projectId: shell?.projectId ?? null,
-              modelSelection: resolvedSettings.textGenerationModelSelection,
-              textGeneration,
-              textGenerators,
-            });
-          },
-          Effect.catchCause(() => Effect.succeed({ title: null })),
-        ),
         [ORCHESTRATION_V2_WS_METHODS.getTurnDiff]: (input) =>
           checkpointDiffQuery.getTurnDiff(input).pipe(
             Effect.mapError(

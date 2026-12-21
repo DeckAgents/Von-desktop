@@ -92,8 +92,6 @@ import {
   sliceThoughtPreviewSource,
   thoughtPreviewMarkdown,
 } from "./TimelineWorkEntryRow.logic";
-import { stripSlashPrefixedWindowsDrive } from "@deckcode/shared/path";
-import { splitReadEntryPath } from "./workLogPhaseLabel";
 
 const EMPTY_CREATED_DOCUMENTS: ReadonlyArray<CreatedDocumentLineItem> = [];
 
@@ -209,6 +207,9 @@ export function ThreadReadLabel({
   );
 }
 
+const toolCallExpandedBodyClassName =
+  "max-h-64 cursor-text overflow-auto whitespace-pre-wrap break-words font-mono text-secondary-label text-(length:--font-size-code,var(--text-2xs)) leading-relaxed select-text";
+
 const stopRowToggle = (e: { stopPropagation: () => void }) => e.stopPropagation();
 
 export function ReasoningTraceContent({
@@ -224,11 +225,11 @@ export function ReasoningTraceContent({
     isWorking && entry.runId === latestRunId && entry.toolLifecycleStatus === "inProgress";
   return (
     <WorkLogDetails followLive={entries.some(isStreaming)} animate={animate}>
-      <div className="flex flex-col gap-3 border-s border-border/80 ps-3 text-foreground/90">
+      <div className="flex flex-col gap-3 border-s border-border/80 ps-3 italic text-muted-foreground">
         {entries.map((entry) => (
           <ChatMarkdown
             key={entry.id}
-            className="text-foreground/90"
+            className="text-muted-foreground italic"
             text={entry.detail ?? ""}
             cwd={ctx.markdownCwd}
             threadRef={ctx.threadRef ?? undefined}
@@ -553,10 +554,6 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
           m,
         )
     : null;
-  const firstReadFilePath =
-    toolGroupAction(workEntry) === "read" && plainOutput
-      ? plainOutput.split("\n")[0]?.trim() || undefined
-      : undefined;
   const plainOutputFetches =
     plainOutput !== undefined &&
     workEntry.projectedItem !== undefined &&
@@ -599,17 +596,10 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
     ? "font-medium text-warning"
     : showDestructiveRowStyle
       ? "font-medium text-destructive"
-      : isReasoning
-        ? "text-foreground/90"
-        : workLogEntryIsToolLike(workEntry)
-          ? "text-foreground/85"
-          : "text-foreground/90";
+      : workLogEntryIsToolLike(workEntry)
+        ? "text-secondary-label"
+        : "text-foreground/80";
   const threadLabel = isReasoning ? null : threadReadLabel(previewText, workEntry, threadTarget, m);
-  const readParts =
-    !isReasoning && !questionHeading && !threadLabel && displayLabel === undefined
-      ? splitReadEntryPath(workEntry, workspaceRoot)
-      : null;
-  const expandReasoningInline = isReasoning && groupView !== null;
   const accessiblePreview = [threadLabel?.text ?? previewText, answerPreview]
     .filter(Boolean)
     .join(": ");
@@ -638,9 +628,8 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
       data-work-entry-id={workEntry.id}
       data-v2-item-type={workEntry.projectedItem?.item.type}
       data-v2-item-visibility={workEntry.projectedItem?.visibility}
-      onClick={canExpandProjectedItem && !expandReasoningInline ? toggleExpanded : undefined}
-      toggle={expandReasoningInline ? undefined : rowToggleProps}
-      wrapLabel={expandReasoningInline}
+      onClick={canExpandProjectedItem ? toggleExpanded : undefined}
+      toggle={rowToggleProps}
       icon={
         <span
           className={iconWrapperClass}
@@ -657,80 +646,53 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
       }
       label={
         <div className="min-w-0 flex-1 overflow-hidden">
-          {expandReasoningInline ? (
-            <div className="py-1 text-sm leading-relaxed text-foreground/90 select-text">
-              <ChatMarkdown
-                text={workEntry.detail ?? previewText}
-                cwd={ctx.markdownCwd}
-                threadRef={ctx.threadRef ?? undefined}
-                skills={ctx.skills}
-                className="text-foreground/90"
-                lineBreaks
-              />
-            </div>
-          ) : (
-            <p className="flex min-w-0 w-full items-baseline gap-1.5 text-sm leading-relaxed">
+          <p className="flex min-w-0 w-full items-baseline gap-1.5 text-sm leading-relaxed">
+            <span
+              ref={labelRef}
+              className={cn(
+                answerPreview || mcpSignIn ? "min-w-0" : "min-w-0 flex-1",
+                "truncate",
+                headingClass,
+              )}
+            >
+              {isReasoning && !expanded ? (
+                <ChatMarkdown
+                  inline
+                  text={sliceThoughtPreviewSource(workEntry.detail ?? previewText)}
+                  cwd={ctx.markdownCwd}
+                  parseRawHtml={false}
+                  extensions={
+                    workEntry.toolLifecycleStatus === "inProgress"
+                      ? thoughtPreviewMarkdown(gt("Thinking"))
+                      : thoughtPreviewMarkdown(gt("Thought"))
+                  }
+                />
+              ) : threadLabel ? (
+                <ThreadReadLabel
+                  label={threadLabel}
+                  environmentId={ctx.activeThreadEnvironmentId}
+                  linked
+                />
+              ) : (
+                previewText
+              )}
+            </span>
+            {answerPreview ? (
               <span
-                ref={labelRef}
                 className={cn(
-                  answerPreview || mcpSignIn ? "min-w-0" : "min-w-0 flex-1",
-                  "truncate",
-                  headingClass,
+                  "min-w-0 truncate",
+                  !expanded &&
+                    workEntry.questionAnswer &&
+                    hasQuestionAnswer(workEntry.questionAnswer)
+                    ? "text-foreground"
+                    : "text-muted-foreground",
                 )}
               >
-                {isReasoning && !expanded ? (
-                  <ChatMarkdown
-                    inline
-                    text={sliceThoughtPreviewSource(workEntry.detail ?? previewText)}
-                    cwd={ctx.markdownCwd}
-                    parseRawHtml={false}
-                    extensions={
-                      workEntry.toolLifecycleStatus === "inProgress"
-                        ? thoughtPreviewMarkdown(gt("Thinking"))
-                        : thoughtPreviewMarkdown(gt("Thought"))
-                    }
-                  />
-                ) : threadLabel ? (
-                  <ThreadReadLabel
-                    label={threadLabel}
-                    environmentId={ctx.activeThreadEnvironmentId}
-                    linked
-                  />
-                ) : readParts ? (
-                  <span className="block truncate">
-                    <T>Read</T>{" "}
-                    {readParts.directory ? (
-                      <span className="text-muted-foreground/80">{readParts.directory}/</span>
-                    ) : null}
-                    <span>{readParts.fileName}</span>
-                    {readParts.extraCount > 0 ? (
-                      <span className="text-muted-foreground/80 tabular-nums">
-                        {" "}
-                        +{readParts.extraCount}
-                      </span>
-                    ) : null}
-                  </span>
-                ) : (
-                  previewText
-                )}
+                {answerPreview}
               </span>
-              {answerPreview ? (
-                <span
-                  className={cn(
-                    "min-w-0 truncate",
-                    !expanded &&
-                      workEntry.questionAnswer &&
-                      hasQuestionAnswer(workEntry.questionAnswer)
-                      ? "text-foreground"
-                      : "text-muted-foreground",
-                  )}
-                >
-                  {answerPreview}
-                </span>
-              ) : null}
-              {mcpSignIn}
-            </p>
-          )}
+            ) : null}
+            {mcpSignIn}
+          </p>
         </div>
       }
       trailing={
@@ -793,11 +755,11 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
           !toolIconAcceptsTint(entryToolIcon) ? (
             <XIcon aria-hidden className={cn("size-3 shrink-0", failedToolIconClassName)} />
           ) : null}
-          {canExpandProjectedItem && !expandReasoningInline ? (
+          {canExpandProjectedItem ? (
             <span className="flex size-4 shrink-0 items-center justify-center" aria-hidden>
               <ChevronRightIcon
                 className={cn(
-                  "work-log-chevron size-3 shrink-0 text-icon-muted opacity-70 transition-transform duration-250",
+                  "size-3 shrink-0 text-icon-muted opacity-70 transition-transform duration-200",
                   expanded && "rotate-90",
                 )}
               />
@@ -823,13 +785,11 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
       </SmoothDisclosure>
       <SmoothDisclosure open={expanded && Boolean(workEntry.questionAnswer)}>
         {workEntry.questionAnswer ? (
-          <QuestionAnswerHistory answer={workEntry.questionAnswer} animate={false} />
+          <QuestionAnswerHistory answer={workEntry.questionAnswer} />
         ) : null}
       </SmoothDisclosure>
-      <SmoothDisclosure open={expanded && isReasoning && !expandReasoningInline}>
-        {isReasoning && !expandReasoningInline ? (
-          <ReasoningTraceContent entries={[workEntry]} animate={false} />
-        ) : null}
+      <SmoothDisclosure open={expanded && isReasoning}>
+        {isReasoning ? <ReasoningTraceContent entries={[workEntry]} animate={false} /> : null}
       </SmoothDisclosure>
       <SmoothDisclosure
         open={
@@ -865,19 +825,13 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
             ) : (
               <>
                 {expandedBody ? (
-                  <pre className="truncate font-mono text-muted-foreground/70 text-(length:--font-size-code,var(--text-2xs))">
-                    {expandedBody
-                      .split("\n")
-                      .map((line) => stripSlashPrefixedWindowsDrive(line))
-                      .join("\n")}
-                  </pre>
+                  <pre className={toolCallExpandedBodyClassName}>{expandedBody}</pre>
                 ) : null}
                 {plainOutputFetches && workEntry.projectedItem ? (
                   <FetchedToolOutput
                     onInitialOutputReady={onInitialOutputReady}
                     projectedItem={workEntry.projectedItem}
                     environmentId={ctx.activeThreadEnvironmentId}
-                    filePath={firstReadFilePath}
                     onImageExpand={expandImage}
                     source={ctx.turnItemSource}
                   />
@@ -899,10 +853,8 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
 
 function QuestionAnswerHistory({
   answer,
-  animate = true,
 }: {
   answer: import("@deckcode/contracts").UserInputAttachmentAnswerPayload;
-  animate?: boolean;
 }) {
   const { activeThreadEnvironmentId } = use(TimelineRowCtx);
   const attachments = Object.values(answer.attachmentsByQuestionId).flat();
@@ -911,7 +863,7 @@ function QuestionAnswerHistory({
     attachmentId: attachment.id,
   }));
   const urls = useAssetUrls(activeThreadEnvironmentId, resources);
-  const body = (
+  return (
     <div className="ms-7 mt-2 space-y-2" onClick={stopRowToggle}>
       {[
         ...new Set([
@@ -957,12 +909,6 @@ function QuestionAnswerHistory({
           </div>
         </div>
       ))}
-    </div>
-  );
-  if (!animate) return body;
-  return (
-    <div className="work-log-unfold">
-      <div>{body}</div>
     </div>
   );
 }

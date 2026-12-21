@@ -23,24 +23,8 @@ import { useOpenLink } from "../../browser/useOpenLink";
 import { useClientSettings } from "../../hooks/useSettings";
 import { useRenderedAppearance } from "../../hooks/useTheme";
 import { cn } from "../../lib/utils";
-import { FileDiff } from "@pierre/diffs/react";
-import { DiffWorkerPoolProvider } from "../DiffWorkerPoolProvider";
-import {
-  getRenderablePatch,
-  resolveDiffThemeName,
-  resolveFileDiffPath,
-} from "../../lib/diffRendering";
-import { PREFERRED_HIGHLIGHTER, getSyntaxHighlighterPromise } from "../../lib/syntaxHighlighting";
-import { HighlightedTokens } from "./HighlightedTokens";
-import {
-  buildUnifiedDiffFromOldNew,
-  detectCodeLanguage,
-  extractArgFilePath,
-  isCodeContentArgKey,
-  needsCssRuleWrapper,
-  parseNumberedCodeOutput,
-  resolveSnippetLanguage,
-} from "./workLogCode";
+import { resolveDiffThemeName } from "../../lib/diffRendering";
+import { getSyntaxHighlighterPromise } from "../../lib/syntaxHighlighting";
 import { useTurnItemDetail } from "../../state/queries";
 import { formatWorkspaceRelativePath } from "../../filePathDisplay";
 import { Button } from "../ui/button";
@@ -65,130 +49,27 @@ interface V2ItemInspectorProps {
   readonly source?: TurnItemSource | undefined;
 }
 
-function WrappedCssTokens({
-  code,
+function SyntaxTokens({
+  text,
   language,
-  theme,
 }: {
-  readonly code: string;
-  readonly language: string;
-  readonly theme: "light" | "dark";
+  readonly text: string;
+  readonly language: "json" | "typescript" | "html";
 }) {
+  const resolvedTheme = useRenderedAppearance();
   const highlighter = use(getSyntaxHighlighterPromise(language));
-  const themeName = resolveDiffThemeName(theme);
-  const { tokens } = highlighter.codeToTokens(`._ {\n${code}`, {
+  const { tokens } = highlighter.codeToTokens(text, {
     lang: language,
-    theme: themeName,
+    theme: resolveDiffThemeName(resolvedTheme),
   });
-  const sliced = tokens.slice(1);
-  return (
-    <span className="work-log-code-fade">
-      {sliced.map((line, lineIndex) => (
-        // oxlint-disable-next-line react/no-array-index-key -- aligns 1:1 with source lines
-        <span key={lineIndex}>
-          {lineIndex > 0 ? "\n" : ""}
-          {line.map((token) => (
-            <span key={`${token.offset}:${token.content}`} style={{ color: token.color }}>
-              {token.content}
-            </span>
-          ))}
-        </span>
-      ))}
-    </span>
-  );
-}
-
-function CodeEditorBlock({ text, language }: { readonly text: string; readonly language: string }) {
-  const resolvedTheme = useRenderedAppearance();
-  const parsed = parseNumberedCodeOutput(text);
-  const code = parsed.code;
-  if (!code) return null;
-  const effectiveLang = resolveSnippetLanguage(language, code);
-  const wrapCss = needsCssRuleWrapper(effectiveLang, code);
-  const lineNumbers = parsed.lineNumbers;
-  const highlighted = (
-    <RenderErrorBoundary fallback={code}>
-      <Suspense fallback={<span className="text-muted-foreground/70">{code}</span>}>
-        {wrapCss ? (
-          <WrappedCssTokens code={code} language={effectiveLang} theme={resolvedTheme} />
-        ) : (
-          <span className="work-log-code-fade">
-            <HighlightedTokens code={code} language={effectiveLang} theme={resolvedTheme} />
-          </span>
-        )}
-      </Suspense>
-    </RenderErrorBoundary>
-  );
-
-  if (!lineNumbers) {
-    return (
-      <pre className="work-log-code-scroll max-h-72 overflow-auto rounded-md bg-code px-3 py-2 font-mono text-(length:--font-size-code,var(--text-2xs)) leading-relaxed whitespace-pre-wrap break-words select-text">
-        {highlighted}
-      </pre>
-    );
-  }
-
-  return (
-    <div className="work-log-code-scroll max-h-72 overflow-auto rounded-md bg-code py-2 font-mono text-(length:--font-size-code,var(--text-2xs)) leading-relaxed select-text">
-      <div className="flex min-w-fit">
-        <div
-          aria-hidden
-          className="shrink-0 select-none ps-3 pe-3 text-right text-muted-foreground/45 tabular-nums"
-        >
-          {lineNumbers.map((num, idx) => (
-            // oxlint-disable-next-line react/no-array-index-key -- line gutter aligns 1:1 with code lines
-            <div key={idx}>{num}</div>
-          ))}
-        </div>
-        <pre className="min-w-0 flex-1 pe-4 whitespace-pre">{highlighted}</pre>
-      </div>
-    </div>
-  );
-}
-
-function InlineFileDiff({
-  fileName,
-  diffStr,
-  oldStr,
-  newStr,
-}: {
-  readonly fileName: string;
-  readonly diffStr?: string | undefined;
-  readonly oldStr?: string | undefined;
-  readonly newStr?: string | undefined;
-}) {
-  const resolvedTheme = useRenderedAppearance();
-  const rawPatch =
-    diffStr?.trim() ||
-    (oldStr !== undefined && newStr !== undefined
-      ? buildUnifiedDiffFromOldNew(fileName, oldStr, newStr)
-      : null);
-  if (!rawPatch) return null;
-
-  const renderable = getRenderablePatch(rawPatch);
-  if (renderable?.kind === "files" && renderable.files.length > 0) {
-    return (
-      <div className="work-log-code-scroll max-h-80 overflow-auto rounded-md border border-border/30 bg-code/60">
-        <DiffWorkerPoolProvider>
-          {renderable.files.map((fileDiff) => (
-            <FileDiff
-              key={resolveFileDiffPath(fileDiff)}
-              fileDiff={fileDiff}
-              options={{
-                collapsed: false,
-                diffStyle: "unified",
-                theme: resolveDiffThemeName(resolvedTheme),
-                preferredHighlighter: PREFERRED_HIGHLIGHTER,
-                overflow: "scroll",
-              }}
-            />
-          ))}
-        </DiffWorkerPoolProvider>
-      </div>
-    );
-  }
-
-  return <CodeEditorBlock text={rawPatch} language="diff" />;
+  return tokens.flatMap((line, lineIndex) => [
+    lineIndex > 0 ? "\n" : "",
+    ...line.map((token) => (
+      <span key={token.offset} style={{ color: token.color }}>
+        {token.content}
+      </span>
+    )),
+  ]);
 }
 
 const monoClassName =
@@ -198,27 +79,20 @@ function StructuredValue({
   value,
   highlightJson = false,
   language,
-  codeBlock = false,
 }: {
   readonly value: unknown;
   readonly highlightJson?: boolean;
-  readonly language?: string;
-  readonly codeBlock?: boolean;
+  readonly language?: "typescript" | "html" | "json";
 }) {
-  const resolvedTheme = useRenderedAppearance();
   const text = typeof value === "string" ? value : JSON.stringify(value, null, 2);
   const isJson = highlightJson && isJsonToolText(text);
-  const effectiveLang = language ?? (isJson ? "json" : undefined);
   if (!text) return null;
-  if (codeBlock && effectiveLang) {
-    return <CodeEditorBlock text={text} language={effectiveLang} />;
-  }
   return (
     <pre className={cn("max-h-80 overflow-auto text-muted-foreground", monoClassName)}>
-      {effectiveLang ? (
+      {language || isJson ? (
         <RenderErrorBoundary fallback={text}>
           <Suspense fallback={text}>
-            <HighlightedTokens code={text} language={effectiveLang} theme={resolvedTheme} />
+            <SyntaxTokens text={text} language={language ?? "json"} />
           </Suspense>
         </RenderErrorBoundary>
       ) : (
@@ -292,19 +166,9 @@ function ToolOutputImages(props: ToolOutputState) {
   ));
 }
 
-function ToolOutput(
-  props: ToolOutputState & {
-    readonly language?: string | undefined;
-  },
-) {
-  const effectiveLang = props.language && props.language !== "text" ? props.language : undefined;
+function ToolOutput(props: ToolOutputState) {
   return props.output ? (
-    <StructuredValue
-      value={props.output}
-      highlightJson
-      codeBlock
-      {...(effectiveLang ? { language: effectiveLang } : {})}
-    />
+    <StructuredValue value={props.output} highlightJson />
   ) : props.pending ? (
     <div className="text-muted-foreground italic">
       <T>Loading output…</T>
@@ -326,21 +190,15 @@ export function FetchedToolOutput(props: {
   readonly onInitialOutputReady?: (() => void) | undefined;
   readonly projectedItem: OrchestrationV2ProjectedTurnItem;
   readonly environmentId: EnvironmentId;
-  readonly filePath?: string | undefined;
   readonly onImageExpand?: ((preview: ExpandedImagePreview) => void) | undefined;
   readonly source?: TurnItemSource | undefined;
 }) {
   const { output } = useFetchedTurnItem(props.projectedItem, props.environmentId, props.source);
   useInitialOutputReady(output.pending, props.onInitialOutputReady);
-  const language = detectCodeLanguage(props.filePath);
   return (
     <div className={cn("mt-1.5 space-y-1.5", monoClassName)}>
       <ToolOutputImages {...output} onImageExpand={props.onImageExpand} />
-      <ToolOutput
-        {...output}
-        language={language !== "text" ? language : undefined}
-        onImageExpand={props.onImageExpand}
-      />
+      <ToolOutput {...output} onImageExpand={props.onImageExpand} />
     </div>
   );
 }
@@ -391,23 +249,19 @@ function ToolCallBody(
   },
 ) {
   const call = toolCallLines({ command: props.command, args: props.args });
-  const argFilePath = extractArgFilePath(call.args ?? undefined);
-  const argLanguage = detectCodeLanguage(argFilePath);
   return (
     <div className={cn("space-y-1.5", monoClassName)}>
       <ToolOutputImages {...props} />
       {call.command ? <ShellCommandBlock command={call.command} /> : null}
       {call.args ? (
-        <div className="space-y-1 text-foreground/85">
+        <div className="text-foreground/85">
           {call.args.map(([key, value]) => (
             <div key={key}>
               <span className="text-muted-foreground">{key} </span>
               {key === "html" ? (
-                <StructuredValue value={value} language="html" codeBlock />
+                <StructuredValue value={value} language="html" />
               ) : key === "code" && isJavaScriptReplTool(props.toolName) ? (
-                <StructuredValue value={value} language="typescript" codeBlock />
-              ) : isCodeContentArgKey(key) && argLanguage !== "text" ? (
-                <StructuredValue value={value} language={argLanguage} codeBlock />
+                <StructuredValue value={value} language="typescript" />
               ) : isJsonToolText(value) ? (
                 <StructuredValue value={value} language="json" />
               ) : (
@@ -418,9 +272,7 @@ function ToolCallBody(
         </div>
       ) : null}
       {call.argsText ? <StructuredValue value={call.argsText} highlightJson /> : null}
-      {props.outputSlot ?? (
-        <ToolOutput {...props} language={argLanguage !== "text" ? argLanguage : undefined} />
-      )}
+      {props.outputSlot ?? <ToolOutput {...props} />}
       {props.exitCode !== undefined && props.exitCode !== 0 ? (
         <div className="text-destructive">
           <T>
@@ -453,11 +305,10 @@ export const V2ItemInspector = memo(function V2ItemInspector(props: V2ItemInspec
   return (
     <div className="space-y-2 text-xs" data-v2-item-inspector={item.type}>
       {item.type === "reasoning" && item.text ? (
-        <div className="border-s border-border/80 ps-3 text-foreground/90">
+        <div className="rounded-md border border-border/45 bg-muted/15 p-2 italic text-muted-foreground">
           <ChatMarkdown
             text={item.text}
             cwd={props.cwd}
-            className="text-foreground/90"
             threadRef={{
               environmentId: props.environmentId,
               threadId: props.projectedItem.sourceThreadId,
@@ -517,14 +368,7 @@ export const V2ItemInspector = memo(function V2ItemInspector(props: V2ItemInspec
           </div>
           {item.status === "failed" && item.diffStr?.trim() ? (
             <StructuredValue value={item.diffStr} />
-          ) : (
-            <InlineFileDiff
-              fileName={item.fileName}
-              diffStr={item.diffStr}
-              oldStr={item.oldStr}
-              newStr={item.newStr}
-            />
-          )}
+          ) : null}
           {item.changes !== undefined && item.changes.length > 0 ? (
             <ul className="space-y-1 font-mono text-muted-foreground">
               {item.changes.map((change) => (

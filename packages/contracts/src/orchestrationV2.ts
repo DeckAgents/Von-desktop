@@ -4130,7 +4130,6 @@ export const ORCHESTRATION_V2_WS_METHODS = {
   stopWorkflow: "orchestration.stopWorkflow",
   forceStopThread: "orchestration.forceStopThread",
   getTurnItem: "orchestration.getTurnItem",
-  summarizeWorkGroup: "orchestration.summarizeWorkGroup",
   launchThread: "orchestration.launchThread",
   subscribeShell: "orchestration.subscribeShell",
   subscribeThread: "orchestration.subscribeThread",
@@ -4783,22 +4782,6 @@ export class OrchestrationV2SearchThreadError extends Schema.TaggedError<Orchest
   }
 }
 
-export const OrchestrationV2SummarizeWorkGroupInput = Schema.Struct({
-  threadId: ThreadId,
-  groupKey: TrimmedNonEmptyString,
-  active: Schema.Boolean,
-  items: Schema.Array(TrimmedNonEmptyString),
-  previousTitle: Schema.optional(TrimmedNonEmptyString),
-});
-export type OrchestrationV2SummarizeWorkGroupInput =
-  typeof OrchestrationV2SummarizeWorkGroupInput.Type;
-
-export const OrchestrationV2SummarizeWorkGroupResult = Schema.Struct({
-  title: Schema.NullOr(Schema.String),
-});
-export type OrchestrationV2SummarizeWorkGroupResult =
-  typeof OrchestrationV2SummarizeWorkGroupResult.Type;
-
 export const OrchestrationV2RpcSchemas = {
   searchThread: {
     input: OrchestrationV2SearchThreadInput,
@@ -4863,10 +4846,6 @@ export const OrchestrationV2RpcSchemas = {
   getTurnItem: {
     input: OrchestrationV2GetTurnItemInput,
     output: OrchestrationV2GetTurnItemResult,
-  },
-  summarizeWorkGroup: {
-    input: OrchestrationV2SummarizeWorkGroupInput,
-    output: OrchestrationV2SummarizeWorkGroupResult,
   },
   launchThread: {
     input: OrchestrationV2ThreadLaunchInput,

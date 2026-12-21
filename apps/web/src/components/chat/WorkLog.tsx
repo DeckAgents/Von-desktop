@@ -54,7 +54,7 @@ type RowContent = {
 };
 
 const focusRingClassName =
-  "rounded-md focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring/40";
+  "rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/70";
 
 type LineProps = Omit<ComponentProps<"div">, "className" | "style" | "children">;
 

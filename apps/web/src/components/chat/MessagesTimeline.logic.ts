@@ -15,7 +15,6 @@ import {
 } from "@deckcode/client-runtime/user-message";
 import type { HandoffTimelineRun } from "@deckcode/client-runtime/handoff";
 import { renderCodexDirectivesForCopy } from "~/markdown/markdownText";
-import { buildWorkGroupSummaryItems, humanizeShellCommandLabel } from "./workLogPhaseLabel";
 import {
   commandDisplayText,
   commandProgramName,
@@ -161,15 +160,7 @@ export function workEntryDisplayLabel(
   }
   const toolPresentation = resolveWorkEntryToolPresentation(entry, undefined, resolve);
   if (toolPresentation) return toolPresentation.displayName;
-  if (entry.command?.trim()) {
-    return (
-      humanizeShellCommandLabel(
-        entry.command,
-        liveActivityToolStatus(entry.toolLifecycleStatus, false) === "inProgress",
-        resolve,
-      ) ?? commandDisplayText(entry.command)
-    );
-  }
+  if (entry.command?.trim()) return commandDisplayText(entry.command);
   const commandless = commandlessCommandLabel(
     entry,
     liveActivityToolStatus(entry.toolLifecycleStatus, false),
@@ -605,7 +596,6 @@ type MessagesTimelineRowContent =
       hiddenCount: number;
       expanded: boolean;
       summary: string;
-      summaryItems?: ReadonlyArray<string>;
       summaryKind: ToolGroupSummaryKind;
       toolSurface?: WorkLogEntry["toolSurface"];
       toolIcon?: WorkLogEntry["toolIcon"];
@@ -2248,10 +2238,6 @@ export function deriveMessagesTimelineRows(
               singleEntry !== null && !workLogEntryIsToolLike(singleEntry)
                 ? singleEntry.label
                 : summarizeToolGroup(visibleGroupedEntries, resolve).summary,
-            summaryItems:
-              singleEntry !== null && !workLogEntryIsToolLike(singleEntry)
-                ? []
-                : buildWorkGroupSummaryItems(visibleGroupedEntries),
             summaryKind,
             ...(groupToolSurface ? { toolSurface: groupToolSurface } : {}),
             ...(groupToolIcon ? { toolIcon: groupToolIcon } : {}),
@@ -2972,7 +2958,6 @@ function isRowUnchanged(a: MessagesTimelineRow, b: MessagesTimelineRow): boolean
         a.hiddenCount === bw.hiddenCount &&
         a.expanded === bw.expanded &&
         a.summary === bw.summary &&
-        shallow(a.summaryItems, bw.summaryItems) &&
         a.summaryKind === bw.summaryKind &&
         a.toolSurface === bw.toolSurface &&
         Equal.equals(a.toolIcon, bw.toolIcon) &&

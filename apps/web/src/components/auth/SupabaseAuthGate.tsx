@@ -25,6 +25,7 @@ import {
 } from "../onboarding/OnboardingSurvey";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "../ui/input-group";
 
 function openAuthorizeUrl(url: string) {
   if (window.desktopBridge?.openExternal) {
@@ -161,6 +162,312 @@ function VonLogoMark({ className = "size-10 text-foreground" }: { readonly class
 
 const OTP_LENGTH = 6;
 const OTP_RESEND_SECONDS = 30;
+const MIN_PASSWORD_LENGTH = 6;
+
+type PasswordStepMode = "create" | "verify" | "reset";
+
+function getPasswordStrength(value: string): {
+  readonly score: 0 | 1 | 2 | 3;
+  readonly barClass: string;
+} {
+  if (!value) {
+    return { score: 0, barClass: "bg-border" };
+  }
+  if (value.length < MIN_PASSWORD_LENGTH) {
+    return { score: 1, barClass: "bg-destructive" };
+  }
+  let points = 0;
+  if (value.length >= 8) points += 1;
+  if (/[a-z]/.test(value) && /[A-Z]/.test(value)) points += 1;
+  if (/\d/.test(value)) points += 1;
+  if (/[^A-Za-z0-9]/.test(value)) points += 1;
+  if (points >= 3 || (value.length >= 12 && points >= 2)) {
+    return { score: 3, barClass: "bg-primary" };
+  }
+  if (points >= 1) {
+    return { score: 2, barClass: "bg-warning" };
+  }
+  return { score: 1, barClass: "bg-destructive" };
+}
+
+function PasswordStepScreen({
+  email,
+  mode,
+  password,
+  confirmPassword,
+  submitting,
+  errorMessage,
+  onPasswordChange,
+  onConfirmPasswordChange,
+  onSubmit,
+  onForgotPassword,
+  onBack,
+}: {
+  readonly email: string;
+  readonly mode: PasswordStepMode;
+  readonly password: string;
+  readonly confirmPassword: string;
+  readonly submitting: boolean;
+  readonly errorMessage: string | null;
+  readonly onPasswordChange: (next: string) => void;
+  readonly onConfirmPasswordChange: (next: string) => void;
+  readonly onSubmit: (event: React.FormEvent) => void;
+  readonly onForgotPassword: () => void;
+  readonly onBack: () => void;
+}) {
+  const gt = useGT();
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [capsLockOn, setCapsLockOn] = useState(false);
+
+  const isSettingPassword = mode === "create" || mode === "reset";
+  const strength = getPasswordStrength(password);
+  const passwordsMatch = confirmPassword.length > 0 && password === confirmPassword;
+  const passwordsMismatch = confirmPassword.length > 0 && password !== confirmPassword;
+  const strengthLabel =
+    strength.score === 3
+      ? gt("Strong")
+      : strength.score === 2
+        ? gt("Good")
+        : password.length > 0
+          ? gt("Weak")
+          : gt("At least 6 characters");
+
+  const handleCapsLockEvent = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    setCapsLockOn(event.getModifierState("CapsLock"));
+  };
+
+  return (
+    <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-background p-6">
+      <SideRingsBackground />
+      <div className="auth-card-in relative z-10 w-full max-w-sm rounded-2xl border border-border bg-card px-7 py-7 shadow-sm sm:px-8 sm:py-8">
+        <div className="mb-6 flex items-center justify-between gap-3">
+          <button
+            type="button"
+            disabled={submitting}
+            onClick={onBack}
+            className="inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 -ml-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground disabled:opacity-50"
+          >
+            <ArrowLeftIcon className="size-3.5" />
+            <T>Back</T>
+          </button>
+          <div className="flex items-center gap-1.5" aria-label={gt("Sign-in step 3 of 3")}>
+            <span className="h-1 w-4 rounded-full bg-foreground/30" />
+            <span className="h-1 w-4 rounded-full bg-foreground/30" />
+            <span className="h-1 w-5 rounded-full bg-foreground" />
+          </div>
+        </div>
+
+        <div className="mb-6 text-center">
+          <VonLogoMark className="auth-logo-enter mx-auto mb-4 size-10 text-foreground" />
+          <h1
+            className="auth-rise-in text-xl font-medium tracking-tight text-foreground"
+            style={{ animationDelay: "50ms" }}
+          >
+            {mode === "create" ? (
+              <T>Create a password</T>
+            ) : mode === "reset" ? (
+              <T>Reset your password</T>
+            ) : (
+              <T>Enter your password</T>
+            )}
+          </h1>
+          <p
+            className="auth-rise-in mt-1 text-xs leading-relaxed text-muted-foreground"
+            style={{ animationDelay: "90ms" }}
+          >
+            {mode === "create" ? (
+              <T>Protect your account for future sign-ins</T>
+            ) : mode === "reset" ? (
+              <T>Choose a new password for your verified account</T>
+            ) : (
+              <T>Confirm your password to finish signing in</T>
+            )}
+          </p>
+          <div
+            className="auth-rise-in mt-3 inline-flex max-w-full items-center gap-1.5 rounded-full border border-border bg-muted/50 px-2.5 py-1 text-xs text-muted-foreground"
+            style={{ animationDelay: "120ms" }}
+          >
+            <CheckCircle2Icon className="size-3.5 shrink-0 text-primary" />
+            <span className="truncate font-medium text-foreground">{email}</span>
+          </div>
+        </div>
+
+        <form key={mode} noValidate className="auth-panel-in space-y-4" onSubmit={onSubmit}>
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <label
+                htmlFor="von-auth-step-password"
+                className="text-xs font-medium text-foreground/85"
+              >
+                {mode === "reset" ? <T>New password</T> : <T>Password</T>}
+              </label>
+              {capsLockOn ? (
+                <span className="text-2xs font-medium text-warning">
+                  <T>Caps Lock is on</T>
+                </span>
+              ) : null}
+            </div>
+            <InputGroup>
+              <InputGroupInput
+                id="von-auth-step-password"
+                type={showPassword ? "text" : "password"}
+                size="lg"
+                autoFocus
+                disabled={submitting}
+                aria-invalid={Boolean(errorMessage) || undefined}
+                autoComplete={isSettingPassword ? "new-password" : "current-password"}
+                placeholder={
+                  isSettingPassword ? gt("Create a password") : gt("Enter your password")
+                }
+                value={password}
+                onKeyDown={handleCapsLockEvent}
+                onKeyUp={handleCapsLockEvent}
+                onBlur={() => setCapsLockOn(false)}
+                onChange={(e) => onPasswordChange(e.target.value)}
+              />
+              <InputGroupAddon align="inline-end">
+                <Button
+                  type="button"
+                  size="icon-xs"
+                  variant="ghost-muted"
+                  disabled={submitting}
+                  aria-pressed={showPassword}
+                  aria-label={showPassword ? gt("Hide password") : gt("Show password")}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => setShowPassword((current) => !current)}
+                >
+                  {showPassword ? <EyeOffIcon aria-hidden /> : <EyeIcon aria-hidden />}
+                </Button>
+              </InputGroupAddon>
+            </InputGroup>
+
+            {isSettingPassword ? (
+              <div className="flex items-center justify-between gap-3 pt-1">
+                <div className="flex flex-1 items-center gap-1" aria-hidden="true">
+                  {([1, 2, 3] as const).map((segment) => (
+                    <span
+                      key={segment}
+                      className={`h-1 flex-1 rounded-full transition-colors duration-200 ${
+                        strength.score >= segment ? strength.barClass : "bg-border/70"
+                      }`}
+                    />
+                  ))}
+                </div>
+                <span
+                  className={`shrink-0 text-2xs font-medium tabular-nums ${
+                    strength.score === 3
+                      ? "text-primary"
+                      : strength.score === 2
+                        ? "text-warning"
+                        : password.length > 0
+                          ? "text-destructive"
+                          : "text-muted-foreground"
+                  }`}
+                >
+                  {strengthLabel}
+                </span>
+              </div>
+            ) : null}
+          </div>
+
+          {isSettingPassword ? (
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <label
+                  htmlFor="von-auth-step-confirm-password"
+                  className="text-xs font-medium text-foreground/85"
+                >
+                  <T>Confirm password</T>
+                </label>
+                {passwordsMatch ? (
+                  <span className="inline-flex items-center gap-1 text-2xs font-medium text-primary">
+                    <CheckCircle2Icon className="size-3" />
+                    <T>Matches</T>
+                  </span>
+                ) : passwordsMismatch ? (
+                  <span className="text-2xs font-medium text-destructive">
+                    <T>Doesn&apos;t match</T>
+                  </span>
+                ) : null}
+              </div>
+              <InputGroup>
+                <InputGroupInput
+                  id="von-auth-step-confirm-password"
+                  type={showConfirmPassword ? "text" : "password"}
+                  size="lg"
+                  disabled={submitting}
+                  aria-invalid={passwordsMismatch || undefined}
+                  autoComplete="new-password"
+                  placeholder={gt("Re-enter your password")}
+                  value={confirmPassword}
+                  onKeyDown={handleCapsLockEvent}
+                  onKeyUp={handleCapsLockEvent}
+                  onBlur={() => setCapsLockOn(false)}
+                  onChange={(e) => onConfirmPasswordChange(e.target.value)}
+                />
+                <InputGroupAddon align="inline-end">
+                  <Button
+                    type="button"
+                    size="icon-xs"
+                    variant="ghost-muted"
+                    disabled={submitting}
+                    aria-pressed={showConfirmPassword}
+                    aria-label={
+                      showConfirmPassword
+                        ? gt("Hide confirm password")
+                        : gt("Show confirm password")
+                    }
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => setShowConfirmPassword((current) => !current)}
+                  >
+                    {showConfirmPassword ? <EyeOffIcon aria-hidden /> : <EyeIcon aria-hidden />}
+                  </Button>
+                </InputGroupAddon>
+              </InputGroup>
+            </div>
+          ) : null}
+
+          {errorMessage ? (
+            <div
+              key={errorMessage}
+              role="alert"
+              className="auth-panel-in auth-shake flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2.5 text-xs text-destructive"
+            >
+              <AlertCircleIcon className="mt-0.5 size-3.5 shrink-0" />
+              <span>{errorMessage}</span>
+            </div>
+          ) : null}
+
+          <div className="space-y-2.5 pt-1">
+            <Button type="submit" size="lg" className="w-full" disabled={submitting}>
+              {submitting ? (
+                <Loader2Icon className="size-4 animate-spin" />
+              ) : mode === "create" ? (
+                <T>Create password</T>
+              ) : mode === "reset" ? (
+                <T>Save new password</T>
+              ) : (
+                <T>Sign in</T>
+              )}
+            </Button>
+
+            {mode === "verify" ? (
+              <button
+                type="button"
+                disabled={submitting}
+                onClick={onForgotPassword}
+                className="w-full py-0.5 text-center text-xs font-medium text-muted-foreground transition-colors hover:text-foreground disabled:opacity-50"
+              >
+                <T>Forgot password? Reset it</T>
+              </button>
+            ) : null}
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
 
 function formatCountdown(seconds: number): string {
   const mins = Math.floor(seconds / 60);
@@ -432,12 +739,12 @@ function SupabaseAuthGateInner({
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [otpSentTo, setOtpSentTo] = useState<string | null>(null);
   const [otpCode, setOtpCode] = useState("");
   const [passwordStep, setPasswordStep] = useState<{
     readonly email: string;
-    readonly mode: "create" | "verify";
+    readonly mode: PasswordStepMode;
   } | null>(null);
   const [otpVerifyingGate, setOtpVerifyingGate] = useState(false);
   const [resendSecondsLeft, setResendSecondsLeft] = useState(0);
@@ -586,7 +893,7 @@ function SupabaseAuthGateInner({
         setOtpCode("");
       } else {
         setPassword("");
-        setShowPassword(false);
+        setConfirmPassword("");
         setPasswordStep({
           email: otpSentTo,
           mode: result.value.hasPassword ? "verify" : "create",
@@ -601,15 +908,24 @@ function SupabaseAuthGateInner({
   const handlePasswordStepSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     if (submitting || !passwordStep) return;
-    if (password.length < 6) {
+    if (!password) {
+      setErrorMessage(gt("Enter your password."));
+      return;
+    }
+    if (password.length < MIN_PASSWORD_LENGTH) {
       setErrorMessage(gt("Password must be at least 6 characters."));
+      return;
+    }
+    const isSettingPassword = passwordStep.mode === "create" || passwordStep.mode === "reset";
+    if (isSettingPassword && password !== confirmPassword) {
+      setErrorMessage(gt("Passwords do not match."));
       return;
     }
     setSubmitting(true);
     setErrorMessage(null);
     setInfoMessage(null);
     try {
-      if (passwordStep.mode === "create") {
+      if (isSettingPassword) {
         const result = unwrapCommandResult(
           await setUserPassword({ environmentId, input: { password } }),
         );
@@ -621,6 +937,7 @@ function SupabaseAuthGateInner({
           setOtpSentTo(null);
           setOtpCode("");
           setPassword("");
+          setConfirmPassword("");
         }
       } else {
         const result = unwrapCommandResult(
@@ -637,6 +954,7 @@ function SupabaseAuthGateInner({
           setOtpSentTo(null);
           setOtpCode("");
           setPassword("");
+          setConfirmPassword("");
         }
       }
     } finally {
@@ -650,6 +968,7 @@ function SupabaseAuthGateInner({
     setOtpSentTo(null);
     setOtpCode("");
     setPassword("");
+    setConfirmPassword("");
     setResendSecondsLeft(0);
     resetMessages();
     try {
@@ -680,110 +999,30 @@ function SupabaseAuthGateInner({
 
   if (passwordStep) {
     return (
-      <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-background p-6">
-        <SideRingsBackground />
-        <button
-          type="button"
-          disabled={submitting}
-          onClick={() => void handleBackFromPassword()}
-          className="auth-rise-in fixed top-5 left-5 z-20 inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-all hover:bg-accent/60 hover:text-foreground active:scale-[0.97] disabled:opacity-50"
-        >
-          <ArrowLeftIcon className="size-3.5" />
-          <T>Back</T>
-        </button>
-        <div className="relative z-10 w-full max-w-[360px]">
-          <div className="mb-7 text-center">
-            <VonLogoMark className="auth-logo-enter mx-auto mb-5 size-11 text-foreground" />
-            <h1
-              className="auth-rise-in text-2xl font-medium tracking-tight text-foreground"
-              style={{ animationDelay: "60ms" }}
-            >
-              {passwordStep.mode === "create" ? (
-                <T>Create a password</T>
-              ) : (
-                <T>Enter your password</T>
-              )}
-            </h1>
-            <p
-              className="auth-rise-in mt-1.5 text-sm text-muted-foreground"
-              style={{ animationDelay: "110ms" }}
-            >
-              {passwordStep.mode === "create" ? (
-                <T>Finish setting up your account</T>
-              ) : (
-                <>
-                  <T>Confirm your password for </T>
-                  <span className="font-medium text-foreground">{passwordStep.email}</span>
-                </>
-              )}
-            </p>
-          </div>
-
-          <form
-            key={passwordStep.mode}
-            className="auth-panel-in space-y-3.5"
-            onSubmit={(e) => void handlePasswordStepSubmit(e)}
-          >
-            <div className="space-y-1.5">
-              <label
-                htmlFor="von-auth-step-password"
-                className="block text-xs font-medium text-foreground/85"
-              >
-                <T>Password</T>
-              </label>
-              <div className="flex w-full items-center rounded-lg border border-input bg-background shadow-xs/5 ring-ring/24 transition-shadow has-focus-visible:border-ring has-focus-visible:ring-2 has-focus-visible:ring-inset dark:bg-input/32">
-                <Input
-                  id="von-auth-step-password"
-                  type={showPassword ? "text" : "password"}
-                  size="lg"
-                  unstyled
-                  required
-                  autoFocus
-                  minLength={6}
-                  autoComplete={
-                    passwordStep.mode === "create" ? "new-password" : "current-password"
-                  }
-                  placeholder="••••••••"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                />
-                <button
-                  type="button"
-                  aria-label={showPassword ? gt("Hide password") : gt("Show password")}
-                  className="mr-1.5 shrink-0 rounded-md p-1 text-muted-foreground transition-all hover:text-foreground active:scale-90"
-                  onClick={() => setShowPassword((current) => !current)}
-                >
-                  {showPassword ? (
-                    <EyeOffIcon className="size-4" />
-                  ) : (
-                    <EyeIcon className="size-4" />
-                  )}
-                </button>
-              </div>
-            </div>
-
-            {errorMessage ? (
-              <div
-                role="alert"
-                className="auth-panel-in auth-shake flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2.5 text-xs text-destructive"
-              >
-                <AlertCircleIcon className="mt-0.5 size-3.5 shrink-0" />
-                <span>{errorMessage}</span>
-              </div>
-            ) : null}
-
-            <Button type="submit" size="lg" className="w-full" disabled={submitting}>
-              {submitting ? (
-                <Loader2Icon className="size-4 animate-spin" />
-              ) : passwordStep.mode === "create" ? (
-                <T>Continue</T>
-              ) : (
-                <T>Sign in</T>
-              )}
-            </Button>
-          </form>
-        </div>
-      </div>
+      <PasswordStepScreen
+        email={passwordStep.email}
+        mode={passwordStep.mode}
+        password={password}
+        confirmPassword={confirmPassword}
+        submitting={submitting}
+        errorMessage={errorMessage}
+        onPasswordChange={(next) => {
+          setPassword(next);
+          if (errorMessage) setErrorMessage(null);
+        }}
+        onConfirmPasswordChange={(next) => {
+          setConfirmPassword(next);
+          if (errorMessage) setErrorMessage(null);
+        }}
+        onSubmit={(e) => void handlePasswordStepSubmit(e)}
+        onForgotPassword={() => {
+          setPassword("");
+          setConfirmPassword("");
+          setErrorMessage(null);
+          setPasswordStep({ email: passwordStep.email, mode: "reset" });
+        }}
+        onBack={() => void handleBackFromPassword()}
+      />
     );
   }
 
