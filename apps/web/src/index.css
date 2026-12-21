@@ -2832,3 +2832,195 @@ code {
 .onboarding-char-fade {
   animation: onboarding-char-fade 160ms ease-out both;
 }
+
+/* Auth screen animations — calm expo-out motion matching Von's onboarding feel. */
+@keyframes auth-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes auth-logo-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes auth-logo-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes auth-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes auth-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes auth-line-grow {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes auth-digit-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes auth-digit-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.07);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes auth-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes auth-ring-drift-bl {
+  0% {
+    transform: translate(110px, 880px) rotate(24deg) translateY(0px);
+  }
+  100% {
+    transform: translate(110px, 880px) rotate(25.5deg) translateY(-18px);
+  }
+}
+
+@keyframes auth-ring-drift-br {
+  0% {
+    transform: translate(1330px, 880px) rotate(-24deg) translateY(0px);
+  }
+  100% {
+    transform: translate(1330px, 880px) rotate(-25.5deg) translateY(-18px);
+  }
+}
+
+.auth-rise-in {
+  animation: auth-rise-in 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.auth-logo-enter {
+  animation:
+    auth-logo-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both,
+    auth-logo-float 6s ease-in-out 550ms infinite;
+}
+
+.auth-card-in {
+  animation: auth-card-in 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.auth-panel-in {
+  animation: auth-panel-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.auth-line-grow-left {
+  transform-origin: right center;
+  animation: auth-line-grow 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.auth-line-grow-right {
+  transform-origin: left center;
+  animation: auth-line-grow 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.auth-digit-in {
+  animation: auth-digit-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.auth-digit-pop {
+  animation: auth-digit-pop 190ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.auth-shake {
+  animation: auth-shake 360ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.auth-ring-drift-bl {
+  animation: auth-ring-drift-bl 16s ease-in-out infinite alternate;
+}
+
+.auth-ring-drift-br {
+  animation: auth-ring-drift-br 16s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-rise-in,
+  .auth-logo-enter,
+  .auth-card-in,
+  .auth-panel-in,
+  .auth-line-grow-left,
+  .auth-line-grow-right,
+  .auth-digit-in,
+  .auth-digit-pop,
+  .auth-shake,
+  .auth-ring-drift-bl,
+  .auth-ring-drift-br {
+    animation: none !important;
+  }
+}

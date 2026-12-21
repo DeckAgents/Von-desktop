@@ -859,6 +859,9 @@ export const WS_METHODS = {
   supabaseAuthGetSession: "supabaseAuth.getSession",
   supabaseAuthSignInPassword: "supabaseAuth.signInPassword",
   supabaseAuthSignUp: "supabaseAuth.signUp",
+  supabaseAuthSendEmailOtp: "supabaseAuth.sendEmailOtp",
+  supabaseAuthVerifyEmailOtp: "supabaseAuth.verifyEmailOtp",
+  supabaseAuthSetPassword: "supabaseAuth.setPassword",
   supabaseAuthStartGoogleOAuth: "supabaseAuth.startGoogleOAuth",
   supabaseAuthSignOut: "supabaseAuth.signOut",
   supabaseAuthSaveOnboarding: "supabaseAuth.saveOnboarding",
@@ -1834,18 +1837,56 @@ export const SupabaseAuthUser = Schema.Struct({
 });
 export type SupabaseAuthUser = typeof SupabaseAuthUser.Type;
 
+export const SupabaseAuthOnboardingProfile = Schema.Struct({
+  useCase: Schema.String,
+  customUseCase: Schema.optional(Schema.String),
+  usedAiBefore: Schema.Boolean,
+  aiTools: Schema.Array(Schema.String),
+  otherAiTools: Schema.optional(Schema.String),
+  username: Schema.String,
+  completedAt: Schema.String,
+});
+export type SupabaseAuthOnboardingProfile = typeof SupabaseAuthOnboardingProfile.Type;
+
 export const SupabaseAuthSessionResult = Schema.Struct({
   authenticated: Schema.Boolean,
   configured: Schema.Boolean,
   user: Schema.NullOr(SupabaseAuthUser),
+  hasPassword: Schema.optional(Schema.Boolean),
+  onboardingCompleted: Schema.optional(Schema.Boolean),
+  onboardingProfile: Schema.optional(Schema.NullOr(SupabaseAuthOnboardingProfile)),
 });
 export type SupabaseAuthSessionResult = typeof SupabaseAuthSessionResult.Type;
+
+export const SupabaseAuthSetPasswordInput = Schema.Struct({
+  password: Schema.String,
+});
+export type SupabaseAuthSetPasswordInput = typeof SupabaseAuthSetPasswordInput.Type;
 
 export const SupabaseAuthPasswordInput = Schema.Struct({
   email: Schema.String,
   password: Schema.String,
 });
 export type SupabaseAuthPasswordInput = typeof SupabaseAuthPasswordInput.Type;
+
+export const SupabaseAuthEmailOtpSendInput = Schema.Struct({
+  email: Schema.String,
+});
+export type SupabaseAuthEmailOtpSendInput = typeof SupabaseAuthEmailOtpSendInput.Type;
+
+export const SupabaseAuthEmailOtpSendResult = Schema.Struct({
+  sent: Schema.Boolean,
+  email: Schema.String,
+  message: Schema.String,
+});
+export type SupabaseAuthEmailOtpSendResult = typeof SupabaseAuthEmailOtpSendResult.Type;
+
+export const SupabaseAuthEmailOtpVerifyInput = Schema.Struct({
+  email: Schema.String,
+  code: Schema.String,
+  type: Schema.optional(Schema.Literals(["email", "signup"])),
+});
+export type SupabaseAuthEmailOtpVerifyInput = typeof SupabaseAuthEmailOtpVerifyInput.Type;
 
 export const SupabaseAuthSignUpResult = Schema.Struct({
   status: Schema.Literals(["signed_in", "confirmation_required"]),
@@ -1893,6 +1934,24 @@ const WsSupabaseAuthSignInPasswordRpc = Rpc.make(WS_METHODS.supabaseAuthSignInPa
 const WsSupabaseAuthSignUpRpc = Rpc.make(WS_METHODS.supabaseAuthSignUp, {
   payload: SupabaseAuthPasswordInput,
   success: SupabaseAuthSignUpResult,
+  error: SupabaseAuthRpcError,
+});
+
+const WsSupabaseAuthSendEmailOtpRpc = Rpc.make(WS_METHODS.supabaseAuthSendEmailOtp, {
+  payload: SupabaseAuthEmailOtpSendInput,
+  success: SupabaseAuthEmailOtpSendResult,
+  error: SupabaseAuthRpcError,
+});
+
+const WsSupabaseAuthVerifyEmailOtpRpc = Rpc.make(WS_METHODS.supabaseAuthVerifyEmailOtp, {
+  payload: SupabaseAuthEmailOtpVerifyInput,
+  success: SupabaseAuthSessionResult,
+  error: SupabaseAuthRpcError,
+});
+
+const WsSupabaseAuthSetPasswordRpc = Rpc.make(WS_METHODS.supabaseAuthSetPassword, {
+  payload: SupabaseAuthSetPasswordInput,
+  success: SupabaseAuthSessionResult,
   error: SupabaseAuthRpcError,
 });
 
@@ -3262,6 +3321,9 @@ export const WsRpcGroup = RpcGroup.make(
   WsSupabaseAuthGetSessionRpc,
   WsSupabaseAuthSignInPasswordRpc,
   WsSupabaseAuthSignUpRpc,
+  WsSupabaseAuthSendEmailOtpRpc,
+  WsSupabaseAuthVerifyEmailOtpRpc,
+  WsSupabaseAuthSetPasswordRpc,
   WsSupabaseAuthStartGoogleOAuthRpc,
   WsSupabaseAuthSignOutRpc,
   WsSupabaseAuthSaveOnboardingRpc,

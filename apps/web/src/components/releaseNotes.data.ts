@@ -72,6 +72,41 @@ export function resolveReleaseChangelogUrl(version: string): string {
 
 function getCuratedReleases(): Record<string, Omit<ReleaseNotesEntry, "changelogUrl">> {
   return {
+    "0.2.39": {
+      version: "0.2.39",
+      dateLabel: m(msg("December 2026")),
+      summary: m(
+        msg(
+          "Real 6-digit email verification code login with a password step, full Supabase login and onboarding form storage, automatic cloud Word database exports, a sidebar Log out button, and smooth minimal auth UI animations.",
+        ),
+      ),
+      items: [
+        {
+          title: m(msg("Email code + password sign-in flow")),
+          description: m(
+            msg(
+              "Streamlined authentication into a clean Email → 6-digit verification code → Password flow powered by Brevo HTTPS delivery and Supabase Auth, with minimal animated screens and Back navigation.",
+            ),
+          ),
+        },
+        {
+          title: m(msg("Real login & onboarding form storage")),
+          description: m(
+            msg(
+              "Every login is recorded in Supabase login_events and synced to user_profiles, onboarding form answers persist in onboarding_responses across devices, and a private cloud Word export (von-users-database.docx) updates automatically.",
+            ),
+          ),
+        },
+        {
+          title: m(msg("Minimal auth UI & sidebar Log out")),
+          description: m(
+            msg(
+              "Refreshed the login and OTP verification screens with the bare Von mark, smooth expo-out animations, and a direct Log out button inside the sidebar account menu.",
+            ),
+          ),
+        },
+      ],
+    },
     "0.2.38": {
       version: "0.2.38",
       dateLabel: m(msg("December 2026")),

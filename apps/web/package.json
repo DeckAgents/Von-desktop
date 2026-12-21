@@ -1,6 +1,6 @@
 {
   "name": "@deckcode/web",
-  "version": "0.2.17",
+  "version": "0.2.39",
   "private": true,
   "type": "module",
   "scripts": {

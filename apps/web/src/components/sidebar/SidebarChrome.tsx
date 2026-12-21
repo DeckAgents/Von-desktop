@@ -1,8 +1,8 @@
 import type { EnvironmentId } from "@deckcode/contracts";
 import { useAtomValue } from "@effect/atom-react";
-import { ArrowLeftIcon, RefreshCwIcon, SettingsIcon } from "lucide-react";
+import { ArrowLeftIcon, LogOutIcon, RefreshCwIcon, SettingsIcon } from "lucide-react";
 import { T, useGT, useMessages } from "gt-react";
-import { memo, useRef } from "react";
+import { memo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 
 import { ChatSideModeSwitch } from "../../chat-side/mode/ChatSideModeSwitch";
@@ -13,6 +13,7 @@ import { usePrimaryEnvironment } from "../../state/environments";
 import { useEnvironmentQuery } from "../../state/query";
 import { primaryServerConfigAtom } from "../../state/server";
 import { supabaseAuthAtoms } from "../../state/supabaseAuth";
+import { useAtomCommand } from "../../state/use-atom-command";
 import {
   resolveEnvironmentIdentificationPillLabel,
   resolveSidebarStageBackdropVariant,
@@ -218,9 +219,23 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu({
     }
   };
   const updateAction = useSidebarUpdateMenuAction();
+  const signOut = useAtomCommand(supabaseAuthAtoms.signOut, {
+    label: "supabase sign out",
+  });
+  const [signingOut, setSigningOut] = useState(false);
   const handleSettingsClick = () => {
     closeMobileSidebar();
     void navigate({ to: "/settings" });
+  };
+  const handleLogOut = async () => {
+    if (!connectedEnvId || signingOut) return;
+    setSigningOut(true);
+    closeMobileSidebar();
+    try {
+      await signOut({ environmentId: connectedEnvId, input: {} });
+    } finally {
+      setSigningOut(false);
+    }
   };
 
   const handleBackClick = () => {
@@ -313,6 +328,15 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu({
                 <SettingsIcon />
                 <MenuItemLabel>{gt("Settings")}</MenuItemLabel>
               </MenuItem>
+              {connectedEnvId && userId ? (
+                <>
+                  <MenuSeparator />
+                  <MenuItem disabled={signingOut} onClick={() => void handleLogOut()}>
+                    <LogOutIcon />
+                    <MenuItemLabel>{gt("Log out")}</MenuItemLabel>
+                  </MenuItem>
+                </>
+              ) : null}
             </MenuPopup>
           </Menu>
         </SidebarMenuItem>

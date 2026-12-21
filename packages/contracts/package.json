@@ -1,6 +1,6 @@
 {
   "name": "@deckcode/contracts",
-  "version": "0.2.13",
+  "version": "0.2.39",
   "private": true,
   "files": [
     "dist"

@@ -3,11 +3,16 @@ import * as NodeCrypto from "node:crypto";
 import * as NodeHttp from "node:http";
 
 import {
+  type SupabaseAuthEmailOtpSendInput,
+  type SupabaseAuthEmailOtpSendResult,
+  type SupabaseAuthEmailOtpVerifyInput,
   type SupabaseAuthOAuthStartResult,
   type SupabaseAuthOnboardingInput,
+  type SupabaseAuthOnboardingProfile,
   type SupabaseAuthPasswordInput,
   SupabaseAuthRpcError,
   type SupabaseAuthSessionResult,
+  type SupabaseAuthSetPasswordInput,
   type SupabaseAuthSignUpResult,
   type SupabaseAuthUser,
 } from "@deckcode/contracts";
@@ -21,18 +26,22 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import { fetch as undiciFetch } from "undici";
 
+import * as HostProcess from "@deckcode/shared/HostProcess";
+import packageJson from "../../package.json" with { type: "json" };
 import * as ServerSecretStore from "./ServerSecretStore.ts";
 
 export const SUPABASE_USER_SESSION_SECRET = "supabase_user_session";
 export const SUPABASE_LEGACY_ANON_SESSION_SECRET = "supabase_composio_session";
 
-const DEFAULT_SUPABASE_URL = "https://qhchamhmogcfjzomdwxh.supabase.co";
+const DEFAULT_SUPABASE_URL = "https://nrjbgsghxqkugivppmrd.supabase.co";
 const DEFAULT_SUPABASE_ANON_KEY =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFoY2hhbWhtb2djZmp6b21kd3hoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2Mjk1NDIsImV4cCI6MjExMjIwNTU0Mn0._MTeWqwzSLSqVJyvpvj74-Gcmbbh2Ja9hgdb0gKf_PI";
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5yamJnc2doeHFrdWdpdnBwbXJkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyODQwODQsImV4cCI6MjExMTg2MDA4NH0.LUzzyaMbgoKI6MwaPfKkH5M2fZmF8gQ7Hyo-4p-B7E4";
 
 const OAUTH_TIMEOUT_MS = 5 * 60 * 1000;
 const textEncoder = new TextEncoder();
 const textDecoder = new TextDecoder();
+
+export type SupabaseLoginMethod = "password" | "signup" | "email_otp" | "google_oauth";
 
 export interface StoredSupabaseUserSession {
   readonly accessToken: string;
@@ -40,6 +49,9 @@ export interface StoredSupabaseUserSession {
   readonly expiresAtMs: number;
   readonly user: SupabaseAuthUser;
   readonly isAnonymous?: boolean;
+  readonly hasPassword?: boolean;
+  readonly onboardingCompleted?: boolean;
+  readonly onboardingProfile?: SupabaseAuthOnboardingProfile | null;
 }
 
 export interface SupabaseProxyAuthContext {
@@ -57,6 +69,15 @@ export interface SupabaseAuthServiceShape {
   readonly signUp: (
     input: SupabaseAuthPasswordInput,
   ) => Effect.Effect<SupabaseAuthSignUpResult, SupabaseAuthRpcError>;
+  readonly sendEmailOtp: (
+    input: SupabaseAuthEmailOtpSendInput,
+  ) => Effect.Effect<SupabaseAuthEmailOtpSendResult, SupabaseAuthRpcError>;
+  readonly verifyEmailOtp: (
+    input: SupabaseAuthEmailOtpVerifyInput,
+  ) => Effect.Effect<SupabaseAuthSessionResult, SupabaseAuthRpcError>;
+  readonly setPassword: (
+    input: SupabaseAuthSetPasswordInput,
+  ) => Effect.Effect<SupabaseAuthSessionResult, SupabaseAuthRpcError>;
   readonly startGoogleOAuth: Effect.Effect<SupabaseAuthOAuthStartResult, SupabaseAuthRpcError>;
   readonly signOut: Effect.Effect<void, SupabaseAuthRpcError>;
   readonly saveOnboarding: (
@@ -225,10 +246,54 @@ function toSessionResult(
       user: null,
     };
   }
+  const hasOnboarding =
+    session.onboardingCompleted !== undefined || session.onboardingProfile !== undefined;
   return {
     authenticated: true,
     configured,
     user: session.user,
+    ...(session.hasPassword !== undefined ? { hasPassword: session.hasPassword } : {}),
+    ...(hasOnboarding
+      ? {
+          onboardingCompleted: Boolean(session.onboardingCompleted || session.onboardingProfile),
+          onboardingProfile: session.onboardingProfile ?? null,
+        }
+      : {}),
+  };
+}
+
+interface RawOnboardingMetadata {
+  readonly useCase?: string;
+  readonly customUseCase?: string | null;
+  readonly usedAiBefore?: boolean;
+  readonly aiTools?: readonly string[];
+  readonly otherAiTools?: string | null;
+  readonly username?: string;
+  readonly completedAt?: string;
+}
+
+function parseOnboardingFromMetadata(raw: unknown): SupabaseAuthOnboardingProfile | null {
+  if (!raw || typeof raw !== "object") {
+    return null;
+  }
+  const data = raw as RawOnboardingMetadata;
+  if (typeof data.completedAt !== "string" || typeof data.username !== "string") {
+    return null;
+  }
+  return {
+    useCase: typeof data.useCase === "string" ? data.useCase : "",
+    ...(typeof data.customUseCase === "string" && data.customUseCase
+      ? { customUseCase: data.customUseCase }
+      : {}),
+    usedAiBefore: Boolean(data.usedAiBefore),
+    aiTools: Array.isArray(data.aiTools)
+      ? data.aiTools.filter((item): item is string => typeof item === "string")
+      : [],
+    ...(typeof data.otherAiTools === "string" && data.otherAiTools
+      ? { otherAiTools: data.otherAiTools }
+      : {}),
+    username: data.username,
+    completedAt: data.completedAt,
   };
 }
 
@@ -242,12 +307,22 @@ function parseAuthPayloadToSession(
   const expiresAtMs = payload.expires_at
     ? payload.expires_at * 1000
     : nowMs + (payload.expires_in ?? 3600) * 1000;
+  const userMeta = payload.user.user_metadata as
+    | (RawSupabaseUser["user_metadata"] & {
+        readonly onboarding?: unknown;
+        readonly has_password?: boolean;
+      })
+    | undefined;
+  const onboardingProfile = parseOnboardingFromMetadata(userMeta?.onboarding);
+  const hasPassword = userMeta?.has_password === true;
   return {
     accessToken: payload.access_token,
     refreshToken: payload.refresh_token,
     expiresAtMs,
     user: toSupabaseAuthUser(payload.user),
     ...(payload.user.is_anonymous ? { isAnonymous: true } : {}),
+    ...(hasPassword ? { hasPassword: true } : {}),
+    ...(onboardingProfile ? { onboardingCompleted: true, onboardingProfile } : {}),
   };
 }
 
@@ -294,13 +369,38 @@ async function updateSupabaseUserMetadata(
   }
 }
 
+async function updateSupabaseUserPassword(
+  url: string,
+  anonKey: string,
+  accessToken: string,
+  password: string,
+): Promise<void> {
+  const response = await undiciFetch(`${url}/auth/v1/user`, {
+    method: "PUT",
+    headers: {
+      apikey: anonKey,
+      authorization: `Bearer ${accessToken}`,
+      "content-type": "application/json",
+    },
+    body: JSON.stringify({
+      password,
+      data: { has_password: true },
+    }),
+    signal: AbortSignal.timeout(AUTH_REQUEST_TIMEOUT_MS),
+  });
+  if (!response.ok) {
+    const text = await response.text();
+    throw new Error(extractSupabaseError(response.status, text));
+  }
+}
+
 async function upsertSupabaseOnboardingRow(
   url: string,
   anonKey: string,
   accessToken: string,
   row: Record<string, unknown>,
-): Promise<void> {
-  await undiciFetch(`${url}/rest/v1/onboarding_responses?on_conflict=user_id`, {
+): Promise<{ readonly ok: boolean; readonly status: number; readonly error?: string }> {
+  const response = await undiciFetch(`${url}/rest/v1/onboarding_responses?on_conflict=user_id`, {
     method: "POST",
     headers: {
       apikey: anonKey,
@@ -309,6 +409,199 @@ async function upsertSupabaseOnboardingRow(
       prefer: "resolution=merge-duplicates,return=minimal",
     },
     body: JSON.stringify(row),
+    signal: AbortSignal.timeout(AUTH_REQUEST_TIMEOUT_MS),
+  });
+  if (!response.ok) {
+    return { ok: false, status: response.status, error: await response.text() };
+  }
+  return { ok: true, status: response.status };
+}
+
+interface RawOnboardingTableRow {
+  readonly username?: string;
+  readonly use_case?: string;
+  readonly custom_use_case?: string | null;
+  readonly used_ai_before?: boolean;
+  readonly ai_tools?: readonly string[] | null;
+  readonly other_ai_tools?: string | null;
+  readonly completed_at?: string;
+}
+
+async function fetchSupabaseOnboardingRow(
+  url: string,
+  anonKey: string,
+  accessToken: string,
+  userId: string,
+): Promise<SupabaseAuthOnboardingProfile | null> {
+  const response = await undiciFetch(
+    `${url}/rest/v1/onboarding_responses?user_id=eq.${encodeURIComponent(userId)}&select=username,use_case,custom_use_case,used_ai_before,ai_tools,other_ai_tools,completed_at&limit=1`,
+    {
+      method: "GET",
+      headers: {
+        apikey: anonKey,
+        authorization: `Bearer ${accessToken}`,
+        accept: "application/json",
+      },
+      signal: AbortSignal.timeout(AUTH_REQUEST_TIMEOUT_MS),
+    },
+  );
+  if (!response.ok) {
+    return null;
+  }
+  const rows = (await response.json()) as RawOnboardingTableRow[];
+  const row = rows[0];
+  if (!row || typeof row.username !== "string" || typeof row.completed_at !== "string") {
+    return null;
+  }
+  return {
+    useCase: typeof row.use_case === "string" ? row.use_case : "",
+    ...(typeof row.custom_use_case === "string" && row.custom_use_case
+      ? { customUseCase: row.custom_use_case }
+      : {}),
+    usedAiBefore: Boolean(row.used_ai_before),
+    aiTools: Array.isArray(row.ai_tools)
+      ? row.ai_tools.filter((item): item is string => typeof item === "string")
+      : [],
+    ...(typeof row.other_ai_tools === "string" && row.other_ai_tools
+      ? { otherAiTools: row.other_ai_tools }
+      : {}),
+    username: row.username,
+    completedAt: row.completed_at,
+  };
+}
+
+async function insertSupabaseLoginEvent(
+  url: string,
+  anonKey: string,
+  session: StoredSupabaseUserSession,
+  loginMethod: SupabaseLoginMethod,
+  provider: string,
+  platform: string,
+): Promise<{ readonly ok: boolean; readonly status: number; readonly error?: string }> {
+  const response = await undiciFetch(`${url}/rest/v1/login_events`, {
+    method: "POST",
+    headers: {
+      apikey: anonKey,
+      authorization: `Bearer ${session.accessToken}`,
+      "content-type": "application/json",
+      prefer: "return=minimal",
+    },
+    body: JSON.stringify({
+      user_id: session.user.id,
+      email: session.user.email,
+      display_name: session.user.displayName,
+      login_method: loginMethod,
+      provider,
+      platform,
+      app_version: typeof packageJson.version === "string" ? packageJson.version : null,
+    }),
+    signal: AbortSignal.timeout(AUTH_REQUEST_TIMEOUT_MS),
+  });
+  if (!response.ok) {
+    return { ok: false, status: response.status, error: await response.text() };
+  }
+  return { ok: true, status: response.status };
+}
+
+async function triggerCloudUsersDocxSync(
+  url: string,
+  anonKey: string,
+  accessToken: string,
+): Promise<{ readonly ok: boolean; readonly status: number; readonly error?: string }> {
+  const response = await undiciFetch(`${url}/functions/v1/sync-users-docx`, {
+    method: "POST",
+    headers: {
+      apikey: anonKey,
+      authorization: `Bearer ${accessToken}`,
+      "content-type": "application/json",
+    },
+    body: "{}",
+    signal: AbortSignal.timeout(25_000),
+  });
+  if (!response.ok) {
+    return { ok: false, status: response.status, error: await response.text() };
+  }
+  return { ok: true, status: response.status };
+}
+
+function hydrateSessionWithOnboarding(
+  url: string,
+  anonKey: string,
+  session: StoredSupabaseUserSession,
+): Effect.Effect<StoredSupabaseUserSession> {
+  if (session.isAnonymous || session.onboardingProfile) {
+    return Effect.succeed(session);
+  }
+  return Effect.tryPromise({
+    try: () => fetchSupabaseOnboardingRow(url, anonKey, session.accessToken, session.user.id),
+    catch: () => null,
+  }).pipe(
+    Effect.orElseSucceed(() => null),
+    Effect.map((profile) => {
+      if (!profile) {
+        return session;
+      }
+      return {
+        ...session,
+        onboardingCompleted: true,
+        onboardingProfile: profile,
+        user: {
+          ...session.user,
+          displayName: session.user.displayName ?? profile.username,
+        },
+      };
+    }),
+  );
+}
+
+function recordLoginAndSyncCloudDocx(
+  url: string,
+  anonKey: string,
+  session: StoredSupabaseUserSession,
+  loginMethod: SupabaseLoginMethod,
+  provider: string,
+  platform: string,
+): Effect.Effect<void> {
+  if (session.isAnonymous) {
+    return Effect.void;
+  }
+  return Effect.gen(function* () {
+    const loginResult = yield* Effect.tryPromise({
+      try: () => insertSupabaseLoginEvent(url, anonKey, session, loginMethod, provider, platform),
+      catch: (cause) => ({
+        ok: false as const,
+        status: 0,
+        error: cause instanceof Error ? cause.message : String(cause),
+      }),
+    }).pipe(Effect.catch((err) => Effect.succeed(err)));
+    if (!loginResult.ok) {
+      yield* Effect.logWarning(
+        "Failed to record login event in Supabase (apply supabase/migrations SQL if missing).",
+      ).pipe(
+        Effect.annotateLogs({
+          status: loginResult.status,
+          error: loginResult.error ?? "",
+          loginMethod,
+        }),
+      );
+    }
+
+    const syncResult = yield* Effect.tryPromise({
+      try: () => triggerCloudUsersDocxSync(url, anonKey, session.accessToken),
+      catch: (cause) => ({
+        ok: false as const,
+        status: 0,
+        error: cause instanceof Error ? cause.message : String(cause),
+      }),
+    }).pipe(Effect.catch((err) => Effect.succeed(err)));
+    if (!syncResult.ok) {
+      yield* Effect.logWarning("Cloud Word database export (sync-users-docx) did not run.").pipe(
+        Effect.annotateLogs({
+          status: syncResult.status,
+          error: syncResult.error ?? "",
+        }),
+      );
+    }
   });
 }
 
@@ -504,6 +797,7 @@ function renderOAuthCallbackHtml(success: boolean, message: string): string {
 
 const make = Effect.gen(function* () {
   const secrets = yield* ServerSecretStore.ServerSecretStore;
+  const hostPlatform = yield* HostProcess.Platform;
   const sessionMutex = yield* Semaphore.make(1);
   let activeOAuthServer: { close: () => void } | null = null;
 
@@ -661,7 +955,7 @@ const make = Effect.gen(function* () {
       });
     }
     const nowMs = yield* Clock.currentTimeMillis;
-    const session = yield* Effect.tryPromise({
+    const rawSession = yield* Effect.tryPromise({
       try: async () => {
         const payload = await postSupabaseAuth(url, anonKey, "/auth/v1/token?grant_type=password", {
           email,
@@ -678,7 +972,14 @@ const make = Effect.gen(function* () {
           message: cause instanceof Error ? cause.message : String(cause),
         }),
     });
+    const session = {
+      ...(yield* hydrateSessionWithOnboarding(url, anonKey, rawSession)),
+      hasPassword: true,
+    };
     yield* sessionMutex.withPermits(1)(persistSession(session));
+    yield* Effect.forkDetach(
+      recordLoginAndSyncCloudDocx(url, anonKey, session, "password", "email", hostPlatform),
+    );
     return toSessionResult(true, session);
   });
 
@@ -705,9 +1006,13 @@ const make = Effect.gen(function* () {
             message: cause instanceof Error ? cause.message : String(cause),
           }),
       });
-      const session = parseAuthPayloadToSession(payload, nowMs);
-      if (session) {
+      const rawSession = parseAuthPayloadToSession(payload, nowMs);
+      if (rawSession) {
+        const session = yield* hydrateSessionWithOnboarding(url, anonKey, rawSession);
         yield* sessionMutex.withPermits(1)(persistSession(session));
+        yield* Effect.forkDetach(
+          recordLoginAndSyncCloudDocx(url, anonKey, session, "signup", "email", hostPlatform),
+        );
         return {
           status: "signed_in",
           session: toSessionResult(true, session),
@@ -716,10 +1021,140 @@ const make = Effect.gen(function* () {
       return {
         status: "confirmation_required",
         session: toSessionResult(true, null),
-        message: "Check your email to confirm your account, then sign in.",
+        message: "Check your email for a 6-digit verification code to confirm your account.",
       } satisfies SupabaseAuthSignUpResult;
     },
   );
+
+  const sendEmailOtp: SupabaseAuthServiceShape["sendEmailOtp"] = Effect.fn(
+    "SupabaseAuthService.sendEmailOtp",
+  )(function* (input) {
+    const email = input.email.trim().toLowerCase();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return yield* new SupabaseAuthRpcError({
+        message: "Please enter a valid email address.",
+      });
+    }
+    const { url, anonKey } = getSupabaseConfig();
+    if (!url || !anonKey) {
+      return yield* new SupabaseAuthRpcError({
+        message: "Supabase is not configured.",
+      });
+    }
+    const payload = yield* Effect.tryPromise({
+      try: () =>
+        postSupabaseAuth(url, anonKey, "/functions/v1/email-otp/send", {
+          email,
+        }) as Promise<{
+          readonly sent?: boolean;
+          readonly email?: string;
+          readonly message?: string;
+        }>,
+      catch: (cause) =>
+        new SupabaseAuthRpcError({
+          message: cause instanceof Error ? cause.message : String(cause),
+        }),
+    });
+    return {
+      sent: payload.sent !== false,
+      email: payload.email ?? email,
+      message:
+        payload.message ??
+        `We sent a 6-digit login code to ${email}. Check your inbox (and spam folder).`,
+    } satisfies SupabaseAuthEmailOtpSendResult;
+  });
+
+  const verifyEmailOtp: SupabaseAuthServiceShape["verifyEmailOtp"] = Effect.fn(
+    "SupabaseAuthService.verifyEmailOtp",
+  )(function* (input) {
+    const email = input.email.trim().toLowerCase();
+    const token = input.code.replace(/\s+/g, "").trim();
+    const verifyType = input.type ?? "email";
+    if (!email || !token) {
+      return yield* new SupabaseAuthRpcError({
+        message: "Email and verification code are required.",
+      });
+    }
+    const { url, anonKey } = getSupabaseConfig();
+    if (!url || !anonKey) {
+      return yield* new SupabaseAuthRpcError({
+        message: "Supabase is not configured.",
+      });
+    }
+    const nowMs = yield* Clock.currentTimeMillis;
+    const rawSession = yield* Effect.tryPromise({
+      try: async () => {
+        const payload =
+          verifyType === "signup"
+            ? await postSupabaseAuth(url, anonKey, "/auth/v1/verify", {
+                email,
+                token,
+                type: "signup",
+              })
+            : await postSupabaseAuth(url, anonKey, "/functions/v1/email-otp/verify", {
+                email,
+                code: token,
+              });
+        const parsed = parseAuthPayloadToSession(payload, nowMs);
+        if (!parsed) {
+          throw new Error("Supabase did not return a valid session for that code.");
+        }
+        return parsed;
+      },
+      catch: (cause) =>
+        new SupabaseAuthRpcError({
+          message: cause instanceof Error ? cause.message : String(cause),
+        }),
+    });
+    const session = yield* hydrateSessionWithOnboarding(url, anonKey, rawSession);
+    yield* sessionMutex.withPermits(1)(persistSession(session));
+    const loginMethod: SupabaseLoginMethod = verifyType === "signup" ? "signup" : "email_otp";
+    yield* Effect.forkDetach(
+      recordLoginAndSyncCloudDocx(url, anonKey, session, loginMethod, "email", hostPlatform),
+    );
+    return toSessionResult(true, session);
+  });
+
+  const setPassword: SupabaseAuthServiceShape["setPassword"] = Effect.fn(
+    "SupabaseAuthService.setPassword",
+  )(function* (input) {
+    const password = input.password;
+    if (!password || password.length < 6) {
+      return yield* new SupabaseAuthRpcError({
+        message: "Password must be at least 6 characters.",
+      });
+    }
+    const { configured, session, stale } = yield* ensureValidSession(false);
+    if (!configured || !session) {
+      return yield* new SupabaseAuthRpcError({
+        message: "Your session expired. Please sign in again.",
+      });
+    }
+    if (stale) {
+      return yield* new SupabaseAuthRpcError({
+        message: "Unable to refresh your session right now. Please try again.",
+      });
+    }
+    const { url, anonKey } = getSupabaseConfig();
+    if (!url || !anonKey) {
+      return yield* new SupabaseAuthRpcError({
+        message: "Supabase is not configured.",
+      });
+    }
+    yield* Effect.tryPromise({
+      try: () => updateSupabaseUserPassword(url, anonKey, session.accessToken, password),
+      catch: (cause) =>
+        new SupabaseAuthRpcError({
+          message: cause instanceof Error ? cause.message : String(cause),
+        }),
+    });
+    const updatedSession: StoredSupabaseUserSession = {
+      ...session,
+      hasPassword: true,
+    };
+    yield* sessionMutex.withPermits(1)(persistSession(updatedSession));
+    return toSessionResult(true, updatedSession);
+  });
 
   const startGoogleOAuth: SupabaseAuthServiceShape["startGoogleOAuth"] = Effect.gen(function* () {
     const { url, anonKey } = getSupabaseConfig();
@@ -772,15 +1207,30 @@ const make = Effect.gen(function* () {
                 { auth_code: code, code_verifier: verifier },
               );
               const exchangedAtMs = await runPromise(Clock.currentTimeMillis);
-              const session = parseAuthPayloadToSession(payload, exchangedAtMs);
-              if (!session) {
+              const rawSession = parseAuthPayloadToSession(payload, exchangedAtMs);
+              if (!rawSession) {
                 res.writeHead(500, { "content-type": "text/html; charset=utf-8" });
                 res.end(renderOAuthCallbackHtml(false, "Supabase did not return a valid session."));
                 cleanup();
                 return;
               }
 
+              const session = await runPromise(
+                hydrateSessionWithOnboarding(url, anonKey, rawSession),
+              );
               await runPromise(sessionMutex.withPermits(1)(persistSession(session)));
+              await runPromise(
+                Effect.forkDetach(
+                  recordLoginAndSyncCloudDocx(
+                    url,
+                    anonKey,
+                    session,
+                    "google_oauth",
+                    "google",
+                    hostPlatform,
+                  ),
+                ),
+              );
               res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
               res.end(
                 renderOAuthCallbackHtml(
@@ -914,10 +1364,22 @@ const make = Effect.gen(function* () {
         }),
     });
 
-    // Update locally cached displayName so Settings -> Account reflects it immediately.
+    const completedProfile: SupabaseAuthOnboardingProfile = {
+      useCase: input.useCase,
+      ...(input.customUseCase ? { customUseCase: input.customUseCase } : {}),
+      usedAiBefore: input.usedAiBefore,
+      aiTools: [...input.aiTools],
+      ...(input.otherAiTools ? { otherAiTools: input.otherAiTools } : {}),
+      username: input.username,
+      completedAt,
+    };
+
+    // Update locally cached displayName & onboarding state immediately.
     yield* sessionMutex.withPermits(1)(
       persistSession({
         ...session,
+        onboardingCompleted: true,
+        onboardingProfile: completedProfile,
         user: {
           ...session.user,
           displayName: input.username,
@@ -925,8 +1387,8 @@ const make = Effect.gen(function* () {
       }),
     );
 
-    // 2. Best-effort upsert into `onboarding_responses` table if present in Supabase.
-    yield* Effect.tryPromise({
+    // 2. Upsert into `onboarding_responses` table in Supabase (logs clearly if migration missing).
+    const upsertResult = yield* Effect.tryPromise({
       try: () =>
         upsertSupabaseOnboardingRow(url, anonKey, session.accessToken, {
           user_id: session.user.id,
@@ -941,8 +1403,43 @@ const make = Effect.gen(function* () {
           font: input.font,
           completed_at: completedAt,
         }),
-      catch: () => undefined,
-    }).pipe(Effect.ignore);
+      catch: (cause) => ({
+        ok: false as const,
+        status: 0,
+        error: cause instanceof Error ? cause.message : String(cause),
+      }),
+    }).pipe(Effect.catch((err) => Effect.succeed(err)));
+    if (!upsertResult.ok) {
+      yield* Effect.logWarning(
+        "Failed to save onboarding response into public.onboarding_responses (apply supabase/migrations SQL if missing).",
+      ).pipe(
+        Effect.annotateLogs({
+          status: upsertResult.status,
+          error: upsertResult.error ?? "",
+        }),
+      );
+    }
+
+    // 3. Refresh the cloud Word (.docx) user database export in the background.
+    yield* Effect.forkDetach(
+      Effect.tryPromise({
+        try: () => triggerCloudUsersDocxSync(url, anonKey, session.accessToken),
+        catch: (cause) => ({
+          ok: false as const,
+          status: 0,
+          error: cause instanceof Error ? cause.message : String(cause),
+        }),
+      }).pipe(
+        Effect.catch((err) => Effect.succeed(err)),
+        Effect.flatMap((res) =>
+          res.ok
+            ? Effect.void
+            : Effect.logWarning("Cloud Word database export (sync-users-docx) did not run.").pipe(
+                Effect.annotateLogs({ status: res.status, error: res.error ?? "" }),
+              ),
+        ),
+      ),
+    );
   });
 
   const getProxyAuth: SupabaseAuthServiceShape["getProxyAuth"] = ensureValidSession(true).pipe(
@@ -962,6 +1459,9 @@ const make = Effect.gen(function* () {
     getSession,
     signInWithPassword,
     signUp,
+    sendEmailOtp,
+    verifyEmailOtp,
+    setPassword,
     startGoogleOAuth,
     signOut,
     saveOnboarding,
