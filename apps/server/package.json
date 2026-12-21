@@ -1,6 +1,6 @@
 {
   "name": "deck",
-  "version": "0.2.40",
+  "version": "0.2.41",
   "description": "Local-first server and multi-provider AI agent orchestration runtime for Von.",
   "keywords": [
     "acp",

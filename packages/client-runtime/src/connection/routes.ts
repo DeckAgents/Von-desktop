@@ -33,6 +33,8 @@ export function connectionRouteId(target: ConnectionTarget): string {
       return "primary";
     case "RelayConnectionTarget":
       return RELAY_ROUTE_ID;
+    case "VonConnectionTarget":
+      return `von:${target.channel}`;
     case "BearerConnectionTarget":
     case "SshConnectionTarget":
       return target.connectionId;
@@ -69,6 +71,7 @@ export function routeEntry(
 
 export function routeHttpBaseUrl(route: ConnectionRoute): string | null {
   if (route.target._tag === "PrimaryConnectionTarget") return route.target.httpBaseUrl;
+  if (route.target._tag === "VonConnectionTarget") return route.target.endpointUrl;
   const profile = Option.getOrNull(route.profile);
   return profile?._tag === "BearerConnectionProfile" ? profile.httpBaseUrl : null;
 }
@@ -105,6 +108,11 @@ export function connectionRouteKind(route: ConnectionRoute): ConnectionRouteKind
         hostname,
         profile?._tag === "BearerConnectionProfile" && profile.network === "tailscale",
       );
+    }
+    case "VonConnectionTarget": {
+      const hostname = routeHostname(route);
+      if (hostname === null) return "loopback";
+      return directAddressKind(hostname);
     }
   }
 }
@@ -192,6 +200,7 @@ const DECK_CONNECT_NAME = "Von Connect";
 
 /** The route's label in English. Display sites use `connectionRouteLabelText`. */
 export function connectionRouteLabel(route: ConnectionRoute): string {
+  if (route.target._tag === "VonConnectionTarget") return msg("Von CLI");
   switch (connectionRouteKind(route)) {
     case "relay":
       return DECK_CONNECT_NAME;
@@ -223,6 +232,7 @@ export function connectionRouteLabelText(
   route: ConnectionRoute,
   resolve: MFunctionType = mFallback,
 ): string {
+  if (route.target._tag === "VonConnectionTarget") return resolve(msg("Von CLI"));
   switch (connectionRouteKind(route)) {
     case "loopback":
       return resolve(msg("This device"));

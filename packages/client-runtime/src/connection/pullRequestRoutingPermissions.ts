@@ -55,9 +55,11 @@ function routeConnectionKey(
   const baseUrls =
     target._tag === "PrimaryConnectionTarget"
       ? [target.httpBaseUrl, target.wsBaseUrl]
-      : profile?._tag === "BearerConnectionProfile"
-        ? [profile.httpBaseUrl, profile.wsBaseUrl]
-        : null;
+      : target._tag === "VonConnectionTarget"
+        ? null
+        : profile?._tag === "BearerConnectionProfile"
+          ? [profile.httpBaseUrl, profile.wsBaseUrl]
+          : null;
   if (baseUrls === null) return null;
   try {
     const urls = baseUrls.map((baseUrl) => new URL(baseUrl));

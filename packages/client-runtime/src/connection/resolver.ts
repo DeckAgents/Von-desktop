@@ -306,6 +306,15 @@ export const make = Effect.gen(function* () {
           return relay(target);
         case "SshConnectionTarget":
           return ssh({ ...entry, target });
+        case "VonConnectionTarget":
+          return Effect.fail(
+            new ConnectionBlockedError({
+              reason: "configuration",
+              ...translatableDetail(
+                msg("Von CLI connections are handled directly by the Von connection driver."),
+              ),
+            }),
+          );
       }
     })();
     const { descriptor: authorizedDescriptor, ...prepared } = authorized;

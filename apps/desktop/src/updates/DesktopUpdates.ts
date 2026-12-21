@@ -38,6 +38,7 @@ import * as ElectronWindow from "../electron/ElectronWindow.ts";
 import * as IpcChannels from "../ipc/channels.ts";
 import * as DesktopAppSettings from "../settings/DesktopAppSettings.ts";
 import * as DesktopSshEnvironment from "../ssh/DesktopSshEnvironment.ts";
+import * as VonServiceClient from "../backend/von/VonServiceClient.ts";
 import * as DesktopUpdatePolicy from "./DesktopUpdatePolicy.ts";
 import {
   normalizeDesktopUpdateReleaseNotes,
@@ -389,6 +390,7 @@ export const make = Effect.gen(function* () {
   const config = yield* DesktopConfig.DesktopConfig;
   const pool = yield* DesktopBackendPool.DesktopBackendPool;
   const sshEnvironment = yield* DesktopSshEnvironment.DesktopSshEnvironment;
+  const vonServiceClientOption = yield* Effect.serviceOption(VonServiceClient.VonServiceClient);
   const desktopState = yield* DesktopState.DesktopState;
   const electronUpdater = yield* ElectronUpdater.ElectronUpdater;
   const electronWindow = yield* ElectronWindow.ElectronWindow;
@@ -1287,6 +1289,26 @@ export const make = Effect.gen(function* () {
           yield* Ref.set(downloadedFileRef, Option.fromNullishOr(info.downloadedFile));
           yield* setState(reduceDesktopUpdateStateOnDownloadComplete(state, info.version));
           yield* logUpdaterInfo("update downloaded", { version: info.version });
+          // Keep the Von CLI in sync with the desktop update so chats route cleanly after restart.
+          if (Option.isSome(vonServiceClientOption)) {
+            yield* vonServiceClientOption.value.installCli({ targetVersion: info.version }).pipe(
+              Effect.tap((result) =>
+                result.status === "installed"
+                  ? logUpdaterInfo("von CLI updated alongside desktop update", {
+                      method: result.method,
+                      version: result.version ?? info.version,
+                    })
+                  : result.status === "disabled"
+                    ? logUpdaterInfo("von CLI auto-install skipped during update", {
+                        reason: result.reason,
+                      })
+                    : logUpdaterWarning("von CLI auto-install failed during desktop update", {
+                        detail: result.detail,
+                      }),
+              ),
+              Effect.forkDetach,
+            );
+          }
         }),
       ),
       Effect.catchCause((cause) => {

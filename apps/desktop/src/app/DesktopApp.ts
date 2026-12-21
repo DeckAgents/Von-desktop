@@ -31,6 +31,8 @@ import * as DesktopObservability from "./DesktopObservability.ts";
 import * as DesktopPreReadyPlatform from "./DesktopPreReadyPlatform.ts";
 import * as DesktopShutdown from "./DesktopShutdown.ts";
 import * as DesktopServerExposure from "../backend/DesktopServerExposure.ts";
+import { runVonAutoMigrationOnce } from "../backend/von/auto-migrate.ts";
+import * as VonServiceClient from "../backend/von/VonServiceClient.ts";
 import * as DesktopAppSettings from "../settings/DesktopAppSettings.ts";
 import * as DesktopShellEnvironment from "../shell/DesktopShellEnvironment.ts";
 import * as DesktopStartupRecovery from "./DesktopStartupRecovery.ts";
@@ -412,6 +414,38 @@ const startup = Effect.gen(function* () {
     });
   }
   yield* appIdentity.configure;
+  // Auto-import legacy desktop threads into Von CLI once on first launch after update (non-blocking).
+  const vonServiceClient = yield* VonServiceClient.VonServiceClient;
+  const hostEnv = yield* HostProcess.Environment;
+  const migrationServices = yield* Effect.context<never>();
+  const runMigrationEffect = Effect.runPromiseWith(migrationServices);
+  yield* Effect.tryPromise({
+    try: () =>
+      runVonAutoMigrationOnce({
+        userDataPath,
+        homeDirectory: environment.homeDirectory,
+        appVersion: environment.appVersion,
+        env: hostEnv,
+        resolveCommand: () =>
+          runMigrationEffect(vonServiceClient.ensureBinary.pipe(Effect.map((cli) => cli.command))),
+        logger: {
+          info: (message, details) => {
+            void runMigrationEffect(logStartupInfo(message, details));
+          },
+          warn: (message, details) => {
+            void runMigrationEffect(logStartupError(message, details));
+          },
+        },
+      }),
+    catch: (error) =>
+      new VonServiceClient.VonServiceClientEnsureError({
+        detail: error instanceof Error ? error.message : String(error),
+        cause: error,
+      }),
+  }).pipe(
+    Effect.catch((error) => logStartupError("von auto-migration crashed", { error })),
+    Effect.forkScoped,
+  );
   // Sets canInstallUpdates, which the backend bootstrap payload reads.
   yield* updates.configure;
   yield* DesktopRemoteUpdates.listen;

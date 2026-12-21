@@ -63,6 +63,7 @@ import { readEnvironmentScope } from "../../state/session";
 import { threadEnvironment } from "../../state/threads";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { useOrchestrationCommand } from "../../state/use-orchestration-command";
+import { respondToVonApproval } from "../../von/useVonChatRuntime";
 import { toastManager } from "../ui/toast";
 
 import type { ChatComposerHandle } from "./ChatComposer";
@@ -282,6 +283,10 @@ export function usePendingThreadRequests(input: {
   readonly promptRef: { current: string };
   readonly composerRef: RefObject<ChatComposerHandle | null>;
   readonly setThreadError: (threadId: ThreadId, error: string | null) => void;
+  /** Disables approval and user-input mutations (e.g. legacy read-only desktop threads). */
+  readonly readOnly?: boolean;
+  /** Routes approval replies to the connected Von CLI service instead of the legacy server. */
+  readonly vonRoutingEnabled?: boolean;
 }) {
   const {
     environmentId,
@@ -293,6 +298,8 @@ export function usePendingThreadRequests(input: {
     promptRef,
     composerRef,
     setThreadError,
+    readOnly = false,
+    vonRoutingEnabled = false,
   } = input;
   const respondToThreadApproval = useOrchestrationCommand(threadEnvironment.respondToApproval, {
     reportFailure: false,
@@ -356,6 +363,7 @@ export function usePendingThreadRequests(input: {
     decision: ProviderApprovalDecision,
     feedback?: string,
   ) => {
+    if (readOnly) return;
     if (!activeThreadId || !readEnvironmentScope(environmentId, AuthOrchestrationOperateScope))
       return;
     if (
@@ -367,6 +375,24 @@ export function usePendingThreadRequests(input: {
     setRespondingRequestIds((existing) =>
       existing.includes(requestId) ? existing : [...existing, requestId],
     );
+    if (vonRoutingEnabled) {
+      try {
+        await respondToVonApproval({
+          sessionID: activeThreadId,
+          requestID: requestId,
+          decision,
+          ...(feedback === undefined ? {} : { message: feedback }),
+        });
+      } catch (error) {
+        setThreadError(
+          activeThreadId,
+          thrownErrorMessage(error, m) ?? m(msg("Failed to submit approval decision.")),
+        );
+      } finally {
+        setRespondingRequestIds((existing) => existing.filter((id) => id !== requestId));
+      }
+      return;
+    }
     const result = await respondToThreadApproval({
       environmentId,
       input: {
@@ -392,6 +418,7 @@ export function usePendingThreadRequests(input: {
     requestId: RuntimeRequestId,
     answers: Record<string, unknown>,
   ) => {
+    if (readOnly) return;
     if (!activeThreadId || !readEnvironmentScope(environmentId, AuthOrchestrationOperateScope))
       return;
     const pendingInput = pendingUserInputs.find((input) => input.requestId === requestId);
@@ -500,7 +527,7 @@ export function usePendingThreadRequests(input: {
   };
 
   const onDismissUserInput = async (requestId: RuntimeRequestId) => {
-    if (!activeThreadId) return;
+    if (readOnly || !activeThreadId) return;
 
     setRespondingUserInputRequestIds((existing) =>
       existing.includes(requestId) ? existing : [...existing, requestId],

@@ -189,6 +189,8 @@ export function connectionCatalogDisplayUrl(entry: ConnectionCatalogEntry): stri
   switch (entry.target._tag) {
     case "PrimaryConnectionTarget":
       return entry.target.httpBaseUrl;
+    case "VonConnectionTarget":
+      return entry.target.endpointUrl;
     case "RelayConnectionTarget":
       return null;
     case "BearerConnectionTarget":

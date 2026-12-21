@@ -30,6 +30,7 @@ export function environmentTransportLabel(
 ): string {
   const { entry } = environment;
   if (entry.target._tag === "PrimaryConnectionTarget") return resolve(msg("This machine"));
+  if (entry.target._tag === "VonConnectionTarget") return resolve(msg("Von CLI"));
   const routes = connectionRoutes(entry);
   if (routes.length > 1) {
     const active =

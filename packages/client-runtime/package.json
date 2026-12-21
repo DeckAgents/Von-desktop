@@ -670,6 +670,10 @@
     "./pull-request-references": {
       "types": "./src/pullRequestReferences.ts",
       "default": "./src/pullRequestReferences.ts"
+    },
+    "./von": {
+      "types": "./src/von/index.ts",
+      "default": "./src/von/index.ts"
     }
   },
   "scripts": {

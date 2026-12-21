@@ -1,3 +1,4 @@
+// @effect-diagnostics globalFetch:off -- Local Ollama/LM Studio probe runs outside the Effect runtime.
 export interface DetectedLocalProvider {
   readonly kind: "ollama" | "lmstudio";
   readonly label: string;

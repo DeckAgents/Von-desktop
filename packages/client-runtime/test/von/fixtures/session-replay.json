@@ -1,0 +1,918 @@
+{
+  "schemaVersion": 1,
+  "recordedFrom": "packages/cli/test/e2e/desktop-parity.test.ts",
+  "serverInfo": {
+    "version": "2.6.1-parity",
+    "pid": 21224,
+    "hostname": "parity-host",
+    "urls": ["http://127.0.0.1:4096"],
+    "paths": {
+      "tmp": "/tmp/von"
+    },
+    "capabilities": {
+      "persistentPty": true
+    }
+  },
+  "activeBefore": {
+    "data": {}
+  },
+  "activeAfter": {
+    "data": {}
+  },
+  "session": {
+    "id": "ses_d67908aa8ffepkVAsu00EmHESx",
+    "projectID": "ded4561f340e16b9db6bae2b7f22a9113e606f76",
+    "cost": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "time": {
+      "created": 1797853771103,
+      "updated": 1797853771103
+    },
+    "title": "Parity Check Session",
+    "permissions": [
+      {
+        "action": "deploy",
+        "resource": "*",
+        "effect": "ask"
+      }
+    ],
+    "location": {
+      "directory": "/workspace/parity"
+    }
+  },
+  "family": {
+    "data": [
+      {
+        "id": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "projectID": "ded4561f340e16b9db6bae2b7f22a9113e606f76",
+        "cost": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        },
+        "outcome": "failed",
+        "time": {
+          "created": 1797853771103,
+          "updated": 1797853773648,
+          "busy": 1797853773652,
+          "idle": 1797853773713
+        },
+        "title": "Parity Check Session",
+        "permissions": [
+          {
+            "action": "deploy",
+            "resource": "*",
+            "effect": "ask"
+          }
+        ],
+        "location": {
+          "directory": "/workspace/parity"
+        }
+      },
+      {
+        "id": "ses_d67908055ffef50tlFKooeP6g6",
+        "parentID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "projectID": "ded4561f340e16b9db6bae2b7f22a9113e606f76",
+        "cost": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        },
+        "time": {
+          "created": 1797853773743,
+          "updated": 1797853773743
+        },
+        "title": "Parity Child",
+        "permissions": [
+          {
+            "action": "deploy",
+            "resource": "*",
+            "effect": "ask"
+          }
+        ],
+        "location": {
+          "directory": "/workspace/parity"
+        }
+      },
+      {
+        "id": "ses_d6790804dffeK5hV650X6qzJun",
+        "fork": {
+          "sessionID": "ses_d67908aa8ffepkVAsu00EmHESx",
+          "boundary": {
+            "type": "through",
+            "messageID": "msg_2986f7f91001mBwRwe6YPVBszI"
+          }
+        },
+        "projectID": "ded4561f340e16b9db6bae2b7f22a9113e606f76",
+        "cost": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        },
+        "time": {
+          "created": 1797853773747,
+          "updated": 1797853773760,
+          "archived": 1797853773760
+        },
+        "title": "Parity Check Session (fork #1)",
+        "permissions": [
+          {
+            "action": "deploy",
+            "resource": "*",
+            "effect": "ask"
+          }
+        ],
+        "location": {
+          "directory": "/workspace/parity"
+        }
+      }
+    ]
+  },
+  "messages": {
+    "data": [
+      {
+        "id": "msg_2986f7d99002nlWSovrOxT6wI8",
+        "metadata": {
+          "background": true
+        },
+        "time": {
+          "created": 1797853773210,
+          "completed": 1797853773617
+        },
+        "type": "shell",
+        "shellID": "sh_2986f7ced001XOipJQk4cLQS30",
+        "command": "echo parity-shell-ok",
+        "status": "exited",
+        "exit": 0,
+        "output": {
+          "output": "parity-shell-ok\r\n",
+          "cursor": 17,
+          "size": 17,
+          "truncated": false
+        }
+      },
+      {
+        "id": "msg_2986f7f35001f10zRU0iiROuN1",
+        "metadata": {
+          "source": "shell",
+          "shellID": "sh_2986f7ced001XOipJQk4cLQS30",
+          "state": "completed",
+          "truncated": false,
+          "exit": 0
+        },
+        "time": {
+          "created": 1797853773698
+        },
+        "text": "The following shell command was executed by the user:\n<background-result kind=\"shell\" id=\"sh_2986f7ced001XOipJQk4cLQS30\" state=\"completed\" command=\"echo parity-shell-ok\">\nparity-shell-ok\r\n\n</background-result>",
+        "type": "synthetic"
+      },
+      {
+        "id": "msg_2986f7f3d001qyqAnnRiipBz4t",
+        "time": {
+          "created": 1797853773700
+        },
+        "text": "queued parity prompt",
+        "type": "user"
+      },
+      {
+        "id": "msg_2986f7f4e001r8TY2CVg6vE4Q4",
+        "time": {
+          "created": 1797853773702
+        },
+        "text": "live parity prompt",
+        "type": "user"
+      },
+      {
+        "id": "msg_2986f7f91001mBwRwe6YPVBszI",
+        "time": {
+          "created": 1797853773713
+        },
+        "type": "idle",
+        "outcome": "failed",
+        "error": {
+          "type": "provider.no-route",
+          "message": "No model is available for session ses_d67908aa8ffepkVAsu00EmHESx"
+        }
+      }
+    ],
+    "cursor": {
+      "previous": "eyJpZCI6Im1zZ18yOTg2ZjdkOTkwMDJubFdTb3ZyT3hUNndJOCIsIm9yZGVyIjoiYXNjIiwiZGlyZWN0aW9uIjoicHJldmlvdXMifQ",
+      "next": "eyJpZCI6Im1zZ18yOTg2ZjdmOTEwMDFtQndSd2U2WVBWQnN6SSIsIm9yZGVyIjoiYXNjIiwiZGlyZWN0aW9uIjoibmV4dCJ9"
+    }
+  },
+  "inbox": {
+    "data": [
+      {
+        "id": "msg_2986f7f35001f10zRU0iiROuN1",
+        "sessionID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "time": {
+          "created": 1797853773623
+        },
+        "type": "synthetic",
+        "payload": {
+          "text": "The following shell command was executed by the user:\n<background-result kind=\"shell\" id=\"sh_2986f7ced001XOipJQk4cLQS30\" state=\"completed\" command=\"echo parity-shell-ok\">\nparity-shell-ok\r\n\n</background-result>",
+          "metadata": {
+            "source": "shell",
+            "shellID": "sh_2986f7ced001XOipJQk4cLQS30",
+            "state": "completed",
+            "truncated": false,
+            "exit": 0
+          }
+        },
+        "delivery": "steer"
+      },
+      {
+        "id": "msg_2986f7f3d001qyqAnnRiipBz4t",
+        "sessionID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "time": {
+          "created": 1797853773633
+        },
+        "type": "user",
+        "payload": {
+          "text": "queued parity prompt"
+        },
+        "delivery": "steer"
+      }
+    ]
+  },
+  "permissionsPending": {
+    "data": [
+      {
+        "id": "per_parity_0001",
+        "sessionID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "action": "deploy",
+        "resources": ["prod/app"],
+        "metadata": {
+          "source": "parity-test"
+        }
+      }
+    ]
+  },
+  "permissionsAfterReply": {
+    "data": []
+  },
+  "promptIds": {
+    "queuedInboxID": "msg_2986f7f3d001qyqAnnRiipBz4t",
+    "liveInboxID": "msg_2986f7f4e001r8TY2CVg6vE4Q4"
+  },
+  "events": [
+    {
+      "id": "evt_2986f75500010n9JkQKM8i6Q2Q",
+      "type": "server.connected",
+      "data": {
+        "stream": "468242a6-7c50-49c7-b27c-cc4b728958b8"
+      }
+    },
+    {
+      "id": "evt_2986f755f001vQp4QPWfCRg6wr",
+      "created": 1797853771103,
+      "type": "session.created",
+      "location": {
+        "directory": "/workspace/parity"
+      },
+      "data": {
+        "sessionID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "slug": "curious-pixel",
+        "version": "2.6.1-parity",
+        "projectID": "ded4561f340e16b9db6bae2b7f22a9113e606f76",
+        "location": {
+          "directory": "/workspace/parity"
+        },
+        "subpath": "",
+        "title": "Parity Check Session",
+        "permissions": [
+          {
+            "action": "deploy",
+            "resource": "*",
+            "effect": "ask"
+          }
+        ]
+      },
+      "durable": {
+        "aggregateID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "seq": 0,
+        "version": 1
+      }
+    },
+    {
+      "id": "evt_2986f7651001Dymbq4gLIlrLlk",
+      "created": 1797853771345,
+      "type": "project.updated",
+      "location": {
+        "directory": "/workspace/parity"
+      },
+      "data": {
+        "id": "ded4561f340e16b9db6bae2b7f22a9113e606f76",
+        "canonical": "/workspace/parity",
+        "time": {
+          "created": 1797853771102,
+          "updated": 1797853771102,
+          "active": 1797853771344
+        },
+        "sandboxes": []
+      }
+    },
+    {
+      "id": "evt_2986f7c2c0012tYwu1d1jd5ISv",
+      "created": 1797853772844,
+      "type": "integration.updated",
+      "location": {
+        "directory": "/workspace/parity"
+      },
+      "data": {}
+    },
+    {
+      "id": "evt_2986f7c37001i3bDbwa9ls00pX",
+      "created": 1797853772856,
+      "type": "provider.updated",
+      "location": {
+        "directory": "/workspace/parity"
+      },
+      "data": {}
+    },
+    {
+      "id": "evt_2986f7c490017zRHZjXfPjUW4f",
+      "created": 1797853772873,
+      "type": "model.updated",
+      "location": {
+        "directory": "/workspace/parity"
+      },
+      "data": {}
+    },
+    {
+      "id": "evt_2986f7c5b001gBe6bHZDei88WQ",
+      "created": 1797853772891,
+      "type": "agent.updated",
+      "location": {
+        "directory": "/workspace/parity"
+      },
+      "data": {}
+    },
+    {
+      "id": "evt_2986f7c5d001A2SOh7kyiGtasc",
+      "created": 1797853772893,
+      "type": "reference.updated",
+      "location": {
+        "directory": "/workspace/parity"
+      },
+      "data": {}
+    },
+    {
+      "id": "evt_2986f7c5e00143W2f7oiD4xhGN",
+      "created": 1797853772894,
+      "type": "command.updated",
+      "location": {
+        "directory": "/workspace/parity"
+      },
+      "data": {}
+    },
+    {
+      "id": "evt_2986f7c600018gngQiWlphW7po",
+      "created": 1797853772896,
+      "type": "skill.updated",
+      "location": {
+        "directory": "/workspace/parity"
+      },
+      "data": {}
+    },
+    {
+      "id": "evt_2986f7c7a001WAqJUK8HZkOMPZ",
+      "created": 1797853772922,
+      "type": "websearch.updated",
+      "location": {
+        "directory": "/workspace/parity"
+      },
+      "data": {}
+    },
+    {
+      "id": "evt_2986f7cd500117gw5uyH4tPRyn",
+      "created": 1797853773013,
+      "type": "plugin.updated",
+      "location": {
+        "directory": "/workspace/parity"
+      },
+      "data": {}
+    },
+    {
+      "id": "evt_2986f7d99001g0ZQLy0mpOyXE0",
+      "created": 1797853773209,
+      "type": "shell.created",
+      "location": {
+        "directory": "/workspace/parity"
+      },
+      "data": {
+        "info": {
+          "id": "sh_2986f7ced001XOipJQk4cLQS30",
+          "status": "running",
+          "command": "echo parity-shell-ok",
+          "cwd": "/workspace/parity",
+          "shell": "/bin/sh",
+          "file": "/data/von/shell/ded4561f340e16b9db6bae2b7f22a9113e606f76\\sh_2986f7ced001XOipJQk4cLQS30.out",
+          "metadata": {
+            "sessionID": "ses_d67908aa8ffepkVAsu00EmHESx",
+            "background": true
+          },
+          "time": {
+            "started": 1797853773205
+          },
+          "pid": 28428
+        }
+      }
+    },
+    {
+      "id": "evt_2986f7d99002nlWSovrOxT6wI8",
+      "created": 1797853773210,
+      "type": "session.shell.started",
+      "location": {
+        "directory": "/workspace/parity"
+      },
+      "data": {
+        "sessionID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "shell": {
+          "id": "sh_2986f7ced001XOipJQk4cLQS30",
+          "status": "running",
+          "command": "echo parity-shell-ok",
+          "cwd": "/workspace/parity",
+          "shell": "/bin/sh",
+          "file": "/data/von/shell/ded4561f340e16b9db6bae2b7f22a9113e606f76\\sh_2986f7ced001XOipJQk4cLQS30.out",
+          "metadata": {
+            "sessionID": "ses_d67908aa8ffepkVAsu00EmHESx",
+            "background": true
+          },
+          "time": {
+            "started": 1797853773205
+          },
+          "pid": 28428
+        }
+      },
+      "durable": {
+        "aggregateID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "seq": 1,
+        "version": 1
+      }
+    },
+    {
+      "id": "evt_2986f7f2c001yCqniRTZRT08Yd",
+      "created": 1797853773612,
+      "type": "shell.exited",
+      "location": {
+        "directory": "/workspace/parity"
+      },
+      "data": {
+        "id": "sh_2986f7ced001XOipJQk4cLQS30",
+        "exit": 0,
+        "status": "exited"
+      }
+    },
+    {
+      "id": "evt_2986f7f31001H1bJ1GpEG12Hg5",
+      "created": 1797853773617,
+      "type": "session.shell.ended",
+      "location": {
+        "directory": "/workspace/parity"
+      },
+      "data": {
+        "sessionID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "shell": {
+          "id": "sh_2986f7ced001XOipJQk4cLQS30",
+          "status": "exited",
+          "command": "echo parity-shell-ok",
+          "cwd": "/workspace/parity",
+          "shell": "/bin/sh",
+          "file": "/data/von/shell/ded4561f340e16b9db6bae2b7f22a9113e606f76\\sh_2986f7ced001XOipJQk4cLQS30.out",
+          "metadata": {
+            "sessionID": "ses_d67908aa8ffepkVAsu00EmHESx",
+            "background": true
+          },
+          "time": {
+            "started": 1797853773205,
+            "completed": 1797853773609
+          },
+          "pid": 28428,
+          "exit": 0
+        },
+        "output": {
+          "output": "parity-shell-ok\r\n",
+          "cursor": 17,
+          "size": 17,
+          "truncated": false
+        }
+      },
+      "durable": {
+        "aggregateID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "seq": 2,
+        "version": 1
+      }
+    },
+    {
+      "id": "evt_2986f7f37001l3X2CrEnvFQT1O",
+      "created": 1797853773623,
+      "type": "session.inbox.enqueued",
+      "location": {
+        "directory": "/workspace/parity"
+      },
+      "data": {
+        "inboxID": "msg_2986f7f35001f10zRU0iiROuN1",
+        "sessionID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "item": {
+          "type": "synthetic",
+          "delivery": "steer",
+          "payload": {
+            "text": "The following shell command was executed by the user:\n<background-result kind=\"shell\" id=\"sh_2986f7ced001XOipJQk4cLQS30\" state=\"completed\" command=\"echo parity-shell-ok\">\nparity-shell-ok\r\n\n</background-result>",
+            "metadata": {
+              "source": "shell",
+              "shellID": "sh_2986f7ced001XOipJQk4cLQS30",
+              "state": "completed",
+              "truncated": false,
+              "exit": 0
+            }
+          }
+        }
+      },
+      "durable": {
+        "aggregateID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "seq": 3,
+        "version": 1
+      }
+    },
+    {
+      "id": "evt_2986f7f410014JVRu1mCai8A99",
+      "created": 1797853773633,
+      "type": "session.inbox.enqueued",
+      "location": {
+        "directory": "/workspace/parity"
+      },
+      "data": {
+        "inboxID": "msg_2986f7f3d001qyqAnnRiipBz4t",
+        "sessionID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "item": {
+          "type": "user",
+          "payload": {
+            "text": "queued parity prompt"
+          },
+          "delivery": "steer"
+        }
+      },
+      "durable": {
+        "aggregateID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "seq": 4,
+        "version": 1
+      }
+    },
+    {
+      "id": "evt_2986f7f500011F7bWP5iUOspB7",
+      "created": 1797853773648,
+      "type": "session.inbox.enqueued",
+      "location": {
+        "directory": "/workspace/parity"
+      },
+      "data": {
+        "inboxID": "msg_2986f7f4e001r8TY2CVg6vE4Q4",
+        "sessionID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "item": {
+          "type": "user",
+          "payload": {
+            "text": "live parity prompt"
+          },
+          "delivery": "steer"
+        }
+      },
+      "durable": {
+        "aggregateID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "seq": 5,
+        "version": 1
+      }
+    },
+    {
+      "id": "evt_2986f7f540013oVwEWJ2bT5rVq",
+      "created": 1797853773652,
+      "type": "session.execution.started",
+      "data": {
+        "sessionID": "ses_d67908aa8ffepkVAsu00EmHESx"
+      },
+      "durable": {
+        "aggregateID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "seq": 6,
+        "version": 1
+      }
+    },
+    {
+      "id": "evt_2986f7f7a001gQOxAeOSuuWZx4",
+      "created": 1797853773690,
+      "metadata": {
+        "instructions": {
+          "initial": true
+        }
+      },
+      "type": "session.instructions.updated",
+      "location": {
+        "directory": "/workspace/parity"
+      },
+      "data": {
+        "sessionID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "delta": {
+          "core/codemode": "d56125ba00b9c87d3b9dd250a02c7f8028c5385386d47bc5de3345f7320ca02b",
+          "core/codemode-agents": "90293ecc44c3426a82feedf5f7621f4b1080ea43401bd6c943dd5845e8b75da4",
+          "core/reference-guidance": "3c72465ea0aa414570c6600dde3d7765bf22489aa2f1ffce7d3a11b3db695cbe",
+          "core/skill-guidance": "d1a32826fbb0fc5649cf03f0d79b68ae15ff2131fb6bb68d9dee82d13d2c3fed",
+          "core/date": "1d0fa91482667999d474a15d9afc14beb3455b0599049fcde4f04b68784955a6",
+          "core/environment": "f8aba1277861e2f5a91926c4fa46ff2da0cc2a5d4e2027f0e6dc815f276ab2cc"
+        }
+      },
+      "durable": {
+        "aggregateID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "seq": 7,
+        "version": 2
+      }
+    },
+    {
+      "id": "evt_2986f7f82001ycXISfuoVOsxU6",
+      "created": 1797853773698,
+      "type": "session.inbox.delivered",
+      "location": {
+        "directory": "/workspace/parity"
+      },
+      "data": {
+        "sessionID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "inboxID": "msg_2986f7f35001f10zRU0iiROuN1"
+      },
+      "durable": {
+        "aggregateID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "seq": 8,
+        "version": 1
+      }
+    },
+    {
+      "id": "evt_2986f7f840013bHB2oSXfhrwvd",
+      "created": 1797853773700,
+      "type": "session.inbox.delivered",
+      "location": {
+        "directory": "/workspace/parity"
+      },
+      "data": {
+        "sessionID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "inboxID": "msg_2986f7f3d001qyqAnnRiipBz4t"
+      },
+      "durable": {
+        "aggregateID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "seq": 9,
+        "version": 1
+      }
+    },
+    {
+      "id": "evt_2986f7f86001R9xmGPRuMxva2Y",
+      "created": 1797853773702,
+      "type": "session.inbox.delivered",
+      "location": {
+        "directory": "/workspace/parity"
+      },
+      "data": {
+        "sessionID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "inboxID": "msg_2986f7f4e001r8TY2CVg6vE4Q4"
+      },
+      "durable": {
+        "aggregateID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "seq": 10,
+        "version": 1
+      }
+    },
+    {
+      "id": "evt_2986f7f91001mBwRwe6YPVBszI",
+      "created": 1797853773713,
+      "type": "session.execution.failed",
+      "data": {
+        "sessionID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "error": {
+          "type": "provider.no-route",
+          "message": "No model is available for session ses_d67908aa8ffepkVAsu00EmHESx"
+        }
+      },
+      "durable": {
+        "aggregateID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "seq": 11,
+        "version": 1
+      }
+    },
+    {
+      "id": "evt_2986f7f9c001kHuC8t7MhVT8NA",
+      "created": 1797853773724,
+      "type": "permission.asked",
+      "location": {
+        "directory": "/workspace/parity"
+      },
+      "data": {
+        "id": "per_parity_0001",
+        "sessionID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "action": "deploy",
+        "resources": ["prod/app"],
+        "metadata": {
+          "source": "parity-test"
+        }
+      }
+    },
+    {
+      "id": "evt_2986f7fa20014RGeKoT6s64GDE",
+      "created": 1797853773730,
+      "type": "permission.replied",
+      "location": {
+        "directory": "/workspace/parity"
+      },
+      "data": {
+        "sessionID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "requestID": "per_parity_0001",
+        "reply": "once"
+      }
+    },
+    {
+      "id": "evt_2986f7faf0011gXgHRi9rZ9ju1",
+      "created": 1797853773743,
+      "type": "session.created",
+      "location": {
+        "directory": "/workspace/parity"
+      },
+      "data": {
+        "sessionID": "ses_d67908055ffef50tlFKooeP6g6",
+        "slug": "mighty-forest",
+        "version": "2.6.1-parity",
+        "projectID": "ded4561f340e16b9db6bae2b7f22a9113e606f76",
+        "parentID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "location": {
+          "directory": "/workspace/parity"
+        },
+        "subpath": "",
+        "title": "Parity Child",
+        "permissions": [
+          {
+            "action": "deploy",
+            "resource": "*",
+            "effect": "ask"
+          }
+        ]
+      },
+      "durable": {
+        "aggregateID": "ses_d67908055ffef50tlFKooeP6g6",
+        "seq": 0,
+        "version": 1
+      }
+    },
+    {
+      "id": "evt_2986f7fb3001tmWPnExLn7bsAh",
+      "created": 1797853773747,
+      "type": "session.forked",
+      "data": {
+        "sessionID": "ses_d6790804dffeK5hV650X6qzJun",
+        "parentID": "ses_d67908aa8ffepkVAsu00EmHESx",
+        "boundary": {
+          "type": "through",
+          "messageID": "msg_2986f7f91001mBwRwe6YPVBszI"
+        },
+        "instructions": {
+          "core/codemode": "d56125ba00b9c87d3b9dd250a02c7f8028c5385386d47bc5de3345f7320ca02b",
+          "core/codemode-agents": "90293ecc44c3426a82feedf5f7621f4b1080ea43401bd6c943dd5845e8b75da4",
+          "core/reference-guidance": "3c72465ea0aa414570c6600dde3d7765bf22489aa2f1ffce7d3a11b3db695cbe",
+          "core/skill-guidance": "d1a32826fbb0fc5649cf03f0d79b68ae15ff2131fb6bb68d9dee82d13d2c3fed",
+          "core/date": "1d0fa91482667999d474a15d9afc14beb3455b0599049fcde4f04b68784955a6",
+          "core/environment": "f8aba1277861e2f5a91926c4fa46ff2da0cc2a5d4e2027f0e6dc815f276ab2cc"
+        },
+        "instructionEntries": []
+      },
+      "durable": {
+        "aggregateID": "ses_d6790804dffeK5hV650X6qzJun",
+        "seq": 0,
+        "version": 2
+      }
+    },
+    {
+      "id": "evt_2986f7fbb001U0bPo1aaeSjqGc",
+      "created": 1797853773755,
+      "type": "session.inbox.enqueued",
+      "location": {
+        "directory": "/workspace/parity"
+      },
+      "data": {
+        "inboxID": "msg_fork_notice_ses_d6790804dffeK5hV650X6qzJun",
+        "sessionID": "ses_d6790804dffeK5hV650X6qzJun",
+        "item": {
+          "type": "synthetic",
+          "delivery": "steer",
+          "payload": {
+            "text": "<fork-notice>\nThis conversation is a fork of another conversation, copied up to the previous message. The original conversation keeps going on its own and may be active right now, as may other forks of it.\n- Work started before the fork belongs to the original: background subagents, background shells, schedules, and follow-ups promised there. Their results and notifications go to the original, never here, and you can't continue those subagents. Don't wait for them, redo them, or report their results as yours; if it matters, check what already happened (files, git, PRs, CI).\n- Files, repositories, branches and external services are shared with the original. Before changing something the original was working on (its uncommitted changes, branches, worktrees, PRs, deploys, messages), check its current state, and put work that diverges from it on a new branch or worktree.\n- Otherwise work normally: new tasks need no extra checks, branches or questions.\n- If it's unclear whether this fork or the original should do something, ask.\n</fork-notice>",
+            "description": "Fork notice"
+          }
+        }
+      },
+      "durable": {
+        "aggregateID": "ses_d6790804dffeK5hV650X6qzJun",
+        "seq": 12,
+        "version": 1
+      }
+    },
+    {
+      "id": "evt_2986f7fc0001XXSVzechzl2MG9",
+      "created": 1797853773760,
+      "type": "session.archived",
+      "data": {
+        "sessionID": "ses_d6790804dffeK5hV650X6qzJun"
+      },
+      "durable": {
+        "aggregateID": "ses_d6790804dffeK5hV650X6qzJun",
+        "seq": 13,
+        "version": 1
+      }
+    }
+  ],
+  "crossClient": {
+    "clients": ["tui", "desktop"],
+    "eventCountMatch": true,
+    "eventIds": [
+      "evt_2986f755f001vQp4QPWfCRg6wr",
+      "evt_2986f7651001Dymbq4gLIlrLlk",
+      "evt_2986f7c2c0012tYwu1d1jd5ISv",
+      "evt_2986f7c37001i3bDbwa9ls00pX",
+      "evt_2986f7c490017zRHZjXfPjUW4f",
+      "evt_2986f7c5b001gBe6bHZDei88WQ",
+      "evt_2986f7c5d001A2SOh7kyiGtasc",
+      "evt_2986f7c5e00143W2f7oiD4xhGN",
+      "evt_2986f7c600018gngQiWlphW7po",
+      "evt_2986f7c7a001WAqJUK8HZkOMPZ",
+      "evt_2986f7cd500117gw5uyH4tPRyn",
+      "evt_2986f7d99001g0ZQLy0mpOyXE0",
+      "evt_2986f7d99002nlWSovrOxT6wI8",
+      "evt_2986f7f2c001yCqniRTZRT08Yd",
+      "evt_2986f7f31001H1bJ1GpEG12Hg5",
+      "evt_2986f7f37001l3X2CrEnvFQT1O",
+      "evt_2986f7f410014JVRu1mCai8A99",
+      "evt_2986f7f500011F7bWP5iUOspB7",
+      "evt_2986f7f540013oVwEWJ2bT5rVq",
+      "evt_2986f7f7a001gQOxAeOSuuWZx4",
+      "evt_2986f7f82001ycXISfuoVOsxU6",
+      "evt_2986f7f840013bHB2oSXfhrwvd",
+      "evt_2986f7f86001R9xmGPRuMxva2Y",
+      "evt_2986f7f91001mBwRwe6YPVBszI",
+      "evt_2986f7f9c001kHuC8t7MhVT8NA",
+      "evt_2986f7fa20014RGeKoT6s64GDE",
+      "evt_2986f7faf0011gXgHRi9rZ9ju1",
+      "evt_2986f7fb3001tmWPnExLn7bsAh",
+      "evt_2986f7fbb001U0bPo1aaeSjqGc",
+      "evt_2986f7fc0001XXSVzechzl2MG9"
+    ],
+    "eventTypes": [
+      "session.created",
+      "project.updated",
+      "integration.updated",
+      "provider.updated",
+      "model.updated",
+      "agent.updated",
+      "reference.updated",
+      "command.updated",
+      "skill.updated",
+      "websearch.updated",
+      "plugin.updated",
+      "shell.created",
+      "session.shell.started",
+      "shell.exited",
+      "session.shell.ended",
+      "session.inbox.enqueued",
+      "session.inbox.enqueued",
+      "session.inbox.enqueued",
+      "session.execution.started",
+      "session.instructions.updated",
+      "session.inbox.delivered",
+      "session.inbox.delivered",
+      "session.inbox.delivered",
+      "session.execution.failed",
+      "permission.asked",
+      "permission.replied",
+      "session.created",
+      "session.forked",
+      "session.inbox.enqueued",
+      "session.archived"
+    ],
+    "messagesMatch": true,
+    "permissionsMatch": true,
+    "familyMatch": true
+  }
+}

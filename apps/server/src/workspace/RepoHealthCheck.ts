@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off
+// @effect-diagnostics nodeBuiltinImport:off globalDate:off -- Synchronous filesystem/date check invoked from Effect.sync.
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 
