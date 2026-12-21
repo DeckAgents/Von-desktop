@@ -18,7 +18,13 @@ import { LegendList, type LegendListRef } from "@legendapp/list/react";
 import { workEntryDisplayIndicatesToolFailure } from "../../session-logic";
 import ChatMarkdown from "../ChatMarkdown";
 import { assetMediaActionsSource } from "./ChatMarkdownMedia";
-import { Minimize2Icon, XIcon } from "lucide-react";
+import { ChevronRightIcon, Minimize2Icon, XIcon } from "lucide-react";
+import {
+  buildWorkGroupSummaryItems,
+  clipAtWordBoundary,
+  splitReadEntryPath,
+} from "./workLogPhaseLabel";
+import { useAiWorkGroupTitle } from "./useAiWorkGroupTitle";
 import { Button } from "../ui/button";
 import { getVirtualizedScrollFadeClassName } from "../ui/scroll-area";
 import {
@@ -200,9 +206,14 @@ function ExpandedWorkGroupEntries({
 }) {
   const {
     workGroupViewState: viewState,
+    closingWorkGroupIds,
     onToggleWorkEntry,
     onWorkEntryContentReady,
   } = use(TimelineRowCtx);
+  const groupId = anchorKey.endsWith(":details")
+    ? anchorKey.slice(0, -":details".length)
+    : anchorKey;
+  const isClosing = closingWorkGroupIds?.has(groupId) === true;
   const gt = useGT();
   const [initialScrollIndex] = useState(() =>
     resolveWorkGroupScrollIndex(entries, viewState.scrollPositions.get(anchorKey)),
@@ -307,42 +318,48 @@ function ExpandedWorkGroupEntries({
 
   return (
     <WorkGroupViewCtx value={groupView}>
-      <WorkLogList>
-        <LegendList
-          ref={listRef}
-          data={entries}
-          extraData={workspaceRoot}
-          keyExtractor={workEntryKey}
-          renderItem={renderEntry}
-          estimatedItemSize={compactWorkEntryHeight}
-          drawDistance={240}
-          recycleItems
-          {...(initialScrollIndex ? { initialScrollIndex } : {})}
-          maintainScrollAtEnd={
-            appendState.follow ? { animated: false, on: { dataChange: true } } : false
-          }
-          maintainScrollAtEndThreshold={1 / Math.max(1, fades.viewportHeight)}
-          // Measure the restored row even when an intra-row offset puts its
-          // estimated bounds outside the list's small bootstrap render window.
-          {...(restoringPosition && initialScrollIndex
-            ? { alwaysRender: { indices: [initialScrollIndex.index] } }
-            : {})}
-          maintainVisibleContentPosition
-          onLoad={handleLoad}
-          onScroll={handleScroll}
-          onLayout={updateScrollFades}
-          onItemSizeChanged={updateExpandedContentHeight}
-          tabIndex={0}
-          role="region"
-          aria-label={gt("Tool calls")}
-          data-tool-group-scroll
-          style={{ maxHeight: `calc(min(18rem, 50dvh) + ${expandedContentHeight}px)` }}
-          className={cn(
-            "scrollbar-gutter-stable scroll-py-6 overflow-x-hidden rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/70",
-            getVirtualizedScrollFadeClassName(fades),
-          )}
-        />
-      </WorkLogList>
+      <div className="work-log-unfold" data-state={isClosing ? "closed" : "open"}>
+        <div>
+          <WorkLogList>
+            <div className="ms-3 border-s border-border/80 ps-3 py-1">
+              <LegendList
+                ref={listRef}
+                data={entries}
+                extraData={workspaceRoot}
+                keyExtractor={workEntryKey}
+                renderItem={renderEntry}
+                estimatedItemSize={compactWorkEntryHeight}
+                drawDistance={240}
+                recycleItems
+                {...(initialScrollIndex ? { initialScrollIndex } : {})}
+                maintainScrollAtEnd={
+                  appendState.follow ? { animated: false, on: { dataChange: true } } : false
+                }
+                maintainScrollAtEndThreshold={1 / Math.max(1, fades.viewportHeight)}
+                // Measure the restored row even when an intra-row offset puts its
+                // estimated bounds outside the list's small bootstrap render window.
+                {...(restoringPosition && initialScrollIndex
+                  ? { alwaysRender: { indices: [initialScrollIndex.index] } }
+                  : {})}
+                maintainVisibleContentPosition
+                onLoad={handleLoad}
+                onScroll={handleScroll}
+                onLayout={updateScrollFades}
+                onItemSizeChanged={updateExpandedContentHeight}
+                tabIndex={0}
+                role="region"
+                aria-label={gt("Tool calls")}
+                data-tool-group-scroll
+                style={{ maxHeight: `calc(min(18rem, 50dvh) + ${expandedContentHeight}px)` }}
+                className={cn(
+                  "scrollbar-gutter-stable scroll-py-6 overflow-x-hidden rounded-md focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring/40",
+                  getVirtualizedScrollFadeClassName(fades),
+                )}
+              />
+            </div>
+          </WorkLogList>
+        </div>
+      </div>
     </WorkGroupViewCtx>
   );
 }
@@ -611,6 +628,22 @@ function LiveActivityContent({
   );
 }
 
+function GroupChevron({ expanded }: { expanded: boolean }) {
+  return (
+    <ChevronRightIcon
+      aria-hidden
+      className={cn(
+        "work-log-chevron size-3 shrink-0 text-icon-muted transition-[opacity,transform] duration-250",
+        expanded
+          ? "rotate-90 opacity-70"
+          : "opacity-0 group-hover/live-work:opacity-60 group-hover/timeline-row:opacity-60 group-focus-visible/live-work:opacity-60 group-focus-visible/timeline-row:opacity-60",
+      )}
+    />
+  );
+}
+
+const EMPTY_SUMMARY_ITEMS: ReadonlyArray<string> = [];
+
 export function LiveWorkEntryTimelineRow({
   row,
 }: {
@@ -620,8 +653,20 @@ export function LiveWorkEntryTimelineRow({
   const gt = useGT();
   const m = useMessages();
   const threadTarget = useThreadReadTarget(row.entry, ctx.activeThreadEnvironmentId);
-  const label = liveWorkEntryLabel(row.entry, ctx.workspaceRoot, row.active, m);
-  const threadLabel = threadReadLabel(label, row.entry, threadTarget, m);
+  const fallbackLabel = liveWorkEntryLabel(row.entry, ctx.workspaceRoot, row.active, m);
+  const threadLabel = threadReadLabel(fallbackLabel, row.entry, threadTarget, m);
+
+  const isSingleEntry = row.groupedEntries.length <= 1;
+  const summaryItems = isSingleEntry
+    ? EMPTY_SUMMARY_ITEMS
+    : buildWorkGroupSummaryItems(row.groupedEntries, ctx.workspaceRoot);
+  const aiTitle = useAiWorkGroupTitle({
+    environmentId: ctx.threadRef?.environmentId ?? ctx.activeThreadEnvironmentId,
+    threadId: ctx.threadRef?.threadId,
+    groupKey: row.groupId,
+    active: row.active,
+    items: summaryItems,
+  });
 
   const item = row.entry.projectedItem?.item;
   const pendingApproval =
@@ -629,67 +674,40 @@ export function LiveWorkEntryTimelineRow({
   if (pendingApproval) return <TimelinePendingApprovalRow approval={pendingApproval} />;
 
   const failed = workEntryDisplayIndicatesToolFailure(row.entry);
-  const thoughtLine =
-    row.thought && !row.expanded
-      ? liveThoughtLine(sliceThoughtPreviewSource(row.thought.detail ?? ""))
-      : "";
-  const thoughtIsStatus = thoughtLine !== "" && row.entry === row.thought;
+  const singleRead = isSingleEntry ? splitReadEntryPath(row.entry, ctx.workspaceRoot) : null;
+  const latestThought = row.thought?.detail
+    ? clipAtWordBoundary(liveThoughtLine(sliceThoughtPreviewSource(row.thought.detail)), 64)
+    : "";
+  const pendingFallback = latestThought || (threadLabel?.text ?? fallbackLabel);
+  const headerText = isSingleEntry
+    ? singleRead
+      ? row.active
+        ? gt("Reading {fileName}", { fileName: singleRead.fileName })
+        : gt("Read {fileName}", { fileName: singleRead.fileName })
+      : (threadLabel?.text ?? fallbackLabel)
+    : (aiTitle ?? pendingFallback);
+  const headerIconName = isSingleEntry ? workEntryIconName(row.entry) : "brain";
 
   return (
     <button
       type="button"
-      className={cn(
-        "group/live-work flex w-full max-w-full cursor-pointer rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/70",
-        thoughtLine ? "flex-col items-start" : "min-h-6 items-center",
-      )}
+      className="group/live-work flex min-h-6 w-full max-w-full cursor-pointer items-center gap-1 rounded-md px-0.5 text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring/40"
       aria-label={
         failed
           ? gt("{label}, tool call failed", {
-              label: `${thoughtLine ? `${thoughtLine} ` : ""}${threadLabel?.text ?? label}`,
+              label: headerText,
             })
           : undefined
       }
-      aria-expanded={row.expanded}
+      aria-expanded={row.expanded && ctx.closingWorkGroupIds?.has(row.groupId) !== true}
       onClick={() => ctx.onToggleWorkGroup(row.groupId, row.id)}
     >
-      {thoughtLine ? (
-        <WorkLogRow
-          icon={
-            <span className="flex size-4 items-center justify-center text-icon-muted">
-              <ToolActivityIconView
-                icon={undefined}
-                fallbackName="brain"
-                className="block size-4 shrink-0 stroke-2"
-                muted
-              />
-            </span>
-          }
-          label={
-            <span className="line-clamp-4">
-              <ChatMarkdown
-                inline
-                text={thoughtLine}
-                cwd={ctx.markdownCwd}
-                parseRawHtml={false}
-                extensions={thoughtPreviewMarkdown(gt("Thought"))}
-              />
-            </span>
-          }
-          wrapLabel
-        />
-      ) : null}
       <LiveActivityRow
         label={
-          thoughtIsStatus ? (
-            row.active ? (
-              gt("Thinking")
-            ) : (
-              gt("Thought")
-            )
-          ) : row.entry.itemType === "reasoning" ? (
+          isSingleEntry && row.entry.itemType === "reasoning" ? (
             <ChatMarkdown
               inline
-              text={sliceThoughtPreviewSource(row.entry.detail ?? label)}
+              text={sliceThoughtPreviewSource(row.entry.detail ?? fallbackLabel)}
               cwd={ctx.markdownCwd}
               parseRawHtml={false}
               extensions={
@@ -698,21 +716,30 @@ export function LiveWorkEntryTimelineRow({
                   : thoughtPreviewMarkdown(gt("Thought"))
               }
             />
-          ) : threadLabel ? (
+          ) : isSingleEntry && threadLabel ? (
             <ThreadReadLabel
               label={threadLabel}
               environmentId={ctx.activeThreadEnvironmentId}
               linked={false}
             />
           ) : (
-            label
+            <span key={headerText} className="work-log-label-fade">
+              {headerText}
+            </span>
           )
         }
-        iconName={workEntryIconName(row.entry)}
-        toolIcon={row.entry.toolIcon ?? row.entry.toolSource?.icon}
+        iconName={
+          aiTitle && !isSingleEntry
+            ? "brain"
+            : isSingleEntry
+              ? headerIconName
+              : workEntryIconName(row.entry)
+        }
+        toolIcon={isSingleEntry ? (row.entry.toolIcon ?? row.entry.toolSource?.icon) : undefined}
         failed={failed}
         active={row.active}
       />
+      <GroupChevron expanded={row.expanded && ctx.closingWorkGroupIds?.has(row.groupId) !== true} />
     </button>
   );
 }
@@ -723,13 +750,20 @@ export function WorkGroupToggleTimelineRow({
   row: Extract<TimelineRow, { kind: "work-toggle" }>;
 }) {
   const ctx = use(TimelineRowCtx);
+  const aiTitle = useAiWorkGroupTitle({
+    environmentId: ctx.threadRef?.environmentId ?? ctx.activeThreadEnvironmentId,
+    threadId: ctx.threadRef?.threadId,
+    groupKey: row.groupId,
+    active: false,
+    items: row.summaryItems ?? EMPTY_SUMMARY_ITEMS,
+  });
   return (
     <WorkGroupHeader
-      label={row.summary}
+      label={aiTitle ?? row.summary}
       iconName={row.toolSurface ?? toolGroupSummaryIconName(row.summaryKind)}
       toolIcon={row.toolIcon}
       failed={row.hasFailure}
-      expanded={row.expanded}
+      expanded={row.expanded && ctx.closingWorkGroupIds?.has(row.groupId) !== true}
       createdAt={row.createdAt}
       timestampFormat={ctx.timestampFormat}
       onToggle={() => ctx.onToggleWorkGroup(row.groupId, row.id)}
@@ -763,7 +797,14 @@ function WorkGroupHeader(props: {
           muted
         />
       }
-      label={<span className="block truncate">{props.label}</span>}
+      label={
+        <span className="inline-flex min-w-0 max-w-full items-center gap-1">
+          <span key={props.label} className="work-log-label-fade min-w-0 truncate">
+            {props.label}
+          </span>
+          <GroupChevron expanded={props.expanded} />
+        </span>
+      }
       trailing={
         <TimelineRowTimestamp createdAt={props.createdAt} timestampFormat={props.timestampFormat} />
       }

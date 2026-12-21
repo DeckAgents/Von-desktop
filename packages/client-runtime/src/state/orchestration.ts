@@ -219,6 +219,10 @@ export function createOrchestrationEnvironmentAtoms<R, E>(
       target.input.revision === undefined || target.input.revision === "live"
         ? liveTurnItem(target)
         : settledTurnItem(target),
+    summarizeWorkGroup: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:orchestration:summarize-work-group",
+      tag: ORCHESTRATION_V2_WS_METHODS.summarizeWorkGroup,
+    }),
     fullThreadDiff: createEnvironmentRpcQueryAtomFamily(runtime, {
       label: "environment-data:orchestration:full-thread-diff",
       tag: ORCHESTRATION_V2_WS_METHODS.getFullThreadDiff,

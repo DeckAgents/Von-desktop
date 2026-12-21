@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { useGT } from "gt-react";
-import { FileTextIcon, FolderPlusIcon, PlugIcon, SquarePenIcon } from "lucide-react";
+import { FolderPlusIcon, PlugIcon, SquarePenIcon } from "lucide-react";
 
 import { resolveChatSideActionLabels } from "../../chat-side/mode/chatSideMode";
 import { useChatSideMode } from "../../chat-side/mode/useChatSideMode";
@@ -29,7 +29,7 @@ export function SidebarThreadHeader({
   const chatMode = mode === "chat";
   const actionLabels = resolveChatSideActionLabels(mode);
 
-  const navigateTopRow = (to: "/customize" | "/artifacts") => {
+  const navigateTopRow = (to: "/customize") => {
     if (isMobile) {
       setOpenMobile(false);
     }
@@ -62,16 +62,6 @@ export function SidebarThreadHeader({
         >
           <PlugIcon className="rotate-45" />
           <span>{gt("Plugins")}</span>
-        </SidebarMenuButton>
-      </SidebarMenuItem>
-      <SidebarMenuItem>
-        <SidebarMenuButton
-          type="button"
-          isActive={pathname === "/artifacts"}
-          onClick={() => navigateTopRow("/artifacts")}
-        >
-          <FileTextIcon />
-          <span>{gt("Artifacts")}</span>
         </SidebarMenuButton>
       </SidebarMenuItem>
     </SidebarMenu>

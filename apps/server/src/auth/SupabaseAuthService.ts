@@ -17,6 +17,8 @@ import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
+import * as Schema from "effect/Schema";
+import * as Semaphore from "effect/Semaphore";
 import { fetch as undiciFetch } from "undici";
 
 import * as ServerSecretStore from "./ServerSecretStore.ts";
@@ -93,10 +95,64 @@ interface RawSupabaseAuthPayload {
   readonly expires_in?: number;
   readonly expires_at?: number;
   readonly user?: RawSupabaseUser;
+  readonly code?: number;
+  readonly error_code?: string;
   readonly error?: string;
   readonly error_description?: string;
   readonly msg?: string;
   readonly message?: string;
+}
+
+const AUTH_REQUEST_TIMEOUT_MS = 15_000;
+const REFRESH_SKEW_MS = 2 * 60_000;
+
+const PERMANENT_REFRESH_ERROR_CODES = new Set([
+  "refresh_token_not_found",
+  "refresh_token_already_used",
+  "invalid_refresh_token",
+  "session_not_found",
+  "session_expired",
+  "user_not_found",
+  "user_banned",
+]);
+
+class SupabaseAuthHttpError extends Schema.TaggedError<SupabaseAuthHttpError>()(
+  "SupabaseAuthHttpError",
+  {
+    status: Schema.Number,
+    message: Schema.String,
+    errorCode: Schema.NullOr(Schema.String),
+    errorType: Schema.NullOr(Schema.String),
+  },
+) {}
+
+class SupabaseAuthTransportError extends Schema.TaggedError<SupabaseAuthTransportError>()(
+  "SupabaseAuthTransportError",
+  {
+    message: Schema.String,
+  },
+) {}
+
+const isSupabaseAuthHttpError = Schema.is(SupabaseAuthHttpError);
+
+function isPermanentRefreshError(
+  cause: SupabaseAuthHttpError | SupabaseAuthTransportError,
+): boolean {
+  if (cause._tag !== "SupabaseAuthHttpError") {
+    return false;
+  }
+  if (cause.status !== 400 && cause.status !== 401 && cause.status !== 403) {
+    return false;
+  }
+  if (cause.errorCode && PERMANENT_REFRESH_ERROR_CODES.has(cause.errorCode)) {
+    return true;
+  }
+  if (cause.errorType === "invalid_grant") {
+    return true;
+  }
+  return /invalid refresh token|refresh token not found|refresh token.*expired|already used|session.*not found|session.*expired/i.test(
+    cause.message,
+  );
 }
 
 function toSupabaseAuthUser(raw: RawSupabaseUser): SupabaseAuthUser {
@@ -112,17 +168,32 @@ function toSupabaseAuthUser(raw: RawSupabaseUser): SupabaseAuthUser {
   };
 }
 
-function extractSupabaseError(status: number, rawText: string): string {
+function parseSupabaseAuthError(status: number, rawText: string): SupabaseAuthHttpError {
   try {
     const parsed = JSON.parse(rawText) as RawSupabaseAuthPayload;
     const message = parsed.error_description || parsed.msg || parsed.message || parsed.error;
-    if (typeof message === "string" && message.trim()) {
-      return message.trim();
-    }
+    const resolvedMessage =
+      typeof message === "string" && message.trim()
+        ? message.trim()
+        : `Supabase auth failed (${status}).`;
+    return new SupabaseAuthHttpError({
+      status,
+      message: resolvedMessage,
+      errorCode: typeof parsed.error_code === "string" ? parsed.error_code : null,
+      errorType: typeof parsed.error === "string" ? parsed.error : null,
+    });
   } catch {
-    // Non-JSON response
+    return new SupabaseAuthHttpError({
+      status,
+      message: `Supabase auth failed (${status}).`,
+      errorCode: null,
+      errorType: null,
+    });
   }
-  return `Supabase auth failed (${status}).`;
+}
+
+function extractSupabaseError(status: number, rawText: string): string {
+  return parseSupabaseAuthError(status, rawText).message;
 }
 
 function parseStoredSession(raw: string): StoredSupabaseUserSession | null {
@@ -193,10 +264,11 @@ async function postSupabaseAuth(
       "content-type": "application/json",
     },
     body: JSON.stringify(body),
+    signal: AbortSignal.timeout(AUTH_REQUEST_TIMEOUT_MS),
   });
   const text = await response.text();
   if (!response.ok) {
-    throw new Error(extractSupabaseError(response.status, text));
+    throw parseSupabaseAuthError(response.status, text);
   }
   return JSON.parse(text) as RawSupabaseAuthPayload;
 }
@@ -432,6 +504,7 @@ function renderOAuthCallbackHtml(success: boolean, message: string): string {
 
 const make = Effect.gen(function* () {
   const secrets = yield* ServerSecretStore.ServerSecretStore;
+  const sessionMutex = yield* Semaphore.make(1);
   let activeOAuthServer: { close: () => void } | null = null;
 
   const readStoredSession = secrets.get(SUPABASE_USER_SESSION_SECRET).pipe(
@@ -454,54 +527,117 @@ const make = Effect.gen(function* () {
   const ensureValidSession = Effect.fn("SupabaseAuthService.ensureValidSession")(function* (
     allowAnonymousFallback: boolean,
   ) {
-    const { url, anonKey } = getSupabaseConfig();
-    if (!url || !anonKey) {
-      return { configured: false, session: null as StoredSupabaseUserSession | null };
-    }
-    const current = yield* readStoredSession;
-    const nowMs = yield* Clock.currentTimeMillis;
+    return yield* sessionMutex.withPermits(1)(
+      Effect.gen(function* () {
+        const { url, anonKey } = getSupabaseConfig();
+        if (!url || !anonKey) {
+          return {
+            configured: false,
+            session: null as StoredSupabaseUserSession | null,
+            stale: false,
+          };
+        }
+        const current = yield* readStoredSession;
+        const nowMs = yield* Clock.currentTimeMillis;
 
-    if (current && (!current.isAnonymous || allowAnonymousFallback)) {
-      if (current.expiresAtMs - nowMs > 60_000) {
-        return { configured: true, session: current };
-      }
-      const refreshed = yield* Effect.tryPromise({
-        try: async () => {
-          const payload = await postSupabaseAuth(
-            url,
-            anonKey,
-            "/auth/v1/token?grant_type=refresh_token",
-            { refresh_token: current.refreshToken },
+        if (current && (!current.isAnonymous || allowAnonymousFallback)) {
+          if (current.expiresAtMs - nowMs > REFRESH_SKEW_MS) {
+            return { configured: true, session: current, stale: false };
+          }
+          const refreshResult = yield* Effect.tryPromise({
+            try: async () =>
+              await postSupabaseAuth(url, anonKey, "/auth/v1/token?grant_type=refresh_token", {
+                refresh_token: current.refreshToken,
+              }),
+            catch: (cause): SupabaseAuthHttpError | SupabaseAuthTransportError =>
+              isSupabaseAuthHttpError(cause)
+                ? cause
+                : new SupabaseAuthTransportError({
+                    message: cause instanceof Error ? cause.message : String(cause),
+                  }),
+          }).pipe(
+            Effect.flatMap((payload) =>
+              Clock.currentTimeMillis.pipe(
+                Effect.flatMap((refreshedAtMs) => {
+                  const parsed = parseAuthPayloadToSession(payload, refreshedAtMs);
+                  return parsed
+                    ? Effect.succeed(parsed)
+                    : Effect.fail(
+                        new SupabaseAuthTransportError({
+                          message: "Supabase did not return a valid refreshed session.",
+                        }),
+                      );
+                }),
+              ),
+            ),
+            Effect.map((session) => ({ ok: true as const, session })),
+            Effect.catch((cause) => Effect.succeed({ ok: false as const, cause })),
           );
-          return parseAuthPayloadToSession(payload, nowMs);
-        },
-        catch: () => null,
-      }).pipe(Effect.orElseSucceed(() => null));
 
-      if (refreshed) {
-        yield* persistSession(refreshed);
-        return { configured: true, session: refreshed };
-      }
-      yield* clearStoredSessions;
-    }
+          if (refreshResult.ok) {
+            yield* persistSession(refreshResult.session);
+            return { configured: true, session: refreshResult.session, stale: false };
+          }
 
-    if (!allowAnonymousFallback) {
-      return { configured: true, session: null as StoredSupabaseUserSession | null };
-    }
+          if (!isPermanentRefreshError(refreshResult.cause)) {
+            yield* Effect.logWarning(
+              "Supabase session refresh failed transiently; keeping stored session.",
+            ).pipe(
+              Effect.annotateLogs({
+                error: refreshResult.cause.message,
+              }),
+            );
+            return { configured: true, session: current, stale: true };
+          }
 
-    const anon = yield* Effect.tryPromise({
-      try: async () => {
-        const payload = await postSupabaseAuth(url, anonKey, "/auth/v1/signup", {});
-        const parsed = parseAuthPayloadToSession(payload, nowMs);
-        return parsed ? { ...parsed, isAnonymous: true } : null;
-      },
-      catch: () => null,
-    }).pipe(Effect.orElseSucceed(() => null));
+          yield* Effect.logWarning(
+            "Supabase session refresh token rejected; clearing stored session.",
+          ).pipe(
+            Effect.annotateLogs({
+              error: refreshResult.cause.message,
+            }),
+          );
+          yield* clearStoredSessions;
 
-    if (anon) {
-      yield* persistSession(anon);
-    }
-    return { configured: true, session: anon };
+          // Never silently replace a revoked user session with an anonymous session.
+          if (!current.isAnonymous) {
+            return {
+              configured: true,
+              session: null as StoredSupabaseUserSession | null,
+              stale: false,
+            };
+          }
+        }
+
+        if (!allowAnonymousFallback) {
+          return {
+            configured: true,
+            session: null as StoredSupabaseUserSession | null,
+            stale: false,
+          };
+        }
+
+        const anon = yield* Effect.tryPromise({
+          try: () => postSupabaseAuth(url, anonKey, "/auth/v1/signup", {}),
+          catch: () => new SupabaseAuthTransportError({ message: "Anonymous signup failed." }),
+        }).pipe(
+          Effect.flatMap((payload) =>
+            Clock.currentTimeMillis.pipe(
+              Effect.map((anonAtMs) => {
+                const parsed = parseAuthPayloadToSession(payload, anonAtMs);
+                return parsed ? { ...parsed, isAnonymous: true } : null;
+              }),
+            ),
+          ),
+          Effect.orElseSucceed(() => null),
+        );
+
+        if (anon) {
+          yield* persistSession(anon);
+        }
+        return { configured: true, session: anon, stale: false };
+      }),
+    );
   });
 
   const getSession: SupabaseAuthServiceShape["getSession"] = ensureValidSession(false).pipe(
@@ -542,7 +678,7 @@ const make = Effect.gen(function* () {
           message: cause instanceof Error ? cause.message : String(cause),
         }),
     });
-    yield* persistSession(session);
+    yield* sessionMutex.withPermits(1)(persistSession(session));
     return toSessionResult(true, session);
   });
 
@@ -571,7 +707,7 @@ const make = Effect.gen(function* () {
       });
       const session = parseAuthPayloadToSession(payload, nowMs);
       if (session) {
-        yield* persistSession(session);
+        yield* sessionMutex.withPermits(1)(persistSession(session));
         return {
           status: "signed_in",
           session: toSessionResult(true, session),
@@ -599,7 +735,6 @@ const make = Effect.gen(function* () {
     }
 
     const { verifier, challenge } = generatePkcePair();
-    const oauthStartedAtMs = yield* Clock.currentTimeMillis;
     const services = yield* Effect.context<never>();
     const runPromise = Effect.runPromiseWith(services);
     let closeServer: (() => void) | null = null;
@@ -636,7 +771,8 @@ const make = Effect.gen(function* () {
                 "/auth/v1/token?grant_type=pkce",
                 { auth_code: code, code_verifier: verifier },
               );
-              const session = parseAuthPayloadToSession(payload, oauthStartedAtMs);
+              const exchangedAtMs = await runPromise(Clock.currentTimeMillis);
+              const session = parseAuthPayloadToSession(payload, exchangedAtMs);
               if (!session) {
                 res.writeHead(500, { "content-type": "text/html; charset=utf-8" });
                 res.end(renderOAuthCallbackHtml(false, "Supabase did not return a valid session."));
@@ -644,7 +780,7 @@ const make = Effect.gen(function* () {
                 return;
               }
 
-              await runPromise(persistSession(session));
+              await runPromise(sessionMutex.withPermits(1)(persistSession(session)));
               res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
               res.end(
                 renderOAuthCallbackHtml(
@@ -712,31 +848,39 @@ const make = Effect.gen(function* () {
     } satisfies SupabaseAuthOAuthStartResult;
   });
 
-  const signOut: SupabaseAuthServiceShape["signOut"] = Effect.gen(function* () {
-    const { url, anonKey } = getSupabaseConfig();
-    const current = yield* readStoredSession;
-    if (url && anonKey && current?.accessToken) {
-      yield* Effect.tryPromise({
-        try: () =>
-          undiciFetch(`${url}/auth/v1/logout`, {
-            method: "POST",
-            headers: {
-              apikey: anonKey,
-              authorization: `Bearer ${current.accessToken}`,
-            },
-          }),
-        catch: () => undefined,
-      }).pipe(Effect.ignore);
-    }
-    yield* clearStoredSessions;
-  });
+  const signOut: SupabaseAuthServiceShape["signOut"] = sessionMutex.withPermits(1)(
+    Effect.gen(function* () {
+      const { url, anonKey } = getSupabaseConfig();
+      const current = yield* readStoredSession;
+      if (url && anonKey && current?.accessToken) {
+        yield* Effect.tryPromise({
+          try: () =>
+            undiciFetch(`${url}/auth/v1/logout`, {
+              method: "POST",
+              headers: {
+                apikey: anonKey,
+                authorization: `Bearer ${current.accessToken}`,
+              },
+              signal: AbortSignal.timeout(AUTH_REQUEST_TIMEOUT_MS),
+            }),
+          catch: () => undefined,
+        }).pipe(Effect.ignore);
+      }
+      yield* clearStoredSessions;
+    }),
+  );
 
   const saveOnboarding: SupabaseAuthServiceShape["saveOnboarding"] = Effect.fn(
     "SupabaseAuthService.saveOnboarding",
   )(function* (input) {
-    const { configured, session } = yield* ensureValidSession(false);
+    const { configured, session, stale } = yield* ensureValidSession(false);
     if (!configured || !session) {
       return;
+    }
+    if (stale) {
+      return yield* new SupabaseAuthRpcError({
+        message: "Unable to refresh your session right now. Please try again.",
+      });
     }
     const { url, anonKey } = getSupabaseConfig();
     if (!url || !anonKey) {
@@ -771,13 +915,15 @@ const make = Effect.gen(function* () {
     });
 
     // Update locally cached displayName so Settings -> Account reflects it immediately.
-    yield* persistSession({
-      ...session,
-      user: {
-        ...session.user,
-        displayName: input.username,
-      },
-    });
+    yield* sessionMutex.withPermits(1)(
+      persistSession({
+        ...session,
+        user: {
+          ...session.user,
+          displayName: input.username,
+        },
+      }),
+    );
 
     // 2. Best-effort upsert into `onboarding_responses` table if present in Supabase.
     yield* Effect.tryPromise({
@@ -800,8 +946,8 @@ const make = Effect.gen(function* () {
   });
 
   const getProxyAuth: SupabaseAuthServiceShape["getProxyAuth"] = ensureValidSession(true).pipe(
-    Effect.map(({ configured, session }) => {
-      if (!configured || !session) return null;
+    Effect.map(({ configured, session, stale }) => {
+      if (!configured || !session || stale) return null;
       const { url, anonKey } = getSupabaseConfig();
       return {
         url,

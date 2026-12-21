@@ -1,9 +1,11 @@
 import {
   createContext,
   use,
+  useEffect,
   useId,
   useLayoutEffect,
   useRef,
+  useState,
   type ComponentProps,
   type ReactNode,
 } from "react";
@@ -52,7 +54,7 @@ type RowContent = {
 };
 
 const focusRingClassName =
-  "rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/70";
+  "rounded-md focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring/40";
 
 type LineProps = Omit<ComponentProps<"div">, "className" | "style" | "children">;
 
@@ -148,16 +150,60 @@ export function WorkLogRow({
 }
 
 const LIVE_EDGE_PX = 4;
+export const WORK_LOG_CLOSE_ANIMATION_MS = 210;
+
+/**
+ * Keeps its children mounted briefly while collapsing so the CSS grid-row
+ * close animation finishes cleanly before unmount.
+ */
+export function SmoothDisclosure({ open, children }: { open: boolean; children: ReactNode }) {
+  const [rendered, setRendered] = useState(open);
+  if (open && !rendered) setRendered(true);
+
+  // oxlint-disable-next-line deckcode/no-unreasoned-state-sync -- unmounts children only after the CSS collapse transition completes
+  useEffect(() => {
+    if (open) return undefined;
+    if (!rendered) return undefined;
+    const timer = window.setTimeout(() => {
+      setRendered(false);
+    }, WORK_LOG_CLOSE_ANIMATION_MS);
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [open, rendered]);
+
+  if (!rendered) return null;
+  return (
+    <div
+      className="work-log-unfold"
+      data-state={open ? "open" : "closed"}
+      onTransitionEnd={(event) => {
+        if (
+          !open &&
+          event.target === event.currentTarget &&
+          event.propertyName === "grid-template-rows"
+        ) {
+          setRendered(false);
+        }
+      }}
+    >
+      <div>{children}</div>
+    </div>
+  );
+}
 
 export function WorkLogDetails({
   children,
   kind = "text",
   followLive = false,
+  closing = false,
+  animate = true,
 }: {
   children: ReactNode;
   kind?: "text" | "panel" | "media";
-
   followLive?: boolean;
+  closing?: boolean;
+  animate?: boolean;
 }) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const atLiveEdgeRef = useRef(true);
@@ -168,7 +214,7 @@ export function WorkLogDetails({
       scroller.scrollTop = scroller.scrollHeight;
     }
   });
-  return (
+  const body = (
     <div
       ref={scrollerRef}
       onScroll={(event) => {
@@ -187,6 +233,12 @@ export function WorkLogDetails({
       onPointerDown={(event) => event.stopPropagation()}
     >
       {children}
+    </div>
+  );
+  if (!animate) return body;
+  return (
+    <div className="work-log-unfold" data-state={closing ? "closed" : "open"}>
+      <div>{body}</div>
     </div>
   );
 }

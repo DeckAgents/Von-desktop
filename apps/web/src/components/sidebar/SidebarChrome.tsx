@@ -1,6 +1,6 @@
 import type { EnvironmentId } from "@deckcode/contracts";
 import { useAtomValue } from "@effect/atom-react";
-import { ArrowLeftIcon, ChartNoAxesColumnIcon, SettingsIcon } from "lucide-react";
+import { ArrowLeftIcon, RefreshCwIcon, SettingsIcon } from "lucide-react";
 import { T, useGT, useMessages } from "gt-react";
 import { memo, useRef } from "react";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
@@ -30,14 +30,15 @@ import {
   SidebarTrigger,
   useSidebar,
 } from "../ui/sidebar";
-import { readPullRequestListPreferences } from "../pullRequest/pullRequestListPreferences";
-import { readIssueListPreferences } from "../issue/issueListPreferences";
-import { IssueGlyph } from "../issue/issuePresentation";
+import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { isSidebarUtilityPage, useNavigateToMainApp } from "./mainAppLocation";
 import { SidebarThreadUndoNotice } from "./SidebarThreadUndoNotice";
 import { SidebarProviderUpdatePill } from "./SidebarProviderUpdatePill";
-import { SidebarUpdateArchitectureWarning, SidebarUpdatePill } from "./SidebarUpdatePill";
-import { PullRequestGlyph } from "~/components/pullRequest/pullRequestIcons";
+import {
+  SidebarUpdateArchitectureWarning,
+  SidebarUpdatePill,
+  useSidebarUpdateMenuAction,
+} from "./SidebarUpdatePill";
 import { observeResize } from "~/lib/observeResize";
 
 export const SidebarChromeHeader = memo(function SidebarChromeHeader({
@@ -216,25 +217,10 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu({
       setOpenMobile(false);
     }
   };
-  const handlePullRequestsClick = () => {
-    closeMobileSidebar();
-    void navigate({
-      to: "/pull-requests",
-      search: readPullRequestListPreferences(),
-    });
-  };
-  const handleIssuesClick = () => {
-    closeMobileSidebar();
-    void navigate({ to: "/issues", search: readIssueListPreferences() });
-  };
+  const updateAction = useSidebarUpdateMenuAction();
   const handleSettingsClick = () => {
     closeMobileSidebar();
     void navigate({ to: "/settings" });
-  };
-
-  const handleUsageClick = () => {
-    closeMobileSidebar();
-    void navigate({ to: "/usage" });
   };
 
   const handleBackClick = () => {
@@ -276,7 +262,7 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu({
               render={
                 <button
                   type="button"
-                  aria-label={gt("Settings")}
+                  aria-label={gt("Account menu")}
                   className="flex h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-md px-1.5 text-left transition-colors hover:bg-sidebar-row-hover focus:outline-none focus-visible:bg-sidebar-row-hover"
                 >
                   <div className="flex min-w-0 flex-1 items-center gap-2.5">
@@ -313,30 +299,42 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu({
                   <MenuSeparator />
                 </>
               ) : null}
-              <MenuItem onClick={handleIssuesClick}>
-                <IssueGlyph.issue />
-                <MenuItemLabel>
-                  {gt("Issues", { $context: "sidebar link to the list of issues" })}
-                </MenuItemLabel>
-              </MenuItem>
-              <MenuItem onClick={handlePullRequestsClick}>
-                <PullRequestGlyph.pullRequest />
-                <MenuItemLabel>{gt("Pull requests")}</MenuItemLabel>
+              <MenuItem
+                disabled={updateAction.disabled}
+                onClick={() => {
+                  closeMobileSidebar();
+                  updateAction.onSelect();
+                }}
+              >
+                <RefreshCwIcon className={cn(updateAction.isChecking && "animate-spin")} />
+                <MenuItemLabel>{updateAction.label}</MenuItemLabel>
               </MenuItem>
               <MenuItem onClick={handleSettingsClick}>
                 <SettingsIcon />
                 <MenuItemLabel>{gt("Settings")}</MenuItemLabel>
               </MenuItem>
-              <MenuItem onClick={handleUsageClick}>
-                <ChartNoAxesColumnIcon />
-                <MenuItemLabel>{gt("Usage limits")}</MenuItemLabel>
-              </MenuItem>
             </MenuPopup>
           </Menu>
         </SidebarMenuItem>
         <SidebarThreadUndoNotice />
-        <SidebarUpdatePill />
+        <SidebarMenuItem className="ml-auto shrink-0">
+          <SharedTooltipTrigger
+            label={gt("Settings")}
+            side="top"
+            render={
+              <button
+                type="button"
+                aria-label={gt("Settings")}
+                onClick={handleSettingsClick}
+                className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-(--sidebar-icon-color) outline-hidden ring-ring transition-colors hover:bg-sidebar-row-hover hover:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-inset"
+              >
+                <SettingsIcon className="size-4" />
+              </button>
+            }
+          />
+        </SidebarMenuItem>
       </SidebarMenu>
+      {updateAction.confirmDialog}
     </div>
   );
 });

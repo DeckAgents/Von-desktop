@@ -595,20 +595,60 @@ const ConversationTimeline = memo(function ConversationTimeline({
       return next;
     });
   };
-  const onToggleWorkGroup = (groupId: string, anchorKey: string) => {
-    preserveDisclosurePosition(
-      anchorKey,
-      expandedWorkGroupIds.has(groupId) ? undefined : { contentKey: `${groupId}:details` },
-    );
-    setExpandedWorkGroupIds((existing) => {
-      const next = new Set(existing);
-      if (next.has(groupId)) {
-        next.delete(groupId);
-      } else {
-        next.add(groupId);
+  const [closingWorkGroupIds, setClosingWorkGroupIds] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  );
+  const closeGroupTimersRef = useRef<Map<string, number>>(new Map());
+  // oxlint-disable-next-line deckcode/no-unreasoned-state-sync -- clears pending group-collapse timers on unmount
+  useEffect(
+    () => () => {
+      for (const timer of closeGroupTimersRef.current.values()) {
+        window.clearTimeout(timer);
       }
-      return next;
-    });
+      closeGroupTimersRef.current.clear();
+    },
+    [],
+  );
+  const onToggleWorkGroup = (groupId: string, anchorKey: string) => {
+    const isCurrentlyOpen = expandedWorkGroupIds.has(groupId);
+    const isCurrentlyClosing = closingWorkGroupIds.has(groupId);
+    const existingTimer = closeGroupTimersRef.current.get(groupId);
+    if (existingTimer !== undefined) {
+      window.clearTimeout(existingTimer);
+      closeGroupTimersRef.current.delete(groupId);
+    }
+    if (isCurrentlyOpen && !isCurrentlyClosing) {
+      preserveDisclosurePosition(anchorKey, undefined);
+      setClosingWorkGroupIds((existing) => new Set(existing).add(groupId));
+      const timer = window.setTimeout(() => {
+        closeGroupTimersRef.current.delete(groupId);
+        setClosingWorkGroupIds((existing) => {
+          if (!existing.has(groupId)) return existing;
+          const next = new Set(existing);
+          next.delete(groupId);
+          return next;
+        });
+        setExpandedWorkGroupIds((existing) => {
+          if (!existing.has(groupId)) return existing;
+          const next = new Set(existing);
+          next.delete(groupId);
+          return next;
+        });
+      }, 210);
+      closeGroupTimersRef.current.set(groupId, timer);
+      return;
+    }
+    if (isCurrentlyClosing) {
+      setClosingWorkGroupIds((existing) => {
+        if (!existing.has(groupId)) return existing;
+        const next = new Set(existing);
+        next.delete(groupId);
+        return next;
+      });
+      return;
+    }
+    preserveDisclosurePosition(anchorKey, { contentKey: `${groupId}:details` });
+    setExpandedWorkGroupIds((existing) => new Set(existing).add(groupId));
   };
   const onToggleAttemptFold = (attemptId: RunAttemptId) => {
     preserveDisclosurePosition(`attempt-fold:${attemptId}`);
@@ -1184,6 +1224,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
     onToggleTurnFold,
     onToggleAttemptFold,
     onToggleWorkGroup,
+    closingWorkGroupIds,
     onToggleWorkEntry: (anchorKey, collapsed, entryId) =>
       preserveDisclosurePosition(anchorKey, collapsed ? undefined : { entryId }),
     onWorkEntryContentReady: (anchorKey, entryId) => {

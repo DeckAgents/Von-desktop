@@ -197,6 +197,184 @@ export async function installLocalUpdate(
   }
 }
 
+export function useSidebarUpdateMenuAction() {
+  const state = useDesktopUpdateState();
+  const gt = useGT();
+  const messages = useMessages();
+  const updatesDenial = managedUpdatesDenial(usePrimaryManagedPolicy(), messages);
+  const [isActionPending, setIsActionPending] = useState(false);
+  const [providerCheck, setProviderCheck] = useState<"button" | "dialog" | null>(null);
+  const [isConfirmingEverything, setIsConfirmingEverything] = useState(false);
+
+  const action = state ? resolveDesktopUpdateButtonAction(state) : "none";
+  const isDownloading = state?.status === "downloading";
+  const localUpdateVersion =
+    state && action !== "none" ? getDesktopUpdateDownloadedVersion(state) : null;
+  const everything = useUpdateEverything(localUpdateVersion);
+  const checkProviderUpdates = useCheckProviderUpdates();
+  const runsEverything = everything.hasUpdates && !isDownloading;
+  const run = useUpdateEverythingRun();
+  const isRunningEverything = run !== null;
+  const isChecking = state?.status === "checking" || providerCheck === "button" || isActionPending;
+  const canCheck = isElectron ? canCheckForUpdate(state) : true;
+  const disabled =
+    isRunningEverything ||
+    isChecking ||
+    (runsEverything ? false : action !== "none" ? isDesktopUpdateButtonDisabled(state) : !canCheck);
+
+  const label = runsEverything
+    ? everything.summary
+    : isDownloading
+      ? state?.downloadPercent != null
+        ? gt("Downloading update ({percent}%)", { percent: Math.round(state.downloadPercent) })
+        : gt("Downloading update…")
+      : isChecking
+        ? gt("Checking for updates…")
+        : action === "install"
+          ? gt("Install update")
+          : action === "download"
+            ? gt("Download update")
+            : gt("Check for updates");
+
+  const runEverything = async () => {
+    const bridge = window.desktopBridge;
+    setIsConfirmingEverything(false);
+    setIsActionPending(true);
+    const result = await settlePromise(() =>
+      everything.run({
+        ...(bridge && action === "download"
+          ? {
+              downloadLocal: (reportError) =>
+                downloadLocalUpdate(bridge, { notifyDownloaded: false, reportError }),
+            }
+          : {}),
+        ...(bridge && action !== "none"
+          ? { installLocal: (reportError) => installLocalUpdate(bridge, reportError) }
+          : {}),
+      }),
+    );
+    if (result._tag === "Failure") {
+      const error = squashAtomCommandFailure(result);
+      toastManager.add(
+        stackedThreadToast({
+          type: "error",
+          title: gt("Could not update everything"),
+          description: thrownErrorMessage(error, m) ?? gt("An unexpected error occurred."),
+        }),
+      );
+    }
+    setIsActionPending(false);
+  };
+
+  const trigger = async () => {
+    if (disabled) return;
+
+    if (runsEverything) {
+      setIsConfirmingEverything(true);
+      setProviderCheck("dialog");
+      void checkProviderUpdates({ quiet: true }).finally(() => setProviderCheck(null));
+      return;
+    }
+
+    const bridge = window.desktopBridge;
+    if (!isElectron || !bridge || !state) {
+      setProviderCheck("button");
+      try {
+        await checkProviderUpdates();
+      } finally {
+        setProviderCheck(null);
+      }
+      return;
+    }
+
+    setIsActionPending(true);
+    if (action === "download") {
+      void downloadLocalUpdate(bridge, { notifyDownloaded: true }).finally(() =>
+        setIsActionPending(false),
+      );
+      return;
+    }
+
+    if (action === "install") {
+      let confirmed = false;
+      try {
+        confirmed = await ensureLocalApi().dialogs.confirm(
+          getDesktopUpdateInstallConfirmationMessage(state),
+          { initialFocus: "confirm" },
+        );
+      } catch (error) {
+        setIsActionPending(false);
+        toastManager.add(
+          stackedThreadToast({
+            type: "error",
+            title: gt("Could not confirm update"),
+            description: thrownErrorMessage(error, m) ?? gt("Update confirmation failed."),
+          }),
+        );
+        return;
+      }
+      if (!confirmed) {
+        setIsActionPending(false);
+        return;
+      }
+      void installLocalUpdate(bridge).finally(() => setIsActionPending(false));
+      return;
+    }
+
+    const appCheck = bridge
+      .checkForUpdate()
+      .then((result) => {
+        if (result.checked) return;
+        toastManager.add(
+          stackedThreadToast({
+            type: "error",
+            title: gt("Could not check for updates"),
+            description:
+              updatesDenial ??
+              result.state.message ??
+              gt("Automatic updates are not available in this build."),
+          }),
+        );
+      })
+      .catch((error) => {
+        toastManager.add(
+          stackedThreadToast({
+            type: "error",
+            title: gt("Could not check for updates"),
+            description: thrownErrorMessage(error, m) ?? gt("Update check failed."),
+          }),
+        );
+      });
+    setProviderCheck("button");
+    const providersChecked = checkProviderUpdates().finally(() => setProviderCheck(null));
+    void Promise.allSettled([appCheck, providersChecked]).then(() => setIsActionPending(false));
+  };
+
+  const confirmDialog = (
+    <UpdateEverythingDialog
+      open={isConfirmingEverything}
+      onOpenChange={setIsConfirmingEverything}
+      version={everything.version}
+      providerCount={everything.providerCount}
+      rows={everything.rows}
+      restarts={everything.restarts}
+      checking={providerCheck === "dialog"}
+      onConfirm={() => void runEverything()}
+    />
+  );
+
+  return {
+    label,
+    disabled,
+    isChecking,
+    hasUpdateAvailable: runsEverything || action !== "none",
+    onSelect: () => {
+      void trigger();
+    },
+    confirmDialog,
+  };
+}
+
 export function SidebarUpdatePill() {
   return <SidebarUpdateControl />;
 }

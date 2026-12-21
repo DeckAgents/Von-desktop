@@ -1,5 +1,5 @@
 import { TimelinePendingApprovalRow } from "./TimelinePendingApprovalRow";
-import { WorkLogDetails, WorkLogRow } from "./WorkLog";
+import { SmoothDisclosure, WorkLogDetails, WorkLogRow } from "./WorkLog";
 import {
   getQuestionAnswerPreview,
   getQuestionAnswerText,
@@ -92,6 +92,8 @@ import {
   sliceThoughtPreviewSource,
   thoughtPreviewMarkdown,
 } from "./TimelineWorkEntryRow.logic";
+import { stripSlashPrefixedWindowsDrive } from "@deckcode/shared/path";
+import { splitReadEntryPath } from "./workLogPhaseLabel";
 
 const EMPTY_CREATED_DOCUMENTS: ReadonlyArray<CreatedDocumentLineItem> = [];
 
@@ -207,23 +209,26 @@ export function ThreadReadLabel({
   );
 }
 
-const toolCallExpandedBodyClassName =
-  "max-h-64 cursor-text overflow-auto whitespace-pre-wrap break-words font-mono text-secondary-label text-(length:--font-size-code,var(--text-2xs)) leading-relaxed select-text";
-
 const stopRowToggle = (e: { stopPropagation: () => void }) => e.stopPropagation();
 
-export function ReasoningTraceContent({ entries }: { entries: ReadonlyArray<TimelineWorkEntry> }) {
+export function ReasoningTraceContent({
+  entries,
+  animate = true,
+}: {
+  entries: ReadonlyArray<TimelineWorkEntry>;
+  animate?: boolean;
+}) {
   const ctx = use(TimelineRowCtx);
   const { isWorking, latestRunId } = use(TimelineRowActivityCtx);
   const isStreaming = (entry: TimelineWorkEntry) =>
     isWorking && entry.runId === latestRunId && entry.toolLifecycleStatus === "inProgress";
   return (
-    <WorkLogDetails followLive={entries.some(isStreaming)}>
-      <div className="flex flex-col gap-3 border-s border-border/80 ps-3 italic text-muted-foreground">
+    <WorkLogDetails followLive={entries.some(isStreaming)} animate={animate}>
+      <div className="flex flex-col gap-3 border-s border-border/80 ps-3 text-foreground/90">
         {entries.map((entry) => (
           <ChatMarkdown
             key={entry.id}
-            className="text-muted-foreground italic"
+            className="text-foreground/90"
             text={entry.detail ?? ""}
             cwd={ctx.markdownCwd}
             threadRef={ctx.threadRef ?? undefined}
@@ -537,18 +542,21 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
       workEntry.changedFiles?.length ||
       viewedImage,
     );
-  const expandedBody =
-    expanded && !isReasoning
-      ? plainOutput !== undefined
-        ? plainOutput
-        : buildToolCallExpandedBody(
-            workEntry,
-            workspaceRoot,
-            previewText,
-            viewedImage ? viewedImagePath : null,
-            m,
-          )
-      : null;
+  const expandedBody = !isReasoning
+    ? plainOutput !== undefined
+      ? plainOutput
+      : buildToolCallExpandedBody(
+          workEntry,
+          workspaceRoot,
+          previewText,
+          viewedImage ? viewedImagePath : null,
+          m,
+        )
+    : null;
+  const firstReadFilePath =
+    toolGroupAction(workEntry) === "read" && plainOutput
+      ? plainOutput.split("\n")[0]?.trim() || undefined
+      : undefined;
   const plainOutputFetches =
     plainOutput !== undefined &&
     workEntry.projectedItem !== undefined &&
@@ -591,10 +599,17 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
     ? "font-medium text-warning"
     : showDestructiveRowStyle
       ? "font-medium text-destructive"
-      : workLogEntryIsToolLike(workEntry)
-        ? "text-secondary-label"
-        : "text-foreground/80";
+      : isReasoning
+        ? "text-foreground/90"
+        : workLogEntryIsToolLike(workEntry)
+          ? "text-foreground/85"
+          : "text-foreground/90";
   const threadLabel = isReasoning ? null : threadReadLabel(previewText, workEntry, threadTarget, m);
+  const readParts =
+    !isReasoning && !questionHeading && !threadLabel && displayLabel === undefined
+      ? splitReadEntryPath(workEntry, workspaceRoot)
+      : null;
+  const expandReasoningInline = isReasoning && groupView !== null;
   const accessiblePreview = [threadLabel?.text ?? previewText, answerPreview]
     .filter(Boolean)
     .join(": ");
@@ -623,8 +638,9 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
       data-work-entry-id={workEntry.id}
       data-v2-item-type={workEntry.projectedItem?.item.type}
       data-v2-item-visibility={workEntry.projectedItem?.visibility}
-      onClick={canExpandProjectedItem ? toggleExpanded : undefined}
-      toggle={rowToggleProps}
+      onClick={canExpandProjectedItem && !expandReasoningInline ? toggleExpanded : undefined}
+      toggle={expandReasoningInline ? undefined : rowToggleProps}
+      wrapLabel={expandReasoningInline}
       icon={
         <span
           className={iconWrapperClass}
@@ -641,53 +657,80 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
       }
       label={
         <div className="min-w-0 flex-1 overflow-hidden">
-          <p className="flex min-w-0 w-full items-baseline gap-1.5 text-sm leading-relaxed">
-            <span
-              ref={labelRef}
-              className={cn(
-                answerPreview || mcpSignIn ? "min-w-0" : "min-w-0 flex-1",
-                "truncate",
-                headingClass,
-              )}
-            >
-              {isReasoning && !expanded ? (
-                <ChatMarkdown
-                  inline
-                  text={sliceThoughtPreviewSource(workEntry.detail ?? previewText)}
-                  cwd={ctx.markdownCwd}
-                  parseRawHtml={false}
-                  extensions={
-                    workEntry.toolLifecycleStatus === "inProgress"
-                      ? thoughtPreviewMarkdown(gt("Thinking"))
-                      : thoughtPreviewMarkdown(gt("Thought"))
-                  }
-                />
-              ) : threadLabel ? (
-                <ThreadReadLabel
-                  label={threadLabel}
-                  environmentId={ctx.activeThreadEnvironmentId}
-                  linked
-                />
-              ) : (
-                previewText
-              )}
-            </span>
-            {answerPreview ? (
+          {expandReasoningInline ? (
+            <div className="py-1 text-sm leading-relaxed text-foreground/90 select-text">
+              <ChatMarkdown
+                text={workEntry.detail ?? previewText}
+                cwd={ctx.markdownCwd}
+                threadRef={ctx.threadRef ?? undefined}
+                skills={ctx.skills}
+                className="text-foreground/90"
+                lineBreaks
+              />
+            </div>
+          ) : (
+            <p className="flex min-w-0 w-full items-baseline gap-1.5 text-sm leading-relaxed">
               <span
+                ref={labelRef}
                 className={cn(
-                  "min-w-0 truncate",
-                  !expanded &&
-                    workEntry.questionAnswer &&
-                    hasQuestionAnswer(workEntry.questionAnswer)
-                    ? "text-foreground"
-                    : "text-muted-foreground",
+                  answerPreview || mcpSignIn ? "min-w-0" : "min-w-0 flex-1",
+                  "truncate",
+                  headingClass,
                 )}
               >
-                {answerPreview}
+                {isReasoning && !expanded ? (
+                  <ChatMarkdown
+                    inline
+                    text={sliceThoughtPreviewSource(workEntry.detail ?? previewText)}
+                    cwd={ctx.markdownCwd}
+                    parseRawHtml={false}
+                    extensions={
+                      workEntry.toolLifecycleStatus === "inProgress"
+                        ? thoughtPreviewMarkdown(gt("Thinking"))
+                        : thoughtPreviewMarkdown(gt("Thought"))
+                    }
+                  />
+                ) : threadLabel ? (
+                  <ThreadReadLabel
+                    label={threadLabel}
+                    environmentId={ctx.activeThreadEnvironmentId}
+                    linked
+                  />
+                ) : readParts ? (
+                  <span className="block truncate">
+                    <T>Read</T>{" "}
+                    {readParts.directory ? (
+                      <span className="text-muted-foreground/80">{readParts.directory}/</span>
+                    ) : null}
+                    <span>{readParts.fileName}</span>
+                    {readParts.extraCount > 0 ? (
+                      <span className="text-muted-foreground/80 tabular-nums">
+                        {" "}
+                        +{readParts.extraCount}
+                      </span>
+                    ) : null}
+                  </span>
+                ) : (
+                  previewText
+                )}
               </span>
-            ) : null}
-            {mcpSignIn}
-          </p>
+              {answerPreview ? (
+                <span
+                  className={cn(
+                    "min-w-0 truncate",
+                    !expanded &&
+                      workEntry.questionAnswer &&
+                      hasQuestionAnswer(workEntry.questionAnswer)
+                      ? "text-foreground"
+                      : "text-muted-foreground",
+                  )}
+                >
+                  {answerPreview}
+                </span>
+              ) : null}
+              {mcpSignIn}
+            </p>
+          )}
         </div>
       }
       trailing={
@@ -750,11 +793,11 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
           !toolIconAcceptsTint(entryToolIcon) ? (
             <XIcon aria-hidden className={cn("size-3 shrink-0", failedToolIconClassName)} />
           ) : null}
-          {canExpandProjectedItem ? (
+          {canExpandProjectedItem && !expandReasoningInline ? (
             <span className="flex size-4 shrink-0 items-center justify-center" aria-hidden>
               <ChevronRightIcon
                 className={cn(
-                  "size-3 shrink-0 text-icon-muted opacity-70 transition-transform duration-200",
+                  "work-log-chevron size-3 shrink-0 text-icon-muted opacity-70 transition-transform duration-250",
                   expanded && "rotate-90",
                 )}
               />
@@ -763,60 +806,87 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
         </>
       }
     >
-      {expanded && viewedImage && threadRef ? (
-        <WorkLogDetails kind="media">
-          <ChatMarkdownAssetImage
-            environmentId={threadRef.environmentId}
-            resource={viewedImage.resource}
-            alt={viewedImage.alt}
-            srcFragment={viewedImage.srcFragment}
-            workspaceRoot={workspaceRoot}
-            maxHeightRem={16}
-            onImageExpand={expandImage}
-          />
-        </WorkLogDetails>
-      ) : null}
-      {expanded && workEntry.questionAnswer ? (
-        <QuestionAnswerHistory answer={workEntry.questionAnswer} />
-      ) : null}
-      {expanded && isReasoning ? <ReasoningTraceContent entries={[workEntry]} /> : null}
-      {expanded &&
-      !isReasoning &&
-      !workEntry.questionAnswer &&
-      canExpandProjectedItem &&
-      (expandedBody ||
-        plainOutputFetches ||
-        (workEntry.projectedItem && plainOutput === undefined)) ? (
-        <WorkLogDetails kind="panel">
-          {workEntry.projectedItem && plainOutput === undefined ? (
-            <V2ItemInspector
-              onInitialOutputReady={onInitialOutputReady}
-              projectedItem={workEntry.projectedItem}
-              environmentId={ctx.activeThreadEnvironmentId}
-              cwd={ctx.markdownCwd}
+      <SmoothDisclosure open={expanded && Boolean(viewedImage && threadRef)}>
+        {viewedImage && threadRef ? (
+          <WorkLogDetails kind="media" animate={false}>
+            <ChatMarkdownAssetImage
+              environmentId={threadRef.environmentId}
+              resource={viewedImage.resource}
+              alt={viewedImage.alt}
+              srcFragment={viewedImage.srcFragment}
               workspaceRoot={workspaceRoot}
-              onOpenToolDiff={ctx.onOpenToolDiff}
+              maxHeightRem={16}
               onImageExpand={expandImage}
-              source={ctx.turnItemSource}
             />
-          ) : (
-            <>
-              {expandedBody ? (
-                <pre className={toolCallExpandedBodyClassName}>{expandedBody}</pre>
-              ) : null}
-              {plainOutputFetches && workEntry.projectedItem ? (
-                <FetchedToolOutput
-                  onInitialOutputReady={onInitialOutputReady}
-                  projectedItem={workEntry.projectedItem}
-                  environmentId={ctx.activeThreadEnvironmentId}
-                  onImageExpand={expandImage}
-                  source={ctx.turnItemSource}
-                />
-              ) : null}
-            </>
-          )}
-        </WorkLogDetails>
-      ) : null}
+          </WorkLogDetails>
+        ) : null}
+      </SmoothDisclosure>
+      <SmoothDisclosure open={expanded && Boolean(workEntry.questionAnswer)}>
+        {workEntry.questionAnswer ? (
+          <QuestionAnswerHistory answer={workEntry.questionAnswer} animate={false} />
+        ) : null}
+      </SmoothDisclosure>
+      <SmoothDisclosure open={expanded && isReasoning && !expandReasoningInline}>
+        {isReasoning && !expandReasoningInline ? (
+          <ReasoningTraceContent entries={[workEntry]} animate={false} />
+        ) : null}
+      </SmoothDisclosure>
+      <SmoothDisclosure
+        open={
+          expanded &&
+          !isReasoning &&
+          !workEntry.questionAnswer &&
+          canExpandProjectedItem &&
+          Boolean(
+            expandedBody ||
+            plainOutputFetches ||
+            (workEntry.projectedItem && plainOutput === undefined),
+          )
+        }
+      >
+        {!isReasoning &&
+        !workEntry.questionAnswer &&
+        canExpandProjectedItem &&
+        (expandedBody ||
+          plainOutputFetches ||
+          (workEntry.projectedItem && plainOutput === undefined)) ? (
+          <WorkLogDetails kind="panel" animate={false}>
+            {workEntry.projectedItem && plainOutput === undefined ? (
+              <V2ItemInspector
+                onInitialOutputReady={onInitialOutputReady}
+                projectedItem={workEntry.projectedItem}
+                environmentId={ctx.activeThreadEnvironmentId}
+                cwd={ctx.markdownCwd}
+                workspaceRoot={workspaceRoot}
+                onOpenToolDiff={ctx.onOpenToolDiff}
+                onImageExpand={expandImage}
+                source={ctx.turnItemSource}
+              />
+            ) : (
+              <>
+                {expandedBody ? (
+                  <pre className="truncate font-mono text-muted-foreground/70 text-(length:--font-size-code,var(--text-2xs))">
+                    {expandedBody
+                      .split("\n")
+                      .map((line) => stripSlashPrefixedWindowsDrive(line))
+                      .join("\n")}
+                  </pre>
+                ) : null}
+                {plainOutputFetches && workEntry.projectedItem ? (
+                  <FetchedToolOutput
+                    onInitialOutputReady={onInitialOutputReady}
+                    projectedItem={workEntry.projectedItem}
+                    environmentId={ctx.activeThreadEnvironmentId}
+                    filePath={firstReadFilePath}
+                    onImageExpand={expandImage}
+                    source={ctx.turnItemSource}
+                  />
+                ) : null}
+              </>
+            )}
+          </WorkLogDetails>
+        ) : null}
+      </SmoothDisclosure>
       {connectorAuthPayload ? (
         <ConnectorAuthAction
           environmentId={ctx.activeThreadEnvironmentId}
@@ -829,8 +899,10 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
 
 function QuestionAnswerHistory({
   answer,
+  animate = true,
 }: {
   answer: import("@deckcode/contracts").UserInputAttachmentAnswerPayload;
+  animate?: boolean;
 }) {
   const { activeThreadEnvironmentId } = use(TimelineRowCtx);
   const attachments = Object.values(answer.attachmentsByQuestionId).flat();
@@ -839,7 +911,7 @@ function QuestionAnswerHistory({
     attachmentId: attachment.id,
   }));
   const urls = useAssetUrls(activeThreadEnvironmentId, resources);
-  return (
+  const body = (
     <div className="ms-7 mt-2 space-y-2" onClick={stopRowToggle}>
       {[
         ...new Set([
@@ -885,6 +957,12 @@ function QuestionAnswerHistory({
           </div>
         </div>
       ))}
+    </div>
+  );
+  if (!animate) return body;
+  return (
+    <div className="work-log-unfold">
+      <div>{body}</div>
     </div>
   );
 }

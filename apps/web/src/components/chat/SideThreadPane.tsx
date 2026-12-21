@@ -88,9 +88,10 @@ export default function SideThreadPane(props: {
   });
   const projection = useQuietThreadProjection(threadRef)?.projection;
   const thread = shell ?? projection?.thread ?? null;
-  // A tab opens for side chats and subagents only, so an unloaded one is still one of them.
-  const kind = sideThreadKindOf(thread) ?? "subagent";
+  // A tab opens for side chats, subagents, or any thread dragged beside the current chat.
+  const kind = sideThreadKindOf(thread);
   const isSideChat = kind === "side-chat";
+  const isSubagent = kind === "subagent" || kind === "provider-subagent";
   const canOperate = useEnvironmentScope(parentRef.environmentId, AuthOrchestrationOperateScope);
   const deleteThread = useAtomCommand(threadEnvironment.delete, { reportFailure: false });
   const confirmThreadDelete = useClientSettings((settings) => settings.confirmThreadDelete);
@@ -146,10 +147,12 @@ export default function SideThreadPane(props: {
     thread === null
       ? isSideChat
         ? gt("Side chat")
-        : gt("Subagent")
-      : isSideChat
-        ? thread.title
-        : formatSubagentDisplayTitle(thread.title);
+        : isSubagent
+          ? gt("Subagent")
+          : gt("Chat")
+      : isSubagent
+        ? formatSubagentDisplayTitle(thread.title)
+        : thread.title;
 
   return (
     <div

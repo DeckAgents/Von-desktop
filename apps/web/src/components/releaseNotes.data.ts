@@ -72,6 +72,49 @@ export function resolveReleaseChangelogUrl(version: string): string {
 
 function getCuratedReleases(): Record<string, Omit<ReleaseNotesEntry, "changelogUrl">> {
   return {
+    "0.2.37": {
+      version: "0.2.37",
+      dateLabel: m(msg("December 2026")),
+      summary: m(
+        msg(
+          "AI-generated activity summaries, syntax-colored code and inline diffs, smooth unfold and collapse animations, paragraph streaming, cleaner release notes, side-thread drag-and-drop, and stronger auth session reliability.",
+        ),
+      ),
+      items: [
+        {
+          title: m(msg("AI activity summaries & smoother logs")),
+          description: m(
+            msg(
+              "Live and completed tool groups now show AI-generated task labels, unfold and collapse smoothly, and display upright reasoning text in a clean left rail.",
+            ),
+          ),
+        },
+        {
+          title: m(msg("Syntax-colored code & inline diffs")),
+          description: m(
+            msg(
+              "Expanded file reads highlight code with line numbers (including CSS and JS slices in HTML files), edited files show inline unified diffs, and shell commands are humanized.",
+            ),
+          ),
+        },
+        {
+          title: m(msg("Paragraph streaming & cleaner What's new")),
+          description: m(
+            msg(
+              "AI answers stream smoothly by block again, and the release updates dialog now shows clean artwork on the left with a focused summary, Changelog, and OK buttons.",
+            ),
+          ),
+        },
+        {
+          title: m(msg("Auth resilience, sidebar & side-chat drop")),
+          description: m(
+            msg(
+              "Improved Supabase session refresh handling on transient network errors, streamlined sidebar update controls, and added drag-to-split side thread panes.",
+            ),
+          ),
+        },
+      ],
+    },
     "0.2.30": {
       version: "0.2.30",
       dateLabel: m(msg("December 2026")),
