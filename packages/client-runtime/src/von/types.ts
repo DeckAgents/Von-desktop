@@ -554,3 +554,78 @@ export interface VonCursorPage<T> {
     readonly next?: string;
   };
 }
+
+export type VonIntegrationMethod =
+  | {
+      readonly id: string;
+      readonly type: "oauth";
+      readonly label: string;
+    }
+  | {
+      readonly id: string;
+      readonly type: "command";
+      readonly label: string;
+      readonly command: ReadonlyArray<string>;
+    }
+  | {
+      readonly type: "key";
+      readonly label?: string;
+    }
+  | {
+      readonly type: "env";
+      readonly names: ReadonlyArray<string>;
+    }
+  | {
+      readonly type: string;
+      readonly [key: string]: unknown;
+    };
+
+export interface VonIntegrationConnection {
+  readonly type: string;
+  readonly id?: string;
+  readonly label?: string;
+  readonly active?: boolean;
+  readonly [key: string]: unknown;
+}
+
+export interface VonIntegrationInfo {
+  readonly id: string;
+  readonly name: string;
+  readonly metadata?: Record<string, unknown>;
+  readonly methods: ReadonlyArray<VonIntegrationMethod>;
+  readonly connections: ReadonlyArray<VonIntegrationConnection>;
+}
+
+export interface VonIntegrationAttemptTime {
+  readonly created: number;
+  readonly expires: number;
+}
+
+export interface VonIntegrationOAuthAttempt {
+  readonly attemptID: string;
+  readonly url: string;
+  readonly instructions: string;
+  readonly mode: "auto" | "code";
+  readonly paste?: true;
+  readonly notice?: string;
+  readonly time: VonIntegrationAttemptTime;
+}
+
+export type VonIntegrationAttemptStatus =
+  | { readonly status: "pending"; readonly time: VonIntegrationAttemptTime }
+  | { readonly status: "complete"; readonly time: VonIntegrationAttemptTime }
+  | {
+      readonly status: "failed";
+      readonly message: string;
+      readonly time: VonIntegrationAttemptTime;
+    }
+  | { readonly status: "expired"; readonly time: VonIntegrationAttemptTime };
+
+export interface VonCredentialEntry {
+  readonly id: string;
+  readonly integrationID: string;
+  readonly label?: string;
+  readonly active?: boolean;
+  readonly value?: Record<string, unknown>;
+  readonly [key: string]: unknown;
+}

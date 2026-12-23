@@ -284,6 +284,8 @@ const runCommandOutput = Effect.fn("desktop.shellEnvironment.runCommandOutput")(
   readonly timeout: Duration.Duration;
   readonly terminateGrace?: Duration.Duration;
   readonly shell?: boolean;
+  /** Suppress warning logs when an optional fallback executable (e.g. pwsh.exe) is absent. */
+  readonly ignoreNotFound?: boolean;
 }): Effect.fn.Return<
   string,
   DesktopShellEnvironmentCommandTimeoutError,
@@ -330,8 +332,12 @@ const runCommandOutput = Effect.fn("desktop.shellEnvironment.runCommandOutput")(
     ),
     Effect.map(([stdout]) => stdout),
     Effect.catchTags({
-      DesktopShellEnvironmentCommandError: (error) =>
-        logShellEnvironmentCommandError(error).pipe(Effect.as("")),
+      DesktopShellEnvironmentCommandError: (error) => {
+        if (input.ignoreNotFound && isCommandNotFound(error.cause)) {
+          return Effect.succeed("");
+        }
+        return logShellEnvironmentCommandError(error).pipe(Effect.as(""));
+      },
     }),
     Effect.forkDetach,
   );
@@ -351,6 +357,16 @@ const runCommandOutput = Effect.fn("desktop.shellEnvironment.runCommandOutput")(
     timeoutMs: Duration.toMillis(input.timeout),
   });
 });
+
+const isCommandNotFound = (cause: unknown): boolean => {
+  if (typeof cause !== "object" || cause === null) return false;
+  if ("code" in cause && cause.code === "ENOENT") return true;
+  if ("reason" in cause && typeof cause.reason === "object" && cause.reason !== null) {
+    if ("_tag" in cause.reason && cause.reason._tag === "NotFound") return true;
+  }
+  if ("cause" in cause) return isCommandNotFound(cause.cause);
+  return false;
+};
 
 const orEmptyOnTimeout = <R>(
   effect: Effect.Effect<string, DesktopShellEnvironmentCommandTimeoutError, R>,
@@ -418,6 +434,7 @@ const readWindowsEnvironment = Effect.fn("desktop.shellEnvironment.readWindowsEn
         env,
         timeout: budget.timeout,
         terminateGrace: budget.terminateGrace,
+        ignoreNotFound: command !== WINDOWS_SHELL_CANDIDATES[WINDOWS_SHELL_CANDIDATES.length - 1],
       }).pipe(orEmptyOnTimeout);
       const environment = extractEnvironment(output, names);
       if (Object.keys(environment).length > 0) {

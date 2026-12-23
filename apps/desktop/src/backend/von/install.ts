@@ -179,9 +179,31 @@ async function defaultRemoveTempFile(filePath: string): Promise<void> {
   await NodeFS.promises.rm(filePath, { force: true }).catch(() => undefined);
 }
 
+/** Official npm registry metadata fallback when `von.ai/update/api` is unreachable. */
+export const VON_NPM_REGISTRY_LATEST_URL = "https://registry.npmjs.org/@vonai/cli/latest";
+
+async function resolveNpmLatestVersion(
+  fetchImpl: typeof fetch,
+  timeoutMs: number,
+): Promise<string | undefined> {
+  try {
+    const response = await fetchImpl(VON_NPM_REGISTRY_LATEST_URL, {
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (!response.ok) return undefined;
+    const payload = (await response.json()) as { version?: unknown };
+    return typeof payload.version === "string" && payload.version.trim().length > 0
+      ? payload.version.trim()
+      : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /**
  * Look up the latest official release metadata for `channel` from `von.ai`.
- * Falls back cleanly to `@von/cli` if the metadata endpoint is unreachable or incomplete.
+ * Falls back cleanly to the official npm registry (`@vonai/cli/latest`) when
+ * the update API is unreachable or incomplete.
  */
 async function resolveReleaseMetadata(options: {
   readonly channel: string;
@@ -201,25 +223,30 @@ async function resolveReleaseMetadata(options: {
     const response = await options.fetchImpl(url, {
       signal: AbortSignal.timeout(options.metadataTimeoutMs),
     });
-    if (!response.ok) {
-      return { packageName: VON_CLI_PACKAGE_NAME };
+    if (response.ok) {
+      const payload = (await response.json()) as {
+        version?: unknown;
+        metadata?: { package?: unknown };
+      };
+      const packageName =
+        typeof payload.metadata?.package === "string" && payload.metadata.package.length > 0
+          ? payload.metadata.package
+          : VON_CLI_PACKAGE_NAME;
+      const version =
+        typeof payload.version === "string" && payload.version.length > 0
+          ? payload.version
+          : undefined;
+      if (version !== undefined) {
+        return { packageName, version };
+      }
     }
-    const payload = (await response.json()) as {
-      version?: unknown;
-      metadata?: { package?: unknown };
-    };
-    const packageName =
-      typeof payload.metadata?.package === "string" && payload.metadata.package.length > 0
-        ? payload.metadata.package
-        : VON_CLI_PACKAGE_NAME;
-    const version =
-      typeof payload.version === "string" && payload.version.length > 0
-        ? payload.version
-        : undefined;
-    return version !== undefined ? { packageName, version } : { packageName };
   } catch {
-    return { packageName: VON_CLI_PACKAGE_NAME };
+    // Fall through to official npm registry metadata.
   }
+  const npmVersion = await resolveNpmLatestVersion(options.fetchImpl, options.metadataTimeoutMs);
+  return npmVersion !== undefined
+    ? { packageName: VON_CLI_PACKAGE_NAME, version: npmVersion }
+    : { packageName: VON_CLI_PACKAGE_NAME };
 }
 
 function buildPackageTarget(metadata: UpdateReleaseMetadata): string {
@@ -262,8 +289,8 @@ async function performInstallVonCli(options: InstallVonCliOptions): Promise<VonC
     platform,
   });
 
-  // 1. Official installer script (preferred on macOS/Linux; also works on Windows when bash exists).
-  if (hasCommand("bash")) {
+  // 1. Official installer script (POSIX platforms; on Windows use bun/npm directly).
+  if (platform !== "win32" && hasCommand("bash")) {
     let installerPath: string | undefined;
     try {
       const response = await fetchImpl(VON_INSTALL_SCRIPT_URL, {
@@ -324,7 +351,10 @@ async function performInstallVonCli(options: InstallVonCliOptions): Promise<VonC
     },
     {
       method: "npm",
-      command: [platform === "win32" ? "npm.cmd" : "npm", "install", "--global", target],
+      command:
+        platform === "win32"
+          ? ["cmd.exe", "/c", "npm.cmd", "install", "--global", target]
+          : ["npm", "install", "--global", target],
     },
   ];
 

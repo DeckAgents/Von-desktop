@@ -7,6 +7,9 @@ import {
   toVonConnectionRegistration,
   type VonHostCompatibilityState,
   type VonInboxItem,
+  type VonIntegrationAttemptStatus,
+  type VonIntegrationInfo,
+  type VonIntegrationOAuthAttempt,
   type VonPermissionRequest,
   type VonRpcSessionHandle,
 } from "@deckcode/client-runtime/von";
@@ -22,6 +25,7 @@ import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Scope from "effect/Scope";
+import * as Stream from "effect/Stream";
 import { useEffect, useSyncExternalStore } from "react";
 
 import { setVonPlatformRegistration } from "~/connection/platform";
@@ -153,6 +157,23 @@ async function ensureAndConnect(): Promise<void> {
     session,
     providerStatuses,
   });
+
+  // Keep provider/model statuses live as Von CLI emits provider.updated / model.updated.
+  void Effect.runPromise(
+    session.subscribeServerConfig().pipe(
+      Stream.runForEach((event) =>
+        Effect.sync(() => {
+          if (generation !== connectGeneration || activeScope !== scope) return;
+          if (event.type !== "snapshot") return;
+          setRuntimeState({
+            ...runtimeState,
+            providerStatuses: event.config.providers,
+          });
+        }),
+      ),
+      Scope.provide(scope),
+    ),
+  ).catch(() => undefined);
 }
 
 function subscribe(listener: () => void): () => void {
@@ -211,6 +232,7 @@ export function getVonChatRuntimeSnapshot(): VonChatRuntimeState {
  */
 export async function launchThreadOnVon(
   input: OrchestrationV2ThreadLaunchInput,
+  options?: { readonly projectDirectory?: string | null },
 ): Promise<OrchestrationV2ThreadLaunchResult> {
   const session = runtimeState.session;
   if (session === null) {
@@ -222,8 +244,19 @@ export async function launchThreadOnVon(
         : "Von CLI service is not connected yet.",
     );
   }
+  const projectDirectory = options?.projectDirectory?.trim();
+  const launchInput: OrchestrationV2ThreadLaunchInput =
+    input.workspaceStrategy.type === "root" && projectDirectory
+      ? {
+          ...input,
+          workspaceStrategy: {
+            type: "existing_worktree",
+            worktreePath: projectDirectory,
+          },
+        }
+      : input;
   // oxlint-disable-next-line deckcode/no-rpc-permission-bypass -- Routes through the dedicated Von CLI RPC session handle.
-  return Effect.runPromise(session.client["orchestration.launchThread"](input));
+  return Effect.runPromise(session.client["orchestration.launchThread"](launchInput));
 }
 
 export async function dispatchVonCommand(command: OrchestrationV2Command): Promise<void> {
@@ -276,6 +309,85 @@ export async function cancelVonInboxItem(sessionID: string, inboxID: string): Pr
     throw new Error("Von CLI service is not connected.");
   }
   await session.http.cancelInboxItem(sessionID, inboxID);
+}
+
+export async function listVonIntegrations(
+  directory?: string,
+): Promise<ReadonlyArray<VonIntegrationInfo>> {
+  const session = runtimeState.session;
+  if (session === null) {
+    throw new Error("Von CLI service is not connected.");
+  }
+  return session.http.listIntegrations(directory);
+}
+
+export async function connectVonIntegrationKey(
+  integrationID: string,
+  input: { readonly key: string; readonly label?: string | undefined },
+  directory?: string,
+): Promise<void> {
+  const session = runtimeState.session;
+  if (session === null) {
+    throw new Error("Von CLI service is not connected.");
+  }
+  await session.http.connectIntegrationKey(integrationID, input, directory);
+}
+
+export async function startVonIntegrationOAuth(
+  integrationID: string,
+  input: { readonly methodID: string; readonly label?: string | undefined },
+  directory?: string,
+): Promise<VonIntegrationOAuthAttempt> {
+  const session = runtimeState.session;
+  if (session === null) {
+    throw new Error("Von CLI service is not connected.");
+  }
+  return session.http.startIntegrationOAuth(integrationID, input, directory);
+}
+
+export async function getVonIntegrationOAuthStatus(
+  integrationID: string,
+  attemptID: string,
+  directory?: string,
+): Promise<VonIntegrationAttemptStatus> {
+  const session = runtimeState.session;
+  if (session === null) {
+    throw new Error("Von CLI service is not connected.");
+  }
+  return session.http.getIntegrationOAuthStatus(integrationID, attemptID, directory);
+}
+
+export async function completeVonIntegrationOAuth(
+  integrationID: string,
+  attemptID: string,
+  code: string,
+  directory?: string,
+): Promise<void> {
+  const session = runtimeState.session;
+  if (session === null) {
+    throw new Error("Von CLI service is not connected.");
+  }
+  await session.http.completeIntegrationOAuth(integrationID, attemptID, code, directory);
+}
+
+export async function cancelVonIntegrationOAuth(
+  integrationID: string,
+  attemptID: string,
+  directory?: string,
+): Promise<void> {
+  const session = runtimeState.session;
+  if (session === null) {
+    throw new Error("Von CLI service is not connected.");
+  }
+  await session.http.cancelIntegrationOAuth(integrationID, attemptID, directory);
+}
+
+export async function disconnectVonCredential(credentialID: string): Promise<void> {
+  const session = runtimeState.session;
+  if (session === null) {
+    throw new Error("Von CLI service is not connected.");
+  }
+  await session.http.deleteCredential(credentialID);
 }
 
 export function shouldRouteEnvironmentToVon(

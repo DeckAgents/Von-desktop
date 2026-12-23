@@ -32,6 +32,13 @@ const SHARED_CHANNELS = new Set(["latest", "dev", "beta", "next"]);
 export const DEFAULT_VON_CHANNEL = "dev";
 
 /**
+ * Custom Electron renderer origins that must be allowed by `von serve --service`
+ * via `--cors` so cross-origin `fetch()`, SSE, and WebSocket requests from the
+ * desktop app are not blocked with `TypeError: Failed to fetch`.
+ */
+export const DESKTOP_VON_CORS_ORIGINS: readonly string[] = ["deckcode://app", "deckcode-dev://app"];
+
+/**
  * Resolve the registration filename for a channel, matching `ServiceConfig.filename`
  * in `packages/cli/src/services/service-config.ts`.
  */

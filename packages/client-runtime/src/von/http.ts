@@ -4,10 +4,14 @@ import type {
   VonAgentInfo,
   VonCommandInfo,
   VonConfigEntry,
+  VonCredentialEntry,
   VonCursorPage,
   VonFileDiff,
   VonFormInfo,
   VonInboxItem,
+  VonIntegrationAttemptStatus,
+  VonIntegrationInfo,
+  VonIntegrationOAuthAttempt,
   VonJobInfo,
   VonModelInfo,
   VonPermissionRequest,
@@ -257,6 +261,49 @@ export interface VonHttpClient {
     directory?: string,
     signal?: AbortSignal,
   ) => Promise<ReadonlyArray<VonModelInfo>>;
+  readonly listIntegrations: (
+    directory?: string,
+    signal?: AbortSignal,
+  ) => Promise<ReadonlyArray<VonIntegrationInfo>>;
+  readonly getIntegration: (
+    integrationID: string,
+    directory?: string,
+    signal?: AbortSignal,
+  ) => Promise<VonIntegrationInfo>;
+  readonly connectIntegrationKey: (
+    integrationID: string,
+    input: { readonly key: string; readonly label?: string | undefined },
+    directory?: string,
+    signal?: AbortSignal,
+  ) => Promise<void>;
+  readonly startIntegrationOAuth: (
+    integrationID: string,
+    input: { readonly methodID: string; readonly label?: string | undefined },
+    directory?: string,
+    signal?: AbortSignal,
+  ) => Promise<VonIntegrationOAuthAttempt>;
+  readonly getIntegrationOAuthStatus: (
+    integrationID: string,
+    attemptID: string,
+    directory?: string,
+    signal?: AbortSignal,
+  ) => Promise<VonIntegrationAttemptStatus>;
+  readonly completeIntegrationOAuth: (
+    integrationID: string,
+    attemptID: string,
+    code: string,
+    directory?: string,
+    signal?: AbortSignal,
+  ) => Promise<void>;
+  readonly cancelIntegrationOAuth: (
+    integrationID: string,
+    attemptID: string,
+    directory?: string,
+    signal?: AbortSignal,
+  ) => Promise<void>;
+  readonly listCredentials: (signal?: AbortSignal) => Promise<ReadonlyArray<VonCredentialEntry>>;
+  readonly activateCredential: (credentialID: string, signal?: AbortSignal) => Promise<void>;
+  readonly deleteCredential: (credentialID: string, signal?: AbortSignal) => Promise<void>;
   readonly listAgents: (
     directory?: string,
     signal?: AbortSignal,
@@ -924,6 +971,99 @@ export function createVonHttpClient(options: VonHttpClientOptions): VonHttpClien
     createWorktree: async (input, signal) => {
       return requestJson<{ readonly directory: string }>("POST", "/api/worktree", {
         body: input,
+        signal,
+      });
+    },
+    listIntegrations: async (directory, signal) => {
+      const payload = await requestJson<
+        { readonly data?: ReadonlyArray<VonIntegrationInfo> } | ReadonlyArray<VonIntegrationInfo>
+      >("GET", "/api/integration", {
+        query: directory ? { directory } : undefined,
+        signal,
+      });
+      if (Array.isArray(payload)) return payload;
+      return (payload as { readonly data?: ReadonlyArray<VonIntegrationInfo> }).data ?? [];
+    },
+    getIntegration: async (integrationID, directory, signal) => {
+      const payload = await requestJson<
+        { readonly data?: VonIntegrationInfo } & Partial<VonIntegrationInfo>
+      >("GET", `/api/integration/${encodeURIComponent(integrationID)}`, {
+        query: directory ? { directory } : undefined,
+        signal,
+      });
+      return (payload.data ?? payload) as VonIntegrationInfo;
+    },
+    connectIntegrationKey: async (integrationID, input, directory, signal) => {
+      await requestJson<void>(
+        "POST",
+        `/api/integration/${encodeURIComponent(integrationID)}/connect/key`,
+        {
+          query: directory ? { directory } : undefined,
+          body: input,
+          signal,
+        },
+      );
+    },
+    startIntegrationOAuth: async (integrationID, input, directory, signal) => {
+      const payload = await requestJson<
+        { readonly data?: VonIntegrationOAuthAttempt } & Partial<VonIntegrationOAuthAttempt>
+      >("POST", `/api/integration/${encodeURIComponent(integrationID)}/connect/oauth`, {
+        query: directory ? { directory } : undefined,
+        body: input,
+        signal,
+      });
+      return (payload.data ?? payload) as VonIntegrationOAuthAttempt;
+    },
+    getIntegrationOAuthStatus: async (integrationID, attemptID, directory, signal) => {
+      const payload = await requestJson<
+        { readonly data?: VonIntegrationAttemptStatus } & Partial<VonIntegrationAttemptStatus>
+      >(
+        "GET",
+        `/api/integration/${encodeURIComponent(integrationID)}/connect/oauth/${encodeURIComponent(attemptID)}`,
+        {
+          query: directory ? { directory } : undefined,
+          signal,
+        },
+      );
+      return (payload.data ?? payload) as VonIntegrationAttemptStatus;
+    },
+    completeIntegrationOAuth: async (integrationID, attemptID, code, directory, signal) => {
+      await requestJson<void>(
+        "POST",
+        `/api/integration/${encodeURIComponent(integrationID)}/connect/oauth/${encodeURIComponent(attemptID)}/complete`,
+        {
+          query: directory ? { directory } : undefined,
+          body: { code },
+          signal,
+        },
+      );
+    },
+    cancelIntegrationOAuth: async (integrationID, attemptID, directory, signal) => {
+      await requestJson<void>(
+        "DELETE",
+        `/api/integration/${encodeURIComponent(integrationID)}/connect/oauth/${encodeURIComponent(attemptID)}`,
+        {
+          query: directory ? { directory } : undefined,
+          signal,
+        },
+      );
+    },
+    listCredentials: async (signal) => {
+      const payload = await requestJson<
+        { readonly data?: ReadonlyArray<VonCredentialEntry> } | ReadonlyArray<VonCredentialEntry>
+      >("GET", "/api/credential", { signal });
+      if (Array.isArray(payload)) return payload;
+      return (payload as { readonly data?: ReadonlyArray<VonCredentialEntry> }).data ?? [];
+    },
+    activateCredential: async (credentialID, signal) => {
+      await requestJson<void>(
+        "POST",
+        `/api/credential/${encodeURIComponent(credentialID)}/activate`,
+        { signal },
+      );
+    },
+    deleteCredential: async (credentialID, signal) => {
+      await requestJson<void>("DELETE", `/api/credential/${encodeURIComponent(credentialID)}`, {
         signal,
       });
     },

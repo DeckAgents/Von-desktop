@@ -12,7 +12,11 @@ const domTests = ["src/preview/PickPreload.test.ts"];
 
 // Install only bundle externals; the server bundle already carries its dependency tree.
 const isMainProcessExternal = (id: string) =>
-  id === "electron" || id.startsWith("electron/") || isDesktopRuntimeExternalDependency(id);
+  id === "electron" ||
+  id.startsWith("electron/") ||
+  // Optional Linux X11 peer dependency referenced dynamically inside dbus-next.
+  id === "x11" ||
+  isDesktopRuntimeExternalDependency(id);
 const shouldLaunchElectronAfterPack = process.env.DECKCODE_DESKTOP_DEV === "1";
 // tsdown runs onSuccess through a shell. dash forks instead of exec'ing the last command, which
 // would leave an `sh` between `vp pack` and the supervisor and hide `vp pack` dying from it.
@@ -25,6 +29,8 @@ const publicConfigDefine = {
   __DECKCODE_BUILD_CLERK_PUBLISHABLE_KEY__: JSON.stringify(
     repoEnv.DECKCODE_CLERK_PUBLISHABLE_KEY?.trim() ?? "",
   ),
+  // CJS Electron bundles cannot evaluate `import.meta?.env` inside node_modules dependencies.
+  "import.meta": "{}",
 };
 
 const PAGE_WORLD_MODULE = /[\\/]src[\\/]preview[\\/]PageWorld\.ts$/;
@@ -150,6 +156,7 @@ export default defineConfig({
       deps: {
         // Sandboxed preloads cannot resolve imports inside ASAR; bundle Clerk's bridge.
         alwaysBundle: (id) => id === "@clerk/electron" || id.startsWith("@clerk/electron/"),
+        onlyBundle: false,
       },
     },
     {

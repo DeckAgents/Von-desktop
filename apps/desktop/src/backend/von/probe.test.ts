@@ -210,4 +210,47 @@ describe("von/probe probeService()", () => {
     });
     expect(outcome).toEqual({ _tag: "timeout" });
   });
+
+  it("verifies CORS preflight headers when corsOrigins are specified", async () => {
+    const allowed = await probeService(baseInfo, {
+      corsOrigins: ["deckcode://app"],
+      fetchImpl: async (_input, init) => {
+        if (init?.method === "OPTIONS") {
+          return new Response(null, {
+            status: 204,
+            headers: { "access-control-allow-origin": "deckcode://app" },
+          });
+        }
+        return new Response(JSON.stringify({ version: "2.6.1", pid: 4242 }), { status: 200 });
+      },
+    });
+    expect(allowed._tag).toBe("compatible");
+    if (allowed._tag === "compatible") {
+      expect(allowed.service.corsAllowed).toBe(true);
+    }
+
+    const denied = await probeService(baseInfo, {
+      corsOrigins: ["deckcode://app"],
+      fetchImpl: async (_input, init) => {
+        if (init?.method === "OPTIONS") {
+          return new Response(null, { status: 204 });
+        }
+        return new Response(JSON.stringify({ version: "2.6.1", pid: 4242 }), { status: 200 });
+      },
+    });
+    expect(denied._tag).toBe("compatible");
+    if (denied._tag === "compatible") {
+      expect(denied.service.corsAllowed).toBe(false);
+    }
+    expect(
+      decide(
+        denied._tag === "compatible"
+          ? denied.service
+          : makeService({ state: "ready", compatible: true, version: "2.6.1" }),
+      ),
+    ).toEqual({
+      _tag: "replace",
+      pty: "handoff",
+    });
+  });
 });

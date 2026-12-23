@@ -109,6 +109,7 @@ export async function buildVonServerConfig(options: {
   readonly environmentId: EnvironmentId;
   readonly label: string;
   readonly version?: string | undefined;
+  readonly directory?: string | undefined;
   readonly signal?: AbortSignal | undefined;
 }): Promise<{
   readonly info: VonServerInfo;
@@ -116,9 +117,9 @@ export async function buildVonServerConfig(options: {
 }> {
   const [info, _configEntries, providers, models] = await Promise.all([
     options.http.getServerInfo(options.signal),
-    options.http.getConfig(undefined, options.signal).catch(() => []),
-    options.http.listProviders(undefined, options.signal).catch(() => []),
-    options.http.listModels(undefined, options.signal).catch(() => []),
+    options.http.getConfig(options.directory, options.signal).catch(() => []),
+    options.http.listProviders(options.directory, options.signal).catch(() => []),
+    options.http.listModels(options.directory, options.signal).catch(() => []),
   ]);
 
   const environment: ExecutionEnvironmentDescriptor = {
@@ -175,6 +176,7 @@ export interface CreateVonRpcSessionOptions {
   readonly environmentId: EnvironmentId;
   readonly label: string;
   readonly version?: string | undefined;
+  readonly directory?: string | undefined;
   readonly http: VonHttpClient;
   readonly eventBus?: VonEventBus | undefined;
   readonly projectCache?: VonProjectCache | undefined;
@@ -206,6 +208,7 @@ export const createVonRpcSession = Effect.fn("VonRpcSession.create")(function* (
         environmentId: options.environmentId,
         label: options.label,
         version: options.version,
+        directory: options.directory,
         signal,
       }).then((result) => result.config),
     catch: (error) =>
@@ -231,6 +234,7 @@ export const createVonRpcSession = Effect.fn("VonRpcSession.create")(function* (
                 environmentId: options.environmentId,
                 label: options.label,
                 version: options.version,
+                directory: options.directory,
                 signal: controller.signal,
               });
               if (!disposed) {
@@ -297,6 +301,7 @@ export const createVonRpcSession = Effect.fn("VonRpcSession.create")(function* (
         environmentId: options.environmentId,
         label: options.label,
         version: options.version,
+        directory: options.directory,
       }).then((result) => result.config),
     subscribeServerConfig,
     hooks,
@@ -340,12 +345,14 @@ export const createVonRpcSessionFromRegistration = (
   options?: {
     readonly fetchImpl?: typeof fetch | undefined;
     readonly hooks?: VonRpcClientHooks | undefined;
+    readonly directory?: string | undefined;
   },
 ): Effect.Effect<VonRpcSessionHandle, ConnectionAttemptError, Scope.Scope> =>
   createVonRpcSession({
     environmentId: registration.environmentId,
     label: registration.label,
     version: registration.version,
+    directory: options?.directory,
     http: createVonHttpClientFromRegistration(registration, options?.fetchImpl),
     hooks: options?.hooks,
   });
@@ -372,6 +379,7 @@ export const acquireSharedVonRpcSession = (
   options?: {
     readonly fetchImpl?: typeof fetch | undefined;
     readonly hooks?: VonRpcClientHooks | undefined;
+    readonly directory?: string | undefined;
     readonly key?: string | undefined;
   },
 ): Effect.Effect<VonRpcSessionHandle, ConnectionAttemptError, Scope.Scope> => {
@@ -399,6 +407,7 @@ export const acquireSharedVonRpcSession = (
               createVonRpcSessionFromRegistration(registration, {
                 fetchImpl: options?.fetchImpl,
                 hooks: options?.hooks,
+                directory: options?.directory,
               }).pipe(Scope.provide(underlyingScope)),
             );
             if (Exit.isFailure(exit)) {

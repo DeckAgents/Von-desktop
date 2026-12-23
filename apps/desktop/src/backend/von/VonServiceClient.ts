@@ -16,7 +16,7 @@ import {
   type VonDiscoveredService,
 } from "./ensure.ts";
 import { installVonCli, type VonCliInstallResult } from "./install.ts";
-import { resolveRegistrationFile } from "./service-config.ts";
+import { DESKTOP_VON_CORS_ORIGINS, resolveRegistrationFile } from "./service-config.ts";
 
 export class VonServiceClientBinaryNotFoundError extends Schema.TaggedError<VonServiceClientBinaryNotFoundError>()(
   "VonServiceClientBinaryNotFoundError",
@@ -176,11 +176,18 @@ export const make = Effect.gen(function* () {
     Effect.withSpan("desktop.vonServiceClient.ensureBinary"),
   );
 
+  const activeCorsOrigin = environment.isDevelopment ? "deckcode-dev://app" : "deckcode://app";
+  const corsOrigins: readonly string[] = Option.isSome(environment.devServerUrl)
+    ? [...DESKTOP_VON_CORS_ORIGINS, environment.devServerUrl.value.origin]
+    : DESKTOP_VON_CORS_ORIGINS;
+  const requiredCorsOrigins: readonly string[] = [activeCorsOrigin];
+
   const discover = Effect.tryPromise({
     try: () =>
       discoverVonService({
         file: registrationFile,
         channel,
+        requiredCorsOrigins,
       }),
     catch: () => undefined,
   }).pipe(
@@ -195,6 +202,8 @@ export const make = Effect.gen(function* () {
     const cli = yield* ensureBinary;
     const childEnv: Record<string, string | undefined> = {
       ...(env.XDG_STATE_HOME ? { XDG_STATE_HOME: env.XDG_STATE_HOME } : {}),
+      ...(env.XDG_CACHE_HOME ? { XDG_CACHE_HOME: env.XDG_CACHE_HOME } : {}),
+      ...(env.LOCALAPPDATA ? { LOCALAPPDATA: env.LOCALAPPDATA } : {}),
       ...(env.VON_CHANNEL ? { VON_CHANNEL: env.VON_CHANNEL } : {}),
     };
     const discovered = yield* Effect.tryPromise({
@@ -202,7 +211,10 @@ export const make = Effect.gen(function* () {
         ensureVonService({
           file: registrationFile,
           channel,
+          platform: environment.platform,
           command: cli.command,
+          corsOrigins,
+          requiredCorsOrigins,
           ...(cli.bundled && cli.version !== undefined ? { version: cli.version } : {}),
           env: childEnv,
         }),

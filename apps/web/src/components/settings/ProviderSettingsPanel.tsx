@@ -103,6 +103,7 @@ import { ProviderInstanceCard } from "./ProviderInstanceCard";
 import { useSecretSources } from "./SecretSourceInput";
 import { TextGeneratorsSettings } from "./TextGeneratorsSettings";
 import { UsageProviderSettings } from "./UsageProviderSettings";
+import { VonCliIntegrationsSection } from "./VonCliIntegrationsSection";
 import { ProviderSetupSection, readAntigravityAuthMethod } from "./ProviderSetupSection";
 import { ProviderAuthenticationSection } from "./ProviderAuthenticationSection";
 import { CodexSetupSection, CodexManagedRuntimeFields } from "./CodexSetupSection";
@@ -1192,6 +1193,7 @@ export function EnvironmentProviderSettings({
             />
           </SettingsGroup>
         ) : null}
+        <VonCliIntegrationsSection />
         <SettingsGroup
           divided={false}
           className={cn(

@@ -1657,33 +1657,36 @@ export function useComposerSend(input: ComposerSendInput) {
       if (backgroundThreadRef) beginBackgroundDraftSubmissionByRef(backgroundThreadRef);
       const startPromise: Promise<AtomCommandResult<unknown, unknown>> =
         vonEnabled && isLocalDraftThread
-          ? launchThreadOnVon({
-              commandId: CommandId.make(messageIdForSend),
-              threadId: threadIdForSend,
-              projectId: activeProject.id,
-              title,
-              modelSelection: threadCreatePayload.modelSelection,
-              runtimeMode: isChatWorkspaceMode ? "full-access" : runtimeMode,
-              interactionMode: turnInteractionMode,
-              workspaceStrategy: baseBranchForWorktree
-                ? {
-                    type: "worktree",
-                    baseRef: baseBranchForWorktree,
-                  }
-                : threadCreatePayload.worktreePath !== null
+          ? launchThreadOnVon(
+              {
+                commandId: CommandId.make(messageIdForSend),
+                threadId: threadIdForSend,
+                projectId: activeProject.id,
+                title,
+                modelSelection: threadCreatePayload.modelSelection,
+                runtimeMode: isChatWorkspaceMode ? "full-access" : runtimeMode,
+                interactionMode: turnInteractionMode,
+                workspaceStrategy: baseBranchForWorktree
                   ? {
-                      type: "existing_worktree",
-                      worktreePath: threadCreatePayload.worktreePath,
+                      type: "worktree",
+                      baseRef: baseBranchForWorktree,
                     }
-                  : {
-                      type: "root",
-                    },
-              initialMessage: {
-                messageId: messageIdForSend,
-                text: outgoingMessageText,
-                attachments: turnAttachmentsResult.value,
+                  : threadCreatePayload.worktreePath !== null
+                    ? {
+                        type: "existing_worktree",
+                        worktreePath: threadCreatePayload.worktreePath,
+                      }
+                    : {
+                        type: "root",
+                      },
+                initialMessage: {
+                  messageId: messageIdForSend,
+                  text: outgoingMessageText,
+                  attachments: turnAttachmentsResult.value,
+                },
               },
-            }).then(
+              { projectDirectory: activeProject.workspaceRoot },
+            ).then(
               (value) => AsyncResult.success(value),
               (error) => AsyncResult.failure(Cause.fail(error)),
             )

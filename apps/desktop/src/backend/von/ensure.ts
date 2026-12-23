@@ -1,6 +1,9 @@
 // @effect-diagnostics nodeBuiltinImport:off globalTimers:off globalDate:off -- Promise-based service contender manager spawns `von serve --service` and signals registered processes.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeFSP from "node:fs/promises";
+import * as NodeNet from "node:net";
+import * as NodeOS from "node:os";
+import * as NodePath from "node:path";
 import * as Schema from "effect/Schema";
 
 import {
@@ -16,6 +19,7 @@ import {
 } from "./probe.ts";
 import {
   DEFAULT_VON_CHANNEL,
+  defaultServicePort,
   readServiceInfo,
   sameServiceInfo,
   type VonServiceInfo,
@@ -115,6 +119,8 @@ export interface DiscoverVonServiceOptions {
   readonly channel?: string;
   readonly version?: VonVersionRequirement;
   readonly timeoutMs?: number;
+  /** Origins that must pass CORS preflight on `/api/info` before adopting the service. */
+  readonly requiredCorsOrigins?: readonly string[];
   readonly readInfo?: (file: string) => Promise<VonServiceInfo | undefined>;
   readonly probe?: (info: VonServiceInfo, timeoutMs: number) => Promise<VonProbeOutcome>;
 }
@@ -123,10 +129,19 @@ export interface EnsureVonServiceOptions {
   readonly file: string;
   readonly channel?: string;
   readonly version?: VonVersionRequirement;
+  readonly platform?: NodeJS.Platform;
   /** CLI command prefix, e.g. `["von"]`. `["serve", "--service"]` is appended if missing. */
   readonly command: readonly string[];
   /** Extra environment variables passed to `von serve --service` (e.g. channel env). */
   readonly env?: Readonly<Record<string, string | undefined>>;
+  /** CORS origins passed to `von serve --service` via repeated `--cors <origin>` flags. */
+  readonly corsOrigins?: readonly string[];
+  /** Origins checked via CORS preflight before adopting an existing running service. */
+  readonly requiredCorsOrigins?: readonly string[];
+  /** Optional port override resolver used once when the default managed port is already in use. */
+  readonly findFreePort?: () => Promise<number>;
+  /** Optional port availability check used before spawning to avoid colliding with another daemon. */
+  readonly isPortAvailable?: (port: number) => Promise<boolean>;
   readonly timing?: Partial<EnsureTiming>;
   readonly onStart?: (reason: VonEnsureReason, previousVersion?: string) => void;
   readonly readInfo?: (file: string) => Promise<VonServiceInfo | undefined>;
@@ -155,12 +170,18 @@ export interface StopVonServiceOptions {
 
 const inFlightEnsures = new Map<string, Promise<VonDiscoveredService>>();
 
+export interface ManagedServiceCommandOptions {
+  readonly corsOrigins?: readonly string[];
+  readonly port?: number;
+}
+
 /**
  * Normalize a CLI command so `ensure` ALWAYS spawns `von serve --service`
  * and never starts a private/standalone server.
  */
 export function buildManagedServiceCommand(
   command: readonly string[],
+  options: ManagedServiceCommandOptions = {},
 ): readonly [string, ...string[]] {
   const [executable, ...rest] = command;
   if (executable === undefined || executable.length === 0) {
@@ -168,13 +189,130 @@ export function buildManagedServiceCommand(
   }
   const hasServe = rest.includes("serve");
   const hasService = rest.includes("--service");
-  if (hasServe && hasService) {
-    return [executable, ...rest];
+  const args: string[] = [...rest];
+  if (!hasServe) {
+    args.push("serve");
   }
-  if (hasServe && !hasService) {
-    return [executable, ...rest, "--service"];
+  if (!hasService) {
+    args.push("--service");
   }
-  return [executable, ...rest, "serve", "--service"];
+  if (options.port !== undefined) {
+    const existingPortIdx = args.indexOf("--port");
+    if (existingPortIdx !== -1 && existingPortIdx + 1 < args.length) {
+      args[existingPortIdx + 1] = String(options.port);
+    } else {
+      args.push("--port", String(options.port));
+    }
+  }
+  if (options.corsOrigins !== undefined) {
+    for (const origin of options.corsOrigins) {
+      const trimmed = origin.trim();
+      if (trimmed.length === 0) continue;
+      args.push("--cors", trimmed);
+    }
+  }
+  return [executable, ...args];
+}
+
+/** Return true when a service startup error indicates the managed TCP port is occupied. */
+export function isPortInUseError(message: string | undefined): boolean {
+  if (message === undefined || message.length === 0) return false;
+  return /EADDRINUSE|port\s+\d+.*already in use|Is port\s+\d+\s+in use/i.test(message);
+}
+
+function defaultIsPortAvailable(port: number): Promise<boolean> {
+  return new Promise((resolve) => {
+    const server = NodeNet.createServer();
+    server.unref();
+    server.once("error", () => resolve(false));
+    server.listen(port, "127.0.0.1", () => {
+      server.close(() => resolve(true));
+    });
+  });
+}
+
+async function resolveExpectedServicePort(
+  registrationFile: string,
+  channel: string,
+  platform: NodeJS.Platform,
+  env: Readonly<Record<string, string | undefined>>,
+): Promise<number> {
+  const xdgConfig = env.XDG_CONFIG_HOME ?? process.env.XDG_CONFIG_HOME;
+  const configBase =
+    xdgConfig && xdgConfig.length > 0 ? xdgConfig : NodePath.join(NodeOS.homedir(), ".config");
+  const configFile = NodePath.join(configBase, "von", NodePath.basename(registrationFile));
+  const raw = await NodeFSP.readFile(configFile, "utf8").catch(() => undefined);
+  if (raw !== undefined) {
+    try {
+      const parsed = JSON.parse(raw) as { port?: unknown };
+      if (
+        typeof parsed.port === "number" &&
+        Number.isInteger(parsed.port) &&
+        parsed.port >= 1 &&
+        parsed.port <= 65_535
+      ) {
+        return parsed.port;
+      }
+    } catch {
+      // Ignore malformed config and fall back to default channel port.
+    }
+  }
+  return defaultServicePort(channel, platform);
+}
+
+function defaultFindFreePort(): Promise<number> {
+  return new Promise((resolve, reject) => {
+    const server = NodeNet.createServer();
+    server.unref();
+    server.once("error", reject);
+    server.listen(0, "127.0.0.1", () => {
+      const address = server.address();
+      if (address === null || typeof address === "string") {
+        server.close(() => reject(new Error("Could not determine free loopback port")));
+        return;
+      }
+      const { port } = address;
+      server.close((err) => {
+        if (err) reject(err);
+        else resolve(port);
+      });
+    });
+  });
+}
+
+/**
+ * On Windows, hard-linking the running `von-native.exe` into `XDG_CACHE_HOME` fails with
+ * `EXDEV` when `XDG_CACHE_HOME` lives on a different drive than the CLI binary. Override
+ * `XDG_CACHE_HOME` for the spawned child only, preserving the user's global AI model cache.
+ */
+export function resolveSameDriveCacheHome(input: {
+  readonly command: readonly string[];
+  readonly env: Readonly<Record<string, string | undefined>>;
+  readonly homeDirectory?: string;
+  readonly platform?: NodeJS.Platform;
+}): string | undefined {
+  if (input.platform !== "win32") return undefined;
+  const currentCache = input.env.XDG_CACHE_HOME ?? process.env.XDG_CACHE_HOME;
+  if (!currentCache || currentCache.length === 0) return undefined;
+  const binPath = input.command.find(
+    (part) =>
+      NodePath.win32.isAbsolute(part) &&
+      (part.toLowerCase().endsWith(".exe") ||
+        part.toLowerCase().endsWith(".cmd") ||
+        part.toLowerCase().endsWith(".bat")),
+  );
+  if (!binPath) return undefined;
+  const binRoot = NodePath.win32.parse(binPath).root.toLowerCase();
+  const cacheRoot = NodePath.win32.parse(currentCache).root.toLowerCase();
+  if (!binRoot || !cacheRoot || binRoot === cacheRoot) return undefined;
+  const home = input.homeDirectory ?? NodeOS.homedir();
+  const homeCache = NodePath.win32.join(home, ".cache");
+  if (NodePath.win32.parse(homeCache).root.toLowerCase() === binRoot) return homeCache;
+  const localAppData = input.env.LOCALAPPDATA ?? process.env.LOCALAPPDATA;
+  if (localAppData && NodePath.win32.parse(localAppData).root.toLowerCase() === binRoot) {
+    return NodePath.win32.join(localAppData, "von", "cache");
+  }
+  return NodePath.win32.join(binRoot, "von-cache");
 }
 
 /** Build the child environment for spawning `von serve --service`. */
@@ -428,13 +566,20 @@ export async function discoverVonService(
   const readInfo = options.readInfo ?? readServiceInfo;
   const probe =
     options.probe ??
-    ((info: VonServiceInfo, timeoutMs: number) => probeService(info, { timeoutMs }));
+    ((info: VonServiceInfo, timeoutMs: number) =>
+      probeService(info, {
+        timeoutMs,
+        ...(options.requiredCorsOrigins !== undefined
+          ? { corsOrigins: options.requiredCorsOrigins }
+          : {}),
+      }));
 
   const info = await readInfo(options.file);
   if (info === undefined) return undefined;
 
   const outcome = await probe(info, options.timeoutMs ?? DEFAULT_ENSURE_TIMING.requestTimeoutMs);
   if (outcome._tag !== "compatible") return undefined;
+  if (outcome.service.corsAllowed === false) return undefined;
   if (!matchesVersion(outcome.service.version, options.version)) return undefined;
 
   return {
@@ -474,8 +619,17 @@ async function runEnsureVonService(
   const readInfo = options.readInfo ?? readServiceInfo;
   const probe =
     options.probe ??
-    ((info: VonServiceInfo, timeoutMs: number) => probeService(info, { timeoutMs }));
+    ((info: VonServiceInfo, timeoutMs: number) =>
+      probeService(info, {
+        timeoutMs,
+        ...(options.requiredCorsOrigins !== undefined
+          ? { corsOrigins: options.requiredCorsOrigins }
+          : {}),
+      }));
   const spawn = options.spawn ?? defaultSpawnContender;
+  const findFreePort = options.findFreePort ?? defaultFindFreePort;
+  const checkPortAvailable =
+    options.isPortAvailable ?? (options.spawn === undefined ? defaultIsPortAvailable : undefined);
   const stopService =
     options.stopService ??
     ((file: string, pty: VonPtyMode, stopTiming: EnsureTiming) =>
@@ -484,14 +638,53 @@ async function runEnsureVonService(
   const sleep = options.sleep ?? defaultSleep;
   const now = options.now ?? (() => Date.now());
 
-  const [executable, ...args] = buildManagedServiceCommand(options.command);
-  const childEnv = buildManagedServiceEnv(options.env);
+  const commandOptions =
+    options.corsOrigins !== undefined ? { corsOrigins: options.corsOrigins } : undefined;
+  let activeCommand = buildManagedServiceCommand(options.command, commandOptions);
+  let executable = activeCommand[0];
+  let args = activeCommand.slice(1);
+  // On Windows, `cmd.exe /c C:\...\von.cmd` resolves `cmd.exe` as a bare command;
+  // use the actual script path in `options.command` when checking the drive root.
+  const effectivePlatform: NodeJS.Platform = options.platform ?? "linux";
+  const sameDriveCacheHome = resolveSameDriveCacheHome({
+    command: options.command,
+    env: options.env ?? {},
+    platform: effectivePlatform,
+  });
+  const childEnv = buildManagedServiceEnv(
+    sameDriveCacheHome !== undefined
+      ? { ...options.env, XDG_CACHE_HOME: sameDriveCacheHome }
+      : options.env,
+  );
   const deadline = now() + timing.promiseTimeoutMs;
   const pool = createContenderPool(timing, now);
 
   let timeouts: { readonly info: VonServiceInfo; readonly count: number } | undefined;
   let nonVonRejects: { readonly info: VonServiceInfo; readonly count: number } | undefined;
   let announced = false;
+  let corsReplacedPid: number | undefined;
+  let fallbackPortUsed = false;
+
+  const ensureAvailablePortBeforeSpawn = async (): Promise<void> => {
+    if (fallbackPortUsed || checkPortAvailable === undefined) return;
+    const expectedPort = await resolveExpectedServicePort(
+      options.file,
+      channel,
+      effectivePlatform,
+      childEnv,
+    );
+    const available = await checkPortAvailable(expectedPort);
+    if (available) return;
+    const freePort = await findFreePort().catch(() => undefined);
+    if (freePort === undefined) return;
+    fallbackPortUsed = true;
+    activeCommand = buildManagedServiceCommand(options.command, {
+      ...(options.corsOrigins !== undefined ? { corsOrigins: options.corsOrigins } : {}),
+      port: freePort,
+    });
+    executable = activeCommand[0];
+    args = activeCommand.slice(1);
+  };
 
   const announce = (reason: VonEnsureReason, previousVersion?: string) => {
     if (announced) return;
@@ -561,16 +754,54 @@ async function runEnsureVonService(
           };
         }
         if (decision._tag === "replace") {
+          const isCorsReplace =
+            service.corsAllowed === false && matchesVersion(service.version, options.version);
+          if (isCorsReplace && corsReplacedPid !== undefined) {
+            if (corsReplacedPid === service.info.pid) {
+              // Old service is still shutting down; wait for replacement to take over.
+              await sleep(timing.pollIntervalMs);
+              continue;
+            }
+            throw new Error(
+              "Von CLI service started without allowing the desktop app origin via CORS.",
+            );
+          }
           announce("version-mismatch", service.version);
           await stopService(options.file, decision.pty, timing).catch(() => undefined);
           pool.evict(service.info.pid);
+          if (isCorsReplace) {
+            corsReplacedPid = service.info.pid;
+            pool.recruitNow();
+            await ensureAvailablePortBeforeSpawn();
+            pool.add(spawn(executable, args, childEnv));
+          }
         }
       } else {
         const failed = pool.reap();
+        const failureMessage = (failed ?? pool.failure())?.message;
+        if (!fallbackPortUsed && isPortInUseError(failureMessage)) {
+          const freePort = await findFreePort().catch(() => undefined);
+          if (freePort !== undefined) {
+            fallbackPortUsed = true;
+            activeCommand = buildManagedServiceCommand(options.command, {
+              ...(options.corsOrigins !== undefined ? { corsOrigins: options.corsOrigins } : {}),
+              port: freePort,
+            });
+            executable = activeCommand[0];
+            args = activeCommand.slice(1);
+            pool.releaseAll();
+            pool.evict(-1);
+            pool.recruitNow();
+            pool.add(spawn(executable, args, childEnv));
+            await sleep(timing.pollIntervalMs);
+            continue;
+          }
+        }
         if (failed !== undefined) throw failed;
         const liveRegistration = !dangling && info !== undefined && isAlive(info.pid);
         if (pool.shouldRecruit(liveRegistration)) {
           announce("missing");
+          await ensureAvailablePortBeforeSpawn();
           pool.add(spawn(executable, args, childEnv));
         }
       }

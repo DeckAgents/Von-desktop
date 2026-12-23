@@ -114,7 +114,7 @@ describe("installVonCli", () => {
       method: "npm",
       packageName: VON_CLI_PACKAGE_NAME,
     });
-    expect(calls).toEqual([["npm.cmd", "install", "--global", "@vonai/cli"]]);
+    expect(calls).toEqual([["cmd.exe", "/c", "npm.cmd", "install", "--global", "@vonai/cli"]]);
   });
 
   it("returns failed with attempt details when no installer method succeeds", async () => {
@@ -135,6 +135,45 @@ describe("installVonCli", () => {
     if (result.status !== "failed") return;
     expect(result.attempts).toEqual([{ method: "npm", detail: "ECONNREFUSED" }]);
     expect(result.detail).toContain("ECONNREFUSED");
+  });
+
+  it("falls back to npm registry latest version when von.ai/update/api is unreachable", async () => {
+    const calls: Array<ReadonlyArray<string>> = [];
+    const fetchImpl = vi.fn(async (input: string | URL | Request) => {
+      const url = String(input);
+      if (url.includes("/update/api/")) {
+        throw new Error("connection closed");
+      }
+      if (url === "https://registry.npmjs.org/@vonai/cli/latest") {
+        return new Response(JSON.stringify({ version: "2.6.2" }), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        });
+      }
+      throw new Error(`Unexpected URL: ${url}`);
+    });
+
+    const result = await installVonCli({
+      channel: "beta",
+      platform: "win32",
+      env: {},
+      fetchImpl: fetchImpl as unknown as typeof fetch,
+      hasCommand: (cmd) => cmd === "npm",
+      runCommand: async (command): Promise<InstallCommandResult> => {
+        calls.push(command);
+        return { exitCode: 0, stdout: "ok", stderr: "" };
+      },
+    });
+
+    expect(result).toEqual({
+      status: "installed",
+      method: "npm",
+      packageName: VON_CLI_PACKAGE_NAME,
+      version: "2.6.2",
+    });
+    expect(calls).toEqual([
+      ["cmd.exe", "/c", "npm.cmd", "install", "--global", "@vonai/cli@2.6.2"],
+    ]);
   });
 
   it("coalesces concurrent install calls for the same channel and targetVersion", async () => {

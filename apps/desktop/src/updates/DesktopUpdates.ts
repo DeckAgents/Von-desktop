@@ -1289,9 +1289,10 @@ export const make = Effect.gen(function* () {
           yield* Ref.set(downloadedFileRef, Option.fromNullishOr(info.downloadedFile));
           yield* setState(reduceDesktopUpdateStateOnDownloadComplete(state, info.version));
           yield* logUpdaterInfo("update downloaded", { version: info.version });
-          // Keep the Von CLI in sync with the desktop update so chats route cleanly after restart.
+          // Keep the Von CLI in sync with the latest compatible CLI release alongside desktop updates.
+          // Do not pass info.version here: desktop versions (0.2.x) differ from @vonai/cli versions (2.6.x).
           if (Option.isSome(vonServiceClientOption)) {
-            yield* vonServiceClientOption.value.installCli({ targetVersion: info.version }).pipe(
+            yield* vonServiceClientOption.value.installCli().pipe(
               Effect.tap((result) =>
                 result.status === "installed"
                   ? logUpdaterInfo("von CLI updated alongside desktop update", {

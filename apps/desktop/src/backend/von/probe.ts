@@ -29,6 +29,8 @@ export interface LocalVonService {
   readonly state: VonServiceState;
   readonly compatible: boolean;
   readonly capabilities?: VonServiceCapabilities;
+  /** True when probed with `corsOrigins` and every origin was allowed; undefined when unchecked. */
+  readonly corsAllowed?: boolean;
 }
 
 export type VonPtyMode = "clear" | "handoff";
@@ -54,6 +56,8 @@ export type VonDecision =
 export interface ProbeServiceOptions {
   readonly timeoutMs?: number;
   readonly fetchImpl?: typeof fetch;
+  /** Optional origins that must be allowed via CORS preflight on `/api/info`. */
+  readonly corsOrigins?: readonly string[];
 }
 
 /**
@@ -147,7 +151,12 @@ export function decide(
       incompatibleProtocol: true,
     };
   }
-  if (service.state === "ready") return { _tag: "reuse" };
+  if (service.state === "ready") {
+    if (service.corsAllowed === false) {
+      return { _tag: "replace", pty: "handoff" };
+    }
+    return { _tag: "reuse" };
+  }
   if (service.state === "failed") {
     return {
       _tag: "fail",
@@ -236,6 +245,10 @@ export async function probeService(
 
   const state: VonServiceState =
     status >= 200 && status <= 299 ? "ready" : status === 500 ? "failed" : "waiting";
+  let corsAllowed: boolean | undefined;
+  if (state === "ready" && options.corsOrigins !== undefined && options.corsOrigins.length > 0) {
+    corsAllowed = await checkCorsOriginsAllowed(origin, options.corsOrigins, fetchImpl, timeoutMs);
+  }
   const service: LocalVonService = {
     info,
     endpoint,
@@ -243,6 +256,7 @@ export async function probeService(
     state,
     compatible: true,
     ...(serverInfo.capabilities !== undefined ? { capabilities: serverInfo.capabilities } : {}),
+    ...(corsAllowed !== undefined ? { corsAllowed } : {}),
   };
 
   if (state === "ready") return { _tag: "compatible", service };
@@ -250,9 +264,44 @@ export async function probeService(
   return { _tag: "waiting", service };
 }
 
-function decodeServerInfoBody(
-  input: unknown,
-):
+async function checkCorsOriginsAllowed(
+  origin: string,
+  requiredOrigins: readonly string[],
+  fetchImpl: typeof fetch,
+  timeoutMs: number,
+): Promise<boolean> {
+  const url = new URL("/api/info", origin);
+  for (const requiredOrigin of requiredOrigins) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    if (typeof timer === "object" && "unref" in timer && typeof timer.unref === "function") {
+      timer.unref();
+    }
+    try {
+      const response = await fetchImpl(url, {
+        method: "OPTIONS",
+        headers: {
+          Origin: requiredOrigin,
+          "Access-Control-Request-Method": "GET",
+          "Access-Control-Request-Headers": "authorization,accept",
+        },
+        redirect: "manual",
+        signal: controller.signal,
+      });
+      const allowed = response.headers.get("access-control-allow-origin");
+      if (allowed !== requiredOrigin && allowed !== "*") {
+        return false;
+      }
+    } catch {
+      return false;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  return true;
+}
+
+function decodeServerInfoBody(input: unknown):
   | {
       readonly version: string;
       readonly pid: number;

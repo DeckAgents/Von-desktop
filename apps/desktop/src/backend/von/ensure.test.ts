@@ -7,6 +7,8 @@ import {
   discoverVonService,
   ensureVonService,
   ERR_TIMED_OUT,
+  isPortInUseError,
+  resolveSameDriveCacheHome,
   stopVonService,
   VonServiceIncompatibleError,
   type ContenderProcess,
@@ -488,5 +490,183 @@ describe("von/ensure discoverVonService() and ensureVonService()", () => {
     });
     expect(signals).toEqual(["SIGTERM", "SIGKILL"]);
     expect(removed).toBe(true);
+  });
+
+  it("appends --cors origins and --port overrides to managed service command", () => {
+    expect(
+      buildManagedServiceCommand(["von"], {
+        corsOrigins: ["deckcode://app", "deckcode-dev://app"],
+        port: 28900,
+      }),
+    ).toEqual([
+      "von",
+      "serve",
+      "--service",
+      "--port",
+      "28900",
+      "--cors",
+      "deckcode://app",
+      "--cors",
+      "deckcode-dev://app",
+    ]);
+    expect(
+      buildManagedServiceCommand(["von", "serve", "--service", "--port", "28894"], {
+        port: 29000,
+      }),
+    ).toEqual(["von", "serve", "--service", "--port", "29000"]);
+  });
+
+  it("detects managed service port-in-use errors and retries once on a free port", async () => {
+    expect(
+      isPortInUseError(
+        "Managed service port 28894 on 127.0.0.1 is already in use by another process.",
+      ),
+    ).toBe(true);
+    expect(isPortInUseError("Error: EADDRINUSE: address already in use")).toBe(true);
+    expect(isPortInUseError("connection reset")).toBe(false);
+
+    const spawnedArgs: Array<readonly string[]> = [];
+    let registered: VonServiceInfo | undefined;
+    const result = await ensureVonService({
+      file: "/tmp/port-fallback/service.json",
+      command: ["von"],
+      corsOrigins: ["deckcode://app"],
+      timing: FAST_TIMING,
+      findFreePort: async () => 29123,
+      readInfo: async () => registered,
+      probe: async (info) => compatibleOutcome(info),
+      spawn: (_cmd, args) => {
+        spawnedArgs.push(args);
+        if (spawnedArgs.length === 1) {
+          return makeFakeContender({
+            pid: 101,
+            exitCode: 1,
+            exited: true,
+            stderr: "Managed service port 28894 on 127.0.0.1 is already in use",
+          });
+        }
+        registered = { ...readyInfo, pid: 102, url: "http://127.0.0.1:29123" };
+        return makeFakeContender({ pid: 102 });
+      },
+      sleep: async () => undefined,
+    });
+
+    expect(result.endpoint.url).toBe("http://127.0.0.1:29123");
+    expect(spawnedArgs).toEqual([
+      ["serve", "--service", "--cors", "deckcode://app"],
+      ["serve", "--service", "--port", "29123", "--cors", "deckcode://app"],
+    ]);
+  });
+
+  it("replaces a running service that lacks required CORS origin and skips it in discover", async () => {
+    const noCorsOutcome: VonProbeOutcome = {
+      _tag: "compatible",
+      service: {
+        info: readyInfo,
+        endpoint: { url: readyInfo.url },
+        ...(readyInfo.version !== undefined ? { version: readyInfo.version } : {}),
+        state: "ready",
+        compatible: true,
+        corsAllowed: false,
+      },
+    };
+    const discovered = await discoverVonService({
+      file: "/tmp/cors-check/service.json",
+      readInfo: async () => readyInfo,
+      probe: async () => noCorsOutcome,
+    });
+    expect(discovered).toBeUndefined();
+
+    let stopped = false;
+    let current: VonServiceInfo = readyInfo;
+    const spawnedArgs: Array<readonly string[]> = [];
+    const result = await ensureVonService({
+      file: "/tmp/cors-check/service.json",
+      command: ["von"],
+      corsOrigins: ["deckcode://app"],
+      requiredCorsOrigins: ["deckcode://app"],
+      timing: FAST_TIMING,
+      readInfo: async () => current,
+      probe: async (info): Promise<VonProbeOutcome> =>
+        info.pid === readyInfo.pid
+          ? noCorsOutcome
+          : {
+              _tag: "compatible",
+              service: {
+                info,
+                endpoint: { url: info.url },
+                ...(info.version !== undefined ? { version: info.version } : {}),
+                state: "ready",
+                compatible: true,
+                corsAllowed: true,
+              },
+            },
+      stopService: async () => {
+        stopped = true;
+      },
+      spawn: (_cmd, args) => {
+        spawnedArgs.push(args);
+        current = { ...readyInfo, pid: 777 };
+        return makeFakeContender({ pid: 777 });
+      },
+      sleep: async () => undefined,
+    });
+
+    expect(stopped).toBe(true);
+    expect(spawnedArgs).toEqual([["serve", "--service", "--cors", "deckcode://app"]]);
+    expect(result.pid).toBe(777);
+  });
+
+  it("picks a free port before spawning when the expected service port is occupied", async () => {
+    const spawnedArgs: Array<readonly string[]> = [];
+    let registered: VonServiceInfo | undefined;
+    const result = await ensureVonService({
+      file: "/tmp/precheck-port/service.json",
+      channel: "beta",
+      command: ["von"],
+      corsOrigins: ["deckcode://app"],
+      timing: FAST_TIMING,
+      isPortAvailable: async () => false,
+      findFreePort: async () => 29456,
+      readInfo: async () => registered,
+      probe: async (info) => compatibleOutcome(info),
+      spawn: (_cmd, args) => {
+        spawnedArgs.push(args);
+        registered = { ...readyInfo, pid: 555, url: "http://127.0.0.1:29456" };
+        return makeFakeContender({ pid: 555 });
+      },
+      sleep: async () => undefined,
+    });
+
+    expect(result.endpoint.url).toBe("http://127.0.0.1:29456");
+    expect(spawnedArgs).toEqual([
+      ["serve", "--service", "--port", "29456", "--cors", "deckcode://app"],
+    ]);
+  });
+
+  it("overrides XDG_CACHE_HOME onto the CLI binary drive on Windows to avoid EXDEV warnings", () => {
+    expect(
+      resolveSameDriveCacheHome({
+        command: ["cmd.exe", "/c", "C:\\Users\\User\\AppData\\Roaming\\npm\\von.cmd"],
+        env: { XDG_CACHE_HOME: "D:\\AI_Models\\xdg_cache" },
+        homeDirectory: "C:\\Users\\User",
+        platform: "win32",
+      }),
+    ).toBe("C:\\Users\\User\\.cache");
+    expect(
+      resolveSameDriveCacheHome({
+        command: ["cmd.exe", "/c", "C:\\Users\\User\\AppData\\Roaming\\npm\\von.cmd"],
+        env: { XDG_CACHE_HOME: "C:\\Users\\User\\.cache" },
+        homeDirectory: "C:\\Users\\User",
+        platform: "win32",
+      }),
+    ).toBeUndefined();
+    expect(
+      resolveSameDriveCacheHome({
+        command: ["/usr/local/bin/von"],
+        env: { XDG_CACHE_HOME: "/tmp/cache" },
+        platform: "linux",
+      }),
+    ).toBeUndefined();
   });
 });
