@@ -14,7 +14,7 @@ import {
   TextFieldSpeechControls,
   type TextFieldSpeech,
 } from "~/speech/useTextFieldSpeech";
-import { textDirection } from "~/textDirection";
+import { textDirection } from "~/utils/textDirection";
 
 import { isCommentSubmitShortcut } from "./commentSubmitShortcut";
 

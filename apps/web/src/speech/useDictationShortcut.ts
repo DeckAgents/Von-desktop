@@ -2,9 +2,9 @@ import type { VoiceInputState } from "@deckcode/client-runtime/voice-input";
 import type { ResolvedKeybindingsConfig } from "@deckcode/contracts";
 import { useEffect, useRef, type RefObject } from "react";
 
-import { isCommandPaletteOpen } from "../commandPaletteBus";
+import { isCommandPaletteOpen } from "../stores/commandPaletteBus";
 import { useClientSettings } from "../hooks/useSettings";
-import { resolveShortcutCommand, shortcutLabelForCommand } from "../keybindings";
+import { resolveShortcutCommand, shortcutLabelForCommand } from "../utils/keybindings";
 import { getTerminalFocusOwner } from "../lib/terminalFocus";
 
 const HOLD_THRESHOLD_MS = 300;

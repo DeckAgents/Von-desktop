@@ -10,12 +10,12 @@ import { useAtomMount } from "@effect/atom-react";
 import { T, useGT, Var } from "gt-react";
 import { type ReactNode, useState } from "react";
 
-import { usePreviewMiniPlayerStore } from "~/previewMiniPlayerStore";
+import { usePreviewMiniPlayerStore } from "~/stores/previewMiniPlayerStore";
 import {
   selectThreadRightPanelState,
   useRightPanelStore,
   type RightPanelSurface,
-} from "~/rightPanelStore";
+} from "~/stores/rightPanelStore";
 import { Button } from "~/components/ui/button";
 import { DiscoveryList } from "~/components/ui/discovery-list";
 import { Dialog } from "~/components/ui/dialog";

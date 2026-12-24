@@ -4,7 +4,7 @@ import {
   deriveTimelineEntriesFromVisibleTurnItemsWithState,
   type TimelineEntriesInput,
   type TimelineEntriesProjection,
-} from "../session-logic";
+} from "../utils/session-logic";
 
 function sameInput(left: TimelineEntriesInput, right: TimelineEntriesInput): boolean {
   return (

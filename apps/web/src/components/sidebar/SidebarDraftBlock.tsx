@@ -1,6 +1,6 @@
 import { discardComposerDraft } from "../../lib/discardComposerDraft";
 import type { ContextMenuSource } from "@deckcode/contracts";
-import { contextMenuSourceOf } from "../../contextMenuSource";
+import { contextMenuSourceOf } from "../../utils/contextMenuSource";
 import { assistantCitationsToPlainText } from "@deckcode/shared/assistantCitations";
 import { replaceComposerContextReferences } from "@deckcode/shared/composerContextReferences";
 import { composerFileLinksToPlainText } from "@deckcode/shared/composerInlineTokens";
@@ -26,7 +26,7 @@ import {
   useComposerDraftStore,
   type ComposerThreadDraftState,
   type DraftSessionState,
-} from "../../composerDraftStore";
+} from "../../stores/composerDraftStore";
 import {
   draftPenClassName,
   draftSurfaceClassName,

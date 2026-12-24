@@ -27,12 +27,12 @@ import {
   type EnvironmentId,
 } from "@deckcode/contracts";
 
-import { openCommandPalette } from "../commandPaletteBus";
+import { openCommandPalette } from "../stores/commandPaletteBus";
 import { isDesktopLocalConnectionTarget, desktopLocalBackendId } from "../connection/desktopLocal";
 import { useDesktopLocalBootstraps } from "../connection/useDesktopLocalBootstraps";
 import { m } from "../i18n/messages";
 import { readLocalApi } from "../localApi";
-import { type DraftId } from "../composerDraftStore";
+import { type DraftId } from "../stores/composerDraftStore";
 import { moveDraftToProject } from "../lib/moveDraftToProject";
 import { newProjectId } from "../lib/utils";
 import { useEnvironments, usePrimaryEnvironmentId } from "../state/environments";
@@ -41,13 +41,13 @@ import { projectEnvironment } from "../state/projects";
 import { readEnvironmentScope } from "../state/session";
 import { useAtomCommand } from "../state/use-atom-command";
 import { useOrchestrationCommand } from "../state/use-orchestration-command";
-import { buildThreadRouteParams } from "../threadRoutes";
+import { buildThreadRouteParams } from "../utils/threadRoutes";
 import {
   applyWslEnvironmentConfiguration,
   parseWslUncPath,
   resolveProjectPickerTarget,
   resolveWslProjectSelection,
-} from "../wslPaths";
+} from "../utils/wslPaths";
 import { getEnvironmentBrowsePlatform } from "../components/CommandPalette.logic";
 import { stackedThreadToast, toastManager } from "../components/ui/toast";
 import { useHandleNewThread } from "./useHandleNewThread";

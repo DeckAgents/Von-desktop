@@ -32,8 +32,8 @@ import {
   type LegacyProjectSettingsFields,
 } from "@deckcode/shared/projectSettings";
 import { getActiveLocale, m, type MessageResolver } from "../../i18n/messages";
-import type { ProviderInstanceEntry } from "../../providerInstances";
-import { formatDateTimeTimestamp, formatTimeOfDay } from "../../timestampFormat";
+import type { ProviderInstanceEntry } from "../../models/providerInstances";
+import { formatDateTimeTimestamp, formatTimeOfDay } from "../../utils/timestampFormat";
 
 import type { ResolvedSettingsScope } from "./settingsScope";
 

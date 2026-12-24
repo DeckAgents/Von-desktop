@@ -22,7 +22,7 @@ import {
   findProjectOnChangeRequestHost,
 } from "@deckcode/client-runtime/change-request-links";
 
-import type { ComposerThreadTarget } from "~/composerDraftStore";
+import type { ComposerThreadTarget } from "~/stores/composerDraftStore";
 import { useProjects, useQuietThreadShell } from "~/state/entities";
 import { threadEnvironment } from "~/state/threads";
 import { useAtomCommand } from "~/state/use-atom-command";

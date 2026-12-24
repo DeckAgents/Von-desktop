@@ -1,4 +1,4 @@
-import type { ComposerHandleRef } from "../../composerHandleContext";
+import type { ComposerHandleRef } from "../../composer/composerHandleContext";
 import type { BranchToolbarHandle } from "../BranchToolbar";
 import type { ChatComposerHandle } from "./ChatComposer";
 import type { ChatShortcutCommands } from "./useChatShortcuts";

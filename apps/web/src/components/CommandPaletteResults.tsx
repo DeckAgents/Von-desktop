@@ -7,8 +7,8 @@ import { ChevronRightIcon } from "lucide-react";
 import { type ReactNode, type RefObject, useState } from "react";
 import { T } from "gt-react";
 import { cn } from "~/lib/utils";
-import { textDirection } from "~/textDirection";
-import { shortcutLabelForCommand } from "../keybindings";
+import { textDirection } from "~/utils/textDirection";
+import { shortcutLabelForCommand } from "../utils/keybindings";
 import {
   type CommandPaletteActionItem,
   type CommandPaletteGroup,

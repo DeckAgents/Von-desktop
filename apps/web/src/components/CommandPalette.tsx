@@ -123,7 +123,7 @@ import {
 import { useClientSettings } from "../hooks/useSettings";
 import { useStableCallback } from "../hooks/useStableCallback";
 import { readLocalApi } from "../localApi";
-import { configuredHostedAppUrl } from "../hostedPairing";
+import { configuredHostedAppUrl } from "../utils/hostedPairing";
 import { desktopLocalBackendId } from "../connection/desktopLocal";
 import { filesystemEnvironment, useFilesystemReadAccess } from "../state/filesystem";
 import { projectEnvironment } from "../state/projects";
@@ -181,12 +181,12 @@ import {
   getCommandPaletteReturnFocus,
   useCommandPaletteMount,
   useCommandPaletteStore,
-} from "../commandPaletteStore";
+} from "../stores/commandPaletteStore";
 import {
   PULL_REQUESTS_PANEL_REF,
   selectActiveRightPanel,
   useRightPanelStore,
-} from "../rightPanelStore";
+} from "../stores/rightPanelStore";
 import { getLatestThreadForProject, sortThreads } from "@deckcode/client-runtime/state/thread-sort";
 import { effectiveSnoozed } from "@deckcode/client-runtime/state/thread-settled";
 import {
@@ -196,13 +196,13 @@ import {
   isWindowsPlatform,
   newProjectId,
 } from "../lib/utils";
-import { buildThreadRouteParams } from "../threadRoutes";
+import { buildThreadRouteParams } from "../utils/threadRoutes";
 import {
   applyWslEnvironmentConfiguration,
   parseWslUncPath,
   resolveProjectPickerTarget,
   resolveWslProjectSelection,
-} from "../wslPaths";
+} from "../utils/wslPaths";
 import {
   resolveCommandPaletteProject,
   ADDON_ICON_CLASS,
@@ -283,18 +283,18 @@ import { openGuestShareDialog } from "./chat/guestShareDialogState";
 import { openUseInAnotherApp } from "./mcp/UseInAnotherAppDialog";
 import { ProjectContentSearchDialog } from "./search/ProjectContentSearchDialog";
 import { primaryServerKeybindingsAtom } from "../state/server";
-import { resolveShortcutCommand, threadJumpIndexFromCommand } from "../keybindings";
+import { resolveShortcutCommand, threadJumpIndexFromCommand } from "../utils/keybindings";
 import { CommandDialog, CommandDialogPopup, CommandFooterAction } from "./ui/command";
 import { Button } from "./ui/button";
 import { stackedThreadToast, toastManager } from "./ui/toast";
 import { suggestAppAccessForRemote } from "./sourceControlAppAccessToast";
-import { ComposerHandleContext, useComposerHandleContext } from "../composerHandleContext";
+import { ComposerHandleContext, useComposerHandleContext } from "../composer/composerHandleContext";
 import type { ChatComposerHandle } from "./chat/ChatComposer";
 import {
   isPickableProjectMember,
   pickableProjectGroups,
 } from "@deckcode/client-runtime/state/project-grouping";
-import { buildSidebarProjectPickerEntries } from "../sidebarProjectGrouping";
+import { buildSidebarProjectPickerEntries } from "../utils/sidebarProjectGrouping";
 import { PullRequestGlyph } from "~/components/pullRequest/pullRequestIcons";
 import { readPullRequestListPreferences } from "~/components/pullRequest/pullRequestListPreferences";
 import { readIssueListPreferences } from "~/components/issue/issueListPreferences";

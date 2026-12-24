@@ -1,6 +1,6 @@
 import type { SnapShotSource } from "@deckcode/contracts";
 
-import type { ComposerFileAttachment } from "../../composerDraftStore";
+import type { ComposerFileAttachment } from "../../stores/composerDraftStore";
 import { type ChatFileAttachment, type ChatImageAttachment, isVideoAttachment } from "../../types";
 import type {
   AssetCreateUrlResult,

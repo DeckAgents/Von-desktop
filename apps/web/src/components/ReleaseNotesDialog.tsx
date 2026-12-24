@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 import coverImageUrl from "../assets/release-notes-cover.jpg";
 import coverLightImageUrl from "../assets/release-notes-cover-light.jpg";
-import { APP_VERSION } from "../branding";
+import { APP_VERSION } from "../theme/branding";
 import { useTheme } from "../hooks/useTheme";
 import { cn } from "~/lib/utils";
 import { Button } from "./ui/button";

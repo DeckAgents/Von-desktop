@@ -1,4 +1,4 @@
-import { useNativeFileDrag } from "../../useNativeFileDrag";
+import { useNativeFileDrag } from "../../utils/useNativeFileDrag";
 import { useAssetUrlState } from "../../assets/assetUrls";
 import { formatFilePathForClipboard } from "@deckcode/client-runtime/media-actions";
 import {
@@ -11,12 +11,12 @@ import { memo, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { useGT } from "gt-react";
 import { FolderIcon } from "lucide-react";
 
-import { contextMenuSourceOf, openContextMenuFromKeyboard } from "../../contextMenuSource";
+import { contextMenuSourceOf, openContextMenuFromKeyboard } from "../../utils/contextMenuSource";
 import { readLocalApi } from "../../localApi";
 import { cn } from "../../lib/utils";
-import { shouldOpenMarkdownFileLinkInEditor } from "../../markdown-links";
-import type { markdownFileCopyPaths } from "../../markdownFileHostPath";
-import { documentChipKindForFileName } from "../../pierre-icons";
+import { shouldOpenMarkdownFileLinkInEditor } from "../../utils/markdown-links";
+import type { markdownFileCopyPaths } from "../../utils/markdownFileHostPath";
+import { documentChipKindForFileName } from "../../theme/pierre-icons";
 import { ContextChip } from "../ContextChip";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import { SharedTooltipTrigger, useSharedTooltip, withSharedTooltip } from "../ui/shared-tooltip";

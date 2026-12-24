@@ -11,7 +11,7 @@ import {
   getThemeModes,
   type ThemeAppearance,
   type ThemeDefinition,
-} from "../../themePalette";
+} from "../../theme/themePalette";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
 const THEME_PREVIEW_ROLES = [

@@ -60,7 +60,7 @@ import {
   shortcutLabelForCommand,
   threadJumpCommandForIndex,
   threadJumpIndexFromCommand,
-} from "../../keybindings";
+} from "../../utils/keybindings";
 import {
   parseManualDesktopSshTarget,
   parsePairingUrlFields,

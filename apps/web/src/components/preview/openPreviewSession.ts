@@ -15,7 +15,7 @@ import { AsyncResult } from "effect/reactivity";
 import { resolveBrowserDefaults } from "~/browser/browserDefaults";
 import { BrowserSettingsReadError, isBrowserSettingsReadError } from "~/browser/openFileInPreview";
 import { previewRuntimeFor } from "~/browser/previewRuntime";
-import { applyPreviewServerSnapshot, rememberPreviewUrl } from "~/previewStateStore";
+import { applyPreviewServerSnapshot, rememberPreviewUrl } from "~/stores/previewStateStore";
 
 interface OpenPreviewSessionInput<E> {
   openPreview: (input: {

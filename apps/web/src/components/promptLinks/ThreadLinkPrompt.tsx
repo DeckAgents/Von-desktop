@@ -6,7 +6,7 @@ import { msg } from "gt-react";
 import { useEffect } from "react";
 
 import { m } from "../../i18n/messages";
-import { isThreadRoutePathname } from "../../threadRoutes";
+import { isThreadRoutePathname } from "../../utils/threadRoutes";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import { placeLinkedPrompt } from "./linkedPrompt";
 

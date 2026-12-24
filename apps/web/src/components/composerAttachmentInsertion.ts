@@ -5,13 +5,13 @@ import {
   markdownToFlat,
   pmToFlat,
   serializeEditorDoc,
-} from "../composer-rich-text-doc";
+} from "../composer/composer-rich-text-doc";
 import {
   type ComposerContextReference,
   formatInlineContextReference,
   inlineContextReferenceReplacement,
 } from "../lib/composerContextReferences";
-import { markAsClipboardEdit } from "../composer-undo-grouping";
+import { markAsClipboardEdit } from "../composer/composer-undo-grouping";
 
 const INSERTION_ORDER_META = "composerAttachmentInsertionOrder";
 let nextInsertionOrder = 0;

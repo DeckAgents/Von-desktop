@@ -21,7 +21,7 @@ import {
   SelectValue,
 } from "./ui/select";
 import { useAtomValue } from "@effect/atom-react";
-import { shortcutLabelForCommand } from "../keybindings";
+import { shortcutLabelForCommand } from "../utils/keybindings";
 import { primaryServerKeybindingsAtom } from "../state/server";
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";
 

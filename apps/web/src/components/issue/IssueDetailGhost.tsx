@@ -3,7 +3,7 @@ import { T, useGT, useMessages, Var } from "gt-react";
 import { ExternalLinkIcon } from "lucide-react";
 
 import { cn } from "~/lib/utils";
-import { formatRelativeTimeLabel } from "~/timestampFormat";
+import { formatRelativeTimeLabel } from "~/utils/timestampFormat";
 
 import { Button } from "../ui/button";
 import { PullRequestDetailTitleRow } from "../pullRequest/PullRequestDetailLayout";

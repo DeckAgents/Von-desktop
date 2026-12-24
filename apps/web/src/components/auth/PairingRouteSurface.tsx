@@ -10,7 +10,7 @@ import {
   stripPairingTokenFromUrl,
   submitServerAuthCredential,
 } from "../../environments/primary";
-import { readHostedPairingRequest } from "../../hostedPairing";
+import { readHostedPairingRequest } from "../../utils/hostedPairing";
 import { resolveRemotePairingTarget } from "@deckcode/shared/remote";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";

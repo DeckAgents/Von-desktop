@@ -48,15 +48,15 @@ import {
   ComboboxListVirtualized,
 } from "../ui/combobox";
 import { ModelEsque } from "./providerIconUtils";
-import { isCommandPaletteOpen } from "../../commandPaletteBus";
-import { registerModelPickerContent } from "../../modelPickerVisibility";
+import { isCommandPaletteOpen } from "../../stores/commandPaletteBus";
+import { registerModelPickerContent } from "../../models/modelPickerVisibility";
 import { primaryServerKeybindingsAtom } from "../../state/server";
 import {
   modelPickerJumpCommandForIndex,
   modelPickerJumpIndexFromCommand,
   resolveShortcutCommand,
   shortcutLabelForCommand,
-} from "../../keybindings";
+} from "../../utils/keybindings";
 import {
   useEnvironmentModelPreferences,
   useToggleEnvironmentModelFavorite,
@@ -71,9 +71,9 @@ import {
   isProviderInstancePickerVisible,
   shouldShowInstanceBadge,
   type ProviderInstanceEntry,
-} from "../../providerInstances";
-import { providerModelKey, sortProviderModelItems } from "../../modelOrdering";
-import { hasRuntimeModelCatalog } from "../../providerModels";
+} from "../../models/providerInstances";
+import { providerModelKey, sortProviderModelItems } from "../../models/modelOrdering";
+import { hasRuntimeModelCatalog } from "../../models/providerModels";
 
 type ModelPickerItem = {
   slug: string;

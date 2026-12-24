@@ -38,7 +38,7 @@ import { filesystemEnvironment, useFilesystemReadAccess } from "~/state/filesyst
 import { useEnvironmentQuery } from "~/state/query";
 import { useAtomCommand } from "~/state/use-atom-command";
 import { vcsEnvironment } from "~/state/vcs";
-import { useThreadRepositoryPins, useThreadRepositoryPinsStore } from "~/threadRepositoryPinsStore";
+import { useThreadRepositoryPins, useThreadRepositoryPinsStore } from "~/stores/threadRepositoryPinsStore";
 
 import { GitActionsControl } from "../GitActionsControl";
 import { Menu, MenuItem, MenuItemLabel, MenuPopup, MenuTrigger } from "../ui/menu";

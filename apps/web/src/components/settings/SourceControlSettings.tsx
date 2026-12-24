@@ -53,7 +53,7 @@ import { PullRequestGlyph } from "~/components/pullRequest/pullRequestIcons";
 import { sourceControlInstallHintText } from "@deckcode/client-runtime/contract-labels";
 import { isSourceControlProviderOffered } from "@deckcode/client-runtime/operations/projects";
 import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
-import { sourceControlIcon } from "~/sourceControlPresentation";
+import { sourceControlIcon } from "~/utils/sourceControlPresentation";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
 const EMPTY_DISCOVERY_RESULT: SourceControlDiscoveryResult = {

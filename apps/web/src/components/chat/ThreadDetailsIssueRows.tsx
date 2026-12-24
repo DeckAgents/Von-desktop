@@ -5,7 +5,7 @@ import { MessageSquareIcon } from "lucide-react";
 import { useState, type MouseEvent } from "react";
 
 import { cn } from "~/lib/utils";
-import { useRightPanelStore } from "~/rightPanelStore";
+import { useRightPanelStore } from "~/stores/rightPanelStore";
 import { useServerConfigs } from "~/state/entities";
 import { useLinkedIssueDetail } from "~/state/issues";
 

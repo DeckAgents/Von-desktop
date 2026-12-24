@@ -9,7 +9,7 @@ import {
 } from "@deckcode/client-runtime/state/runtime";
 import { useContext } from "react";
 
-import { type ComposerThreadTarget, useComposerDraftStore } from "../../composerDraftStore";
+import { type ComposerThreadTarget, useComposerDraftStore } from "../../stores/composerDraftStore";
 import { environmentThreadShells, threadEnvironment } from "../../state/threads";
 import { useOrchestrationCommand } from "../../state/use-orchestration-command";
 import { stackedThreadToast, toastManager } from "../ui/toast";

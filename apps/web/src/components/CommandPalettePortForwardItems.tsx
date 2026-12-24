@@ -10,7 +10,7 @@ import { CableIcon, ClipboardCopyIcon, ExternalLinkIcon, SquareIcon } from "luci
 
 import { writeTextToClipboard } from "../hooks/useCopyToClipboard";
 import { readLocalApi } from "../localApi";
-import { useThreadDiscoveredPorts } from "../portDiscoveryState";
+import { useThreadDiscoveredPorts } from "../stores/portDiscoveryState";
 import { useEnvironments } from "../state/environments";
 import {
   canForwardPorts,

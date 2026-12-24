@@ -7,7 +7,7 @@ import {
   hasNotificationSound,
   NOTIFICATION_MODE_LABELS,
   unlockNotificationAudio,
-} from "../../threadNotifications";
+} from "../../utils/threadNotifications";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
 import { SettingsRow } from "./settingsLayout";
 import { useSearchableSetting } from "./settingsSearch";

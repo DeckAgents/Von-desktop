@@ -19,22 +19,22 @@ import {
   composerTargetKey,
   hydrateImagesFromPersisted,
   useComposerDraftStore,
-} from "../../composerDraftStore";
+} from "../../stores/composerDraftStore";
 import { type ComposerPromptEditorHandle } from "../ComposerPromptEditorTiptap";
 import {
   MAX_STASH_ENTRIES,
   type PromptStashEntry,
   partitionStashAttachments,
   usePromptStashStore,
-} from "../../promptStashStore";
-import type { PendingUserInputProgress } from "../../pendingUserInput";
-import { type PendingUserInput } from "../../session-logic";
-import { type ReviewCommentContext } from "../../reviewCommentContext";
-import { collapseExpandedComposerCursor } from "../../composer-logic";
-import { collectComposerPromptInlineTokens } from "../../composer-editor-mentions";
+} from "../../stores/promptStashStore";
+import type { PendingUserInputProgress } from "../../utils/pendingUserInput";
+import { type PendingUserInput } from "../../utils/session-logic";
+import { type ReviewCommentContext } from "../../utils/reviewCommentContext";
+import { collapseExpandedComposerCursor } from "../../composer/composer-logic";
+import { collectComposerPromptInlineTokens } from "../../composer/composer-editor-mentions";
 import { compressImageForStash } from "../../lib/imageCompression";
 import { formatInlineContextReference } from "~/lib/composerContextReferences";
-import { isCommandPaletteOpen } from "../../commandPaletteBus";
+import { isCommandPaletteOpen } from "../../stores/commandPaletteBus";
 import { pendingDraftWork } from "./pendingDraftWork";
 import { countPreparingComposerImages } from "./preparingComposerImages";
 import {
@@ -55,7 +55,7 @@ import { composerImageDedupKey } from "./composerAttachmentFiles";
 import { replaceComposerContextReferences } from "@deckcode/shared/composerContextReferences";
 import { resizeSnapShotSource } from "../../lib/snapShotSource";
 import { registerCommands } from "../../shortcuts/dispatcher";
-import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../../terminalUiStateStore";
+import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../../stores/terminalUiStateStore";
 import { toastManager } from "../ui/toast";
 import type { useComposerTriggerState } from "./useComposerTriggerState";
 import {

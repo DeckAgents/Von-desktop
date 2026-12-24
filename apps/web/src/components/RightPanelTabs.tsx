@@ -1,6 +1,6 @@
 import { msg, T, useGT, useMessages } from "gt-react";
 import { useChatSideMode } from "../chat-side/mode/useChatSideMode";
-import { contextMenuSourceOf } from "../contextMenuSource";
+import { contextMenuSourceOf } from "../utils/contextMenuSource";
 import { m, type MessageResolver } from "../i18n/messages";
 import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
 import { scopeThreadRef } from "@deckcode/client-runtime/environment";
@@ -78,13 +78,13 @@ import {
 } from "react";
 
 import { isElectron } from "~/env";
-import type { DesktopPreviewOverlay } from "~/previewStateStore";
-import { linkedThreadTitle } from "~/linkedThreadSurface";
-import type { RightPanelSurface } from "~/rightPanelStore";
+import type { DesktopPreviewOverlay } from "~/stores/previewStateStore";
+import { linkedThreadTitle } from "~/utils/linkedThreadSurface";
+import type { RightPanelSurface } from "~/stores/rightPanelStore";
 import { cn } from "~/lib/utils";
 import { issueStatePresentation } from "~/components/issue/issuePresentation";
 import { issueEnvironment } from "~/state/issues";
-import { resolveShortcutCommand, type ShortcutMatchContext } from "~/keybindings";
+import { resolveShortcutCommand, type ShortcutMatchContext } from "~/utils/keybindings";
 import { readLocalApi } from "~/localApi";
 import { useStableCallback } from "~/hooks/useStableCallback";
 import { Button } from "~/components/ui/button";
@@ -113,7 +113,7 @@ import {
   useSharedPullRequestSummary,
 } from "~/state/pullRequests";
 import { useEnvironmentQuery } from "~/state/query";
-import { COLLAPSED_SIDEBAR_TITLEBAR_INSET_CLASS } from "~/workspaceTitlebar";
+import { COLLAPSED_SIDEBAR_TITLEBAR_INSET_CLASS } from "~/theme/workspaceTitlebar";
 
 import { PreviewPanelShell, type PreviewPanelMode } from "./preview/PreviewPanelShell";
 import { FaviconImage } from "./preview/PreviewFaviconIcon";

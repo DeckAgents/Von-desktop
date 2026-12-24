@@ -21,7 +21,7 @@ import {
 } from "~/state/sourceControlActions";
 import { cn } from "~/lib/utils";
 import { parsePullRequestReference } from "@deckcode/client-runtime/pull-request-link-input";
-import { getSourceControlPresentation } from "~/sourceControlPresentation";
+import { getSourceControlPresentation } from "~/utils/sourceControlPresentation";
 import { useEnvironmentQuery } from "~/state/query";
 import { readEnvironmentScope, useEnvironmentScope } from "~/state/session";
 import { vcsEnvironment } from "~/state/vcs";

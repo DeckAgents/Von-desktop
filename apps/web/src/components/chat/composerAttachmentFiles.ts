@@ -9,7 +9,7 @@ import {
 } from "@deckcode/client-runtime/state/attachments";
 import { msg } from "gt-react";
 
-import type { ComposerFileAttachment, ComposerImageAttachment } from "../../composerDraftStore";
+import type { ComposerFileAttachment, ComposerImageAttachment } from "../../stores/composerDraftStore";
 import { m, type MessageResolver } from "../../i18n/messages";
 import { isHeicImageFile } from "../../lib/imageCompression";
 import { isVideoAttachment, videoMimeType } from "../../types";

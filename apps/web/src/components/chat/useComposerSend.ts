@@ -3,7 +3,7 @@ import { msg } from "gt-react";
 import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import { isClearComposerCommand, parseSideChatCommand } from "@deckcode/shared/composerTrigger";
-import { readWorktreeBaseBranch } from "../../worktreeRepositoryChoiceStore";
+import { readWorktreeBaseBranch } from "../../stores/worktreeRepositoryChoiceStore";
 import { armFreshSession, disarmFreshSession, readFreshSessionArm } from "./freshSessionArms";
 import {
   mergeDirectPreviewAnnotation,
@@ -67,7 +67,7 @@ import {
   type ComposerSubmissionIntent,
   collapseExpandedComposerCursor,
   hasPlanSlashCommand,
-} from "../../composer-logic";
+} from "../../composer/composer-logic";
 import { type ChatMessage, DEFAULT_INTERACTION_MODE } from "../../types";
 import { recordPromptSent } from "../GitHubStarPrompt";
 import { stackedThreadToast, toastManager } from "../ui/toast";
@@ -75,7 +75,7 @@ import { writeTextToClipboard } from "~/hooks/useCopyToClipboard";
 import { newMessageId, newThreadId } from "~/lib/utils";
 import { useNewThreadHandler } from "../../hooks/useHandleNewThread";
 import { readPendingWorkspaceDefault } from "../../lib/draftWorkspaceDefaults";
-import { buildThreadRouteParams } from "../../threadRoutes";
+import { buildThreadRouteParams } from "../../utils/threadRoutes";
 import {
   beginBackgroundDraftSubmissionByRef,
   clearBackgroundDraftSubmissionByRef,
@@ -90,7 +90,7 @@ import {
   type DraftThreadEnvMode,
   useComposerDraftStore,
   DraftId,
-} from "../../composerDraftStore";
+} from "../../stores/composerDraftStore";
 import type { TerminalContextDraft } from "../../lib/terminalContext";
 import {
   collectInlineContextIds,
@@ -135,7 +135,7 @@ import {
 import { fileAttachmentCapabilityBlockReason } from "./composerAttachmentFiles";
 import { useLinkedEnvironments } from "../../state/peerLinks";
 import { readEnvironmentScope } from "../../state/session";
-import { ensureWorktreeLayoutApproved } from "../../worktreeLayoutApproval";
+import { ensureWorktreeLayoutApproved } from "../../utils/worktreeLayoutApproval";
 import { useOrchestrationCommand } from "../../state/use-orchestration-command";
 import {
   ATTACHMENT_ONLY_BOOTSTRAP_PROMPT,
@@ -154,11 +154,11 @@ import type {
   EnvironmentThreadShell,
 } from "@deckcode/client-runtime/state/shell";
 import type { Dispatch } from "react";
-import type { ComposerThreadTarget } from "../../composerDraftStore";
-import type { ProviderInstanceEntry } from "../../providerInstances";
+import type { ComposerThreadTarget } from "../../stores/composerDraftStore";
+import type { ProviderInstanceEntry } from "../../models/providerInstances";
 import type { SessionPhase } from "../../types";
-import type { DraftSessionState } from "../../composerDraftStore";
-import type { ComposerHandleRef } from "../../composerHandleContext";
+import type { DraftSessionState } from "../../stores/composerDraftStore";
+import type { ComposerHandleRef } from "../../composer/composerHandleContext";
 import type { useLogicalProjectEnvironments } from "../../hooks/useLogicalProjectEnvironments";
 import type { useDraftEnvironmentRouting } from "./useDraftEnvironmentRouting";
 import type { useLocalDispatchState } from "./useLocalDispatchState";

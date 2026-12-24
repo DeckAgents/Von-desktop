@@ -10,7 +10,7 @@ import { useSyncExternalStore } from "react";
 
 import { readPreviewStreamAccess } from "~/state/previewStream";
 import { readPreparedConnection } from "~/state/session";
-import { previewStateAtom, type ThreadPreviewState } from "~/previewStateStore";
+import { previewStateAtom, type ThreadPreviewState } from "~/stores/previewStateStore";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 
 interface WebKitVideo {

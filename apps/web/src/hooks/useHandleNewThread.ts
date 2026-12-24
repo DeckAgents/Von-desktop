@@ -17,7 +17,7 @@ import {
   type DraftThreadEnvMode,
   type DraftThreadState,
   useComposerDraftStore,
-} from "../composerDraftStore";
+} from "../stores/composerDraftStore";
 import { newDraftId, newThreadId } from "../lib/utils";
 import { orderItemsByPreferredIds } from "../components/Sidebar.logic";
 import {
@@ -48,8 +48,8 @@ import { peekT3ProjectFile, readT3ProjectFile } from "../lib/deckProjectFileDefa
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { environmentSummaries } from "../state/presentation";
 import { environmentServerConfigsAtom } from "../state/server";
-import { resolveThreadRouteTarget } from "../threadRoutes";
-import { legacyProjectCwdPreferenceKey, useUiStateStore } from "../uiStateStore";
+import { resolveThreadRouteTarget } from "../utils/threadRoutes";
+import { legacyProjectCwdPreferenceKey, useUiStateStore } from "../stores/uiStateStore";
 import { getClientSettings, useClientSettings } from "./useSettings";
 import { getLocalStorageItem, useLocalStorage } from "./useLocalStorage";
 import * as Schema from "effect/Schema";
@@ -57,7 +57,7 @@ import { useAtomValue } from "@effect/atom-react";
 import { defaultProjectFallbackReadyAtom } from "../state/projects";
 import { useThreadRouteTarget } from "./useThreadRouteTarget";
 import { readUnloadedThreadCount } from "../state/olderSettledShelf";
-import { resolveProjectDefaultProviderModelSelection } from "../providerInstances";
+import { resolveProjectDefaultProviderModelSelection } from "../models/providerInstances";
 import { resolveNewThreadModelSelection } from "@deckcode/shared/usageLimits";
 
 export const LAST_USED_PROJECT_STORAGE_KEY = "deckcode:last-used-project:v1";

@@ -6,10 +6,10 @@ import {
   getProjectOrderKey,
   selectProjectGroupingSettings,
 } from "@deckcode/client-runtime/state/project-grouping";
-import { buildSidebarProjectSnapshots } from "../sidebarProjectGrouping";
+import { buildSidebarProjectSnapshots } from "../utils/sidebarProjectGrouping";
 import { useEnvironmentIdentities, usePrimaryEnvironmentId } from "../state/environments";
 import { useDelegatedUnderParent, useProjects, useQuietThreadShells } from "../state/entities";
-import { legacyProjectCwdPreferenceKey, useUiStateStore } from "../uiStateStore";
+import { legacyProjectCwdPreferenceKey, useUiStateStore } from "../stores/uiStateStore";
 import { filterChatSideProjects } from "../chat-side/mode/chatSideMode";
 import { useChatSideMode } from "../chat-side/mode/useChatSideMode";
 import { isDefaultChatContainer } from "../chat-side/notebooks/defaultChatContainer";

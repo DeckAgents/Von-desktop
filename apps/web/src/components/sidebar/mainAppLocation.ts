@@ -1,8 +1,8 @@
 import { useNavigate, useRouter, type AnyRouter } from "@tanstack/react-router";
 
-import { GUEST_PAGE_PATH } from "../../guestPage";
+import { GUEST_PAGE_PATH } from "../../utils/guestPage";
 import { withoutAssistantCitationHash } from "../../lib/assistantCitationNavigation";
-import { resolveThreadRouteTarget, type ThreadRouteTarget } from "../../threadRoutes";
+import { resolveThreadRouteTarget, type ThreadRouteTarget } from "../../utils/threadRoutes";
 
 /** Settings and Usage open as modals over the last main-app view. */
 export function isAppModalPage(pathname: string) {

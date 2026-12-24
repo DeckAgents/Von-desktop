@@ -23,8 +23,8 @@ import {
   composerFileMatchesReattachMarker,
   composerFileNeedsReattach,
   useComposerDraftStore,
-} from "../../composerDraftStore";
-import { type PendingUserInput } from "../../session-logic";
+} from "../../stores/composerDraftStore";
+import { type PendingUserInput } from "../../utils/session-logic";
 import {
   asKnownContextRecord,
   composerContextImportLookupIds,
@@ -41,7 +41,7 @@ import {
 } from "~/lib/composerContextRecords";
 import { assetEnvironment } from "~/state/assets";
 import { copiedComposerAttachmentFile } from "~/lib/copiedComposerAttachments";
-import { countQuestionAttachments, questionAttachmentDraftId } from "../../questionAttachments";
+import { countQuestionAttachments, questionAttachmentDraftId } from "../../composer/questionAttachments";
 import { collectInlineContextIds } from "../../lib/composerContextReferences";
 import { elementContextToPreviewAnnotation } from "../../lib/elementContext";
 import { orchestrationEnvironment } from "~/state/orchestration";

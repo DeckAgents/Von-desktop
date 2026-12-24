@@ -9,13 +9,13 @@ import type {
   SideThreadOpenTarget,
 } from "@deckcode/contracts";
 
-import type { ToolCallDiffTarget } from "../diffPanelStore";
+import type { ToolCallDiffTarget } from "../stores/diffPanelStore";
 import type { LinkedThreadTarget } from "@deckcode/client-runtime/linked-thread";
 import type { useNavigate } from "@tanstack/react-router";
 
 import { getClientSettings } from "../hooks/useSettings";
-import { linkedThreadRouteParams } from "../linkedThreadSurface";
-import { rightPanelHostRef, useRightPanelStore } from "../rightPanelStore";
+import { linkedThreadRouteParams } from "../utils/linkedThreadSurface";
+import { rightPanelHostRef, useRightPanelStore } from "../stores/rightPanelStore";
 
 /** Whether an event started in the side chat pane (`data-side-chat-pane`), which the main chat ignores. */
 export function isInSideChatPane(target: EventTarget | null): boolean {

@@ -1,7 +1,7 @@
 import { msg } from "gt-react";
 import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@deckcode/contracts";
 import type { UsageChartMetric } from "./UsageProviderChart";
-import { resolveShortcutCommand, type ShortcutEventLike } from "../../keybindings";
+import { resolveShortcutCommand, type ShortcutEventLike } from "../../utils/keybindings";
 
 export type UsageMetric = UsageChartMetric | "limits";
 export const METRIC_OPTIONS = [

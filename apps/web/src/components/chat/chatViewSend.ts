@@ -22,7 +22,7 @@ import {
   getUploadedAttachments,
   refreshExpiredAttachmentUploads,
 } from "../../lib/attachmentUploadQueue";
-import { findRevertCheckpoint } from "../../session-logic";
+import { findRevertCheckpoint } from "../../utils/session-logic";
 import { type ChatMessage } from "../../types";
 import { randomUUID } from "~/lib/utils";
 import { stackedThreadToast, toastManager } from "../ui/toast";
@@ -33,10 +33,10 @@ import {
   type ComposerThreadTarget,
   useComposerDraftStore,
   DraftId,
-} from "../../composerDraftStore";
+} from "../../stores/composerDraftStore";
 import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@deckcode/shared/composerContextReferences";
 import { createModelSelection } from "@deckcode/shared/model";
-import type { ProviderInstanceEntry } from "../../providerInstances";
+import type { ProviderInstanceEntry } from "../../models/providerInstances";
 import { getComposerPromptInjectionState, getComposerProviderState } from "./composerProviderState";
 import {
   formatOutgoingPrompt,

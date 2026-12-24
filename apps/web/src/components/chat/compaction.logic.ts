@@ -5,7 +5,7 @@ import { getActiveLocale, m, type MessageResolver } from "../../i18n/messages";
 import {
   resolveSelectableProviderInstanceEntry,
   type ProviderInstanceEntry,
-} from "../../providerInstances";
+} from "../../models/providerInstances";
 
 function providerSupportsManualCompaction(
   provider: ProviderInstanceEntry | null | undefined,

@@ -6,7 +6,7 @@ import type {
   ProjectId,
   ScopedProjectRef,
 } from "@deckcode/contracts";
-import type { ComposerThreadDraftState, DraftThreadEnvMode } from "../composerDraftStore";
+import type { ComposerThreadDraftState, DraftThreadEnvMode } from "../stores/composerDraftStore";
 
 type ComposerModelSelectionState = Pick<
   ComposerThreadDraftState,

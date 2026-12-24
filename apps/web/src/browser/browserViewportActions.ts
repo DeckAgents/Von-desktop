@@ -6,7 +6,7 @@ import { msg } from "gt-react";
 
 import { toastManager } from "~/components/ui/toast";
 import { m } from "~/i18n/messages";
-import { updatePreviewServerSnapshot } from "~/previewStateStore";
+import { updatePreviewServerSnapshot } from "~/stores/previewStateStore";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { previewEnvironment } from "~/state/preview";
 

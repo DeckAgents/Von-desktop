@@ -5,7 +5,7 @@ import {
   type ScopedThreadRef,
 } from "@deckcode/contracts";
 
-import type { ComposerImageAttachment } from "~/composerDraftStore";
+import type { ComposerImageAttachment } from "~/stores/composerDraftStore";
 import { usePreviewAvailable } from "~/browser/previewRuntime";
 import { useEnvironmentScope } from "~/state/session";
 

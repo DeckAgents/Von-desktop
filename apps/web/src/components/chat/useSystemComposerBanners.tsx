@@ -35,7 +35,7 @@ import {
   resolveServerConfigVersionMismatch,
   resolveServerSelfUpdateCapability,
   supportsDesktopAppUpdate,
-} from "../../versionSkew";
+} from "../../utils/versionSkew";
 
 export type EnvironmentUnavailableState = {
   readonly environmentId: EnvironmentId;

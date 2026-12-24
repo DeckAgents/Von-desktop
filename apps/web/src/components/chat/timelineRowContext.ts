@@ -1,4 +1,4 @@
-import type { ToolCallDiffTarget } from "../../diffPanelStore";
+import type { ToolCallDiffTarget } from "../../stores/diffPanelStore";
 import type { SideThreadOpenIntent } from "@deckcode/client-runtime/side-thread";
 import type { ThreadRunSummary } from "@deckcode/client-runtime/state/models";
 import type {
@@ -24,7 +24,7 @@ import type { WorkflowOpening } from "@deckcode/client-runtime/state/subagentRun
 import { useEffect, useRef, createContext, type MouseEvent, type ReactNode } from "react";
 import { type LegendListRef } from "@legendapp/list/react";
 import type { CodexArtifactTemplate } from "@deckcode/shared/codexArtifactTemplates";
-import type { PendingApproval } from "../../session-logic";
+import type { PendingApproval } from "../../utils/session-logic";
 import { type ChatFileAttachment } from "../../types";
 import { type ExpandedImageItem, ExpandedImagePreview } from "./ExpandedImagePreview";
 import { type AssistantCitationTarget } from "./AssistantCitationSource";

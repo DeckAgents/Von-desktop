@@ -11,7 +11,7 @@ import {
 import { unknownThreadLinkLabel } from "@deckcode/shared/threadLinksCopy";
 import { resolveLinkedThreadOpen } from "@deckcode/client-runtime/linked-thread";
 
-import { configuredHostedAppUrl } from "../../hostedPairing";
+import { configuredHostedAppUrl } from "../../utils/hostedPairing";
 import { useThreadRefs, useThreadShell } from "../../state/entities";
 import { useConnectedEnvironmentIds, useEnvironmentIdentities } from "../../state/environments";
 import { useSideThreadTrigger } from "../../hooks/useSideThreadTrigger";

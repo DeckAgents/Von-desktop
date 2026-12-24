@@ -61,8 +61,8 @@ import {
   hasInstanceBadge,
   shouldShowInstanceBadge,
   type ProviderInstanceEntry,
-} from "../../providerInstances";
-import { formatShortTimestamp } from "../../timestampFormat";
+} from "../../models/providerInstances";
+import { formatShortTimestamp } from "../../utils/timestampFormat";
 import { getTriggerDisplayModelName } from "./providerIconUtils";
 import { ProviderInstanceIcon, providerTextColor } from "./ProviderInstanceIcon";
 import { cn } from "~/lib/utils";

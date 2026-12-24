@@ -11,7 +11,7 @@ import {
   isProviderInstancePickerReady,
   shouldShowInstanceBadge,
   type ProviderInstanceEntry,
-} from "../../providerInstances";
+} from "../../models/providerInstances";
 
 function describeUnavailableInstance(
   entry: ProviderInstanceEntry,

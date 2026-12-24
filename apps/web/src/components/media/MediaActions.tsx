@@ -1,5 +1,5 @@
 import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
-import { contextMenuSourceOf } from "../../contextMenuSource";
+import { contextMenuSourceOf } from "../../utils/contextMenuSource";
 import {
   formatFilePathForClipboard,
   type MediaActionId,

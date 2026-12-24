@@ -1,6 +1,6 @@
 import type { AnyRouter } from "@tanstack/react-router";
-import { dismissContextMenu } from "../contextMenuFallback";
-import { useRightPanelStore } from "../rightPanelStore";
+import { dismissContextMenu } from "../utils/contextMenuFallback";
+import { useRightPanelStore } from "../stores/rightPanelStore";
 
 const AREA_SELECTOR = "[data-workspace-area]";
 const FOCUS_BOUNDARY_SELECTOR =

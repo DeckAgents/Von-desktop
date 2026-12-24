@@ -13,8 +13,8 @@ import { useClientSettings } from "../../hooks/useSettings";
 import {
   defaultModelSelectionsAreMixed,
   getCustomModelOptionsByInstance,
-} from "../../modelSelection";
-import { providerInstanceEntriesFor } from "../../providerInstances";
+} from "../../models/modelSelection";
+import { providerInstanceEntriesFor } from "../../models/providerInstances";
 import { useEnvironmentProviders, useEnvironments } from "../../state/environments";
 import { firstManagedDenial } from "../../state/managedPolicy";
 import { EMPTY_SERVER_PROVIDERS } from "../../state/server";

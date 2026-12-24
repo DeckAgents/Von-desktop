@@ -12,8 +12,8 @@ import { type CustomModelDefinition, normalizeCustomModelSlug } from "@deckcode/
 import { useStableCallback } from "../../hooks/useStableCallback";
 import type { MessageResolver } from "../../i18n/messages";
 import { cn } from "../../lib/utils";
-import { sortModelsForProviderInstance } from "../../modelOrdering";
-import { MAX_CUSTOM_MODEL_LENGTH } from "../../modelSelection";
+import { sortModelsForProviderInstance } from "../../models/modelOrdering";
+import { MAX_CUSTOM_MODEL_LENGTH } from "../../models/modelSelection";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Switch } from "../ui/switch";

@@ -19,7 +19,7 @@ import {
 } from "react";
 
 import { stackedThreadToast, toastManager } from "../../components/ui/toast";
-import { contextMenuSourceOf } from "../../contextMenuSource";
+import { contextMenuSourceOf } from "../../utils/contextMenuSource";
 import { m } from "../../i18n/messages";
 import { readLocalApi } from "../../localApi";
 import { cn } from "~/lib/utils";

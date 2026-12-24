@@ -48,7 +48,7 @@ import { useEnvironmentQuery } from "../state/query";
 import { linkedPullRequestDetailAtom, useSharedPullRequestSummary } from "../state/pullRequests";
 import { useThreadRunningTerminalIds } from "../state/terminalSessions";
 import { vcsEnvironment } from "../state/vcs";
-import { useUiStateStore } from "../uiStateStore";
+import { useUiStateStore } from "../stores/uiStateStore";
 import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
 import {
   pullRequestMatchesSearchQuery,

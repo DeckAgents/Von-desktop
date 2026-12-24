@@ -7,7 +7,7 @@ import { useAtomValue } from "@effect/atom-react";
 import type { DesktopAppActivationRequest } from "@deckcode/contracts";
 import { msg } from "gt-react";
 
-import { handleDesktopAppActivationRequest } from "../desktopAppActivation";
+import { handleDesktopAppActivationRequest } from "../utils/desktopAppActivation";
 import { m } from "../i18n/messages";
 import { newProjectId } from "../lib/utils";
 import { readProjects, waitForProject } from "../state/entities";

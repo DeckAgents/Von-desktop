@@ -52,11 +52,11 @@ import {
 import { msg, T, useGT, useLocale, useMessages, Var } from "gt-react";
 import { m, type MessageResolver } from "../../i18n/messages";
 
-import { formatRelativeTime } from "../../timestampFormat";
+import { formatRelativeTime } from "../../utils/timestampFormat";
 import { useClientSettings, useEnvironmentSettings } from "../../hooks/useSettings";
-import { getCustomModelOptionsByInstance, selectsPlanAgent } from "../../modelSelection";
-import { providerInstanceEntriesFor } from "../../providerInstances";
-import { requestConfirmDialog } from "../../confirmDialog";
+import { getCustomModelOptionsByInstance, selectsPlanAgent } from "../../models/modelSelection";
+import { providerInstanceEntriesFor } from "../../models/providerInstances";
+import { requestConfirmDialog } from "../../utils/confirmDialog";
 import { webhookAddress } from "@deckcode/client-runtime/webhook-address";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
@@ -72,7 +72,7 @@ import {
   useThreadShell,
   useVisibleThreadShells,
 } from "../../state/entities";
-import { buildThreadRouteParams } from "../../threadRoutes";
+import { buildThreadRouteParams } from "../../utils/threadRoutes";
 import { scopeThreadRef } from "@deckcode/client-runtime/environment";
 import { environmentAtomList, environmentIdsKey } from "../../state/environmentAtomList";
 import { usePaginatedBranches, useThreadSearch } from "../../state/queries";

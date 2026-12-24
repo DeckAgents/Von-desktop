@@ -7,7 +7,7 @@ import type {
 } from "@pierre/trees";
 
 import { resolveFileDiffPath } from "~/lib/diffRendering";
-import { basenameOfPath, resolvePierreIconForEntry, DECK_PIERRE_ICONS } from "~/pierre-icons";
+import { basenameOfPath, resolvePierreIconForEntry, DECK_PIERRE_ICONS } from "~/theme/pierre-icons";
 
 export interface DiffFileTreeEntry {
   readonly path: string;

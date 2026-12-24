@@ -24,7 +24,7 @@ import {
   type ThemeAppearance,
   type ThemeHalves,
   type ThemePreferenceMode,
-} from "../themePalette";
+} from "../theme/themePalette";
 
 type Theme = ThemePreference;
 type ThemeSnapshot = {

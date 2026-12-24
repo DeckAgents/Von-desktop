@@ -12,7 +12,7 @@ import { msg } from "gt-react";
 
 import { stackedThreadToast, toastManager } from "../components/ui/toast";
 import { m } from "../i18n/messages";
-import type { SidebarProjectGroupMember } from "../sidebarProjectGrouping";
+import type { SidebarProjectGroupMember } from "../utils/sidebarProjectGrouping";
 import { useProjects, useServerConfigs } from "../state/entities";
 import { readEnvironment } from "../state/environments";
 import { projectEnvironment } from "../state/projects";

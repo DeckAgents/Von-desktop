@@ -8,7 +8,7 @@ import { isInSideChatPane } from "~/lib/sideChatPane";
 import { pullRequestEnvironment } from "~/state/pullRequests";
 import { useAtomCommand } from "~/state/use-atom-command";
 
-import { isCommandPaletteOpen } from "~/commandPaletteBus";
+import { isCommandPaletteOpen } from "~/stores/commandPaletteBus";
 
 import { GuideRail } from "./GuideRail";
 import { GuideStop } from "./GuideStop";

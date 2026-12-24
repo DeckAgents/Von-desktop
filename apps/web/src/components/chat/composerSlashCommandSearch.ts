@@ -5,7 +5,7 @@ import {
 } from "@deckcode/shared/searchRanking";
 
 import type { ComposerCommandItem } from "./ComposerCommandMenu";
-import { scoreProviderSkill } from "../../providerSkillSearch";
+import { scoreProviderSkill } from "../../models/providerSkillSearch";
 
 type SlashSearchItem = Extract<
   ComposerCommandItem,

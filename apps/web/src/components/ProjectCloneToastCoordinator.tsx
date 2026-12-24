@@ -28,7 +28,7 @@ import {
 } from "../state/projectClones";
 import { sourceControlEnvironment } from "../state/sourceControl";
 import { useAtomCommand } from "../state/use-atom-command";
-import { type DraftId, useComposerDraftStore } from "../composerDraftStore";
+import { type DraftId, useComposerDraftStore } from "../stores/composerDraftStore";
 import { toastManager } from "./ui/toast";
 import { stackedThreadToast } from "./ui/toastHelpers";
 

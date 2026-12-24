@@ -32,7 +32,7 @@ import {
   workEntryDisplayIndicatesToolFailure,
   workEntrySignalsSevereFailure,
   workLogEntryIsToolLike,
-} from "../../session-logic";
+} from "../../utils/session-logic";
 import ChatMarkdown from "../ChatMarkdown";
 import { ChatMarkdownAssetImage } from "./ChatMarkdownMedia";
 import type { ExpandedImagePreview } from "./ExpandedImagePreview";
@@ -61,7 +61,7 @@ import {
 } from "./MessagesTimeline.logic";
 import { cn } from "~/lib/utils";
 import type { MessageResolver } from "~/i18n/messages";
-import { formatUpcomingTimestamp } from "../../timestampFormat";
+import { formatUpcomingTimestamp } from "../../utils/timestampFormat";
 import { FetchedToolOutput, V2ItemInspector } from "./V2ItemInspector";
 import { useConversationCapabilities } from "../../chat-side/conversation/ConversationCapabilities";
 import { CreatedDocumentLines } from "../../chat-side/conversation/CreatedDocumentLines";

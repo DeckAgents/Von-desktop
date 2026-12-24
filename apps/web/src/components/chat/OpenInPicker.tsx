@@ -9,18 +9,18 @@ import {
 import { T, useGT, useMessages, Var } from "gt-react";
 import { memo, use, useRef } from "react";
 import { BackgroundThreadContext } from "./backgroundThread";
-import { shortcutLabelForCommand } from "../../keybindings";
+import { shortcutLabelForCommand } from "../../utils/keybindings";
 import type { FileManagerAction } from "./OpenInPicker.logic";
 import { OPEN_FAVORITE_EDITOR_ATTRIBUTE } from "./OpenInPickerShortcut";
-import { usePreferredEditor } from "../../editorPreferences";
-import { editorLabelForPlatform } from "../../editorLabels";
+import { usePreferredEditor } from "../../utils/editorPreferences";
+import { editorLabelForPlatform } from "../../utils/editorLabels";
 import type { MessageResolver } from "../../i18n/messages";
 import {
   openRemoteEditorUrl,
   useRemoteCapableEditors,
   useRemoteOpenHint,
   useRemoteOpenState,
-} from "../../remoteOpen";
+} from "../../utils/remoteOpen";
 import { useEnvironment } from "../../state/environments";
 import { ChevronDownIcon, SquareArrowOutUpRightIcon } from "lucide-react";
 

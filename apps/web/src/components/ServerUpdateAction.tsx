@@ -29,7 +29,7 @@ import { type ComponentProps, useRef, useState } from "react";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { m, type MessageResolver } from "../i18n/messages";
 
-import { requestConfirmDialog } from "~/confirmDialog";
+import { requestConfirmDialog } from "~/utils/confirmDialog";
 import { useCopyToClipboard } from "~/hooks/useCopyToClipboard";
 import { serverEnvironment, updateOutdatedServer } from "~/state/server";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
@@ -38,7 +38,7 @@ import { useServerConfigs } from "~/state/entities";
 import { useManagedPolicy } from "~/state/managedPolicy";
 import { environmentPresentations } from "~/state/presentation";
 import { ManagedControl } from "./ManagedPolicy";
-import { manualServerUpdateCommand } from "~/versionSkew";
+import { manualServerUpdateCommand } from "~/utils/versionSkew";
 import { crossesReleaseTrack } from "@deckcode/shared/cliRelease";
 import { Button } from "./ui/button";
 import { toastManager } from "./ui/toast";

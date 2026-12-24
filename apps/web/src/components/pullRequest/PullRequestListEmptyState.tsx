@@ -3,7 +3,7 @@ import { splitsSurrogatePair } from "@deckcode/shared/assistantCitations";
 import { T, useGT, Var } from "gt-react";
 import { PlusIcon, SearchIcon } from "lucide-react";
 
-import { openCommandPalette } from "../../commandPaletteBus";
+import { openCommandPalette } from "../../stores/commandPaletteBus";
 import { Button } from "../ui/button";
 import { PullRequestListGhost } from "./PullRequestGhosts";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "../ui/empty";

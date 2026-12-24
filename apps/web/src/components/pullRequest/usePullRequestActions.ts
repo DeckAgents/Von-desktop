@@ -29,15 +29,15 @@ import {
   derivePhysicalProjectKey,
   selectProjectGroupingSettings,
 } from "@deckcode/client-runtime/state/project-grouping";
-import { buildPhysicalToLogicalProjectKeyMap } from "~/sidebarProjectGrouping";
+import { buildPhysicalToLogicalProjectKeyMap } from "~/utils/sidebarProjectGrouping";
 import { useProjects } from "~/state/entities";
 import { usePrimaryEnvironmentId } from "~/state/environments";
 
-import { type DraftId, useComposerDraftStore } from "~/composerDraftStore";
+import { type DraftId, useComposerDraftStore } from "~/stores/composerDraftStore";
 import { useNewThreadHandler } from "~/hooks/useHandleNewThread";
 import { usePreparePullRequestThreadAction } from "~/state/sourceControlActions";
 import { trackPendingDraftCheckout } from "~/lib/draftWorkspaceDefaults";
-import type { ReviewCommentContext } from "~/reviewCommentContext";
+import type { ReviewCommentContext } from "~/utils/reviewCommentContext";
 import { pullRequestEnvironment } from "~/state/pullRequests";
 
 import { m } from "~/i18n/messages";

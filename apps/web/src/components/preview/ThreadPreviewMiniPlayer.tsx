@@ -41,7 +41,7 @@ import { useBrowserLayoutZoomFactor } from "~/browser/useBrowserLayoutZoomFactor
 import { Button } from "~/components/ui/button";
 import { toastManager } from "~/components/ui/toast";
 import { cn } from "~/lib/utils";
-import { useThreadPreviewState } from "~/previewStateStore";
+import { useThreadPreviewState } from "~/stores/previewStateStore";
 import {
   type PreviewMiniPlayerSize,
   type PreviewMiniPlayerSource,
@@ -49,8 +49,8 @@ import {
   browserMiniPlayerSource,
   previewMiniPlayerSourceKey,
   usePreviewMiniPlayerStore,
-} from "~/previewMiniPlayerStore";
-import { useRightPanelStore } from "~/rightPanelStore";
+} from "~/stores/previewMiniPlayerStore";
+import { useRightPanelStore } from "~/stores/rightPanelStore";
 import { useDeviceState } from "~/state/device";
 
 import { DeviceStreamView } from "../device/DeviceStreamView";

@@ -3,7 +3,7 @@ import { T, useMessages, Var } from "gt-react";
 import { ExternalLinkIcon, TriangleAlertIcon } from "lucide-react";
 
 import { useOpenLink } from "~/browser/useOpenLink";
-import { getSourceControlPresentationForKind } from "~/sourceControlPresentation";
+import { getSourceControlPresentationForKind } from "~/utils/sourceControlPresentation";
 
 import { Button } from "../ui/button";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "../ui/empty";

@@ -7,7 +7,7 @@ import {
 import { msg, T, useMessages } from "gt-react";
 import { ShieldIcon } from "lucide-react";
 import { memo, use } from "react";
-import { type PendingApproval } from "../../session-logic";
+import { type PendingApproval } from "../../utils/session-logic";
 import { InlineButton } from "../ui/button";
 import { Popover, PopoverPopup, PopoverTrigger } from "../ui/popover";
 import { ApprovalText } from "./ApprovalText";

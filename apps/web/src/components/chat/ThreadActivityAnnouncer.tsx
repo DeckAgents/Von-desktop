@@ -3,7 +3,7 @@ import { memo, useEffect, useRef } from "react";
 
 import { useLiveRegion } from "../../hooks/useLiveRegion";
 import { m } from "../../i18n/messages";
-import type { TimelineEntry } from "../../session-logic";
+import type { TimelineEntry } from "../../utils/session-logic";
 
 import {
   nextThreadAnnouncement,

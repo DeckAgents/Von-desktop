@@ -9,7 +9,7 @@ import { Atom } from "effect/reactivity";
 
 import { environmentCatalog } from "~/connection/catalog";
 import { isElectron } from "~/env";
-import { isPreviewSupportedInRuntime } from "~/previewStateStore";
+import { isPreviewSupportedInRuntime } from "~/stores/previewStateStore";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { primaryEnvironmentIdAtom } from "~/state/primaryEnvironment";
 import {

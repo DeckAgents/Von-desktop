@@ -1,7 +1,7 @@
-import { useNativeFileDrag } from "../useNativeFileDrag";
+import { useNativeFileDrag } from "../utils/useNativeFileDrag";
 import { resolvePathLinkTarget } from "@deckcode/shared/fileLinks";
 import { useAtomValue } from "@effect/atom-react";
-import { documentChipKindForFileName } from "~/pierre-icons";
+import { documentChipKindForFileName } from "~/theme/pierre-icons";
 import { isProviderSkillUserInvocable } from "@deckcode/client-runtime/providerSkills";
 import { formatProviderSkillDisplayName } from "@deckcode/shared/inlineSkills";
 import {
@@ -63,19 +63,19 @@ import {
   collapseExpandedComposerCursor,
   expandCollapsedComposerCursor,
   pastedPathQueryLength,
-} from "~/composer-logic";
+} from "~/composer/composer-logic";
 import { useStableCallback } from "~/hooks/useStableCallback";
 import { preserveReadingPosition } from "~/lib/preserveReadingPosition";
-import { caretLineDirection, ComposerTextDirectionExtension } from "~/composer-text-direction";
+import { caretLineDirection, ComposerTextDirectionExtension } from "~/composer/composer-text-direction";
 import {
   collapseShownMarkdownSource,
   ComposerMarkdownSourceExtension,
-} from "~/composer-markdown-source";
-import { MARKDOWN_SOURCE_MARK } from "~/composer-rich-text";
+} from "~/composer/composer-markdown-source";
+import { MARKDOWN_SOURCE_MARK } from "~/composer/composer-rich-text";
 import {
   collectComposerPromptInlineTokens,
   selectionTouchesMentionBoundary,
-} from "~/composer-editor-mentions";
+} from "~/composer/composer-editor-mentions";
 import {
   buildDocJson,
   ComposerBlockExtensions,
@@ -106,7 +106,7 @@ import {
   type SkillMeta,
   type SlashCommandMeta,
   type SlashCommandResolver,
-} from "~/composer-rich-text-doc";
+} from "~/composer/composer-rich-text-doc";
 import {
   convertCodeFenceOnEnter,
   exitCodeBlockOnClosingFence,
@@ -114,23 +114,23 @@ import {
   indentCodeBlock,
   indentedNewlineInCodeBlock,
   selectionInOneCodeBlock,
-} from "~/composer-code-block";
+} from "~/composer/composer-code-block";
 import {
   COMPOSER_UNDO_GROUP_DELAY,
   type ComposerChangeKind,
   groupUndoByChangeKind,
   markAsClipboardEdit,
   markAsCompositionReplace,
-} from "~/composer-undo-grouping";
+} from "~/composer/composer-undo-grouping";
 import { collectInlineContextIds } from "~/lib/composerContextReferences";
 import { resolveDiffThemeName } from "~/lib/diffRendering";
-import { isRichTextFormattingShortcut } from "~/keybindings";
+import { isRichTextFormattingShortcut } from "~/utils/keybindings";
 import { cn, isMacPlatform } from "~/lib/utils";
-import { isThreadNavigationShortcut } from "~/keybindings";
+import { isThreadNavigationShortcut } from "~/utils/keybindings";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { primaryServerKeybindingsAtom } from "~/state/server";
 import { hasCommandForKeyDown } from "~/shortcuts/dispatcher";
-import { basenameOfPath } from "~/pierre-icons";
+import { basenameOfPath } from "~/theme/pierre-icons";
 import { WorkspaceEntryTooltip } from "./chat/WorkspaceEntryIcon";
 import { FileTagChipContent } from "./chat/FileTagChip";
 import { SkillChipPopover, skillPopoverDescription } from "./chat/SkillInlineText";

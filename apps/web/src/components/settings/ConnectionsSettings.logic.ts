@@ -4,7 +4,7 @@ import { msg } from "gt-react";
 
 import { resolveDesktopPairingUrl, resolveHostedPairingUrl } from "./pairingUrls";
 import { getPairingTokenFromUrl, setPairingTokenOnUrl } from "@deckcode/shared/remote";
-import { readHostedPairingRequest } from "../../hostedPairing";
+import { readHostedPairingRequest } from "../../utils/hostedPairing";
 import { m, type MessageResolver } from "../../i18n/messages";
 import {
   isLoopbackHostname,

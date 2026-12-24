@@ -1,7 +1,7 @@
 import type {
   ComposerImageAttachment,
   PersistedComposerImageAttachment,
-} from "../../composerDraftStore";
+} from "../../stores/composerDraftStore";
 import { readFileAsDataUrl } from "../../lib/imageCompression";
 
 export async function serializeComposerImages(

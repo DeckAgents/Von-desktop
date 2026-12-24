@@ -13,7 +13,7 @@ import { Link2Icon, Link2OffIcon, MessageSquareIcon } from "lucide-react";
 import { msg, T, useGT } from "gt-react";
 import { useState } from "react";
 
-import { openCommandPalette } from "~/commandPaletteBus";
+import { openCommandPalette } from "~/stores/commandPaletteBus";
 import { m } from "~/i18n/messages";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import {

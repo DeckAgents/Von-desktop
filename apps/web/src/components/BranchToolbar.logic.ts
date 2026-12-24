@@ -14,7 +14,7 @@ import { sanitizeNewRefName } from "@deckcode/shared/git";
 import { workspaceRelativeFilePath } from "@deckcode/shared/path";
 import { toSortableTimestamp } from "@deckcode/client-runtime/state/thread-sort";
 import { m, type MessageResolver } from "../i18n/messages";
-import { deriveCanInterruptRunningThread } from "../session-logic";
+import { deriveCanInterruptRunningThread } from "../utils/session-logic";
 export { deriveLocalBranchNameFromRemoteRef, sanitizeNewRefName } from "@deckcode/shared/git";
 
 const isGitCommandError = Schema.is(GitCommandError);

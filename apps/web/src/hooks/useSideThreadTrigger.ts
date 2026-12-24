@@ -5,7 +5,7 @@ import {
 import { useGT } from "gt-react";
 import { createContext, use, type KeyboardEvent, type MouseEvent } from "react";
 
-import { contextMenuSourceOf } from "../contextMenuSource";
+import { contextMenuSourceOf } from "../utils/contextMenuSource";
 import { isMacPlatform } from "../lib/utils";
 import { readLocalApi } from "../localApi";
 

@@ -2,7 +2,7 @@ import type { GeneratedDocument } from "@deckcode/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { chatDocumentsFromTimelineEntries } from "./chatDocuments";
-import type { TimelineEntry } from "~/session-logic";
+import type { TimelineEntry } from "~/utils/session-logic";
 
 function document(
   fileName: string,

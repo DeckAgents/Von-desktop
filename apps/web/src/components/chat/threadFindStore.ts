@@ -10,8 +10,8 @@ import {
   messageSearchTokens,
 } from "@deckcode/shared/paletteSearch";
 import { create } from "zustand";
-import type { ThemeAppearance } from "~/themePalette";
-import { rightPanelHostRef } from "../../rightPanelStore";
+import type { ThemeAppearance } from "~/theme/themePalette";
+import { rightPanelHostRef } from "../../stores/rightPanelStore";
 import type { ThreadFindPositionReader, ThreadFindStart } from "./threadFind";
 
 export interface ThreadFindLocalSelection {

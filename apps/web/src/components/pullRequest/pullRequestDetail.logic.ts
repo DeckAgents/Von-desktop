@@ -53,7 +53,7 @@ import {
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "~/i18n/messages";
-import { inferReviewCommentFenceLanguage, type ReviewCommentContext } from "~/reviewCommentContext";
+import { inferReviewCommentFenceLanguage, type ReviewCommentContext } from "~/utils/reviewCommentContext";
 
 import { changeRequestTermKind } from "./changeRequestTerm";
 

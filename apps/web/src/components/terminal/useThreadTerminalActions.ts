@@ -7,16 +7,16 @@ import { scopeProjectRef } from "@deckcode/client-runtime/environment";
 import { isAtomCommandInterrupted } from "@deckcode/client-runtime/state/runtime";
 import { projectScriptCwd, projectScriptRuntimeEnv } from "@deckcode/shared/projectScripts";
 import { nextTerminalId } from "@deckcode/shared/terminalLabels";
-import { useComposerDraftStore } from "../../composerDraftStore";
+import { useComposerDraftStore } from "../../stores/composerDraftStore";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { randomUUID } from "~/lib/utils";
-import { selectThreadRightPanelState, useRightPanelStore } from "../../rightPanelStore";
+import { selectThreadRightPanelState, useRightPanelStore } from "../../stores/rightPanelStore";
 import { useProject, useQuietThreadShell } from "../../state/entities";
 import { readEnvironmentScope } from "../../state/session";
 import { terminalEnvironment } from "../../state/terminal";
 import { useKnownTerminalSessions } from "../../state/terminalSessions";
 import { useAtomCommand } from "../../state/use-atom-command";
-import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../../terminalUiStateStore";
+import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../../stores/terminalUiStateStore";
 import { closingTerminalIds, holdTerminalIdWhileClosing } from "./closingTerminals";
 
 /** Where a new terminal starts. Omitted fields fall back to the thread's project and worktree. */

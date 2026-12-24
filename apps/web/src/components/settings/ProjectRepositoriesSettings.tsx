@@ -20,7 +20,7 @@ import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { useId, useState } from "react";
 
 import { checkProjectAccess, reportProjectFailure } from "../../hooks/useProjectGroupUpdate";
-import type { SidebarProjectGroupMember } from "../../sidebarProjectGrouping";
+import type { SidebarProjectGroupMember } from "../../utils/sidebarProjectGrouping";
 import { useEnvironments } from "../../state/environments";
 import { filesystemEnvironment, useFilesystemReadAccess } from "../../state/filesystem";
 import { projectEnvironment } from "../../state/projects";

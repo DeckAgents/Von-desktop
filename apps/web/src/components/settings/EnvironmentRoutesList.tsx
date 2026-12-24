@@ -30,7 +30,7 @@ import { GripVerticalIcon, PlusIcon, XIcon } from "lucide-react";
 import { T, useGT, useMessages } from "gt-react";
 import { useState } from "react";
 
-import { requestConfirmDialog } from "~/confirmDialog";
+import { requestConfirmDialog } from "~/utils/confirmDialog";
 import { environmentCatalog } from "~/connection/catalog";
 import { cn } from "~/lib/utils";
 import type { EnvironmentPresentation } from "~/state/environments";

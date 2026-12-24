@@ -1,5 +1,5 @@
 import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
-import { contextMenuSourceOf } from "../../contextMenuSource";
+import { contextMenuSourceOf } from "../../utils/contextMenuSource";
 import { m } from "~/i18n/messages";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import type {
@@ -19,19 +19,19 @@ import { type Ref, useEffect, useEffectEvent, useRef, useState } from "react";
 import { Button } from "~/components/ui/button";
 import { InputGroup, InputGroupInput } from "~/components/ui/input-group";
 import { toastManager } from "~/components/ui/toast";
-import { useComposerHandleContext } from "~/composerHandleContext";
+import { useComposerHandleContext } from "~/composer/composerHandleContext";
 import { writeTextToClipboard } from "~/hooks/useCopyToClipboard";
 import { useStableCallback } from "~/hooks/useStableCallback";
 import { useTheme } from "~/hooks/useTheme";
 import { useWorkspaceMutationRefresh } from "~/hooks/useWorkspaceMutationRefresh";
-import { useFileContextMenu, type FileContextMenuAction } from "~/fileContextMenu";
+import { useFileContextMenu, type FileContextMenuAction } from "~/utils/fileContextMenu";
 import { readLocalApi } from "~/localApi";
-import { DECK_PIERRE_ICONS } from "~/pierre-icons";
+import { DECK_PIERRE_ICONS } from "~/theme/pierre-icons";
 import {
   PIERRE_TREE_UNSAFE_CSS,
   pierreTreeStyle,
   titleClippedPierreTreeRow,
-} from "~/pierre-tree-theme";
+} from "~/theme/pierre-tree-theme";
 
 import { joinHostPath } from "./filePath";
 import { createFileTreeDragMentionController } from "./fileTreeDragMention";

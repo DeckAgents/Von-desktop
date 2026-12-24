@@ -2,7 +2,7 @@ import {
   composerTargetKey,
   type ComposerThreadTarget,
   useComposerDraftStore,
-} from "../../composerDraftStore";
+} from "../../stores/composerDraftStore";
 import {
   type ComposerContextReference,
   ensureInlineContextReferences,

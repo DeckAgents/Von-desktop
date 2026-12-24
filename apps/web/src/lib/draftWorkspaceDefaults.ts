@@ -1,7 +1,7 @@
 import type { ScopedProjectRef } from "@deckcode/contracts";
 import { flushSync } from "react-dom";
 
-import { type DraftId, type DraftSessionState, useComposerDraftStore } from "../composerDraftStore";
+import { type DraftId, type DraftSessionState, useComposerDraftStore } from "../stores/composerDraftStore";
 
 type DraftWorkspaceDefault = Pick<DraftSessionState, "envMode" | "startFromOrigin">;
 

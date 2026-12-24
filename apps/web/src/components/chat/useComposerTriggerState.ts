@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 
-import type { ComposerTrigger } from "../../composer-logic";
+import type { ComposerTrigger } from "../../composer/composer-logic";
 
 const isSameTrigger = (a: ComposerTrigger | null, b: ComposerTrigger | null) =>
   a !== null && b !== null && a.kind === b.kind && a.rangeStart === b.rangeStart;

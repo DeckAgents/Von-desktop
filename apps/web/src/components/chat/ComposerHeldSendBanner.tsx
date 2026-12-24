@@ -1,6 +1,6 @@
 import { msg, useGT } from "gt-react";
 
-import { composerTargetKey, type ComposerThreadTarget } from "../../composerDraftStore";
+import { composerTargetKey, type ComposerThreadTarget } from "../../stores/composerDraftStore";
 import { m, type MessageResolver } from "../../i18n/messages";
 import { Button } from "../ui/button";
 import { Spinner } from "../ui/spinner";

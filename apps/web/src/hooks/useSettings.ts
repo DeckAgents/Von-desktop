@@ -32,14 +32,14 @@ import {
   supportsSharedSettingsSync,
 } from "@deckcode/client-runtime/state/shared-settings";
 import { ensureLocalApi } from "~/localApi";
-import { subscribeBrowserClientSettingsWrites } from "~/clientPersistenceStorage";
+import { subscribeBrowserClientSettingsWrites } from "~/utils/clientPersistenceStorage";
 import {
   getThemeDefinition,
   getThemePreviewSidebarArtwork,
   resolveThemeHalf,
   subscribeToThemePreview,
   themeAllowsSidebarArtwork,
-} from "~/themePalette";
+} from "~/theme/themePalette";
 import {
   modelPreferencesMigrationPatch,
   resolveModelPreferences,
@@ -49,7 +49,7 @@ import * as Struct from "effect/Struct";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { toastManager } from "~/components/ui/toast";
-import { isHostedStaticApp } from "~/hostedPairing";
+import { isHostedStaticApp } from "~/utils/hostedPairing";
 import { environmentCatalog } from "~/connection/catalog";
 import { primaryServerSettingsAtom, serverEnvironment } from "~/state/server";
 import { useEnvironments, usePrimaryEnvironment } from "~/state/environments";

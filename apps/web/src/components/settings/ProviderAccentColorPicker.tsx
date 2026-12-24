@@ -7,7 +7,7 @@ import { ColorHueSlider, ColorSaturationValuePlane } from "../ui/color-picker";
 import { Input } from "../ui/input";
 import { Button } from "../ui/button";
 import { Popover, PopoverClose, PopoverPopup, PopoverTrigger } from "../ui/popover";
-import { normalizeProviderAccentColor } from "../../providerInstances";
+import { normalizeProviderAccentColor } from "../../models/providerInstances";
 
 const FALLBACK_ACCENT_COLOR = "#2563eb";
 

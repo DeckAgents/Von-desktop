@@ -23,7 +23,7 @@ import { PlusIcon } from "lucide-react";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { type ReactNode, useId, useRef, useState } from "react";
 
-import { requestConfirmDialog } from "~/confirmDialog";
+import { requestConfirmDialog } from "~/utils/confirmDialog";
 import { useEnvironment } from "~/state/environments";
 import { mintPairingCodeOn } from "~/state/peerPairingCode";
 import {

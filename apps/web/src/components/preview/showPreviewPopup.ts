@@ -1,8 +1,8 @@
 import type { ScopedThreadRef } from "@deckcode/contracts";
 
-import { browserMiniPlayerSource, usePreviewMiniPlayerStore } from "~/previewMiniPlayerStore";
-import { whenPreviewTabKnown } from "~/previewStateStore";
-import { useRightPanelStore } from "~/rightPanelStore";
+import { browserMiniPlayerSource, usePreviewMiniPlayerStore } from "~/stores/previewMiniPlayerStore";
+import { whenPreviewTabKnown } from "~/stores/previewStateStore";
+import { useRightPanelStore } from "~/stores/rightPanelStore";
 
 export function showPreviewPopup(
   threadRef: ScopedThreadRef,

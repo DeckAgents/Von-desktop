@@ -8,7 +8,7 @@ import { scopeThreadRef, scopedThreadKey } from "@deckcode/client-runtime/enviro
 import { useEffect, useState } from "react";
 
 import { observeResize } from "~/lib/observeResize";
-import type { TimelineEntry } from "~/session-logic";
+import type { TimelineEntry } from "~/utils/session-logic";
 import { chatDocumentsList } from "~/state/chatDocuments";
 import { useEnvironmentQuery } from "~/state/query";
 

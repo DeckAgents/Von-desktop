@@ -9,12 +9,12 @@ import { mergeEnvironmentSettings } from "../../hooks/useSettings";
 import {
   getCustomModelOptionsByInstance,
   getTextGenerationModelOptionsByInstance,
-} from "../../modelSelection";
+} from "../../models/modelSelection";
 import {
   applyProviderInstanceSettings,
   deriveProviderInstanceEntries,
   type ProviderInstanceEntry,
-} from "../../providerInstances";
+} from "../../models/providerInstances";
 import { useEnvironmentProviders, useEnvironments } from "../../state/environments";
 import { useSettingsScope } from "./SettingsScopeContext";
 

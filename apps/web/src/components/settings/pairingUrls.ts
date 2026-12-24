@@ -1,4 +1,4 @@
-import { buildHostedPairingUrl } from "../../hostedPairing";
+import { buildHostedPairingUrl } from "../../utils/hostedPairing";
 import { setPairingTokenOnUrl } from "@deckcode/shared/remote";
 
 export function resolveDesktopPairingUrl(endpointUrl: string, credential: string): string {

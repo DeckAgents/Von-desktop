@@ -8,7 +8,7 @@ import {
 } from "@deckcode/contracts";
 import { parseKeybindingShortcut } from "@deckcode/shared/keybindings";
 
-import { formatShortcutKeyLabel, formatShortcutLabel, shortcutConflictKey } from "../keybindings";
+import { formatShortcutKeyLabel, formatShortcutLabel, shortcutConflictKey } from "../utils/keybindings";
 import { isMacPlatform, isWindowsPlatform } from "./utils";
 
 const DESKTOP_KEY_ALIASES: Readonly<Record<string, string>> = {

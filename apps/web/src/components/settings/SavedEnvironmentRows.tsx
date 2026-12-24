@@ -50,7 +50,7 @@ import {
   resolveServerConfigVersionMismatch,
   resolveServerSelfUpdateCapability,
   supportsDesktopAppUpdate,
-} from "~/versionSkew";
+} from "~/utils/versionSkew";
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";
 import { useDeckConnectTurnOn } from "~/cloud/useDeckConnectTurnOn";
 import { useCloudLinkController } from "~/cloud/useCloudLinkController";
@@ -60,7 +60,7 @@ import { TunnelLimitAlert, TunnelUsageMeter, TunnelUsageMeterSkeleton } from "..
 import { environmentCatalog } from "~/connection/catalog";
 import { readEnvironmentScope } from "~/state/session";
 import { type EnvironmentPresentation, useRelayEnvironmentDiscovery } from "~/state/environments";
-import { APP_VERSION } from "~/branding";
+import { APP_VERSION } from "~/theme/branding";
 import { useManagedPolicy } from "~/state/managedPolicy";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { useUpdateEnvironmentSettings } from "~/hooks/useSettings";

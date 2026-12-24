@@ -4,8 +4,8 @@ import { m } from "~/i18n/messages";
 import type { EnvironmentServerConfig } from "@deckcode/client-runtime/connection";
 import type { EnvironmentThreadShell } from "@deckcode/client-runtime/state/shell";
 import type { Dispatch } from "react";
-import type { ComposerThreadTarget } from "../../composerDraftStore";
-import type { ComposerHandleRef } from "../../composerHandleContext";
+import type { ComposerThreadTarget } from "../../stores/composerDraftStore";
+import type { ComposerHandleRef } from "../../composer/composerHandleContext";
 import {
   isThreadWokeUnseen,
   branchMismatchKey,
@@ -37,7 +37,7 @@ import {
   isBackgroundWorkStopPending,
 } from "@deckcode/client-runtime/state/thread-execution";
 import { useAcknowledgeThreadWoke, useThreadActions } from "../../hooks/useThreadActions";
-import { settleAndAdvance } from "../../settleAndAdvance";
+import { settleAndAdvance } from "../../utils/settleAndAdvance";
 import type { ChatShortcutCommands } from "./useChatShortcuts";
 import { resolveThreadLastVisitedAt } from "../Sidebar.logic";
 import { scopedThreadKey, scopeThreadRef } from "@deckcode/client-runtime/environment";
@@ -48,14 +48,14 @@ import {
   squashAtomCommandFailure,
   type AtomCommandResult,
 } from "@deckcode/client-runtime/state/runtime";
-import { useUiStateStore } from "../../uiStateStore";
+import { useUiStateStore } from "../../stores/uiStateStore";
 import { type ChatMessage, DEFAULT_INTERACTION_MODE } from "../../types";
 import { AlarmClockIcon, CheckCircle2Icon } from "lucide-react";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import { titleRegenerationToast } from "../threadTitleRegenerationToast";
 import { newMessageId } from "~/lib/utils";
-import { buildThreadRouteParams } from "../../threadRoutes";
-import { composerDraftHasUserContent, useComposerDraftStore } from "../../composerDraftStore";
+import { buildThreadRouteParams } from "../../utils/threadRoutes";
+import { composerDraftHasUserContent, useComposerDraftStore } from "../../stores/composerDraftStore";
 import { useEnvironmentScope, useEnvironmentScopeDenied } from "~/state/session";
 import { threadEnvironment } from "../../state/threads";
 import { vcsEnvironment } from "../../state/vcs";
@@ -63,7 +63,7 @@ import { useChildThreadInputs, readThreadShell, waitForThreadShell } from "../..
 import { serverEnvironment } from "../../state/server";
 import { environmentShell } from "../../state/shell";
 import { ThreadStatusLine } from "./ThreadStatusLine";
-import { formatRelativeTimeLabel } from "../../timestampFormat";
+import { formatRelativeTimeLabel } from "../../utils/timestampFormat";
 import { appAtomRegistry } from "../../rpc/atomRegistry";
 import { readEnvironmentScope } from "../../state/session";
 import { useAtomCommand } from "../../state/use-atom-command";

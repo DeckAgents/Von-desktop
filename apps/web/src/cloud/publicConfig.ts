@@ -5,7 +5,7 @@ import {
 import { normalizeSecureRelayUrl } from "@deckcode/shared/relayUrl";
 import * as Schema from "effect/Schema";
 
-import { isHostedStaticApp } from "../hostedPairing";
+import { isHostedStaticApp } from "../utils/hostedPairing";
 
 export class CloudPublicConfigMissingError extends Schema.TaggedError<CloudPublicConfigMissingError>()(
   "CloudPublicConfigMissingError",

@@ -1,13 +1,13 @@
 import { msg, T, useGT, useMessages } from "gt-react";
 import type { MessageResolver } from "~/i18n/messages";
-import { useNativeFileDrag } from "../../useNativeFileDrag";
+import { useNativeFileDrag } from "../../utils/useNativeFileDrag";
 import { resolvePathLinkTarget } from "@deckcode/shared/fileLinks";
-import { documentChipKindForFileName } from "~/pierre-icons";
+import { documentChipKindForFileName } from "~/theme/pierre-icons";
 import { isSvgAttachment } from "@deckcode/shared/image";
 import { useRenderedAppearance } from "../../hooks/useTheme";
 import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
 import { ReadOnlySourcePreview } from "../files/AttachmentFilePreview";
-import { useRightPanelStore } from "~/rightPanelStore";
+import { useRightPanelStore } from "~/stores/rightPanelStore";
 import { COMPOSER_CONTEXT_KINDS } from "@deckcode/contracts";
 import { formatAttachmentSize } from "@deckcode/client-runtime/state/attachments";
 import { use, type ReactNode } from "react";
@@ -60,12 +60,12 @@ import {
   skillInstructionsOpener,
   skillPopoverDescription,
 } from "./SkillInlineText";
-import { formatWorkspaceRelativePath } from "../../filePathDisplay";
+import { formatWorkspaceRelativePath } from "../../utils/filePathDisplay";
 import {
   buildReviewCommentRenderablePatch,
   formatReviewCommentFence,
   type ReviewCommentContext,
-} from "../../reviewCommentContext";
+} from "../../utils/reviewCommentContext";
 import { TimelineRowCtx } from "./timelineRowContext";
 import { userMessageFileLabel } from "./TimelineUserMessageRow.logic";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";

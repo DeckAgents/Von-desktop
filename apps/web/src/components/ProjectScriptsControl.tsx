@@ -18,8 +18,8 @@ import { ChevronDownIcon, DownloadIcon, PlusIcon, SettingsIcon, WrenchIcon } fro
 import React, { useState } from "react";
 import { T, useGT, useMessages, Var } from "gt-react";
 
-import { commandForProjectScript, primaryProjectScript } from "~/projectScripts";
-import { shortcutLabelForCommand } from "~/keybindings";
+import { commandForProjectScript, primaryProjectScript } from "~/utils/projectScripts";
+import { shortcutLabelForCommand } from "~/utils/keybindings";
 import { serverEnvironment } from "~/state/server";
 import { readEnvironmentScope } from "~/state/session";
 import {

@@ -5,7 +5,7 @@ import {
 } from "@deckcode/contracts";
 import { resolveNewThreadEnvMode, resolveProjectSettings } from "@deckcode/shared/projectSettings";
 
-import type { DraftSessionState } from "../composerDraftStore";
+import type { DraftSessionState } from "../stores/composerDraftStore";
 import { readProject, readThreadShells } from "../state/entities";
 import { readEnvironment } from "../state/environments";
 import { readUnloadedThreadCount } from "../state/olderSettledShelf";

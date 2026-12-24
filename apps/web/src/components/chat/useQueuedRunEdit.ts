@@ -39,7 +39,7 @@ import {
   type ComposerFileAttachment,
   type ComposerImageAttachment,
   type ComposerThreadTarget,
-} from "../../composerDraftStore";
+} from "../../stores/composerDraftStore";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import {
   awaitAttachmentUploads,
@@ -55,8 +55,8 @@ import {
 } from "../../lib/composerContextReferences";
 import { readFileAsDataUrl } from "../../lib/imageCompression";
 import type { TerminalContextDraft } from "../../lib/terminalContext";
-import type { ComposerSubmissionIntent } from "../../composer-logic";
-import type { ReviewCommentContext } from "../../reviewCommentContext";
+import type { ComposerSubmissionIntent } from "../../composer/composer-logic";
+import type { ReviewCommentContext } from "../../utils/reviewCommentContext";
 import { appAtomRegistry } from "../../rpc/atomRegistry";
 import { environmentServerConfigsAtom } from "../../state/server";
 import {

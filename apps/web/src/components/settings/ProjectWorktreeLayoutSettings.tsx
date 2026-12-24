@@ -8,7 +8,7 @@ import {
 import { msg, T, useGT, useMessages } from "gt-react";
 import { useState } from "react";
 
-import type { SidebarProjectGroupMember } from "../../sidebarProjectGrouping";
+import type { SidebarProjectGroupMember } from "../../utils/sidebarProjectGrouping";
 import { useEnvironments } from "../../state/environments";
 import { filesystemEnvironment, useFilesystemReadAccess } from "../../state/filesystem";
 import { useManagedPolicy } from "../../state/managedPolicy";

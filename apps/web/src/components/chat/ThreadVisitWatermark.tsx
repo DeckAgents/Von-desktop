@@ -6,7 +6,7 @@ import { Atom } from "effect/reactivity";
 
 import { environmentCatalog } from "../../connection/catalog";
 import { getDocumentActivity, subscribeDocumentActivity } from "../../lib/documentActivity";
-import { useUiStateStore } from "../../uiStateStore";
+import { useUiStateStore } from "../../stores/uiStateStore";
 import { environmentThreadShells, threadEnvironment } from "../../state/threads";
 
 const isDocumentViewed = () => {

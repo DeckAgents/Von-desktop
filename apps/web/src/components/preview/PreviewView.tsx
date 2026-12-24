@@ -35,8 +35,8 @@ import {
   recordVisitForThread,
   removeUrlForThread,
   useThreadRecentHistory,
-} from "~/browserHistoryStore";
-import { type ComposerImageAttachment, useComposerDraftStore } from "~/composerDraftStore";
+} from "~/stores/browserHistoryStore";
+import { type ComposerImageAttachment, useComposerDraftStore } from "~/stores/composerDraftStore";
 import { capturePreviewAnnotationScreenshot } from "~/lib/previewAnnotation";
 import { readComposerImageBytes } from "../chat/composerAttachmentFiles";
 import { ensureLocalApi } from "~/localApi";
@@ -46,7 +46,7 @@ import {
   rememberPreviewUrl,
   updatePreviewServerSnapshot,
   useThreadPreviewState,
-} from "~/previewStateStore";
+} from "~/stores/previewStateStore";
 import {
   resolveDiscoveredServerUrl,
   resolveExternalServerUrl,
@@ -64,11 +64,11 @@ import {
   browserMiniPlayerSource,
   selectThreadPreviewMiniPlayerTabId,
   usePreviewMiniPlayerStore,
-} from "~/previewMiniPlayerStore";
+} from "~/stores/previewMiniPlayerStore";
 import { readEnvironmentScope, useEnvironmentScope } from "~/state/session";
-import { useRightPanelStore } from "~/rightPanelStore";
+import { useRightPanelStore } from "~/stores/rightPanelStore";
 
-import { effectiveShortcutsForCommand, shortcutLabelForCommand } from "~/keybindings";
+import { effectiveShortcutsForCommand, shortcutLabelForCommand } from "~/utils/keybindings";
 import { randomUUID } from "~/lib/utils";
 import { primaryServerKeybindingsAtom } from "~/state/server";
 import { PreviewAnnotationSpeech } from "./PreviewAnnotationSpeech";

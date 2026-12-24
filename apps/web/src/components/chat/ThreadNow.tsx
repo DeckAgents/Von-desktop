@@ -1,7 +1,7 @@
 import { CircleAlertIcon, RefreshCwIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { threadSyncLabel, type ThreadSyncPhase } from "../../threadSync";
+import { threadSyncLabel, type ThreadSyncPhase } from "../../utils/threadSync";
 import { cn } from "~/lib/utils";
 import { useMessages } from "gt-react";
 

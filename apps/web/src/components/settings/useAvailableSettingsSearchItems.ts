@@ -5,7 +5,7 @@ import { AuthEnvironmentMaintainScope } from "@deckcode/contracts";
 import { usePrimaryCloudLinkState } from "~/cloud/cloudLinkState";
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";
 import { isElectron } from "~/env";
-import { isLocalEnvironmentDisabled } from "~/localEnvironment";
+import { isLocalEnvironmentDisabled } from "~/utils/localEnvironment";
 import { desktopWslStateAtom } from "~/state/desktopWslState";
 import { useEnvironments, usePrimaryEnvironmentId } from "~/state/environments";
 import { usePeerLinkHosts } from "~/state/peerLinks";

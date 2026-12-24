@@ -6,11 +6,11 @@ import {
 } from "@deckcode/client-runtime/environment";
 import { useState } from "react";
 import { useShallow } from "zustand/react/shallow";
-import { useComposerDraftStore } from "../../composerDraftStore";
+import { useComposerDraftStore } from "../../stores/composerDraftStore";
 import type { TerminalContextSelection } from "../../lib/terminalContext";
-import { usePanelAnimationSettings, usePanelPresence } from "../../panelAnimations";
+import { usePanelAnimationSettings, usePanelPresence } from "../../theme/panelAnimations";
 import { useThreadRefs } from "../../state/entities";
-import { useTerminalUiStateStore } from "../../terminalUiStateStore";
+import { useTerminalUiStateStore } from "../../stores/terminalUiStateStore";
 import {
   MAX_HIDDEN_MOUNTED_TERMINAL_THREADS,
   reconcileMountedTerminalThreadIds,

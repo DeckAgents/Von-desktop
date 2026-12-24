@@ -1,6 +1,6 @@
 import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
 import type { ContextMenuSource } from "@deckcode/contracts";
-import { contextMenuSourceOf } from "../../contextMenuSource";
+import { contextMenuSourceOf } from "../../utils/contextMenuSource";
 import { m as resolveMessage } from "~/i18n/messages";
 import { settingsScopeEnvironmentLabels } from "./settingsScopeAxis";
 import { Spinner } from "~/components/ui/spinner";

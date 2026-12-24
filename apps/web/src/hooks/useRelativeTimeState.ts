@@ -6,7 +6,7 @@ import {
   msUntilRelativeTimeChange,
   relativeTimeElapsedMs,
   type RelativeTimeState,
-} from "../timestampFormat";
+} from "../utils/timestampFormat";
 
 export function useRelativeTimeState(isoDate: string | null): RelativeTimeState {
   const resolve = useMessages();

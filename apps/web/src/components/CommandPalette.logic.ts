@@ -11,8 +11,8 @@ import {
   type ThreadSearchSubject,
 } from "@deckcode/shared/paletteSearch";
 import { threadSearchSubject } from "@deckcode/client-runtime/state/thread-search";
-import type { CommandPaletteLinkedThreads } from "../commandPaletteBus";
-import type { DraftId } from "../composerDraftStore";
+import type { CommandPaletteLinkedThreads } from "../stores/commandPaletteBus";
+import type { DraftId } from "../stores/composerDraftStore";
 import {
   addProjectRemoteSourceLabel,
   addProjectRemoteSourcePathHint,
@@ -36,7 +36,7 @@ import { isShownUnderParent } from "@deckcode/client-runtime/state/threads";
 import { type ReactNode } from "react";
 import { msg } from "gt-react";
 import { m, type MessageResolver } from "../i18n/messages";
-import { formatRelativeTimeLabel } from "../timestampFormat";
+import { formatRelativeTimeLabel } from "../utils/timestampFormat";
 import { type Project, type SidebarThreadSummary, type Thread } from "../types";
 
 export const RECENT_THREAD_LIMIT = 12;

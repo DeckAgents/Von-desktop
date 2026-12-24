@@ -1,6 +1,6 @@
 import { useGT } from "gt-react";
 import { cn } from "../../lib/utils";
-import { type ThemeAppearance } from "../../themePalette";
+import { type ThemeAppearance } from "../../theme/themePalette";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import { STANDARD_THEME_CARDS, previewColorsOf, type ThemeMode } from "./ThemePreviewCircles";
 import { ThemeWireframe } from "./ThemeWireframe";

@@ -1,6 +1,6 @@
 import type { ResolvedKeybindingsConfig } from "@deckcode/contracts";
 
-import { isTerminalCloseShortcut, type ShortcutEventLike } from "../keybindings";
+import { isTerminalCloseShortcut, type ShortcutEventLike } from "../utils/keybindings";
 
 export interface TerminalCloseShortcutEvent extends ShortcutEventLike {
   readonly repeat?: boolean;

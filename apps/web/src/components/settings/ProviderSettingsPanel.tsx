@@ -57,7 +57,7 @@ import { useStableCallback } from "../../hooks/useStableCallback";
 import { ensureLocalApi } from "../../localApi";
 import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
 import { cn } from "../../lib/utils";
-import { resolveAppModelSelectionState } from "../../modelSelection";
+import { resolveAppModelSelectionState } from "../../models/modelSelection";
 import {
   useEnvironments,
   usePrimaryEnvironmentId,

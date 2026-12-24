@@ -1,6 +1,6 @@
 import type { GeneratedDocument } from "@deckcode/contracts";
 
-import type { TimelineEntry } from "~/session-logic";
+import type { TimelineEntry } from "~/utils/session-logic";
 
 import { createdDocumentsForWorkEntry } from "../conversation/createdDocumentLine";
 

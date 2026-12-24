@@ -6,7 +6,7 @@ import "@fontsource-variable/jetbrains-mono";
 import "@fontsource-variable/source-serif-4";
 import "./index.css";
 
-import { trackKeyboardLayout } from "./keyboardLayout";
+import { trackKeyboardLayout } from "./utils/keyboardLayout";
 import { hasCloudPublicConfig } from "./cloud/publicConfig";
 import { isElectron } from "./env";
 import { startAppServices } from "./appInit";

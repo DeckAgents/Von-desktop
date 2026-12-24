@@ -46,7 +46,7 @@ import {
   workLogEntryIsToolLike,
   type TimelineEntry,
   type WorkLogEntry,
-} from "../../session-logic";
+} from "../../utils/session-logic";
 import { createdDocumentsForWorkEntry } from "../../chat-side/conversation/createdDocumentLine";
 import {
   type ChatMessage,
@@ -75,7 +75,7 @@ import { compactDynamicToolOutput } from "@deckcode/shared/toolOutput";
 import { htmlRenderReferencesEqual, type HtmlRenderReference } from "@deckcode/shared/htmlRender";
 import { mcpAppReferencesEqual, type McpAppReference } from "@deckcode/shared/mcpApp";
 import { formatDuration } from "@deckcode/shared/orchestrationTimingCopy";
-import { formatWorkspaceRelativePath } from "../../filePathDisplay";
+import { formatWorkspaceRelativePath } from "../../utils/filePathDisplay";
 import { m, type MessageResolver } from "../../i18n/messages";
 import { collectToolFilePaths } from "@deckcode/shared/toolActivity";
 import {

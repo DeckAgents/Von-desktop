@@ -9,8 +9,8 @@ import { T, useGT, useMessages, Var } from "gt-react";
 import { useState } from "react";
 import { AsyncResult } from "effect/reactivity";
 
-import { APP_VERSION } from "~/branding";
-import { isLocalEnvironmentDisabled } from "~/localEnvironment";
+import { APP_VERSION } from "~/theme/branding";
+import { isLocalEnvironmentDisabled } from "~/utils/localEnvironment";
 import { useDesktopUpdateState } from "~/state/desktopUpdate";
 import { useEnvironments } from "~/state/environments";
 import { npmReleaseAtom, npmReleaseFailureMessage } from "~/state/npmRelease";

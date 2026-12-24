@@ -8,7 +8,7 @@ import { composerFileLinksToPlainText } from "@deckcode/shared/composerInlineTok
 import { RelativeTime } from "../RelativeTime";
 import { m, type MessageResolver } from "~/i18n/messages";
 import { cn } from "~/lib/utils";
-import { type PromptStashEntry } from "../../promptStashStore";
+import { type PromptStashEntry } from "../../stores/promptStashStore";
 import { ComposerBanner } from "./ComposerBanner";
 
 const SNIPPET_MAX_CHARS = 90;

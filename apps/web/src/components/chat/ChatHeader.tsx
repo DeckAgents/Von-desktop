@@ -4,7 +4,7 @@ import {
   type ScopedThreadRef,
   type ThreadId,
 } from "@deckcode/contracts";
-import { contextMenuSourceOf } from "~/contextMenuSource";
+import { contextMenuSourceOf } from "~/utils/contextMenuSource";
 import { scopeThreadRef } from "@deckcode/client-runtime/environment";
 import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
 import {
@@ -41,7 +41,7 @@ import {
 } from "../WorkspaceBreadcrumb";
 import { observeResize } from "~/lib/observeResize";
 import { cn } from "~/lib/utils";
-import { textDirection } from "~/textDirection";
+import { textDirection } from "~/utils/textDirection";
 import { useClientSettings } from "../../hooks/useSettings";
 import { GuestShareIndicator } from "./GuestShareControls";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";

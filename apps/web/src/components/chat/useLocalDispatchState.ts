@@ -1,6 +1,6 @@
 import { type EnvironmentId, type MessageId, type RuntimeRequestId } from "@deckcode/contracts";
 import { useState } from "react";
-import { type ComposerSubmissionIntent } from "../../composer-logic";
+import { type ComposerSubmissionIntent } from "../../composer/composer-logic";
 import { type SessionPhase, type Thread } from "../../types";
 import {
   createLocalDispatchSnapshot,

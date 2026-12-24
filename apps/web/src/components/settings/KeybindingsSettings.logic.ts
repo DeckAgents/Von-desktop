@@ -21,7 +21,7 @@ import {
   shortcutConflictKey,
   shortcutForContext,
   shortcutKeyFromEvent,
-} from "../../keybindings";
+} from "../../utils/keybindings";
 import { isMacPlatform } from "../../lib/utils";
 import { METRIC_OPTIONS, WINDOW_OPTIONS } from "../usage/usageShortcuts";
 

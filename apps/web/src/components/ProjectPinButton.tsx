@@ -3,7 +3,7 @@ import { useGT } from "gt-react";
 import { PinIcon, PinOffIcon } from "lucide-react";
 import type { KeyboardEvent } from "react";
 
-import { resolveShortcutCommand } from "../keybindings";
+import { resolveShortcutCommand } from "../utils/keybindings";
 
 import { cn } from "~/lib/utils";
 import { Button } from "./ui/button";

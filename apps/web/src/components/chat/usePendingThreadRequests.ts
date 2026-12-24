@@ -26,7 +26,7 @@ import {
   type ComposerThreadDraftState,
   type DraftId,
   useComposerDraftStore,
-} from "../../composerDraftStore";
+} from "../../stores/composerDraftStore";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import {
   getUploadedAttachments,
@@ -47,18 +47,18 @@ import {
   answerContextRecords,
   projectPendingUserInputAnswer,
   threadContextsReferencedByAnswer,
-} from "../../pendingUserInput";
+} from "../../utils/pendingUserInput";
 import {
   questionAttachmentDraftId,
   usePendingUserInputAnswers,
   usePendingUserInputQuestionIndex,
   useQuestionAttachmentPreparation,
-} from "../../questionAttachments";
+} from "../../composer/questionAttachments";
 import {
   derivePendingApprovals,
   derivePendingUserInputs,
   type PendingUserInput,
-} from "../../session-logic";
+} from "../../utils/session-logic";
 import { readEnvironmentScope } from "../../state/session";
 import { threadEnvironment } from "../../state/threads";
 import { useAtomCommand } from "../../state/use-atom-command";

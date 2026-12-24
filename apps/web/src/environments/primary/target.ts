@@ -4,7 +4,7 @@ import {
 } from "@deckcode/contracts";
 import * as Schema from "effect/Schema";
 
-import { isLocalEnvironmentDisabled } from "../../localEnvironment";
+import { isLocalEnvironmentDisabled } from "../../utils/localEnvironment";
 import { msg } from "gt-react";
 import { m } from "../../i18n/messages";
 

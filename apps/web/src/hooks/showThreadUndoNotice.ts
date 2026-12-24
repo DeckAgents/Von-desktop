@@ -9,7 +9,7 @@ import { create } from "zustand";
 
 import { stackedThreadToast, toastManager } from "../components/ui/toast";
 import { m, type MessageResolver } from "../i18n/messages";
-import { shortcutLabelForCommand } from "../keybindings";
+import { shortcutLabelForCommand } from "../utils/keybindings";
 import { announce, cancelAnnouncement } from "../lib/announce";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { primaryServerKeybindingsAtom } from "../state/server";

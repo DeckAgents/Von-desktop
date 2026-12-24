@@ -5,9 +5,9 @@ import { createContext, use, type ReactNode } from "react";
 import type { ChangeRequestTerminology } from "@deckcode/client-runtime/source-control-clients";
 
 import { m } from "~/i18n/messages";
-import { useShortcutModifierState } from "~/shortcutModifierState";
+import { useShortcutModifierState } from "~/utils/shortcutModifierState";
 import { pullRequestEnvironment } from "~/state/pullRequests";
-import { useUiStateStore } from "~/uiStateStore";
+import { useUiStateStore } from "~/stores/uiStateStore";
 import { Button } from "../ui/button";
 import { Spinner } from "../ui/spinner";
 import { resolvePullRequestMergeMethod } from "./pullRequestDetail.logic";

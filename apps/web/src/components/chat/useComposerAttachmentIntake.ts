@@ -20,12 +20,12 @@ import {
   composerFileNeedsReattach,
   composerTargetKey,
   useComposerDraftStore,
-} from "../../composerDraftStore";
+} from "../../stores/composerDraftStore";
 import { type ComposerPromptEditorHandle } from "../ComposerPromptEditorTiptap";
-import type { PendingUserInputProgress } from "../../pendingUserInput";
+import type { PendingUserInputProgress } from "../../utils/pendingUserInput";
 import type { ComposerAttachmentInsertion } from "../composerAttachmentInsertion";
-import { type PendingUserInput } from "../../session-logic";
-import { changeQuestionAttachmentPreparation } from "../../questionAttachments";
+import { type PendingUserInput } from "../../utils/session-logic";
+import { changeQuestionAttachmentPreparation } from "../../composer/questionAttachments";
 import {
   classifyComposerAttachmentFile,
   composerFileAttachmentMimeType,
@@ -49,7 +49,7 @@ import {
   inheritComposerImageThumbnail,
   prepareImageForAttachment,
 } from "../../lib/imageCompression";
-import { requestConfirmDialog } from "~/confirmDialog";
+import { requestConfirmDialog } from "~/utils/confirmDialog";
 import { toastManager } from "../ui/toast";
 import { type RefObject, useRef } from "react";
 import { serializeComposerImages } from "./composerImagePersistence";

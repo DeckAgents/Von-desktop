@@ -28,8 +28,8 @@ import {
   type TextGeneratorPreset,
   textGeneratorBrand,
   textGeneratorDisplayName,
-} from "../../textGenerators";
-import { getTextGenerationModelOptionsByInstance } from "../../modelSelection";
+} from "../../models/textGenerators";
+import { getTextGenerationModelOptionsByInstance } from "../../models/modelSelection";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
 import { ProviderModelPicker } from "../chat/ProviderModelPicker";
 import {

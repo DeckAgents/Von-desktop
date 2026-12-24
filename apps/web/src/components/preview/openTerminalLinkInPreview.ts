@@ -6,9 +6,9 @@ import { resolveBrowserDefaults } from "~/browser/browserDefaults";
 import { isWebUrl, resolveBrowserLinkTargetPreference } from "~/browser/browserLinkTarget";
 import type { OpenPreviewMutation } from "~/browser/openFileInPreview";
 import { isPreviewAvailableFor, previewRuntimeFor } from "~/browser/previewRuntime";
-import { recordVisitForThread } from "~/browserHistoryStore";
-import { applyPreviewServerSnapshot } from "~/previewStateStore";
-import { useRightPanelStore } from "~/rightPanelStore";
+import { recordVisitForThread } from "~/stores/browserHistoryStore";
+import { applyPreviewServerSnapshot } from "~/stores/previewStateStore";
+import { useRightPanelStore } from "~/stores/rightPanelStore";
 
 const terminalLinkErrorContext = {
   environmentId: Schema.String,

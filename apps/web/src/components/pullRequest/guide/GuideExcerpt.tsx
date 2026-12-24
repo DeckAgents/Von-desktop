@@ -22,7 +22,7 @@ import {
   diffReviewSelectionId,
   resolveDiffReviewAnchor,
   type ReviewCommentContext,
-} from "~/reviewCommentContext";
+} from "~/utils/reviewCommentContext";
 
 import { DiffCommentAnnotation } from "../../diffs/DiffCommentAnnotation";
 import { DIFF_VIEW_UNSAFE_CSS } from "../../diffs/StyledDiffCodeView";

@@ -40,7 +40,7 @@ import {
   setNotificationBadge,
   threadNotificationTag,
   unlockNotificationAudio,
-} from "../threadNotifications";
+} from "../utils/threadNotifications";
 import { resolveBackgroundThreadRequest } from "./backgroundThreadAnnouncement";
 import { resolveSidebarThreadStatus, type SidebarThreadStatus } from "./Sidebar.logic";
 import {

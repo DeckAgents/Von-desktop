@@ -2,12 +2,12 @@ import type { ModelSelection, ProjectId, ServerProvider } from "@deckcode/contra
 import type { UnifiedSettings } from "@deckcode/contracts/settings";
 import { msg } from "gt-react";
 
-import { resolveEffectiveDefaultModelSelection } from "../../modelSelection";
+import { resolveEffectiveDefaultModelSelection } from "../../models/modelSelection";
 import {
   resolveDefaultProviderModelSelection,
   resolveProjectDefaultProviderModelSelection,
   type ProviderInstanceEntry,
-} from "../../providerInstances";
+} from "../../models/providerInstances";
 import { m, type MessageResolver } from "../../i18n/messages";
 
 export interface DefaultModelSettingsPresentation {

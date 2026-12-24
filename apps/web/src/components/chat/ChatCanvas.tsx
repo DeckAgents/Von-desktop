@@ -7,7 +7,7 @@ import {
   selectCanvasMeasurements,
   type ChatCanvasStore,
 } from "./canvasStore";
-import { selectThreadPanelOpen, useRightPanelStore } from "../../rightPanelStore";
+import { selectThreadPanelOpen, useRightPanelStore } from "../../stores/rightPanelStore";
 import { observeResize } from "../../lib/observeResize";
 import type { ScopedThreadRef } from "@deckcode/contracts";
 

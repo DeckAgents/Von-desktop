@@ -25,7 +25,7 @@ import { pullRequestEnvironment } from "~/state/pullRequests";
 import { environmentThreadShells } from "~/state/threads";
 import { useEnvironmentQuery } from "~/state/query";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
-import { openCommandPalette } from "~/commandPaletteBus";
+import { openCommandPalette } from "~/stores/commandPaletteBus";
 import { Button } from "../ui/button";
 import { ThreadLinkPicker } from "../ThreadLinkPicker";
 import { Dialog, DialogPopup, DialogTitle } from "../ui/dialog";

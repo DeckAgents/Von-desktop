@@ -78,12 +78,12 @@ import {
 } from "~/components/ui/empty";
 import { Menu, MenuPopup, MenuRadioGroup, MenuRadioItem, MenuTrigger } from "~/components/ui/menu";
 import { SidebarInset } from "~/components/ui/sidebar";
-import { isCommandPaletteOpen } from "~/commandPaletteBus";
+import { isCommandPaletteOpen } from "~/stores/commandPaletteBus";
 import { isElectron } from "~/env";
 import { useLiveRefresh } from "~/hooks/useLiveRefresh";
-import { resolveShortcutCommand, shortcutLabelForCommand } from "~/keybindings";
+import { resolveShortcutCommand, shortcutLabelForCommand } from "~/utils/keybindings";
 import { isTerminalFocused } from "~/lib/terminalFocus";
-import { usePanelAnimationSettings, usePanelPresence } from "~/panelAnimations";
+import { usePanelAnimationSettings, usePanelPresence } from "~/theme/panelAnimations";
 import {
   ISSUES_PANEL_REF,
   selectActiveRightPanelSurface,
@@ -92,7 +92,7 @@ import {
   useRightPanelStore,
   type PullRequestSurface,
   type RightPanelSurface,
-} from "~/rightPanelStore";
+} from "~/stores/rightPanelStore";
 import { useAtomCommand } from "~/state/use-atom-command";
 import { squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
 import { useProjects } from "~/state/entities";

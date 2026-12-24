@@ -15,7 +15,7 @@ import {
 } from "@deckcode/client-runtime/state/runtime";
 import { useState } from "react";
 import { newMessageId } from "~/lib/utils";
-import type { ComposerHandleRef } from "../../composerHandleContext";
+import type { ComposerHandleRef } from "../../composer/composerHandleContext";
 import { DEFAULT_INTERACTION_MODE } from "../../types";
 import { threadEnvironment } from "../../state/threads";
 import { useOrchestrationCommand } from "../../state/use-orchestration-command";

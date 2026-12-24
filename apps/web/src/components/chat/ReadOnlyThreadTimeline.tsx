@@ -15,7 +15,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { useIncrementalTimelineEntries } from "~/hooks/useIncrementalTimelineEntries";
 import { SideThreadsOpenContext } from "~/hooks/useSideThreadTrigger";
 import { useTheme } from "~/hooks/useTheme";
-import { deriveActiveWorkStartedAt, derivePhase } from "~/session-logic";
+import { deriveActiveWorkStartedAt, derivePhase } from "~/utils/session-logic";
 import type { ChatFileAttachment } from "~/types";
 
 import type { ExpandedImagePreview } from "./ExpandedImagePreview";

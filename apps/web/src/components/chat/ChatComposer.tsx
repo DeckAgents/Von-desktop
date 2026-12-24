@@ -17,9 +17,9 @@ import {
   resolveConversationChromePolicy,
   useConversationCapabilities,
 } from "../../chat-side/conversation/ConversationCapabilities";
-import { isLocalEnvironmentDisabled } from "../../localEnvironment";
+import { isLocalEnvironmentDisabled } from "../../utils/localEnvironment";
 import { usePrimaryEnvironmentId } from "../../state/environments";
-import { useRightPanelStore } from "~/rightPanelStore";
+import { useRightPanelStore } from "~/stores/rightPanelStore";
 import {
   importPastedComposerText,
   type PastedComposerClipboard,
@@ -29,7 +29,7 @@ import {
   questionAttachmentDraftId,
   trackOpenQuestionAttachmentDraft,
   useQuestionAttachmentPreparation,
-} from "../../questionAttachments";
+} from "../../composer/questionAttachments";
 import type {
   KeybindingCommand,
   AssistantCitation,
@@ -99,8 +99,8 @@ import {
   isPathSuggestionCurrent,
   extendReplacementRangeForTrailingSpace,
   replaceTextRange,
-} from "../../composer-logic";
-import { DEFAULT_COMPOSER_PLACEHOLDER } from "../../composerPlaceholder";
+} from "../../composer/composer-logic";
+import { DEFAULT_COMPOSER_PLACEHOLDER } from "../../composer/composerPlaceholder";
 import { deriveComposerSendState, getAntigravitySendBlockReason } from "../ChatView.logic";
 import { threadHasStarted } from "../../lib/chatThreadActions";
 import {
@@ -125,8 +125,8 @@ import {
   resolveLiveComposerDraftTarget,
   useComposerDraftStore,
   useComposerThreadDraft,
-} from "../../composerDraftStore";
-import { buildDraftThreadRouteParams, buildThreadRouteParams } from "../../threadRoutes";
+} from "../../stores/composerDraftStore";
+import { buildDraftThreadRouteParams, buildThreadRouteParams } from "../../utils/threadRoutes";
 import { ComposerStashBadge } from "./ComposerStashBadge";
 import { ComposerStashMenu } from "./ComposerStashMenu";
 import { ComposerTasksMenu } from "./ComposerTasksMenu";
@@ -165,7 +165,7 @@ import { useEnvironmentSpeechInput } from "../../speech/useEnvironmentSpeechInpu
 import { ComposerSpeechButton, resolveSpeechPresentation } from "./ComposerSpeechButton";
 import { VoiceInputErrorPill } from "./VoiceInputErrorPill";
 import type { AssistantCitationSourceAnchor } from "~/lib/assistantTextSelection";
-import { shortcutLabelForCommand, type ShortcutMatchContext } from "../../keybindings";
+import { shortcutLabelForCommand, type ShortcutMatchContext } from "../../utils/keybindings";
 import {
   type TerminalContextDraft,
   type TerminalContextSelection,
@@ -274,12 +274,12 @@ import { Button } from "../ui/button";
 import { Spinner } from "../ui/spinner";
 import { useManagedPolicy } from "../../state/managedPolicy";
 import { hasProviderSetup } from "./ProviderStatusBanner";
-import { type AppModelOption, getAppModelOptionsForInstance } from "../../modelSelection";
+import { type AppModelOption, getAppModelOptionsForInstance } from "../../models/modelSelection";
 import type { UnifiedSettings } from "@deckcode/contracts/settings";
 import { isVideoAttachment, type SessionPhase, type Thread } from "../../types";
 import { type ComposerPromptHistoryPosition } from "./composerPromptHistory";
 import { usePendingUserInputDraft } from "./usePendingThreadRequests";
-import type { PendingApproval, PendingUserInput, TimelineEntry } from "../../session-logic";
+import type { PendingApproval, PendingUserInput, TimelineEntry } from "../../utils/session-logic";
 import {
   composerRunsDraftLocally,
   resolveComposerDispatchMode,
@@ -293,9 +293,9 @@ import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { Kbd } from "../ui/kbd";
 import { useSoftwareKeyboardOpen } from "../../hooks/useSoftwareKeyboardOpen";
 import { useStableCallback } from "../../hooks/useStableCallback";
-import { usePanelAnimationSettings } from "../../panelAnimations";
+import { usePanelAnimationSettings } from "../../theme/panelAnimations";
 import { readEnvironmentScope, readPreparedConnection } from "../../state/session";
-import type { ReviewCommentContext } from "../../reviewCommentContext";
+import type { ReviewCommentContext } from "../../utils/reviewCommentContext";
 import { useComposerRestingTransition } from "./useComposerRestingTransition";
 import {
   ComposerCommandMenuLayer,

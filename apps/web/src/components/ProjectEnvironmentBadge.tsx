@@ -1,7 +1,7 @@
 import type { EnvironmentId, EnvironmentMachineKind } from "@deckcode/contracts";
 import { useGT } from "gt-react";
 
-import type { SidebarProjectSnapshot } from "~/sidebarProjectGrouping";
+import type { SidebarProjectSnapshot } from "~/utils/sidebarProjectGrouping";
 import { EnvironmentMachineIcon } from "./EnvironmentMachineIcon";
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";
 

@@ -9,7 +9,7 @@ import {
   composerTargetKey,
   resolveComposerDraftKey,
   useComposerDraftStore,
-} from "../composerDraftStore";
+} from "../stores/composerDraftStore";
 import { showThreadUndoNotice } from "../hooks/showThreadUndoNotice";
 import { m } from "../i18n/messages";
 import * as ThreadUndo from "@deckcode/client-runtime/state/thread-undo";

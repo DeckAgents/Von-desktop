@@ -1,5 +1,5 @@
 import type { ScopedThreadRef } from "@deckcode/contracts";
-import { contextMenuSourceOf } from "../../contextMenuSource";
+import { contextMenuSourceOf } from "../../utils/contextMenuSource";
 import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
 import { T, useGT } from "gt-react";
 import { ArrowLeftIcon, ExternalLinkIcon } from "lucide-react";

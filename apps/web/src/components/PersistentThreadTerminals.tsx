@@ -10,7 +10,7 @@ import { projectScriptCwd, projectScriptRuntimeEnv } from "@deckcode/shared/proj
 import { resolveTerminalSessionLabel } from "@deckcode/shared/terminalLabelsCopy";
 import { useMessages } from "gt-react";
 import { memo, useEffect } from "react";
-import { useComposerDraftStore } from "../composerDraftStore";
+import { useComposerDraftStore } from "../stores/composerDraftStore";
 import { useStableCallback } from "../hooks/useStableCallback";
 import type { TerminalContextSelection } from "../lib/terminalContext";
 import { focusActiveDrawerTerminal, focusTerminal } from "../lib/terminalFocus";
@@ -19,11 +19,11 @@ import {
   selectThreadRightPanelState,
   useRightPanelStore,
   type RightPanelSurface,
-} from "../rightPanelStore";
+} from "../stores/rightPanelStore";
 import { useProject, useQuietThreadShell } from "../state/entities";
 import { useEnvironmentScope } from "../state/session";
 import { useKnownTerminalSessions, useTerminalDrawerSessions } from "../state/terminalSessions";
-import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../terminalUiStateStore";
+import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../stores/terminalUiStateStore";
 import { useThreadTerminalActions } from "./terminal/useThreadTerminalActions";
 import ThreadTerminalDrawer from "./ThreadTerminalDrawer";
 import { resolveTerminalWorktreePath } from "./ChatView.logic";

@@ -5,7 +5,7 @@ import {
 import type { PreviewSessionSnapshot, ScopedThreadRef } from "@deckcode/contracts";
 
 import type { BrowserSettingsReadError, OpenPreviewMutation } from "~/browser/openFileInPreview";
-import { selectThreadRightPanelState, useRightPanelStore } from "~/rightPanelStore";
+import { selectThreadRightPanelState, useRightPanelStore } from "~/stores/rightPanelStore";
 
 import { openPreviewSession } from "./openPreviewSession";
 

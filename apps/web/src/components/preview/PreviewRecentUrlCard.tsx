@@ -2,7 +2,7 @@ import { useGT } from "gt-react";
 import type { ScopedThreadRef } from "@deckcode/contracts";
 import { X } from "lucide-react";
 
-import { isValidHistoryTimestamp, type BrowserHistoryEntry } from "~/browserHistoryStore";
+import { isValidHistoryTimestamp, type BrowserHistoryEntry } from "~/stores/browserHistoryStore";
 import { RelativeTime } from "~/components/RelativeTime";
 
 import { PreviewFaviconIcon } from "./PreviewFaviconIcon";

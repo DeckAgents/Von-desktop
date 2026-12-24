@@ -1,6 +1,6 @@
 import { type AssistantCitation } from "@deckcode/contracts";
 
-import { mathWrapperOf } from "../markdown-clipboard";
+import { mathWrapperOf } from "../utils/markdown-clipboard";
 
 export {
   createAssistantTextSelector,

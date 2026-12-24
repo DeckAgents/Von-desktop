@@ -3,7 +3,7 @@ import type { EnvironmentId, ScopedThreadRef } from "@deckcode/contracts";
 import { parseUrl } from "@deckcode/shared/url";
 import { Globe, History, RadioTower } from "lucide-react";
 
-import type { BrowserHistoryEntry } from "~/browserHistoryStore";
+import type { BrowserHistoryEntry } from "~/stores/browserHistoryStore";
 import { Empty, EmptyDescription, EmptyMedia, EmptyTitle } from "~/components/ui/empty";
 import { DiscoveryList } from "../ui/discovery-list";
 

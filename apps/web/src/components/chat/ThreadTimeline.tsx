@@ -1,7 +1,7 @@
 import type { ScopedThreadRef } from "@deckcode/contracts";
 import { type ComponentProps, useLayoutEffect } from "react";
 import { useIncrementalTimelineEntries } from "../../hooks/useIncrementalTimelineEntries";
-import type { TimelineEntriesInput, TimelineEntry } from "../../session-logic";
+import type { TimelineEntriesInput, TimelineEntry } from "../../utils/session-logic";
 import { useTimelineVisibleTurnItems } from "../../state/entities";
 import {
   peekRememberedThreadTimeline,

@@ -2,9 +2,9 @@ import { scopeThreadRef } from "@deckcode/client-runtime/environment";
 import type { ScopedThreadRef } from "@deckcode/contracts";
 import { useNavigate } from "@tanstack/react-router";
 
-import { type LinkedThreadSurface, linkedThreadRouteParams } from "../linkedThreadSurface";
-import { type ThreadSurface, useRightPanelStore } from "../rightPanelStore";
-import { buildThreadRouteParams } from "../threadRoutes";
+import { type LinkedThreadSurface, linkedThreadRouteParams } from "../utils/linkedThreadSurface";
+import { type ThreadSurface, useRightPanelStore } from "../stores/rightPanelStore";
+import { buildThreadRouteParams } from "../utils/threadRoutes";
 
 /**
  * Moves a side thread's tab from `panelRef`'s panel to the main screen. The tab closes, without

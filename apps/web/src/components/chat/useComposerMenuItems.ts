@@ -24,9 +24,9 @@ import {
   filterComposerPullRequestMatches,
   withLinkedComposerPullRequestsFirst,
 } from "@deckcode/shared/composerPullRequestMatches";
-import type { ComposerTrigger } from "../../composer-logic";
-import type { DraftId } from "../../composerDraftStore";
-import { basenameOfPath } from "../../pierre-icons";
+import type { ComposerTrigger } from "../../composer/composer-logic";
+import type { DraftId } from "../../stores/composerDraftStore";
+import { basenameOfPath } from "../../theme/pierre-icons";
 import {
   getProviderSkillsForSlashMenu,
   getProviderSlashCommandsForSlashMenu,
@@ -49,7 +49,7 @@ import {
 import type { ComposerCommandItem } from "./ComposerCommandMenu";
 import { matchComposerModelItems } from "./composerModelMentions";
 import type { ModelEsque } from "./providerIconUtils";
-import type { ProviderInstanceEntry } from "../../providerInstances";
+import type { ProviderInstanceEntry } from "../../models/providerInstances";
 import {
   searchSlashCommandItems,
   slashCommandItemsForPromptPosition,

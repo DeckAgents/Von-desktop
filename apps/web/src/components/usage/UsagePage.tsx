@@ -33,13 +33,13 @@ import {
 
 import { cn } from "../../lib/utils";
 import { usePrimarySettings } from "../../hooks/useSettings";
-import { resolveHour12 } from "../../timestampFormat";
+import { resolveHour12 } from "../../utils/timestampFormat";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { environmentPresentations } from "../../state/presentation";
 import { primaryServerKeybindingsAtom, serverEnvironment } from "../../state/server";
-import { isCommandPaletteOpen } from "../../commandPaletteBus";
-import { isModelPickerOpen } from "../../modelPickerVisibility";
-import { shortcutLabelForCommand } from "../../keybindings";
+import { isCommandPaletteOpen } from "../../stores/commandPaletteBus";
+import { isModelPickerOpen } from "../../models/modelPickerVisibility";
+import { shortcutLabelForCommand } from "../../utils/keybindings";
 import { useUsage, type EnvironmentUsageStatus } from "../../state/usage";
 import { useAtomCommand } from "../../state/use-atom-command";
 import {

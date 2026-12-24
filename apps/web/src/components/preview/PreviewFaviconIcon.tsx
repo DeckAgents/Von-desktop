@@ -1,7 +1,7 @@
 import type { ScopedThreadRef } from "@deckcode/contracts";
 import { type ReactNode, useState } from "react";
 
-import { useFaviconForThreadUrl } from "~/browserFaviconStore";
+import { useFaviconForThreadUrl } from "~/stores/browserFaviconStore";
 import { cn } from "~/lib/utils";
 
 import { BrowserMockup } from "./BrowserMockup";

@@ -6,7 +6,7 @@ import {
 } from "@deckcode/client-runtime/work-log/presentation";
 import { splitsSurrogatePair } from "@deckcode/shared/assistantCitations";
 import { isJavaScriptReplTool } from "@deckcode/shared/toolActivity";
-import { formatWorkspaceRelativePath } from "../../filePathDisplay";
+import { formatWorkspaceRelativePath } from "../../utils/filePathDisplay";
 import { m, type MessageResolver } from "../../i18n/messages";
 import { type TimelineWorkEntry, type TimelineRow } from "./timelineRowContext";
 import { type WorkEntryIconName } from "./TimelineToolActivityIcon";

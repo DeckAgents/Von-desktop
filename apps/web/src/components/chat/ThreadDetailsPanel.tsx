@@ -11,7 +11,7 @@ import type {
 import { scopeProjectRef } from "@deckcode/client-runtime/environment";
 import { isScratchProject } from "@deckcode/client-runtime/state/projects";
 
-import type { ComposerThreadTarget, DraftId } from "../../composerDraftStore";
+import type { ComposerThreadTarget, DraftId } from "../../stores/composerDraftStore";
 import { useT3ProjectFileState } from "../../hooks/useT3ProjectFileScripts";
 import { type EnvMode, type EnvironmentOption } from "../BranchToolbar.logic";
 import { BranchToolbar } from "../BranchToolbar";

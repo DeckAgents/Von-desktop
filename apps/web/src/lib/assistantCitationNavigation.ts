@@ -15,7 +15,7 @@ import * as Base64Url from "effect/encoding/Base64Url";
 import * as Result from "effect/Result";
 import { useEffect } from "react";
 
-import { useRightPanelStore } from "../rightPanelStore";
+import { useRightPanelStore } from "../stores/rightPanelStore";
 import { useQuietThreadShell } from "~/state/entities";
 import { randomUUID } from "./utils";
 

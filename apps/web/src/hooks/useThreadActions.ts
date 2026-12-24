@@ -25,7 +25,7 @@ import { msg } from "gt-react";
 import { useRouter } from "@tanstack/react-router";
 
 import { getFallbackThreadIdAfterDelete, pinOrderKeyBetween } from "../components/Sidebar.logic";
-import { useComposerDraftStore } from "../composerDraftStore";
+import { useComposerDraftStore } from "../stores/composerDraftStore";
 import { environmentSession, readEnvironmentScope } from "../state/session";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { environmentServerConfigsAtom } from "../state/server";
@@ -49,14 +49,14 @@ import {
   readThreadShell,
   readThreadShells,
 } from "../state/entities";
-import { useUiStateStore } from "../uiStateStore";
-import { useDiffPanelStore } from "../diffPanelStore";
-import { usePreviewMiniPlayerStore } from "../previewMiniPlayerStore";
-import { clearThreadPreviewState } from "../previewStateStore";
-import { useRightPanelStore } from "../rightPanelStore";
-import { useTerminalUiStateStore } from "../terminalUiStateStore";
-import { buildThreadRouteParams, resolveThreadRouteRef } from "../threadRoutes";
-import { formatWorktreePathForDisplay, getOrphanedWorktreePathForThread } from "../worktreeCleanup";
+import { useUiStateStore } from "../stores/uiStateStore";
+import { useDiffPanelStore } from "../stores/diffPanelStore";
+import { usePreviewMiniPlayerStore } from "../stores/previewMiniPlayerStore";
+import { clearThreadPreviewState } from "../stores/previewStateStore";
+import { useRightPanelStore } from "../stores/rightPanelStore";
+import { useTerminalUiStateStore } from "../stores/terminalUiStateStore";
+import { buildThreadRouteParams, resolveThreadRouteRef } from "../utils/threadRoutes";
+import { formatWorktreePathForDisplay, getOrphanedWorktreePathForThread } from "../utils/worktreeCleanup";
 import { stackedThreadToast, toastManager } from "../components/ui/toast";
 import { useClientSettings } from "./useSettings";
 import * as ThreadUndo from "@deckcode/client-runtime/state/thread-undo";

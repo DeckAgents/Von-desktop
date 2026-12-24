@@ -3,7 +3,7 @@ import { useAtomValue } from "@effect/atom-react";
 import { connectionErrorText } from "@deckcode/client-runtime/connection";
 import { PROVIDER_DISPLAY_NAMES } from "@deckcode/contracts";
 
-import { APP_VERSION } from "~/branding";
+import { APP_VERSION } from "~/theme/branding";
 import { isDesktopLocalConnectionTarget } from "~/connection/desktopLocal";
 import { isElectron } from "~/env";
 import { useEnvironments } from "~/state/environments";

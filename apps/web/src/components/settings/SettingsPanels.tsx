@@ -2,7 +2,7 @@ import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
 import { m as resolveMessage } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
 import { NotificationSettings } from "./NotificationSettings";
-import { PRIVACY_POLICY_URL } from "../../legalLinks";
+import { PRIVACY_POLICY_URL } from "../../utils/legalLinks";
 import { CheckIcon } from "lucide-react";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { Link, useNavigate } from "@tanstack/react-router";
@@ -36,7 +36,7 @@ import { createModelSelection, pickModelSelection } from "@deckcode/shared/model
 import { resolvePastedPath } from "@deckcode/shared/path";
 import * as Equal from "effect/Equal";
 import * as Schema from "effect/Schema";
-import { APP_VERSION, HOSTED_APP_CHANNEL, HOSTED_APP_CHANNEL_LABEL } from "../../branding";
+import { APP_VERSION, HOSTED_APP_CHANNEL, HOSTED_APP_CHANNEL_LABEL } from "../../theme/branding";
 import { AboutVersionTitle } from "./AboutVersionTitle";
 import { MobileAppSettingsRow } from "./MobileAppSettingsRow";
 import {
@@ -52,7 +52,7 @@ import {
 import { ProviderModelPicker } from "../chat/ProviderModelPicker";
 import { TraitsPicker } from "../chat/TraitsPicker";
 import { isElectron } from "../../env";
-import { buildHostedChannelSelectionUrl, type HostedAppChannel } from "../../hostedPairing";
+import { buildHostedChannelSelectionUrl, type HostedAppChannel } from "../../utils/hostedPairing";
 import {
   readAppearanceModePreference,
   readThemeHalves,
@@ -76,8 +76,8 @@ import {
   getTextGenerationModelOptionsByInstance,
   resolveAppModelSelectionState,
   selectsPlanAgent,
-} from "../../modelSelection";
-import { useTextGenerationTargets } from "../../textGenerators";
+} from "../../models/modelSelection";
+import { useTextGenerationTargets } from "../../models/textGenerators";
 import { ensureLocalApi, readLocalApi } from "../../localApi";
 import { isMacPlatform } from "../../lib/utils";
 import {

@@ -34,8 +34,8 @@ import {
   MenuSeparator as MenuDivider,
   MenuTrigger,
 } from "../ui/menu";
-import { useComposerDraftStore, DraftId } from "../../composerDraftStore";
-import { getProviderModelCapabilities, keepsUnavailableModelOptions } from "../../providerModels";
+import { useComposerDraftStore, DraftId } from "../../stores/composerDraftStore";
+import { getProviderModelCapabilities, keepsUnavailableModelOptions } from "../../models/providerModels";
 import { m, type MessageResolver } from "~/i18n/messages";
 import { cn } from "~/lib/utils";
 import { Badge } from "../ui/badge";

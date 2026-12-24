@@ -15,7 +15,7 @@ import {
   resolveServerConfigVersionMismatch,
   resolveServerSelfUpdateCapability,
   supportsDesktopAppUpdate,
-} from "~/versionSkew";
+} from "~/utils/versionSkew";
 import {
   ServerUpdateAction,
   ServerUpdateProgress,

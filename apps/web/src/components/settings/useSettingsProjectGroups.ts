@@ -1,5 +1,5 @@
 import { useClientSettings } from "../../hooks/useSettings";
-import { buildSidebarProjectSnapshots } from "../../sidebarProjectGrouping";
+import { buildSidebarProjectSnapshots } from "../../utils/sidebarProjectGrouping";
 import { useEnvironments, usePrimaryEnvironmentId } from "../../state/environments";
 import { useProjects } from "../../state/entities";
 

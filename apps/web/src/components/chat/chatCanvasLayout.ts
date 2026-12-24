@@ -8,7 +8,7 @@ import type {
   PreviewMiniPlayerPosition,
   PreviewMiniPlayerSize,
   PreviewMiniPlayerState,
-} from "~/previewMiniPlayerStore";
+} from "~/stores/previewMiniPlayerStore";
 
 export interface ChatCanvasPreview {
   readonly key: string;

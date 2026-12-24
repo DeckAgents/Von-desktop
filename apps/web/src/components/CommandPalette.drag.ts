@@ -1,6 +1,6 @@
 import type { ScopedThreadRef } from "@deckcode/contracts";
 import { flushSync } from "react-dom";
-import { dispatchCommandPalette } from "../commandPaletteStore";
+import { dispatchCommandPalette } from "../stores/commandPaletteStore";
 import { SidebarPointerSensor } from "./Sidebar.pointer";
 import {
   dropThreadContext,

@@ -6,7 +6,7 @@ import { FileCode2Icon } from "lucide-react";
 import { lazy, Suspense, useState, type MouseEvent } from "react";
 
 import { isElectron } from "~/env";
-import { type FileContextMenuAction, useFileContextMenu } from "../../fileContextMenu";
+import { type FileContextMenuAction, useFileContextMenu } from "../../utils/fileContextMenu";
 import { cn } from "../../lib/utils";
 import { readLocalApi } from "../../localApi";
 import { useEnvironmentQuery } from "../../state/query";

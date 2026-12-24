@@ -2,8 +2,8 @@ import { useAtomValue } from "@effect/atom-react";
 import type { EnvironmentIdentificationMode } from "@deckcode/contracts";
 import { useId } from "react";
 
-import { APP_STAGE_LABEL } from "../branding";
-import { resolveServerBackedAppStageLabel } from "../branding.logic";
+import { APP_STAGE_LABEL } from "../theme/branding";
+import { resolveServerBackedAppStageLabel } from "../theme/branding.logic";
 import { primaryServerConfigAtom } from "../state/server";
 
 export type SidebarStageBackdropVariant = "nightly" | "dev";

@@ -6,10 +6,10 @@ import type { ContextMenuSource } from "@deckcode/contracts";
 import { useGT, useMessages } from "gt-react";
 
 import { stackedThreadToast, toastManager } from "../components/ui/toast";
-import { useComposerDraftStore } from "../composerDraftStore";
+import { useComposerDraftStore } from "../stores/composerDraftStore";
 import { readLocalApi } from "../localApi";
 import { releaseProjectDraftUploads } from "../lib/composerDraftUploads";
-import { type SidebarProjectSnapshot } from "../sidebarProjectGrouping";
+import { type SidebarProjectSnapshot } from "../utils/sidebarProjectGrouping";
 import { useQuietThreadShells, waitForProjectRemoval } from "../state/entities";
 import { readUnloadedThreadCount } from "../state/olderSettledShelf";
 import { projectEnvironment } from "../state/projects";

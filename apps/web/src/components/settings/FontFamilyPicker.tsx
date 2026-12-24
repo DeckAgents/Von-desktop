@@ -7,7 +7,7 @@ import {
   displayFontFamily,
   isMonospaceFamily,
   queryInstalledFontFamilies,
-} from "../../appearanceFonts";
+} from "../../theme/appearanceFonts";
 import {
   Combobox,
   ComboboxEmpty,

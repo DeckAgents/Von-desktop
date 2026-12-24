@@ -21,7 +21,7 @@ import { findDefaultChatContainer } from "../../chat-side/notebooks/defaultChatC
 import { useEnsureDefaultChatContainer } from "../../chat-side/notebooks/useEnsureDefaultChatContainer";
 import { useEnvironmentSettings } from "../../hooks/useSettings";
 import { m } from "../../i18n/messages";
-import { providerInstanceEntriesFor } from "../../providerInstances";
+import { providerInstanceEntriesFor } from "../../models/providerInstances";
 import { useProjects } from "../../state/entities";
 import { useEnvironment } from "../../state/environments";
 import { EMPTY_SERVER_PROVIDERS, serverEnvironment } from "../../state/server";

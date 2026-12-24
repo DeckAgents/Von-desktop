@@ -11,21 +11,21 @@ import { linkOptions, useNavigate, useParams, useRouter } from "@tanstack/react-
 import { useGT } from "gt-react";
 import { useEffect, useEffectEvent, useRef } from "react";
 
-import { isCommandPaletteOpen } from "../commandPaletteBus";
-import { useClosedViewStore } from "../closedViewStore";
-import { useComposerDraftStore } from "../composerDraftStore";
+import { isCommandPaletteOpen } from "../stores/commandPaletteBus";
+import { useClosedViewStore } from "../stores/closedViewStore";
+import { useComposerDraftStore } from "../stores/composerDraftStore";
 import { environmentCatalog } from "../connection/catalog";
-import { effectiveShortcutsForCommand, resolveShortcutCommand } from "../keybindings";
+import { effectiveShortcutsForCommand, resolveShortcutCommand } from "../utils/keybindings";
 import { isEditableFocused } from "../lib/editableFocus";
 import { isPreviewFocused } from "../lib/previewFocus";
 import { isTerminalFocused } from "../lib/terminalFocus";
-import { isModelPickerOpen } from "../modelPickerVisibility";
+import { isModelPickerOpen } from "../models/modelPickerVisibility";
 import {
   planNextReopen,
   issuesSearchForRestore,
   pullRequestsSearchForRestore,
   reopenClosedView,
-} from "../reopenClosedView";
+} from "../utils/reopenClosedView";
 import {
   ISSUES_PANEL_REF,
   PULL_REQUESTS_PANEL_REF,
@@ -33,7 +33,7 @@ import {
   selectSelectedRightPanelSurface,
   selectThreadRightPanelState,
   useRightPanelStore,
-} from "../rightPanelStore";
+} from "../stores/rightPanelStore";
 import { serverEnvironment } from "../state/server";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { readProject, readThreadShell } from "../state/entities";
@@ -41,12 +41,12 @@ import { previewEnvironment } from "../state/preview";
 import { primaryServerKeybindingsAtom } from "../state/server";
 import { environmentShell } from "../state/shell";
 import { useAtomCommand } from "../state/use-atom-command";
-import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../terminalUiStateStore";
+import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../stores/terminalUiStateStore";
 import {
   buildDraftThreadRouteParams,
   buildThreadRouteParams,
   resolveThreadRouteTarget,
-} from "../threadRoutes";
+} from "../utils/threadRoutes";
 import { toastManager } from "./ui/toast";
 import { readIssueListPreferences } from "./issue/issueListPreferences";
 import { readPullRequestListPreferences } from "./pullRequest/pullRequestListPreferences";

@@ -5,15 +5,15 @@ import {
   dispatchCommandPalette,
   isCommandPaletteMounted,
   useCommandPaletteStore,
-} from "../commandPaletteStore";
+} from "../stores/commandPaletteStore";
 import { overlayModeForCommand } from "../components/CommandPalette.logic";
 import { toastManager, stackedThreadToast } from "../components/ui/toast";
 import { getThemeSnapshot, setAppearanceMode } from "../hooks/useTheme";
 import { m } from "../i18n/messages";
-import { selectActiveRightPanel, useRightPanelStore } from "../rightPanelStore";
+import { selectActiveRightPanel, useRightPanelStore } from "../stores/rightPanelStore";
 import { type CommandHandler, type CommandScopeOptions, registerCommands } from "./dispatcher";
-import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../terminalUiStateStore";
-import { resolveThreadRouteTarget } from "../threadRoutes";
+import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../stores/terminalUiStateStore";
+import { resolveThreadRouteTarget } from "../utils/threadRoutes";
 
 function consume(event: KeyboardEvent): void {
   event.preventDefault();

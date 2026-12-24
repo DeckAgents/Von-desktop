@@ -29,7 +29,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { serverEnvironment } from "../../state/server";
 import { T, useGT, useMessages } from "gt-react";
 
-import { useComposerDraftStore } from "../../composerDraftStore";
+import { useComposerDraftStore } from "../../stores/composerDraftStore";
 import { releaseProjectDraftUploads } from "../../lib/composerDraftUploads";
 import { persistClientSettingsUpdate, useClientSettings } from "../../hooks/useSettings";
 import { readLocalApi } from "../../localApi";
@@ -39,7 +39,7 @@ import {
   withProjectGroupingOverride,
   type SidebarProjectGroupMember,
   type SidebarProjectSnapshot,
-} from "../../sidebarProjectGrouping";
+} from "../../utils/sidebarProjectGrouping";
 import { useEnvironments } from "../../state/environments";
 import { useThreadShells, waitForProjectRemoval } from "../../state/entities";
 import { projectEnvironment } from "../../state/projects";

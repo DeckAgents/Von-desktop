@@ -15,8 +15,8 @@ import {
 } from "lucide-react";
 import type { ReactElement } from "react";
 
-import { splitPromptIntoComposerSegments } from "~/composer-editor-mentions";
-import { composerFileNeedsReattach } from "~/composerDraftStore";
+import { splitPromptIntoComposerSegments } from "~/composer/composer-editor-mentions";
+import { composerFileNeedsReattach } from "~/stores/composerDraftStore";
 import type {
   ComposerDraftContextRecord,
   ComposerDraftContextRecords,

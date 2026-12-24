@@ -1,8 +1,8 @@
 import type { ProjectScript, ResolvedKeybindingsConfig } from "@deckcode/contracts";
 import { T, useGT } from "gt-react";
 import { SettingsIcon } from "lucide-react";
-import { shortcutLabelForCommand } from "../../keybindings";
-import { commandForProjectScript } from "../../projectScripts";
+import { shortcutLabelForCommand } from "../../utils/keybindings";
+import { commandForProjectScript } from "../../utils/projectScripts";
 import { ScriptIcon } from "../projectScriptEditor";
 import { Button } from "../ui/button";
 import { SettingsRow } from "./settingsLayout";

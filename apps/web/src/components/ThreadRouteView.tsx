@@ -23,8 +23,8 @@ import { useChatSideMode } from "../chat-side/mode/useChatSideMode";
 import { Button } from "./ui/button";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "./ui/empty";
 import { SidebarInset } from "./ui/sidebar";
-import { useComposerDraftStore } from "../composerDraftStore";
-import { useSidebarPendingFileDropStore } from "../sidebarPendingFileDropStore";
+import { useComposerDraftStore } from "../stores/composerDraftStore";
+import { useSidebarPendingFileDropStore } from "../stores/sidebarPendingFileDropStore";
 import {
   useEnvironmentThreadRefs,
   useAnyEnvironmentHiding,
@@ -40,7 +40,7 @@ import {
   isThreadRouteSnapshotAuthoritative,
   resolveThreadRouteRenderState,
   type ThreadRouteTarget,
-} from "../threadRoutes";
+} from "../utils/threadRoutes";
 
 /**
  * Keeps the family of an open thread the shell leaves out (an older settled thread) in the shell

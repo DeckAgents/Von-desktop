@@ -3,7 +3,7 @@ import { isLoopbackHost } from "@deckcode/shared/preview";
 
 import type { EnvironmentId } from "@deckcode/contracts";
 import { resolveDiscoveredServerUrl } from "~/browser/browserTargetResolver";
-import { useDiscoveredPortsState } from "~/portDiscoveryState";
+import { useDiscoveredPortsState } from "~/stores/portDiscoveryState";
 
 export interface PreviewableServer extends DiscoveredLocalServer {
   source: "scanner" | "configured";

@@ -1,6 +1,6 @@
 import { msg, T, useGT } from "gt-react";
 
-import { APP_VERSION } from "../../branding";
+import { APP_VERSION } from "../../theme/branding";
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
 import { InlineButton } from "../ui/button";
 import { stackedThreadToast, toastManager } from "../ui/toast";

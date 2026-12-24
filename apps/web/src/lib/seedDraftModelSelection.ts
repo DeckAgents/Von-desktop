@@ -2,8 +2,8 @@ import type { ScopedProjectRef } from "@deckcode/contracts";
 import { resolveProjectSettings } from "@deckcode/shared/projectSettings";
 import { resolveNewThreadModelSelection } from "@deckcode/shared/usageLimits";
 
-import { type DraftId, useComposerDraftStore } from "../composerDraftStore";
-import { resolveProjectDefaultProviderModelSelection } from "../providerInstances";
+import { type DraftId, useComposerDraftStore } from "../stores/composerDraftStore";
+import { resolveProjectDefaultProviderModelSelection } from "../models/providerInstances";
 import { readProject } from "../state/entities";
 import { readEnvironment, readEnvironmentProviders } from "../state/environments";
 import { hasExplicitComposerModelSelection } from "./chatThreadActions";

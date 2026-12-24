@@ -4,7 +4,7 @@ import { useGT } from "gt-react";
 import { PanelRightOpenIcon } from "lucide-react";
 import { useRef } from "react";
 
-import { useRightPanelStore } from "../../rightPanelStore";
+import { useRightPanelStore } from "../../stores/rightPanelStore";
 import { cn } from "../../lib/utils";
 import { toastManager } from "../ui/toast";
 import {

@@ -1,7 +1,7 @@
 import type { EnvironmentId, PullRequestRef } from "@deckcode/contracts";
 import { create } from "zustand";
 
-import type { PullRequestDetailTab } from "~/rightPanelStore";
+import type { PullRequestDetailTab } from "~/stores/rightPanelStore";
 
 import { pullRequestReviewKey } from "../pullRequestReviewStore";
 

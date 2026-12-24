@@ -1,7 +1,7 @@
 import type { ChatComposerProps } from "./ChatComposer";
 import type { PromptUltrathink } from "./TraitsPicker";
-import type { ProviderInstanceEntry } from "../../providerInstances";
-import { type AppModelOption } from "../../modelSelection";
+import type { ProviderInstanceEntry } from "../../models/providerInstances";
+import { type AppModelOption } from "../../models/modelSelection";
 import { useGT, useMessages } from "gt-react";
 import { CircleAlertIcon } from "lucide-react";
 import { CompactComposerControlsMenu } from "./CompactComposerControlsMenu";

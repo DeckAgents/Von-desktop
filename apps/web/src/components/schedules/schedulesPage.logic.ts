@@ -16,7 +16,7 @@ import {
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "../../i18n/messages";
-import { formatRelativeTimeLabel } from "../../timestampFormat";
+import { formatRelativeTimeLabel } from "../../utils/timestampFormat";
 import {
   WEBHOOK_SIGNATURE_DEFAULTS,
   scheduleDraftErrors,

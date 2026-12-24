@@ -12,13 +12,13 @@ import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
 } from "@deckcode/client-runtime/state/project-grouping";
-import { buildDraftThreadRouteParams } from "../../threadRoutes";
+import { buildDraftThreadRouteParams } from "../../utils/threadRoutes";
 import {
   type DraftCheckoutPullRequest,
   type DraftThreadEnvMode,
   useComposerDraftStore,
   DraftId,
-} from "../../composerDraftStore";
+} from "../../stores/composerDraftStore";
 import { openPullRequestThreadDialog } from "./ChatOverlayHosts";
 interface PullRequestDraftThreadInput {
   readonly routeKind: "server" | "draft";

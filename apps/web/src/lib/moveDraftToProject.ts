@@ -9,7 +9,7 @@ import {
   composerDraftHasUserContent,
   type DraftId,
   useComposerDraftStore,
-} from "../composerDraftStore";
+} from "../stores/composerDraftStore";
 import { getClientSettings } from "../hooks/useSettings";
 import { trackPendingWorkspaceDefault } from "./draftWorkspaceDefaults";
 import { retargetDraftWorkspace } from "./retargetDraftWorkspace";

@@ -23,12 +23,12 @@ import {
   rememberPreviewUrl,
   setActivePreviewTab,
   updatePreviewServerSnapshot,
-} from "~/previewStateStore";
+} from "~/stores/previewStateStore";
 import {
   rightPanelHostRef,
   selectSelectedRightPanelSurface,
   useRightPanelStore,
-} from "~/rightPanelStore";
+} from "~/stores/rightPanelStore";
 
 import { resolveBrowserDefaults } from "./browserDefaults";
 import { msg } from "gt-react";

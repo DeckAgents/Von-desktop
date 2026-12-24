@@ -2,7 +2,7 @@ import type { EnvironmentId, EnvironmentMachineKind } from "@deckcode/contracts"
 import { T, useGT } from "gt-react";
 
 import { m, type MessageResolver } from "../i18n/messages";
-import type { SidebarProjectSnapshot } from "../sidebarProjectGrouping";
+import type { SidebarProjectSnapshot } from "../utils/sidebarProjectGrouping";
 import type { Project } from "../types";
 import {
   buildCommandPaletteProjectMetadata,

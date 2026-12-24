@@ -7,8 +7,8 @@ import {
   type CodeBlockLanguage,
   codeLanguageEntry,
   codeLanguageLabel,
-} from "~/composer-code-languages";
-import { syntheticFileNameForLanguageId } from "~/pierre-icons";
+} from "~/composer/composer-code-languages";
+import { syntheticFileNameForLanguageId } from "~/theme/pierre-icons";
 
 import { Button } from "../ui/button";
 import {

@@ -2,8 +2,8 @@ import { msg } from "gt-react";
 import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import type { EnvironmentThreadShell, ThreadStructure } from "@deckcode/client-runtime/state/shell";
-import type { ComposerThreadTarget } from "../../composerDraftStore";
-import type { ComposerHandleRef } from "../../composerHandleContext";
+import type { ComposerThreadTarget } from "../../stores/composerDraftStore";
+import type { ComposerHandleRef } from "../../composer/composerHandleContext";
 import type { SessionPhase } from "../../types";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import {
@@ -21,11 +21,11 @@ import {
   squashAtomCommandFailure,
 } from "@deckcode/client-runtime/state/runtime";
 import { readLocalApi } from "../../localApi";
-import { findRevertCheckpoint } from "../../session-logic";
+import { findRevertCheckpoint } from "../../utils/session-logic";
 import { type ChatMessage } from "../../types";
 import { newThreadId } from "~/lib/utils";
-import { buildThreadRouteParams } from "../../threadRoutes";
-import { useComposerDraftStore } from "../../composerDraftStore";
+import { buildThreadRouteParams } from "../../utils/threadRoutes";
+import { useComposerDraftStore } from "../../stores/composerDraftStore";
 import { threadEnvironment } from "../../state/threads";
 import { waitForThreadShell } from "../../state/entities";
 import { openRevertConfirm } from "./ChatOverlayHosts";

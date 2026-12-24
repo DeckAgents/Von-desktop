@@ -84,8 +84,8 @@ import { runEnvironmentSpeech } from "../../speech/runEnvironmentSpeech";
 import {
   getTextGenerationModelOptionsByInstance,
   resolveAppModelSelectionState,
-} from "../../modelSelection";
-import { useTextGenerationTargets } from "../../textGenerators";
+} from "../../models/modelSelection";
+import { useTextGenerationTargets } from "../../models/textGenerators";
 import { useEnvironmentProviders, useEnvironments } from "../../state/environments";
 import { useEnvironmentScope } from "../../state/session";
 import { EMPTY_SERVER_PROVIDERS } from "../../state/server";

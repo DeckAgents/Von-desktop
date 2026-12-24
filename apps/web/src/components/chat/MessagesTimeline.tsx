@@ -4,7 +4,7 @@ import type { ThreadRunSummary } from "@deckcode/client-runtime/state/models";
 import { threadErrorText } from "@deckcode/client-runtime/state/threads";
 import { threadEnvironment } from "../../state/threads";
 import { useAtomCommand } from "../../state/use-atom-command";
-import type { ToolCallDiffTarget } from "../../diffPanelStore";
+import type { ToolCallDiffTarget } from "../../stores/diffPanelStore";
 import { AudioPreviewUnmountContext } from "../files/AudioPreview";
 import { ThreadFindTimelineContext } from "./ThreadFindProvider";
 import { MarkdownFindContext } from "./markdownFindContext";
@@ -55,7 +55,7 @@ import {
   type LegendListRef,
   type MaintainScrollAtEndOptions,
 } from "@legendapp/list/react";
-import { type PendingApproval, type TimelineEntry } from "../../session-logic";
+import { type PendingApproval, type TimelineEntry } from "../../utils/session-logic";
 import type { CodexArtifactTemplate } from "@deckcode/shared/codexArtifactTemplates";
 import { type ChatFileAttachment, type TurnDiffSummary } from "../../types";
 import {

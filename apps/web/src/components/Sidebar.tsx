@@ -89,12 +89,12 @@ import {
   threadJumpCommandForIndex,
   threadJumpIndexFromCommand,
   threadTraversalDirectionFromCommand,
-} from "../keybindings";
-import { isModelPickerOpen } from "../modelPickerVisibility";
+} from "../utils/keybindings";
+import { isModelPickerOpen } from "../models/modelPickerVisibility";
 import { isMacPlatform } from "~/lib/utils";
 import { readLocalApi } from "../localApi";
-import { configuredHostedAppUrl } from "../hostedPairing";
-import { useSidebarPendingFileDropStore } from "../sidebarPendingFileDropStore";
+import { configuredHostedAppUrl } from "../utils/hostedPairing";
+import { useSidebarPendingFileDropStore } from "../stores/sidebarPendingFileDropStore";
 import { SidebarFolderDrop } from "./sidebar/SidebarFolderDrop";
 import { useChatSideMode } from "../chat-side/mode/useChatSideMode";
 import { NewNotebookDialog } from "../chat-side/notebooks/NewNotebookDialog";
@@ -109,12 +109,12 @@ import {
   resolveSidebarProjectScopeKeys,
   getSidebarProjectSettingsKey,
   type SidebarProjectSnapshot,
-} from "../sidebarProjectGrouping";
-import { resolveProjectExpanded, useUiStateStore } from "../uiStateStore";
+} from "../utils/sidebarProjectGrouping";
+import { resolveProjectExpanded, useUiStateStore } from "../stores/uiStateStore";
 import {
   getThreadKeysToDeselectAfterDelete,
   useThreadSelectionStore,
-} from "../threadSelectionStore";
+} from "../stores/threadSelectionStore";
 import {
   canTurnThreadIntoProject,
   useAcknowledgeThreadWoke,
@@ -125,8 +125,8 @@ import { useAddProjectFolder } from "../hooks/useAddProjectFolder";
 import { useScratchProject } from "../hooks/useScratchProject";
 import { useProjectContextMenu } from "../hooks/useProjectContextMenu";
 import { useSidebarProjectGroups } from "../hooks/useSidebarProjectGroups";
-import { isCommandPaletteOpen, openCommandPalette } from "../commandPaletteBus";
-import { registerSettleAndAdvance } from "../settleAndAdvance";
+import { isCommandPaletteOpen, openCommandPalette } from "../stores/commandPaletteBus";
+import { registerSettleAndAdvance } from "../utils/settleAndAdvance";
 import { resolveThreadActionProjectRef } from "../lib/chatThreadActions";
 import { persistClientSettingsUpdate, useClientSettings } from "../hooks/useSettings";
 import { useCopyToClipboard } from "../hooks/useCopyToClipboard";
@@ -160,7 +160,7 @@ import {
   buildThreadRouteParams,
   resolveActiveThreadRouteRef,
   resolveThreadRouteTarget,
-} from "../threadRoutes";
+} from "../utils/threadRoutes";
 import type { SidebarThreadSummary } from "../types";
 import { cn } from "~/lib/utils";
 import {
@@ -216,7 +216,7 @@ import {
   snoozeWakeLabel,
   type SnoozePreset,
 } from "./Sidebar.snooze";
-import { deriveProviderEntriesByEnvironment } from "../providerInstances";
+import { deriveProviderEntriesByEnvironment } from "../models/providerInstances";
 import { useStableCallback } from "../hooks/useStableCallback";
 import {
   resolveSidebarRouteReveal,
@@ -235,7 +235,7 @@ import {
   DraftId,
   useComposerDraftStore,
   usePromotingDraftThreadKeys,
-} from "../composerDraftStore";
+} from "../stores/composerDraftStore";
 import { useShownThreadRouteTarget } from "../hooks/useShownThreadRouteTarget";
 import {
   SortableThreadRow,

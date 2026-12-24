@@ -4,8 +4,8 @@ import { squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime
 import type { ScopedProjectRef } from "@deckcode/contracts";
 import { msg } from "gt-react";
 
-import { useComposerDraftStore } from "../composerDraftStore";
-import { resolveThreadRouteTarget } from "../threadRoutes";
+import { useComposerDraftStore } from "../stores/composerDraftStore";
+import { resolveThreadRouteTarget } from "../utils/threadRoutes";
 import { releaseProjectDraftUploads } from "../lib/composerDraftUploads";
 import { waitForProjectRemoval } from "../state/entities";
 import { projectEnvironment } from "../state/projects";

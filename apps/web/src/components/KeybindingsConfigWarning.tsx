@@ -8,7 +8,7 @@ import {
 import { squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
 import { T, useGT, Var } from "gt-react";
 
-import { useOpenInPreferredEditor } from "../editorPreferences";
+import { useOpenInPreferredEditor } from "../utils/editorPreferences";
 import { useEnvironmentScope } from "../state/session";
 import { Button } from "./ui/button";
 import { stackedThreadToast, toastManager } from "./ui/toast";

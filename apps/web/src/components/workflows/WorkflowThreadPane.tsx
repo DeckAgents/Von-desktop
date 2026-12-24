@@ -2,12 +2,12 @@ import { type EnvironmentId, type ScopedThreadRef } from "@deckcode/contracts";
 import { useNavigate } from "@tanstack/react-router";
 import { useGT } from "gt-react";
 
-import { ComposerHandleContext } from "../../composerHandleContext";
+import { ComposerHandleContext } from "../../composer/composerHandleContext";
 import type { SideChatParentPanel } from "../../lib/sideChatPane";
 import { useQuietThreadShell } from "../../state/entities";
 import { useEnvironmentShellHasSnapshot } from "../../state/shell";
-import { linkedThreadRouteParams, linkedThreadSurface } from "../../linkedThreadSurface";
-import { buildThreadRouteParams } from "../../threadRoutes";
+import { linkedThreadRouteParams, linkedThreadSurface } from "../../utils/linkedThreadSurface";
+import { buildThreadRouteParams } from "../../utils/threadRoutes";
 import ChatView from "../ChatView";
 import { BackgroundThreadContext } from "../chat/backgroundThread";
 import { LinkedThread } from "../chat/LinkedThreadPane";

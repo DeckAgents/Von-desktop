@@ -1,7 +1,7 @@
 import { HTML_RENDER_DEFAULT_FONTS, htmlRenderTheme } from "@deckcode/shared/htmlRender";
 import { useSyncExternalStore } from "react";
 
-import { appearanceFontStack } from "../appearanceFonts";
+import { appearanceFontStack } from "../theme/appearanceFonts";
 import {
   getStandardThemeColors,
   getThemeColorsForMode,
@@ -12,7 +12,7 @@ import {
   type ThemeAppearance,
   type ThemeHalves,
   type ThemePreference,
-} from "../themePalette";
+} from "../theme/themePalette";
 import { useClientSettings } from "./useSettings";
 import { useTheme } from "./useTheme";
 

@@ -32,7 +32,7 @@ import { useId, useState } from "react";
 import { useOpenLink } from "~/browser/useOpenLink";
 import { m } from "~/i18n/messages";
 
-import { shortcutLabelForCommand } from "~/keybindings";
+import { shortcutLabelForCommand } from "~/utils/keybindings";
 import { pullRequestEnvironment } from "~/state/pullRequests";
 import { primaryServerKeybindingsAtom } from "~/state/server";
 import { useAtomCommand } from "~/state/use-atom-command";

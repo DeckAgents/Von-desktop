@@ -11,7 +11,7 @@ import {
   type RefObject,
 } from "react";
 
-import { getCommandPaletteOpener } from "../commandPaletteStore";
+import { getCommandPaletteOpener } from "../stores/commandPaletteStore";
 import { useNativeTitlebarHeight } from "../lib/windowControlsOverlay";
 import { requestWorkspaceFocus } from "../lib/workspaceFocus";
 import { useCloseAppModal } from "./sidebar/mainAppLocation";

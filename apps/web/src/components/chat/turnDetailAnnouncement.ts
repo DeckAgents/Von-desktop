@@ -4,7 +4,7 @@ import { searchToolLabelParts } from "@deckcode/shared/toolActivity";
 import { msg } from "gt-react";
 
 import { m } from "../../i18n/messages";
-import type { TimelineEntry, WorkLogEntry } from "../../session-logic";
+import type { TimelineEntry, WorkLogEntry } from "../../utils/session-logic";
 import {
   liveWorkEntryLabel,
   timelineEntryRunId,

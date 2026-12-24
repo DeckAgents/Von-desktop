@@ -4,7 +4,7 @@ import { msg } from "gt-react";
 import type {
   SidebarProjectGroupMember,
   SidebarProjectSnapshot,
-} from "../../sidebarProjectGrouping";
+} from "../../utils/sidebarProjectGrouping";
 import { m, type MessageResolver } from "../../i18n/messages";
 import type { EnvironmentPresentation } from "../../state/environments";
 

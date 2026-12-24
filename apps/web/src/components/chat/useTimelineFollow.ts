@@ -38,7 +38,7 @@ import type { Dispatch, RefObject } from "react";
 import type { ThreadStructure } from "@deckcode/client-runtime/state/shell";
 import type { deriveThreadActivityRun } from "@deckcode/client-runtime/state/thread-execution";
 import type { EnvironmentThreadStatus } from "@deckcode/client-runtime/state/threads";
-import type { TimelineEntry } from "../../session-logic";
+import type { TimelineEntry } from "../../utils/session-logic";
 
 interface TimelineAnchor {
   readonly threadKey: string | null;

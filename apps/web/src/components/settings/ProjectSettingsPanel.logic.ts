@@ -3,7 +3,7 @@ import type { ProjectIconOverride } from "@deckcode/contracts";
 import type {
   SidebarProjectGroupMember,
   SidebarProjectSnapshot,
-} from "../../sidebarProjectGrouping";
+} from "../../utils/sidebarProjectGrouping";
 import type { Project } from "../../types";
 
 export const SCRATCH_PROJECT_TITLE = "No project";

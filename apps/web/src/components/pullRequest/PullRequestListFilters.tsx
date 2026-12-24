@@ -26,7 +26,7 @@ import {
 import { msg, T, useGT, useMessages } from "gt-react";
 import { type ElementType, useState } from "react";
 
-import { getSourceControlPresentationForKind } from "~/sourceControlPresentation";
+import { getSourceControlPresentationForKind } from "~/utils/sourceControlPresentation";
 import { useDebouncedValue } from "~/state/queries";
 import { type EnvironmentQueryTarget, usePullRequestFilterOptions } from "~/state/pullRequests";
 import { ProjectFavicon, type ProjectFaviconProject } from "../ProjectFavicon";

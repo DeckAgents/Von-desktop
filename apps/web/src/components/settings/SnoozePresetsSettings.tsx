@@ -19,7 +19,7 @@ import { PlusIcon, XIcon } from "lucide-react";
 import { useNowMinute } from "../../hooks/useNowMinute";
 import { useFormattingLocale } from "../../i18n/I18nProvider";
 import { reconcileSnoozeDraft, sortSnoozeRows } from "./SnoozePresetsSettings.logic";
-import { formatShortTimestamp } from "../../timestampFormat";
+import { formatShortTimestamp } from "../../utils/timestampFormat";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import {

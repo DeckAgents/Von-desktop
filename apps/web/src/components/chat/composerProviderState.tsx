@@ -16,8 +16,8 @@ import {
   withImplicitFastModeDefault,
 } from "@deckcode/shared/model";
 
-import type { DraftId } from "../../composerDraftStore";
-import { getProviderModelCapabilities, keepsUnavailableModelOptions } from "../../providerModels";
+import type { DraftId } from "../../stores/composerDraftStore";
+import { getProviderModelCapabilities, keepsUnavailableModelOptions } from "../../models/providerModels";
 import {
   getReasoningTraitStep,
   type PromptUltrathink,

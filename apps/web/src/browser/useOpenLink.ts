@@ -3,7 +3,7 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@deckcode/client-runtime/state/runtime";
-import { recordVisitForThread } from "~/browserHistoryStore";
+import { recordVisitForThread } from "~/stores/browserHistoryStore";
 import { readLocalApi } from "~/localApi";
 import { previewEnvironment } from "~/state/preview";
 import { useAtomCommand } from "~/state/use-atom-command";

@@ -30,7 +30,7 @@ import {
   nextProjectScriptId,
   projectScriptIdFromCommand,
   releaseClaimedRoles,
-} from "../../projectScripts";
+} from "../../utils/projectScripts";
 import { appAtomRegistry } from "../../rpc/atomRegistry";
 import { serverEnvironment } from "../../state/server";
 import { readEnvironmentScope } from "../../state/session";

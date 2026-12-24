@@ -4,8 +4,8 @@ import { msg } from "gt-react";
 
 import { m } from "../../i18n/messages";
 
-import type { MarkdownFileLinkMeta } from "../../markdown-links";
-import type { RemoteOpenMode } from "../../remoteOpen";
+import type { MarkdownFileLinkMeta } from "../../utils/markdown-links";
+import type { RemoteOpenMode } from "../../utils/remoteOpen";
 
 export function canUseMarkdownFileShellActions(
   environmentId: EnvironmentId | null,

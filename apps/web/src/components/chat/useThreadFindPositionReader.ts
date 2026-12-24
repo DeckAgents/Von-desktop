@@ -1,7 +1,7 @@
 import { useLayoutEffect } from "react";
 import type { RunId } from "@deckcode/contracts";
 import type { ToolCallVisibility } from "@deckcode/contracts/settings";
-import type { TimelineEntry } from "../../session-logic";
+import type { TimelineEntry } from "../../utils/session-logic";
 import {
   timelineTurnFoldRunIdsByEntryId,
   type MessagesTimelineRow,

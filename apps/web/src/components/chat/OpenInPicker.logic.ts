@@ -1,6 +1,6 @@
 import type { EnvironmentId } from "@deckcode/contracts";
 
-import type { RemoteOpenMode } from "../../remoteOpen";
+import type { RemoteOpenMode } from "../../utils/remoteOpen";
 
 export function shouldShowOpenInPicker(input: {
   readonly activeProjectName: string | undefined;

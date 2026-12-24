@@ -3,7 +3,7 @@ import { useAtomValue } from "@effect/atom-react";
 import { use } from "react";
 import { T, useGT, useMessages } from "gt-react";
 
-import { shortcutLabelForCommand } from "../keybindings";
+import { shortcutLabelForCommand } from "../utils/keybindings";
 import { useManagedPolicy } from "../state/managedPolicy";
 import {
   RuntimeModeLimitsTargetContext,

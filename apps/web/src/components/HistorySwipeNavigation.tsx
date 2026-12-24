@@ -2,7 +2,7 @@ import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { cn, isMacPlatform } from "../lib/utils";
-import { canNavigateHistory, navigateHistory, type HistoryDirection } from "../navigationHistory";
+import { canNavigateHistory, navigateHistory, type HistoryDirection } from "../utils/navigationHistory";
 
 const SWIPE_TRIGGER_DISTANCE = 120;
 // Movement needed before the gesture picks an axis; first events are often diagonal.

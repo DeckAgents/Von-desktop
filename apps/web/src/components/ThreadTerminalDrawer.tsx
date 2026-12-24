@@ -1,5 +1,5 @@
 import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
-import { contextMenuSourceOf } from "../contextMenuSource";
+import { contextMenuSourceOf } from "../utils/contextMenuSource";
 import { workspaceAreaProps } from "../lib/workspaceFocus";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
 import { msg, T, useGT, useMessages } from "gt-react";
@@ -62,8 +62,8 @@ import {
   type GhosttyTerminalSurfaceOptions,
 } from "~/terminal/ghostty/surface";
 import { type GhosttyColor, type GhosttyTheme } from "~/terminal/ghostty/core";
-import { useOpenInPreferredEditor } from "../editorPreferences";
-import { isTerminalUrl, resolveTerminalLinkTarget } from "../terminal-links";
+import { useOpenInPreferredEditor } from "../utils/editorPreferences";
+import { isTerminalUrl, resolveTerminalLinkTarget } from "../utils/terminal-links";
 import {
   isDiffToggleShortcut,
   isTerminalClearShortcut,
@@ -75,7 +75,7 @@ import {
   isThreadNavigationShortcut,
   terminalDeleteShortcutData,
   terminalNavigationShortcutData,
-} from "../keybindings";
+} from "../utils/keybindings";
 import {
   DEFAULT_THREAD_TERMINAL_HEIGHT,
   MAX_TERMINALS_PER_GROUP,
@@ -110,7 +110,7 @@ import {
   resolveTerminalFontPreference,
   resolveTerminalFontSizePreference,
   TYPOGRAPHY_ADVANCED_STORAGE_KEY,
-} from "../appearanceFonts";
+} from "../theme/appearanceFonts";
 
 const MIN_DRAWER_HEIGHT = 180;
 const MAX_DRAWER_HEIGHT_RATIO = 0.75;

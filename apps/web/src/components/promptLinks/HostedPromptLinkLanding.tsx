@@ -11,9 +11,9 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import type { MessageResolver } from "../../i18n/messages";
 
-import { DESKTOP_DOWNLOAD_URL } from "~/branding";
+import { DESKTOP_DOWNLOAD_URL } from "~/theme/branding";
 import { useLocalStorage } from "~/hooks/useLocalStorage";
-import { isHostedStaticApp } from "~/hostedPairing";
+import { isHostedStaticApp } from "~/utils/hostedPairing";
 import { useEnvironments } from "~/state/environments";
 
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";

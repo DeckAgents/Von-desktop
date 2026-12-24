@@ -6,7 +6,7 @@ import {
   readWorktreeLayoutApprovalState,
   respondToWorktreeLayoutApproval,
   subscribeWorktreeLayoutApprovalHost,
-} from "../worktreeLayoutApproval";
+} from "../utils/worktreeLayoutApproval";
 import {
   AlertDialog,
   AlertDialogClose,

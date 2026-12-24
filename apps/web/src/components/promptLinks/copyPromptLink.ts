@@ -13,9 +13,9 @@ import {
   type PromptLinkRepository,
 } from "@deckcode/shared/promptLinks";
 
-import { type ComposerThreadTarget, useComposerDraftStore } from "~/composerDraftStore";
+import { type ComposerThreadTarget, useComposerDraftStore } from "~/stores/composerDraftStore";
 import { writeTextToClipboard } from "~/hooks/useCopyToClipboard";
-import { configuredHostedAppUrl } from "~/hostedPairing";
+import { configuredHostedAppUrl } from "~/utils/hostedPairing";
 import { draftModelSelectionApplies } from "~/lib/chatThreadActions";
 
 import { stackedThreadToast, toastManager } from "../ui/toast";

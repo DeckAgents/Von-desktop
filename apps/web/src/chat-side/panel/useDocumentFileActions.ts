@@ -5,7 +5,7 @@ import { msg } from "gt-react";
 
 import { downloadMedia } from "~/components/media/mediaContent";
 import { toastManager } from "~/components/ui/toast";
-import { useFileContextMenu } from "~/fileContextMenu";
+import { useFileContextMenu } from "~/utils/fileContextMenu";
 import { m } from "~/i18n/messages";
 import { assetEnvironment } from "~/state/assets";
 import { readPreparedConnection } from "~/state/session";

@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import { DEFAULT_SANS_FONT_STACK, resolveDefaultFamilyLabel } from "../../appearanceFonts";
+import { DEFAULT_SANS_FONT_STACK, resolveDefaultFamilyLabel } from "../../theme/appearanceFonts";
 import { persistClientSettingsPatch, useClientSettings } from "../../hooks/useSettings";
 import { useTheme } from "../../hooks/useTheme";
 import { cn } from "../../lib/utils";

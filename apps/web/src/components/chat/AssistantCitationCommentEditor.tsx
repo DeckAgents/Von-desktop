@@ -11,7 +11,7 @@ import {
 } from "react";
 
 import { TextFieldSpeechControls, useTextFieldSpeech } from "~/speech/useTextFieldSpeech";
-import { textDirection } from "~/textDirection";
+import { textDirection } from "~/utils/textDirection";
 
 import { ComposerContextActionsContext } from "../composerContextActions";
 import { Button } from "../ui/button";

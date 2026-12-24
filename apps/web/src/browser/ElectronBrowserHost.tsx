@@ -19,7 +19,7 @@ import {
   readActivePreviewSessions,
   type ThreadPreviewState,
   useActivePreviewSessions,
-} from "~/previewStateStore";
+} from "~/stores/previewStateStore";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { previewEnvironment } from "~/state/preview";
 import { readPreviewTunnelUrl } from "~/state/previewTunnel";

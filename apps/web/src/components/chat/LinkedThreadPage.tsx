@@ -4,10 +4,10 @@ import { Navigate } from "@tanstack/react-router";
 import { useGT } from "gt-react";
 
 import { isElectron } from "~/env";
-import { linkedThreadSurface } from "../../linkedThreadSurface";
+import { linkedThreadSurface } from "../../utils/linkedThreadSurface";
 import { useEnvironment } from "../../state/environments";
 import { useLinkedEnvironments } from "../../state/peerLinks";
-import { buildThreadRouteParams } from "../../threadRoutes";
+import { buildThreadRouteParams } from "../../utils/threadRoutes";
 import { SidebarInset } from "../ui/sidebar";
 import { WorkspaceBreadcrumb, WorkspaceBreadcrumbItem } from "../WorkspaceBreadcrumb";
 import { WorkspacePageHeader } from "../WorkspacePageHeader";

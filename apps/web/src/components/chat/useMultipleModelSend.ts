@@ -12,20 +12,20 @@ import { settlePromise, squashAtomCommandFailure } from "@deckcode/client-runtim
 import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
 import { useNavigate } from "@tanstack/react-router";
 import { newMessageId } from "~/lib/utils";
-import { collapseExpandedComposerCursor, hasPlanSlashCommand } from "../../composer-logic";
+import { collapseExpandedComposerCursor, hasPlanSlashCommand } from "../../composer/composer-logic";
 import {
   type ComposerThreadTarget,
   composerDraftHasUserContent,
   type DraftId,
   useComposerDraftStore,
-} from "../../composerDraftStore";
-import type { ComposerHandleRef } from "../../composerHandleContext";
+} from "../../stores/composerDraftStore";
+import type { ComposerHandleRef } from "../../composer/composerHandleContext";
 import { releaseDraftAttachments } from "../../lib/attachmentUploadQueue";
 import type { buildMessageContext } from "../../lib/composerContextRecords";
 import { appAtomRegistry } from "../../rpc/atomRegistry";
 import { threadEnvironment } from "../../state/threads";
 import { useOrchestrationCommand } from "../../state/use-orchestration-command";
-import { buildThreadRouteParams } from "../../threadRoutes";
+import { buildThreadRouteParams } from "../../utils/threadRoutes";
 import { DEFAULT_INTERACTION_MODE } from "../../types";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import {

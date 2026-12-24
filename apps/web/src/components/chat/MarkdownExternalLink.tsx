@@ -5,7 +5,7 @@ import { Children, memo, useState, type ReactNode } from "react";
 import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
 
 import { cn } from "../../lib/utils";
-import { sourceControlIcon } from "../../sourceControlPresentation";
+import { sourceControlIcon } from "../../utils/sourceControlPresentation";
 
 // Inline-level and selectable: triple-click selection stops at block-level and select-none boxes.
 const MARKDOWN_LINK_FAVICON_CLASS_NAME = "inline-block size-[14px] [vertical-align:-0.125em]";

@@ -2,7 +2,7 @@ import type { EnvironmentThreadShell } from "@deckcode/client-runtime/state/shel
 import type { UnifiedSettings } from "@deckcode/contracts";
 import { useMessages } from "gt-react";
 import type { Dispatch } from "react";
-import type { ComposerThreadTarget, DraftSessionState } from "../../composerDraftStore";
+import type { ComposerThreadTarget, DraftSessionState } from "../../stores/composerDraftStore";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { useApplyThreadModelPick } from "./useApplyThreadModelPick";
 import {
@@ -18,7 +18,7 @@ import type { deriveThreadStructureRuntime } from "@deckcode/client-runtime/stat
 import { type SetStateAction } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { toastManager } from "../ui/toast";
-import { resolveAppModelSelectionForInstance } from "../../modelSelection";
+import { resolveAppModelSelectionForInstance } from "../../models/modelSelection";
 import {
   draftModelSelectionApplies,
   resolveNewDraftStartFromOrigin,
@@ -29,7 +29,7 @@ import {
   type DraftThreadEnvMode,
   isSameModel,
   useComposerDraftStore,
-} from "../../composerDraftStore";
+} from "../../stores/composerDraftStore";
 import { cancelHeldComposerSend } from "./preparingComposerImages";
 import {
   getStartedThreadModelChangeBlockReason,

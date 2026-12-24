@@ -1,12 +1,12 @@
 import { type RuntimeRequestId, type ScopedThreadRef } from "@deckcode/contracts";
-import { markdownProseDirection, textDirection } from "~/textDirection";
+import { markdownProseDirection, textDirection } from "~/utils/textDirection";
 import { useGT } from "gt-react";
 import { memo, use, useEffect, useEffectEvent, useRef, useState } from "react";
 import { BackgroundThreadContext } from "./backgroundThread";
 import { useStableCallback } from "~/hooks/useStableCallback";
-import { type PendingUserInput } from "../../session-logic";
+import { type PendingUserInput } from "../../utils/session-logic";
 import type { PendingUserInputDraftAnswer } from "@deckcode/client-runtime/state/pending-user-input";
-import { derivePendingUserInputProgress } from "../../pendingUserInput";
+import { derivePendingUserInputProgress } from "../../utils/pendingUserInput";
 import { CheckboxMark } from "../ui/checkbox";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "../ui/collapsible";
 import { Kbd } from "../ui/kbd";

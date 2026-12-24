@@ -13,7 +13,7 @@ import {
   previewStateAtom,
   readThreadPreviewState,
   reconcilePreviewServerSessions,
-} from "~/previewStateStore";
+} from "~/stores/previewStateStore";
 import { isElectron } from "~/env";
 import { previewEnvironment } from "~/state/preview";
 

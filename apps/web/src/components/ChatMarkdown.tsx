@@ -118,39 +118,39 @@ import {
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";
 import { Button } from "./ui/button";
 import { stackedThreadToast, toastManager } from "./ui/toast";
-import { recordVisitForThread } from "../browserHistoryStore";
-import { documentChipKindForFileName } from "../pierre-icons";
-import { contextMenuSourceOf, openContextMenuFromKeyboard } from "../contextMenuSource";
+import { recordVisitForThread } from "../stores/browserHistoryStore";
+import { documentChipKindForFileName } from "../theme/pierre-icons";
+import { contextMenuSourceOf, openContextMenuFromKeyboard } from "../utils/contextMenuSource";
 import {
   PreferredEditorEnvironmentRequiredError,
   useOpenInPreferredEditor,
   usePreferredEditor,
-} from "../editorPreferences";
-import { openInEditorMenuLabel } from "../editorLabels";
+} from "../utils/editorPreferences";
+import { openInEditorMenuLabel } from "../utils/editorLabels";
 import { resolveDiffThemeName } from "../lib/diffRendering";
 import { RenderErrorBoundary } from "./RenderErrorBoundary";
 import { useRenderedAppearance } from "../hooks/useTheme";
 import { useClientSettings } from "../hooks/useSettings";
-import { chatMarkdownClipboardPayload } from "../markdown-clipboard";
+import { chatMarkdownClipboardPayload } from "../utils/markdown-clipboard";
 import {
   isLocalEditorFileHref,
   resolveInlineCodeFileLinkMeta,
   resolveMarkdownFileLinkMeta,
   rewriteMarkdownFileUriHref,
   type MarkdownFileLinkMeta,
-} from "../markdown-links";
+} from "../utils/markdown-links";
 import {
   markdownFileCopyPaths,
   markdownFileEditorTarget,
   resolveMarkdownFileHostPath,
-} from "../markdownFileHostPath";
+} from "../utils/markdownFileHostPath";
 import { isElectron } from "../env";
 import { readLocalApi } from "../localApi";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { hostEnvironmentIdAtom } from "../state/primaryEnvironment";
 import { cn } from "../lib/utils";
-import { resolveRemoteOpenState, useRemoteOpenResolution } from "../remoteOpen";
-import { rightPanelHostRef, useRightPanelStore } from "../rightPanelStore";
+import { resolveRemoteOpenState, useRemoteOpenResolution } from "../utils/remoteOpen";
+import { rightPanelHostRef, useRightPanelStore } from "../stores/rightPanelStore";
 import { useOpenIssueLink } from "../lib/openIssueLink";
 import { issueTrackerEnvironment } from "../state/issueTrackers";
 import { useEnvironmentQuery } from "../state/query";
@@ -183,7 +183,7 @@ import {
 } from "@deckcode/client-runtime/issue-links";
 import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
 import { useOpenChangeRequestLink } from "~/lib/openPullRequestLink";
-import { textDirection } from "~/textDirection";
+import { textDirection } from "~/utils/textDirection";
 import { useOpenLink } from "../browser/useOpenLink";
 import { writeTextToClipboard } from "../hooks/useCopyToClipboard";
 import { isPreviewAvailableFor } from "../browser/previewRuntime";

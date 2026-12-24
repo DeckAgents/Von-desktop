@@ -1,7 +1,7 @@
 import type { LinkedPrompt } from "@deckcode/shared/promptLinks";
 import { msg } from "gt-react";
 
-import { type ComposerThreadTarget, useComposerDraftStore } from "~/composerDraftStore";
+import { type ComposerThreadTarget, useComposerDraftStore } from "~/stores/composerDraftStore";
 import { m } from "~/i18n/messages";
 
 import { toastManager } from "../ui/toast";

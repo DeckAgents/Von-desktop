@@ -7,8 +7,8 @@ import type {
 } from "@deckcode/contracts";
 
 import { rendersServerTabNatively } from "~/browser/previewRuntime";
-import { useClosedViewStore } from "~/closedViewStore";
-import { beginPreviewSessionClose, cancelPreviewSessionClose } from "~/previewStateStore";
+import { useClosedViewStore } from "~/stores/closedViewStore";
+import { beginPreviewSessionClose, cancelPreviewSessionClose } from "~/stores/previewStateStore";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { primaryEnvironmentIdAtom } from "~/state/primaryEnvironment";
 

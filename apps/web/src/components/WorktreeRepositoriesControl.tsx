@@ -7,14 +7,14 @@ import { FolderGitIcon } from "lucide-react";
 import { T, useGT, useMessages } from "gt-react";
 import { memo, useState } from "react";
 
-import { type ComposerThreadTarget, useComposerDraftStore } from "../composerDraftStore";
+import { type ComposerThreadTarget, useComposerDraftStore } from "../stores/composerDraftStore";
 import { useWorktreeRepositoryChoices } from "../hooks/useWorktreeRepositoryChoices";
 import {
   rememberWorktreeRepositories,
   setWorktreeBaseBranch,
   useRememberedWorktreeRepositories,
   useWorktreeBaseBranch,
-} from "../worktreeRepositoryChoiceStore";
+} from "../stores/worktreeRepositoryChoiceStore";
 import { cn } from "../lib/utils";
 import { ComposerContextLabel } from "./ComposerContextLabel";
 import { ComposerControl } from "./chat/ComposerControl";

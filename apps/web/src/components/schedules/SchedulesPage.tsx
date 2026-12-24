@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 
-import { requestConfirmDialog } from "../../confirmDialog";
+import { requestConfirmDialog } from "../../utils/confirmDialog";
 import { useChatSideMode } from "../../chat-side/mode/useChatSideMode";
 import { useEnsureDefaultChatContainer } from "../../chat-side/notebooks/useEnsureDefaultChatContainer";
 import { useNowMinute } from "../../hooks/useNowMinute";

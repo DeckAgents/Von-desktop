@@ -4,11 +4,11 @@ import { isListedThreadLineage } from "@deckcode/contracts";
 import type { AnyRouter } from "@tanstack/react-router";
 import type { AtomRegistry } from "effect/reactivity";
 
-import { useComposerDraftStore } from "../composerDraftStore";
+import { useComposerDraftStore } from "../stores/composerDraftStore";
 import { createLiveRegion } from "../hooks/useLiveRegion";
 import { liveShellEnvironmentIdsAtom } from "../state/shell";
 import { environmentThreadShells } from "../state/threads";
-import { resolveActiveThreadRouteRef, resolveThreadRouteTarget } from "../threadRoutes";
+import { resolveActiveThreadRouteRef, resolveThreadRouteTarget } from "../utils/threadRoutes";
 import {
   type BackgroundThreadMemory,
   type BackgroundThreadSnapshot,

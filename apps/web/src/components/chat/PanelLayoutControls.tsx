@@ -10,7 +10,7 @@ import { memo, type ReactNode, useLayoutEffect, useRef } from "react";
 
 import { cn } from "~/lib/utils";
 
-import type { ThreadPanelPresentation } from "../../rightPanelLayout";
+import type { ThreadPanelPresentation } from "../../utils/rightPanelLayout";
 import { PopoverCreateHandle, PopoverTrigger } from "../ui/popover";
 import { useMobileSidebarSheetMounted } from "../ui/sidebar";
 import { Toggle } from "../ui/toggle";

@@ -10,7 +10,7 @@ import {
   type ComposerThreadDraftState,
   type ComposerThreadTarget,
   useComposerDraftStore,
-} from "../../composerDraftStore";
+} from "../../stores/composerDraftStore";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { composerDraftContentChanged } from "./composerSend.logic";
 

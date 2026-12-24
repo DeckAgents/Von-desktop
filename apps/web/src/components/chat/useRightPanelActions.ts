@@ -1,9 +1,9 @@
 import { msg } from "gt-react";
 import { errorDisplayMessage, thrownErrorMessage } from "@deckcode/client-runtime/errors";
 import { m } from "~/i18n/messages";
-import type { ToolCallDiffTarget } from "../../diffPanelStore";
+import type { ToolCallDiffTarget } from "../../stores/diffPanelStore";
 import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
-import type { ThreadPreviewState } from "../../previewStateStore";
+import type { ThreadPreviewState } from "../../stores/previewStateStore";
 import { formatFilePathForClipboard } from "@deckcode/client-runtime/media-actions";
 import { resolvePathLinkTarget } from "@deckcode/shared/fileLinks";
 import { useStableCallback } from "../../hooks/useStableCallback";
@@ -17,15 +17,15 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@deckcode/client-runtime/state/runtime";
-import { useDiffPanelStore } from "../../diffPanelStore";
-import { type ThreadPanelPresentation } from "../../rightPanelLayout";
+import { useDiffPanelStore } from "../../stores/diffPanelStore";
+import { type ThreadPanelPresentation } from "../../utils/rightPanelLayout";
 import {
   selectThreadPanelOpen,
   type RightPanelSurface,
   useRightPanelStore,
-} from "../../rightPanelStore";
+} from "../../stores/rightPanelStore";
 import { requestWorkspaceContentFocus, requestWorkspaceFocus } from "../../lib/workspaceFocus";
-import { setActivePreviewTab } from "../../previewStateStore";
+import { setActivePreviewTab } from "../../stores/previewStateStore";
 import { isBrowserSettingsReadError } from "../../browser/openFileInPreview";
 import { addBrowserSurface } from "../preview/addBrowserSurface";
 import { focusActivePanelTerminal, focusTerminal } from "../../lib/terminalFocus";

@@ -1,5 +1,5 @@
 import type { ProjectIconColor } from "@deckcode/contracts";
-import { projectIconColorClassName } from "../projectIconColors";
+import { projectIconColorClassName } from "../utils/projectIconColors";
 import { cn } from "~/lib/utils";
 
 const monogramSegmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });

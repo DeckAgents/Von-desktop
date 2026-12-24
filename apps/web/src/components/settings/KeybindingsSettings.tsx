@@ -40,7 +40,7 @@ import {
   squashAtomCommandFailure,
 } from "@deckcode/client-runtime/state/runtime";
 
-import { formatShortcutKeyParts, formatShortcutLabel } from "../../keybindings";
+import { formatShortcutKeyParts, formatShortcutLabel } from "../../utils/keybindings";
 import { cn } from "../../lib/utils";
 import { serverEnvironment } from "../../state/server";
 import { useSettingsScope } from "./SettingsScopeContext";

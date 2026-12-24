@@ -5,7 +5,7 @@ import { EyeIcon, PlugIcon } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
 import { useStableCallback } from "../../hooks/useStableCallback";
-import { type LinkedThreadSurface, linkedThreadTitle } from "../../linkedThreadSurface";
+import { type LinkedThreadSurface, linkedThreadTitle } from "../../utils/linkedThreadSurface";
 import { useEnvironment } from "../../state/environments";
 import {
   linkedThreadItemSource,

@@ -31,7 +31,7 @@ import {
 } from "@deckcode/client-runtime/state/runtime";
 import * as Cause from "effect/Cause";
 
-import { isLocalEnvironmentDisabled } from "../../localEnvironment";
+import { isLocalEnvironmentDisabled } from "../../utils/localEnvironment";
 import {
   applyWslEnableSelection,
   connectDeviceName,
@@ -89,12 +89,12 @@ import { Button } from "../ui/button";
 import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
 import { type ServerClientSessionRecord } from "~/environments/primary";
 import { isDesktopLocalConnectionTarget } from "~/connection/desktopLocal";
-import { useUiStateStore } from "~/uiStateStore";
+import { useUiStateStore } from "~/stores/uiStateStore";
 import {
   resolveServerConfigVersionMismatch,
   resolveServerSelfUpdateCapability,
   supportsDesktopAppUpdate,
-} from "~/versionSkew";
+} from "~/utils/versionSkew";
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";
 import { RemoveDeckConnectEnvironmentDialog } from "../clerk/RemoveDeckConnectEnvironmentDialog";
 import { authEnvironment } from "~/state/auth";
@@ -117,7 +117,7 @@ import {
   useEnvironments,
   usePrimaryEnvironment,
 } from "~/state/environments";
-import { requestConfirmDialog } from "~/confirmDialog";
+import { requestConfirmDialog } from "~/utils/confirmDialog";
 import { useUpdateEnvironmentSettings } from "~/hooks/useSettings";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { environmentIdsKey } from "~/state/environmentAtomList";

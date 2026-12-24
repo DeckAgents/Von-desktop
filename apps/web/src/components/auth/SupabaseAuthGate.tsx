@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import { APP_BASE_NAME } from "../../branding";
+import { APP_BASE_NAME } from "../../theme/branding";
 import { unwrapCommandResult } from "../../state/customize";
 import { useEnvironmentQuery } from "../../state/query";
 import { primaryServerConfigAtom } from "../../state/server";

@@ -1,7 +1,7 @@
 import { ThreadDetailsControl } from "./chat/ThreadDetailsControl";
-import { contextMenuSourceOf } from "../contextMenuSource";
+import { contextMenuSourceOf } from "../utils/contextMenuSource";
 import { ComposerContextLabel } from "./ComposerContextLabel";
-import { useRightPanelStore } from "../rightPanelStore";
+import { useRightPanelStore } from "../stores/rightPanelStore";
 import { scopeProjectRef, scopeThreadRef } from "@deckcode/client-runtime/environment";
 import {
   isAtomCommandInterrupted,
@@ -29,7 +29,7 @@ import {
   type Ref,
 } from "react";
 
-import { useComposerDraftStore, type DraftId } from "../composerDraftStore";
+import { useComposerDraftStore, type DraftId } from "../stores/composerDraftStore";
 import { writeTextToClipboard } from "../hooks/useCopyToClipboard";
 import { readLocalApi } from "../localApi";
 import { useOpenPrLink } from "../lib/openPullRequestLink";
@@ -46,7 +46,7 @@ import { THREAD_DETAILS_PANEL_ICON_CLASS } from "./chat/threadDetailsPanelStyles
 import { ThreadDetailsThreadPrRows } from "./chat/ThreadDetailsPrRows";
 import { ThreadDetailsIssueRows } from "./chat/ThreadDetailsIssueRows";
 import { parsePullRequestReference } from "@deckcode/client-runtime/pull-request-link-input";
-import { getSourceControlPresentation } from "../sourceControlPresentation";
+import { getSourceControlPresentation } from "../utils/sourceControlPresentation";
 import { changeRequestTermKind } from "./pullRequest/changeRequestTerm";
 import { useComposerMenuProps } from "./chat/composerEventScope";
 import {

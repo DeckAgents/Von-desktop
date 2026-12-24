@@ -1,8 +1,8 @@
 import { T } from "gt-react";
 
-import { APP_DISPLAY_NAME } from "~/branding";
+import { APP_DISPLAY_NAME } from "~/theme/branding";
 import { isElectron } from "../env";
-import { isLocalEnvironmentDisabled } from "../localEnvironment";
+import { isLocalEnvironmentDisabled } from "../utils/localEnvironment";
 import { Button } from "./ui/button";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "./ui/empty";
 import { SidebarInset } from "./ui/sidebar";

@@ -6,7 +6,7 @@ import {
 } from "@deckcode/shared/connectAuth";
 import { clerkFrontendApiUrlFromPublishableKey } from "@deckcode/shared/relayAuth";
 
-import { isHostedStaticApp } from "../hostedPairing";
+import { isHostedStaticApp } from "../utils/hostedPairing";
 import { hasCloudPublicConfig, resolveCloudPublicConfig, trimNonEmpty } from "./publicConfig";
 
 function resolveConnectCliOAuthClientId(): string | null {

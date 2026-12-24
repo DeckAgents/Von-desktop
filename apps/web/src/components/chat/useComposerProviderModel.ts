@@ -2,7 +2,7 @@ import {
   type DraftId,
   deriveEffectiveComposerModelState,
   useComposerDraftModelState,
-} from "../../composerDraftStore";
+} from "../../stores/composerDraftStore";
 import { draftModelSelectionApplies } from "../../lib/chatThreadActions";
 import {
   type ModelSelection,
@@ -15,7 +15,7 @@ import {
   NO_PROVIDER_MODEL_SELECTION,
   providerInstanceEntriesFor,
   type ProviderInstanceEntry,
-} from "../../providerInstances";
+} from "../../models/providerInstances";
 import { type UnifiedSettings } from "@deckcode/contracts/settings";
 import { getComposerPromptInjectionState, getComposerProviderState } from "./composerProviderState";
 import { resolveComposerProviderSelection } from "../ChatView.logic";

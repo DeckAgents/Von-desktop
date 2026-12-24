@@ -91,7 +91,7 @@ import { Textarea } from "~/components/ui/textarea";
 import { stackedThreadToast, toastManager } from "~/components/ui/toast";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "~/components/ui/tooltip";
 import { SharedTooltipTrigger } from "~/components/ui/shared-tooltip";
-import { useOpenInPreferredEditor } from "~/editorPreferences";
+import { useOpenInPreferredEditor } from "~/utils/editorPreferences";
 import {
   useGitStackedAction,
   useSourceControlActionRunning,
@@ -110,7 +110,7 @@ import {
   selectThreadBranchBaseRef,
   useDiffPanelSessionStore,
   useDiffPanelStore,
-} from "~/diffPanelStore";
+} from "~/stores/diffPanelStore";
 import { useClientSettings } from "~/hooks/useSettings";
 import { serverEnvironment } from "~/state/server";
 import { sourceControlEnvironment } from "~/state/sourceControl";
@@ -120,7 +120,7 @@ import { gitEnvironment } from "~/state/git";
 import { vcsActionManager, vcsEnvironment, vcsStatusRevalidation } from "~/state/vcs";
 import { randomUUID } from "~/lib/utils";
 import { resolvePathLinkTarget } from "@deckcode/shared/fileLinks";
-import { type DraftId, useComposerDraftStore } from "~/composerDraftStore";
+import { type DraftId, useComposerDraftStore } from "~/stores/composerDraftStore";
 import {
   THREAD_DETAILS_PANEL_CHEVRON_CLASS,
   THREAD_DETAILS_PANEL_ICON_CLASS,
@@ -128,7 +128,7 @@ import {
   THREAD_DETAILS_PANEL_SPLIT_GROUP_CLASS,
   THREAD_DETAILS_PANEL_SPLIT_SEPARATOR_CLASS,
 } from "./chat/threadDetailsPanelStyles";
-import { getSourceControlPresentation, sourceControlIcon } from "~/sourceControlPresentation";
+import { getSourceControlPresentation, sourceControlIcon } from "~/utils/sourceControlPresentation";
 import {
   isSourceControlProviderOffered,
   type OfferedSourceControlProviders,

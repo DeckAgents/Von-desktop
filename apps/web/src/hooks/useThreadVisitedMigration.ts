@@ -4,7 +4,7 @@ import { runAtomCommand } from "@deckcode/client-runtime/state/runtime";
 import type { AtomRegistry } from "effect/reactivity";
 
 import { environmentThreadShells, threadEnvironment } from "../state/threads";
-import { useUiStateStore } from "../uiStateStore";
+import { useUiStateStore } from "../stores/uiStateStore";
 
 /**
  * Hands visit times recorded locally (before servers tracked visits) to each

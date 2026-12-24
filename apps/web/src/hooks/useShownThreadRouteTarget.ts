@@ -6,7 +6,7 @@ import {
   getAppModalReturnThreadTarget,
   isAppModalPage,
 } from "../components/sidebar/mainAppLocation";
-import type { ThreadRouteTarget } from "../threadRoutes";
+import type { ThreadRouteTarget } from "../utils/threadRoutes";
 import { useThreadRouteTarget } from "./useThreadRouteTarget";
 
 function threadRouteTargetKey(target: ThreadRouteTarget | null) {

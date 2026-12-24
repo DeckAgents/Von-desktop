@@ -1,4 +1,4 @@
-import { deriveProjectIdentity } from "../../projectIdentity";
+import { deriveProjectIdentity } from "../../utils/projectIdentity";
 import { ProjectMonogram } from "../ProjectMonogram";
 import type { ProjectIconColor, ProjectIconOverride } from "@deckcode/contracts";
 import { T, useGT, useMessages } from "gt-react";
@@ -10,7 +10,7 @@ import {
   PROJECT_EMOJIS,
   PROJECT_ICON_COLORS,
   projectIconColorClassName,
-} from "../../projectIconOptions";
+} from "../../utils/projectIconOptions";
 import { cn } from "~/lib/utils";
 import { lucideIconByName } from "../../lib/lucideIconByName";
 import { Button } from "../ui/button";

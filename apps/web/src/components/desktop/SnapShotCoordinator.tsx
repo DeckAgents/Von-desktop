@@ -20,7 +20,7 @@ import {
   type DraftId,
   type PersistedComposerImageAttachment,
   useComposerDraftStore,
-} from "../../composerDraftStore";
+} from "../../stores/composerDraftStore";
 import {
   LAST_USED_PROJECT_STORAGE_KEY,
   lastUsedProjectKeySchema,
@@ -47,7 +47,7 @@ import { dispatchSnapShotComposerFocus, getDesktopSnapShotBridge } from "../../l
 import {
   countQuestionRequestAttachments,
   openQuestionAttachmentDraft,
-} from "../../questionAttachments";
+} from "../../composer/questionAttachments";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import { readComposerImageBytes } from "../chat/composerAttachmentFiles";
 

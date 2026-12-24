@@ -16,7 +16,7 @@ import { cn } from "../../lib/utils";
 import {
   hasSpecificPierreIconForFileName,
   syntheticFileNameForLanguageId,
-} from "../../pierre-icons";
+} from "../../theme/pierre-icons";
 import { Button } from "../ui/button";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { HighlightedCodeLines } from "./HighlightedCodeLines";

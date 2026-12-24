@@ -16,22 +16,22 @@ import {
   type ComposerTrigger,
   collapseExpandedComposerCursor,
   composerSubmissionIntentForKey,
-} from "../../composer-logic";
-import { type PendingUserInput } from "../../session-logic";
+} from "../../composer/composer-logic";
+import { type PendingUserInput } from "../../utils/session-logic";
 import { promptSuggestionToAccept } from "./usePromptSuggestion";
 import {
   type EnvironmentContextRecord,
   type PreviewAnnotationPayload,
   type ThreadContextRecord,
 } from "@deckcode/contracts";
-import { type ReviewCommentContext } from "../../reviewCommentContext";
-import { composerTargetKey } from "../../composerDraftStore";
+import { type ReviewCommentContext } from "../../utils/reviewCommentContext";
+import { composerTargetKey } from "../../stores/composerDraftStore";
 import {
   type ComposerListEdit,
   listContinuationForEnter,
   listIndentForTab,
   listOutdentForTab,
-} from "../../composer-list-continuation";
+} from "../../composer/composer-list-continuation";
 import type { Dispatch, RefObject, SetStateAction } from "react";
 
 /**

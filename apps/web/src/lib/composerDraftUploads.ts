@@ -1,7 +1,7 @@
 import type { ScopedProjectRef, ScopedThreadRef } from "@deckcode/contracts";
 import { scopedThreadKey } from "@deckcode/client-runtime/environment";
 
-import { type DraftId, useComposerDraftStore } from "../composerDraftStore";
+import { type DraftId, useComposerDraftStore } from "../stores/composerDraftStore";
 import { releaseDraftAttachments } from "./attachmentUploadQueue";
 
 export function releaseComposerDraftUploads(target: ScopedThreadRef | DraftId): void {

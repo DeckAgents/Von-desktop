@@ -1,5 +1,5 @@
-import type { DraftId } from "~/composerDraftStore";
-import { useComposerDraftStore } from "~/composerDraftStore";
+import type { DraftId } from "~/stores/composerDraftStore";
+import { useComposerDraftStore } from "~/stores/composerDraftStore";
 import { resolveEnvironmentMachineKind, type ScopedProjectRef } from "@deckcode/contracts";
 import { scopedProjectKey, scopeProjectRef } from "@deckcode/client-runtime/environment";
 import { isScratchProject } from "@deckcode/client-runtime/state/projects";
@@ -11,8 +11,8 @@ import { useRef, useState } from "react";
 import { useChatSideMode } from "~/chat-side/mode/useChatSideMode";
 import { NewNotebookDialog } from "~/chat-side/notebooks/NewNotebookDialog";
 import { useCreateNotebook } from "~/chat-side/notebooks/useCreateNotebook";
-import { contextMenuSourceOf } from "~/contextMenuSource";
-import { shortcutLabelForCommand } from "~/keybindings";
+import { contextMenuSourceOf } from "~/utils/contextMenuSource";
+import { shortcutLabelForCommand } from "~/utils/keybindings";
 import { primaryServerKeybindingsAtom } from "~/state/server";
 import { useAddProjectFolder } from "~/hooks/useAddProjectFolder";
 import { useNewThreadHandler } from "~/hooks/useHandleNewThread";
@@ -26,7 +26,7 @@ import { pickableProjectGroups } from "@deckcode/client-runtime/state/project-gr
 import {
   buildSidebarProjectPickerEntries,
   projectGroupsSpanEnvironments,
-} from "~/sidebarProjectGrouping";
+} from "~/utils/sidebarProjectGrouping";
 import { useProjects } from "~/state/entities";
 import { useEnvironments, usePrimaryEnvironmentId } from "~/state/environments";
 import { ProjectEnvironmentBadge } from "../ProjectEnvironmentBadge";

@@ -44,7 +44,7 @@ import type {
 } from "@deckcode/client-runtime/connection";
 import type { WsRpcProtocolClient } from "@deckcode/client-runtime/rpc";
 import { DEFAULT_RESOLVED_KEYBINDINGS } from "@deckcode/shared/keybindings";
-import { APP_VERSION } from "~/branding";
+import { APP_VERSION } from "~/theme/branding";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

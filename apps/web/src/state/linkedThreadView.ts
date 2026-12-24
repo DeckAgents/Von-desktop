@@ -11,11 +11,11 @@ import { useNavigate, useRouter } from "@tanstack/react-router";
 import { AsyncResult, Atom } from "effect/reactivity";
 
 import type { TurnItemSource } from "../components/chat/timelineRowContext";
-import { selectThreadRightPanelState, useRightPanelStore } from "../rightPanelStore";
+import { selectThreadRightPanelState, useRightPanelStore } from "../stores/rightPanelStore";
 import { connectPairing, reachesEnvironment } from "../connection/onboarding";
 import { openLinkedThreadRead } from "../lib/sideChatPane";
-import type { LinkedThreadSurface } from "../linkedThreadSurface";
-import { buildThreadRouteParams } from "../threadRoutes";
+import type { LinkedThreadSurface } from "../utils/linkedThreadSurface";
+import { buildThreadRouteParams } from "../utils/threadRoutes";
 import { useEnvironment } from "./environments";
 import { peerLinkEnvironment, useLinkedEnvironments } from "./peerLinks";
 import { useEnvironmentQuery } from "./query";
