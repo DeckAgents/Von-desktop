@@ -21,9 +21,9 @@ import {
   sanitizeChatHast,
 } from "@deckcode/shared/markdownHast";
 
-import { rehypeChipPunctuation } from "../components/chat/markdownChipPunctuation";
-import { rehypeHeadingIds } from "../components/chat/markdownFragments";
-import { rehypeTextDirection } from "../components/chat/markdownTextDirection";
+import { rehypeChipPunctuation } from "../components/chat/markdown/markdownChipPunctuation";
+import { rehypeHeadingIds } from "../components/chat/markdown/markdownFragments";
+import { rehypeTextDirection } from "../components/chat/markdown/markdownTextDirection";
 
 /** What a kind of message adds to chat Markdown. Pass a stable object: renderers cache by it. */
 export interface MarkdownExtensions {

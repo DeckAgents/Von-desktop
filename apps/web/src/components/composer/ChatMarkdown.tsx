@@ -71,7 +71,7 @@ import {
 import { mediaUrlReference } from "@deckcode/client-runtime/media-reference";
 import { mediaKindFromPath, mediaMimeTypeFromExtension } from "@deckcode/shared/mediaPreview";
 import { InlineAudioPreview } from "../files/InlineAudioPreview";
-import { HostImageUrlContext } from "../chat/hostImageUrl";
+import { HostImageUrlContext } from "../chat/media/hostImageUrl";
 import * as Cause from "effect/Cause";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
@@ -91,20 +91,20 @@ import React, {
 import { parseAssistantCitationHref } from "@deckcode/shared/assistantCitations";
 import { parseComposerContextHref } from "@deckcode/shared/composerContextReferences";
 import { parseThreadLinkHref } from "@deckcode/shared/threadLinks";
-import { AssistantCitationEmbed } from "../chat/AssistantCitationChip";
-import { MarkdownThreadLink } from "../chat/MarkdownThreadLink";
+import { AssistantCitationEmbed } from "../chat/media/AssistantCitationChip";
+import { MarkdownThreadLink } from "../chat/markdown/MarkdownThreadLink";
 import { artifactTemplateFromHastProperties } from "@deckcode/shared/codexArtifactTemplates";
 import {
   decodeMarkdownLinkEscapes,
   renderCodexInlineDirectivesAsMarkdown,
 } from "../../markdown/markdownText";
-import { hasInlineDirectiveChip, renderSkillInlineMarkdownChildren } from "../chat/SkillInlineText";
+import { hasInlineDirectiveChip, renderSkillInlineMarkdownChildren } from "../chat/markdown/SkillInlineText";
 import {
   resolveMarkdownMediaPreview,
   type ExpandedImagePreview,
-} from "../chat/ExpandedImagePreview";
-import { ExpandedImageDialog } from "../chat/ExpandedImageDialog";
-import { markdownImageGallery } from "../chat/markdownImageGallery";
+} from "../chat/media/ExpandedImagePreview";
+import { ExpandedImageDialog } from "../chat/media/ExpandedImageDialog";
+import { markdownImageGallery } from "../chat/markdown/markdownImageGallery";
 import { type MediaActionSource } from "../media/MediaActions";
 import { resolveProtocolRelativeMediaUrl } from "../media/mediaContent";
 import {
@@ -114,7 +114,7 @@ import {
 import {
   resolveExternalWebLinkHost,
   showExternalLinkContextMenu,
-} from "../chat/externalLinkContextMenu";
+} from "../chat/workspace/externalLinkContextMenu";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { Button } from "../ui/button";
 import { stackedThreadToast, toastManager } from "../ui/toast";
@@ -197,24 +197,24 @@ import {
 import { resolveLinkTarget } from "../../browser/browserLinkTarget";
 import { PullRequestLinkPreview } from "../pullRequest/PullRequestLinkPreview";
 import { IssueLinkPreview, IssueLinkPreviewFallback } from "../issue/IssueLinkPreview";
-import { MarkdownCodeBlock, SuspenseShikiCodeBlock } from "../chat/MarkdownCodeBlock";
-import { createMarkdownRenderer } from "../chat/markdownRenderer";
+import { MarkdownCodeBlock, SuspenseShikiCodeBlock } from "../chat/markdown/MarkdownCodeBlock";
+import { createMarkdownRenderer } from "../chat/markdown/markdownRenderer";
 import type { MarkdownExtensions, WordsHastOptions } from "../../markdown/wordsHast";
 import {
   type MarkdownIslandOptions,
   renderHastWithIslands,
   withProperties,
-} from "../chat/markdownIslands";
+} from "../chat/markdown/markdownIslands";
 import type { Element as HastElement } from "hast";
 import { matchInlineSkills } from "@deckcode/shared/inlineSkills";
 import { collectComposerModelMentions } from "@deckcode/client-runtime/composer-model-mentions";
-import { splitMarkdownBlocks } from "../chat/markdownStreamBlocks";
-import { MarkdownMermaidCodeBlock } from "../chat/MarkdownMermaidCodeBlock";
-import { MarkdownMarkdownCodeBlock } from "../chat/MarkdownMarkdownCodeBlock";
-import { DeckUiBlock } from "../chat/DeckUiBlock";
-import { readDeckUiSpec } from "../chat/deckUiSpec";
-import { MarkdownTable } from "../chat/MarkdownTable";
-import { MarkdownDetails } from "../chat/MarkdownDetails";
+import { splitMarkdownBlocks } from "../chat/markdown/markdownStreamBlocks";
+import { MarkdownMermaidCodeBlock } from "../chat/markdown/MarkdownMermaidCodeBlock";
+import { MarkdownMarkdownCodeBlock } from "../chat/markdown/MarkdownMarkdownCodeBlock";
+import { DeckUiBlock } from "../chat/markdown/DeckUiBlock";
+import { readDeckUiSpec } from "../chat/markdown/deckUiSpec";
+import { MarkdownTable } from "../chat/markdown/MarkdownTable";
+import { MarkdownDetails } from "../chat/markdown/MarkdownDetails";
 import {
   authoredImageSizeStyle,
   ChatMarkdownAssetImage,
@@ -223,12 +223,12 @@ import {
   ChatMarkdownVideo,
   MarkdownLinkContext,
   markdownImageCopy,
-} from "../chat/ChatMarkdownMedia";
-import { MarkdownExternalLinkContent } from "../chat/MarkdownExternalLink";
-import { MarkdownFileLink } from "../chat/MarkdownFileLink";
-import { canUseMarkdownFileShellActions } from "../chat/MarkdownFileLink.logic";
-import { handleMarkdownFragmentClick } from "../chat/markdownFragments";
-import { hastHasText, hastPlainTextDeep, plainHastText } from "../chat/markdownHast.logic";
+} from "../chat/markdown/ChatMarkdownMedia";
+import { MarkdownExternalLinkContent } from "../chat/markdown/MarkdownExternalLink";
+import { MarkdownFileLink } from "../chat/markdown/MarkdownFileLink";
+import { canUseMarkdownFileShellActions } from "../chat/markdown/MarkdownFileLink.logic";
+import { handleMarkdownFragmentClick } from "../chat/markdown/markdownFragments";
+import { hastHasText, hastPlainTextDeep, plainHastText } from "../chat/markdown/markdownHast.logic";
 import {
   extractCodeBlock,
   extractFenceLanguage,
@@ -236,8 +236,8 @@ import {
   extractPreCodeMeta,
   isClosedCodeFence,
   nodeToPlainText,
-} from "../chat/MarkdownCodeBlock.logic";
-import { reportMarkdownActionFailure } from "../chat/markdownActionFailure";
+} from "../chat/markdown/MarkdownCodeBlock.logic";
+import { reportMarkdownActionFailure } from "../chat/markdown/markdownActionFailure";
 
 const isAssetNotFoundError = Schema.is(AssetWorkspaceAssetNotFoundError);
 

@@ -1,4 +1,4 @@
-import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
+import { ProviderInstanceIcon } from "../chat/model-picker/ProviderInstanceIcon";
 import type { UsageProviderKind } from "@deckcode/contracts";
 import { T, useGT, useLocale, useMessages } from "gt-react";
 import { useLayoutEffect, useRef, useState } from "react";

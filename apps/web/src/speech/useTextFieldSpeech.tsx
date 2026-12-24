@@ -5,9 +5,9 @@ import { useEffect, useRef, type ReactNode, type RefObject } from "react";
 import {
   ComposerSpeechButton,
   resolveSpeechPresentation,
-} from "~/components/chat/ComposerSpeechButton";
-import { VoiceInputErrorPill } from "~/components/chat/VoiceInputErrorPill";
-import { VoiceInputSetup } from "~/components/chat/VoiceInputSetup";
+} from "~/components/chat/composer/ComposerSpeechButton";
+import { VoiceInputErrorPill } from "~/components/chat/cards/VoiceInputErrorPill";
+import { VoiceInputSetup } from "~/components/chat/cards/VoiceInputSetup";
 import { primaryServerKeybindingsAtom } from "~/state/server";
 import { useDictationShortcut } from "./useDictationShortcut";
 import { useEnvironmentSpeechInput } from "./useEnvironmentSpeechInput";

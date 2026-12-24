@@ -49,7 +49,7 @@ import {
   openQuestionAttachmentDraft,
 } from "../../composer/questionAttachments";
 import { stackedThreadToast, toastManager } from "../ui/toast";
-import { readComposerImageBytes } from "../chat/composerAttachmentFiles";
+import { readComposerImageBytes } from "../chat/composer/composerAttachmentFiles";
 
 type CaptureTarget = DraftId | ScopedThreadRef;
 type CaptureFailure = "missing-project" | "delivery";

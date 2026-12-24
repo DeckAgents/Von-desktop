@@ -9,7 +9,7 @@ import { useTheme } from "~/hooks/useTheme";
 import { useRightPanelStore } from "~/stores/rightPanelStore";
 import { primaryServerKeybindingsAtom } from "~/state/server";
 
-import { PierreEntryIcon } from "../chat/PierreEntryIcon";
+import { PierreEntryIcon } from "../chat/workspace/PierreEntryIcon";
 import { CommandPaletteContent } from "../command-palette/CommandPaletteContent";
 import { type CommandPaletteActionItem } from "../command-palette/CommandPalette.logic";
 import { CommandPaletteResults } from "../command-palette/CommandPaletteResults";

@@ -1,11 +1,11 @@
 import { Outlet, createFileRoute, redirect } from "@tanstack/react-router";
 
 import { ThreadRouteView } from "../components/threads/ThreadRouteView";
-import { GlobalVoiceInputIndicator } from "../components/chat/GlobalVoiceInputIndicator";
+import { GlobalVoiceInputIndicator } from "../components/chat/cards/GlobalVoiceInputIndicator";
 import { isAppModalPage } from "../components/sidebar/mainAppLocation";
 import { SidebarInset } from "../components/ui/sidebar";
 import { resolveThreadRouteTarget } from "../utils/threadRoutes";
-import { retainThreadFindForRoute } from "../components/chat/threadFindStore";
+import { retainThreadFindForRoute } from "../components/chat/details/threadFindStore";
 import { ThreadLinkPrompt } from "../components/promptLinks/ThreadLinkPrompt";
 import { useShownThreadRouteTarget } from "../hooks/useShownThreadRouteTarget";
 

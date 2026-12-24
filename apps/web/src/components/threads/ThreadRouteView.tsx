@@ -13,7 +13,7 @@ import { T } from "gt-react";
 import { useEffect, useState } from "react";
 
 import ChatView from "../chat/ChatView";
-import { BackgroundThreadContext, HiddenThreadContext } from "../chat/backgroundThread";
+import { BackgroundThreadContext, HiddenThreadContext } from "../chat/cards/backgroundThread";
 import {
   conversationCapabilitiesForProject,
   ConversationCapabilitiesProvider,

@@ -66,7 +66,7 @@ import { RightPanelTabs, type RightPanelTabsHandle } from "~/components/layout/R
 import { WorkspaceBreadcrumb, WorkspaceBreadcrumbItem } from "~/components/layout/WorkspaceBreadcrumb";
 import { WorkspacePageContainer } from "~/components/layout/WorkspacePageContainer";
 import { WorkspacePageHeader } from "~/components/layout/WorkspacePageHeader";
-import { PanelLayoutControls } from "~/components/chat/PanelLayoutControls";
+import { PanelLayoutControls } from "~/components/chat/workspace/PanelLayoutControls";
 import { Button } from "~/components/ui/button";
 import {
   Empty,

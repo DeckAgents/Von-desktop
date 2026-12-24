@@ -2,20 +2,20 @@ import { m } from "../../i18n/messages";
 import * as DateTime from "effect/DateTime";
 import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
 import { T, useGT, useMessages } from "gt-react";
-import { ChildThreadApprovals } from "./ChildThreadApprovals";
+import { ChildThreadApprovals } from "./cards/ChildThreadApprovals";
 import {
   draftRuntimeModeLimitsInstance,
   draftSupportedRuntimeModes,
-} from "./runtimeModeConfig";
+} from "./composer/runtimeModeConfig";
 import { workspaceAreaProps } from "../../lib/workspaceFocus";
 import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
 import { resolveNewThreadModelSelection } from "@deckcode/shared/usageLimits";
 import { queuedRunEditBlockedReason } from "@deckcode/client-runtime/queued-run-edit";
-import { ScrollToEndButton, WorkspaceFileDropOverlay } from "./TimelineOverlays";
+import { ScrollToEndButton, WorkspaceFileDropOverlay } from "./timeline/TimelineOverlays";
 import { useEnvironmentQuery } from "../../state/query";
 import { reviewInboxList } from "../review/reviewInboxState";
-import { usePasteToFocusComposer } from "./usePasteToFocusComposer";
-import { useFocusComposerOnThreadOpen } from "./useFocusComposerOnThreadOpen";
+import { usePasteToFocusComposer } from "./composer/usePasteToFocusComposer";
+import { useFocusComposerOnThreadOpen } from "./composer/useFocusComposerOnThreadOpen";
 import { configuredHostedAppUrl } from "../../utils/hostedPairing";
 import {
   announcedRun,
@@ -26,52 +26,52 @@ import {
   deriveThreadPendingBackgroundTasks,
   presentThreadShellFromProjection,
 } from "./ChatView.logic";
-import { usePullRequestDraftThread } from "./usePullRequestDraftThread";
+import { usePullRequestDraftThread } from "./draft/usePullRequestDraftThread";
 import { usePullRequestLinking } from "../../hooks/usePullRequestLinking";
-import { useComposerSelection } from "./useComposerSelection";
-import { useComposerFocus } from "./useComposerFocus";
-import { useProjectCloneBanner } from "./useProjectCloneBanner";
-import { useAttachmentPreviewHandoff } from "./useAttachmentPreviewHandoff";
+import { useComposerSelection } from "./composer/useComposerSelection";
+import { useComposerFocus } from "./composer/useComposerFocus";
+import { useProjectCloneBanner } from "./workspace/useProjectCloneBanner";
+import { useAttachmentPreviewHandoff } from "./media/useAttachmentPreviewHandoff";
 import {
   applyOptimisticUserMessagesAction,
   createOptimisticBlobPreviews,
   emptyOptimisticUserMessages,
   reconcileOptimisticUserMessages,
-} from "./optimisticUserMessages";
-import { useTimelineRewind } from "./useTimelineRewind";
-import { useThreadLifecycle } from "./useThreadLifecycle";
-import { useRightPanelActions } from "./useRightPanelActions";
-import { type TerminalLaunchContext, useChatTerminalActions } from "./useChatTerminalActions";
-import { useComposerSend } from "./useComposerSend";
-import { useComposerResume } from "./useComposerResume";
-import { ThreadFind, ThreadFindCanvas } from "./ThreadFindProvider";
-import { closeThreadFind, openThreadFind, useThreadFindOpen } from "./threadFindStore";
-import { THREAD_FIND_BAR_RESERVED_HEIGHT } from "./ThreadFindBar";
-import { useUsageLimitRecoveryBannerItem } from "./UsageLimitRecoveryBanner";
+} from "./composer/optimisticUserMessages";
+import { useTimelineRewind } from "./timeline/useTimelineRewind";
+import { useThreadLifecycle } from "./workspace/useThreadLifecycle";
+import { useRightPanelActions } from "./workspace/useRightPanelActions";
+import { type TerminalLaunchContext, useChatTerminalActions } from "./workspace/useChatTerminalActions";
+import { useComposerSend } from "./composer/useComposerSend";
+import { useComposerResume } from "./composer/useComposerResume";
+import { ThreadFind, ThreadFindCanvas } from "./details/ThreadFindProvider";
+import { closeThreadFind, openThreadFind, useThreadFindOpen } from "./details/threadFindStore";
+import { THREAD_FIND_BAR_RESERVED_HEIGHT } from "./details/ThreadFindBar";
+import { useUsageLimitRecoveryBannerItem } from "./model-picker/UsageLimitRecoveryBanner";
 import {
   isThreadEnvironmentLocked,
   resolveDraftHeroState,
   resolveThreadErrorBanner,
 } from "./ChatView.logic";
-import { useQueuedRunEdit } from "./useQueuedRunEdit";
+import { useQueuedRunEdit } from "./composer/useQueuedRunEdit";
 import { recallCheckoutIsRepo, rememberCheckoutIsRepo } from "./ChatView.logic";
 import { useLogicalProjectEnvironments } from "../../hooks/useLogicalProjectEnvironments";
 import { useStableCallback } from "../../hooks/useStableCallback";
-import { RightPanelSurfaceContent } from "./RightPanelSurfaceContent";
-import { usePendingThreadRequests } from "./usePendingThreadRequests";
+import { RightPanelSurfaceContent } from "./workspace/RightPanelSurfaceContent";
+import { usePendingThreadRequests } from "./composer/usePendingThreadRequests";
 import { isScratchProject } from "@deckcode/client-runtime/state/projects";
 import { resolveWorktreeRepositorySelection } from "@deckcode/client-runtime/state/thread-repositories";
 import { visibleThreadPullRequests } from "@deckcode/shared/threadPullRequests";
 import type { UsageLimitSourceSnapshots } from "@deckcode/contracts";
-import { feedbackBannerItem } from "./ComposerFeedback";
-import { freshSessionBannerItem } from "./ComposerFreshSession";
-import { heldComposerSendBannerItem } from "./ComposerHeldSendBanner";
-import { armFreshSession, disarmFreshSession, useFreshSessionArmed } from "./freshSessionArms";
-import { cancelHeldComposerSend, useComposerSendHeld } from "./preparingComposerImages";
-import { useUsageLimitsPanel } from "./useUsageLimitsPanel";
-import { useWorktreeSetup } from "./useWorktreeSetup";
-import { useChatShortcuts } from "./useChatShortcuts";
-import { ChatBannerLane } from "./ChatBannerLane";
+import { feedbackBannerItem } from "./composer/ComposerFeedback";
+import { freshSessionBannerItem } from "./composer/ComposerFreshSession";
+import { heldComposerSendBannerItem } from "./composer/ComposerHeldSendBanner";
+import { armFreshSession, disarmFreshSession, useFreshSessionArmed } from "./composer/freshSessionArms";
+import { cancelHeldComposerSend, useComposerSendHeld } from "./composer/preparingComposerImages";
+import { useUsageLimitsPanel } from "./model-picker/useUsageLimitsPanel";
+import { useWorktreeSetup } from "./cards/useWorktreeSetup";
+import { useChatShortcuts } from "./workspace/useChatShortcuts";
+import { ChatBannerLane } from "./workspace/ChatBannerLane";
 import * as Schema from "effect/Schema";
 import {
   AuthOrchestrationOperateScope,
@@ -124,7 +124,7 @@ import {
 } from "../../chat-side/conversation/ConversationCapabilities";
 import { resolveEffectiveConversationDefaultModelSelection } from "../../chat-side/conversation/notebookThreadCreation";
 import { useChatSideMode } from "../../chat-side/mode/useChatSideMode";
-import { HandoffRow } from "./V2LifecycleRow";
+import { HandoffRow } from "./timeline/V2LifecycleRow";
 import {
   codexFeedbackMessage,
   deriveWorkspaceMutationId,
@@ -155,8 +155,8 @@ import {
   useRef,
   useState,
 } from "react";
-import { BackgroundThreadContext } from "./backgroundThread";
-import { WorkspaceMutationIdContext } from "./ChatMarkdownMedia";
+import { BackgroundThreadContext } from "./cards/backgroundThread";
+import { WorkspaceMutationIdContext } from "./markdown/ChatMarkdownMedia";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import {
   assistantCitationFromLocation,
@@ -211,7 +211,7 @@ import {
   createChatCanvasStore,
   resolveChatCanvasModel,
   selectCanvasMeasurements,
-} from "./canvasStore";
+} from "./workspace/canvasStore";
 import { usePreviewSession } from "../preview/usePreviewSession";
 import { getConfiguredPreviewUrls } from "../preview/previewEmptyStateLogic";
 
@@ -222,11 +222,11 @@ import {
 } from "../../stores/previewMiniPlayerStore";
 import { threadPullRequestPanelTarget } from "../pullRequest/pullRequestDetail.logic";
 import { LinkPullRequestDialogHost } from "../pullRequest/LinkPullRequestDialog";
-import { GuestPendingMessages } from "./GuestShareControls";
+import { GuestPendingMessages } from "./media/GuestShareControls";
 import { useDeviceState } from "~/state/device";
 import { BranchToolbar, type BranchToolbarHandle } from "../branch/BranchToolbar";
 import { ComposerContextPermissions } from "../composer/ComposerContextPermissions";
-import { makeWorkspaceFileDropHandlers } from "./workspaceFileDrop";
+import { makeWorkspaceFileDropHandlers } from "./workspace/workspaceFileDrop";
 import { isEditableFocused } from "../../lib/editableFocus";
 import { DEFAULT_RESOLVED_KEYBINDINGS } from "@deckcode/shared/keybindings";
 import { shortcutLabelForCommand } from "../../utils/keybindings";
@@ -314,38 +314,38 @@ import {
   useThreadCheckpointSummaries,
 } from "../../state/entities";
 import { useEnvironmentShellHasSnapshot } from "../../state/shell";
-import { ChatComposer, type ChatComposerHandle } from "./ChatComposer";
-import { DraftHeroHeadline } from "./DraftHeroHeadline";
-import { ExpandedImageDialogHost, openExpandedImagePreview } from "./ExpandedImageDialog";
+import { ChatComposer, type ChatComposerHandle } from "./workspace/ChatComposer";
+import { DraftHeroHeadline } from "./draft/DraftHeroHeadline";
+import { ExpandedImageDialogHost, openExpandedImagePreview } from "./media/ExpandedImageDialog";
 import {
   BranchRestoreConfirmHost,
   DeviceSetupDialogHost,
   openBranchRestoreConfirm,
   PullRequestThreadDialogHost,
   RevertConfirmHost,
-} from "./ChatOverlayHosts";
-import type { AssistantCitationRequest } from "./AssistantCitationSource";
-import { useCitedHistory } from "./citationProcedure";
-import type { MessagesTimelineHistoryControls } from "./MessagesTimeline";
-import { ThreadTimeline } from "./ThreadTimeline";
-import { NativeChildWorkDialog } from "./NativeChildWorkDialog";
-import { ProviderSubagentBar } from "./ProviderSubagentBar";
-import { getTriggerDisplayModelName } from "./providerIconUtils";
+} from "./workspace/ChatOverlayHosts";
+import type { AssistantCitationRequest } from "./media/AssistantCitationSource";
+import { useCitedHistory } from "./media/citationProcedure";
+import type { MessagesTimelineHistoryControls } from "./timeline/MessagesTimeline";
+import { ThreadTimeline } from "./timeline/ThreadTimeline";
+import { NativeChildWorkDialog } from "./cards/NativeChildWorkDialog";
+import { ProviderSubagentBar } from "./model-picker/ProviderSubagentBar";
+import { getTriggerDisplayModelName } from "./model-picker/providerIconUtils";
 import { resolveScrollToEndClearance } from "../composer/composerFooterLayout";
-import { ChatHeader } from "./ChatHeader";
-import { useSideChat } from "./useSideChat";
+import { ChatHeader } from "./workspace/ChatHeader";
+import { useSideChat } from "./workspace/useSideChat";
 import { sideThreadComposer, sideThreadKindOf } from "@deckcode/client-runtime/side-thread";
 import { useOpenSurfaceInMainView } from "../../hooks/useOpenSurfaceInMainView";
 import { useRemoteOpenState } from "~/utils/remoteOpen";
-import { shouldShowOpenInPicker } from "./OpenInPicker.logic";
-import { useOpenFavoriteEditorShortcut } from "./OpenInPickerShortcut";
+import { shouldShowOpenInPicker } from "./workspace/OpenInPicker.logic";
+import { useOpenFavoriteEditorShortcut } from "./workspace/OpenInPickerShortcut";
 import {
   PanelLayoutControls,
   type PanelLayoutControlsProps,
   RightPanelMaximizeControl,
   WorkspaceTitlebarControls,
-} from "./PanelLayoutControls";
-import type { ExpandedImagePreview } from "./ExpandedImagePreview";
+} from "./workspace/PanelLayoutControls";
+import type { ExpandedImagePreview } from "./media/ExpandedImagePreview";
 import { NoActiveThreadState } from "../threads/NoActiveThreadState";
 import {
   offersWorkspaceModes,
@@ -356,28 +356,28 @@ import {
   getProviderStatusDismissalKey,
   shouldShowProviderStatusBanner,
   useProviderStatusBannerDismissed,
-} from "./ProviderStatusBanner";
+} from "./model-picker/ProviderStatusBanner";
 import {
   getThreadErrorBannerKey,
   isThreadErrorBannerDismissedForSession,
   shouldShowThreadErrorBanner,
-} from "./ThreadErrorBanner";
-import { QueuedRunsControl, type QueuedRunsControlHandle } from "./QueuedRunsControl";
+} from "./details/ThreadErrorBanner";
+import { QueuedRunsControl, type QueuedRunsControlHandle } from "./composer/QueuedRunsControl";
 import { useThreadLinkedPullRequest } from "../pullRequest/useThreadLinkedPullRequest";
 import { useProactivePanels } from "../../hooks/useProactivePanels";
 import { useIncrementalTimelineEntries } from "../../hooks/useIncrementalTimelineEntries";
 import { useRightPanelSurfaceClose } from "../../hooks/useRightPanelSurfaceClose";
-import { ComposerBannerStack, type ComposerBannerStackItem } from "./ComposerBannerStack";
-import { secretScanBannerItem } from "./SecretScanBanner";
+import { ComposerBannerStack, type ComposerBannerStackItem } from "./composer/ComposerBannerStack";
+import { secretScanBannerItem } from "./cards/SecretScanBanner";
 import {
   findFallbackModelOption,
   resolveModelDisplayName,
   type FallbackModelOption,
-} from "./threadRecovery.logic";
-import { modelFallbackBannerItem } from "./ComposerUsageLimits";
-import { ComposerSurface } from "./ComposerSurface";
+} from "./details/threadRecovery.logic";
+import { modelFallbackBannerItem } from "./composer/ComposerUsageLimits";
+import { ComposerSurface } from "./composer/ComposerSurface";
 import { resolveThreadSyncPhase } from "../../utils/threadSync";
-import { hasAvailableCompactionProvider } from "./compaction.logic";
+import { hasAvailableCompactionProvider } from "./workspace/compaction.logic";
 import {
   deriveLatestContextWindowSnapshot,
   hasDismissedResumeCompaction,
@@ -387,7 +387,7 @@ import {
 import {
   MOBILE_COMPOSER_VIEW_TRANSITION_NAME,
   MOBILE_DRAFT_HEADLINE_VIEW_TRANSITION_NAME,
-} from "./draftHeroTransition";
+} from "./draft/draftHeroTransition";
 import {
   buildLocalDraftThread,
   deriveCommittedServerUserMessageIds,
@@ -414,24 +414,24 @@ import { useAtomCommand } from "../../state/use-atom-command";
 import { useOrchestrationCommand } from "../../state/use-orchestration-command";
 import { useAtomQueryRunner } from "../../state/use-atom-query-runner";
 import { observeResize } from "~/lib/observeResize";
-import { ThreadVisitWatermark } from "./ThreadVisitWatermark";
-import { ChatTerminalDrawers } from "./ChatTerminalDrawers";
-import { ChatRightPanel } from "./ChatRightPanel";
-import { SideThreadDropZone } from "./SideThreadDropZone";
+import { ThreadVisitWatermark } from "./timeline/ThreadVisitWatermark";
+import { ChatTerminalDrawers } from "./workspace/ChatTerminalDrawers";
+import { ChatRightPanel } from "./workspace/ChatRightPanel";
+import { SideThreadDropZone } from "./workspace/SideThreadDropZone";
 import type { RightPanelTabsHandle } from "../layout/RightPanelTabs";
-import { useDraftEnvironmentRouting } from "./useDraftEnvironmentRouting";
-import { branchMismatchBannerItem, extensionStatusBannerItem } from "./ThreadActivityBanners";
-import { ThreadNow } from "./ThreadNow";
+import { useDraftEnvironmentRouting } from "./draft/useDraftEnvironmentRouting";
+import { branchMismatchBannerItem, extensionStatusBannerItem } from "./details/ThreadActivityBanners";
+import { ThreadNow } from "./timeline/ThreadNow";
 import { threadRuntimeIsActive, type ThreadStructure } from "@deckcode/client-runtime/state/shell";
 import { useDelayedStatus } from "../../hooks/useDelayedStatus";
-import { useTimelineFollow } from "./useTimelineFollow";
+import { useTimelineFollow } from "./timeline/useTimelineFollow";
 import {
   type EnvironmentUnavailableState,
   useSystemComposerBanners,
-} from "./useSystemComposerBanners";
-import { useDraftHeroLayoutTransition } from "./useDraftHeroLayoutTransition";
-import { useLocalDispatchState } from "./useLocalDispatchState";
-import { draftFanoutSelectionsAtom, draftSendState } from "./chatViewSend";
+} from "./composer/useSystemComposerBanners";
+import { useDraftHeroLayoutTransition } from "./draft/useDraftHeroLayoutTransition";
+import { useLocalDispatchState } from "./composer/useLocalDispatchState";
+import { draftFanoutSelectionsAtom, draftSendState } from "./composer/chatViewSend";
 import {
   isCompactCommandMessage,
   type LocalThreadErrorEntry,

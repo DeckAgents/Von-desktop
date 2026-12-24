@@ -14,7 +14,7 @@ import { startElectronBrowserHost } from "./browser/ElectronBrowserHost";
 import { startBrowserProfileReporting } from "./browser/BrowserProfileReporter";
 import { startPreviewTitleRecording } from "./stores/browserHistoryStore";
 import { setServerRelayTelemetry } from "./cloud/publicConfig";
-import { retainThreadOverlaysForThread } from "./components/chat/threadOverlayRetention";
+import { retainThreadOverlaysForThread } from "./components/chat/details/threadOverlayRetention";
 import { resolveWindowTitleThreadStatus } from "./components/sidebar/Sidebar.logic";
 import { startBackgroundThreadAnnouncements } from "./components/threads/BackgroundThreadAnnouncer";
 import { startSshPasswordPromptQueue } from "./components/desktop/SshPasswordPromptDialog";
@@ -65,7 +65,7 @@ import { m } from "./i18n/messages";
 import { startI18n, subscribeI18n } from "./i18n/runtime";
 import { guardDomAgainstPageTranslation } from "./lib/pageTranslationGuard";
 import { installCommandPaletteCommands } from "./shortcuts/commandPaletteCommands";
-import { registerOpenFavoriteEditorCommand } from "./components/chat/OpenInPickerShortcut";
+import { registerOpenFavoriteEditorCommand } from "./components/chat/workspace/OpenInPickerShortcut";
 import { environmentThreadShells, threadEnvironment } from "./state/threads";
 import { resolveActiveThreadRouteRef, resolveThreadRouteTarget } from "./utils/threadRoutes";
 

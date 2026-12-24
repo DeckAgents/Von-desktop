@@ -6,7 +6,7 @@ import {
   dropThreadContext,
   endThreadContextDrag,
   moveThreadContextDrag,
-} from "../chat/threadContextDrag";
+} from "../chat/workspace/threadContextDrag";
 
 export function startPaletteThreadDrag(
   event: PointerEvent,

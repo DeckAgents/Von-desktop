@@ -63,8 +63,8 @@ import {
 
 import { isBrowserPreviewFile, openFileInPreview } from "~/browser/openFileInPreview";
 import { useAssetUrlRefresh, useAssetUrlState } from "~/assets/assetUrls";
-import { OpenInPicker } from "~/components/chat/OpenInPicker";
-import { fileManagerActionForPath } from "~/components/chat/OpenInPicker.logic";
+import { OpenInPicker } from "~/components/chat/workspace/OpenInPicker";
+import { fileManagerActionForPath } from "~/components/chat/workspace/OpenInPicker.logic";
 import { MediaVideoPlayer } from "~/components/media/MediaVideoPlayer";
 import { MediaActions, type MediaActionSource } from "~/components/media/MediaActions";
 import { useRemoteOpenState } from "~/utils/remoteOpen";

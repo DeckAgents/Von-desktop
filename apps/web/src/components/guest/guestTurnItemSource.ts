@@ -20,7 +20,7 @@ import { msg } from "gt-react";
 
 import { m } from "~/i18n/messages";
 
-import type { TurnItemSource } from "../chat/timelineRowContext";
+import type { TurnItemSource } from "../chat/timeline/timelineRowContext";
 
 /** What an expanded guest row says when it cannot read the item. */
 class GuestItemReadError extends Schema.TaggedError<GuestItemReadError>()("GuestItemReadError", {

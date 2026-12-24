@@ -15,7 +15,7 @@ import { getCommandPaletteOpener } from "../../stores/commandPaletteStore";
 import { useNativeTitlebarHeight } from "../../lib/windowControlsOverlay";
 import { requestWorkspaceFocus } from "../../lib/workspaceFocus";
 import { useCloseAppModal } from "../sidebar/mainAppLocation";
-import { GlobalVoiceInputIndicator } from "../chat/GlobalVoiceInputIndicator";
+import { GlobalVoiceInputIndicator } from "../chat/cards/GlobalVoiceInputIndicator";
 import { Button } from "../ui/button";
 import { DialogBackdrop } from "../ui/dialog";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";

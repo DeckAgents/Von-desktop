@@ -14,7 +14,7 @@ import { documentChipKindForFileName } from "~/theme/pierre-icons";
 
 import { PULL_REQUEST_STATE_PRESENTATION } from "~/components/pullRequest/pullRequestIcons";
 import type { PullRequestContextDisplayState } from "~/lib/composerContextRecords";
-import { PierreEntryIcon } from "../chat/PierreEntryIcon";
+import { PierreEntryIcon } from "../chat/workspace/PierreEntryIcon";
 import { middleTruncateAttachmentName } from "./composerInlineChip";
 import { PullRequestContextDetails } from "../threads/PullRequestContextDetails";
 import { ContextChip, ContextChipLabel, type ContextChipKind } from "./ContextChip";

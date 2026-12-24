@@ -1,4 +1,4 @@
-import { ComposerSelectControl } from "../chat/ComposerControl";
+import { ComposerSelectControl } from "../chat/composer/ComposerControl";
 import { ComposerContextLabel } from "../composer/ComposerContextLabel";
 import { useAtomValue } from "@effect/atom-react";
 import { shortcutLabelForCommand } from "../../utils/keybindings";
@@ -10,7 +10,7 @@ import { T, useGT } from "gt-react";
 
 import { ADD_TO_MACHINE_LABEL_CLASS, type EnvironmentOption } from "./BranchToolbar.logic";
 import { EnvironmentMachineIcon } from "../project/EnvironmentMachineIcon";
-import { useComposerMenuProps } from "../chat/composerEventScope";
+import { useComposerMenuProps } from "../chat/composer/composerEventScope";
 import {
   Select,
   SelectGroup,

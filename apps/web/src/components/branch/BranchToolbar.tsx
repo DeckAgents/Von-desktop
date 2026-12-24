@@ -52,12 +52,12 @@ import { BranchToolbarEnvModeSelector } from "./BranchToolbarEnvModeSelector";
 import { PreviousWorktreeItemContent } from "./PreviousWorktreeItemContent";
 import { WorktreeRepositoriesControl } from "./WorktreeRepositoriesControl";
 import { useWorktreeBaseBranch } from "../../stores/worktreeRepositoryChoiceStore";
-import { ThreadDetailsControl } from "../chat/ThreadDetailsControl";
+import { ThreadDetailsControl } from "../chat/details/ThreadDetailsControl";
 import {
   THREAD_DETAILS_PANEL_ICON_CLASS,
   THREAD_DETAILS_PANEL_LOCKED_ROW_CLASS,
-} from "../chat/threadDetailsPanelStyles";
-import { ComposerControl } from "../chat/ComposerControl";
+} from "../chat/details/threadDetailsPanelStyles";
+import { ComposerControl } from "../chat/composer/ComposerControl";
 import {
   Menu,
   MenuGroup,
@@ -74,8 +74,8 @@ import {
 } from "../ui/menu";
 import { Separator } from "../ui/separator";
 import { MiddleTruncate } from "../ui/middle-truncate";
-import { ComposerSurface } from "../chat/ComposerSurface";
-import { useComposerMenuProps } from "../chat/composerEventScope";
+import { ComposerSurface } from "../chat/composer/ComposerSurface";
+import { useComposerMenuProps } from "../chat/composer/composerEventScope";
 import { cn } from "~/lib/utils";
 
 import { observeResize } from "~/lib/observeResize";

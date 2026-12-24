@@ -2,7 +2,7 @@ import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import { msg } from "gt-react";
 
-import { cancelPreparingComposerImages } from "../components/chat/preparingComposerImages";
+import { cancelPreparingComposerImages } from "../components/chat/composer/preparingComposerImages";
 import {
   type ComposerThreadTarget,
   composerDraftHasUserContent,

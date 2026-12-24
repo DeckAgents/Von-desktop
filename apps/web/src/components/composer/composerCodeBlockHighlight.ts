@@ -6,7 +6,7 @@ import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import type { DiffThemeName } from "~/lib/diffRendering";
 import { languageOfInfoString } from "~/composer/composer-code-languages";
 import { getSyntaxHighlighterPromise } from "~/lib/syntaxHighlighting";
-import { highlighterLanguageOf } from "../chat/MarkdownCodeBlock.logic";
+import { highlighterLanguageOf } from "../chat/markdown/MarkdownCodeBlock.logic";
 
 interface HighlightedBlock {
   readonly signature: string;

@@ -1,6 +1,6 @@
 import { m } from "../../i18n/messages";
 import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
-import { ThreadDetailsControl } from "../chat/ThreadDetailsControl";
+import { ThreadDetailsControl } from "../chat/details/ThreadDetailsControl";
 import {
   AuthSettingsWriteScope,
   type EnvironmentId,
@@ -56,7 +56,7 @@ import {
   THREAD_DETAILS_PANEL_LABEL_CLASS,
   THREAD_DETAILS_PANEL_SPLIT_GROUP_CLASS,
   THREAD_DETAILS_PANEL_SPLIT_SEPARATOR_CLASS,
-} from "../chat/threadDetailsPanelStyles";
+} from "../chat/details/threadDetailsPanelStyles";
 
 export type { NewProjectScriptInput, ProjectScriptActionResult };
 

@@ -18,7 +18,7 @@ import { APP_DISPLAY_NAME, APP_VERSION } from "../theme/branding";
 import { AppSidebarLayout } from "../components/layout/AppSidebarLayout";
 import { CommandPalette } from "../components/command-palette/CommandPalette";
 import { CustomSnoozeDialogHost } from "../components/dialogs/CustomSnoozeDialog";
-import { GuestShareDialogHost } from "../components/chat/GuestShareControls";
+import { GuestShareDialogHost } from "../components/chat/media/GuestShareControls";
 import { UseInAnotherAppDialogHost } from "../components/mcp/UseInAnotherAppDialog";
 import { AddProjectToMachineDialogHost } from "../components/dialogs/AddProjectToMachineDialog";
 import { ConfirmDialogHost } from "../components/dialogs/ConfirmDialogHost";

@@ -117,8 +117,8 @@ import { Menu, MenuTrigger, MenuPopup, MenuItem, MenuSeparator } from "../../ui/
 import { ToggleGroup, Toggle } from "../../ui/toggle-group";
 import { Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyMedia } from "../../ui/empty";
 import { Skeleton } from "../../ui/skeleton";
-import { ProviderModelPicker } from "../../chat/ProviderModelPicker";
-import { TraitsPicker } from "../../chat/TraitsPicker";
+import { ProviderModelPicker } from "../../chat/model-picker/ProviderModelPicker";
+import { TraitsPicker } from "../../chat/model-picker/TraitsPicker";
 import { createModelSelection } from "@deckcode/shared/model";
 import { Badge } from "../../ui/badge";
 import { Button } from "../../ui/button";

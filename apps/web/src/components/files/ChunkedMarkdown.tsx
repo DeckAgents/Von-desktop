@@ -2,7 +2,7 @@ import type { ScopedThreadRef } from "@deckcode/contracts";
 import { LegendList, type LegendListRef } from "@legendapp/list/react";
 import { useRef, type KeyboardEventHandler, type MouseEvent as ReactMouseEvent } from "react";
 
-import { normalizeMarkdownFragmentId } from "~/components/chat/markdownFragments";
+import { normalizeMarkdownFragmentId } from "~/components/chat/markdown/markdownFragments";
 import { Spinner } from "~/components/ui/spinner";
 import type { MarkdownExtensions } from "~/markdown/wordsHast";
 import { FileMarkdownPreview } from "./FileMarkdownPreview";

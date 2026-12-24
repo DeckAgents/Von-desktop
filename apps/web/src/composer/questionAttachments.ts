@@ -19,7 +19,7 @@ import {
   cancelPreparingComposerImages,
   countPreparingComposerImages,
   movePreparingComposerImagesToThread,
-} from "../components/chat/preparingComposerImages";
+} from "../components/chat/composer/preparingComposerImages";
 import { releaseDraftAttachments } from "../lib/attachmentUploadQueue";
 import {
   carryDisplacedCustomAnswerIntoPrompt,

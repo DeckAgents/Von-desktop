@@ -30,7 +30,7 @@ import {
 import { keybindingFromKeyboardEvent } from "~/components/settings/shortcuts/KeybindingsSettings.logic";
 import { commandForProjectScript, nextProjectScriptId } from "~/utils/projectScripts";
 import { readEnvironmentScope, useEnvironmentScope } from "~/state/session";
-import { useComposerMenuState } from "../chat/useComposerMenuState";
+import { useComposerMenuState } from "../chat/composer/useComposerMenuState";
 import {
   AlertDialog,
   AlertDialogClose,

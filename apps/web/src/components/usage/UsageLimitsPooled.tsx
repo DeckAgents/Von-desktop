@@ -31,7 +31,7 @@ import { ensureLocalApi } from "../../localApi";
 import { usePrimarySettings } from "../../hooks/useSettings";
 import { cn } from "../../lib/utils";
 import { formatUpcomingTimestamp } from "../../utils/timestampFormat";
-import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
+import { ProviderInstanceIcon } from "../chat/model-picker/ProviderInstanceIcon";
 import { providerClients } from "../settings/providers/providerDriverMeta";
 import { RedactedSensitiveText } from "../settings/security/RedactedSensitiveText";
 import { Button } from "../ui/button";

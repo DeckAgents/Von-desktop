@@ -4,11 +4,11 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vite-plus/test";
 
 import { wordsHast } from "./wordsHast";
-import { renderHastWithIslands } from "../components/chat/markdownIslands";
+import { renderHastWithIslands } from "../components/chat/markdown/markdownIslands";
 import {
   CHAT_MARKDOWN_CHAR_CLASS,
   wrapStreamingCharacters,
-} from "../components/chat/markdownStreamingChars";
+} from "../components/chat/markdown/markdownStreamingChars";
 
 const OPTIONS = {
   math: true,

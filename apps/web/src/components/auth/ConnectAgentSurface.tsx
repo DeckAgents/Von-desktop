@@ -27,7 +27,7 @@ import {
   resolveApprovalDecision,
   resolveMcpAccess,
 } from "./ConnectAgentSurface.logic";
-import { runtimeModeConfig } from "../chat/runtimeModeConfig";
+import { runtimeModeConfig } from "../chat/composer/runtimeModeConfig";
 import { Alert, AlertDescription } from "../ui/alert";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";

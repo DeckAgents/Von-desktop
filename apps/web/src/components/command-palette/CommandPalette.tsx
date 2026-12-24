@@ -1,7 +1,7 @@
 import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { m, type MessageResolver } from "../../i18n/messages";
-import { ThreadContextDragGhost } from "../chat/ThreadContextDragGhost";
+import { ThreadContextDragGhost } from "../chat/workspace/ThreadContextDragGhost";
 import { threadPullRequestLinkMode } from "@deckcode/client-runtime/thread-pull-request-compatibility";
 import { visibleThreadPullRequests } from "@deckcode/shared/threadPullRequests";
 
@@ -89,7 +89,7 @@ import {
   UserPlusIcon,
   WorkflowIcon,
 } from "lucide-react";
-import { openThreadFind } from "../chat/threadFindStore";
+import { openThreadFind } from "../chat/details/threadFindStore";
 import { dispatchPreviewAction } from "../preview/previewActionBus";
 import { previewBridge } from "../preview/previewBridge";
 import {
@@ -278,8 +278,8 @@ import { EnvironmentMachineIcon } from "../project/EnvironmentMachineIcon";
 import { Checkbox } from "../ui/checkbox";
 import { ProjectFilePicker } from "../files/ProjectFilePicker";
 import { openLinkPullRequestDialog } from "../pullRequest/LinkPullRequestDialog";
-import { canShareWithGuestAtom } from "../chat/guestShareAvailability";
-import { openGuestShareDialog } from "../chat/guestShareDialogState";
+import { canShareWithGuestAtom } from "../chat/media/guestShareAvailability";
+import { openGuestShareDialog } from "../chat/media/guestShareDialogState";
 import { openUseInAnotherApp } from "../mcp/UseInAnotherAppDialog";
 import { ProjectContentSearchDialog } from "../search/ProjectContentSearchDialog";
 import { primaryServerKeybindingsAtom } from "../../state/server";
@@ -289,7 +289,7 @@ import { Button } from "../ui/button";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import { suggestAppAccessForRemote } from "../system/sourceControlAppAccessToast";
 import { ComposerHandleContext, useComposerHandleContext } from "../../composer/composerHandleContext";
-import type { ChatComposerHandle } from "../chat/ChatComposer";
+import type { ChatComposerHandle } from "../chat/workspace/ChatComposer";
 import {
   isPickableProjectMember,
   pickableProjectGroups,

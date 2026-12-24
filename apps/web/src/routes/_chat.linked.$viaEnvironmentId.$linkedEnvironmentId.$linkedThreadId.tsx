@@ -1,7 +1,7 @@
 import { EnvironmentId, ThreadId } from "@deckcode/contracts";
 import { createFileRoute } from "@tanstack/react-router";
 
-import { LinkedThreadPage } from "../components/chat/LinkedThreadPage";
+import { LinkedThreadPage } from "../components/chat/workspace/LinkedThreadPage";
 
 // A thread on a linked environment this client is not connected to, read through `viaEnvironmentId`.
 // Its params are not named `environmentId` and `threadId`: those mean a thread this client can open.

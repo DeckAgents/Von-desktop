@@ -42,8 +42,8 @@ import { FileSurfaceLoading } from "./fileSurfaceChrome";
 import type { PdfViewState } from "./PdfViewer";
 
 import { useOpenLink } from "~/browser/useOpenLink";
-import { ExpandedImageDialog } from "~/components/chat/ExpandedImageDialog";
-import type { ExpandedImagePreview } from "~/components/chat/ExpandedImagePreview";
+import { ExpandedImageDialog } from "~/components/chat/media/ExpandedImageDialog";
+import type { ExpandedImagePreview } from "~/components/chat/media/ExpandedImagePreview";
 import { useHtmlRenderTheme } from "~/hooks/useHtmlRenderTheme";
 import { shortcutConflictKey } from "~/utils/keybindings";
 import { useOpenIssueLink } from "~/lib/openIssueLink";

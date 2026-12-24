@@ -126,9 +126,9 @@ import { pickSnoozePreset, resolveSnoozePresets, type SnoozePreset } from "./Sid
 import { useThreadShell } from "../../state/entities";
 import { ProjectFavicon, type ProjectFaviconProject } from "../project/ProjectFavicon";
 import { ThreadSearchMatchExcerpt } from "../threads/ThreadSearchMatch";
-import { makeWorkspaceFileDropHandlers } from "../chat/workspaceFileDrop";
-import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
-import { getTriggerDisplayModelName } from "../chat/providerIconUtils";
+import { makeWorkspaceFileDropHandlers } from "../chat/workspace/workspaceFileDrop";
+import { ProviderInstanceIcon } from "../chat/model-picker/ProviderInstanceIcon";
+import { getTriggerDisplayModelName } from "../chat/model-picker/providerIconUtils";
 import { shouldShowInstanceBadge, type ProviderInstanceEntry } from "../../models/providerInstances";
 import { useThreadRunningTerminalIds } from "../../state/terminalSessions";
 import { InlineButton } from "../ui/button";
@@ -136,10 +136,10 @@ import { Kbd } from "../ui/kbd";
 import { Menu, MenuItem, MenuItemDetail, MenuPopup, MenuSeparator, MenuTrigger } from "../ui/menu";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { MiddleTruncate } from "../ui/middle-truncate";
-import { ActivityShimmerOverlay } from "../chat/TimelineRowParts";
+import { ActivityShimmerOverlay } from "../chat/timeline/TimelineRowParts";
 import { observeVisibleAnimation } from "~/lib/visibleAnimation";
 import { useThreadHasUnsentDraft } from "../../stores/composerDraftStore";
-import { ThreadDetailsIssueRows } from "../chat/ThreadDetailsIssueRows";
+import { ThreadDetailsIssueRows } from "../chat/details/ThreadDetailsIssueRows";
 import { IssueGlyph, issueStatePresentation } from "../issue/issuePresentation";
 import { useThreadIntentPrefetch } from "./useThreadIntentPrefetch";
 

@@ -101,7 +101,7 @@ import { isElectron } from "~/env";
 import { resolveShortcutCommand, shortcutLabelForCommand } from "~/utils/keybindings";
 import { registerCommands } from "~/shortcuts/dispatcher";
 import { isTerminalFocused } from "~/lib/terminalFocus";
-import { PanelLayoutControls, RightPanelMaximizeControl } from "../chat/PanelLayoutControls";
+import { PanelLayoutControls, RightPanelMaximizeControl } from "../chat/workspace/PanelLayoutControls";
 import { Button } from "../ui/button";
 import { SidebarInset, useMobileSidebarSheetMounted } from "../ui/sidebar";
 import { useLiveRefresh } from "~/hooks/useLiveRefresh";

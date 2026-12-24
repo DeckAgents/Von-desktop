@@ -1,5 +1,5 @@
 import { scopedThreadKey, scopeThreadRef } from "@deckcode/client-runtime/environment";
-import { findForMessageMatch, openThreadFindOnQuery } from "../chat/threadFindStore";
+import { findForMessageMatch, openThreadFindOnQuery } from "../chat/details/threadFindStore";
 import {
   claimThreadOpen,
   nextShownOrder,

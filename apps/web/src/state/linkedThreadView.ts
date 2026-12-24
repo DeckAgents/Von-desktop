@@ -10,7 +10,7 @@ import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@deckcode/contrac
 import { useNavigate, useRouter } from "@tanstack/react-router";
 import { AsyncResult, Atom } from "effect/reactivity";
 
-import type { TurnItemSource } from "../components/chat/timelineRowContext";
+import type { TurnItemSource } from "../components/chat/timeline/timelineRowContext";
 import { selectThreadRightPanelState, useRightPanelStore } from "../stores/rightPanelStore";
 import { connectPairing, reachesEnvironment } from "../connection/onboarding";
 import { openLinkedThreadRead } from "../lib/sideChatPane";

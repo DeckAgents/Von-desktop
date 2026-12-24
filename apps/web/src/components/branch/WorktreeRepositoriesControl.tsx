@@ -17,8 +17,8 @@ import {
 } from "../../stores/worktreeRepositoryChoiceStore";
 import { cn } from "../../lib/utils";
 import { ComposerContextLabel } from "../composer/ComposerContextLabel";
-import { ComposerControl } from "../chat/ComposerControl";
-import { useComposerMenuProps } from "../chat/composerEventScope";
+import { ComposerControl } from "../chat/composer/ComposerControl";
+import { useComposerMenuProps } from "../chat/composer/composerEventScope";
 import {
   Menu,
   MenuCheckboxItem,

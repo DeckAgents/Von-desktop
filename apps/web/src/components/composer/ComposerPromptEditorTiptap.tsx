@@ -131,13 +131,13 @@ import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { primaryServerKeybindingsAtom } from "~/state/server";
 import { hasCommandForKeyDown } from "~/shortcuts/dispatcher";
 import { basenameOfPath } from "~/theme/pierre-icons";
-import { WorkspaceEntryTooltip } from "../chat/WorkspaceEntryIcon";
-import { FileTagChipContent } from "../chat/FileTagChip";
-import { SkillChipPopover, skillPopoverDescription } from "../chat/SkillInlineText";
-import { ConnectorChipPopover, SlashCommandChipPopover } from "../chat/ComposerDirectiveChips";
-import { AssistantCitationChip } from "../chat/AssistantCitationChip";
-import { ModelMentionChip, modelMentionKey, modelMentionKeysAtom } from "../chat/ModelMentionChip";
-import { getTimelinePageScrollKey } from "../chat/pageScrollController";
+import { WorkspaceEntryTooltip } from "../chat/workspace/WorkspaceEntryIcon";
+import { FileTagChipContent } from "../chat/media/FileTagChip";
+import { SkillChipPopover, skillPopoverDescription } from "../chat/markdown/SkillInlineText";
+import { ConnectorChipPopover, SlashCommandChipPopover } from "../chat/composer/ComposerDirectiveChips";
+import { AssistantCitationChip } from "../chat/media/AssistantCitationChip";
+import { ModelMentionChip, modelMentionKey, modelMentionKeysAtom } from "../chat/model-picker/ModelMentionChip";
+import { getTimelinePageScrollKey } from "../chat/timeline/pageScrollController";
 import { ContextChip } from "./ContextChip";
 import {
   ComposerContextActionsContext,
@@ -145,8 +145,8 @@ import {
   ComposerContextRecordsContext,
 } from "./composerContextPresentation";
 import type { AssistantCitationSourceAnchor } from "~/lib/assistantTextSelection";
-import { ComposerCodeBlockNodeView } from "../chat/ComposerCodeBlockNodeView";
-import { resolveAssistantCitationCommentDismissal } from "../chat/assistantCitationCommentDismissal";
+import { ComposerCodeBlockNodeView } from "../chat/composer/ComposerCodeBlockNodeView";
+import { resolveAssistantCitationCommentDismissal } from "../chat/media/assistantCitationCommentDismissal";
 import { composerCodeBlockHighlight } from "./composerCodeBlockHighlight";
 import {
   importPastedComposerText,

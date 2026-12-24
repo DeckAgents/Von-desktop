@@ -1,6 +1,6 @@
 import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
 import { m as resolveMessage } from "~/i18n/messages";
-import { ProviderInstanceIcon } from "../../chat/ProviderInstanceIcon";
+import { ProviderInstanceIcon } from "../../chat/model-picker/ProviderInstanceIcon";
 
 import { Radio as RadioPrimitive } from "@base-ui/react/radio";
 import { CheckIcon, ChevronDownIcon } from "lucide-react";

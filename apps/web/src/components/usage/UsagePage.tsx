@@ -56,7 +56,7 @@ import {
 } from "@deckcode/shared/usageFormat";
 import { formatUsageContractMismatch, usageSourceMessages } from "@deckcode/shared/usageFormatCopy";
 import { Button, InlineButton } from "../ui/button";
-import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
+import { ProviderInstanceIcon } from "../chat/model-picker/ProviderInstanceIcon";
 import {
   Menu,
   MenuCheckboxItem,

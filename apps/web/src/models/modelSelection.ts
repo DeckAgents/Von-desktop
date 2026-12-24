@@ -16,7 +16,7 @@ import {
   readCustomModelEntries,
   resolveSelectableModel,
 } from "@deckcode/shared/model";
-import { getComposerProviderState } from "../components/chat/composerProviderState";
+import { getComposerProviderState } from "../components/chat/composer/composerProviderState";
 import { type ClientSettings, UnifiedSettings } from "@deckcode/contracts/settings";
 import { resolveModelPreferences } from "@deckcode/shared/serverSettings";
 import * as Arr from "effect/Array";
@@ -29,7 +29,7 @@ import {
   isRuntimeModelDefaultAlias,
   resolveSelectableProvider,
 } from "./providerModels";
-import { ModelEsque } from "../components/chat/providerIconUtils";
+import { ModelEsque } from "../components/chat/model-picker/providerIconUtils";
 import {
   type ProviderInstanceEntry,
   deriveProviderInstanceEntries,

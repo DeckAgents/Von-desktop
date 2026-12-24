@@ -43,8 +43,8 @@ import {
 } from "~/lib/composerContextRecords";
 import type { TerminalContextDraft } from "~/lib/terminalContext";
 import type { ReviewCommentContext } from "~/utils/reviewCommentContext";
-import { isQueuedFileAttachment, isQueuedImageAttachment } from "../chat/queuedMessageEdit";
-import { ComposerPendingTerminalContextChip } from "../chat/ComposerPendingTerminalContexts";
+import { isQueuedFileAttachment, isQueuedImageAttachment } from "../chat/composer/queuedMessageEdit";
+import { ComposerPendingTerminalContextChip } from "../chat/composer/ComposerPendingTerminalContexts";
 import { EnvironmentContextChip } from "./EnvironmentContextChip";
 import { ThreadContextChip } from "../threads/ThreadContextChip";
 import { useLinkedEnvironments } from "~/state/peerLinks";

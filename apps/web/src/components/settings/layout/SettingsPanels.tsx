@@ -49,8 +49,8 @@ import {
   isDesktopUpdateButtonDisabled,
   resolveDesktopUpdateButtonAction,
 } from "../../system/desktopUpdate.logic";
-import { ProviderModelPicker } from "../../chat/ProviderModelPicker";
-import { TraitsPicker } from "../../chat/TraitsPicker";
+import { ProviderModelPicker } from "../../chat/model-picker/ProviderModelPicker";
+import { TraitsPicker } from "../../chat/model-picker/TraitsPicker";
 import { isElectron } from "../../../env";
 import { buildHostedChannelSelectionUrl, type HostedAppChannel } from "../../../utils/hostedPairing";
 import {

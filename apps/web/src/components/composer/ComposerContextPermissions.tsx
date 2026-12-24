@@ -11,16 +11,16 @@ import {
   useProviderRuntimeModeLimits,
 } from "../../state/runtimeModeLimits";
 import { primaryServerKeybindingsAtom } from "../../state/server";
-import { HiddenThreadContext } from "../chat/backgroundThread";
-import { ComposerControl } from "../chat/ComposerControl";
-import { ComposerPermissionsSection } from "../chat/ComposerFooterControls";
-import { useComposerMenuProps } from "../chat/composerEventScope";
-import { useComposerMenuState } from "../chat/useComposerMenuState";
+import { HiddenThreadContext } from "../chat/cards/backgroundThread";
+import { ComposerControl } from "../chat/composer/ComposerControl";
+import { ComposerPermissionsSection } from "../chat/composer/ComposerFooterControls";
+import { useComposerMenuProps } from "../chat/composer/composerEventScope";
+import { useComposerMenuState } from "../chat/composer/useComposerMenuState";
 import {
   resolveCompatibleRuntimeMode,
   resolveRuntimeModeOptions,
   runtimeModeConfig,
-} from "../chat/runtimeModeConfig";
+} from "../chat/composer/runtimeModeConfig";
 import { ComposerContextLabel } from "./ComposerContextLabel";
 import { Menu, MenuPopup, MenuTrigger } from "../ui/menu";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";

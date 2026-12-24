@@ -30,8 +30,8 @@ import {
   textGeneratorDisplayName,
 } from "../../../models/textGenerators";
 import { getTextGenerationModelOptionsByInstance } from "../../../models/modelSelection";
-import { ProviderInstanceIcon } from "../../chat/ProviderInstanceIcon";
-import { ProviderModelPicker } from "../../chat/ProviderModelPicker";
+import { ProviderInstanceIcon } from "../../chat/model-picker/ProviderInstanceIcon";
+import { ProviderModelPicker } from "../../chat/model-picker/ProviderModelPicker";
 import {
   AlertDialog,
   AlertDialogClose,

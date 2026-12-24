@@ -3,7 +3,7 @@ import { formatPercent, formatTokens, formatUsd } from "@deckcode/shared/usageFo
 import { isModelCostUnknown, type ModelTotals } from "@deckcode/shared/usageMerge";
 
 import { mergeAnsweredUsage, type EnvironmentUsageStatus } from "../../state/usage";
-import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
+import { ProviderInstanceIcon } from "../chat/model-picker/ProviderInstanceIcon";
 import { Button } from "../ui/button";
 import {
   Dialog,

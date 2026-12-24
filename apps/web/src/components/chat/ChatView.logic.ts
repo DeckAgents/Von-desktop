@@ -56,7 +56,7 @@ import {
   squashAtomCommandFailure,
   type AtomCommandResult,
 } from "@deckcode/client-runtime/state/runtime";
-import { readComposerImageBytes } from "./composerAttachmentFiles";
+import { readComposerImageBytes } from "./composer/composerAttachmentFiles";
 import { videoMimeType } from "@deckcode/shared/video";
 import {
   appendCodexArtifactTemplateUsePrompt,

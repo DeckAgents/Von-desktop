@@ -111,7 +111,7 @@ import { pullRequestEnvironment } from "~/state/pullRequests";
 import { useEnvironmentQuery } from "~/state/query";
 import { useAtomCommand } from "~/state/use-atom-command";
 
-import { ChatMarkdownAssetImage } from "../chat/ChatMarkdownMedia";
+import { ChatMarkdownAssetImage } from "../chat/markdown/ChatMarkdownMedia";
 import { DiffPanelLoadingState } from "../diffs/DiffPanelShell";
 import { useDiffWorkerPool, useDiffWorkerPoolReady } from "../diffs/DiffWorkerPoolProvider";
 import { DiffCommentAnnotation } from "../diffs/DiffCommentAnnotation";

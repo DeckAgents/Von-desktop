@@ -17,8 +17,8 @@ import { create } from "zustand";
 import { useAtomValue } from "@effect/atom-react";
 import { scopedThreadKey } from "@deckcode/client-runtime/environment";
 
-import { useChatCanvas } from "../chat/ChatCanvasContext";
-import type { ChatCanvasPreview } from "../chat/chatCanvasLayout";
+import { useChatCanvas } from "../chat/workspace/ChatCanvasContext";
+import type { ChatCanvasPreview } from "../chat/workspace/chatCanvasLayout";
 import { BrowserSurfaceSlot } from "~/browser/BrowserSurfaceSlot";
 import {
   findActiveBrowserRecordingRuntimeTabId,

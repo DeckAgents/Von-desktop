@@ -9,8 +9,8 @@ import { useState, type DragEvent, type ReactNode } from "react";
 
 import { useOpenLocalWorkspace } from "../../hooks/useOpenLocalWorkspace";
 import { randomUUID } from "../../lib/utils";
-import { resolveDroppedFolderPath } from "../chat/folderDrop";
-import { splitTransferredFiles } from "../chat/workspaceFileDrop";
+import { resolveDroppedFolderPath } from "../chat/workspace/folderDrop";
+import { splitTransferredFiles } from "../chat/workspace/workspaceFileDrop";
 import { setFileDragActive } from "./Sidebar.logic";
 import { toastManager } from "../ui/toast";
 import { stackedThreadToast } from "../ui/toastHelpers";

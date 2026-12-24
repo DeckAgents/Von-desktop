@@ -94,12 +94,12 @@ import {
   APPLE_SPEECH_LABEL,
   useVoiceTranscriptionDestination,
 } from "../../../speech/useEnvironmentSpeechInput";
-import { ComposerSpeechRecordingPill } from "../../chat/ComposerSpeechButton";
-import { ProviderModelPicker } from "../../chat/ProviderModelPicker";
-import { ProviderInstanceIcon } from "../../chat/ProviderInstanceIcon";
-import { ProviderPackageIcon } from "../../chat/ProviderPackageIcon";
-import { TraitsPicker } from "../../chat/TraitsPicker";
-import { VoiceInputSetup } from "../../chat/VoiceInputSetup";
+import { ComposerSpeechRecordingPill } from "../../chat/composer/ComposerSpeechButton";
+import { ProviderModelPicker } from "../../chat/model-picker/ProviderModelPicker";
+import { ProviderInstanceIcon } from "../../chat/model-picker/ProviderInstanceIcon";
+import { ProviderPackageIcon } from "../../chat/model-picker/ProviderPackageIcon";
+import { TraitsPicker } from "../../chat/model-picker/TraitsPicker";
+import { VoiceInputSetup } from "../../chat/cards/VoiceInputSetup";
 import { Badge } from "../../ui/badge";
 import { Button } from "../../ui/button";
 import { Skeleton } from "../../ui/skeleton";

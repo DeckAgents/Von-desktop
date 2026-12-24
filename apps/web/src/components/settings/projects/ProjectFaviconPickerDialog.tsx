@@ -13,7 +13,7 @@ import { getLocalFileManagerName, isWindowsPlatform } from "~/lib/utils";
 import { CommandPaletteContent } from "../../command-palette/CommandPaletteContent";
 import type { CommandPaletteActionItem } from "../../command-palette/CommandPalette.logic";
 import { CommandPaletteResults } from "../../command-palette/CommandPaletteResults";
-import { PierreEntryIcon } from "../../chat/PierreEntryIcon";
+import { PierreEntryIcon } from "../../chat/workspace/PierreEntryIcon";
 import {
   getProjectFilePickerMatches,
   PROJECT_FILE_PICKER_RESULT_LIMIT,

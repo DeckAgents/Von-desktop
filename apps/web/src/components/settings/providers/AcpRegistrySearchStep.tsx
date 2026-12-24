@@ -30,7 +30,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "../../ui/input-gro
 import { ScrollArea } from "../../ui/scroll-area";
 import { isConfiguredAcpRegistryAgent } from "./AddProviderInstanceDialog.logic";
 import { ProviderDriverKind } from "@deckcode/contracts";
-import { ProviderInstanceIcon } from "../../chat/ProviderInstanceIcon";
+import { ProviderInstanceIcon } from "../../chat/model-picker/ProviderInstanceIcon";
 import { providerClients } from "./providerDriverMeta";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
 

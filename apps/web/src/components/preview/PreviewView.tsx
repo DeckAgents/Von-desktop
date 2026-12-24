@@ -38,7 +38,7 @@ import {
 } from "~/stores/browserHistoryStore";
 import { type ComposerImageAttachment, useComposerDraftStore } from "~/stores/composerDraftStore";
 import { capturePreviewAnnotationScreenshot } from "~/lib/previewAnnotation";
-import { readComposerImageBytes } from "../chat/composerAttachmentFiles";
+import { readComposerImageBytes } from "../chat/composer/composerAttachmentFiles";
 import { ensureLocalApi } from "~/localApi";
 import { getClientSettings } from "~/hooks/useSettings";
 import {

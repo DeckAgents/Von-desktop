@@ -9,8 +9,8 @@ import { useEnvironmentShellHasSnapshot } from "../../state/shell";
 import { linkedThreadRouteParams, linkedThreadSurface } from "../../utils/linkedThreadSurface";
 import { buildThreadRouteParams } from "../../utils/threadRoutes";
 import ChatView from "../chat/ChatView";
-import { BackgroundThreadContext } from "../chat/backgroundThread";
-import { LinkedThread } from "../chat/LinkedThreadPane";
+import { BackgroundThreadContext } from "../chat/cards/backgroundThread";
+import { LinkedThread } from "../chat/workspace/LinkedThreadPane";
 import { useWorkflowThreadOpen } from "./useWorkflowThreadOpen";
 
 /** Opens the thread as a full thread view; `linked` reads it through `viaEnvironmentId`. */

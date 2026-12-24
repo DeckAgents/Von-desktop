@@ -5,7 +5,7 @@ import { ArrowLeftIcon, ChevronRightIcon } from "lucide-react";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { useState } from "react";
 
-import { PierreEntryIcon } from "~/components/chat/PierreEntryIcon";
+import { PierreEntryIcon } from "~/components/chat/workspace/PierreEntryIcon";
 import {
   Menu,
   MenuGroup,

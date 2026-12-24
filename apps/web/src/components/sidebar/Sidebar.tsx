@@ -8,7 +8,7 @@ import {
   dropThreadContext,
   endThreadContextDrag,
   moveThreadContextDrag as moveThreadContextDragGhost,
-} from "../chat/threadContextDrag";
+} from "../chat/workspace/threadContextDrag";
 import { discardComposerDraft } from "../../lib/discardComposerDraft";
 import { requestCustomSnooze } from "../dialogs/CustomSnoozeDialog";
 import { useAtomValue } from "@effect/atom-react";
@@ -154,8 +154,8 @@ import { useOlderSettledShelf, useOlderSettledShelfGrowth } from "../../state/ol
 import { threadTriagePermitted, useOrchestrationCommand } from "../../state/use-orchestration-command";
 import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
 import { appAtomRegistry } from "../../rpc/atomRegistry";
-import { canShareWithGuestAtom } from "../chat/guestShareAvailability";
-import { openGuestShareDialog } from "../chat/guestShareDialogState";
+import { canShareWithGuestAtom } from "../chat/media/guestShareAvailability";
+import { openGuestShareDialog } from "../chat/media/guestShareDialogState";
 import {
   buildThreadRouteParams,
   resolveActiveThreadRouteRef,

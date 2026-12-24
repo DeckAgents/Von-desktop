@@ -76,7 +76,7 @@ import { useClientSettings, updateClientSettings } from "../../hooks/useSettings
 import { formatRelativeTimeLabel, formatShortTimestamp } from "../../utils/timestampFormat";
 import { DiffFilePathCopyButton } from "./DiffFilePathCopyButton";
 import { DiffPanelLoadingState, DiffPanelShell, type DiffPanelMode } from "./DiffPanelShell";
-import { DiffStatLabel } from "../chat/DiffStatLabel";
+import { DiffStatLabel } from "../chat/markdown/DiffStatLabel";
 import { AnnotatableCodeView, type AnnotatableCodeViewHandle } from "./AnnotatableCodeView";
 import { DiffFileTree } from "./DiffFileTree";
 import { FileExplorerPane } from "../files/FileExplorerPane";

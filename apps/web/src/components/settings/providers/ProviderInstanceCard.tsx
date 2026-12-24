@@ -63,7 +63,7 @@ import {
   seedRowsDraft,
 } from "./ProviderSettingsForm";
 import { ProviderModelsSection } from "./ProviderModelsSection";
-import { ProviderInstanceIcon } from "../../chat/ProviderInstanceIcon";
+import { ProviderInstanceIcon } from "../../chat/model-picker/ProviderInstanceIcon";
 import { ProviderAccentColorPicker } from "./ProviderAccentColorPicker";
 import { RedactedSensitiveText } from "../security/RedactedSensitiveText";
 import { SettingResetButton, SettingsRow, SettingsSection } from "../layout/settingsLayout";

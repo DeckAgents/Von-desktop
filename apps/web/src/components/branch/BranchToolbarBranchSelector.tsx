@@ -1,4 +1,4 @@
-import { ThreadDetailsControl } from "../chat/ThreadDetailsControl";
+import { ThreadDetailsControl } from "../chat/details/ThreadDetailsControl";
 import { contextMenuSourceOf } from "../../utils/contextMenuSource";
 import { ComposerContextLabel } from "../composer/ComposerContextLabel";
 import { useRightPanelStore } from "../../stores/rightPanelStore";
@@ -42,13 +42,13 @@ import { threadEnvironment } from "../../state/threads";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { vcsEnvironment } from "../../state/vcs";
 import { cn } from "../../lib/utils";
-import { THREAD_DETAILS_PANEL_ICON_CLASS } from "../chat/threadDetailsPanelStyles";
-import { ThreadDetailsThreadPrRows } from "../chat/ThreadDetailsPrRows";
-import { ThreadDetailsIssueRows } from "../chat/ThreadDetailsIssueRows";
+import { THREAD_DETAILS_PANEL_ICON_CLASS } from "../chat/details/threadDetailsPanelStyles";
+import { ThreadDetailsThreadPrRows } from "../chat/details/ThreadDetailsPrRows";
+import { ThreadDetailsIssueRows } from "../chat/details/ThreadDetailsIssueRows";
 import { parsePullRequestReference } from "@deckcode/client-runtime/pull-request-link-input";
 import { getSourceControlPresentation } from "../../utils/sourceControlPresentation";
 import { changeRequestTermKind } from "../pullRequest/changeRequestTerm";
-import { useComposerMenuProps } from "../chat/composerEventScope";
+import { useComposerMenuProps } from "../chat/composer/composerEventScope";
 import {
   type BranchHold,
   deriveLocalBranchNameFromRemoteRef,
@@ -73,7 +73,7 @@ import {
 } from "../threads/ThreadStatusIndicators";
 
 import { ComboboxItem, ComboboxTrigger } from "../ui/combobox";
-import { ComposerControl } from "../chat/ComposerControl";
+import { ComposerControl } from "../chat/composer/ComposerControl";
 import { MiddleTruncate } from "../ui/middle-truncate";
 import { BranchPicker, BranchPickerRefItem } from "./BranchPicker";
 import { stackedThreadToast, toastManager } from "../ui/toast";

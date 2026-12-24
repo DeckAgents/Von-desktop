@@ -86,7 +86,7 @@ import { AddProviderInstanceDialog } from "../settings/providers/AddProviderInst
 import { CodexSetupSection } from "../settings/providers/CodexSetupSection";
 import { readCodexSetupMode } from "../settings/providers/CodexSetupSection.logic";
 import { TerminalViewport } from "../layout/ThreadTerminalDrawer";
-import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
+import { ProviderInstanceIcon } from "../chat/model-picker/ProviderInstanceIcon";
 import { ACPRegistryIcon } from "../common/Icons";
 import { Button } from "../ui/button";
 import { Checkbox } from "../ui/checkbox";

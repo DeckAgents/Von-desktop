@@ -1,4 +1,4 @@
-import { ComposerSelectControl } from "../chat/ComposerControl";
+import { ComposerSelectControl } from "../chat/composer/ComposerControl";
 import { ComposerContextLabel } from "../composer/ComposerContextLabel";
 import { FolderGit2Icon, FolderGitIcon, FolderIcon } from "lucide-react";
 import { memo, type MouseEvent as ReactMouseEvent } from "react";
@@ -10,7 +10,7 @@ import {
   resolveLockedWorkspaceLabel,
   type EnvMode,
 } from "./BranchToolbar.logic";
-import { useComposerMenuProps } from "../chat/composerEventScope";
+import { useComposerMenuProps } from "../chat/composer/composerEventScope";
 import { PreviousWorktreeItemContent } from "./PreviousWorktreeItemContent";
 import {
   Select,

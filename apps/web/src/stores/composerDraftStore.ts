@@ -2,7 +2,7 @@ import {
   composerFileAttachmentMimeType,
   composerImageDedupKey,
   rememberComposerImageBytes,
-} from "../components/chat/composerAttachmentFiles";
+} from "../components/chat/composer/composerAttachmentFiles";
 import { elementContextToPreviewAnnotation } from "../lib/elementContext";
 import {
   ResponseContextRecord,
@@ -55,7 +55,7 @@ import type {
   EnvironmentShellState,
   EnvironmentThreadShell,
 } from "@deckcode/client-runtime/state/shell";
-import { waitForDraftHeroTransition } from "../components/chat/draftHeroTransition";
+import { waitForDraftHeroTransition } from "../components/chat/draft/draftHeroTransition";
 import { getLocalStorageItem } from "../hooks/useLocalStorage";
 import { readThreadPreviewState } from "./previewStateStore";
 import {

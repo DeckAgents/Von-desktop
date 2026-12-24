@@ -19,10 +19,10 @@ import { useEnvironmentProviders, useEnvironments } from "../../../state/environ
 import { firstManagedDenial } from "../../../state/managedPolicy";
 import { EMPTY_SERVER_PROVIDERS } from "../../../state/server";
 import { resolveEnvModeLabel, WORKTREE_SUBMODULES_LABELS } from "../../branch/BranchToolbar.logic";
-import { ProviderModelPicker } from "../../chat/ProviderModelPicker";
-import { runtimeModeConfig, runtimeModeOptions } from "../../chat/runtimeModeConfig";
+import { ProviderModelPicker } from "../../chat/model-picker/ProviderModelPicker";
+import { runtimeModeConfig, runtimeModeOptions } from "../../chat/composer/runtimeModeConfig";
 import { PULL_REQUEST_MERGE_METHOD_LABELS } from "../../pullRequest/pullRequestDetail.logic";
-import { TraitsPicker } from "../../chat/TraitsPicker";
+import { TraitsPicker } from "../../chat/model-picker/TraitsPicker";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../../ui/select";
 import { toastManager } from "../../ui/toast";
 import { Switch } from "../../ui/switch";

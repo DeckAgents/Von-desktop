@@ -3,7 +3,7 @@ import { sourceControlInstallHintText } from "@deckcode/client-runtime/contract-
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { m, type MessageResolver } from "../../i18n/messages";
 import { changeRequestTermKind } from "../pullRequest/changeRequestTerm";
-import { ThreadDetailsControl } from "../chat/ThreadDetailsControl";
+import { ThreadDetailsControl } from "../chat/details/ThreadDetailsControl";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
 import {
   AuthOrchestrationOperateScope,
@@ -127,7 +127,7 @@ import {
   THREAD_DETAILS_PANEL_LABEL_CLASS,
   THREAD_DETAILS_PANEL_SPLIT_GROUP_CLASS,
   THREAD_DETAILS_PANEL_SPLIT_SEPARATOR_CLASS,
-} from "../chat/threadDetailsPanelStyles";
+} from "../chat/details/threadDetailsPanelStyles";
 import { getSourceControlPresentation, sourceControlIcon } from "~/utils/sourceControlPresentation";
 import {
   isSourceControlProviderOffered,

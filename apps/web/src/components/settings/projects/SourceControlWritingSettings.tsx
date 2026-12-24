@@ -30,8 +30,8 @@ import {
 } from "../../../models/modelSelection";
 import { useEnvironmentProviders } from "../../../state/environments";
 import { EMPTY_SERVER_PROVIDERS } from "../../../state/server";
-import { ProviderModelPicker } from "../../chat/ProviderModelPicker";
-import { TraitsPicker } from "../../chat/TraitsPicker";
+import { ProviderModelPicker } from "../../chat/model-picker/ProviderModelPicker";
+import { TraitsPicker } from "../../chat/model-picker/TraitsPicker";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../../ui/select";
 import { Switch } from "../../ui/switch";
 import { Textarea } from "../../ui/textarea";

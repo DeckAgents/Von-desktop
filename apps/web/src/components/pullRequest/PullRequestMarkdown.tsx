@@ -18,7 +18,7 @@ import { cn } from "~/lib/utils";
 import { PULL_REQUESTS_PANEL_REF } from "~/stores/rightPanelStore";
 
 import ChatMarkdown from "../composer/ChatMarkdown";
-import { markdownImageCopy } from "../chat/ChatMarkdownMedia";
+import { markdownImageCopy } from "../chat/markdown/ChatMarkdownMedia";
 import { MediaVideoPlayer } from "../media/MediaVideoPlayer";
 import { splitPullRequestBody, type PullRequestBodySegment } from "./pullRequestMarkdown.logic";
 

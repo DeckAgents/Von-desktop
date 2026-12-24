@@ -1,7 +1,7 @@
 import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
 import { scopeProjectRef } from "@deckcode/client-runtime/environment";
 import { requestCustomSnooze } from "../components/dialogs/CustomSnoozeDialog";
-import { openGuestShareDialog } from "../components/chat/guestShareDialogState";
+import { openGuestShareDialog } from "../components/chat/media/guestShareDialogState";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
