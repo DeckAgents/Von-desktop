@@ -90,9 +90,9 @@ async function prepareStreamScripts() {
         ["preview-stream.browser.ts"],
         generatePreviewStreamScript,
       ],
-      ["packages/client-runtime/src/device", ["stream.ts", "hubAccess.ts"], generateAll],
+      ["packages/core/client-runtime/src/device", ["stream.ts", "hubAccess.ts"], generateAll],
       [
-        "packages/client-runtime/src/preview",
+        "packages/core/client-runtime/src/preview",
         ["serverBrowserStream.ts"],
         generatePreviewStreamScript,
       ],

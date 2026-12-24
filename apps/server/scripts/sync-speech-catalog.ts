@@ -26,7 +26,7 @@ const expected = await renderSpeechCatalog(
   manifest.dependencies["transcribe-cpp"],
 );
 const policyTarget = new URL(
-  "../../../packages/shared/src/speechRecommendationPolicy.json",
+  "../../../packages/core/shared/src/speechRecommendationPolicy.json",
   import.meta.url,
 );
 const { fastCpuMaxWaitSeconds, ...methodology } = catalog.methodology;

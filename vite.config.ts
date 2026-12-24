@@ -18,7 +18,7 @@ const TEST_CONFIG_PACKAGES = [
   "apps/mobile",
   "apps/server",
   "apps/web",
-  "packages/client-runtime",
+  "packages/core/client-runtime",
 ];
 
 // `vp test run <file>` from the repo root hands each file to its package's
@@ -127,12 +127,12 @@ export default defineConfig({
     },
     setupFiles: [
       NodeURL.fileURLToPath(
-        new URL("./packages/shared/src/testing/longTempDir.ts", import.meta.url),
+        new URL("./packages/core/shared/src/testing/longTempDir.ts", import.meta.url),
       ),
       NodeURL.fileURLToPath(
-        new URL("./packages/shared/src/testing/providerEnv.ts", import.meta.url),
+        new URL("./packages/core/shared/src/testing/providerEnv.ts", import.meta.url),
       ),
-      NodeURL.fileURLToPath(new URL("./packages/shared/src/testing/gitEnv.ts", import.meta.url)),
+      NodeURL.fileURLToPath(new URL("./packages/core/shared/src/testing/gitEnv.ts", import.meta.url)),
     ],
     ...(isRepoRootTestRun
       ? {
@@ -167,7 +167,7 @@ export default defineConfig({
       "*.tsbuildinfo",
       "**/routeTree.gen.ts",
       "**/*.graphql.ts",
-      "packages/source-control-github/schema/**",
+      "packages/source-control/github/schema/**",
       "apps/server/schema/**",
       "apps/mobile/android/**",
       "apps/mobile/ios/**",
@@ -191,7 +191,7 @@ export default defineConfig({
       "*.tsbuildinfo",
       "**/routeTree.gen.ts",
       "**/*.graphql.ts",
-      "packages/source-control-github/schema/**",
+      "packages/source-control/github/schema/**",
       "apps/server/schema/**",
       "apps/mobile/android/**",
       "apps/mobile/ios/**",
@@ -315,17 +315,17 @@ export default defineConfig({
         rules: { "deckcode/no-frame-waits-in-browser-tests": "error" },
       },
       {
-        files: ["apps/**/src/**", "packages/**/src/**"],
+        files: ["apps/**/src/**", "packages/*/*/src/**"],
         rules: { "deckcode/no-dom-test-environment": "error" },
       },
       {
-        files: ["packages/client-runtime/src/state/**", "apps/{web,mobile,desktop}/src/**"],
+        files: ["packages/core/client-runtime/src/state/**", "apps/{web,mobile,desktop}/src/**"],
         rules: { "deckcode/no-rpc-permission-bypass": ["error", { allowRawClientAccess: false }] },
       },
       {
         files: [
-          "packages/client-runtime/src/state/runtime.ts",
-          "packages/client-runtime/src/state/vcsAction.ts",
+          "packages/core/client-runtime/src/state/runtime.ts",
+          "packages/core/client-runtime/src/state/vcsAction.ts",
         ],
         rules: {
           "deckcode/no-rpc-permission-bypass": [
@@ -344,18 +344,18 @@ export default defineConfig({
         rules: { "deckcode/no-rpc-permission-bypass": ["error", { allowRawClientAccess: true }] },
       },
       {
-        files: ["packages/client-runtime/src/connection/outdatedHostUpdate.ts"],
+        files: ["packages/core/client-runtime/src/connection/outdatedHostUpdate.ts"],
         rules: { "deckcode/no-rpc-permission-bypass": "off" },
       },
       {
         files: [
-          "packages/client-runtime/src/rpc/**",
+          "packages/core/client-runtime/src/rpc/**",
           "**/*.{test,spec}.{ts,tsx,js,jsx,mts,cts,mjs,cjs}",
         ],
         rules: { "deckcode/no-rpc-permission-bypass": "off" },
       },
       {
-        files: ["packages/shared/src/HostProcess.ts"],
+        files: ["packages/core/shared/src/HostProcess.ts"],
         rules: { "deckcode/no-global-process-runtime": "off" },
       },
       {
@@ -392,7 +392,7 @@ export default defineConfig({
       {
         // The server and every client load a forge's shared definition, so a UI runtime
         // imported there would break the server; client-only forge code goes in `src/client/`.
-        files: ["packages/source-control-*/src/shared/**"],
+        files: ["packages/source-control/*/src/shared/**"],
         rules: {
           "eslint/no-restricted-imports": [
             "error",
@@ -427,7 +427,7 @@ export default defineConfig({
         },
       },
       {
-        files: ["apps/server/src/**", "packages/source-control-*/src/server/**"],
+        files: ["apps/server/src/**", "packages/source-control/*/src/server/**"],
         rules: {
           "eslint/no-restricted-imports": [
             "error",
@@ -492,7 +492,7 @@ export default defineConfig({
         rules: { "deckcode/max-settings-description-length": "error" },
       },
       {
-        files: ["apps/*/src/**", "packages/*/src/**"],
+        files: ["apps/*/src/**", "packages/*/*/src/**"],
         excludeFiles: [
           "**/*.{test,spec}.{ts,tsx,js,jsx,mts,cts,mjs,cjs}",
           "**/testkit/**",
@@ -557,14 +557,14 @@ export default defineConfig({
       // Registered always so a disable comment for intentional English counts as used.
       // `vp run i18n:untranslated` counts what it flags.
       {
-        files: ["apps/web/src/**", "apps/mobile/src/**", "packages/client-runtime/src/**"],
+        files: ["apps/web/src/**", "apps/mobile/src/**", "packages/core/client-runtime/src/**"],
         excludeFiles: [
           "**/*.{test,spec,bench}.{ts,tsx}",
           "**/{test,testkit,testing,fixtures}/**",
           "**/*.test-fixtures.ts",
           "**/{test-fixtures,*TestFixtures}.ts",
           "apps/mobile/src/features/development/**",
-          "packages/client-runtime/src/rpc/**",
+          "packages/core/client-runtime/src/rpc/**",
         ],
         rules: { "deckcode/no-untranslated-copy": "error" },
       },
@@ -596,9 +596,9 @@ export default defineConfig({
         // ESNext types allow APIs absent from Hermes; restrict shared client code, exempting Node tests.
         files: [
           "apps/mobile/src/**",
-          "packages/client-runtime/src/**",
-          "packages/contracts/src/**",
-          "packages/shared/src/**",
+          "packages/core/client-runtime/src/**",
+          "packages/core/contracts/src/**",
+          "packages/core/shared/src/**",
         ],
         excludeFiles: ["**/*.test.ts", "**/*.test.tsx"],
         rules: { "deckcode/no-hermes-unsupported-apis": "error" },
@@ -609,7 +609,7 @@ export default defineConfig({
         rules: { "deckcode/no-manual-memo": ["error", { allowMemoHooks: true }] },
       },
       {
-        files: ["apps/web/src/**", "apps/mobile/src/**", "packages/*/src/**"],
+        files: ["apps/web/src/**", "apps/mobile/src/**", "packages/*/*/src/**"],
         rules: { "deckcode/no-unreasoned-state-sync": "error" },
       },
       {

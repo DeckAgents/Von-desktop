@@ -197,9 +197,9 @@ export default defineConfig({
           include: [...defaultInclude, "../../native/kde-snap-shot/src/*.test.ts"],
           exclude: ["**/node_modules/**", ...domTests],
           setupFiles: [
-            "../../packages/shared/src/testing/longTempDir.ts",
-            "../../packages/shared/src/testing/providerEnv.ts",
-            "../../packages/shared/src/testing/gitEnv.ts",
+            "../../packages/core/shared/src/testing/longTempDir.ts",
+            "../../packages/core/shared/src/testing/providerEnv.ts",
+            "../../packages/core/shared/src/testing/gitEnv.ts",
           ],
         },
       },
@@ -211,8 +211,8 @@ export default defineConfig({
           // Guest preloads run in the page; these tests drive them against a DOM.
           environment: "jsdom",
           setupFiles: [
-            "../../packages/shared/src/testing/providerEnv.ts",
-            "../../packages/shared/src/testing/gitEnv.ts",
+            "../../packages/core/shared/src/testing/providerEnv.ts",
+            "../../packages/core/shared/src/testing/gitEnv.ts",
           ],
         },
       },

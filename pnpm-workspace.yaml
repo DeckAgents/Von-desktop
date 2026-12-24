@@ -1,6 +1,6 @@
 packages:
   - apps/*
-  - packages/*
+  - packages/*/*
   - scripts
 
 # Successor to onlyBuiltDependencies/ignoredBuiltDependencies (pnpm 11+).

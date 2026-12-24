@@ -131,9 +131,9 @@ export default defineConfig({
           include: ["**/*.test.{ts,tsx,mjs}"],
           exclude: ["**/node_modules/**", ...reactTests],
           setupFiles: [
-            "../../packages/shared/src/testing/longTempDir.ts",
-            "../../packages/shared/src/testing/providerEnv.ts",
-            "../../packages/shared/src/testing/gitEnv.ts",
+            "../../packages/core/shared/src/testing/longTempDir.ts",
+            "../../packages/core/shared/src/testing/providerEnv.ts",
+            "../../packages/core/shared/src/testing/gitEnv.ts",
           ],
         },
       },
@@ -183,8 +183,8 @@ export default defineConfig({
           // Native components mock React Native and render through react-dom in these tests.
           environment: "jsdom",
           setupFiles: [
-            "../../packages/shared/src/testing/providerEnv.ts",
-            "../../packages/shared/src/testing/gitEnv.ts",
+            "../../packages/core/shared/src/testing/providerEnv.ts",
+            "../../packages/core/shared/src/testing/gitEnv.ts",
           ],
         },
       },
