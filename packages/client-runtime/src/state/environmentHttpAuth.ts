@@ -71,11 +71,6 @@ const buildEnvironmentAuthHeaders = Effect.fn("environmentHttpAuth.buildEnvironm
     if (authorization._tag === "Bearer") {
       return { authorization: `Bearer ${authorization.token}` };
     }
-    if (authorization._tag === "Basic") {
-      return {
-        authorization: `Basic ${btoa(`${authorization.username}:${authorization.password}`)}`,
-      };
-    }
     if (Option.isNone(signer)) {
       return yield* new RemoteEnvironmentAuthFetchError({
         ...translatableMessage(

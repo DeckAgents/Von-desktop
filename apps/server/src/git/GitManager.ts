@@ -4459,7 +4459,7 @@ export const make = Effect.gen(function* () {
 
   const draftChanges: GitManager["Service"]["draftChanges"] = Effect.fn("draftChanges")(
     function* (input) {
-      const statusResult = yield* gitCore.status({ cwd: input.cwd }).pipe(
+      const statusResult = yield* gitCore.status(input.cwd).pipe(
         Effect.mapError(
           (cause) =>
             new GitManagerError({
@@ -4471,34 +4471,32 @@ export const make = Effect.gen(function* () {
         ),
       );
 
-      const settings = yield* projectSettingsFor(input).pipe(
-        Effect.flatMap(({ settings: resolved, projectId }) =>
-          resolved.sourceControlWriterModelSelection === null
-            ? Effect.succeed({
-                modelSelection: resolved.textGenerationModelSelection,
+      const projectId =
+        input.projectId ??
+        (input.threadId === undefined ? undefined : yield* readThreadProjectId(input.threadId));
+      const settings = yield* serverSettings.getSettings.pipe(
+        Effect.flatMap((s) =>
+          providerRegistry.list().pipe(
+            Effect.map((providers) => ({
+              modelSelection: ServerSettings.resolveSourceControlWriterModelSelection(
+                s,
+                providers,
                 projectId,
-                style: resolved.sourceControlWritingStyle,
-              })
-            : providerRegistry.getProviders.pipe(
-                Effect.map((providers) => ({
-                  modelSelection: ServerSettings.resolveSourceControlWriterModelSelection(
-                    resolved,
-                    providers,
-                    projectId,
-                  ),
-                  projectId,
-                  style: resolved.sourceControlWritingStyle,
-                })),
               ),
+              projectId,
+              style: s.sourceControlWritingStyle,
+            })),
+          ),
         ),
-        Effect.mapError(
-          (cause) =>
-            new GitManagerError({
-              operation: "draftChanges",
-              cwd: input.cwd,
-              detail: "Failed to get server settings.",
-              cause,
-            }),
+        Effect.catchCause(() =>
+          Effect.succeed({
+            modelSelection: undefined,
+            projectId,
+            style: {
+              followCommitStyle: true,
+              followChangeRequestTemplates: true,
+            } as unknown as SourceControlWritingStyleSettings,
+          }),
         ),
       );
 
@@ -4520,7 +4518,7 @@ export const make = Effect.gen(function* () {
 
       const suggestedCommit = yield* resolveCommitAndBranchSuggestion({
         cwd: input.cwd,
-        branch: statusResult.refName,
+        branch: statusResult.branch,
         ...(input.filePaths ? { filePaths: input.filePaths } : {}),
         settings,
       }).pipe(Effect.catchCause(() => Effect.succeed(null)));
@@ -4531,18 +4529,10 @@ export const make = Effect.gen(function* () {
         return { commitMessage };
       }
 
-      const defaultFromProvider = yield* sourceControlProvider(input.cwd).pipe(
-        Effect.flatMap((provider) => provider.getDefaultBranch({ cwd: input.cwd })),
-        Effect.orElseSucceed(() => null),
+      const baseBranch = yield* resolveDefaultBaseBranch(input.cwd).pipe(
+        Effect.catchCause(() => Effect.succeed("main")),
       );
-      const baseBranch =
-        defaultFromProvider ??
-        (yield* gitCore.resolvePrimaryRemoteName(input.cwd).pipe(
-          Effect.flatMap((remoteName) => gitCore.resolveDefaultBranchName(input.cwd, remoteName)),
-          Effect.orElseSucceed(() => null),
-        )) ??
-        "main";
-      const headBranch = statusResult.refName ?? "HEAD";
+      const headBranch = statusResult.branch ?? "HEAD";
       const rangeContext = yield* gitCore
         .readRangeContext(input.cwd, baseBranch)
         .pipe(
@@ -4591,9 +4581,9 @@ export const make = Effect.gen(function* () {
         timeoutMs: 5_000,
         allowNonZeroExit: true,
       })
-      .pipe(Effect.catchCause(() => Effect.succeed({ stdout: "", stderr: "", exitCode: 1 })));
+      .pipe(Effect.catchCause(() => Effect.succeed({ stdout: "", stderr: "", code: 1 })));
 
-    const lastTag = tagResult.exitCode === 0 ? tagResult.stdout.trim() || null : null;
+    const lastTag = tagResult.code === 0 ? tagResult.stdout.trim() || null : null;
     const logArgs = lastTag
       ? ["log", `${lastTag}..HEAD`, "--pretty=format:%H%x00%s", "-n", "100"]
       : ["log", "--pretty=format:%H%x00%s", "-n", "30"];
@@ -4606,7 +4596,7 @@ export const make = Effect.gen(function* () {
         timeoutMs: 10_000,
         allowNonZeroExit: true,
       })
-      .pipe(Effect.catchCause(() => Effect.succeed({ stdout: "", stderr: "", exitCode: 1 })));
+      .pipe(Effect.catchCause(() => Effect.succeed({ stdout: "", stderr: "", code: 1 })));
 
     const commits = logResult.stdout
       .split("\n")
@@ -4636,7 +4626,7 @@ export const make = Effect.gen(function* () {
           timeoutMs: 10_000,
           allowNonZeroExit: true,
         })
-        .pipe(Effect.catchCause(() => Effect.succeed({ stdout: "", stderr: "", exitCode: 0 })));
+        .pipe(Effect.catchCause(() => Effect.succeed({ stdout: "", stderr: "", code: 0 })));
       return parseMergeTreeConflicts(mergeTreeResult.stdout);
     },
   );

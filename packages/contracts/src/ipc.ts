@@ -370,17 +370,6 @@ export const DesktopUpdateCheckResultSchema = Schema.Struct({
 
 export const PRIMARY_LOCAL_ENVIRONMENT_ID = "primary";
 
-export const VonServiceRegistrationDtoSchema = Schema.TaggedStruct("VonConnectionRegistration", {
-  environmentId: EnvironmentId,
-  label: Schema.String,
-  endpointUrl: Schema.String,
-  credential: Schema.optionalKey(Schema.String),
-  version: Schema.optionalKey(Schema.String),
-  channel: Schema.String,
-  pid: Schema.optionalKey(Schema.Number),
-});
-export type VonServiceRegistrationDto = typeof VonServiceRegistrationDtoSchema.Type;
-
 export interface DesktopEnvironmentBootstrap {
   // Stable backend identity used to reopen routed projects.
   id: string;
@@ -1196,10 +1185,6 @@ export interface DesktopBridge {
   setClientSettings: (settings: ClientSettings) => Promise<void>;
   getConnectionCatalog: () => Promise<string | null>;
   setConnectionCatalog: (catalog: string) => Promise<boolean>;
-  /** Discover a healthy compatible local `von serve --service` registration without spawning. */
-  getVonServiceRegistration?: () => Promise<VonServiceRegistrationDto | null>;
-  /** Adopt a healthy local `von serve --service` registration or spawn it for this channel. */
-  ensureVonServiceRegistration?: () => Promise<VonServiceRegistrationDto>;
   discoverSshHosts: () => Promise<readonly DesktopDiscoveredSshHost[]>;
   resolveSshHost: (alias: string) => Promise<DesktopSshEnvironmentTarget>;
   requestSnapShotPermissions: (includeAccessibility: boolean) => Promise<void>;

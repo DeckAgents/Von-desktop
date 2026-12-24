@@ -39,7 +39,6 @@ import { threadEnvironment } from "../../state/threads";
 import { useQuietThreadProjection, useQuietThreadShell } from "../../state/entities";
 import { useEnvironment } from "../../state/environments";
 import { useAtomCommand } from "../../state/use-atom-command";
-import { cancelVonInboxItem, promoteVonInboxItem } from "../../von/useVonChatRuntime";
 import { isImageAttachment, type ChatImageAttachment, type ChatMessage } from "../../types";
 import { cn } from "~/lib/utils";
 import { Button, InlineButton } from "../ui/button";
@@ -101,10 +100,6 @@ export function QueuedRunsControl({
   readonly timestampFormat: TimestampFormat;
   readonly onOpenThread: (threadId: ThreadId, environmentId?: EnvironmentId) => void;
   readonly onImageExpand: (preview: ExpandedImagePreview) => void;
-  /** Disables inbox mutations on legacy read-only threads. */
-  readonly readOnly?: boolean;
-  /** Routes inbox promote/cancel to the Von CLI service. */
-  readonly vonRoutingEnabled?: boolean;
 }) {
   const gt = useGT();
   const messages = useMessages();
@@ -183,28 +178,9 @@ export function QueuedRunsControl({
     const freshContext = queued.some(
       ({ run }) => run.id === queuedRunId && run.freshContext === true,
     );
-    if (props.readOnly) return;
     if (!canSendRun(freshContext) || steerInFlightRef.current) return;
     steerInFlightRef.current = true;
     setBusyRunId(queuedRunId);
-    if (props.vonRoutingEnabled) {
-      try {
-        await promoteVonInboxItem(props.threadId, queuedRunId);
-      } catch (error) {
-        toastManager.add({
-          type: "error",
-          title: m(msg("Could not send queued message")),
-          description:
-            error instanceof Error
-              ? (thrownErrorMessage(error, m) ?? error.message)
-              : m(msg("An error occurred.")),
-        });
-      } finally {
-        steerInFlightRef.current = false;
-        setBusyRunId(null);
-      }
-      return;
-    }
     const result = workflow?.canSendNow
       ? await resume({
           environmentId: props.environmentId,
@@ -266,25 +242,7 @@ export function QueuedRunsControl({
   if (items.length === 0) return null;
 
   const remove = async (runId: RunId) => {
-    if (props.readOnly) return;
     setBusyRunId(runId);
-    if (props.vonRoutingEnabled) {
-      try {
-        await cancelVonInboxItem(props.threadId, runId);
-      } catch (error) {
-        toastManager.add({
-          type: "error",
-          title: m(msg("Could not cancel queued message")),
-          description:
-            error instanceof Error
-              ? (thrownErrorMessage(error, m) ?? error.message)
-              : m(msg("An error occurred.")),
-        });
-      } finally {
-        setBusyRunId(null);
-      }
-      return;
-    }
     await cancel({
       environmentId: props.environmentId,
       input: { threadId: props.threadId, runId },

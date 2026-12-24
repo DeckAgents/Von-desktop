@@ -72,6 +72,31 @@ export function resolveReleaseChangelogUrl(version: string): string {
 
 function getCuratedReleases(): Record<string, Omit<ReleaseNotesEntry, "changelogUrl">> {
   return {
+    "1.0.0": {
+      version: "1.0.0",
+      dateLabel: m(msg("December 2026")),
+      summary: m(
+        msg(
+          "Von V1 release. Reverted the post-0.2.40 Von CLI routing and provider changes back to the stable v0.2.40 baseline and promoted it to version 1.0.0.",
+        ),
+      ),
+      items: [
+        {
+          title: m(msg("Restored stable v0.2.40 baseline")),
+          description: m(
+            msg(
+              "Reverted the desktop, server, web, and runtime changes introduced in v0.2.41–v0.2.43 back to the v0.2.40 release state.",
+            ),
+          ),
+        },
+        {
+          title: m(msg("Version bumped to V1 (1.0.0)")),
+          description: m(
+            msg("Promoted package manifests and citation metadata to 1.0.0 as the V1 baseline."),
+          ),
+        },
+      ],
+    },
     "0.2.40": {
       version: "0.2.40",
       dateLabel: m(msg("December 2026")),

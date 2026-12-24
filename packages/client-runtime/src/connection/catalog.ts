@@ -7,7 +7,6 @@ import {
   PrimaryConnectionTarget,
   RelayConnectionTarget,
   SshConnectionTarget,
-  VonConnectionTarget,
   type ConnectionTarget,
 } from "./model.ts";
 
@@ -113,74 +112,6 @@ export class SshConnectionRegistration extends Schema.TaggedClass<SshConnectionR
   },
 ) {}
 
-/**
- * Local managed `von serve --service` registration discovered from the channel's
- * `service.json` file. Kept outside the persisted `ConnectionRegistration` union
- * because the daemon owns its endpoint, credential, and lifecycle.
- */
-export class VonConnectionRegistration extends Schema.TaggedClass<VonConnectionRegistration>()(
-  "VonConnectionRegistration",
-  {
-    environmentId: EnvironmentId,
-    label: Schema.String,
-    endpointUrl: Schema.String,
-    /** Private password from `service.json` used with HTTP Basic auth (username `"von"`). */
-    credential: Schema.optionalKey(Schema.String),
-    version: Schema.optionalKey(Schema.String),
-    channel: Schema.String,
-    pid: Schema.optionalKey(Schema.Number),
-  },
-) {}
-
-export function isVonConnectionRegistration(value: unknown): value is VonConnectionRegistration {
-  return (
-    typeof value === "object" &&
-    value !== null &&
-    "_tag" in value &&
-    value._tag === "VonConnectionRegistration"
-  );
-}
-
-/** Build the HTTP `Authorization` header for a `VonConnectionRegistration`, if authenticated. */
-export function vonConnectionAuthHeader(
-  registration: Pick<VonConnectionRegistration, "credential">,
-): string | undefined {
-  if (!registration.credential) return undefined;
-  const encoded = btoa(`von:${registration.credential}`);
-  // oxlint-disable-next-line deckcode/no-untranslated-copy -- HTTP Basic auth scheme header
-  return `Basic ${encoded}`;
-}
-
-/** Build the runtime `VonConnectionTarget` corresponding to a `VonConnectionRegistration`. */
-export function vonConnectionTargetFromRegistration(
-  registration: VonConnectionRegistration,
-): VonConnectionTarget {
-  return new VonConnectionTarget({
-    environmentId: registration.environmentId,
-    label: registration.label,
-    endpointUrl: registration.endpointUrl,
-    ...(registration.credential !== undefined ? { credential: registration.credential } : {}),
-    ...(registration.version !== undefined ? { version: registration.version } : {}),
-    channel: registration.channel,
-    ...(registration.pid !== undefined ? { pid: registration.pid } : {}),
-  });
-}
-
-/** Build a `VonConnectionRegistration` from a runtime `VonConnectionTarget`. */
-export function vonConnectionRegistrationFromTarget(
-  target: VonConnectionTarget,
-): VonConnectionRegistration {
-  return new VonConnectionRegistration({
-    environmentId: target.environmentId,
-    label: target.label,
-    endpointUrl: target.endpointUrl,
-    ...(target.credential !== undefined ? { credential: target.credential } : {}),
-    ...(target.version !== undefined ? { version: target.version } : {}),
-    channel: target.channel,
-    ...(target.pid !== undefined ? { pid: target.pid } : {}),
-  });
-}
-
 export const ConnectionRegistration = Schema.Union([
   RelayConnectionRegistration,
   BearerConnectionRegistration,
@@ -189,18 +120,19 @@ export const ConnectionRegistration = Schema.Union([
 export type ConnectionRegistration = typeof ConnectionRegistration.Type;
 
 /**
- * Primary uses same-origin cookies, secondary local backends use bearer auth,
- * and a managed local Von CLI daemon registers as `VonConnectionRegistration`.
+ * The primary stays on same-origin cookie auth
+ * (`PrimaryConnectionRegistration`); secondary local backends live on a
+ * separate loopback origin and authenticate with a bearer token minted from
+ * their bootstrap credential (`BearerConnectionRegistration`).
  */
 export const PlatformConnectionRegistration = Schema.Union([
   PrimaryConnectionRegistration,
   BearerConnectionRegistration,
-  VonConnectionRegistration,
 ]);
 export type PlatformConnectionRegistration = typeof PlatformConnectionRegistration.Type;
 
 export function connectionRegistrationCatalogEntry(
-  registration: ConnectionRegistration | PlatformConnectionRegistration,
+  registration: ConnectionRegistration | PrimaryConnectionRegistration,
 ): ConnectionCatalogEntry {
   switch (registration._tag) {
     case "PrimaryConnectionRegistration":
@@ -215,12 +147,6 @@ export function connectionRegistrationCatalogEntry(
       return {
         target: registration.target,
         profile: Option.some(registration.profile),
-        enabled: true,
-      };
-    case "VonConnectionRegistration":
-      return {
-        target: vonConnectionTargetFromRegistration(registration),
-        profile: Option.none(),
         enabled: true,
       };
   }

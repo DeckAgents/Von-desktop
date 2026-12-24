@@ -834,11 +834,7 @@ export const make = Effect.gen(function* () {
     platformRegistrations: ReadonlyArray<PlatformConnectionRegistration>,
   ) {
     const desiredIds = new Set(
-      platformRegistrations.map((registration) =>
-        registration._tag === "VonConnectionRegistration"
-          ? registration.environmentId
-          : registration.target.environmentId,
-      ),
+      platformRegistrations.map((registration) => registration.target.environmentId),
     );
     const currentPlatformIds = yield* Ref.get(platformEnvironmentIds);
     const removed = yield* Effect.forEach(currentPlatformIds, (environmentId) =>

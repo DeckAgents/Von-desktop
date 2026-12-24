@@ -1,5 +1,4 @@
 import { m } from "../i18n/messages";
-import { isLegacyDesktopThread, isVonEnvironmentId } from "@deckcode/client-runtime/von";
 import * as DateTime from "effect/DateTime";
 import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
 import { T, useGT, useMessages } from "gt-react";
@@ -316,12 +315,6 @@ import {
 } from "../state/entities";
 import { useEnvironmentShellHasSnapshot } from "../state/shell";
 import { ChatComposer, type ChatComposerHandle } from "./chat/ChatComposer";
-import {
-  LegacyThreadReadOnlyBar,
-  legacyThreadReadOnlyBannerItem,
-} from "./chat/LegacyThreadReadOnlyBanner";
-import { vonHostCompatibilityBannerItem } from "./chat/VonHostCompatibilityBanner";
-import { useVonChatRuntime } from "../von/useVonChatRuntime";
 import { DraftHeroHeadline } from "./chat/DraftHeroHeadline";
 import { ExpandedImageDialogHost, openExpandedImagePreview } from "./chat/ExpandedImageDialog";
 import {
@@ -516,8 +509,7 @@ export default function ChatView(props: ChatViewProps) {
   const isChatMode = chatSideAvailable && chatSideMode === "chat";
   const workPanelEnabled = conversation.workPanel || isChatMode;
   const panelHostShell = useQuietThreadShell(parentPanel?.hostRef ?? null);
-  const vonRuntime = useVonChatRuntime();
-  const hasOperateScope = useEnvironmentScope(environmentId, AuthOrchestrationOperateScope);
+  const canOperateThread = useEnvironmentScope(environmentId, AuthOrchestrationOperateScope);
   const canOperateTerminal = useEnvironmentScope(environmentId, AuthTerminalOperateScope);
   const draftId = routeKind === "draft" ? props.draftId : null;
   const handleNewThread = useNewThreadHandler();
@@ -910,12 +902,6 @@ export default function ChatView(props: ChatViewProps) {
       )
     : undefined;
   const isServerThread = serverThread !== null;
-  const isLegacyReadOnlyThread = isLegacyDesktopThread({
-    isServerThread,
-    environmentId,
-  });
-  const isVonThread = isVonEnvironmentId(environmentId);
-  const canOperateThread = hasOperateScope && !isLegacyReadOnlyThread;
   const activeThread = isServerThread ? serverThread : localDraftThread;
   const serverLatestRun =
     serverProjection === null ? null : deriveLatestThreadRun(serverProjection);
@@ -1393,18 +1379,12 @@ export default function ChatView(props: ChatViewProps) {
         worktreePath: activeThread?.worktreePath ?? null,
       })
     : null;
-  const hostProviderStatuses = resolveProvidersForCwd(
+  const providerStatuses = resolveProvidersForCwd(
     (providerEnvironmentId === undefined
       ? undefined
       : providersByEnvironment.get(providerEnvironmentId)) ?? EMPTY_PROVIDERS,
     gitCwd,
   );
-  const providerStatuses =
-    vonRuntime.enabled &&
-    (isLocalDraftThread || isVonThread) &&
-    vonRuntime.providerStatuses.length > 0
-      ? vonRuntime.providerStatuses
-      : hostProviderStatuses;
   const composerModelSelectionApplies = draftModelSelectionApplies(
     { modelSelectionExplicit: composerModelSelectionExplicit },
     threadHasStarted(activeThread),
@@ -1547,8 +1527,6 @@ export default function ChatView(props: ChatViewProps) {
     promptRef,
     composerRef,
     setThreadError,
-    readOnly: isLegacyReadOnlyThread,
-    vonRoutingEnabled: isVonThread,
   });
   const [heldApprovalRequestIds, setHeldApprovalRequestIds] = useState<ReadonlySet<string>>(
     () => new Set(),
@@ -2897,16 +2875,6 @@ export default function ChatView(props: ChatViewProps) {
           ),
         ]
       : [];
-    const vonHostBanner = vonRuntime.enabled
-      ? vonHostCompatibilityBannerItem(
-          { hostState: vonRuntime.hostState, onRetry: vonRuntime.retry },
-          messages,
-        )
-      : null;
-    const vonCutoverBannerItems: ComposerBannerStackItem[] = [
-      ...(vonHostBanner === null ? [] : [vonHostBanner]),
-      ...(isLegacyReadOnlyThread ? [legacyThreadReadOnlyBannerItem(messages)] : []),
-    ];
     if (
       !chromePolicy.showBranchControls ||
       !localCheckoutBranchMismatch ||
@@ -2914,7 +2882,6 @@ export default function ChatView(props: ChatViewProps) {
       !activeBranchMismatchKey
     ) {
       return [
-        ...vonCutoverBannerItems,
         ...feedbackBannerItems,
         ...fallbackItems,
         ...limitRecoveryItems,
@@ -2927,7 +2894,6 @@ export default function ChatView(props: ChatViewProps) {
       ];
     }
     return [
-      ...vonCutoverBannerItems,
       ...feedbackBannerItems,
       ...fallbackItems,
       ...limitRecoveryItems,
@@ -3301,7 +3267,6 @@ export default function ChatView(props: ChatViewProps) {
     handleNewThreadInActiveProject,
     persistThreadSettingsForNextTurn,
     linkCheckoutPullRequest,
-    vonEnabled: vonRuntime.enabled,
   });
 
   const onWorktreeSetupWorkLocally = () => {
@@ -3380,8 +3345,6 @@ export default function ChatView(props: ChatViewProps) {
           timestampFormat={timestampFormat}
           onOpenThread={onOpenRelatedThreadStable}
           onImageExpand={onExpandTimelineImageStable}
-          readOnly={isLegacyReadOnlyThread}
-          vonRoutingEnabled={isVonThread}
         />
       </>
     ) : null;
@@ -4084,9 +4047,7 @@ export default function ChatView(props: ChatViewProps) {
                                 }
                               />
                             ) : null}
-                            {isLegacyReadOnlyThread ? (
-                              <LegacyThreadReadOnlyBar />
-                            ) : !composerMounted ? null : (
+                            {!composerMounted ? null : (
                               <ChatComposer
                                 canOperateThread={canOperateThread}
                                 reportedModelSelection={reportedModelSelection}

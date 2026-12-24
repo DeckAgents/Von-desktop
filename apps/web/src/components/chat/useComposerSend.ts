@@ -1,6 +1,4 @@
-import * as Cause from "effect/Cause";
 import * as Equal from "effect/Equal";
-import { AsyncResult } from "effect/reactivity";
 import { msg } from "gt-react";
 import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
 import { m } from "~/i18n/messages";
@@ -25,7 +23,6 @@ import {
 import { isUsageLimitsCommand } from "@deckcode/shared/usageLimits";
 import {
   AuthOrchestrationOperateScope,
-  CommandId,
   DEFAULT_MODEL,
   type EnvironmentId,
   type ModelSelection,
@@ -140,7 +137,6 @@ import { useLinkedEnvironments } from "../../state/peerLinks";
 import { readEnvironmentScope } from "../../state/session";
 import { ensureWorktreeLayoutApproved } from "../../worktreeLayoutApproval";
 import { useOrchestrationCommand } from "../../state/use-orchestration-command";
-import { getVonChatRuntimeSnapshot, launchThreadOnVon } from "../../von/useVonChatRuntime";
 import {
   ATTACHMENT_ONLY_BOOTSTRAP_PROMPT,
   threadContextsOutsideEnvironment,
@@ -309,8 +305,6 @@ interface ComposerSendInput {
   }) => Promise<AtomCommandResult<void, unknown>>;
   /** Links a checked-out pull request to its thread; best effort, failures only logged. */
   readonly linkCheckoutPullRequest: (threadRef: ScopedThreadRef, url: string) => void;
-  /** When true, new thread creation routes through the managed Von CLI service with no fallback. */
-  readonly vonEnabled?: boolean;
 }
 
 /**
@@ -394,7 +388,6 @@ export function useComposerSend(input: ComposerSendInput) {
     handleNewThreadInActiveProject,
     persistThreadSettingsForNextTurn,
     linkCheckoutPullRequest,
-    vonEnabled = false,
   } = input;
   const linkedEnvironments = useLinkedEnvironments(environmentId);
   const { available: chatSideAvailable, mode: chatSideMode } = useChatSideMode();
@@ -1639,13 +1632,9 @@ export function useComposerSend(input: ComposerSendInput) {
                 : {}),
             }
           : undefined;
-      const vonHostState =
-        vonEnabled && isLocalDraftThread ? getVonChatRuntimeSnapshot().hostState : null;
-      const vonEnvIdBeforeLaunch =
-        vonHostState?.status === "ready" ? vonHostState.registration.environmentId : null;
       const backgroundThreadRef =
         submissionIntent === "background" && isLocalDraftThread
-          ? scopeThreadRef(vonEnvIdBeforeLaunch ?? environmentId, threadIdForSend)
+          ? scopeThreadRef(environmentId, threadIdForSend)
           : null;
       // Read the live session, not the render snapshot: the draft is finalized away once the
       // thread exists.
@@ -1655,66 +1644,31 @@ export function useComposerSend(input: ComposerSendInput) {
           )
         : null;
       if (backgroundThreadRef) beginBackgroundDraftSubmissionByRef(backgroundThreadRef);
-      const startPromise: Promise<AtomCommandResult<unknown, unknown>> =
-        vonEnabled && isLocalDraftThread
-          ? launchThreadOnVon(
-              {
-                commandId: CommandId.make(messageIdForSend),
-                threadId: threadIdForSend,
-                projectId: activeProject.id,
-                title,
-                modelSelection: threadCreatePayload.modelSelection,
-                runtimeMode: isChatWorkspaceMode ? "full-access" : runtimeMode,
-                interactionMode: turnInteractionMode,
-                workspaceStrategy: baseBranchForWorktree
-                  ? {
-                      type: "worktree",
-                      baseRef: baseBranchForWorktree,
-                    }
-                  : threadCreatePayload.worktreePath !== null
-                    ? {
-                        type: "existing_worktree",
-                        worktreePath: threadCreatePayload.worktreePath,
-                      }
-                    : {
-                        type: "root",
-                      },
-                initialMessage: {
-                  messageId: messageIdForSend,
-                  text: outgoingMessageText,
-                  attachments: turnAttachmentsResult.value,
-                },
-              },
-              { projectDirectory: activeProject.workspaceRoot },
-            ).then(
-              (value) => AsyncResult.success(value),
-              (error) => AsyncResult.failure(Cause.fail(error)),
-            )
-          : startThreadTurn({
-              environmentId,
-              input: {
-                threadId: threadIdForSend,
-                message: {
-                  messageId: messageIdForSend,
-                  role: "user",
-                  attachments: turnAttachmentsResult.value,
-                  ...withMessageContext({
-                    text: outgoingMessageText,
-                    context: buildOutgoingMessageContext(
-                      boundAttachmentIds(turnAttachmentsResult.value, composerAttachmentsSnapshot),
-                    ),
-                  }),
-                },
-                modelSelection: ctxSelectedModelSelection,
-                titleSeed: title,
-                runtimeMode,
-                interactionMode: turnInteractionMode,
-                dispatchMode: turnDispatchMode,
-                ...(freshArm === undefined ? {} : { freshContext: true }),
-                ...(bootstrap ? { bootstrap } : {}),
-                createdAt: messageCreatedAt,
-              },
-            });
+      const startPromise = startThreadTurn({
+        environmentId,
+        input: {
+          threadId: threadIdForSend,
+          message: {
+            messageId: messageIdForSend,
+            role: "user",
+            attachments: turnAttachmentsResult.value,
+            ...withMessageContext({
+              text: outgoingMessageText,
+              context: buildOutgoingMessageContext(
+                boundAttachmentIds(turnAttachmentsResult.value, composerAttachmentsSnapshot),
+              ),
+            }),
+          },
+          modelSelection: ctxSelectedModelSelection,
+          titleSeed: title,
+          runtimeMode,
+          interactionMode: turnInteractionMode,
+          dispatchMode: turnDispatchMode,
+          ...(freshArm === undefined ? {} : { freshContext: true }),
+          ...(bootstrap ? { bootstrap } : {}),
+          createdAt: messageCreatedAt,
+        },
+      });
       if (backgroundThreadRef) {
         try {
           backgroundDraftOpened = Boolean(
@@ -1743,23 +1697,9 @@ export function useComposerSend(input: ComposerSendInput) {
         failure = startResult;
       } else {
         turnStartSucceeded = true;
-        const vonLaunchValue =
-          vonEnabled && isLocalDraftThread
-            ? (startResult.value as { readonly threadId?: ThreadId } | null)
-            : null;
-        const postLaunchVonHost =
-          vonEnabled && isLocalDraftThread ? getVonChatRuntimeSnapshot().hostState : null;
-        const vonTargetEnvId =
-          postLaunchVonHost?.status === "ready"
-            ? postLaunchVonHost.registration.environmentId
-            : vonEnvIdBeforeLaunch;
-        const vonTargetRef =
-          vonEnabled && isLocalDraftThread && vonTargetEnvId !== null
-            ? scopeThreadRef(vonTargetEnvId, vonLaunchValue?.threadId ?? threadIdForSend)
-            : null;
         if (checkoutPullRequestUrl) {
           linkCheckoutPullRequest(
-            vonTargetRef ?? scopeThreadRef(environmentId, threadIdForSend),
+            scopeThreadRef(environmentId, threadIdForSend),
             checkoutPullRequestUrl,
           );
         }
@@ -1771,18 +1711,7 @@ export function useComposerSend(input: ComposerSendInput) {
         }
         acknowledgeActiveThreadWoke();
         // A draft still on screen finalizes once its thread route takes over.
-        if (vonTargetRef !== null) {
-          if (sentDraftThreadRef) {
-            finalizePromotedDraftThreadByRef(sentDraftThreadRef);
-          }
-          if (submissionIntent !== "background") {
-            void navigate({
-              to: "/$environmentId/$threadId",
-              params: buildThreadRouteParams(vonTargetRef),
-              replace: true,
-            });
-          }
-        } else if (sentDraftThreadRef) {
+        if (sentDraftThreadRef) {
           if (backgroundDraftOpened || currentRouteThreadKeyRef.current !== routeThreadKey) {
             finalizePromotedDraftThreadByRef(sentDraftThreadRef);
           } else {
@@ -1791,7 +1720,6 @@ export function useComposerSend(input: ComposerSendInput) {
         }
         if (backgroundThreadRef) {
           if (backgroundDraftOpened) {
-            const openBackgroundRef = vonTargetRef ?? backgroundThreadRef;
             toastManager.add({
               type: "success",
               title: m(msg("Started in background")),
@@ -1801,7 +1729,7 @@ export function useComposerSend(input: ComposerSendInput) {
                 onClick: () => {
                   void navigate({
                     to: "/$environmentId/$threadId",
-                    params: buildThreadRouteParams(openBackgroundRef),
+                    params: buildThreadRouteParams(backgroundThreadRef),
                   });
                 },
               },
@@ -1813,7 +1741,7 @@ export function useComposerSend(input: ComposerSendInput) {
         ) {
           handleNewThreadInActiveProject();
         }
-        void recordPromptSent(vonTargetEnvId ?? environmentId);
+        void recordPromptSent(environmentId);
       }
     }
 

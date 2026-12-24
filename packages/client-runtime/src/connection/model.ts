@@ -41,29 +41,11 @@ export class SshConnectionTarget extends Schema.TaggedClass<SshConnectionTarget>
   },
 ) {}
 
-/**
- * Runtime-only target for a local managed `von serve --service` daemon.
- * Intentionally excluded from `PersistedConnectionTarget` because the daemon
- * owns its endpoint, credential, and lifecycle.
- */
-export class VonConnectionTarget extends Schema.TaggedClass<VonConnectionTarget>()(
-  "VonConnectionTarget",
-  {
-    ...ConnectionTargetBase,
-    endpointUrl: Schema.String,
-    credential: Schema.optionalKey(Schema.String),
-    version: Schema.optionalKey(Schema.String),
-    channel: Schema.String,
-    pid: Schema.optionalKey(Schema.Number),
-  },
-) {}
-
 export const ConnectionTarget = Schema.Union([
   PrimaryConnectionTarget,
   BearerConnectionTarget,
   RelayConnectionTarget,
   SshConnectionTarget,
-  VonConnectionTarget,
 ]);
 export type ConnectionTarget = typeof ConnectionTarget.Type;
 
@@ -166,11 +148,6 @@ export type PreparedHttpAuthorization =
   | {
       readonly _tag: "Bearer";
       readonly token: string;
-    }
-  | {
-      readonly _tag: "Basic";
-      readonly username: string;
-      readonly password: string;
     }
   | {
       readonly _tag: "Dpop";

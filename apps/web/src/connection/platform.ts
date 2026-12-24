@@ -17,7 +17,6 @@ import {
   type PlatformConnectionRegistration,
   PrimaryConnectionRegistration,
   PrimaryConnectionTarget,
-  type VonConnectionRegistration,
   sshTargetKey,
   Wakeups,
 } from "@deckcode/client-runtime/connection";
@@ -544,52 +543,6 @@ const loadSecondaryConnectionRegistration = Effect.fn(
 const PLATFORM_POLL_INTERVAL = "3 seconds";
 const SECONDARY_BEARER_REFRESH_SKEW_MS = 5_000;
 
-let activeVonRegistration: VonConnectionRegistration | null = null;
-const vonRegistrationListeners = new Set<() => void>();
-
-function sameVonRegistration(
-  a: VonConnectionRegistration | null,
-  b: VonConnectionRegistration | null,
-): boolean {
-  if (a === b) return true;
-  if (a === null || b === null) return false;
-  return (
-    a.environmentId === b.environmentId &&
-    a.label === b.label &&
-    a.endpointUrl === b.endpointUrl &&
-    a.credential === b.credential &&
-    a.version === b.version &&
-    a.channel === b.channel &&
-    a.pid === b.pid
-  );
-}
-
-/**
- * Push seam fed by `useVonChatRuntime` so `PlatformConnectionSource` registers
- * `von:<channel>` as soon as the managed Von CLI service connects.
- */
-export function setVonPlatformRegistration(registration: VonConnectionRegistration | null): void {
-  if (sameVonRegistration(activeVonRegistration, registration)) return;
-  activeVonRegistration = registration;
-  for (const listener of vonRegistrationListeners) {
-    listener();
-  }
-}
-
-const vonRegistrationChanges = Stream.callback<void>((queue) =>
-  Effect.acquireRelease(
-    Effect.sync(() => {
-      const listener = () => Queue.offerUnsafe(queue, undefined);
-      vonRegistrationListeners.add(listener);
-      return listener;
-    }),
-    (listener) =>
-      Effect.sync(() => {
-        vonRegistrationListeners.delete(listener);
-      }),
-  ).pipe(Effect.asVoid),
-);
-
 function secondaryBearerExpiresAtEpochMs(
   issuedAtEpochMs: number,
   expiresInSeconds: number,
@@ -874,19 +827,14 @@ const layerPlatformConnectionSource = Layer.effect(
         yield* Ref.set(rejectedRef, nextRejected);
       }
 
-      if (activeVonRegistration !== null) {
-        registrations.push(activeVonRegistration);
-      }
-
       yield* Ref.set(cacheRef, next);
       return registrations as ReadonlyArray<PlatformConnectionRegistration>;
     }).pipe(Effect.provide(FetchHttpClient.layer));
 
     return PlatformConnectionSource.PlatformConnectionSource.of({
-      registrations: Stream.merge(
-        Stream.tick(PLATFORM_POLL_INTERVAL).pipe(Stream.as(undefined)),
-        vonRegistrationChanges,
-      ).pipe(Stream.mapEffect(() => buildPlatformRegistrations)),
+      registrations: Stream.tick(PLATFORM_POLL_INTERVAL).pipe(
+        Stream.mapEffect(() => buildPlatformRegistrations),
+      ),
     });
   }),
 );

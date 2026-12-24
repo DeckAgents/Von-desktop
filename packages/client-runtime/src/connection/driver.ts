@@ -9,20 +9,12 @@ import * as Layer from "effect/Layer";
 import * as Scope from "effect/Scope";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
 
-import {
-  vonConnectionAuthHeader,
-  vonConnectionRegistrationFromTarget,
-  type ConnectionCatalogEntry,
-  type ConnectionRoute,
-  type VonConnectionRegistration,
-} from "./catalog.ts";
+import type { ConnectionCatalogEntry, ConnectionRoute } from "./catalog.ts";
 import type {
   ConnectionAttemptError,
   ConnectionAttemptStage,
   PreparedConnection,
-  VonConnectionTarget,
 } from "./model.ts";
 import { ConnectionTransientError } from "./model.ts";
 import { isHostCredentialRefusal } from "./errors.ts";
@@ -39,8 +31,6 @@ import {
 import * as RemoteEnvironmentAuthorization from "../authorization/service.ts";
 import * as RpcSession from "../rpc/session.ts";
 import { fetchRemoteEnvironmentDescriptor } from "../environment/descriptor.ts";
-import { acquireSharedVonRpcSession, createVonRpcSessionFromRegistration } from "../von/session.ts";
-import type { VonRpcClientHooks } from "../von/client.ts";
 
 export type ConnectionDriverProgress =
   | {
@@ -189,54 +179,12 @@ export const preflightRoute = (
     ),
   );
 
-/** Build the `PreparedConnection` descriptor for a local managed Von CLI daemon target. */
-export function prepareVonConnection(target: VonConnectionTarget): PreparedConnection {
-  const httpBaseUrl = target.endpointUrl.replace(/\/+$/, "");
-  return {
-    environmentId: target.environmentId,
-    label: target.label,
-    httpBaseUrl,
-    socketUrl: `${httpBaseUrl}/api/event`,
-    httpAuthorization: target.credential
-      ? {
-          _tag: "Basic",
-          username: "von",
-          password: target.credential,
-        }
-      : null,
-    target,
-  };
-}
-
 /** @public */
 export const make = Effect.gen(function* () {
   const resolver = yield* ConnectionResolver.ConnectionResolver;
   const sessions = yield* RpcSession.RpcSessionFactory;
   const remote = yield* RemoteEnvironmentAuthorization.RemoteEnvironmentAuthorization;
   const httpClient = yield* HttpClient.HttpClient;
-
-  const checkVonHost = (target: VonConnectionTarget) => {
-    const authHeader = vonConnectionAuthHeader(target);
-    const url = `${target.endpointUrl.replace(/\/+$/, "")}/api/info`;
-    const baseRequest = HttpClientRequest.get(url);
-    const request = authHeader
-      ? HttpClientRequest.setHeader(baseRequest, "authorization", authHeader)
-      : baseRequest;
-    return httpClient.execute(request).pipe(
-      Effect.map((response): RouteCheck =>
-        response.status >= 200 && response.status < 300 ? "answered" : "silent",
-      ),
-      Effect.timeoutOrElse({
-        duration: ROUTE_CHECK_TIMEOUT_MS,
-        orElse: () => Effect.succeed<RouteCheck>("silent"),
-      }),
-      Effect.orElseSucceed((): RouteCheck => "silent"),
-      Effect.provideService(FetchHttpClient.RequestInit, { cache: "no-store" }),
-      Effect.withSpan("ConnectionDriver.checkVonHost", {
-        attributes: { "connection.target.kind": target._tag },
-      }),
-    );
-  };
 
   // The descriptor is public, so this sends no credential to whatever
   // answers at a saved LAN address on a different network.
@@ -262,9 +210,6 @@ export const make = Effect.gen(function* () {
     );
 
   const checkRoute = (entry: ConnectionCatalogEntry, route: ConnectionRoute) => {
-    if (route.target._tag === "VonConnectionTarget") {
-      return checkVonHost(route.target);
-    }
     const httpBaseUrl = routeHttpBaseUrl(route);
     if (httpBaseUrl === null) return Effect.succeed<RouteCheck>("unchecked");
     return checkDescriptor(httpBaseUrl, entry.target.environmentId, routeKeepsItsHost(route)).pipe(
@@ -274,11 +219,8 @@ export const make = Effect.gen(function* () {
     );
   };
 
-  const checkHost = (prepared: PreparedConnection) => {
-    if (prepared.target._tag === "VonConnectionTarget") {
-      return checkVonHost(prepared.target);
-    }
-    return checkDescriptor(
+  const checkHost = (prepared: PreparedConnection) =>
+    checkDescriptor(
       prepared.httpBaseUrl,
       prepared.environmentId,
       prepared.httpBaseUrl.startsWith("https:"),
@@ -287,7 +229,6 @@ export const make = Effect.gen(function* () {
         attributes: { "connection.target.kind": prepared.target._tag },
       }),
     );
-  };
 
   const connect = Effect.fn("ConnectionDriver.connect")(function* (
     entry: ConnectionCatalogEntry,
@@ -300,14 +241,6 @@ export const make = Effect.gen(function* () {
       "connection.route.count": connectionRoutes(entry).length,
     });
     yield* reportProgress({ stage: "preparing" });
-    if (target._tag === "VonConnectionTarget") {
-      const registration = vonConnectionRegistrationFromTarget(target);
-      const prepared = prepareVonConnection(target);
-      yield* reportProgress({ stage: "opening", prepared });
-      const session = yield* connectVonRegistration(registration, undefined);
-      yield* reportProgress({ stage: "synchronizing", prepared });
-      return { prepared, session, refusedRouteIds: [] } satisfies EnvironmentConnectionLease;
-    }
     return yield* connectOverRoutes(
       entry,
       (route) => checkRoute(entry, route),
@@ -341,61 +274,14 @@ export const make = Effect.gen(function* () {
   });
 
   const preflight = (entry: ConnectionCatalogEntry, route: ConnectionRoute) =>
-    route.target._tag === "VonConnectionTarget"
-      ? checkVonHost(route.target).pipe(
-          Effect.map((check): RoutePreflight => (check === "answered" ? "ready" : "silent")),
-          Effect.withSpan("ConnectionDriver.preflight"),
-        )
-      : preflightRoute(
-          sendsTokenInClear(connectionRoutes(entry), route)
-            ? Effect.succeed("silent" as const)
-            : checkRoute(entry, route),
-          resolver.prepare(routeEntry(entry, route)),
-        ).pipe(Effect.withSpan("ConnectionDriver.preflight"));
+    preflightRoute(
+      sendsTokenInClear(connectionRoutes(entry), route)
+        ? Effect.succeed("silent" as const)
+        : checkRoute(entry, route),
+      resolver.prepare(routeEntry(entry, route)),
+    ).pipe(Effect.withSpan("ConnectionDriver.preflight"));
 
   return ConnectionDriver.of({ connect, preflight, checkHost });
 });
 
 export const layer = Layer.effect(ConnectionDriver, make);
-
-export interface VonConnectionDriverOptions {
-  readonly fetchImpl?: typeof fetch | undefined;
-  readonly hooks?: VonRpcClientHooks | undefined;
-}
-
-/**
- * Connect directly to a local `von serve --service` registration without
- * altering existing primary/relay/bearer/ssh connection driver branches.
- */
-export const connectVonRegistration = Effect.fn("ConnectionDriver.connectVonRegistration")(
-  function* (
-    registration: VonConnectionRegistration,
-    reportProgress?: (progress: ConnectionDriverProgress) => Effect.Effect<void>,
-    options?: VonConnectionDriverOptions,
-  ): Effect.fn.Return<RpcSession.RpcSession, ConnectionAttemptError, Scope.Scope> {
-    if (reportProgress !== undefined) {
-      yield* reportProgress({ stage: "preparing" });
-    }
-    const session = yield* options?.fetchImpl !== undefined || options?.hooks !== undefined
-      ? createVonRpcSessionFromRegistration(registration, {
-          fetchImpl: options.fetchImpl,
-          hooks: options.hooks,
-        })
-      : acquireSharedVonRpcSession(registration);
-    yield* session.ready;
-    return session;
-  },
-);
-
-/**
- * Build a minimal `ConnectionDriver` branch backed by a `VonConnectionRegistration`.
- */
-export function createVonConnectionDriver(
-  registration: VonConnectionRegistration,
-  options?: VonConnectionDriverOptions,
-) {
-  return {
-    connect: (reportProgress?: (progress: ConnectionDriverProgress) => Effect.Effect<void>) =>
-      connectVonRegistration(registration, reportProgress, options),
-  };
-}

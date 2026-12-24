@@ -20,7 +20,6 @@ import {
 } from "./methods/trayAndLogin.ts";
 import { getClientSettings, setClientSettings } from "./methods/clientSettings.ts";
 import { getConnectionCatalog, setConnectionCatalog } from "./methods/connectionCatalog.ts";
-import { ensureVonServiceRegistration, getVonServiceRegistration } from "./methods/vonService.ts";
 import {
   getHostEnvironmentId,
   getLocalEnvironmentEnabled,
@@ -127,8 +126,6 @@ export const installDesktopIpcHandlers = Effect.fn("desktop.ipc.installHandlers"
   yield* ipc.handle(getClientSettings);
   yield* ipc.handle(setClientSettings);
   yield* ipc.handle(getConnectionCatalog);
-  yield* ipc.handle(getVonServiceRegistration);
-  yield* ipc.handle(ensureVonServiceRegistration);
   yield* ipc.handle(getSnapShotState);
   yield* ipc.handle(setupSnapShot);
   yield* ipc.handle(previewSnapShotConfig);
