@@ -55,9 +55,9 @@ Deck Code uses modular provider packages so you can run, compare, and switch bet
 - **Isolated Git Worktree Orchestration** — Spin up parallel agent tasks in dedicated Git worktrees so concurrent edits never collide.
 - **Cross-Platform Clients** — Native Electron desktop app (`apps/desktop`), React web client (`apps/web`), mobile client (`apps/mobile`), and Node.js backend server (`apps/server`).
 - **Source Control Integrations** — Built-in support for GitHub, GitLab, Bitbucket, Azure DevOps, Forgejo, GitCafe, and TanStack Source.
-- **Issue Trackers & Secret Management** — Connect Linear and Jira issue trackers (`packages/issue-tracker-*`) alongside 1Password and modular secret providers (`packages/secret-provider-*`).
+- **Issue Trackers & Secret Management** — Connect Linear and Jira issue trackers (`packages/issue-trackers/*`) alongside 1Password and modular secret providers (`packages/secrets/*`).
 - **Conversation Imports & Artifact Indexing** — Scan and import sessions from Claude, Claude Cowork, ChatGPT, Antigravity, OpenCode, Kilo Code, and Grok Build, with automatic indexing for documents, spreadsheets, slides, and PDFs.
-- **Remote Environments** — Connect to remote machines and headless dev servers over SSH (`packages/ssh`) and Tailscale (`packages/tailscale`).
+- **Remote Environments** — Connect to remote machines and headless dev servers over SSH (`packages/infra/ssh`) and Tailscale (`packages/infra/tailscale`).
 - **Native System Resource Monitor** — Lightweight Rust-based CPU, memory, and process monitor (`native/resource-monitor`).
 
 ## Repository Structure
@@ -71,21 +71,21 @@ deck-code/
 │   ├── server/           # Backend server & orchestration runtime (deck)
 │   └── web/              # React web frontend application (@deckcode/web)
 ├── packages/
-│   ├── client-runtime/   # Shared client runtime & operations
-│   ├── contracts/        # Shared RPC, IPC, and domain contracts
-│   ├── effect-acp/       # Effect-based ACP runtime
-│   ├── effect-codex-app-server/ # Effect-based Codex app server
-│   ├── provider-*/       # AI provider integrations (ACP, Cursor, OpenCode, Grok, Kiro, Muse, Pi, etc.)
-│   ├── secret-provider-*/# Secret management integrations (1Password, etc.)
-│   ├── source-control-*/ # Git hosting integrations (GitHub, GitLab, Bitbucket, Azure DevOps, Forgejo)
-│   ├── issue-tracker-*/  # Issue tracker integrations (Jira, Linear)
-│   ├── shared/           # Shared utilities & markdown pipeline
-│   ├── ssh/              # SSH launcher & remote helpers
-│   └── tailscale/        # Tailscale networking helpers
+│   ├── core/             # client-runtime, contracts, shared
+│   ├── providers/        # AI provider integrations (acp, core, cursor, opencode, grok, kiro, muse, pi, ...)
+│   ├── source-control/   # Git hosting integrations (github, gitlab, bitbucket, azure-devops, forgejo, ...)
+│   ├── secrets/          # Secret management integrations (core, definitions, onepassword)
+│   ├── issue-trackers/   # Issue tracker integrations (jira, linear)
+│   ├── protocols/        # Effect protocol runtimes (effect-acp, effect-codex-app-server)
+│   └── infra/            # Remote networking helpers (ssh, tailscale)
 ├── native/
 │   └── resource-monitor/ # Rust native resource monitor
-├── docs/                 # Architecture & design documentation
+├── docs/
+│   ├── architecture/     # Design, overview, and folder structure
+│   ├── specs/            # Feature specs and roadmaps
+│   └── history/          # Build reports, decisions, and state logs
 ├── scripts/              # Dev, build, and release automation scripts
+├── supabase/             # Supabase configuration, migrations, edge functions
 └── assets/               # App icons and brand assets
 ```
 
