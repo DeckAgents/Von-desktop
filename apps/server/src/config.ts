@@ -9,8 +9,8 @@ import type * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 
 import type { OtlpEndpointSource } from "@deckcode/contracts";
-import { sweepStalePendingAttachments } from "./attachmentStore.ts";
-import { markNoCopyOnWrite } from "./noCopyOnWrite.ts";
+import { sweepStalePendingAttachments } from "./storage/attachmentStore.ts";
+import { markNoCopyOnWrite } from "./storage/noCopyOnWrite.ts";
 import {
   DEFAULT_SIGNAL_EXPORT,
   nodeProcessRuntimeAttributes,

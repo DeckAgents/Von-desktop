@@ -229,7 +229,7 @@ import {
 } from "./ThreadForkService.ts";
 import { planThreadDeletion } from "./ThreadDeletion.ts";
 import type * as ProviderAdapter from "@deckcode/provider-core/server/ProviderAdapter";
-import * as ServerSettings from "../serverSettings.ts";
+import * as ServerSettings from "../runtime/serverSettings.ts";
 
 const isMessageQuestionAnswer = Schema.is(
   Schema.Union([TrimmedNonEmptyString, Schema.NonEmptyArray(TrimmedNonEmptyString)]),

@@ -36,7 +36,7 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import { writeFileStringAtomically } from "@deckcode/shared/atomicWrite";
 import * as ServerConfig from "../config.ts";
-import * as ProcessRunner from "../processRunner.ts";
+import * as ProcessRunner from "../runtime/processRunner.ts";
 import { releaseAgentDeviceSession } from "./AgentDeviceTarget.ts";
 import * as DeviceHost from "./DeviceHost.ts";
 import { makeDeviceHubOperations } from "./DeviceHubOperations.ts";

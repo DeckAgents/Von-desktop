@@ -20,7 +20,7 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import * as CodexInstallation from "./CodexInstallation.ts";
-import * as ServerSettings from "../serverSettings.ts";
+import * as ServerSettings from "../runtime/serverSettings.ts";
 import * as AntigravityInstallation from "./AntigravityInstallation.ts";
 import * as OpenCodeInstallation from "./OpenCodeInstallation.ts";
 import { deriveProviderInstanceConfigMap } from "./ProviderInstanceRegistryHydration.ts";

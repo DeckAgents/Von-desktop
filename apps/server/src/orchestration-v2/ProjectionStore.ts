@@ -103,7 +103,7 @@ import type * as Statement from "effect/sql/Statement";
 
 import { MCP_APP_OUTPUT_KEY } from "@deckcode/shared/mcpApp";
 import { normalizeProjectPathForComparison } from "@deckcode/shared/path";
-import { threadHtmlRenderAttachmentIds } from "../attachmentStore.ts";
+import { threadHtmlRenderAttachmentIds } from "../storage/attachmentStore.ts";
 import { DELEGATED_TASK_MESSAGE_CONDITION } from "./delegatedTaskMessage.ts";
 import {
   DEFERRED_COMMAND_MESSAGE_CONDITION,

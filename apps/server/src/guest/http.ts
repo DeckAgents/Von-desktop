@@ -29,7 +29,7 @@ import * as HttpIncomingMessage from "effect/http/HttpIncomingMessage";
 
 import { htmlRenderFileName } from "@deckcode/shared/htmlRender";
 
-import { eventStreamResponse } from "../eventStreamResponse.ts";
+import { eventStreamResponse } from "../http/eventStreamResponse.ts";
 import { assetFileResponse, downloadContentDisposition } from "../http.ts";
 import type { GuestUpload } from "./guestAttachments.ts";
 import { GuestShareAccessError, GuestShareService } from "./GuestShareService.ts";

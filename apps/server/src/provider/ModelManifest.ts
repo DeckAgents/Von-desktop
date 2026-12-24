@@ -16,7 +16,7 @@ import { HttpClient, HttpClientResponse } from "effect/http";
 
 import { writeFileStringAtomically } from "@deckcode/shared/atomicWrite";
 import { ServerConfig } from "../config.ts";
-import * as ServerSettings from "../serverSettings.ts";
+import * as ServerSettings from "../runtime/serverSettings.ts";
 import { hasValidClaudeManifestAdapters } from "./ClaudeModelManifest.ts";
 import bundledManifestJson from "./model-manifest.json" with { type: "json" };
 import {

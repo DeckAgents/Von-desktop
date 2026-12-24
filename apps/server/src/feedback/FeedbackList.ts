@@ -4,7 +4,7 @@ import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 
-import * as Settings from "../serverSettings.ts";
+import * as Settings from "../runtime/serverSettings.ts";
 import {
   FeedbackOffError,
   type FeedbackReport,

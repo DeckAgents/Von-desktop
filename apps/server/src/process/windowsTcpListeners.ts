@@ -2,7 +2,7 @@ import { LSOF_LOCAL_HOST_TOKENS } from "@deckcode/shared/preview";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 
-import type * as ProcessRunner from "../processRunner.ts";
+import type * as ProcessRunner from "../runtime/processRunner.ts";
 
 const NETSTAT_TIMEOUT = Duration.seconds(5);
 /** `netstat -ano` lists every connection, not just listeners; ~80 bytes per row, sized for ~200k rows. */

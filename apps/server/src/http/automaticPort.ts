@@ -5,8 +5,8 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
 
-import { queryWindowsTcpListeners } from "./process/windowsTcpListeners.ts";
-import * as ProcessRunner from "./processRunner.ts";
+import { queryWindowsTcpListeners } from "../process/windowsTcpListeners.ts";
+import * as ProcessRunner from "../runtime/processRunner.ts";
 
 const KERNEL_RELEASE_PATH = "/proc/sys/kernel/osrelease";
 const WINDOWS_NETSTAT_PATH = String.raw`C:\Windows\System32\netstat.exe`;

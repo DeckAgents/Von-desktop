@@ -37,9 +37,9 @@ import * as Semaphore from "effect/Semaphore";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 
-import * as ServerConfig from "./config.ts";
-import * as ServerSettings from "./serverSettings.ts";
-import { watchDirectoryPath } from "./watchDirectoryReplacements.ts";
+import * as ServerConfig from "../config.ts";
+import * as ServerSettings from "../runtime/serverSettings.ts";
+import { watchDirectoryPath } from "../storage/watchDirectoryReplacements.ts";
 
 const decodeEnvironmentThemeFileJsonExit = Schema.decodeUnknownExit(
   Schema.fromJsonString(EnvironmentThemeFile),
@@ -139,7 +139,7 @@ export class EnvironmentThemeService extends Context.Service<
     /** Subscribes before reading to retain changes during connection. */
     readonly streamChanges: Stream.Stream<ReadonlyArray<EnvironmentTheme>>;
   }
->()("deck/environmentTheme/EnvironmentThemeService") {}
+>()("deck/environment/environmentTheme/EnvironmentThemeService") {}
 
 /** True when anything, a dangling symlink included, is at the path. */
 const pathIsTaken = (filePath: string): boolean => {

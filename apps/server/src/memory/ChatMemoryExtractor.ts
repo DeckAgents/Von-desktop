@@ -13,7 +13,7 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";
 
-import { forkParked } from "../serverActivation.ts";
+import { forkParked } from "../runtime/serverActivation.ts";
 import * as OrchestrationEventStore from "../persistence/OrchestrationEventStore.ts";
 import { isSlashCommandMessage } from "../orchestration-v2/ContextHandoffDelivery.ts";
 import * as Orchestrator from "../orchestration-v2/Orchestrator.ts";

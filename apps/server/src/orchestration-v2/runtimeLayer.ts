@@ -66,7 +66,7 @@ import * as ThreadIssueService from "./ThreadIssueService.ts";
 import * as ThreadLaunchService from "./ThreadLaunchService.ts";
 import * as ThreadForkService from "./ThreadForkService.ts";
 import * as TurnItemPositionStore from "./TurnItemPositionStore.ts";
-import * as ServerSettings from "../serverSettings.ts";
+import * as ServerSettings from "../runtime/serverSettings.ts";
 import * as SnapshotImporter from "../imports/SnapshotImporter.ts";
 import * as ImportService from "../imports/ImportService.ts";
 import * as ScheduledTaskService from "../scheduledTasks/ScheduledTaskService.ts";

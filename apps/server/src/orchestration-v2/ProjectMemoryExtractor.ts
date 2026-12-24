@@ -8,7 +8,7 @@ import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 
-import { forkParked } from "../serverActivation.ts";
+import { forkParked } from "../runtime/serverActivation.ts";
 import { isSlashCommandMessage } from "./ContextHandoffDelivery.ts";
 import * as Orchestrator from "./Orchestrator.ts";
 import * as ProjectMemoryStore from "./ProjectMemoryStore.ts";

@@ -2,7 +2,7 @@ import type { ProviderUserInputAnswers, UserInputAttachments } from "@deckcode/c
 import * as Schema from "effect/Schema";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
-import { resolveAttachmentPath } from "../attachmentStore.ts";
+import { resolveAttachmentPath } from "../storage/attachmentStore.ts";
 import * as DocumentText from "./DocumentText.ts";
 class UserInputAttachmentError extends Schema.TaggedError<UserInputAttachmentError>()(
   "UserInputAttachmentError",

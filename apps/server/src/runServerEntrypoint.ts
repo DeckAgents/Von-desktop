@@ -6,14 +6,14 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
 import packageJson from "../package.json" with { type: "json" };
-import * as AutomaticPort from "./automaticPort.ts";
+import * as AutomaticPort from "./http/automaticPort.ts";
 import { awaitServiceLauncherStop } from "./cloud/serviceLauncherClient.ts";
 import * as ServerConfig from "./config.ts";
-import { stopOnLauncherLoss } from "./launcherWatch.ts";
-import { extendConnectionAttemptTimeout, keepOutboundFetchOnHttp1 } from "./outboundHttp.ts";
+import { stopOnLauncherLoss } from "./runtime/launcherWatch.ts";
+import { extendConnectionAttemptTimeout, keepOutboundFetchOnHttp1 } from "./http/outboundHttp.ts";
 import * as DatabaseMaintenance from "./persistence/DatabaseMaintenance.ts";
-import * as ProcessRunner from "./processRunner.ts";
-import { parseServerStartupArgs, resolveServerConfig } from "./serverStartupConfig.ts";
+import * as ProcessRunner from "./runtime/processRunner.ts";
+import { parseServerStartupArgs, resolveServerConfig } from "./runtime/serverStartupConfig.ts";
 
 const layerServerRuntime = Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer);
 

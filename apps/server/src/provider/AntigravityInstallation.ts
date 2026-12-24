@@ -39,7 +39,7 @@ import * as EffectAcpErrors from "effect-acp/errors";
 import { lock } from "proper-lockfile";
 
 import * as ServerConfig from "../config.ts";
-import * as ServerSettings from "../serverSettings.ts";
+import * as ServerSettings from "../runtime/serverSettings.ts";
 import {
   ANTIGRAVITY_CLI_MANIFEST_BASE,
   antigravityCliTarget,

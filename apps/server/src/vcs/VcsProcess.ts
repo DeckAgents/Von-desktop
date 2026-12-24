@@ -23,7 +23,7 @@ import * as HostProcess from "@deckcode/shared/HostProcess";
 import type { SourceControlProcessInput } from "@deckcode/source-control-core/server/SourceControlHost";
 
 import { gitCommandDuration, gitCommandsTotal, withMetrics } from "../observability/Metrics.ts";
-import * as ProcessRunner from "../processRunner.ts";
+import * as ProcessRunner from "../runtime/processRunner.ts";
 
 export interface VcsProcessInput {
   readonly operation: string;

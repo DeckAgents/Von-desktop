@@ -19,7 +19,7 @@ import * as NodePath from "node:path";
 import * as Orchestrator from "../orchestration-v2/Orchestrator.ts";
 import * as ProjectionStore from "../orchestration-v2/ProjectionStore.ts";
 import * as ProjectService from "../project/ProjectService.ts";
-import { forkParked } from "../serverActivation.ts";
+import { forkParked } from "../runtime/serverActivation.ts";
 import { ChatDocumentStore } from "./ChatDocumentStore.ts";
 
 const EXTENSION_TO_FORMAT: Readonly<Record<string, DocumentFormat>> = {

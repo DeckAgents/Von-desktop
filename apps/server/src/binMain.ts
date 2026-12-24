@@ -4,7 +4,7 @@
 export async function runServerOrWorker() {
   const command = process.argv[2];
   // Install the socket guard before importing code that can open outbound connections.
-  const { ignoreMacosTypeOfServiceEinval } = await import("./outboundHttp.ts");
+  const { ignoreMacosTypeOfServiceEinval } = await import("./http/outboundHttp.ts");
   ignoreMacosTypeOfServiceEinval();
   if (command === "__document-text") {
     const { extractDocumentText } = await import("./provider/documentTextWorker.ts");

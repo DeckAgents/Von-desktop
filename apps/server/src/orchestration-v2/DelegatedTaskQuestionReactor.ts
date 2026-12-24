@@ -16,7 +16,7 @@ import * as Stream from "effect/Stream";
 import { reportLabel } from "@deckcode/provider-core/server/notification";
 import * as KeyedLock from "@deckcode/shared/KeyedLock";
 
-import { forkParked } from "../serverActivation.ts";
+import { forkParked } from "../runtime/serverActivation.ts";
 import * as Orchestrator from "./Orchestrator.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
 

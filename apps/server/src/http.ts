@@ -68,8 +68,8 @@ import {
   browserApiCorsAllowedMethods,
   DESKTOP_RENDERER_ORIGINS,
   MCP_HTTP_PATH,
-} from "./httpCors.ts";
-import { requestUrl } from "./requestUrl.ts";
+} from "./http/httpCors.ts";
+import { requestUrl } from "./http/requestUrl.ts";
 
 const OTLP_TRACES_PROXY_PATH = "/api/observability/v1/traces";
 const LOOPBACK_HOSTNAMES = new Set(["127.0.0.1", "::1", "localhost"]);

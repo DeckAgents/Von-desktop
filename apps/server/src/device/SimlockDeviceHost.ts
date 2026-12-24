@@ -32,7 +32,7 @@ import type { NodeRuntimeUnavailableError } from "@deckcode/shared/nodeRuntime";
 
 import * as SecretResolver from "@deckcode/secret-provider-core/server/SecretResolver";
 import * as ServerConfig from "../config.ts";
-import * as ProcessRunner from "../processRunner.ts";
+import * as ProcessRunner from "../runtime/processRunner.ts";
 import { requireSettingsSecret } from "../secrets/settingsSecretValue.ts";
 import { writeAgentDeviceConfig } from "./AgentDeviceTarget.ts";
 import * as DeviceHost from "./DeviceHost.ts";

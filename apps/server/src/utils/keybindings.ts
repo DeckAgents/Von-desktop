@@ -31,7 +31,7 @@ import * as Context from "effect/Context";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 import * as Semaphore from "effect/Semaphore";
-import * as ServerConfig from "./config.ts";
+import * as ServerConfig from "../config.ts";
 import { writeFileStringAtomically } from "@deckcode/shared/atomicWrite";
 import { fromJsonStringPretty, fromLenientJson } from "@deckcode/shared/schemaJson";
 import {
@@ -249,7 +249,7 @@ export class Keybindings extends Context.Service<
       input: ServerRemoveKeybindingInput,
     ) => Effect.Effect<KeybindingsConfigState, KeybindingsConfigError>;
   }
->()("deck/keybindings") {}
+>()("deck/utils/keybindings") {}
 
 const make = Effect.gen(function* () {
   const { keybindingsConfigPath } = yield* ServerConfig.ServerConfig;

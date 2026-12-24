@@ -15,7 +15,7 @@ import {
 } from "@deckcode/contracts";
 import { resolveSpawnCommand } from "@deckcode/shared/shell";
 
-import { resolveAttachmentPath } from "../attachmentStore.ts";
+import { resolveAttachmentPath } from "../storage/attachmentStore.ts";
 import * as ServerConfig from "../config.ts";
 import { expandHomePath } from "@deckcode/provider-core/server/pathExpansion";
 import {
@@ -34,7 +34,7 @@ import {
   getModelSelectionStringOptionValue,
   readCustomModelEntries,
 } from "@deckcode/shared/model";
-import { getCodexServiceTierOptionValue } from "../codexModelOptions.ts";
+import { getCodexServiceTierOptionValue } from "../provider/codexModelOptions.ts";
 import * as HostProcess from "@deckcode/shared/HostProcess";
 
 const CODEX_TIMEOUT_MS = 180_000;

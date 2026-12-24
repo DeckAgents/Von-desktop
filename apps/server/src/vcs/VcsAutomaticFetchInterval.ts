@@ -5,7 +5,7 @@ import * as Layer from "effect/Layer";
 import { DEFAULT_AUTOMATIC_GIT_FETCH_INTERVAL } from "@deckcode/contracts";
 import { resolveServerBackgroundActivitySettings } from "@deckcode/shared/backgroundActivitySettings";
 
-import * as ServerSettings from "../serverSettings.ts";
+import * as ServerSettings from "../runtime/serverSettings.ts";
 
 export class VcsAutomaticFetchInterval extends Context.Reference<Effect.Effect<Duration.Duration>>(
   "deck/vcs/VcsAutomaticFetchInterval",

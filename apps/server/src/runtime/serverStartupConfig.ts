@@ -17,13 +17,13 @@ import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import * as SchemaIssue from "effect/SchemaIssue";
 
-import { readBootstrapEnvelope } from "./bootstrap.ts";
-import { resolveServiceLauncherMode } from "./cloud/serviceLauncherClient.ts";
-import * as ServerConfig from "./config.ts";
+import { readBootstrapEnvelope } from "../bootstrap.ts";
+import { resolveServiceLauncherMode } from "../cloud/serviceLauncherClient.ts";
+import * as ServerConfig from "../config.ts";
 import { expandHomePath, resolveBaseDir } from "./os-jank.ts";
 import { isProcessAlive, readPersistedServerRuntimeState } from "./serverRuntimeState.ts";
 import { isServerOwnershipHeld } from "./serverOwnership.ts";
-import type { AutomaticPortSelectionError } from "./automaticPort.ts";
+import type { AutomaticPortSelectionError } from "../http/automaticPort.ts";
 
 export class ServerAlreadyRunningError extends Schema.TaggedError<ServerAlreadyRunningError>()(
   "ServerAlreadyRunningError",

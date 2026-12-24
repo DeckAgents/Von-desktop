@@ -25,12 +25,12 @@ import {
   PENDING_ATTACHMENT_THREAD_SEGMENT,
   resolveAttachmentPathById,
   sweepStalePendingAttachments,
-} from "../attachmentStore.ts";
-import { resolveAttachmentRelativePath } from "../attachmentPaths.ts";
+} from "../storage/attachmentStore.ts";
+import { resolveAttachmentRelativePath } from "../storage/attachmentPaths.ts";
 import { base64UrlDecodeUtf8, base64UrlEncode } from "../auth/utils.ts";
 import * as AssetSigner from "./AssetSigner.ts";
 import * as ServerConfig from "../config.ts";
-import { inferImageExtension } from "../imageMime.ts";
+import { inferImageExtension } from "../storage/imageMime.ts";
 import * as DocumentText from "../provider/DocumentText.ts";
 
 export const ATTACHMENT_UPLOAD_ROUTE_PREFIX = "/api/attachments/upload";

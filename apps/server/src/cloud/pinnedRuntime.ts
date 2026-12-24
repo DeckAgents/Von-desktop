@@ -24,7 +24,7 @@ import {
 
 import * as HostProcess from "@deckcode/shared/HostProcess";
 
-import * as ProcessRunner from "../processRunner.ts";
+import * as ProcessRunner from "../runtime/processRunner.ts";
 import { windowsPowerShellPath } from "@deckcode/shared/windowsSystem";
 import { isExactServiceVersion, parseServiceState, SERVICE_STATE_FILE } from "./serviceProtocol.ts";
 

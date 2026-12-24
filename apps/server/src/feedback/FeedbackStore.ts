@@ -23,7 +23,7 @@ import * as SqlClient from "effect/sql/SqlClient";
 
 import * as Threads from "../orchestration-v2/ThreadManagementService.ts";
 import * as Providers from "../provider/ProviderRegistry.ts";
-import * as Settings from "../serverSettings.ts";
+import * as Settings from "../runtime/serverSettings.ts";
 import * as Analytics from "../telemetry/AnalyticsService.ts";
 import { type ProviderDimensions, providerDimensions } from "../telemetry/ProviderDimensions.ts";
 import {

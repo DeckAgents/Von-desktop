@@ -30,7 +30,7 @@ import { HttpClient, HttpClientResponse } from "effect/http";
 import { writeFileStringAtomically } from "@deckcode/shared/atomicWrite";
 import { formatMalformedUsageWarning } from "@deckcode/shared/usageFormat";
 import * as ServerConfig from "../config.ts";
-import * as ServerSettings from "../serverSettings.ts";
+import * as ServerSettings from "../runtime/serverSettings.ts";
 import { BUILT_IN_USAGE_DRIVERS, type BuiltInUsageReadersEnv } from "../provider/builtInDrivers.ts";
 import type { ProviderDriver } from "@deckcode/provider-core/server/driver";
 import { mergeProviderInstanceEnvironment } from "@deckcode/provider-core/server/instanceEnvironment";

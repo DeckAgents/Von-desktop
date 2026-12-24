@@ -83,7 +83,7 @@ import type {
   Page,
 } from "playwright-core";
 
-import { PENDING_ATTACHMENT_THREAD_SEGMENT } from "../attachmentStore.ts";
+import { PENDING_ATTACHMENT_THREAD_SEGMENT } from "../storage/attachmentStore.ts";
 import * as ServerConfig from "../config.ts";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as PreviewAutomationBroker from "../mcp/PreviewAutomationBroker.ts";

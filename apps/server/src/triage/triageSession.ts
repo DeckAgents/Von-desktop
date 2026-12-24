@@ -12,7 +12,7 @@ import * as Path from "effect/Path";
 import * as BootService from "../cloud/bootService.ts";
 import * as ManagedEndpointRuntime from "../cloud/ManagedEndpointRuntime.ts";
 import type * as ServerConfig from "../config.ts";
-import { isProcessAlive, readPersistedServerRuntimeState } from "../serverRuntimeState.ts";
+import { isProcessAlive, readPersistedServerRuntimeState } from "../runtime/serverRuntimeState.ts";
 import {
   buildTriageContext,
   buildTriageSeedPrompt,

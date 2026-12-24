@@ -47,7 +47,7 @@ import * as Stream from "effect/Stream";
 import * as SqlClient from "effect/sql/SqlClient";
 import { writeFileStringAtomically } from "@deckcode/shared/atomicWrite";
 import { resolveSymlinkTarget } from "@deckcode/shared/symlink";
-import * as ServerConfig from "./config.ts";
+import * as ServerConfig from "../config.ts";
 import { type DeepPartial, deepMerge } from "@deckcode/shared/Struct";
 import { fromJsonStringPretty, fromLenientJson } from "@deckcode/shared/schemaJson";
 import {
@@ -56,14 +56,14 @@ import {
   fallbackTextGenerationModelSelection,
   isModelSelectionProviderEnabled,
 } from "@deckcode/shared/serverSettings";
-import * as ServerSecretStore from "./auth/ServerSecretStore.ts";
-import * as ManagedPolicy from "./policy/ManagedPolicy.ts";
-import { secretProviderDefinitions } from "./secrets/secretProviderDefinitions.ts";
-import { watchDirectoryReplacements } from "./watchDirectoryReplacements.ts";
+import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
+import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
+import { secretProviderDefinitions } from "../secrets/secretProviderDefinitions.ts";
+import { watchDirectoryReplacements } from "../storage/watchDirectoryReplacements.ts";
 import {
   readSecretFieldValues,
   sourceControlHostSecretName,
-} from "./sourceControl/sourceControlHostSecrets.ts";
+} from "../sourceControl/sourceControlHostSecrets.ts";
 
 import {
   mapSettingsSecrets,
@@ -72,7 +72,7 @@ import {
   withoutRedirectedSecrets,
   SECRET_REDACTED,
   type SettingsSecret,
-} from "./settingsSecrets.ts";
+} from "../storage/settingsSecrets.ts";
 
 export {
   resolveReviewGuideModelSelection,
@@ -504,7 +504,7 @@ export class ServerSettingsService extends Context.Service<
     /** Subscribe before reading a snapshot to retain changes before lazy stream startup. */
     readonly subscribeChanges: Effect.Effect<Stream.Stream<ServerSettings>, never, Scope.Scope>;
   }
->()("deck/serverSettings/ServerSettingsService") {
+>()("deck/runtime/serverSettings/ServerSettingsService") {
   static readonly layerTest = (
     overrides: DeepPartial<ServerSettings> = {},
     managedPolicy?: ManagedPolicySummary,

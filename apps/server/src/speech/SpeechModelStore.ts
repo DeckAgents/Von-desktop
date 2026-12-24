@@ -18,7 +18,7 @@ import * as Stream from "effect/Stream";
 import * as HostProcess from "@deckcode/shared/HostProcess";
 
 import * as ServerConfig from "../config.ts";
-import { expandHomePath } from "../os-jank.ts";
+import { expandHomePath } from "../runtime/os-jank.ts";
 import type { SpeechModel } from "./model.ts";
 
 type ModelFile = Pick<SpeechModel, "id" | "filename" | "revision" | "size" | "sha256">;

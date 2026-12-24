@@ -44,7 +44,7 @@ import {
   threadPullRequestsOf,
   visibleThreadPullRequests,
 } from "../../../sourceControl/threadPullRequests.ts";
-import * as ServerSettings from "../../../serverSettings.ts";
+import * as ServerSettings from "../../../runtime/serverSettings.ts";
 import * as TaskFolders from "../../../workspace/TaskFolders.ts";
 import * as McpClientInput from "../../McpClientInput.ts";
 import * as McpInvocationContext from "../../McpInvocationContext.ts";

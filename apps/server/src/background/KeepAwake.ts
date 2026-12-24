@@ -15,8 +15,8 @@ import * as HostProcess from "@deckcode/shared/HostProcess";
 
 import * as OrchestrationEventStore from "../persistence/OrchestrationEventStore.ts";
 import { windowsPowerShellPath } from "@deckcode/shared/windowsSystem";
-import { forkParked } from "../serverActivation.ts";
-import * as Settings from "../serverSettings.ts";
+import { forkParked } from "../runtime/serverActivation.ts";
+import * as Settings from "../runtime/serverSettings.ts";
 
 // Bridges gaps between back-to-back runs, so a long-idle machine does not sleep mid-queue.
 const RELEASE_GRACE = Duration.seconds(60);

@@ -19,7 +19,7 @@ import { ChildProcessSpawner } from "effect/process";
 import { describe, expect, it } from "vite-plus/test";
 
 import * as ServerConfig from "../config.ts";
-import * as ServerSettings from "../serverSettings.ts";
+import * as ServerSettings from "../runtime/serverSettings.ts";
 import * as ModelManifest from "./ModelManifest.ts";
 import * as OpenCodeInstallation from "./OpenCodeInstallation.ts";
 

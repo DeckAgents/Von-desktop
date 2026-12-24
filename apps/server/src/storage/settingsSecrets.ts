@@ -29,7 +29,7 @@ import {
   SOURCE_CONTROL_HOST_SECRET_FIELDS,
   sourceControlHostSecretName,
   writeSecretFieldValues,
-} from "./sourceControl/sourceControlHostSecrets.ts";
+} from "../sourceControl/sourceControlHostSecrets.ts";
 
 export const SECRET_REDACTED = "\u2022\u2022\u2022\u2022\u2022\u2022";
 

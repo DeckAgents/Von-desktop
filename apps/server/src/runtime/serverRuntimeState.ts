@@ -6,8 +6,8 @@ import * as Schema from "effect/Schema";
 
 import { writeFileStringAtomically } from "@deckcode/shared/atomicWrite";
 import { formatHostForUrl, isWildcardHost } from "@deckcode/shared/hostClassification";
-import packageJson from "../package.json" with { type: "json" };
-import type * as ServerConfig from "./config.ts";
+import packageJson from "../../package.json" with { type: "json" };
+import type * as ServerConfig from "../config.ts";
 
 export const PersistedServerRuntimeState = Schema.Struct({
   version: Schema.Literal(1),

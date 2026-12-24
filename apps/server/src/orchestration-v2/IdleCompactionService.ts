@@ -15,8 +15,8 @@ import * as FiberMap from "effect/FiberMap";
 import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";
 
-import { forkParked } from "../serverActivation.ts";
-import * as ServerSettings from "../serverSettings.ts";
+import { forkParked } from "../runtime/serverActivation.ts";
+import * as ServerSettings from "../runtime/serverSettings.ts";
 import * as EventSink from "./EventSink.ts";
 import { idleCompactionWindow } from "./IdleCompaction.ts";
 import {

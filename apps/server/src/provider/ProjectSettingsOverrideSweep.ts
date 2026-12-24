@@ -4,7 +4,7 @@ import { type ProjectSettingsOverrides } from "@deckcode/contracts";
 import * as Effect from "effect/Effect";
 
 import * as ProjectStore from "../orchestration-v2/ProjectStore.ts";
-import * as Settings from "../serverSettings.ts";
+import * as Settings from "../runtime/serverSettings.ts";
 
 export function deletedProjectOverridePatch(entry: ProjectSettingsOverrides | undefined) {
   // Keep cleanup policy for deleted threads; omitting providerInstances would preserve obsolete references in the merge.

@@ -28,8 +28,8 @@ import {
   parseAttachmentFileExtension,
   PENDING_ATTACHMENT_THREAD_SEGMENT,
   toSafeThreadAttachmentSegment,
-} from "../../../attachmentStore.ts";
-import { resolveAttachmentRelativePath } from "../../../attachmentPaths.ts";
+} from "../../../storage/attachmentStore.ts";
+import { resolveAttachmentRelativePath } from "../../../storage/attachmentPaths.ts";
 import * as ServerConfig from "../../../config.ts";
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
 import * as McpToolAccess from "../../McpToolAccess.ts";

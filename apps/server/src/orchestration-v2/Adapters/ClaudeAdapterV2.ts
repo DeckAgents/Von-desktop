@@ -169,7 +169,7 @@ import * as Stream from "effect/Stream";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { resolveAttachmentPath } from "../../attachmentStore.ts";
+import { resolveAttachmentPath } from "../../storage/attachmentStore.ts";
 import { snapshotMcpApp } from "../../mcpApps/McpAppSnapshot.ts";
 import {
   claudeProgramReader,
@@ -192,12 +192,12 @@ import {
 import {
   compileClaudeModelSelection,
   type CompiledClaudeModelSelection,
-} from "../../claudeModelOptions.ts";
+} from "../../provider/claudeModelOptions.ts";
 import * as ServerConfig from "../../config.ts";
 import { NativeTelemetryClient } from "../../resourceTelemetry/NativeTelemetryClient.ts";
 import * as PortScanner from "../../preview/PortScanner.ts";
-import * as ProcessRunner from "../../processRunner.ts";
-import * as ServerSettings from "../../serverSettings.ts";
+import * as ProcessRunner from "../../runtime/processRunner.ts";
+import * as ServerSettings from "../../runtime/serverSettings.ts";
 import { expandHomePath } from "@deckcode/provider-core/server/pathExpansion";
 import { spawnAndCollect } from "@deckcode/provider-core/server/snapshotProbe";
 import { signalProcessGroup } from "@deckcode/provider-core/server/processGroup";

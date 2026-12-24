@@ -10,7 +10,7 @@ import {
 import * as DateTime from "effect/DateTime";
 import { exhaustedUsageWindow } from "@deckcode/shared/usageLimits";
 import { fallbackTextGenerationModelSelection } from "@deckcode/shared/serverSettings";
-import * as ServerSettings from "../serverSettings.ts";
+import * as ServerSettings from "../runtime/serverSettings.ts";
 import type { ProviderTextGeneration } from "@deckcode/provider-core/server/textGeneration";
 import { TextGenerationError } from "@deckcode/contracts";
 

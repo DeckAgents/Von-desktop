@@ -6,7 +6,7 @@ import * as Ref from "effect/Ref";
 import * as Scope from "effect/Scope";
 import * as Semaphore from "effect/Semaphore";
 
-import { forkParked, withoutParentSpan } from "../serverActivation.ts";
+import { forkParked, withoutParentSpan } from "../runtime/serverActivation.ts";
 
 export class Scheduler extends Context.Service<
   Scheduler,
