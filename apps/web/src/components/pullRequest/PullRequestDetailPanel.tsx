@@ -83,7 +83,7 @@ import { PullRequestChangeBreakdownStat } from "./PullRequestChangeBreakdownStat
 import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
 import { PullRequestThreadLinks } from "./PullRequestThreadLinks";
 import { vcsEnvironment } from "~/state/vcs";
-import { RelativeTime } from "~/components/RelativeTime";
+import { RelativeTime } from "~/components/common/RelativeTime";
 import { useUiStateStore } from "~/stores/uiStateStore";
 
 import { Alert, AlertAction, AlertDescription } from "../ui/alert";
@@ -116,8 +116,8 @@ import { PullRequestBaseBranch } from "./PullRequestBaseBranch";
 import { PullRequestDetailCrumbs } from "./PullRequestDetailCrumbs";
 import { PullRequestTitleEditor } from "./PullRequestTitleEditor";
 import { PullRequestActivityUnavailableState } from "./PullRequestActivityUnavailableState";
-import { SourceControlAppAccessNotice } from "../SourceControlAppAccessNotice";
-import { DiffPanelLoadingState } from "../DiffPanelShell";
+import { SourceControlAppAccessNotice } from "../system/SourceControlAppAccessNotice";
+import { DiffPanelLoadingState } from "../diffs/DiffPanelShell";
 import { PullRequestsUnavailableState } from "./PullRequestsUnavailableState";
 import type { PullRequestAgentSelectionInput } from "./PullRequestCodeTab";
 import { openOnHostLabel } from "./pullRequestLinkContextMenu";

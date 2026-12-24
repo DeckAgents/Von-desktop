@@ -18,7 +18,7 @@ import { useAtomCommand } from "../../state/use-atom-command";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { toastManager } from "../ui/toast";
-import { WORKTREE_LAYOUT_COMMAND_LABELS } from "../WorktreeLayoutApprovalDialogHost";
+import { WORKTREE_LAYOUT_COMMAND_LABELS } from "../branch/WorktreeLayoutApprovalDialogHost";
 import { SettingsRow, SettingsSection } from "./settingsLayout";
 
 const COMMAND_TITLES: Record<WorktreeLayoutCommandKind, string> = {

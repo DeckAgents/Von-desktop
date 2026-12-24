@@ -22,7 +22,7 @@ import {
   type MouseEvent as ReactMouseEvent,
 } from "react";
 import { useChatSideMode } from "~/chat-side/mode/useChatSideMode";
-import { isTrailingDoubleClick } from "../Sidebar.logic";
+import { isTrailingDoubleClick } from "../sidebar/Sidebar.logic";
 import { Badge } from "../ui/badge";
 import { MiddleTruncate } from "../ui/middle-truncate";
 import { toastManager } from "../ui/toast";
@@ -32,13 +32,13 @@ import { canShareWithGuestAtom } from "./guestShareAvailability";
 import { useAtomValue } from "@effect/atom-react";
 import { useOrchestrationCommand } from "../../state/use-orchestration-command";
 import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
-import { ProjectFavicon } from "../ProjectFavicon";
+import { ProjectFavicon } from "../project/ProjectFavicon";
 import {
   WorkspaceBreadcrumb,
   WorkspaceBreadcrumbItem,
   WorkspaceBreadcrumbSeparator,
   WorkspaceBreadcrumbText,
-} from "../WorkspaceBreadcrumb";
+} from "../layout/WorkspaceBreadcrumb";
 import { observeResize } from "~/lib/observeResize";
 import { cn } from "~/lib/utils";
 import { textDirection } from "~/utils/textDirection";

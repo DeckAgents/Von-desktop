@@ -27,7 +27,7 @@ import { useEnvironmentQuery } from "~/state/query";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { openCommandPalette } from "~/stores/commandPaletteBus";
 import { Button } from "../ui/button";
-import { ThreadLinkPicker } from "../ThreadLinkPicker";
+import { ThreadLinkPicker } from "../threads/ThreadLinkPicker";
 import { Dialog, DialogPopup, DialogTitle } from "../ui/dialog";
 import { MenuItem } from "../ui/menu";
 import { toastManager } from "../ui/toast";

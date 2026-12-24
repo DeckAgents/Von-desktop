@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { DeckWordmark } from "../DeckWordmark";
+import { DeckWordmark } from "../common/DeckWordmark";
 
 export function StandalonePage({ children }: { readonly children: ReactNode }) {
   return (

@@ -18,7 +18,7 @@ import {
 } from "../../models/providerInstances";
 import { type UnifiedSettings } from "@deckcode/contracts/settings";
 import { getComposerPromptInjectionState, getComposerProviderState } from "./composerProviderState";
-import { resolveComposerProviderSelection } from "../ChatView.logic";
+import { resolveComposerProviderSelection } from "./ChatView.logic";
 
 const NO_PROVIDER_MODELS: ServerProvider["models"] = [];
 

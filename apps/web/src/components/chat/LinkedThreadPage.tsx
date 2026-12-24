@@ -9,8 +9,8 @@ import { useEnvironment } from "../../state/environments";
 import { useLinkedEnvironments } from "../../state/peerLinks";
 import { buildThreadRouteParams } from "../../utils/threadRoutes";
 import { SidebarInset } from "../ui/sidebar";
-import { WorkspaceBreadcrumb, WorkspaceBreadcrumbItem } from "../WorkspaceBreadcrumb";
-import { WorkspacePageHeader } from "../WorkspacePageHeader";
+import { WorkspaceBreadcrumb, WorkspaceBreadcrumbItem } from "../layout/WorkspaceBreadcrumb";
+import { WorkspacePageHeader } from "../layout/WorkspacePageHeader";
 import { LinkedThread } from "./LinkedThreadPane";
 
 /**

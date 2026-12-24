@@ -3,7 +3,7 @@ import type { EnvironmentId, IssueDetail, IssueRef } from "@deckcode/contracts";
 import { T, Var } from "gt-react";
 import { useRef, useState, type ComponentPropsWithoutRef, type ReactElement } from "react";
 
-import { RelativeTime } from "~/components/RelativeTime";
+import { RelativeTime } from "~/components/common/RelativeTime";
 import { issueEnvironment } from "~/state/issues";
 import { useEnvironmentQuery } from "~/state/query";
 

@@ -2,7 +2,7 @@ import { canCreateProjectInEnvironment } from "@deckcode/client-runtime/operatio
 import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
 import { AuthSourceControlWriteScope, resolveEnvironmentMachineKind } from "@deckcode/contracts";
 
-import type { EnvironmentOption } from "../components/BranchToolbar.logic";
+import type { EnvironmentOption } from "../components/branch/BranchToolbar.logic";
 import { useEnvironments } from "../state/environments";
 import { useEnvironmentsWithScope } from "../state/session";
 

@@ -13,7 +13,7 @@ import {
   shouldShowBranchMismatchBanner,
   chatActionErrorMessage,
   makeThreadErrorSetter,
-} from "../ChatView.logic";
+} from "./ChatView.logic";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { useDeadlinePassed, useNowAfter } from "../../hooks/useDeadline";
 import type { usePendingThreadRequests } from "./usePendingThreadRequests";
@@ -39,7 +39,7 @@ import {
 import { useAcknowledgeThreadWoke, useThreadActions } from "../../hooks/useThreadActions";
 import { settleAndAdvance } from "../../utils/settleAndAdvance";
 import type { ChatShortcutCommands } from "./useChatShortcuts";
-import { resolveThreadLastVisitedAt } from "../Sidebar.logic";
+import { resolveThreadLastVisitedAt } from "../sidebar/Sidebar.logic";
 import { scopedThreadKey, scopeThreadRef } from "@deckcode/client-runtime/environment";
 import { type SetStateAction, useRef, useState } from "react";
 import { useNavigate, useRouter } from "@tanstack/react-router";
@@ -52,7 +52,7 @@ import { useUiStateStore } from "../../stores/uiStateStore";
 import { type ChatMessage, DEFAULT_INTERACTION_MODE } from "../../types";
 import { AlarmClockIcon, CheckCircle2Icon } from "lucide-react";
 import { stackedThreadToast, toastManager } from "../ui/toast";
-import { titleRegenerationToast } from "../threadTitleRegenerationToast";
+import { titleRegenerationToast } from "../system/threadTitleRegenerationToast";
 import { newMessageId } from "~/lib/utils";
 import { buildThreadRouteParams } from "../../utils/threadRoutes";
 import { composerDraftHasUserContent, useComposerDraftStore } from "../../stores/composerDraftStore";

@@ -34,7 +34,7 @@ import {
 import { useProjects } from "../../state/entities";
 import { serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
-import type { NewProjectScriptInput } from "../projectScriptEditor";
+import type { NewProjectScriptInput } from "../project/projectScriptEditor";
 import { m } from "../../i18n/messages";
 import { toastManager } from "../ui/toast";
 

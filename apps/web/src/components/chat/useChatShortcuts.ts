@@ -10,7 +10,7 @@ import {
 import { isInSideChatPane } from "../../lib/sideChatPane";
 import { getTerminalFocusOwner, type TerminalFocusOwner } from "../../lib/terminalFocus";
 import type { ComposerHandleRef } from "../../composer/composerHandleContext";
-import type { BranchToolbarHandle } from "../BranchToolbar";
+import type { BranchToolbarHandle } from "../branch/BranchToolbar";
 import { shouldTypeToFocusComposer } from "./composerFocusRedirect";
 import { composerShortcutCommands } from "./composerShortcuts";
 

@@ -46,7 +46,7 @@ import {
   readFileAsDataUrl,
   prepareRevertedMessageAttachments,
   waitForRevertedMessage,
-} from "../ChatView.logic";
+} from "./ChatView.logic";
 import { readPreparedConnection } from "../../state/session";
 import { recallComposerMessage } from "./composerPromptHistory";
 

@@ -55,7 +55,7 @@ import { toastManager } from "../ui/toast";
 import {
   type ComposerDraftContextRecords,
   uploadedContextRecordFromDraft,
-} from "../composerContextPresentation";
+} from "../composer/composerContextPresentation";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { useAtomQueryRunner } from "~/state/use-atom-query-runner";
 import { useStableCallback } from "../../hooks/useStableCallback";

@@ -43,7 +43,7 @@ import { appAtomRegistry } from "../../rpc/atomRegistry";
 import { retargetDraftWorkspace } from "../../lib/retargetDraftWorkspace";
 import { trackPendingWorkspaceDefault } from "../../lib/draftWorkspaceDefaults";
 import { vcsEnvironment } from "../../state/vcs";
-import { resolveDefaultWorktreeBaseBranch } from "../BranchToolbar.logic";
+import { resolveDefaultWorktreeBaseBranch } from "../branch/BranchToolbar.logic";
 import { seedDraftModelSelection } from "../../lib/seedDraftModelSelection";
 import { draftFanoutSelectionsAtom } from "./chatViewSend";
 

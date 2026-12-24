@@ -6,7 +6,7 @@ import {
   isCommandPaletteMounted,
   useCommandPaletteStore,
 } from "../stores/commandPaletteStore";
-import { overlayModeForCommand } from "../components/CommandPalette.logic";
+import { overlayModeForCommand } from "../components/command-palette/CommandPalette.logic";
 import { toastManager, stackedThreadToast } from "../components/ui/toast";
 import { getThemeSnapshot, setAppearanceMode } from "../hooks/useTheme";
 import { m } from "../i18n/messages";

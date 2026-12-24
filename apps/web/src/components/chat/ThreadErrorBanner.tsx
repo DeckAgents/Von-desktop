@@ -12,7 +12,7 @@ import { Alert, AlertAction, AlertDescription } from "../ui/alert";
 import { Button } from "../ui/button";
 import { toastManager } from "../ui/toast";
 import { CircleAlertIcon, XIcon } from "lucide-react";
-import { OpenAI } from "../Icons";
+import { OpenAI } from "../common/Icons";
 import { ChatGptUsageButton } from "../settings/ChatGptUsageButton";
 import { ExpandableText } from "../settings/ExpandableText";
 import { isProviderLimitOrAuthFailure, type FallbackModelOption } from "./threadRecovery.logic";

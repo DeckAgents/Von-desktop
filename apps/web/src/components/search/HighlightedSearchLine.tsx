@@ -5,7 +5,7 @@ import { memo, Suspense, use, type CSSProperties } from "react";
 import { resolveDiffThemeName } from "~/lib/diffRendering";
 import { getSyntaxHighlighterPromise } from "~/lib/syntaxHighlighting";
 
-import { RenderErrorBoundary } from "../RenderErrorBoundary";
+import { RenderErrorBoundary } from "../system/RenderErrorBoundary";
 
 interface Range {
   readonly start: number;

@@ -25,7 +25,7 @@ import {
 } from "../../lib/assistantCitationNavigation";
 import { cn } from "~/lib/utils";
 import { useQuietThreadShell } from "~/state/entities";
-import { ContextChip, ContextChipAction, ContextChipLabel } from "../ContextChip";
+import { ContextChip, ContextChipAction, ContextChipLabel } from "../composer/ContextChip";
 import { Popover, PopoverPopup, PopoverTrigger } from "../ui/popover";
 import {
   AssistantCitationCommentEditor,

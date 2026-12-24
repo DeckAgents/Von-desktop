@@ -13,13 +13,13 @@ import { isScratchProject } from "@deckcode/client-runtime/state/projects";
 
 import type { ComposerThreadTarget, DraftId } from "../../stores/composerDraftStore";
 import { useT3ProjectFileState } from "../../hooks/useT3ProjectFileScripts";
-import { type EnvMode, type EnvironmentOption } from "../BranchToolbar.logic";
-import { BranchToolbar } from "../BranchToolbar";
-import GitActionsControl from "../GitActionsControl";
+import { type EnvMode, type EnvironmentOption } from "../branch/BranchToolbar.logic";
+import { BranchToolbar } from "../branch/BranchToolbar";
+import GitActionsControl from "../branch/GitActionsControl";
 import ProjectScriptsControl, {
   type NewProjectScriptInput,
   type ProjectScriptActionResult,
-} from "../ProjectScriptsControl";
+} from "../project/ProjectScriptsControl";
 import { T, useGT } from "gt-react";
 import { useState, type ComponentProps } from "react";
 import { ThreadDetailsCard } from "./ThreadDetailsCard";

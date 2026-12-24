@@ -20,7 +20,7 @@ import {
   ScriptIcon,
   type NewProjectScriptInput,
   type ProjectScriptEditorRequest,
-} from "../projectScriptEditor";
+} from "../project/projectScriptEditor";
 import { Button } from "../ui/button";
 import {
   Menu,

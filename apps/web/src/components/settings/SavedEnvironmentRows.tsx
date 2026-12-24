@@ -69,7 +69,7 @@ import {
   OutdatedServerUpdateAction,
   ServerUpdateAction,
   ServerUpdateProgress,
-} from "../ServerUpdateAction";
+} from "../system/ServerUpdateAction";
 import { CloudEnvironmentConnectRows } from "../cloud/CloudEnvironmentConnectList";
 import { useDeckConnectAuthPrompt } from "../clerk/useDeckConnectAuthPrompt";
 

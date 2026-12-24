@@ -40,7 +40,7 @@ import { useAtomCommand } from "~/state/use-atom-command";
 import { vcsEnvironment } from "~/state/vcs";
 import { useThreadRepositoryPins, useThreadRepositoryPinsStore } from "~/stores/threadRepositoryPinsStore";
 
-import { GitActionsControl } from "../GitActionsControl";
+import { GitActionsControl } from "../branch/GitActionsControl";
 import { Menu, MenuItem, MenuItemLabel, MenuPopup, MenuTrigger } from "../ui/menu";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import { ThreadDetailsControl } from "./ThreadDetailsControl";

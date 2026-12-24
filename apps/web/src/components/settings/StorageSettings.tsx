@@ -18,7 +18,7 @@ import { useAtomCommand } from "../../state/use-atom-command";
 import { formatRelativeTimeLabel } from "../../utils/timestampFormat";
 import { useNowMinute } from "../../hooks/useNowMinute";
 import { useDebouncedValue } from "../../state/queries";
-import { AnimatedHeight } from "../AnimatedHeight";
+import { AnimatedHeight } from "../common/AnimatedHeight";
 import { Button } from "../ui/button";
 import { toastManager } from "../ui/toast";
 import { msg, T, useGT, useMessages, Var } from "gt-react";

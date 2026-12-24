@@ -6,7 +6,7 @@ import type {
   SourceControlDefinition,
 } from "@deckcode/client-runtime/source-control-clients";
 import { PullRequestGlyph } from "~/components/pullRequest/pullRequestIcons";
-import { SourceControlIconArtwork } from "../components/SourceControlIconArtwork";
+import { SourceControlIconArtwork } from "../components/threads/SourceControlIconArtwork";
 
 export type { ChangeRequestTerminology } from "@deckcode/client-runtime/source-control-clients";
 

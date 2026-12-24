@@ -10,9 +10,9 @@ import type { MessageResolver } from "~/i18n/messages";
 import { primaryServerKeybindingsAtom } from "~/state/server";
 import { useTheme } from "~/hooks/useTheme";
 import { getLocalFileManagerName, isWindowsPlatform } from "~/lib/utils";
-import { CommandPaletteContent } from "../CommandPaletteContent";
-import type { CommandPaletteActionItem } from "../CommandPalette.logic";
-import { CommandPaletteResults } from "../CommandPaletteResults";
+import { CommandPaletteContent } from "../command-palette/CommandPaletteContent";
+import type { CommandPaletteActionItem } from "../command-palette/CommandPalette.logic";
+import { CommandPaletteResults } from "../command-palette/CommandPaletteResults";
 import { PierreEntryIcon } from "../chat/PierreEntryIcon";
 import {
   getProjectFilePickerMatches,

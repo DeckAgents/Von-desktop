@@ -112,8 +112,8 @@ import { useEnvironmentQuery } from "~/state/query";
 import { useAtomCommand } from "~/state/use-atom-command";
 
 import { ChatMarkdownAssetImage } from "../chat/ChatMarkdownMedia";
-import { DiffPanelLoadingState } from "../DiffPanelShell";
-import { useDiffWorkerPool, useDiffWorkerPoolReady } from "../DiffWorkerPoolProvider";
+import { DiffPanelLoadingState } from "../diffs/DiffPanelShell";
+import { useDiffWorkerPool, useDiffWorkerPoolReady } from "../diffs/DiffWorkerPoolProvider";
 import { DiffCommentAnnotation } from "../diffs/DiffCommentAnnotation";
 import { DiffFileTree } from "../diffs/DiffFileTree";
 import { FileExplorerPane } from "../files/FileExplorerPane";

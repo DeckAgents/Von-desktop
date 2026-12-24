@@ -29,7 +29,7 @@ import {
   isImageAttachment,
   isVideoAttachment,
 } from "../../types";
-import ChatMarkdown from "../ChatMarkdown";
+import ChatMarkdown from "../composer/ChatMarkdown";
 import {
   CalendarClockIcon,
   ChevronDownIcon,
@@ -75,7 +75,7 @@ import {
   encodeComposerContextFragment,
 } from "@deckcode/shared/composerContextClipboard";
 import { chatMarkdownClipboardPayload } from "../../utils/markdown-clipboard";
-import type { ChatMarkdownContextReference } from "../ChatMarkdown";
+import type { ChatMarkdownContextReference } from "../composer/ChatMarkdown";
 import { cn } from "~/lib/utils";
 import { markdownProseDirection } from "~/utils/textDirection";
 import { useMediaQuery } from "~/hooks/useMediaQuery";

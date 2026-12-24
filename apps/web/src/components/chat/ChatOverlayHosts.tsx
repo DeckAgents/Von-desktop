@@ -14,7 +14,7 @@ import { Atom } from "effect/reactivity";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { useRightPanelStore } from "~/stores/rightPanelStore";
 import { DeviceSetup } from "../device/DeviceSetup";
-import { PullRequestThreadDialog } from "../PullRequestThreadDialog";
+import { PullRequestThreadDialog } from "../threads/PullRequestThreadDialog";
 import {
   AlertDialog,
   AlertDialogClose,

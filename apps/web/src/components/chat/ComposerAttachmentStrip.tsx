@@ -39,7 +39,7 @@ import {
   shouldAnimateSnapShotArrival,
 } from "../../lib/snapShotAnimation";
 import { cn } from "~/lib/utils";
-import { getRestingComposerImagePreviewCounts } from "../composerFooterLayout";
+import { getRestingComposerImagePreviewCounts } from "../composer/composerFooterLayout";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import { AttachmentFilePreview } from "../files/AttachmentFilePreview";
 import { AttachmentImage } from "../media/AttachmentImage";

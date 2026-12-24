@@ -41,7 +41,7 @@ import { pullRequestEnvironment } from "~/state/pullRequests";
 import { useLocalStorage } from "~/hooks/useLocalStorage";
 import { cn } from "~/lib/utils";
 import { useOpenLink } from "~/browser/useOpenLink";
-import { RelativeTime } from "~/components/RelativeTime";
+import { RelativeTime } from "~/components/common/RelativeTime";
 import { useClientSettings } from "~/hooks/useSettings";
 import { formatFullTimestamp } from "~/utils/timestampFormat";
 

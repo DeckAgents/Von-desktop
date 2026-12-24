@@ -28,7 +28,7 @@ import { cn } from "../../lib/utils";
 import { supabaseAuthAtoms } from "../../state/supabaseAuth";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { SideRingsBackground } from "../auth/SupabaseAuthGate";
-import { ClaudeAI, OpenAI } from "../Icons";
+import { ClaudeAI, OpenAI } from "../common/Icons";
 import { FontFamilyPicker } from "../settings/FontFamilyPicker";
 import { ThemeLibrary } from "../settings/ThemeSettings";
 import { Button } from "../ui/button";

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import { SidebarInset } from "../ui/sidebar";
-import { WorkspacePageHeader } from "../WorkspacePageHeader";
+import { WorkspacePageHeader } from "../layout/WorkspacePageHeader";
 
 /**
  * The Customize page frame: the workspace header, a scrolling body and the shared content

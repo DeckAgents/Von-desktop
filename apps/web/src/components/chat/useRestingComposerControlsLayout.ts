@@ -1,6 +1,6 @@
 import { measureRestingComposerControls } from "./restingComposerControlsMeasurement";
 import { observeResize } from "~/lib/observeResize";
-import { resolveRestingComposerControlsLayout } from "../composerFooterLayout";
+import { resolveRestingComposerControlsLayout } from "../composer/composerFooterLayout";
 import { useLayoutEffect, useRef, useState } from "react";
 
 export function useRestingComposerControlsLayout(

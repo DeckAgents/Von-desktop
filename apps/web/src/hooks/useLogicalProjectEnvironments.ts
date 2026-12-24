@@ -7,7 +7,7 @@ import {
   resolveEnvironmentMachineKind,
 } from "@deckcode/contracts";
 
-import type { EnvironmentOption } from "../components/BranchToolbar.logic";
+import type { EnvironmentOption } from "../components/branch/BranchToolbar.logic";
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,

@@ -2,7 +2,7 @@ import { useGT } from "gt-react";
 import { CodeIcon, WorkflowIcon } from "lucide-react";
 import { Suspense, use, useState, type ReactNode } from "react";
 
-import { RenderErrorBoundary } from "../RenderErrorBoundary";
+import { RenderErrorBoundary } from "../system/RenderErrorBoundary";
 import { Button } from "../ui/button";
 import { MarkdownCodeBlock } from "./MarkdownCodeBlock";
 import { findRevealRef, MarkdownFindContext } from "./markdownFindContext";

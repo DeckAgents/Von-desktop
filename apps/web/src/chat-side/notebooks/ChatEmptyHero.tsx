@@ -5,7 +5,7 @@ import { isElectron } from "../../env";
 import { Button } from "../../components/ui/button";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "../../components/ui/empty";
 import { SidebarInset } from "../../components/ui/sidebar";
-import { WorkspacePageHeader } from "../../components/WorkspacePageHeader";
+import { WorkspacePageHeader } from "../../components/layout/WorkspacePageHeader";
 
 export interface ChatEmptyHeroProps {
   readonly onStartChat?: (() => void) | undefined;

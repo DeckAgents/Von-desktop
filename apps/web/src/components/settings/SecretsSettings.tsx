@@ -6,7 +6,7 @@ import { T, useGT, useMessages, Var } from "gt-react";
 import { useEnvironmentSettings, useUpdateEnvironmentSettings } from "../../hooks/useSettings";
 import type { EnvironmentPresentation } from "../../state/environments";
 import { useEnvironmentSessionState } from "../../state/session";
-import { OnePasswordIcon, type Icon } from "../Icons";
+import { OnePasswordIcon, type Icon } from "../common/Icons";
 import {
   AlertDialog,
   AlertDialogClose,

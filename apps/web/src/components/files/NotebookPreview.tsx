@@ -2,7 +2,7 @@
 import { formatAttachmentSize } from "@deckcode/client-runtime/state/attachments";
 import { T, useGT, useMessages } from "gt-react";
 import { useEffect, useRef, useState } from "react";
-import ChatMarkdown from "~/components/ChatMarkdown";
+import ChatMarkdown from "~/components/composer/ChatMarkdown";
 import type { MarkdownExtensions } from "~/markdown/wordsHast";
 import { Button } from "~/components/ui/button";
 import ReadOnlySourcePreview from "./ReadOnlySourcePreview";

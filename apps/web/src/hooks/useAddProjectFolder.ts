@@ -48,7 +48,7 @@ import {
   resolveProjectPickerTarget,
   resolveWslProjectSelection,
 } from "../utils/wslPaths";
-import { getEnvironmentBrowsePlatform } from "../components/CommandPalette.logic";
+import { getEnvironmentBrowsePlatform } from "../components/command-palette/CommandPalette.logic";
 import { stackedThreadToast, toastManager } from "../components/ui/toast";
 import { useHandleNewThread } from "./useHandleNewThread";
 import { useClientSettings } from "./useSettings";

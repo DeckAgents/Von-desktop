@@ -3,7 +3,7 @@ import { getProviderOptionCurrentValue } from "@deckcode/shared/model";
 import { msg, T } from "gt-react";
 import { ZapIcon } from "lucide-react";
 import { m, type MessageResolver } from "~/i18n/messages";
-import { UltrafastIcon } from "../Icons";
+import { UltrafastIcon } from "../common/Icons";
 import { cn } from "~/lib/utils";
 import { ComposerControlIcon, type ComposerControlSize } from "./ComposerControl";
 

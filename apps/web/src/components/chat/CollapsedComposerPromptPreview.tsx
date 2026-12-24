@@ -20,9 +20,9 @@ import { composerFileNeedsReattach } from "~/stores/composerDraftStore";
 import type {
   ComposerDraftContextRecord,
   ComposerDraftContextRecords,
-} from "../composerContextPresentation";
-import { ContextChip, ContextChipLabel } from "../ContextChip";
-import { ContextChipShell } from "../contextChipParts";
+} from "../composer/composerContextPresentation";
+import { ContextChip, ContextChipLabel } from "../composer/ContextChip";
+import { ContextChipShell } from "../composer/contextChipParts";
 import { PierreEntryIcon } from "./PierreEntryIcon";
 import { SkillChipIcon } from "./SkillInlineText";
 

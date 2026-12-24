@@ -13,7 +13,7 @@ import {
   type ReactNode,
 } from "react";
 
-import { RelativeTime } from "~/components/RelativeTime";
+import { RelativeTime } from "~/components/common/RelativeTime";
 import { pullRequestEnvironment, useSharedPullRequestSummary } from "~/state/pullRequests";
 import { useAtomQueryRunner } from "~/state/use-atom-query-runner";
 import { useEnvironmentQuery } from "~/state/query";

@@ -8,7 +8,7 @@ import {
 } from "@deckcode/contracts";
 
 import { cn } from "../../lib/utils";
-import { ACPRegistryIcon } from "../Icons";
+import { ACPRegistryIcon } from "../common/Icons";
 
 const ACP_REGISTRY_ICON_CACHE = "deck-acp-registry-icons-v1";
 const MAX_ICON_BYTES = 512 * 1_024;

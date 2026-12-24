@@ -6,15 +6,15 @@ import { T, useGT } from "gt-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { isElectron } from "../env";
-import { NoProjectsHero } from "../components/NoProjectsHero";
+import { NoProjectsHero } from "../components/layout/NoProjectsHero";
 import { filterChatSideProjects } from "../chat-side/mode/chatSideMode";
 import { useChatSideMode } from "../chat-side/mode/useChatSideMode";
-import { sortScopedProjectsForSidebar } from "../components/Sidebar.logic";
+import { sortScopedProjectsForSidebar } from "../components/sidebar/Sidebar.logic";
 import { Button } from "../components/ui/button";
-import { HostedEmptyState } from "../components/HostedEmptyState";
+import { HostedEmptyState } from "../components/layout/HostedEmptyState";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "../components/ui/empty";
 import { SidebarInset } from "../components/ui/sidebar";
-import { WorkspacePageHeader } from "../components/WorkspacePageHeader";
+import { WorkspacePageHeader } from "../components/layout/WorkspacePageHeader";
 import { useNewThreadHandler } from "../hooks/useHandleNewThread";
 import { useScratchProject } from "../hooks/useScratchProject";
 import {

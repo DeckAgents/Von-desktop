@@ -17,7 +17,7 @@ import { useAssetUrlRefresh, useAssetUrlState } from "~/assets/assetUrls";
 import { cn } from "~/lib/utils";
 import { PULL_REQUESTS_PANEL_REF } from "~/stores/rightPanelStore";
 
-import ChatMarkdown from "../ChatMarkdown";
+import ChatMarkdown from "../composer/ChatMarkdown";
 import { markdownImageCopy } from "../chat/ChatMarkdownMedia";
 import { MediaVideoPlayer } from "../media/MediaVideoPlayer";
 import { splitPullRequestBody, type PullRequestBodySegment } from "./pullRequestMarkdown.logic";

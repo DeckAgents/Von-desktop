@@ -1,7 +1,7 @@
 import { isScratchProject } from "@deckcode/client-runtime/state/projects";
 import { useMessages } from "gt-react";
 
-import { orderItemsByPreferredIds, sortSidebarV2ProjectGroups } from "../components/Sidebar.logic";
+import { orderItemsByPreferredIds, sortSidebarV2ProjectGroups } from "../components/sidebar/Sidebar.logic";
 import {
   getProjectOrderKey,
   selectProjectGroupingSettings,

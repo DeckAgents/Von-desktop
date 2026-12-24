@@ -11,7 +11,7 @@ import { cn } from "~/lib/utils";
 import { contextMenuSourceOf } from "../../utils/contextMenuSource";
 import type { SidebarProjectSnapshot } from "../../utils/sidebarProjectGrouping";
 import { useUiStateStore } from "../../stores/uiStateStore";
-import { resolveSidebarFolderDot, resolveThreadLastVisitedAt } from "../Sidebar.logic";
+import { resolveSidebarFolderDot, resolveThreadLastVisitedAt } from "./Sidebar.logic";
 import { Button } from "../ui/button";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 

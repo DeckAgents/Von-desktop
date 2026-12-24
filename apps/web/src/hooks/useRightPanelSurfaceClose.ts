@@ -6,7 +6,7 @@ import {
 } from "@deckcode/contracts";
 import { scopeThreadRef } from "@deckcode/client-runtime/environment";
 import { getTerminalLabel } from "@deckcode/shared/terminalLabelsCopy";
-import { agentControlledBrowserCloseConfirmation } from "../components/ChatView.logic";
+import { agentControlledBrowserCloseConfirmation } from "../components/chat/ChatView.logic";
 import { closePreviewSession } from "../components/preview/closePreviewSession";
 import { useThreadTerminalActions } from "../components/terminal/useThreadTerminalActions";
 import { m } from "../i18n/messages";

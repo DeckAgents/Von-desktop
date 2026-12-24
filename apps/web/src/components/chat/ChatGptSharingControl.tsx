@@ -2,7 +2,7 @@ import { usesChatGptSharing } from "@deckcode/shared/usageLimits";
 import type { ServerProvider } from "@deckcode/contracts";
 import { T, useGT } from "gt-react";
 import { useId } from "react";
-import { OpenAI } from "../Icons";
+import { OpenAI } from "../common/Icons";
 import { ChatGptUsageButton } from "../settings/ChatGptUsageButton";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
 

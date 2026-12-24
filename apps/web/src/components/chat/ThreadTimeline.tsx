@@ -8,7 +8,7 @@ import {
   rememberReadyThreadTimeline,
   resolveThreadSwitchTimeline,
   timelineHasEphemeralPreviewUrls,
-} from "../ChatView.logic";
+} from "./ChatView.logic";
 import { MessagesTimeline } from "./MessagesTimeline";
 
 /**

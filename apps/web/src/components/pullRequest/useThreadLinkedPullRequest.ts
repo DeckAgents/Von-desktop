@@ -17,7 +17,7 @@ import { m } from "~/i18n/messages";
 import { selectActiveRightPanelSurface, useRightPanelStore } from "../../stores/rightPanelStore";
 import { threadEnvironment } from "../../state/threads";
 import { useOrchestrationCommand } from "../../state/use-orchestration-command";
-import { useLinkedThreadPullRequest } from "../ThreadStatusIndicators";
+import { useLinkedThreadPullRequest } from "../threads/ThreadStatusIndicators";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 
 /** Relink replaced closed/merged requests to the newer open request on the same branch, moving its panel. */

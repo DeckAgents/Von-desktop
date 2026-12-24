@@ -12,7 +12,7 @@ import { COMPOSER_CONTEXT_KINDS } from "@deckcode/contracts";
 import { formatAttachmentSize } from "@deckcode/client-runtime/state/attachments";
 import { use, type ReactNode } from "react";
 import { FileDiff } from "@pierre/diffs/react";
-import { DiffWorkerPoolProvider } from "../DiffWorkerPoolProvider";
+import { DiffWorkerPoolProvider } from "../diffs/DiffWorkerPoolProvider";
 import {
   type ChatFileAttachment,
   type ChatImageAttachment,
@@ -25,9 +25,9 @@ import {
   resolveFileDiffPath,
 } from "../../lib/diffRendering";
 import { PREFERRED_HIGHLIGHTER } from "../../lib/syntaxHighlighting";
-import ChatMarkdown from "../ChatMarkdown";
-import { EnvironmentContextChip } from "../EnvironmentContextChip";
-import { ThreadContextChip } from "../ThreadContextChip";
+import ChatMarkdown from "../composer/ChatMarkdown";
+import { EnvironmentContextChip } from "../composer/EnvironmentContextChip";
+import { ThreadContextChip } from "../threads/ThreadContextChip";
 import { ResponseReplyCard } from "./AssistantCitationChip";
 import { MessageCircleIcon, MousePointerClickIcon, PaintbrushIcon } from "lucide-react";
 import type { ComposerContextId, KnownComposerContextRecord } from "@deckcode/contracts";
@@ -41,7 +41,7 @@ import {
   PULL_REQUEST_CHIP_KINDS,
   PullRequestChip,
   UnresolvedChip,
-} from "../contextChipParts";
+} from "../composer/contextChipParts";
 import {
   isPullRequestSummaryContext,
   previewAnnotationTargetText,
@@ -52,9 +52,9 @@ import {
   reviewCommentSectionText,
 } from "~/lib/composerContextRecords";
 import { formatComposerContextReference } from "@deckcode/shared/composerContextReferences";
-import { ContextChip, ContextChipLabel, type ContextChipKind } from "../ContextChip";
-import { createContextPresentationRegistry } from "../contextPresentationRegistry";
-import type { ChatMarkdownContextReference } from "../ChatMarkdown";
+import { ContextChip, ContextChipLabel, type ContextChipKind } from "../composer/ContextChip";
+import { createContextPresentationRegistry } from "../composer/contextPresentationRegistry";
+import type { ChatMarkdownContextReference } from "../composer/ChatMarkdown";
 import {
   SkillChipPopover,
   skillInstructionsOpener,

@@ -14,7 +14,7 @@ import {
   shouldOpenProactivePullRequest,
   shouldOpenProactiveTurnDiff,
   shouldRetargetThreadPullRequestPanel,
-} from "../components/ChatView.logic";
+} from "../components/chat/ChatView.logic";
 
 // Settings and drafts unmount ChatView; remember links until the page reloads.
 const observedThreadPullRequests = new Map<string, ThreadLinkedPullRequest | null>();

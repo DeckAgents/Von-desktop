@@ -31,7 +31,7 @@ import {
 import {
   getDesktopUpdateDownloadedVersion,
   resolveDesktopUpdateButtonAction,
-} from "../desktopUpdate.logic";
+} from "../system/desktopUpdate.logic";
 
 /** Keep terminal:read with terminal:operate to avoid creating unseen shells on every script run. */
 export function togglePairingScopeSelection(

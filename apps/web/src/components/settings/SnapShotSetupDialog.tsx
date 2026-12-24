@@ -6,7 +6,7 @@ import {
   type DesktopSnapShotState,
 } from "@deckcode/contracts";
 import { useState, type ReactNode } from "react";
-import { MacAccessibilityIcon, MacScreenRecordingIcon } from "../Icons";
+import { MacAccessibilityIcon, MacScreenRecordingIcon } from "../common/Icons";
 import { CaptureShortcutConfig } from "./CaptureShortcutConfig";
 import { Button } from "../ui/button";
 import { Dialog, DialogDescription } from "../ui/dialog";

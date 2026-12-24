@@ -19,9 +19,9 @@ import { openLinkedThreadRead } from "../../lib/sideChatPane";
 import { useLinkedEnvironments } from "../../state/peerLinks";
 import { orchestrationEnvironment } from "../../state/orchestration";
 import { useEnvironmentQuery } from "../../state/query";
-import { ContextChip, ContextChipLabel } from "../ContextChip";
-import { UnresolvedChip } from "../contextChipParts";
-import { ThreadContextChip } from "../ThreadContextChip";
+import { ContextChip, ContextChipLabel } from "../composer/ContextChip";
+import { UnresolvedChip } from "../composer/contextChipParts";
+import { ThreadContextChip } from "../threads/ThreadContextChip";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
 /** `label` is the link's written text; an autolink has none. */

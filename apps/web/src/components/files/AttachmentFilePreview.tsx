@@ -28,7 +28,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { m, type MessageResolver } from "~/i18n/messages";
 
 import { useAssetUrlRefresh } from "~/assets/assetUrls";
-import ChatMarkdown from "~/components/ChatMarkdown";
+import ChatMarkdown from "~/components/composer/ChatMarkdown";
 import { maskMarkdownFrontmatter } from "@deckcode/shared/markdownFrontmatter";
 import { ScrollArea } from "~/components/ui/scroll-area";
 import { toastManager } from "~/components/ui/toast";

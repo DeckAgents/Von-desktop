@@ -6,7 +6,7 @@ import {
   createLocalDispatchSnapshot,
   hasServerAcknowledgedLocalDispatch,
   type LocalDispatchSnapshot,
-} from "../ChatView.logic";
+} from "./ChatView.logic";
 
 export function useLocalDispatchState(input: {
   environmentId: EnvironmentId;

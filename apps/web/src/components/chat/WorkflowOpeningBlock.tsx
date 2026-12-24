@@ -20,8 +20,8 @@ import { useState } from "react";
 
 import { cn } from "../../lib/utils";
 import { providersIgnoringCheckedAtAtom } from "../../state/server";
-import ChatMarkdown from "../ChatMarkdown";
-import { ThreadHoverCardPopup } from "../ThreadHoverCard";
+import ChatMarkdown from "../composer/ChatMarkdown";
+import { ThreadHoverCardPopup } from "../threads/ThreadHoverCard";
 import { Button } from "../ui/button";
 import { Tooltip, TooltipTrigger } from "../ui/tooltip";
 import { AgentElapsed } from "./AgentElapsed";

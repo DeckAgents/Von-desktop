@@ -31,7 +31,7 @@ import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "rea
 import { useOpenLink } from "~/browser/useOpenLink";
 import { cn } from "~/lib/utils";
 import { pullRequestEnvironment } from "~/state/pullRequests";
-import { RelativeTime } from "~/components/RelativeTime";
+import { RelativeTime } from "~/components/common/RelativeTime";
 
 import { Button } from "../ui/button";
 import { PullRequestEditButton } from "./PullRequestEditButton";

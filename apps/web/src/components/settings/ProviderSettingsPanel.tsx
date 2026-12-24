@@ -55,7 +55,7 @@ import {
 } from "../../hooks/useSettings";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { ensureLocalApi } from "../../localApi";
-import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
+import { EnvironmentMachineIcon } from "../project/EnvironmentMachineIcon";
 import { cn } from "../../lib/utils";
 import { resolveAppModelSelectionState } from "../../models/modelSelection";
 import {
@@ -76,13 +76,13 @@ import {
   ConnectionStatusDot,
   connectionPhaseDotClassName,
   connectionPhasePingClassName,
-} from "../ConnectionStatusDot";
+} from "../project/ConnectionStatusDot";
 import {
   isProviderSettingsUpdateCandidate,
   isProviderUpdateActive,
   type ProviderSettingsUpdateCandidate,
-} from "../ProviderUpdateLaunchNotification.logic";
-import { ProviderUpdatesAction } from "../ProviderUpdatesAction";
+} from "../system/ProviderUpdateLaunchNotification.logic";
+import { ProviderUpdatesAction } from "../system/ProviderUpdatesAction";
 import { Button } from "../ui/button";
 import {
   Empty,

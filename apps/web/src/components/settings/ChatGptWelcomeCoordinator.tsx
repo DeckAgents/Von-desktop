@@ -3,7 +3,7 @@ import { usesChatGptSharing } from "@deckcode/shared/usageLimits";
 import { T, Var } from "gt-react";
 import { useState } from "react";
 import { environmentPresentations } from "../../state/presentation";
-import { OpenAI } from "../Icons";
+import { OpenAI } from "../common/Icons";
 import { Button } from "../ui/button";
 import {
   Dialog,

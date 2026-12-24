@@ -59,13 +59,13 @@ import { resolveFilterOptions } from "../pullRequest/pullRequestListOptions";
 import { IssueFiltersMenu } from "./IssueListFilterPickers";
 import { issueFilterProjects, issueListTargets, issueProjectKeys } from "./issuesSearch.logic";
 import { ISSUE_SAVED_VIEWS } from "./issueSavedViews";
-import { SavedViewsMenu } from "~/components/SavedViewsMenu";
+import { SavedViewsMenu } from "~/components/layout/SavedViewsMenu";
 import { PullRequestCompactFilterMenu } from "../pullRequest/PullRequestCompactFilterMenu";
 import { PullRequestsUnavailableState } from "~/components/pullRequest/PullRequestsUnavailableState";
-import { RightPanelTabs, type RightPanelTabsHandle } from "~/components/RightPanelTabs";
-import { WorkspaceBreadcrumb, WorkspaceBreadcrumbItem } from "~/components/WorkspaceBreadcrumb";
-import { WorkspacePageContainer } from "~/components/WorkspacePageContainer";
-import { WorkspacePageHeader } from "~/components/WorkspacePageHeader";
+import { RightPanelTabs, type RightPanelTabsHandle } from "~/components/layout/RightPanelTabs";
+import { WorkspaceBreadcrumb, WorkspaceBreadcrumbItem } from "~/components/layout/WorkspaceBreadcrumb";
+import { WorkspacePageContainer } from "~/components/layout/WorkspacePageContainer";
+import { WorkspacePageHeader } from "~/components/layout/WorkspacePageHeader";
 import { PanelLayoutControls } from "~/components/chat/PanelLayoutControls";
 import { Button } from "~/components/ui/button";
 import {

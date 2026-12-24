@@ -4,7 +4,7 @@ import type {
   PullRequestListResult,
 } from "@deckcode/contracts";
 
-import type { PullRequestTabStatusSeed } from "~/components/RightPanelTabs";
+import type { PullRequestTabStatusSeed } from "~/components/layout/RightPanelTabs";
 import { pullRequestSurfaceId } from "~/stores/rightPanelStore";
 import {
   comparePullRequestsByRecency,

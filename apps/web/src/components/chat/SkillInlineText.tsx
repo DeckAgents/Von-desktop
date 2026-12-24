@@ -6,8 +6,8 @@ import { Children, cloneElement, isValidElement, type ReactNode } from "react";
 import { matchInlineSkills } from "@deckcode/shared/inlineSkills";
 
 import { useRightPanelStore } from "~/stores/rightPanelStore";
-import { SKILL_CHIP_ICON_SVG } from "../composerInlineChip";
-import { ContextChipPopover } from "../contextChipParts";
+import { SKILL_CHIP_ICON_SVG } from "../composer/composerInlineChip";
+import { ContextChipPopover } from "../composer/contextChipParts";
 import { Button } from "../ui/button";
 import { PopoverClose } from "../ui/popover";
 import { ConnectorChipPopover, SlashCommandChipPopover } from "./ComposerDirectiveChips";

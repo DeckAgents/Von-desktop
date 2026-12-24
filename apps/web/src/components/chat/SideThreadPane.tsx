@@ -32,9 +32,9 @@ import {
   isThreadRouteSnapshotAuthoritative,
   resolveThreadRouteRenderState,
 } from "../../utils/threadRoutes";
-import { useOpenThreadFamily } from "../ThreadRouteView";
+import { useOpenThreadFamily } from "../threads/ThreadRouteView";
 import { useAtomCommand } from "../../state/use-atom-command";
-import ChatView from "../ChatView";
+import ChatView from "./ChatView";
 import { Button } from "../ui/button";
 import { toastManager } from "../ui/toast";
 import { BackgroundThreadContext } from "./backgroundThread";

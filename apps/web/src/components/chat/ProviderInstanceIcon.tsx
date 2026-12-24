@@ -15,7 +15,7 @@ import {
   OllamaIcon,
   OpenAI,
   OpenRouterIcon,
-} from "../Icons";
+} from "../common/Icons";
 
 import { cn } from "~/lib/utils";
 import { providerClients } from "../settings/providerDriverMeta";

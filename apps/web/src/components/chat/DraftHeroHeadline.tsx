@@ -29,10 +29,10 @@ import {
 } from "~/utils/sidebarProjectGrouping";
 import { useProjects } from "~/state/entities";
 import { useEnvironments, usePrimaryEnvironmentId } from "~/state/environments";
-import { ProjectEnvironmentBadge } from "../ProjectEnvironmentBadge";
-import { ProjectFavicon } from "../ProjectFavicon";
-import { isProjectPinShortcut, ProjectPinButton } from "../ProjectPinButton";
-import { useSortedProjectGroups } from "../CommandPaletteLookups";
+import { ProjectEnvironmentBadge } from "../project/ProjectEnvironmentBadge";
+import { ProjectFavicon } from "../project/ProjectFavicon";
+import { isProjectPinShortcut, ProjectPinButton } from "../project/ProjectPinButton";
+import { useSortedProjectGroups } from "../command-palette/CommandPaletteLookups";
 import {
   Combobox,
   ComboboxEmpty,
@@ -47,7 +47,7 @@ import { Tooltip, TooltipPopup, TooltipScrollDismissArea, TooltipTrigger } from 
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { InlineButton } from "../ui/button";
 import { DraftProjectName } from "./DraftProjectName";
-import { DeckLogoMark } from "../DeckAppIcon";
+import { DeckLogoMark } from "../common/DeckAppIcon";
 import { pickRandomDraftHeroPhrase } from "./draftHeroPhrases";
 import { TriageDraftHero } from "./TriageDraftHero";
 

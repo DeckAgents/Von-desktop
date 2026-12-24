@@ -8,7 +8,7 @@ import { useQuietThreadShell } from "../../state/entities";
 import { useEnvironmentShellHasSnapshot } from "../../state/shell";
 import { linkedThreadRouteParams, linkedThreadSurface } from "../../utils/linkedThreadSurface";
 import { buildThreadRouteParams } from "../../utils/threadRoutes";
-import ChatView from "../ChatView";
+import ChatView from "../chat/ChatView";
 import { BackgroundThreadContext } from "../chat/backgroundThread";
 import { LinkedThread } from "../chat/LinkedThreadPane";
 import { useWorkflowThreadOpen } from "./useWorkflowThreadOpen";

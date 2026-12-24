@@ -19,7 +19,7 @@ import {
   useComposerDraftStore,
 } from "../stores/composerDraftStore";
 import { newDraftId, newThreadId } from "../lib/utils";
-import { orderItemsByPreferredIds } from "../components/Sidebar.logic";
+import { orderItemsByPreferredIds } from "../components/sidebar/Sidebar.logic";
 import {
   deriveLogicalProjectKeyFromSettings,
   getProjectOrderKey,

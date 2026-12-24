@@ -14,11 +14,11 @@ import { useTerminalUiStateStore } from "../../stores/terminalUiStateStore";
 import {
   MAX_HIDDEN_MOUNTED_TERMINAL_THREADS,
   reconcileMountedTerminalThreadIds,
-} from "../ChatView.logic";
+} from "./ChatView.logic";
 import {
   PersistentThreadTerminalDrawer,
   type PersistentTerminalLaunchContext,
-} from "../PersistentThreadTerminals";
+} from "../layout/PersistentThreadTerminals";
 
 interface ChatTerminalDrawersProps {
   readonly activeThreadKey: string | null;

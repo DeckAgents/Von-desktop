@@ -2,7 +2,7 @@ import { useRef } from "react";
 
 import { observeResize } from "~/lib/observeResize";
 
-import { filterSidebarV2VisibleThreads } from "../Sidebar.logic";
+import { filterSidebarV2VisibleThreads } from "./Sidebar.logic";
 
 // AppSidebarLayout owns this so drawer and Settings remounts preserve the chosen project scope.
 // Only route changes may widen that scope; scroll position is lost on remount.

@@ -4,7 +4,7 @@ import {
   type ComposerDispatchMode,
   resolveComposerDispatchMode,
 } from "@deckcode/client-runtime/state/composer-dispatch";
-import { type ComposerPromptEditorHandle } from "../ComposerPromptEditorTiptap";
+import { type ComposerPromptEditorHandle } from "../composer/ComposerPromptEditorTiptap";
 import {
   type ComposerPromptHistoryMentions,
   type ComposerPromptHistoryPosition,

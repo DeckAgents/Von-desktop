@@ -5,10 +5,10 @@ import { ExternalLinkIcon } from "lucide-react";
 import {
   getDesktopUpdateReleaseHistoryUrl,
   getDesktopUpdateReleaseUrl,
-} from "../desktopUpdate.logic";
+} from "../system/desktopUpdate.logic";
 import type { MessageResolver } from "../../i18n/messages";
 import { formatRelativeTimeLabel } from "../../utils/timestampFormat";
-import { openDesktopUpdateReleaseNotes } from "../desktopUpdate.toast";
+import { openDesktopUpdateReleaseNotes } from "../system/desktopUpdate.toast";
 
 type DesktopUpdateShell = Pick<DesktopBridge, "openExternal">;
 

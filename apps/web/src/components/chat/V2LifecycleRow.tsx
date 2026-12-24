@@ -1,5 +1,5 @@
 import { T, Var, msg, useGT, useMessages } from "gt-react";
-import { ThreadHoverCardPopup } from "../ThreadHoverCard";
+import { ThreadHoverCardPopup } from "../threads/ThreadHoverCard";
 import { AgentElapsed } from "./AgentElapsed";
 import { projectedSubagentsToRuntime } from "@deckcode/client-runtime/state/subagentRuntime";
 import { use, type ReactNode } from "react";
@@ -69,7 +69,7 @@ import { cn } from "~/lib/utils";
 import { TimelineSystemDivider } from "./TimelineSystemDivider";
 import { subagentResumedSince } from "./V2LifecycleRow.logic";
 import { Button, InlineButton } from "../ui/button";
-import { DeckWordmark } from "../DeckWordmark";
+import { DeckWordmark } from "../common/DeckWordmark";
 
 export type { HandoffTimelineRun } from "@deckcode/client-runtime/handoff";
 

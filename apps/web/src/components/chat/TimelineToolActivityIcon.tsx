@@ -3,7 +3,7 @@ import { type ToolActivityIcon } from "@deckcode/contracts";
 import { toolActivityFaviconUrl } from "@deckcode/shared/favicon";
 import { getProjectFaviconCacheKey } from "@deckcode/shared/projectFavicon";
 import { use, useState } from "react";
-import { DeckWordmark } from "../DeckWordmark";
+import { DeckWordmark } from "../common/DeckWordmark";
 import {
   BotIcon,
   BrainIcon,

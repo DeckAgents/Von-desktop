@@ -34,7 +34,7 @@ import {
   deriveComposerSendTitle,
   type makeThreadErrorSetter,
   withMessageContext,
-} from "../ChatView.logic";
+} from "./ChatView.logic";
 import {
   draftFanoutSelectionsAtom,
   draftSendState,

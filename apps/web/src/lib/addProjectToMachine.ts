@@ -16,7 +16,7 @@ import { create } from "zustand";
 
 import { m } from "../i18n/messages";
 import { appAtomRegistry } from "../rpc/atomRegistry";
-import { suggestAppAccessForRemote } from "../components/sourceControlAppAccessToast";
+import { suggestAppAccessForRemote } from "../components/system/sourceControlAppAccessToast";
 import { environmentProjectClonesAtom } from "../state/projectClones";
 import { projectEnvironment } from "../state/projects";
 import { sourceControlEnvironment } from "../state/sourceControl";

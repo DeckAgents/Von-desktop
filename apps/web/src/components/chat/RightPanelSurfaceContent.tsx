@@ -21,7 +21,7 @@ import { type RightPanelSurface, useRightPanelStore } from "../../stores/rightPa
 import {
   PersistentThreadTerminalPanel,
   type PersistentThreadTerminalPanelProps,
-} from "../PersistentThreadTerminals";
+} from "../layout/PersistentThreadTerminals";
 import { IssueDetailPanel } from "../issue/IssueDetailPanel";
 import { pullRequestPanelContext } from "../pullRequest/pullRequestDetail.logic";
 import { PullRequestDetailPanel } from "../pullRequest/PullRequestDetailPanel";
@@ -32,7 +32,7 @@ import { ThreadPullRequestsPanel } from "../pullRequest/ThreadPullRequestsPanel"
 const PreviewPanel = lazy(() =>
   import("../preview/PreviewPanel").then((module) => ({ default: module.PreviewPanel })),
 );
-const DiffPanel = lazy(() => import("../DiffPanel"));
+const DiffPanel = lazy(() => import("../diffs/DiffPanel"));
 const DevicePanel = lazy(() =>
   import("../device/DevicePanel").then((module) => ({ default: module.DevicePanel })),
 );

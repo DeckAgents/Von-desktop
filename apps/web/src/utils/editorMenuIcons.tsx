@@ -4,7 +4,7 @@ import { Atom } from "effect/reactivity";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 
-import { editorIconOptions } from "../components/editorIcons";
+import { editorIconOptions } from "../components/common/editorIcons";
 import { useTheme } from "../hooks/useTheme";
 
 const ICON_PIXELS = 32;

@@ -10,9 +10,9 @@ import { useRightPanelStore } from "~/stores/rightPanelStore";
 import { primaryServerKeybindingsAtom } from "~/state/server";
 
 import { PierreEntryIcon } from "../chat/PierreEntryIcon";
-import { CommandPaletteContent } from "../CommandPaletteContent";
-import { type CommandPaletteActionItem } from "../CommandPalette.logic";
-import { CommandPaletteResults } from "../CommandPaletteResults";
+import { CommandPaletteContent } from "../command-palette/CommandPaletteContent";
+import { type CommandPaletteActionItem } from "../command-palette/CommandPalette.logic";
+import { CommandPaletteResults } from "../command-palette/CommandPaletteResults";
 import {
   getProjectFilePickerMatches,
   groupMatchRanges,

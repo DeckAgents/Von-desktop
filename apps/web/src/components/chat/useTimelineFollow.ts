@@ -33,7 +33,7 @@ import { measuredEndOffset, settleListScroll } from "./useTimelinePositionRestor
 import {
   releaseChatTimelineAnchor,
   shouldReleaseTimelineAnchorForToolActivity,
-} from "../ChatView.logic";
+} from "./ChatView.logic";
 import type { Dispatch, RefObject } from "react";
 import type { ThreadStructure } from "@deckcode/client-runtime/state/shell";
 import type { deriveThreadActivityRun } from "@deckcode/client-runtime/state/thread-execution";

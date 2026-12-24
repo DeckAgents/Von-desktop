@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { EnvironmentId } from "@deckcode/contracts";
-import { ContextChipLabel } from "../ContextChip";
+import { ContextChipLabel } from "../composer/ContextChip";
 import { WorkspaceEntryIcon } from "./WorkspaceEntryIcon";
 
 export function FileTagChipContent(props: {

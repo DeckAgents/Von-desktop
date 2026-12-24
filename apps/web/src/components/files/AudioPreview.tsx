@@ -3,8 +3,8 @@ import { useGT } from "gt-react";
 import { createContext, useContext, useRef, useState } from "react";
 
 import { useStableCallback } from "~/hooks/useStableCallback";
-import { ContextChip, ContextChipAction, ContextChipLabel } from "../ContextChip";
-import { middleTruncateAttachmentName } from "../composerInlineChip";
+import { ContextChip, ContextChipAction, ContextChipLabel } from "../composer/ContextChip";
+import { middleTruncateAttachmentName } from "../composer/composerInlineChip";
 import { Spinner } from "../ui/spinner";
 
 export const AudioPreviewUnmountContext = createContext<((audio: HTMLAudioElement) => void) | null>(

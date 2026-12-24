@@ -8,9 +8,9 @@ import { CheckIcon, ChevronDownIcon, FolderGit2Icon, GitBranchIcon, PlayIcon } f
 import { Branch, T, useGT } from "gt-react";
 import type { ReactNode } from "react";
 
-import { AnimatedWidth } from "~/components/AnimatedWidth";
+import { AnimatedWidth } from "~/components/common/AnimatedWidth";
 import { cn } from "~/lib/utils";
-import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
+import { EnvironmentMachineIcon } from "../project/EnvironmentMachineIcon";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import {

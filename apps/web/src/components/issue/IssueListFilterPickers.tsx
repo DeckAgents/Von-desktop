@@ -26,7 +26,7 @@ import {
 } from "~/components/ui/menu";
 import { useIssueFilterCandidates } from "~/state/issues";
 
-import { ProjectFavicon, type ProjectFaviconProject } from "../ProjectFavicon";
+import { ProjectFavicon, type ProjectFaviconProject } from "../project/ProjectFavicon";
 
 import {
   PullRequestFilterRadioSubmenu,

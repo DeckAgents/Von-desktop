@@ -19,7 +19,7 @@ import {
   resolveVersionMismatch,
   supportsDesktopAppUpdate,
 } from "~/utils/versionSkew";
-import type { ServerUpdateOutcome, ServerUpdateTarget } from "../ServerUpdateAction";
+import type { ServerUpdateOutcome, ServerUpdateTarget } from "../system/ServerUpdateAction";
 
 export interface UpdateEverythingMachine {
   readonly environmentId: EnvironmentId;

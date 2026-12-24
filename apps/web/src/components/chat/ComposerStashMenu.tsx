@@ -5,7 +5,7 @@ import { assistantCitationsToPlainText } from "@deckcode/shared/assistantCitatio
 import { replaceComposerContextReferences } from "@deckcode/shared/composerContextReferences";
 import { composerFileLinksToPlainText } from "@deckcode/shared/composerInlineTokens";
 
-import { RelativeTime } from "../RelativeTime";
+import { RelativeTime } from "../common/RelativeTime";
 import { m, type MessageResolver } from "~/i18n/messages";
 import { cn } from "~/lib/utils";
 import { type PromptStashEntry } from "../../stores/promptStashStore";

@@ -11,7 +11,7 @@ import {
   TimerIcon,
 } from "lucide-react";
 
-import { ContextChipPopover } from "../contextChipParts";
+import { ContextChipPopover } from "../composer/contextChipParts";
 
 export function SlashCommandIcon(props: { name: string; className?: string }) {
   switch (props.name.replace(/^\//, "").toLowerCase()) {

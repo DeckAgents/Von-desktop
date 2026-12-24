@@ -19,7 +19,7 @@ import {
   snapshotComposerSend,
   withMessageContext,
   makeThreadErrorSetter,
-} from "../ChatView.logic";
+} from "./ChatView.logic";
 import { isUsageLimitsCommand } from "@deckcode/shared/usageLimits";
 import {
   AuthOrchestrationOperateScope,
@@ -69,7 +69,7 @@ import {
   hasPlanSlashCommand,
 } from "../../composer/composer-logic";
 import { type ChatMessage, DEFAULT_INTERACTION_MODE } from "../../types";
-import { recordPromptSent } from "../GitHubStarPrompt";
+import { recordPromptSent } from "../dialogs/GitHubStarPrompt";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import { writeTextToClipboard } from "~/hooks/useCopyToClipboard";
 import { newMessageId, newThreadId } from "~/lib/utils";

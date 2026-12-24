@@ -20,7 +20,7 @@ import {
   hydrateImagesFromPersisted,
   useComposerDraftStore,
 } from "../../stores/composerDraftStore";
-import { type ComposerPromptEditorHandle } from "../ComposerPromptEditorTiptap";
+import { type ComposerPromptEditorHandle } from "../composer/ComposerPromptEditorTiptap";
 import {
   MAX_STASH_ENTRIES,
   type PromptStashEntry,

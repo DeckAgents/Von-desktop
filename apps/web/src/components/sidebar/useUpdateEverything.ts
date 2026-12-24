@@ -11,9 +11,9 @@ import { environmentIdsKey } from "~/state/environmentAtomList";
 import { environmentUpdateStatesAtom, serverEnvironment } from "~/state/server";
 import { environmentSessionStatesAtom } from "~/state/session";
 import { useAtomCommand } from "~/state/use-atom-command";
-import { getProviderUpdateRunOutcome } from "../ProviderUpdateLaunchNotification.logic";
-import { useProviderUpdates } from "../ProviderUpdatesAction";
-import { canUpdateServer, type ServerUpdateOutcome, useServerUpdate } from "../ServerUpdateAction";
+import { getProviderUpdateRunOutcome } from "../system/ProviderUpdateLaunchNotification.logic";
+import { useProviderUpdates } from "../system/ProviderUpdatesAction";
+import { canUpdateServer, type ServerUpdateOutcome, useServerUpdate } from "../system/ServerUpdateAction";
 import {
   type ChannelSwitchRelease,
   closeFinishedUpdateRun,

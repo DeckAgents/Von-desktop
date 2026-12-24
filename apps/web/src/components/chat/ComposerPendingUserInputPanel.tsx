@@ -14,7 +14,7 @@ import { cn } from "~/lib/utils";
 import { isEditableFocused } from "~/lib/editableFocus";
 import { isInSideChatPane } from "~/lib/sideChatPane";
 import { ComposerBanner } from "./ComposerBanner";
-import ChatMarkdown from "../ChatMarkdown";
+import ChatMarkdown from "../composer/ChatMarkdown";
 
 interface PendingUserInputPanelProps {
   pendingUserInputs: PendingUserInput[];

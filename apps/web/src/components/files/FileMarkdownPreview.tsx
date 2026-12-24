@@ -1,6 +1,6 @@
 import type { ScopedThreadRef } from "@deckcode/contracts";
 
-import ChatMarkdown from "~/components/ChatMarkdown";
+import ChatMarkdown from "~/components/composer/ChatMarkdown";
 import type { MarkdownExtensions } from "~/markdown/wordsHast";
 import { resolvePathLinkTarget } from "@deckcode/shared/fileLinks";
 import { maskMarkdownFrontmatter } from "@deckcode/shared/markdownFrontmatter";

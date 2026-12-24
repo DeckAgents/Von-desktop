@@ -36,7 +36,7 @@ import { serverEnvironment } from "../../state/server";
 import { readEnvironmentScope } from "../../state/session";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { useProjects } from "../../state/entities";
-import { type NewProjectScriptInput } from "../ProjectScriptsControl";
+import { type NewProjectScriptInput } from "../project/ProjectScriptsControl";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 
 /** Write script settings before reconciling shortcuts in environment keybindings. */

@@ -32,7 +32,7 @@ import {
   linkedPullRequestSnapshotStatus,
   prStatusIndicator,
   useThreadDisplayedPullRequest,
-} from "../ThreadStatusIndicators";
+} from "../threads/ThreadStatusIndicators";
 
 import { ThreadDetailsPrRow } from "./ThreadDetailsPrRow";
 

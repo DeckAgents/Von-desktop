@@ -25,7 +25,7 @@ import {
   GitBranchIcon,
   TerminalIcon,
 } from "lucide-react";
-import { ThreadHoverCard } from "../ThreadHoverCard";
+import { ThreadHoverCard } from "../threads/ThreadHoverCard";
 import { MiddleTruncate } from "../ui/middle-truncate";
 import { ProviderInstanceIcon } from "./ProviderInstanceIcon";
 import { cn } from "~/lib/utils";

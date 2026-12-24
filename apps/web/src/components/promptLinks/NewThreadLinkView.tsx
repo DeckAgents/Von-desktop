@@ -44,13 +44,13 @@ import { pullRequestEnvironment } from "~/state/pullRequests";
 import { useAtomCommand } from "~/state/use-atom-command";
 
 import { usePullRequestHandoffs } from "../pullRequest/usePullRequestActions";
-import { sortScopedProjectsForSidebar } from "../Sidebar.logic";
+import { sortScopedProjectsForSidebar } from "../sidebar/Sidebar.logic";
 import { Button } from "../ui/button";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "../ui/empty";
 import { SidebarInset } from "../ui/sidebar";
 import { stackedThreadToast, toastManager } from "../ui/toast";
-import { suggestAppAccessForRemote } from "../sourceControlAppAccessToast";
-import { WorkspacePageHeader } from "../WorkspacePageHeader";
+import { suggestAppAccessForRemote } from "../system/sourceControlAppAccessToast";
+import { WorkspacePageHeader } from "../layout/WorkspacePageHeader";
 import { placeLinkedPrompt, warnAboutHiddenCharacters } from "./linkedPrompt";
 
 type LinkState =

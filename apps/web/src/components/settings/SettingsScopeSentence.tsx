@@ -6,8 +6,8 @@ import { T, useGT, useMessages, Var } from "gt-react";
 
 import type { SidebarProjectSnapshot } from "../../utils/sidebarProjectGrouping";
 import { useEnvironments, type EnvironmentPresentation } from "../../state/environments";
-import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
-import { ProjectFavicon } from "../ProjectFavicon";
+import { EnvironmentMachineIcon } from "../project/EnvironmentMachineIcon";
+import { ProjectFavicon } from "../project/ProjectFavicon";
 import { Button } from "../ui/button";
 import {
   Combobox,

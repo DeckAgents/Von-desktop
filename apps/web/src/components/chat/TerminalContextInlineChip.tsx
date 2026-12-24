@@ -1,8 +1,8 @@
 import { useGT, useMessages } from "gt-react";
 import { TerminalIcon } from "lucide-react";
 
-import type { ContextPresentationCapability } from "../contextPresentationRegistry";
-import { ContextChipPopover, ContextChipShell } from "../contextChipParts";
+import type { ContextPresentationCapability } from "../composer/contextPresentationRegistry";
+import { ContextChipPopover, ContextChipShell } from "../composer/contextChipParts";
 import { terminalContextDisplayLabel } from "~/lib/terminalContext";
 
 interface TerminalContextInlineChipProps {

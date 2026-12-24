@@ -5,7 +5,7 @@ import {
 import { Suspense, use } from "react";
 
 import { useRenderedAppearance } from "../../hooks/useTheme";
-import { RenderErrorBoundary } from "../RenderErrorBoundary";
+import { RenderErrorBoundary } from "../system/RenderErrorBoundary";
 import { HighlightedTokens } from "./HighlightedTokens";
 
 const WORD_CLASS_NAME = "[overflow-wrap:anywhere]";

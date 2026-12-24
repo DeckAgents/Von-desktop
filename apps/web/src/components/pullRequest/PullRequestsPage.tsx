@@ -9,8 +9,8 @@ import {
 import { Spinner } from "~/components/ui/spinner";
 import type { PullRequestSpeedActionResult } from "~/components/pullRequest/PullRequestSpeedActions";
 import { usePullRequestCloseBatch } from "~/components/pullRequest/usePullRequestActions";
-import { SidebarPointerSensor } from "~/components/Sidebar.pointer";
-import { resolveSidebarSweepKeys } from "~/components/Sidebar.logic";
+import { SidebarPointerSensor } from "~/components/sidebar/Sidebar.pointer";
+import { resolveSidebarSweepKeys } from "~/components/sidebar/Sidebar.logic";
 import { sortProjectsByGroupOrder } from "@deckcode/client-runtime/state/project-grouping";
 import { resolveEnvironmentMachineKind } from "@deckcode/contracts";
 import type {
@@ -62,9 +62,9 @@ import {
   type PullRequestListPreferencePatch,
   writePullRequestListPreferences,
 } from "./pullRequestListPreferences";
-import { SavedViewsMenu } from "../SavedViewsMenu";
+import { SavedViewsMenu } from "../layout/SavedViewsMenu";
 import { PULL_REQUEST_SAVED_VIEWS, pullRequestSavedViewPatch } from "./pullRequestSavedViews";
-import { environmentMachineIcon } from "../EnvironmentMachineIcon";
+import { environmentMachineIcon } from "../project/EnvironmentMachineIcon";
 import { PullRequestDetailPanel } from "./PullRequestDetailPanel";
 import {
   PullRequestFiltersMenu,
@@ -95,7 +95,7 @@ import { PullRequestListEmptyState } from "./PullRequestListEmptyState";
 import { PullRequestListGhost } from "./PullRequestGhosts";
 import { type PullRequestRowTarget } from "./PullRequestRow";
 import { PullRequestsUnavailableState } from "./PullRequestsUnavailableState";
-import { RightPanelTabs, type RightPanelTabsHandle } from "../RightPanelTabs";
+import { RightPanelTabs, type RightPanelTabsHandle } from "../layout/RightPanelTabs";
 import { isCommandPaletteOpen } from "~/stores/commandPaletteBus";
 import { isElectron } from "~/env";
 import { resolveShortcutCommand, shortcutLabelForCommand } from "~/utils/keybindings";

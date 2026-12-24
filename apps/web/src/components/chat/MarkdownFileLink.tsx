@@ -17,7 +17,7 @@ import { cn } from "../../lib/utils";
 import { shouldOpenMarkdownFileLinkInEditor } from "../../utils/markdown-links";
 import type { markdownFileCopyPaths } from "../../utils/markdownFileHostPath";
 import { documentChipKindForFileName } from "../../theme/pierre-icons";
-import { ContextChip } from "../ContextChip";
+import { ContextChip } from "../composer/ContextChip";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import { SharedTooltipTrigger, useSharedTooltip, withSharedTooltip } from "../ui/shared-tooltip";
 import { FileTagChipContent } from "./FileTagChip";

@@ -3,7 +3,7 @@ import type { ScopedThreadRef } from "@deckcode/contracts";
 import { X } from "lucide-react";
 
 import { isValidHistoryTimestamp, type BrowserHistoryEntry } from "~/stores/browserHistoryStore";
-import { RelativeTime } from "~/components/RelativeTime";
+import { RelativeTime } from "~/components/common/RelativeTime";
 
 import { PreviewFaviconIcon } from "./PreviewFaviconIcon";
 

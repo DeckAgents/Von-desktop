@@ -13,7 +13,7 @@ import {
 import { TextFieldSpeechControls, useTextFieldSpeech } from "~/speech/useTextFieldSpeech";
 import { textDirection } from "~/utils/textDirection";
 
-import { ComposerContextActionsContext } from "../composerContextActions";
+import { ComposerContextActionsContext } from "../composer/composerContextActions";
 import { Button } from "../ui/button";
 
 /** Lets the popover finish a running dictation, instead of discarding it, when it is dismissed. */

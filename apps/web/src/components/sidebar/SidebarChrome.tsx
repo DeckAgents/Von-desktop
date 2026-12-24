@@ -19,7 +19,7 @@ import {
   resolveSidebarStageBackdropVariant,
   SidebarStageBackdrop,
   useEnvironmentStageLabel,
-} from "../SidebarStageBackdrop";
+} from "./SidebarStageBackdrop";
 import { readOnboardingSurveyProfile } from "../onboarding/OnboardingSurvey";
 import { Badge } from "../ui/badge";
 import { Menu, MenuItem, MenuItemLabel, MenuPopup, MenuSeparator, MenuTrigger } from "../ui/menu";

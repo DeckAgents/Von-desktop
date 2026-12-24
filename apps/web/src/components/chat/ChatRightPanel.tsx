@@ -1,6 +1,6 @@
 import { usePreviewPanelInlineSize } from "../../hooks/usePreviewPanelInlineSize";
-import { RightPanelSheet } from "../RightPanelSheet";
-import { RightPanelTabs, type RightPanelTabsProps } from "../RightPanelTabs";
+import { RightPanelSheet } from "../layout/RightPanelSheet";
+import { RightPanelTabs, type RightPanelTabsProps } from "../layout/RightPanelTabs";
 
 type ChatRightPanelProps = Omit<RightPanelTabsProps, "mode" | "inlineSize" | "maximized"> & {
   readonly sheet: boolean;

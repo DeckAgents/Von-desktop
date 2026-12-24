@@ -18,8 +18,8 @@ import { useShallow } from "zustand/react/shallow";
 import { terminalContextDisplayLabels } from "~/lib/terminalContext";
 import { cn } from "~/lib/utils";
 import { useTerminalLabelsByThreadKey } from "~/state/terminalSessions";
-import { resolveSidebarRowAccessibility } from "../Sidebar.logic";
-import { ProjectFavicon, type ProjectFaviconProject } from "../ProjectFavicon";
+import { resolveSidebarRowAccessibility } from "./Sidebar.logic";
+import { ProjectFavicon, type ProjectFaviconProject } from "../project/ProjectFavicon";
 import {
   composerDraftHasUserContent,
   DraftId,

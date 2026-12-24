@@ -1,6 +1,6 @@
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 
-import { AndroidIcon, AppleIcon } from "../Icons";
+import { AndroidIcon, AppleIcon } from "../common/Icons";
 import { Button } from "../ui/button";
 import { Popover, PopoverPopup, PopoverTitle, PopoverTrigger } from "../ui/popover";
 import { QRCodeSvg } from "../ui/qr-code";

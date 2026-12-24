@@ -21,9 +21,9 @@ import {
   composerTargetKey,
   useComposerDraftStore,
 } from "../../stores/composerDraftStore";
-import { type ComposerPromptEditorHandle } from "../ComposerPromptEditorTiptap";
+import { type ComposerPromptEditorHandle } from "../composer/ComposerPromptEditorTiptap";
 import type { PendingUserInputProgress } from "../../utils/pendingUserInput";
-import type { ComposerAttachmentInsertion } from "../composerAttachmentInsertion";
+import type { ComposerAttachmentInsertion } from "../composer/composerAttachmentInsertion";
 import { type PendingUserInput } from "../../utils/session-logic";
 import { changeQuestionAttachmentPreparation } from "../../composer/questionAttachments";
 import {

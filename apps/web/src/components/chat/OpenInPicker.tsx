@@ -37,7 +37,7 @@ import {
   MenuTrigger,
 } from "../ui/menu";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
-import { type EditorIconOption, editorIconOptions } from "../editorIcons";
+import { type EditorIconOption, editorIconOptions } from "../common/editorIcons";
 import { announce } from "~/lib/announce";
 import { cn } from "~/lib/utils";
 import { shellEnvironment } from "~/state/shell";

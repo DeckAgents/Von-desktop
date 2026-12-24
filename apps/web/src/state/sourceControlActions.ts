@@ -32,7 +32,7 @@ import { readEnvironmentScope, useEnvironmentScope } from "./session";
 import { sourceControlEnvironment } from "./sourceControl";
 import { useAtomCommand } from "./use-atom-command";
 import { vcsActionManager, vcsEnvironment } from "./vcs";
-import { suggestAppAccessForRemote } from "../components/sourceControlAppAccessToast";
+import { suggestAppAccessForRemote } from "../components/system/sourceControlAppAccessToast";
 
 export type SourceControlActionKind =
   | "init"

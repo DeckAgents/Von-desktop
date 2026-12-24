@@ -60,7 +60,7 @@ import {
   ChangeRequestStatusIcon,
   type PrStatusIndicator,
   type ThreadPr,
-} from "../ThreadStatusIndicators";
+} from "../threads/ThreadStatusIndicators";
 import {
   AlertDialog,
   AlertDialogClose,

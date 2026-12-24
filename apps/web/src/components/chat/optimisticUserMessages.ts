@@ -5,7 +5,7 @@ import * as Schema from "effect/Schema";
 import { AsyncResult, Atom } from "effect/reactivity";
 import type { SetStateAction } from "react";
 import type { ChatMessage } from "../../types";
-import { collectUserMessageBlobPreviewUrls } from "../ChatView.logic";
+import { collectUserMessageBlobPreviewUrls } from "./ChatView.logic";
 
 /**
  * Messages shown before the server echoes them. An acknowledged message leaves `messages` in the

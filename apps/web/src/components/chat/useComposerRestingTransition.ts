@@ -1,5 +1,5 @@
 import { observeResize } from "~/lib/observeResize";
-import { shouldAnimateComposerRestingTransition } from "../composerFooterLayout";
+import { shouldAnimateComposerRestingTransition } from "../composer/composerFooterLayout";
 import { useEffect, useLayoutEffect, useRef } from "react";
 
 const COMPOSER_RESTING_TRANSITION_CLEANUP_BUFFER_MS = 50;
