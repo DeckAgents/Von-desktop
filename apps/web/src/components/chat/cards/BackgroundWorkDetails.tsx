@@ -2,9 +2,9 @@ import type {
   EnvironmentId,
   OrchestrationV2PendingBackgroundTask,
   ThreadId,
-} from "@deckcode/contracts";
-import type { ThreadStructure } from "@deckcode/client-runtime/state/shell";
-import { backgroundWorkHoldsCompletion } from "@deckcode/shared/orchestrationV2PendingBackgroundWork";
+} from "@von/contracts";
+import type { ThreadStructure } from "@von/client-runtime/state/shell";
+import { backgroundWorkHoldsCompletion } from "@von/shared/orchestrationV2PendingBackgroundWork";
 import { T, useGT } from "gt-react";
 import { useState } from "react";
 

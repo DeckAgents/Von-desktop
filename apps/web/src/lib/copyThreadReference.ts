@@ -1,9 +1,9 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
-import type { ThreadReferenceCopyTarget } from "@deckcode/client-runtime/thread-reference";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
+import type { ThreadReferenceCopyTarget } from "@von/client-runtime/thread-reference";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextFragment,
-} from "@deckcode/shared/composerContextClipboard";
+} from "@von/shared/composerContextClipboard";
 import { msg } from "gt-react";
 
 import { stackedThreadToast, toastManager } from "../components/ui/toast";

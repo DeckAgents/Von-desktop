@@ -10,8 +10,8 @@ import { msg } from "gt-react-native";
 
 import { m } from "../../i18n/messages";
 import * as SecureStore from "expo-secure-store";
-import { DpopProof } from "@deckcode/client-runtime/relay";
-import { DpopPublicJwk } from "@deckcode/shared/dpopCommon";
+import { DpopProof } from "@von/client-runtime/relay";
+import { DpopPublicJwk } from "@von/shared/dpopCommon";
 import * as Layer from "effect/Layer";
 
 export class CloudDpopError extends Schema.TaggedError<CloudDpopError>()("CloudDpopError", {

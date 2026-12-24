@@ -1,4 +1,4 @@
-import type { EnvironmentSpeechModel } from "@deckcode/contracts";
+import type { EnvironmentSpeechModel } from "@von/contracts";
 import catalog from "./catalog.json" with { type: "json" };
 
 export type SpeechModel = {
@@ -30,4 +30,4 @@ export const DEFAULT_SPEECH_MODEL_ID = "handy-computer/canary-180m-flash-gguf";
 export const getSpeechModel = (modelId: string): SpeechModel | undefined =>
   SPEECH_MODELS.find((model) => model.id === modelId);
 
-export { effectiveSpeechLanguage } from "@deckcode/shared/speech";
+export { effectiveSpeechLanguage } from "@von/shared/speech";

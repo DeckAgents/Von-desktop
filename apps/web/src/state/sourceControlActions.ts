@@ -4,12 +4,12 @@ import type {
   AtomCommandFailure,
   AtomCommandResult,
   AtomCommandSuccess,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import {
   VcsActionUnavailableError,
   type VcsActionOperation,
   type RunVcsStackedActionInput,
-} from "@deckcode/client-runtime/state/vcs";
+} from "@von/client-runtime/state/vcs";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
@@ -20,7 +20,7 @@ import {
   type SourceControlProviderKind,
   type SourceControlRepositoryVisibility,
   type ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 

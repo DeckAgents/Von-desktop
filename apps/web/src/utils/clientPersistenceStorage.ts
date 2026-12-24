@@ -1,4 +1,4 @@
-import { ClientSettingsSchema, type ClientSettings } from "@deckcode/contracts";
+import { ClientSettingsSchema, type ClientSettings } from "@von/contracts";
 
 import { getLocalStorageItem, setLocalStorageItem } from "../hooks/useLocalStorage";
 

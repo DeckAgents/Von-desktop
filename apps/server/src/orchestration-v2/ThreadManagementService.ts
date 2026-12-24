@@ -1,7 +1,7 @@
 import type {
   OrchestrationV2SearchThreadInput,
   OrchestrationV2SearchThreadResult,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import type {
   ActiveThreadListEntry,
   ProjectionRecordField,
@@ -43,11 +43,11 @@ import {
   type ScheduledTaskId,
   ThreadId,
   type TurnItemId,
-} from "@deckcode/contracts";
-import { delegatedTaskProgress } from "@deckcode/provider-core/server/subagentProjection";
-import { derivePendingBackgroundWork } from "@deckcode/shared/orchestrationV2PendingBackgroundWork";
-import { threadTranscriptHeader } from "@deckcode/shared/threadTranscript";
-import { AgentScope } from "@deckcode/shared/AgentScope";
+} from "@von/contracts";
+import { delegatedTaskProgress } from "@von/provider-core/server/subagentProjection";
+import { derivePendingBackgroundWork } from "@von/shared/orchestrationV2PendingBackgroundWork";
+import { threadTranscriptHeader } from "@von/shared/threadTranscript";
+import { AgentScope } from "@von/shared/AgentScope";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -77,7 +77,7 @@ import * as LegacyV1ThreadImporter from "./legacy/LegacyV1ThreadImporter.ts";
 import * as ServerSettings from "../runtime/serverSettings.ts";
 import { ThreadWorktreeRestore } from "../workspace/restoreMissingWorktree.ts";
 import { checkOutput, outputRequestProblem } from "./runOutput.ts";
-import { routineSpan } from "@deckcode/shared/observability";
+import { routineSpan } from "@von/shared/observability";
 
 export type ThreadManagementSendMode = "auto" | "queue" | "steer" | "restart";
 
@@ -569,7 +569,7 @@ export interface ThreadManagementServiceShape {
 export class ThreadManagementService extends Context.Service<
   ThreadManagementService,
   ThreadManagementServiceShape
->()("deck/orchestration-v2/ThreadManagementService") {}
+>()("von/orchestration-v2/ThreadManagementService") {}
 
 export const ACTIVE_RUN_STATUSES = [
   "preparing",

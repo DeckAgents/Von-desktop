@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@deckcode/contracts";
+import type { EnvironmentId } from "@von/contracts";
 import { type ReactNode, useState } from "react";
 
 import { useAssetUrlState } from "~/assets/assetUrls";

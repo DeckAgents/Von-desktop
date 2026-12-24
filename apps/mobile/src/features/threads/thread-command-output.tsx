@@ -1,6 +1,6 @@
 import { T, useGT } from "gt-react-native";
-import type { EnvironmentId, ThreadId, TurnItemId } from "@deckcode/contracts";
-import { TERMINAL_PALETTES, terminalOutputSpans } from "@deckcode/shared/terminalOutput";
+import type { EnvironmentId, ThreadId, TurnItemId } from "@von/contracts";
+import { TERMINAL_PALETTES, terminalOutputSpans } from "@von/shared/terminalOutput";
 import type React from "react";
 import { useMemo, useRef } from "react";
 import { ScrollView, View } from "react-native";

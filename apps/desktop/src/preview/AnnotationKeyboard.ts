@@ -1,4 +1,4 @@
-import type { PreviewAnnotationSubmission } from "@deckcode/contracts";
+import type { PreviewAnnotationSubmission } from "@von/contracts";
 
 interface AnnotationKeyboardEvent {
   readonly isTrusted: boolean;

@@ -14,7 +14,7 @@ smaller option, write it down in docs/build-v2-state.md, and keep going.
 
 Monorepo: D:\Deck code
 apps/web React + TanStack Router UI
-apps/server Effect backend (package name is `deck`, NOT @deckcode/server)
+apps/server Effect backend (package name is `deck`, NOT @von/server)
 apps/desktop Electron shell and packaging
 packages/* contracts, client-runtime, provider-_, source-control-_
 

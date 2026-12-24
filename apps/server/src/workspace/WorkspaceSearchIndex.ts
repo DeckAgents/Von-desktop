@@ -31,10 +31,10 @@ import type {
   ProjectSearchContentsInput,
   ProjectSearchContentsResult,
   ProjectSearchEntriesResult,
-} from "@deckcode/contracts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { PROJECT_FAVICON_EXTENSIONS, isProjectFaviconPath } from "@deckcode/shared/projectFavicon";
-import { scoreSubsequenceMatch } from "@deckcode/shared/searchRanking";
+} from "@von/contracts";
+import * as HostProcess from "@von/shared/HostProcess";
+import { PROJECT_FAVICON_EXTENSIONS, isProjectFaviconPath } from "@von/shared/projectFavicon";
+import { scoreSubsequenceMatch } from "@von/shared/searchRanking";
 
 import * as VcsProcess from "../vcs/VcsProcess.ts";
 import { type IgnoreDecision, type IgnoreFile, parseIgnoreFile } from "./IgnorePatterns.ts";
@@ -153,7 +153,7 @@ export class WorkspaceSearchIndex extends Context.Service<
     >;
     readonly refresh: (mode?: "passive") => Effect.Effect<void, WorkspaceSearchIndexRefreshFailed>;
   }
->()("deck/workspace/WorkspaceSearchIndex") {}
+>()("von/workspace/WorkspaceSearchIndex") {}
 
 // Only the host separator becomes `/`: on POSIX `\` is a file name character.
 function toPosixPath(input: string, hostIsWindows: boolean): string {
@@ -1468,7 +1468,7 @@ export const layer = (key: string) => {
 };
 
 export class WorkspaceSearchIndexMap extends LayerMap.Service<WorkspaceSearchIndexMap>()(
-  "deck/workspace/WorkspaceSearchIndexMap",
+  "von/workspace/WorkspaceSearchIndexMap",
   {
     lookup: layer,
     idleTimeToLive: WORKSPACE_INDEX_IDLE_TTL,

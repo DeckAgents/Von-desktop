@@ -1,5 +1,5 @@
-import type { UsageProviderKind } from "@deckcode/contracts";
-import type { DailyTotals } from "@deckcode/shared/usageMerge";
+import type { UsageProviderKind } from "@von/contracts";
+import type { DailyTotals } from "@von/shared/usageMerge";
 
 import { PROVIDER_ORDER } from "./usageProviders";
 

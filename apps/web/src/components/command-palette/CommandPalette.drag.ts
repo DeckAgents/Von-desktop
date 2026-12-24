@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@deckcode/contracts";
+import type { ScopedThreadRef } from "@von/contracts";
 import { flushSync } from "react-dom";
 import { dispatchCommandPalette } from "../../stores/commandPaletteStore";
 import { SidebarPointerSensor } from "../sidebar/Sidebar.pointer";

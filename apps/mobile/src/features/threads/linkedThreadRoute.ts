@@ -1,4 +1,4 @@
-import type { EnvironmentId, ThreadId } from "@deckcode/contracts";
+import type { EnvironmentId, ThreadId } from "@von/contracts";
 
 export type LinkedThreadRouteParams = {
   readonly viaEnvironmentId: string;

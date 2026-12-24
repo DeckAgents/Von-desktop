@@ -1,11 +1,11 @@
 import { pipe } from "effect/Function";
-import { IMAGE_DIMENSIONS_HEADER_BYTES } from "@deckcode/shared/imageDimensions";
+import { IMAGE_DIMENSIONS_HEADER_BYTES } from "@von/shared/imageDimensions";
 import { decodeHTMLAttribute } from "entities";
 import type JSZip from "jszip";
 import {
   terminalOutputCollapseRedraws,
   terminalOutputPlainText,
-} from "@deckcode/shared/terminalOutput";
+} from "@von/shared/terminalOutput";
 
 import { type OfficeWorkerResult, type NotebookCell } from "./officePreviewProtocol";
 import { PreviewError } from "./previewFailure";

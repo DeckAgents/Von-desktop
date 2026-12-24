@@ -1,22 +1,22 @@
 import { msg } from "gt-react";
-import { errorDisplayMessage, thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { errorDisplayMessage, thrownErrorMessage } from "@von/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import type { ToolCallDiffTarget } from "../../../stores/diffPanelStore";
-import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
+import type { EnvironmentProject } from "@von/client-runtime/state/shell";
 import type { ThreadPreviewState } from "../../../stores/previewStateStore";
-import { formatFilePathForClipboard } from "@deckcode/client-runtime/media-actions";
-import { resolvePathLinkTarget } from "@deckcode/shared/fileLinks";
+import { formatFilePathForClipboard } from "@von/client-runtime/media-actions";
+import { resolvePathLinkTarget } from "@von/shared/fileLinks";
 import { useStableCallback } from "../../../hooks/useStableCallback";
-import { type ScopedThreadRef, type PreviewSessionSnapshot } from "@deckcode/contracts";
-import { scopeThreadRef } from "@deckcode/client-runtime/environment";
-import { sideThreadComposer, sideThreadKindOf } from "@deckcode/client-runtime/side-thread";
+import { type ScopedThreadRef, type PreviewSessionSnapshot } from "@von/contracts";
+import { scopeThreadRef } from "@von/client-runtime/environment";
+import { sideThreadComposer, sideThreadKindOf } from "@von/client-runtime/side-thread";
 import { readThreadShell } from "../../../state/entities";
-import { scopedThreadKey } from "@deckcode/client-runtime/environment";
+import { scopedThreadKey } from "@von/client-runtime/environment";
 import { useEffect } from "react";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import { useDiffPanelStore } from "../../../stores/diffPanelStore";
 import { type ThreadPanelPresentation } from "../../../utils/rightPanelLayout";
 import {

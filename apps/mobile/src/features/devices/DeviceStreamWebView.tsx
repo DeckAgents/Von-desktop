@@ -1,5 +1,5 @@
 import { Button } from "../../components/ui/Button";
-import deviceStreamScript from "@deckcode/mobile-device-stream";
+import deviceStreamScript from "@von/mobile-device-stream";
 import {
   useEffectEvent,
   useImperativeHandle,
@@ -11,7 +11,7 @@ import {
 import { decodeOptions, msg, useGT } from "gt-react-native";
 import { Platform, View } from "react-native";
 import { WebView } from "react-native-webview";
-import type { DeviceStreamStatus } from "@deckcode/client-runtime/device/stream";
+import type { DeviceStreamStatus } from "@von/client-runtime/device/stream";
 
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import { AppText } from "../../components/ui/AppText";

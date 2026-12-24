@@ -1,4 +1,4 @@
-import { ScheduledTaskSchedule } from "@deckcode/contracts";
+import { ScheduledTaskSchedule } from "@von/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vite-plus/test";

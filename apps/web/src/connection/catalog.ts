@@ -1,4 +1,4 @@
-import { createEnvironmentCatalogAtoms } from "@deckcode/client-runtime/state/connections";
+import { createEnvironmentCatalogAtoms } from "@von/client-runtime/state/connections";
 
 import { connectionAtomRuntime } from "./runtime";
 

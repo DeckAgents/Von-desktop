@@ -2,10 +2,10 @@ import {
   workflowMemberModelSelection,
   type SubagentWorkflowGroup,
   type RuntimeSubagent,
-} from "@deckcode/client-runtime/state/subagentRuntime";
-import type { SideThreadOpenIntent } from "@deckcode/client-runtime/side-thread";
+} from "@von/client-runtime/state/subagentRuntime";
+import type { SideThreadOpenIntent } from "@von/client-runtime/side-thread";
 import { useSideThreadTrigger } from "../../../hooks/useSideThreadTrigger";
-import type { ProviderDriverKind, ProviderInstanceId, ServerProvider } from "@deckcode/contracts";
+import type { ProviderDriverKind, ProviderInstanceId, ServerProvider } from "@von/contracts";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { ChevronDownIcon, SquareIcon } from "lucide-react";
 import { useState, type ReactNode } from "react";

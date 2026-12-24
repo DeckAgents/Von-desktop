@@ -1,4 +1,4 @@
-import type { PreviewViewportSetting } from "@deckcode/contracts";
+import type { PreviewViewportSetting } from "@von/contracts";
 
 export async function commitViewportAndAspectRatio(
   setting: PreviewViewportSetting,

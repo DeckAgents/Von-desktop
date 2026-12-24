@@ -1,4 +1,4 @@
-import { parseFileUrlHref, resolvePathLinkTarget } from "@deckcode/shared/fileLinks";
+import { parseFileUrlHref, resolvePathLinkTarget } from "@von/shared/fileLinks";
 import { isMacPlatform } from "../lib/utils";
 
 export type TerminalLinkKind = "url" | "path";

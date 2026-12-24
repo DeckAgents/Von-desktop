@@ -1,15 +1,15 @@
-import type { OrchestrationV2TurnItem } from "@deckcode/contracts";
-import { parseGrepOutput } from "@deckcode/shared/grepOutput";
-import { HTML_RENDER_TOOL_NAME } from "@deckcode/shared/htmlRender";
-import { resolveT3McpToolId } from "@deckcode/shared/deckMcpToolPresentation";
-import { formatReadToolLabel, formatSearchToolLabel } from "@deckcode/shared/toolActivity";
+import type { OrchestrationV2TurnItem } from "@von/contracts";
+import { parseGrepOutput } from "@von/shared/grepOutput";
+import { HTML_RENDER_TOOL_NAME } from "@von/shared/htmlRender";
+import { resolveT3McpToolId } from "@von/shared/deckMcpToolPresentation";
+import { formatReadToolLabel, formatSearchToolLabel } from "@von/shared/toolActivity";
 import {
   MAX_TOOL_OUTPUT_IMAGES,
   readToolOutputImage,
   SEND_TO_USER_TOOL_NAME,
   sentMessageFromToolItem,
   type ToolOutputImage,
-} from "@deckcode/shared/toolOutput";
+} from "@von/shared/toolOutput";
 
 export function openCodeToolOutput(
   output: string | undefined,

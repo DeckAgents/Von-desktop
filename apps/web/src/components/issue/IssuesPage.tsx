@@ -7,9 +7,9 @@ import {
   issueFilterScopes,
   issueTrackerKey,
   type HeldIssuePage,
-} from "@deckcode/client-runtime/issue-list";
-import { issueTrackerDetailText } from "@deckcode/client-runtime/state/issue-trackers";
-import { issueEntryKey } from "@deckcode/client-runtime/state/issues";
+} from "@von/client-runtime/issue-list";
+import { issueTrackerDetailText } from "@von/client-runtime/state/issue-trackers";
+import { issueEntryKey } from "@von/client-runtime/state/issues";
 import type {
   EnvironmentId,
   IssueInvolvement,
@@ -19,7 +19,7 @@ import type {
   IssueTrackerKind,
   IssueTrackerSummary,
   ProjectId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import {
   ArrowDownUpIcon,
@@ -94,7 +94,7 @@ import {
   type RightPanelSurface,
 } from "~/stores/rightPanelStore";
 import { useAtomCommand } from "~/state/use-atom-command";
-import { squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
+import { squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
 import { useProjects } from "~/state/entities";
 import { useEnvironments, useIssuesSupported } from "~/state/environments";
 import { issueEnvironment, useIssueList } from "~/state/issues";

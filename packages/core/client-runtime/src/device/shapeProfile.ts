@@ -1,4 +1,4 @@
-import type { DevicePlatform } from "@deckcode/contracts";
+import type { DevicePlatform } from "@von/contracts";
 
 export interface DeviceShapeProfile {
   readonly id: "ios-phone" | "ios-tablet" | "android-phone" | "android-tablet";

@@ -3,8 +3,8 @@ import type {
   ModelParameterValue,
   SDKModel,
 } from "@cursor/sdk";
-import type { ModelSelection, ServerProviderModel } from "@deckcode/contracts";
-import { getProviderOptionCurrentValue } from "@deckcode/shared/model";
+import type { ModelSelection, ServerProviderModel } from "@von/contracts";
+import { getProviderOptionCurrentValue } from "@von/shared/model";
 
 const CURSOR_SDK_PARAMETER_TO_PROVIDER_OPTION: Readonly<Record<string, string>> = {
   context: "contextWindow",

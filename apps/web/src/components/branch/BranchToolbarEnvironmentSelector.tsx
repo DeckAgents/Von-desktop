@@ -3,7 +3,7 @@ import { ComposerContextLabel } from "../composer/ComposerContextLabel";
 import { useAtomValue } from "@effect/atom-react";
 import { shortcutLabelForCommand } from "../../utils/keybindings";
 import { primaryServerKeybindingsAtom } from "../../state/server";
-import type { EnvironmentId } from "@deckcode/contracts";
+import type { EnvironmentId } from "@von/contracts";
 import { PlusIcon, ScaleIcon } from "lucide-react";
 import { memo } from "react";
 import { T, useGT } from "gt-react";

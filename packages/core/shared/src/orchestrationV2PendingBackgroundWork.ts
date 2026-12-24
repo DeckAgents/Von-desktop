@@ -6,8 +6,8 @@ import type {
   OrchestrationV2TurnItem,
   ThreadId,
   ThreadPullRequestLink,
-} from "@deckcode/contracts";
-import { isOrchestrationV2WorkActive } from "@deckcode/contracts";
+} from "@von/contracts";
+import { isOrchestrationV2WorkActive } from "@von/contracts";
 import * as Predicate from "effect/Predicate";
 
 import { resolveT3McpToolId } from "./deckMcpToolPresentation.ts";

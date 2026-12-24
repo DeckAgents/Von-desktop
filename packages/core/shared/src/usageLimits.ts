@@ -16,7 +16,7 @@ import {
   type UsageLimitSourceAccount,
   type UsageLimitSourceSnapshot,
   type UsageLimitSourceSnapshots,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 import * as DateTime from "effect/DateTime";
 

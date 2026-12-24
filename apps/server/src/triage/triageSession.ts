@@ -1,8 +1,8 @@
 // @effect-diagnostics nodeBuiltinImport:off
 import * as NodeOS from "node:os";
 
-import { TRIAGE_PROMPT_FILE_NAME } from "@deckcode/contracts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import { TRIAGE_PROMPT_FILE_NAME } from "@von/contracts";
+import * as HostProcess from "@von/shared/HostProcess";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

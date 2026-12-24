@@ -3,9 +3,9 @@ import {
   canEditPullRequestMaintainerEdits,
   maintainerEditsChoiceInForce,
   type MaintainerEditsChoice,
-} from "@deckcode/client-runtime/pull-request-editing";
-import type { ChangeRequestTerminology } from "@deckcode/client-runtime/source-control-clients";
-import { squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/pull-request-editing";
+import type { ChangeRequestTerminology } from "@von/client-runtime/source-control-clients";
+import { squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
 import type {
   EnvironmentId,
   PullRequestAction,
@@ -13,7 +13,7 @@ import type {
   PullRequestMergeMethod,
   PullRequestRef,
   ScopedThreadRef,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   ArrowUpRightIcon,
   BookOpenIcon,

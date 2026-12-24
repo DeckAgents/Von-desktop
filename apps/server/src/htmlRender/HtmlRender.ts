@@ -1,7 +1,7 @@
-import type { ThreadId } from "@deckcode/contracts";
-import * as McpProviderSessions from "@deckcode/provider-core/server/McpProviderSessions";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { isNetworkPath } from "@deckcode/shared/path";
+import type { ThreadId } from "@von/contracts";
+import * as McpProviderSessions from "@von/provider-core/server/McpProviderSessions";
+import * as HostProcess from "@von/shared/HostProcess";
+import { isNetworkPath } from "@von/shared/path";
 import {
   clampHtmlRenderHeight,
   HTML_RENDER_COLUMN_WIDTH,
@@ -12,12 +12,12 @@ import {
   htmlRenderThemeFragment,
   injectHtmlRenderBootstrap,
   type HtmlRenderReference,
-} from "@deckcode/shared/htmlRender";
+} from "@von/shared/htmlRender";
 import {
   DECK_CODE_DARK_THEME_COLORS,
   DECK_CODE_LIGHT_THEME_COLORS,
   type ThemeAppearance,
-} from "@deckcode/shared/themePalettes";
+} from "@von/shared/themePalettes";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -179,7 +179,7 @@ export class HtmlRender extends Context.Service<
       | HeadlessChrome.HtmlRenderBrowserError
     >;
   }
->()("deck/htmlRender/HtmlRender") {}
+>()("von/htmlRender/HtmlRender") {}
 
 const IMAGE_MIME_TYPES: Record<string, string> = {
   png: "image/png",

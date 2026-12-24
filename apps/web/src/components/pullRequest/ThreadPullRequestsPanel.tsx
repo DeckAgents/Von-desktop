@@ -1,15 +1,15 @@
-import type { ProjectId, ScopedThreadRef, ThreadPullRequestLink } from "@deckcode/contracts";
+import type { ProjectId, ScopedThreadRef, ThreadPullRequestLink } from "@von/contracts";
 import {
   sourceControlClients,
   UNKNOWN_SOURCE_CONTROL_CLIENT,
-} from "@deckcode/client-runtime/source-control-clients";
+} from "@von/client-runtime/source-control-clients";
 import {
   type PullRequestListLine,
   pullRequestListLines,
   resolveThreadPullRequestChains,
   visibleThreadPullRequests,
-} from "@deckcode/client-runtime/thread-pull-requests";
-import { canStartThreadPullRequestWatch } from "@deckcode/client-runtime/thread-pull-request-compatibility";
+} from "@von/client-runtime/thread-pull-requests";
+import { canStartThreadPullRequestWatch } from "@von/client-runtime/thread-pull-request-compatibility";
 import {
   ArrowUpRightIcon,
   EyeIcon,
@@ -27,7 +27,7 @@ import {
   encodePullRequestDragPayload,
 } from "~/components/chat/composer/composerMentionDrag";
 import { writeTextToClipboard } from "~/hooks/useCopyToClipboard";
-import { findProjectForChangeRequest } from "@deckcode/client-runtime/change-request-links";
+import { findProjectForChangeRequest } from "@von/client-runtime/change-request-links";
 import { pullRequestLinkPanelTarget, useOpenPrLink } from "~/lib/openPullRequestLink";
 import { useClientSettings } from "~/hooks/useSettings";
 import { usePrimaryEnvironmentId } from "~/state/environments";

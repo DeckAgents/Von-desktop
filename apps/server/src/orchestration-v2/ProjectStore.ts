@@ -8,9 +8,9 @@ import {
   ProjectScript,
   ProjectTrackedFolders,
   ThreadEnvMode,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Context from "effect/Context";
-import * as NodeSqliteClient from "@deckcode/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@von/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
@@ -112,7 +112,7 @@ export class ProjectStoreV2 extends Context.Service<
       readonly projectIds?: ReadonlyArray<ProjectId>;
     }) => Effect.Effect<ReadonlyArray<OrchestrationProjectShell>, ProjectStoreV2Error>;
   }
->()("deck/orchestration-v2/ProjectStore/ProjectStoreV2") {}
+>()("von/orchestration-v2/ProjectStore/ProjectStoreV2") {}
 
 /** @public */
 export const make = Effect.gen(function* () {

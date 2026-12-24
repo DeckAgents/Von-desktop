@@ -3,9 +3,9 @@ import type {
   UsageCostSource,
   UsageModelPriceOverride,
   UsageTokenTotals,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
-import type { UsageRecord, UsageSpeed } from "@deckcode/provider-core/server/usage";
+import type { UsageRecord, UsageSpeed } from "@von/provider-core/server/usage";
 
 export interface TokenRates {
   readonly inputCostPerToken: number;

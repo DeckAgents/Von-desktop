@@ -1,4 +1,4 @@
-import { isOrchestrationV2WorkActive, type OrchestrationV2Subagent } from "@deckcode/contracts";
+import { isOrchestrationV2WorkActive, type OrchestrationV2Subagent } from "@von/contracts";
 
 export function deriveSubagentElapsedMs(
   agent: {

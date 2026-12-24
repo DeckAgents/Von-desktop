@@ -1,11 +1,11 @@
 import { useAtomValue } from "@effect/atom-react";
 import { StackActions, useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { scopeThreadRef } from "@deckcode/client-runtime/environment";
+import { scopeThreadRef } from "@von/client-runtime/environment";
 import {
   presentPendingBackgroundWork,
   type PendingBackgroundWorkItem,
-} from "@deckcode/client-runtime/state/thread-execution";
-import type { EnvironmentId, ThreadId } from "@deckcode/contracts";
+} from "@von/client-runtime/state/thread-execution";
+import type { EnvironmentId, ThreadId } from "@von/contracts";
 import * as Haptics from "expo-haptics";
 import { msg, T, useGT, useMessages } from "gt-react-native";
 import { Pressable, ScrollView, View } from "react-native";

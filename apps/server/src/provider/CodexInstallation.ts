@@ -3,11 +3,11 @@ import {
   ProviderDriverKind,
   type ProviderInstallState,
   type ServerProviderCompatibilityAdvisory,
-} from "@deckcode/contracts";
-import { cliArchiveTarCommand, parseChecksums } from "@deckcode/shared/cliRelease";
-import { compareSemverVersions } from "@deckcode/shared/semver";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { resolveCommandPath, resolveSpawnCommand } from "@deckcode/shared/shell";
+} from "@von/contracts";
+import { cliArchiveTarCommand, parseChecksums } from "@von/shared/cliRelease";
+import { compareSemverVersions } from "@von/shared/semver";
+import * as HostProcess from "@von/shared/HostProcess";
+import { resolveCommandPath, resolveSpawnCommand } from "@von/shared/shell";
 import * as Clock from "effect/Clock";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -169,7 +169,7 @@ interface CodexInstallationService {
 export class CodexInstallation extends Context.Service<
   CodexInstallation,
   CodexInstallationService
->()("deck/provider/CodexInstallation") {
+>()("von/provider/CodexInstallation") {
   static readonly layer = Layer.effect(
     CodexInstallation,
     Effect.gen(function* () {

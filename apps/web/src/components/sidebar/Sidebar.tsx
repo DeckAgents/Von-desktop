@@ -1,9 +1,9 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { m } from "../../i18n/messages";
 import { attachSidebarTree } from "../../lib/sidebarTree";
-import { type EnvironmentId, type ScopedProjectRef } from "@deckcode/contracts";
-import type { EnvironmentServerConfig } from "@deckcode/client-runtime/connection";
+import { type EnvironmentId, type ScopedProjectRef } from "@von/contracts";
+import type { EnvironmentServerConfig } from "@von/client-runtime/connection";
 import {
   dropThreadContext,
   endThreadContextDrag,
@@ -32,37 +32,37 @@ import {
   canSnooze,
   effectiveSnoozed,
   threadWokeAt,
-} from "@deckcode/client-runtime/state/thread-settled";
+} from "@von/client-runtime/state/thread-settled";
 import {
   asLaunchingThread,
   createInboxReturnTracker,
   isThreadWorking,
-} from "@deckcode/client-runtime/state/thread-inbox";
+} from "@von/client-runtime/state/thread-inbox";
 import {
   activeThreadSortKey,
   sortSettledThreads,
-} from "@deckcode/client-runtime/state/thread-sort";
+} from "@von/client-runtime/state/thread-sort";
 import {
   threadRuntimeCanArchive,
   type EnvironmentThreadShell,
-} from "@deckcode/client-runtime/state/models";
+} from "@von/client-runtime/state/models";
 import {
   parseScopedThreadKey,
   scopeProjectRef,
   scopeThreadRef,
   scopedThreadKey,
-} from "@deckcode/client-runtime/environment";
+} from "@von/client-runtime/environment";
 import {
   AuthOrchestrationOperateScope,
   type ContextMenuSource,
   ProjectId,
   type ScopedThreadRef,
   type ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   resolveListedAncestorThreadRef,
   type OlderSettledScope,
-} from "@deckcode/client-runtime/state/threads";
+} from "@von/client-runtime/state/threads";
 
 import { ChevronDownIcon, PlusIcon } from "lucide-react";
 import {
@@ -81,7 +81,7 @@ import {
   settlePromise,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import { isElectron } from "../../env";
 import {
   resolveShortcutCommand,
@@ -103,7 +103,7 @@ import {
   getProjectOrderKey,
   pickableProjectGroups,
   selectProjectGroupingSettings,
-} from "@deckcode/client-runtime/state/project-grouping";
+} from "@von/client-runtime/state/project-grouping";
 import {
   buildSidebarProjectPickerEntries,
   resolveSidebarProjectScopeKeys,
@@ -226,7 +226,7 @@ import {
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import { titleRegenerationToast } from "../system/threadTitleRegenerationToast";
 import { copyThreadReference } from "../../lib/copyThreadReference";
-import { threadChipCopyTarget } from "@deckcode/client-runtime/thread-reference";
+import { threadChipCopyTarget } from "@von/client-runtime/thread-reference";
 import { SidebarContent, SidebarGroup, useSidebar } from "../ui/sidebar";
 import { SidebarChromeFooter, SidebarChromeHeader } from "./SidebarChrome";
 import { SidebarThreadHeader } from "./SidebarThreadHeader";

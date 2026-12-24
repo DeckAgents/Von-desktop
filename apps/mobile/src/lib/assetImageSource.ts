@@ -1,9 +1,9 @@
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
 import {
   SOURCE_CONTROL_MEDIA_ASSET,
   type AssetResource,
   type EnvironmentId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import type { ImageSource } from "expo-image";
 
 /**

@@ -5,7 +5,7 @@ import {
   type TerminalSessionSnapshot,
   terminalSequenceEnd,
   terminalSequenceStateAfter,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 export interface TerminalOutputChunk {
   readonly startOffset: number;

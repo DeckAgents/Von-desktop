@@ -2,13 +2,13 @@ import type {
   OrchestrationThreadSearchMatch,
   OrchestrationV2SearchThreadResult,
   ScopedThreadRef,
-} from "@deckcode/contracts";
-import { parseScopedThreadKey, scopedThreadKey } from "@deckcode/client-runtime/environment";
+} from "@von/contracts";
+import { parseScopedThreadKey, scopedThreadKey } from "@von/client-runtime/environment";
 import {
   findSearchTokenRanges,
   messagePhrase,
   messageSearchTokens,
-} from "@deckcode/shared/paletteSearch";
+} from "@von/shared/paletteSearch";
 import { create } from "zustand";
 import type { ThemeAppearance } from "~/theme/themePalette";
 import { rightPanelHostRef } from "../../../stores/rightPanelStore";

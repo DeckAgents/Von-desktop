@@ -9,15 +9,15 @@ import {
   type OrchestrationV2ThreadShell,
   type ScopedProjectRef,
   type ScopedThreadRef,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   presentThreadShell,
   type EnvironmentThreadShell,
-} from "@deckcode/client-runtime/state/shell";
+} from "@von/client-runtime/state/shell";
 import {
   deriveLatestThreadRun,
   deriveThreadRuntime,
-} from "@deckcode/client-runtime/state/thread-execution";
+} from "@von/client-runtime/state/thread-execution";
 import * as Option from "effect/Option";
 
 import { scopedThreadKey } from "../lib/scopedEntities";

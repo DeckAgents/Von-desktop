@@ -1,4 +1,4 @@
-import { splitsSurrogatePair } from "@deckcode/shared/assistantCitations";
+import { splitsSurrogatePair } from "@von/shared/assistantCitations";
 
 const PREVIEW_LIMIT = 300;
 

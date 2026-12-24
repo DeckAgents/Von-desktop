@@ -27,7 +27,7 @@ import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
 import {
   alternateComposerDispatchAction,
   resolveComposerDispatchMode,
-} from "@deckcode/client-runtime/state/composer-dispatch";
+} from "@von/client-runtime/state/composer-dispatch";
 
 interface PendingActionState {
   questionIndex: number;

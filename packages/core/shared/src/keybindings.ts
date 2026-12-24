@@ -8,7 +8,7 @@ import {
   type ResolvedKeybindingRule,
   type ResolvedKeybindingsConfig,
   THREAD_JUMP_KEYBINDING_COMMANDS,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 export {
   EVENT_CODE_SHORTCUT_KEYS,

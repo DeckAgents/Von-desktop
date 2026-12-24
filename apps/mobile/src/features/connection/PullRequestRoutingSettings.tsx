@@ -7,7 +7,7 @@ import {
   pullRequestRoutingConnectionKey,
   pullRequestRoutingPermissionFor,
   type PullRequestRoutingPermission,
-} from "@deckcode/client-runtime/connection";
+} from "@von/client-runtime/connection";
 import { useState } from "react";
 import { Pressable, View } from "react-native";
 

@@ -1,9 +1,9 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import * as DateTime from "effect/DateTime";
 import { msg } from "gt-react";
 
 import { resolveDesktopPairingUrl, resolveHostedPairingUrl } from "./pairingUrls";
-import { getPairingTokenFromUrl, setPairingTokenOnUrl } from "@deckcode/shared/remote";
+import { getPairingTokenFromUrl, setPairingTokenOnUrl } from "@von/shared/remote";
 import { readHostedPairingRequest } from "../../../utils/hostedPairing";
 import { m, type MessageResolver } from "../../../i18n/messages";
 import {
@@ -27,7 +27,7 @@ import {
   type EnvironmentId,
   type ServerAuthPolicy,
   type ServerDirectEndpoint,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   getDesktopUpdateDownloadedVersion,
   resolveDesktopUpdateButtonAction,

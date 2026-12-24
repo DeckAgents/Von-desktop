@@ -6,10 +6,10 @@ import {
   type RunId,
   OrchestratorMcpFailure,
   type OrchestrationV2Command,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Effect from "effect/Effect";
-import { modelSelectionCommandType } from "@deckcode/shared/model";
-import { topOfPinnedRunOrderKey } from "@deckcode/shared/pinOrderKey";
+import { modelSelectionCommandType } from "@von/shared/model";
+import { topOfPinnedRunOrderKey } from "@von/shared/pinOrderKey";
 
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
 import * as McpToolAccess from "../../McpToolAccess.ts";

@@ -11,12 +11,12 @@ import {
   type IssueCapabilities,
   type IssueEvent,
   type IssueViewerPermissions,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   IssueTrackerError,
   type IssueInvolvementFilter,
   type IssueTrackerApi,
-} from "@deckcode/source-control-core/server/IssueTracker";
+} from "@von/source-control-core/server/IssueTracker";
 
 import * as GitLabCli from "./GitLabCli.ts";
 import {

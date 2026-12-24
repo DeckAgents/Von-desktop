@@ -1,7 +1,7 @@
 import { useMessages } from "gt-react";
 import { type ReactNode } from "react";
 import { cn } from "~/lib/utils";
-import { type TimestampFormat } from "@deckcode/contracts/settings";
+import { type TimestampFormat } from "@von/contracts/settings";
 import { formatChatTimestampTooltip, formatDayAwareTimestamp } from "../../../utils/timestampFormat";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
 

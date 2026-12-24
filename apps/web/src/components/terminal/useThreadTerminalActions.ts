@@ -2,11 +2,11 @@ import {
   AuthTerminalOperateScope,
   AuthTerminalReadScope,
   type ScopedThreadRef,
-} from "@deckcode/contracts";
-import { scopeProjectRef } from "@deckcode/client-runtime/environment";
-import { isAtomCommandInterrupted } from "@deckcode/client-runtime/state/runtime";
-import { projectScriptCwd, projectScriptRuntimeEnv } from "@deckcode/shared/projectScripts";
-import { nextTerminalId } from "@deckcode/shared/terminalLabels";
+} from "@von/contracts";
+import { scopeProjectRef } from "@von/client-runtime/environment";
+import { isAtomCommandInterrupted } from "@von/client-runtime/state/runtime";
+import { projectScriptCwd, projectScriptRuntimeEnv } from "@von/shared/projectScripts";
+import { nextTerminalId } from "@von/shared/terminalLabels";
 import { useComposerDraftStore } from "../../stores/composerDraftStore";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { randomUUID } from "~/lib/utils";

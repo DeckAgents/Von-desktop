@@ -1,4 +1,4 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@deckcode/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@von/contracts";
 import * as Schema from "effect/Schema";
 
 export class ProviderDriverError extends Schema.TaggedError<ProviderDriverError>()(

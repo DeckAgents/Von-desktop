@@ -1,7 +1,7 @@
 import { Button } from "../../components/ui/Button";
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import * as Dialog from "../../components/ui/Dialog";
-import type { EnvironmentId, ThreadId, TurnItemId } from "@deckcode/contracts";
+import type { EnvironmentId, ThreadId, TurnItemId } from "@von/contracts";
 import {
   makeMcpAppHost,
   McpAppHostRefusal,
@@ -10,16 +10,16 @@ import {
   type McpAppCallToolResult,
   type McpAppHost,
   type McpAppHostContext,
-} from "@deckcode/client-runtime/mcp-apps";
-import { scopeThreadRef } from "@deckcode/client-runtime/environment";
-import { squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
-import { CommandId, MessageId } from "@deckcode/contracts";
+} from "@von/client-runtime/mcp-apps";
+import { scopeThreadRef } from "@von/client-runtime/environment";
+import { squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
+import { CommandId, MessageId } from "@von/contracts";
 import {
   mcpAppAllowAttribute,
   mcpAppFileName,
   mcpAppReferencesEqual,
   type McpAppReference,
-} from "@deckcode/shared/mcpApp";
+} from "@von/shared/mcpApp";
 import * as Predicate from "effect/Predicate";
 import { AsyncResult } from "effect/reactivity";
 import Constants from "expo-constants";

@@ -1,9 +1,9 @@
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import * as HostProcess from "@von/shared/HostProcess";
 import * as NodeUtil from "node:util";
-import { AgentScope } from "@deckcode/shared/AgentScope";
-import { getModelSelectionStringOptionValue } from "@deckcode/shared/model";
-import { readToolOutputImage } from "@deckcode/shared/toolOutput";
-import { isWorkspaceImagePreviewPath } from "@deckcode/shared/filePreview";
+import { AgentScope } from "@von/shared/AgentScope";
+import { getModelSelectionStringOptionValue } from "@von/shared/model";
+import { readToolOutputImage } from "@von/shared/toolOutput";
+import { isWorkspaceImagePreviewPath } from "@von/shared/filePreview";
 import * as Predicate from "effect/Predicate";
 import {
   ProviderDriverKind,
@@ -25,7 +25,7 @@ import {
   type ProviderInstanceId,
   type MessageId,
   type OrchestrationV2ProviderTurnTokenUsage,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { PiSettings } from "../settings.ts";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
@@ -44,25 +44,25 @@ import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderHost from "@deckcode/provider-core/server/ProviderHost";
-import { providerMessageTextWithAttachmentPaths } from "@deckcode/provider-core/server/attachmentPrompt";
-import { mcpToolPresentation } from "@deckcode/provider-core/server/mcpToolPresentation";
-import * as McpProviderSessions from "@deckcode/provider-core/server/McpProviderSessions";
+import * as ProviderHost from "@von/provider-core/server/ProviderHost";
+import { providerMessageTextWithAttachmentPaths } from "@von/provider-core/server/attachmentPrompt";
+import { mcpToolPresentation } from "@von/provider-core/server/mcpToolPresentation";
+import * as McpProviderSessions from "@von/provider-core/server/McpProviderSessions";
 import { parsePiCompactCommand, type PiCompactCommand } from "./commands.ts";
-import { mergeProviderInstanceEnvironment } from "@deckcode/provider-core/server/instanceEnvironment";
-import * as IdAllocator from "@deckcode/provider-core/server/IdAllocator";
-import * as ProviderAdapter from "@deckcode/provider-core/server/ProviderAdapter";
-import * as ProviderContinuationRequests from "@deckcode/provider-core/server/ProviderContinuationRequests";
+import { mergeProviderInstanceEnvironment } from "@von/provider-core/server/instanceEnvironment";
+import * as IdAllocator from "@von/provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@von/provider-core/server/ProviderAdapter";
+import * as ProviderContinuationRequests from "@von/provider-core/server/ProviderContinuationRequests";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@deckcode/provider-core/server/adapterDriver";
+} from "@von/provider-core/server/adapterDriver";
 import {
   makeProviderFailure,
   makeProviderRetryTurnItem,
-} from "@deckcode/provider-core/server/failure";
-import { turnScopedSelectionTransition } from "@deckcode/provider-core/server/selectionTransition";
+} from "@von/provider-core/server/failure";
+import { turnScopedSelectionTransition } from "@von/provider-core/server/selectionTransition";
 import {
   findReportedPiModel,
   makePiRpcConnection,

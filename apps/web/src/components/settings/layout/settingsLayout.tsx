@@ -1,5 +1,5 @@
 import { SettingsGroup } from "./SettingsGroup";
-import { AuthSettingsWriteScope } from "@deckcode/contracts";
+import { AuthSettingsWriteScope } from "@von/contracts";
 import { usePrimaryEnvironmentId, usePrimaryEnvironment } from "../../../state/environments";
 import { useEnvironmentScope, useEnvironmentsWithScope } from "../../../state/session";
 import { useServerConfigs } from "../../../state/entities";
@@ -8,7 +8,7 @@ import {
   DEFAULT_SERVER_SETTINGS,
   isManagedSettingPath,
   type ServerSettings,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Equal from "effect/Equal";
 import { useGT } from "gt-react";
 import { useLocation, useNavigate } from "@tanstack/react-router";

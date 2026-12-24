@@ -1,8 +1,8 @@
-import { settlePromise } from "@deckcode/client-runtime/state/runtime";
-import type { EnvironmentId, ThreadId } from "@deckcode/contracts";
+import { settlePromise } from "@von/client-runtime/state/runtime";
+import type { EnvironmentId, ThreadId } from "@von/contracts";
 import { resolveMobileMarkdownMediaSource } from "../../lib/markdownMediaSource";
-import { getBrowseDirectoryPath } from "@deckcode/client-runtime/state/projects";
-import { maskMarkdownFrontmatter } from "@deckcode/shared/markdownFrontmatter";
+import { getBrowseDirectoryPath } from "@von/client-runtime/state/projects";
+import { maskMarkdownFrontmatter } from "@von/shared/markdownFrontmatter";
 import { useGT } from "gt-react-native";
 import { useState } from "react";
 import { StackActions, useNavigation } from "@react-navigation/native";
@@ -12,7 +12,7 @@ import {
   LARGE_MARKDOWN_CHUNK_MAX_CHARS,
   splitMarkdown,
   withMarkdownDefinitions,
-} from "@deckcode/shared/markdownChunks";
+} from "@von/shared/markdownChunks";
 import { NativeScrollView } from "../../native/NativeScrollViewMarker";
 import { RefreshControl } from "../../components/ui/RefreshControl";
 

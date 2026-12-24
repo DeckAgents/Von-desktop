@@ -1,12 +1,12 @@
-import { linkOriginIsFenced, ProjectId, type ProjectScript, ThreadId } from "@deckcode/contracts";
-import { splitsSurrogatePair } from "@deckcode/shared/assistantCitations";
+import { linkOriginIsFenced, ProjectId, type ProjectScript, ThreadId } from "@von/contracts";
+import { splitsSurrogatePair } from "@von/shared/assistantCitations";
 import {
   projectScriptRuntimeEnv,
   projectScriptTerminalInput,
   resolveProjectScripts,
   settleProjectScript,
   setupProjectScript,
-} from "@deckcode/shared/projectScripts";
+} from "@von/shared/projectScripts";
 
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -131,7 +131,7 @@ export class ProjectSetupScriptRunner extends Context.Service<
       input: ProjectSetupScriptRunnerInput,
     ) => Effect.Effect<ProjectSetupScriptRunnerResult, ProjectSetupScriptRunnerError>;
   }
->()("deck/project/ProjectSetupScriptRunner") {}
+>()("von/project/ProjectSetupScriptRunner") {}
 
 /** @public */
 // Random per-run tokens prevent script output from spoofing completion.

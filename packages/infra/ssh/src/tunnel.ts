@@ -1,17 +1,17 @@
 import {
   DESKTOP_UPDATE_IN_PROGRESS_MARKER_FILE,
   DESKTOP_UPDATE_IN_PROGRESS_TTL_MS,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import type {
   DesktopSshEnvironmentBootstrap,
   DesktopSshEnvironmentTarget,
-} from "@deckcode/contracts";
-import { waitForHttpReady as waitForHttpReadyShared } from "@deckcode/shared/httpReadiness";
-import { cliReleaseDownloadBaseUrl } from "@deckcode/shared/cliRelease";
-import * as KeyedLock from "@deckcode/shared/KeyedLock";
-import * as NetService from "@deckcode/shared/Net";
-import { extractJsonObject, fromLenientJson } from "@deckcode/shared/schemaJson";
-import { satisfiesSemverRange } from "@deckcode/shared/semver";
+} from "@von/contracts";
+import { waitForHttpReady as waitForHttpReadyShared } from "@von/shared/httpReadiness";
+import { cliReleaseDownloadBaseUrl } from "@von/shared/cliRelease";
+import * as KeyedLock from "@von/shared/KeyedLock";
+import * as NetService from "@von/shared/Net";
+import { extractJsonObject, fromLenientJson } from "@von/shared/schemaJson";
+import { satisfiesSemverRange } from "@von/shared/semver";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as Duration from "effect/Duration";
@@ -2303,7 +2303,7 @@ const makeSshEnvironmentManager = Effect.fn("ssh/tunnel.SshEnvironmentManager.ma
 export class SshEnvironmentManager extends Context.Service<
   SshEnvironmentManager,
   SshEnvironmentManagerShape
->()("@deckcode/ssh/tunnel/SshEnvironmentManager") {
+>()("@von/ssh/tunnel/SshEnvironmentManager") {
   static readonly layer = (options: SshEnvironmentManagerOptions = {}) =>
     Layer.effect(SshEnvironmentManager, makeSshEnvironmentManager(options));
 }

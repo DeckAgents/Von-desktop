@@ -2,7 +2,7 @@ import {
   type EnvironmentId,
   type GeneratedDocument,
   type ScopedThreadRef,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { DownloadIcon, ExternalLinkIcon, FolderOpenIcon, XIcon } from "lucide-react";
 import { msg } from "gt-react";
 import { useState } from "react";

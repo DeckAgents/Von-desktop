@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentThreadShell } from "@deckcode/client-runtime/state/models";
+import type { EnvironmentThreadShell } from "@von/client-runtime/state/models";
 import {
   isListedSettledThread,
   settledShelfFrontier,
@@ -8,8 +8,8 @@ import {
   wantedOlderSettledPages,
   type OlderSettled,
   type OlderSettledScope,
-} from "@deckcode/client-runtime/state/threads";
-import type { EnvironmentId, ProjectId } from "@deckcode/contracts";
+} from "@von/client-runtime/state/threads";
+import type { EnvironmentId, ProjectId } from "@von/contracts";
 import { Atom } from "effect/reactivity";
 import { useEffect, useMemo, useState } from "react";
 

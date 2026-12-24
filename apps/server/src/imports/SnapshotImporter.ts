@@ -16,7 +16,7 @@ import {
   type OrchestrationV2DomainEvent,
   type OrchestrationV2TurnItem,
   type ProviderInstanceId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -24,7 +24,7 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 
 import * as EventSink from "../orchestration-v2/EventSink.ts";
-import * as IdAllocator from "@deckcode/provider-core/server/IdAllocator";
+import * as IdAllocator from "@von/provider-core/server/IdAllocator";
 import * as ManagedProjectFolders from "../project/ManagedProjectFolders.ts";
 import * as Orchestrator from "../orchestration-v2/Orchestrator.ts";
 import * as ProjectService from "../project/ProjectService.ts";
@@ -317,6 +317,6 @@ const make = Effect.gen(function* () {
 export class SnapshotImporter extends Context.Service<
   SnapshotImporter,
   Effect.Success<typeof make>
->()("deck/imports/SnapshotImporter") {}
+>()("von/imports/SnapshotImporter") {}
 
 export const layer = Layer.effect(SnapshotImporter, make);

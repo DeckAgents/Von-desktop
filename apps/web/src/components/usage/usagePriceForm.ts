@@ -1,5 +1,5 @@
 import { msg } from "gt-react";
-import type { UsageModelPriceOverride } from "@deckcode/contracts";
+import type { UsageModelPriceOverride } from "@von/contracts";
 
 export const USAGE_PRICE_FIELDS = [
   { key: "inputCostPerMillionTokens", label: msg("Input"), optional: false },

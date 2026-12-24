@@ -1,4 +1,4 @@
-import type { ExecutionEnvironmentPlatformOs, FileManagerRevealKind } from "@deckcode/contracts";
+import type { ExecutionEnvironmentPlatformOs, FileManagerRevealKind } from "@von/contracts";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "~/i18n/messages";

@@ -39,7 +39,7 @@ export class DesktopWslServerTree extends Context.Service<
     readonly ensure: Effect.Effect<WslServerTreeResult>;
     readonly cleanupLegacy: Effect.Effect<void>;
   }
->()("@deckcode/desktop/wsl/DesktopWslServerTree") {}
+>()("@von/desktop/wsl/DesktopWslServerTree") {}
 
 export const forEachBoundedTree = Effect.fn("DesktopWslServerTree.forEachBoundedTree")(function* <
   Node,

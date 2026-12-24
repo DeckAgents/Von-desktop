@@ -6,7 +6,7 @@ import {
   ScheduledTaskError,
   ThreadId,
   type ScheduledTaskUpsertInput,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

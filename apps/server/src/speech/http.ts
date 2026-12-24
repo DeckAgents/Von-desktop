@@ -1,4 +1,4 @@
-import { decodeSpeechPcmRequest } from "@deckcode/shared/speech";
+import { decodeSpeechPcmRequest } from "@von/shared/speech";
 import {
   AuthFilesystemReadScope,
   AuthOrchestrationOperateScope,
@@ -11,7 +11,7 @@ import {
   requiredScopesForServerSettingsPatch,
   SPEECH_MAX_OPTIONS_BYTES,
   TextGenerationError,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as ByteSize from "effect/ByteSize";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

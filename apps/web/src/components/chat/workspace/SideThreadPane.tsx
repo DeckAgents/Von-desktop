@@ -1,13 +1,13 @@
-import { scopedThreadKey, scopeThreadRef } from "@deckcode/client-runtime/environment";
-import { sideThreadKindOf } from "@deckcode/client-runtime/side-thread";
-import { formatSubagentDisplayTitle } from "@deckcode/client-runtime/state/subagent-display";
+import { scopedThreadKey, scopeThreadRef } from "@von/client-runtime/environment";
+import { sideThreadKindOf } from "@von/client-runtime/side-thread";
+import { formatSubagentDisplayTitle } from "@von/client-runtime/state/subagent-display";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
-import { AuthOrchestrationOperateScope, type ScopedThreadRef } from "@deckcode/contracts";
-import { threadContextRecord } from "@deckcode/shared/composerContextReferences";
+} from "@von/client-runtime/state/runtime";
+import { AuthOrchestrationOperateScope, type ScopedThreadRef } from "@von/contracts";
+import { threadContextRecord } from "@von/shared/composerContextReferences";
 import { T, useGT } from "gt-react";
 import { Trash2Icon, XIcon } from "lucide-react";
 import { useEffect, useState } from "react";

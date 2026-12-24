@@ -1,9 +1,9 @@
 import {
   resolveDefaultBranchActionDialogCopy,
   type DefaultBranchConfirmableAction,
-} from "@deckcode/client-runtime/state/vcs";
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
-import { resolveAutoFeatureBranchName } from "@deckcode/shared/git";
+} from "@von/client-runtime/state/vcs";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
+import { resolveAutoFeatureBranchName } from "@von/shared/git";
 import * as Arr from "effect/Array";
 import * as Result from "effect/Result";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";

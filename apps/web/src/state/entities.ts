@@ -8,18 +8,18 @@ import type {
   EnvironmentThreadStructure,
   ThreadStructure,
   ThreadStructureVisibleTurnItem,
-} from "@deckcode/client-runtime/state/shell";
+} from "@von/client-runtime/state/shell";
 import {
   EMPTY_THREAD_HISTORY_META,
   type EnvironmentThreadStatus,
   type ThreadHistoryMeta,
-} from "@deckcode/client-runtime/state/threads";
+} from "@von/client-runtime/state/threads";
 import {
   arrayElementsEqual,
   parseThreadKey,
   threadKey,
-} from "@deckcode/client-runtime/state/entities";
-import type { ScopedProjectRef, ScopedThreadRef } from "@deckcode/contracts";
+} from "@von/client-runtime/state/entities";
+import type { ScopedProjectRef, ScopedThreadRef } from "@von/contracts";
 import type {
   EnvironmentId,
   OrchestrationV2ProjectedTurnItem,
@@ -28,8 +28,8 @@ import type {
   NodeId,
   ThreadId,
   TurnItemId,
-} from "@deckcode/contracts";
-import type { ThreadCheckpointSummary } from "@deckcode/client-runtime/state/thread-checkpoints";
+} from "@von/contracts";
+import type { ThreadCheckpointSummary } from "@von/client-runtime/state/thread-checkpoints";
 import { Atom } from "effect/reactivity";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { environmentProjects } from "./projects";

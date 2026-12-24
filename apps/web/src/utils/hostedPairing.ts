@@ -1,6 +1,6 @@
-import { DEFAULT_HOSTED_APP_URL } from "@deckcode/shared/connectAuth";
+import { DEFAULT_HOSTED_APP_URL } from "@von/shared/connectAuth";
 
-import { getPairingTokenFromUrl, setPairingTokenOnUrl } from "@deckcode/shared/remote";
+import { getPairingTokenFromUrl, setPairingTokenOnUrl } from "@von/shared/remote";
 
 export interface HostedPairingRequest {
   readonly host: string;

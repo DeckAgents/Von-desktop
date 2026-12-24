@@ -1,4 +1,4 @@
-import type { PullRequestState } from "@deckcode/contracts";
+import type { PullRequestState } from "@von/contracts";
 
 interface ObservedPullRequest {
   readonly state: PullRequestState;

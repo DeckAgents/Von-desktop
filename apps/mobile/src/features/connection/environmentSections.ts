@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@deckcode/contracts";
-import type { RelayClientEnvironmentRecord } from "@deckcode/contracts/relay";
+import type { EnvironmentId } from "@von/contracts";
+import type { RelayClientEnvironmentRecord } from "@von/contracts/relay";
 import type { ConnectedEnvironmentSummary } from "../../state/remote-runtime-types";
 
 export interface EnvironmentSectionsInput {

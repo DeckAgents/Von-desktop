@@ -6,7 +6,7 @@ import {
   type PreviewAppearancePreference,
   type PreviewViewportSetting,
   type PreviewZoomFactor,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 import {
   ensureClientSettingsHydrated,

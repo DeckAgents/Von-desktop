@@ -3,7 +3,7 @@ import * as Dialog from "../../components/ui/Dialog";
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 import { useAtomSet, useAtomValue } from "@effect/atom-react";
-import { type EnvironmentMachineKind, resolveEnvironmentMachineKind } from "@deckcode/contracts";
+import { type EnvironmentMachineKind, resolveEnvironmentMachineKind } from "@von/contracts";
 import { AsyncResult } from "effect/reactivity";
 import { useMemo } from "react";
 import { View } from "react-native";

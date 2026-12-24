@@ -5,22 +5,22 @@ import type {
   ScopedThreadRef,
   ThreadPullRequestLink,
   VcsStatusResult,
-} from "@deckcode/contracts";
-import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
+} from "@von/contracts";
+import type { EnvironmentProject } from "@von/client-runtime/state/shell";
 import {
   pullRequestListLines,
   resolveThreadPullRequestChains,
   threadPullRequestKeyOf,
   visibleThreadPullRequests,
-} from "@deckcode/client-runtime/thread-pull-requests";
+} from "@von/client-runtime/thread-pull-requests";
 import { useMessages } from "gt-react";
 import { useState, type ComponentProps, type MouseEvent as ReactMouseEvent } from "react";
 
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
 import {
   findProjectForChangeRequest,
   findProjectOnChangeRequestHost,
-} from "@deckcode/client-runtime/change-request-links";
+} from "@von/client-runtime/change-request-links";
 
 import type { ComposerThreadTarget } from "~/stores/composerDraftStore";
 import { useProjects, useQuietThreadShell } from "~/state/entities";

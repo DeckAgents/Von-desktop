@@ -5,7 +5,7 @@ import type {
   AdvertisedEndpointReachability,
   AdvertisedEndpointSource,
   AdvertisedEndpointStatus,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 export interface CreateAdvertisedEndpointInput {
   readonly id: string;

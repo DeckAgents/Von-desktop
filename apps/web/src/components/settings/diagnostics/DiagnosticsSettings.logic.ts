@@ -1,4 +1,4 @@
-import { splitsSurrogatePair } from "@deckcode/shared/assistantCitations";
+import { splitsSurrogatePair } from "@von/shared/assistantCitations";
 
 export function formatDiagnosticsDuration(value: number): string {
   const milliseconds = Math.round(value);

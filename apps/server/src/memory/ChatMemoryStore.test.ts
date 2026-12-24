@@ -1,5 +1,5 @@
 import { layer } from "@effect/vitest";
-import { ProjectId, ThreadId } from "@deckcode/contracts";
+import { ProjectId, ThreadId } from "@von/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

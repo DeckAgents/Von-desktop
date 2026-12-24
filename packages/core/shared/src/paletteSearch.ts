@@ -1,6 +1,6 @@
 /** Shared ranking keeps command palettes and MCP thread search consistent across surfaces. */
 
-import type { OrchestrationV2ThreadOpens } from "@deckcode/contracts";
+import type { OrchestrationV2ThreadOpens } from "@von/contracts";
 
 import { WORKTREE_BRANCH_PREFIX } from "./git.ts";
 

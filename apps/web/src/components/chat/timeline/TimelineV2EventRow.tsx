@@ -1,11 +1,11 @@
 import { WorkLogBlock } from "./WorkLog";
-import { scopeThreadRef } from "@deckcode/client-runtime/environment";
+import { scopeThreadRef } from "@von/client-runtime/environment";
 import { useAtomValue } from "@effect/atom-react";
 import { environmentThreadDetails } from "../../../state/threads";
 import {
   subagentGroupSummary,
   summarizeSubagentStatuses,
-} from "@deckcode/client-runtime/state/subagent-display";
+} from "@von/client-runtime/state/subagent-display";
 import { useGT, useMessages } from "gt-react";
 import { memo, use, useState } from "react";
 import { ChevronDownIcon } from "lucide-react";

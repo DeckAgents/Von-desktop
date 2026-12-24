@@ -1,4 +1,4 @@
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import * as HostProcess from "@von/shared/HostProcess";
 import * as Config from "effect/Config";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -45,7 +45,7 @@ export interface SshPasswordPromptShape {
 }
 
 export class SshPasswordPrompt extends Context.Service<SshPasswordPrompt, SshPasswordPromptShape>()(
-  "@deckcode/ssh/auth/SshPasswordPrompt",
+  "@von/ssh/auth/SshPasswordPrompt",
 ) {
   static readonly disabledLayer = Layer.succeed(
     SshPasswordPrompt,

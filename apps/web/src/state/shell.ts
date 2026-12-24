@@ -1,19 +1,19 @@
 import {
   AVAILABLE_CONNECTION_STATE,
   connectionProjectionPhase,
-} from "@deckcode/client-runtime/connection";
+} from "@von/client-runtime/connection";
 import {
   createEnvironmentShellAtoms,
   createEnvironmentSnapshotAtom,
   createShellEnvironmentAtoms,
   type EnvironmentShellState,
   type EnvironmentShellStatus,
-} from "@deckcode/client-runtime/state/shell";
+} from "@von/client-runtime/state/shell";
 import {
   type EnvironmentCatalogState,
   enabledEnvironmentIds,
-} from "@deckcode/client-runtime/state/connections";
-import type { EnvironmentId } from "@deckcode/contracts";
+} from "@von/client-runtime/state/connections";
+import type { EnvironmentId } from "@von/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";

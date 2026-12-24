@@ -28,7 +28,7 @@ import {
   scheduledTaskMissedRunPolicy,
   scheduledTaskThreadMode,
   managedRuntimeModeDenial,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
@@ -36,8 +36,8 @@ import * as Mac from "effect/crypto/Mac";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
-import { splitsSurrogatePair } from "@deckcode/shared/assistantCitations";
-import * as NodeSqliteClient from "@deckcode/shared/nodeSqliteClient";
+import { splitsSurrogatePair } from "@von/shared/assistantCitations";
+import * as NodeSqliteClient from "@von/shared/nodeSqliteClient";
 import * as Exit from "effect/Exit";
 import * as Duration from "effect/Duration";
 import * as Metric from "effect/Metric";
@@ -61,7 +61,7 @@ import * as SecretRequests from "../secrets/SecretRequests.ts";
 import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
 import * as DueHint from "../scheduling/DueHint.ts";
 import * as Scheduler from "../scheduling/Scheduler.ts";
-import { latestRootProviderFailure } from "@deckcode/shared/orchestrationV2ThreadError";
+import { latestRootProviderFailure } from "@von/shared/orchestrationV2ThreadError";
 import {
   isMissedFixedTimeRun,
   isOverdueBeyondGrace,
@@ -85,8 +85,8 @@ import {
 } from "./webhookDedupe.ts";
 import { describeFailedWebhookFilter, findFailedWebhookFilter } from "./webhookFilter.ts";
 import { constantTimeEquals, verifyWebhookSignature } from "./webhookVerification.ts";
-import { withLocalTracing } from "@deckcode/shared/relayTracing";
-import { routineSpan } from "@deckcode/shared/observability";
+import { withLocalTracing } from "@von/shared/relayTracing";
+import { routineSpan } from "@von/shared/observability";
 
 export const WEBHOOK_ROUTE_PREFIX = "/api/hooks";
 
@@ -141,7 +141,7 @@ export function relayHookBaseUrl(input: {
 }
 
 export class ScheduledTaskWebhookOrigin extends Context.Reference<Effect.Effect<WebhookOrigin>>(
-  "deck/scheduledTasks/ScheduledTaskWebhookOrigin",
+  "von/scheduledTasks/ScheduledTaskWebhookOrigin",
   {
     defaultValue: () => Effect.succeed({ relayHookBaseUrl: null }),
   },
@@ -318,7 +318,7 @@ export class ScheduledTaskService extends Context.Service<
       request: WebhookTriggerRequest,
     ) => Effect.Effect<WebhookTriggerResult, ScheduledTaskError>;
   }
->()("deck/scheduledTasks/ScheduledTaskService") {}
+>()("von/scheduledTasks/ScheduledTaskService") {}
 
 function taskError(message: string, input?: { taskId?: ScheduledTaskId; cause?: unknown }) {
   return new ScheduledTaskError({

@@ -1,4 +1,4 @@
-import { COMPOSER_CONTEXT_KINDS, type KnownComposerContextKind } from "@deckcode/contracts";
+import { COMPOSER_CONTEXT_KINDS, type KnownComposerContextKind } from "@von/contracts";
 
 export interface ContextPresentationCapability {
   details: "none" | "tooltip" | "popover";

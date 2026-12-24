@@ -1,4 +1,4 @@
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
 import * as Updates from "expo-updates";
 // Metro namespace imports evaluate unrelated React Native getters, including unavailable native modules.
 import { AppState } from "react-native";
@@ -10,7 +10,7 @@ import {
   reportAtomCommandResult,
   settlePromise,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 
 import { m } from "../../i18n/messages";
 

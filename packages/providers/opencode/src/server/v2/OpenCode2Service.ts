@@ -1,7 +1,7 @@
 import { Service } from "@opencode/client/effect/service";
-import { AgentScope } from "@deckcode/shared/AgentScope";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { resolveCommandPath, resolveSpawnCommand } from "@deckcode/shared/shell";
+import { AgentScope } from "@von/shared/AgentScope";
+import * as HostProcess from "@von/shared/HostProcess";
+import { resolveCommandPath, resolveSpawnCommand } from "@von/shared/shell";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";

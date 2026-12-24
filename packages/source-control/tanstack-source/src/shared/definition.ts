@@ -1,4 +1,4 @@
-import { makeProviderSettingsSchema, SourceControlProviderKind } from "@deckcode/contracts";
+import { makeProviderSettingsSchema, SourceControlProviderKind } from "@von/contracts";
 import {
   buildCommitUrl,
   changeRequestUrlBelow,
@@ -11,7 +11,7 @@ import {
   parseIssuePath,
   projectChangeRequestHost,
   repositoryUrlFromPagePath,
-} from "@deckcode/source-control-core/shared/definition";
+} from "@von/source-control-core/shared/definition";
 
 import { icon } from "./icon.ts";
 

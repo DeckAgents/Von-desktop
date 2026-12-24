@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@deckcode/contracts";
+import { SourceControlProviderKind } from "@von/contracts";
 import {
   buildCommitUrl,
   changeRequestUrlBelow,
@@ -11,7 +11,7 @@ import {
   repositoryUrlFromPagePath,
   projectChangeRequestHost,
   remoteWebOrigin,
-} from "@deckcode/source-control-core/shared/definition";
+} from "@von/source-control-core/shared/definition";
 import { icon } from "./icon.ts";
 import { gitLabReferenceAutolinks } from "./referenceAutolinks.ts";
 

@@ -1,24 +1,24 @@
 import type {
   ThreadPendingApproval,
   ThreadPendingUserInput,
-} from "@deckcode/client-runtime/state/thread-requests";
-import { linkRequestTargetName } from "@deckcode/client-runtime/link-request";
-import { turnItemIsWorkspacePreparation } from "@deckcode/client-runtime/state/turn-item-presentation";
-import { formatSubagentDisplayTitle } from "@deckcode/client-runtime/state/subagent-display";
+} from "@von/client-runtime/state/thread-requests";
+import { linkRequestTargetName } from "@von/client-runtime/link-request";
+import { turnItemIsWorkspacePreparation } from "@von/client-runtime/state/turn-item-presentation";
+import { formatSubagentDisplayTitle } from "@von/client-runtime/state/subagent-display";
 import {
   isLiveSubagentTurnItem,
   waitingOnSubagentsLabel,
-} from "@deckcode/client-runtime/state/subagentRuntime";
-import { extractToolActivityPresentation } from "@deckcode/client-runtime/work-log/tool-presentation";
+} from "@von/client-runtime/state/subagentRuntime";
+import { extractToolActivityPresentation } from "@von/client-runtime/work-log/tool-presentation";
 import {
   turnItemDetailRevision,
   turnItemHasDetail,
   turnItemNeedsDetailFetch,
-} from "@deckcode/client-runtime/work-log/item-detail";
+} from "@von/client-runtime/work-log/item-detail";
 import {
   commandDisplayText,
   commandProgramName,
-} from "@deckcode/client-runtime/work-log/command-label";
+} from "@von/client-runtime/work-log/command-label";
 import {
   commandlessCommandLabel,
   contextCompactionLabel,
@@ -36,14 +36,14 @@ import {
   type WorkLogPresentationEntry,
   type WorkLogToolLifecycleStatus,
   workEntryHiddenByToolCallVisibility,
-} from "@deckcode/client-runtime/work-log/presentation";
-import type { ToolCallVisibility } from "@deckcode/contracts/settings";
+} from "@von/client-runtime/work-log/presentation";
+import type { ToolCallVisibility } from "@von/contracts/settings";
 import {
   resolveT3McpToolDefinition,
   type DeckMcpToolLogo,
   type DeckMcpToolPresentation,
-} from "@deckcode/shared/deckMcpToolPresentation";
-import { resolveT3McpToolPresentation } from "@deckcode/shared/deckMcpToolPresentationCopy";
+} from "@von/shared/deckMcpToolPresentation";
+import { resolveT3McpToolPresentation } from "@von/shared/deckMcpToolPresentationCopy";
 import type {
   ChatAttachment,
   MessageId,
@@ -59,36 +59,36 @@ import type {
   RunAttemptId,
   ScheduledTaskId,
   TurnItemId,
-} from "@deckcode/contracts";
-import { idleCompactionOf, isCompactionCommandMessage, RunId, ThreadId } from "@deckcode/contracts";
+} from "@von/contracts";
+import { idleCompactionOf, isCompactionCommandMessage, RunId, ThreadId } from "@von/contracts";
 import {
   classifyToolActivity,
   collectToolFilePaths,
   isJavaScriptReplTool,
-} from "@deckcode/shared/toolActivity";
+} from "@von/shared/toolActivity";
 import {
   dynamicToolTitle,
   formatReadToolLabel,
   formatSearchToolLabel,
-} from "@deckcode/shared/toolActivityCopy";
-import { claudeResumeCompactionAge } from "@deckcode/shared/claudeCompaction";
-import { formatDuration } from "@deckcode/shared/orchestrationTimingCopy";
-import { truncate } from "@deckcode/shared/String";
-import type { HtmlRenderReference } from "@deckcode/shared/htmlRender";
-import type { McpAppReference } from "@deckcode/shared/mcpApp";
+} from "@von/shared/toolActivityCopy";
+import { claudeResumeCompactionAge } from "@von/shared/claudeCompaction";
+import { formatDuration } from "@von/shared/orchestrationTimingCopy";
+import { truncate } from "@von/shared/String";
+import type { HtmlRenderReference } from "@von/shared/htmlRender";
+import type { McpAppReference } from "@von/shared/mcpApp";
 import {
   compactDynamicToolOutput,
   htmlRenderFromToolItem,
   sentMessageFromToolItem,
   mcpAppFromToolItem,
-} from "@deckcode/shared/toolOutput";
+} from "@von/shared/toolOutput";
 import * as DateTime from "effect/DateTime";
 import { msg } from "gt-react-native";
 import { m, type MessageResolver } from "../i18n/messages";
 import {
   IDLE_COMPACTION_TITLES,
   IDLE_COMPACTING_LABELS,
-} from "@deckcode/client-runtime/user-message";
+} from "@von/client-runtime/user-message";
 
 export type PendingApproval = ThreadPendingApproval;
 export type PendingUserInput = ThreadPendingUserInput;
@@ -137,7 +137,7 @@ export interface ThreadFeedActivity {
 }
 
 export interface ThreadFeedMessage {
-  readonly context?: import("@deckcode/contracts").OrchestrationMessageContext | undefined;
+  readonly context?: import("@von/contracts").OrchestrationMessageContext | undefined;
   readonly id: MessageId;
   readonly role: "user" | "assistant";
   readonly text: string;
@@ -149,8 +149,8 @@ export interface ThreadFeedMessage {
   readonly creationSource?: OrchestrationV2CreationSource;
   readonly scheduledTaskId?: ScheduledTaskId;
   readonly senderThreadId?: ThreadId;
-  readonly linkedSender?: import("@deckcode/contracts").OrchestrationV2LinkedSender;
-  readonly idleCompaction?: import("@deckcode/contracts").OrchestrationV2IdleCompaction;
+  readonly linkedSender?: import("@von/contracts").OrchestrationV2LinkedSender;
+  readonly idleCompaction?: import("@von/contracts").OrchestrationV2IdleCompaction;
   readonly visibility: OrchestrationV2ProjectedTurnItem["visibility"];
   readonly sourceThreadId: ThreadId;
   readonly createdAt: string;

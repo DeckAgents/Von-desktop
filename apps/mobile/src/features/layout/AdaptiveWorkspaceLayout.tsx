@@ -15,7 +15,7 @@ import {
 } from "./adaptive-workspace-context";
 import { threadSelectionDeferral } from "./deferred-navigation";
 import { uuidv4 } from "../../lib/uuid";
-import { EnvironmentId, ThreadId, type SidebarProjectGroupingMode } from "@deckcode/contracts";
+import { EnvironmentId, ThreadId, type SidebarProjectGroupingMode } from "@von/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import {
   CommonActions,

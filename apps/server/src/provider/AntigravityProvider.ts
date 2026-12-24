@@ -1,4 +1,4 @@
-import { resolveProviderProbeTimeoutMs } from "@deckcode/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@von/provider-core/server/snapshotProbe";
 import {
   ANTIGRAVITY_DEFAULT_MODEL,
   ProviderDriverKind,
@@ -8,8 +8,8 @@ import {
   type ServerProvider,
   type ServerProviderModel,
   type ServerProviderSlashCommand,
-} from "@deckcode/contracts";
-import { createModelCapabilities } from "@deckcode/shared/model";
+} from "@von/contracts";
+import { createModelCapabilities } from "@von/shared/model";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Equal from "effect/Equal";
@@ -22,22 +22,22 @@ import * as SubscriptionRef from "effect/SubscriptionRef";
 import type * as EffectAcpErrors from "effect-acp/errors";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
-import type * as AcpSessionRuntime from "@deckcode/provider-acp/server/AcpSessionRuntime";
-import { parseSessionModeState } from "@deckcode/provider-acp/server/runtimeModel";
-import { acpProviderOptionDescriptors } from "@deckcode/provider-acp/server/sessionConfig";
+import type * as AcpSessionRuntime from "@von/provider-acp/server/AcpSessionRuntime";
+import { parseSessionModeState } from "@von/provider-acp/server/runtimeModel";
+import { acpProviderOptionDescriptors } from "@von/provider-acp/server/sessionConfig";
 import {
   DeferringFailedCheck,
   makeManagedServerProvider,
-} from "@deckcode/provider-core/server/managedProvider";
+} from "@von/provider-core/server/managedProvider";
 import {
   makeManualOnlyProviderMaintenanceCapabilities,
   type ProviderMaintenanceCapabilities,
-} from "@deckcode/provider-core/server/maintenanceResolver";
+} from "@von/provider-core/server/maintenanceResolver";
 import {
   buildServerProvider,
   isCommandMissingCause,
   type ServerProviderDraft,
-} from "@deckcode/provider-core/server/snapshotProbe";
+} from "@von/provider-core/server/snapshotProbe";
 
 import { antigravityThinkingConfig } from "./acp/AntigravityAcpSupport.ts";
 

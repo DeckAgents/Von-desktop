@@ -8,8 +8,8 @@ import {
   type DesktopUpdateChannel,
   type DesktopUpdateCheckResult,
   type DesktopUpdateState,
-} from "@deckcode/contracts";
-import { errorTag } from "@deckcode/shared/observability";
+} from "@von/contracts";
+import { errorTag } from "@von/shared/observability";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -43,8 +43,8 @@ import {
   normalizeDesktopUpdateReleaseNotes,
   releaseNotesOfOfferedVersion,
 } from "./releaseNotes.ts";
-import { desktopUpdateChannelOf } from "@deckcode/shared/cliRelease";
-import { compareSemverVersions } from "@deckcode/shared/semver";
+import { desktopUpdateChannelOf } from "@von/shared/cliRelease";
+import { compareSemverVersions } from "@von/shared/semver";
 import {
   createInitialDesktopUpdateState,
   reduceDesktopUpdateStateOnCheckFailure,
@@ -224,7 +224,7 @@ export class DesktopUpdates extends Context.Service<
       expectedVersion: string,
     ) => Effect.Effect<DesktopPreparedUpdateInstallResult>;
   }
->()("@deckcode/desktop/updates/DesktopUpdates") {}
+>()("@von/desktop/updates/DesktopUpdates") {}
 
 const {
   logInfo: logUpdaterInfo,

@@ -4,16 +4,16 @@ import type {
   OrchestrationV2ProviderGoal,
   OrchestrationV2ProviderSession,
   ThreadId,
-} from "@deckcode/contracts";
-import type { EnvironmentThreadShell, ThreadStructure } from "@deckcode/client-runtime/state/shell";
+} from "@von/contracts";
+import type { EnvironmentThreadShell, ThreadStructure } from "@von/client-runtime/state/shell";
 import {
   presentPendingBackgroundWork,
   presentProviderGoal,
   type RunStopPresentation,
-} from "@deckcode/client-runtime/state/thread-execution";
-import { childThreadInputsTitle } from "@deckcode/client-runtime/state/threads";
-import { commandDisplayText } from "@deckcode/client-runtime/work-log/command-label";
-import { formatDuration } from "@deckcode/shared/orchestrationTimingCopy";
+} from "@von/client-runtime/state/thread-execution";
+import { childThreadInputsTitle } from "@von/client-runtime/state/threads";
+import { commandDisplayText } from "@von/client-runtime/work-log/command-label";
+import { formatDuration } from "@von/shared/orchestrationTimingCopy";
 import * as DateTime from "effect/DateTime";
 import { msg, T, Var } from "gt-react";
 import {

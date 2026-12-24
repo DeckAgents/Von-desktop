@@ -8,10 +8,10 @@ import {
   type ThreadLinkedPullRequest,
   type ThreadId,
   type ThreadPullRequestLink,
-} from "@deckcode/contracts";
-import { resolveSelectableModel, type SelectableModelOption } from "@deckcode/shared/model";
+} from "@von/contracts";
+import { resolveSelectableModel, type SelectableModelOption } from "@von/shared/model";
 import type { AsyncResult } from "effect/reactivity";
-import type { PromptLinkPullRequest, PromptLinkRepository } from "@deckcode/shared/promptLinks";
+import type { PromptLinkPullRequest, PromptLinkRepository } from "@von/shared/promptLinks";
 import {
   threadPullRequestKeyOf,
   threadPullRequestsOf,

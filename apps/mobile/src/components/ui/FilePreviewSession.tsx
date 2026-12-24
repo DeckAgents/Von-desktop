@@ -1,4 +1,4 @@
-import { AssetWorkspaceAssetNotFoundError } from "@deckcode/contracts";
+import { AssetWorkspaceAssetNotFoundError } from "@von/contracts";
 import * as Schema from "effect/Schema";
 import { msg, useGT } from "gt-react-native";
 import * as Dialog from "./Dialog";

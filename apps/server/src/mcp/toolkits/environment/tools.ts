@@ -6,7 +6,7 @@ import {
   OrchestratorMcpFailure,
   ServerSettings,
   ServerSettingsPatch,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Schema from "effect/Schema";
 import { Tool, Toolkit } from "effect/ai";
 import * as ServerEnvironment from "../../../environment/ServerEnvironment.ts";

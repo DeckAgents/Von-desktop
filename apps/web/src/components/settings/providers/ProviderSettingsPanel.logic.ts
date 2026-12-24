@@ -1,4 +1,4 @@
-import type { EnvironmentConnectionPhase } from "@deckcode/client-runtime/connection";
+import type { EnvironmentConnectionPhase } from "@von/client-runtime/connection";
 import {
   AuthProvidersManageScope,
   type EnvironmentId,
@@ -8,7 +8,7 @@ import {
   sessionGrantsScope,
   type ServerSettings,
   type SessionGrantInput,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 export interface ProviderEnvironmentOptionLike {
   readonly environmentId: EnvironmentId;

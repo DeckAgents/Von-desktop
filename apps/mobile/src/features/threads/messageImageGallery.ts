@@ -1,5 +1,5 @@
-import type { ChatAttachment, EnvironmentId, ThreadId } from "@deckcode/contracts";
-import { imageMimeType } from "@deckcode/shared/image";
+import type { ChatAttachment, EnvironmentId, ThreadId } from "@von/contracts";
+import { imageMimeType } from "@von/shared/image";
 import type { FilePreviewItem } from "../../components/ui/FilePreviewModal.types";
 import { remoteAttachmentImageSource } from "../../lib/filePreviewGallery";
 import { markdownImageSources } from "../../lib/markdownImageSources";

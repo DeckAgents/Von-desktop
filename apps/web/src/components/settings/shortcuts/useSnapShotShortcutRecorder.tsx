@@ -1,11 +1,11 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import {
   isModifierPairShortcut,
   type SnapShotModifier,
   type SnapShotShortcut,
-} from "@deckcode/contracts";
-import { parseKeybindingShortcut } from "@deckcode/shared/keybindings";
+} from "@von/contracts";
+import { parseKeybindingShortcut } from "@von/shared/keybindings";
 import { useGT } from "gt-react";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { getDesktopSnapShotBridge } from "../../../lib/desktopSnapShot";

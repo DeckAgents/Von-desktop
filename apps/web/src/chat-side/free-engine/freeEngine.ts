@@ -4,7 +4,7 @@ import {
   type ProviderDriverKind,
   type ServerProvider,
   type ServerSettings,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 import type { FirstRunDecision } from "../../onboarding/firstRun.logic";
 

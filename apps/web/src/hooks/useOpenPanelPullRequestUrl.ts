@@ -1,11 +1,11 @@
-import { scopeProjectRef } from "@deckcode/client-runtime/environment";
-import { EnvironmentId, ProjectId, type ScopedThreadRef } from "@deckcode/contracts";
+import { scopeProjectRef } from "@von/client-runtime/environment";
+import { EnvironmentId, ProjectId, type ScopedThreadRef } from "@von/contracts";
 
 import {
   readPullRequestDetailSnapshot,
   resolvePullRequestReferenceHost,
 } from "../components/pullRequest/pullRequestDetail.logic";
-import { projectChangeRequestUrl } from "@deckcode/client-runtime/change-request-links";
+import { projectChangeRequestUrl } from "@von/client-runtime/change-request-links";
 import { selectActiveRightPanelSurface, useRightPanelStore } from "../stores/rightPanelStore";
 import { useProject } from "../state/entities";
 import { pullRequestEnvironment } from "../state/pullRequests";

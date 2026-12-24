@@ -1,4 +1,4 @@
-import { DatabaseReclaimError, type DatabaseStorageStatus } from "@deckcode/contracts";
+import { DatabaseReclaimError, type DatabaseStorageStatus } from "@von/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -32,11 +32,11 @@ export class DatabaseStorage extends Context.Service<
     /** Checks free space, then stops the server; its shutdown runs the offline repair. */
     readonly requestReclaim: Effect.Effect<void, DatabaseReclaimError>;
   }
->()("deck/persistence/DatabaseStorage") {}
+>()("von/persistence/DatabaseStorage") {}
 
 /** Stops this server so its desktop app or background service starts it again; null when run by hand. */
 export const ServerRestart = Context.Reference<Effect.Effect<void> | null>(
-  "deck/persistence/DatabaseStorage/ServerRestart",
+  "von/persistence/DatabaseStorage/ServerRestart",
   { defaultValue: () => null },
 );
 

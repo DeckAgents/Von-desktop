@@ -1,6 +1,6 @@
-import { runAtomCommand } from "@deckcode/client-runtime/state/runtime";
+import { runAtomCommand } from "@von/client-runtime/state/runtime";
 import { useAtomValue } from "@effect/atom-react";
-import { providerClients } from "@deckcode/client-runtime/provider-clients";
+import { providerClients } from "@von/client-runtime/provider-clients";
 import {
   type EnvironmentId,
   type ModelSelection,
@@ -13,7 +13,7 @@ import {
   type TextGeneratorConfig,
   type TextGeneratorKind,
   type TextGeneratorModel,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Effect from "effect/Effect";
 import { msg, useMessages } from "gt-react";
 import * as Option from "effect/Option";

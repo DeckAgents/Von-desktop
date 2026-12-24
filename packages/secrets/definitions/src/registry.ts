@@ -1,5 +1,5 @@
-import { makeSecretProviderDefinitionRegistry } from "@deckcode/secret-provider-core/shared/definition";
-import * as OnePassword from "@deckcode/secret-provider-onepassword/shared/definition";
+import { makeSecretProviderDefinitionRegistry } from "@von/secret-provider-core/shared/definition";
+import * as OnePassword from "@von/secret-provider-onepassword/shared/definition";
 
 export const builtInSecretProviderDefinitions = makeSecretProviderDefinitionRegistry([
   OnePassword.definition,

@@ -1,4 +1,4 @@
-import type { ImportedMessage } from "@deckcode/contracts";
+import type { ImportedMessage } from "@von/contracts";
 
 import {
   buildThread,

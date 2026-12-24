@@ -6,7 +6,7 @@ import type {
   ResourceTelemetryAggregate,
   ResourceTelemetryProcess,
   ResourceTelemetryProcessCategory,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 

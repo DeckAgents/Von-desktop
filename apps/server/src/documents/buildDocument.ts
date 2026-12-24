@@ -2,7 +2,7 @@ import {
   DocumentBuildError,
   type CreateDocumentInput,
   type DocumentContent,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Schema from "effect/Schema";
 
 import { buildDocx } from "./buildDocx.ts";

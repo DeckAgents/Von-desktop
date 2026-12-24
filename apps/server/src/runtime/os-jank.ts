@@ -1,4 +1,4 @@
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import * as HostProcess from "@von/shared/HostProcess";
 import {
   buildEnvironmentCaptureCommand,
   extractEnvironmentValues,
@@ -10,7 +10,7 @@ import {
   resolveWindowsEnvironment,
   setWindowsPath,
   WindowsShellEnvironment,
-} from "@deckcode/shared/shell";
+} from "@von/shared/shell";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

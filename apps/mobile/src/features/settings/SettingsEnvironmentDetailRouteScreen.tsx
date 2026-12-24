@@ -1,5 +1,5 @@
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
-import { serverUpdateFailureText } from "@deckcode/client-runtime/state/server";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
+import { serverUpdateFailureText } from "@von/client-runtime/state/server";
 import { T, useGT, useMessages, Var } from "gt-react-native";
 import * as Dialog from "../../components/ui/Dialog";
 import { useAtom, useAtomValue } from "@effect/atom-react";
@@ -9,10 +9,10 @@ import {
   AuthOrchestrationReadScope,
   type EnvironmentId,
   type ServerProvider,
-} from "@deckcode/contracts";
-import { settlePromise, squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
-import { managedUpdatesDenial } from "@deckcode/client-runtime/contract-labels";
-import { sessionPermissionsUnavailableMessage } from "@deckcode/shared/authScopeOptions";
+} from "@von/contracts";
+import { settlePromise, squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
+import { managedUpdatesDenial } from "@von/client-runtime/contract-labels";
+import { sessionPermissionsUnavailableMessage } from "@von/shared/authScopeOptions";
 import * as Cause from "effect/Cause";
 import * as Exit from "effect/Exit";
 import { AsyncResult } from "effect/reactivity";

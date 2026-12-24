@@ -2,15 +2,15 @@ import type {
   StorageCleanupReport,
   StorageCleanupSettings,
   WorktreeCleanupRules,
-} from "@deckcode/contracts";
-import { resolvePastedPath } from "@deckcode/shared/path";
-import { resolveWorktreeCleanup } from "@deckcode/shared/projectSettings";
+} from "@von/contracts";
+import { resolvePastedPath } from "@von/shared/path";
+import { resolveWorktreeCleanup } from "@von/shared/projectSettings";
 import { useRef, useState } from "react";
 import { useAtomValue } from "@effect/atom-react";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import { formatBytes } from "../../../lib/formatBytes";
 import { environmentAtomList, environmentIdsKey } from "../../../state/environmentAtomList";
 import { serverEnvironment } from "../../../state/server";

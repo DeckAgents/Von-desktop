@@ -1,17 +1,17 @@
 import { msg } from "gt-react";
 import { m } from "~/i18n/messages";
-import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
-import type { UnifiedSettings } from "@deckcode/contracts";
+import type { EnvironmentProject } from "@von/client-runtime/state/shell";
+import type { UnifiedSettings } from "@von/contracts";
 import { useStableCallback } from "../../../hooks/useStableCallback";
-import { scopeProjectRef } from "@deckcode/client-runtime/environment";
-import { resolveProjectSettings } from "@deckcode/shared/projectSettings";
+import { scopeProjectRef } from "@von/client-runtime/environment";
+import { resolveProjectSettings } from "@von/shared/projectSettings";
 import { useNavigate } from "@tanstack/react-router";
 import { DEFAULT_INTERACTION_MODE } from "../../../types";
 import { newDraftId, newThreadId } from "~/lib/utils";
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@deckcode/client-runtime/state/project-grouping";
+} from "@von/client-runtime/state/project-grouping";
 import { buildDraftThreadRouteParams } from "../../../utils/threadRoutes";
 import {
   type DraftCheckoutPullRequest,

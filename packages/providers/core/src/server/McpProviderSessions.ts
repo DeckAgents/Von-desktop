@@ -1,9 +1,9 @@
 // @effect-diagnostics nodeBuiltinImport:off -- Pure synchronous hashing keeps page matching bounded without a runtime dependency.
 import * as NodeCrypto from "node:crypto";
-import type { ProviderApprovalPushHooks, ProviderInstanceId, ThreadId } from "@deckcode/contracts";
-import type { HtmlRenderReference } from "@deckcode/shared/htmlRender";
-import { stableStringify } from "@deckcode/shared/relaySigning";
-import { resolveT3McpToolId } from "@deckcode/shared/deckMcpToolPresentation";
+import type { ProviderApprovalPushHooks, ProviderInstanceId, ThreadId } from "@von/contracts";
+import type { HtmlRenderReference } from "@von/shared/htmlRender";
+import { stableStringify } from "@von/shared/relaySigning";
+import { resolveT3McpToolId } from "@von/shared/deckMcpToolPresentation";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -152,7 +152,7 @@ export class McpProviderSessions extends Context.Service<
       id: string,
     ) => Effect.Effect<KeptApprovalRequest | undefined>;
   }
->()("@deckcode/provider-core/server/McpProviderSessions") {}
+>()("@von/provider-core/server/McpProviderSessions") {}
 
 interface PageInput {
   readonly html?: unknown;

@@ -1,5 +1,5 @@
-import { resolveLinkedThreadOpen } from "@deckcode/client-runtime/linked-thread";
-import type { EnvironmentId, ScopedThreadRef } from "@deckcode/contracts";
+import { resolveLinkedThreadOpen } from "@von/client-runtime/linked-thread";
+import type { EnvironmentId, ScopedThreadRef } from "@von/contracts";
 
 import { useEnvironments } from "../../state/environments";
 import { useLinkedEnvironments } from "../../state/peerLinks";

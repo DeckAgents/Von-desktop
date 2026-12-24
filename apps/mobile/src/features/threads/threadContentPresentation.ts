@@ -1,5 +1,5 @@
-import { type EnvironmentConnectionPhase } from "@deckcode/client-runtime/connection";
-import type { EnvironmentThreadStatus } from "@deckcode/client-runtime/state/threads";
+import { type EnvironmentConnectionPhase } from "@von/client-runtime/connection";
+import type { EnvironmentThreadStatus } from "@von/client-runtime/state/threads";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";

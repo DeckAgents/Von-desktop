@@ -32,7 +32,7 @@
 
 ## Overview
 
-**Deck Code** (`@deckcode/monorepo`) is an open-source, local-first AI coding workspace and multi-agent orchestration platform built with TypeScript, Effect, Electron, and React. It gives developers a single interface across **Desktop**, **Web**, and **Mobile** to orchestrate coding agents, manage isolated **Git worktrees**, review diffs and pull requests, connect issue trackers, and switch seamlessly between **Chat** and **Code** workflows.
+**Deck Code** (`@von/monorepo`) is an open-source, local-first AI coding workspace and multi-agent orchestration platform built with TypeScript, Effect, Electron, and React. It gives developers a single interface across **Desktop**, **Web**, and **Mobile** to orchestrate coding agents, manage isolated **Git worktrees**, review diffs and pull requests, connect issue trackers, and switch seamlessly between **Chat** and **Code** workflows.
 
 ## Supported AI Providers & Agents
 
@@ -65,11 +65,11 @@ Deck Code uses modular provider packages so you can run, compare, and switch bet
 ```text
 deck-code/
 ├── apps/
-│   ├── desktop/          # Electron desktop application (@deckcode/desktop)
-│   ├── marketing/        # Astro marketing & landing site (@deckcode/marketing)
+│   ├── desktop/          # Electron desktop application (@von/desktop)
+│   ├── marketing/        # Astro marketing & landing site (@von/marketing)
 │   ├── mobile/           # Mobile client application
 │   ├── server/           # Backend server & orchestration runtime (deck)
-│   └── web/              # React web frontend application (@deckcode/web)
+│   └── web/              # React web frontend application (@von/web)
 ├── packages/
 │   ├── core/             # client-runtime, contracts, shared
 │   ├── providers/        # AI provider integrations (acp, core, cursor, opencode, grok, kiro, muse, pi, ...)

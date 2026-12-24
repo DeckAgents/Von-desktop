@@ -1,6 +1,6 @@
 import JSZip from "jszip";
 
-import type { DocumentContent } from "@deckcode/contracts";
+import type { DocumentContent } from "@von/contracts";
 
 /**
  * ZIP archives fold produced files together. `archiveMembers` carry either UTF-8 text or the

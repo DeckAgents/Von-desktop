@@ -5,7 +5,7 @@ import type * as Schema from "effect/Schema";
 import {
   SAVED_VIEW_NAME_MAX_LENGTH,
   savedViewNameError,
-} from "@deckcode/client-runtime/saved-views";
+} from "@von/client-runtime/saved-views";
 
 import { getLocalStorageItem, useLocalStorage } from "../../hooks/useLocalStorage";
 import { randomUUID } from "../../lib/utils";

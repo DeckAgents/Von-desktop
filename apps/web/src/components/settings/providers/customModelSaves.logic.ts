@@ -2,7 +2,7 @@ import {
   type CustomModelDefinition,
   readCustomModelEntries,
   toCustomModelSetting,
-} from "@deckcode/shared/model";
+} from "@von/shared/model";
 
 export interface CustomModelSave {
   readonly models: ReadonlyArray<CustomModelDefinition>;

@@ -1,5 +1,5 @@
-import { pullRequestChecksRefreshIntervalMs } from "@deckcode/client-runtime/pull-request-checks";
-import type { PullRequestCheck } from "@deckcode/contracts";
+import { pullRequestChecksRefreshIntervalMs } from "@von/client-runtime/pull-request-checks";
+import type { PullRequestCheck } from "@von/contracts";
 
 import { useLiveRefresh } from "./useLiveRefresh";
 

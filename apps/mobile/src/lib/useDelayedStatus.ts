@@ -2,7 +2,7 @@ import {
   delayedStatusDeadline,
   shownDelayedStatus,
   stepDelayedStatus,
-} from "@deckcode/client-runtime/delayed-status";
+} from "@von/client-runtime/delayed-status";
 import { useState } from "react";
 
 import { useDeadlinePassed } from "./clock";

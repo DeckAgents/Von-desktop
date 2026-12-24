@@ -1,11 +1,11 @@
-import type { DeviceHubAccess } from "@deckcode/client-runtime/device/hub-access";
-import type { PreviewStreamHostSetup } from "@deckcode/contracts";
+import type { DeviceHubAccess } from "@von/client-runtime/device/hub-access";
+import type { PreviewStreamHostSetup } from "@von/contracts";
 import type {
   PreviewStreamControl,
   PreviewStreamDownload,
   PreviewStreamFileChooser,
   PreviewStreamSelectMenu,
-} from "@deckcode/client-runtime/preview/server-browser-stream";
+} from "@von/client-runtime/preview/server-browser-stream";
 
 export interface PreviewStreamConfiguration {
   readonly access: DeviceHubAccess;

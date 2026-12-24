@@ -1,11 +1,11 @@
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
 import { msg, T, useGT, useMessages } from "gt-react-native";
 import * as Dialog from "../../components/ui/Dialog";
 import { ConnectionTraceId } from "./ConnectionTraceId";
 import { SymbolView } from "../../components/ui/AppSymbol";
-import { hasSavedBearerRoute, hostFreezeNotice } from "@deckcode/client-runtime/connection";
-import type { AtomCommandResult } from "@deckcode/client-runtime/state/runtime";
-import { type EnvironmentId, resolveEnvironmentMachineKind } from "@deckcode/contracts";
+import { hasSavedBearerRoute, hostFreezeNotice } from "@von/client-runtime/connection";
+import type { AtomCommandResult } from "@von/client-runtime/state/runtime";
+import { type EnvironmentId, resolveEnvironmentMachineKind } from "@von/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";

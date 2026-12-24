@@ -1,5 +1,5 @@
-import { createReviewEnvironmentAtoms } from "@deckcode/client-runtime/state/review";
-import type { EnvironmentId, ReviewDiffPreviewSource } from "@deckcode/contracts";
+import { createReviewEnvironmentAtoms } from "@von/client-runtime/state/review";
+import type { EnvironmentId, ReviewDiffPreviewSource } from "@von/contracts";
 import * as Effect from "effect/Effect";
 import { Atom } from "effect/reactivity";
 

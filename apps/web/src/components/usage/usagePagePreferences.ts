@@ -1,4 +1,4 @@
-import { UsageProviderKind } from "@deckcode/contracts";
+import { UsageProviderKind } from "@von/contracts";
 import * as Schema from "effect/Schema";
 
 import { getLocalStorageItem, setLocalStorageItem } from "../../hooks/useLocalStorage";

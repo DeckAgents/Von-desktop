@@ -1,5 +1,5 @@
-import type { ModelSelection, NotebookKind } from "@deckcode/contracts";
-import type { ProjectSettingSource } from "@deckcode/shared/projectSettings";
+import type { ModelSelection, NotebookKind } from "@von/contracts";
+import type { ProjectSettingSource } from "@von/shared/projectSettings";
 
 import { normalizeProjectKind } from "./chatPersona.ts";
 

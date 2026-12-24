@@ -11,19 +11,19 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import { AppState, Platform } from "react-native";
 import { msg } from "gt-react-native";
-import type { EnvironmentId } from "@deckcode/contracts";
+import type { EnvironmentId } from "@von/contracts";
 import {
   type RelayDeviceRegistrationRequest,
   type RelayAgentActivitySnapshotResponse,
   type RelayLiveActivityRegistrationRequest,
-} from "@deckcode/contracts/relay";
-import { findErrorTraceId } from "@deckcode/client-runtime/errors";
-import { ManagedRelay } from "@deckcode/client-runtime/relay";
+} from "@von/contracts/relay";
+import { findErrorTraceId } from "@von/client-runtime/errors";
+import { ManagedRelay } from "@von/client-runtime/relay";
 import {
   isAtomCommandInterrupted,
   settleAsyncResult,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 
 import { m } from "../../i18n/messages";
 import { runtime } from "../../lib/runtime";

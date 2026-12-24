@@ -1,5 +1,5 @@
-import { listensOnLoopback } from "@deckcode/shared/hostClassification";
-import * as NetService from "@deckcode/shared/Net";
+import { listensOnLoopback } from "@von/shared/hostClassification";
+import * as NetService from "@von/shared/Net";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

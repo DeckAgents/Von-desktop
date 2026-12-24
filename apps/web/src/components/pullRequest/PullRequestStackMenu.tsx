@@ -3,8 +3,8 @@ import type {
   PullRequestRef,
   PullRequestStack,
   PullRequestMergeMethod,
-} from "@deckcode/contracts";
-import { squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
+} from "@von/contracts";
+import { squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
 import { ClockIcon, RefreshCwIcon, TriangleAlertIcon, XIcon } from "lucide-react";
 import { msg, T, useGT, Var } from "gt-react";
 import { useState } from "react";

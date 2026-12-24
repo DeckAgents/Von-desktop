@@ -1,9 +1,9 @@
-import type { UsageProviderKind } from "@deckcode/contracts";
+import type { UsageProviderKind } from "@von/contracts";
 import type {
   TranscriptUsageFormat,
   UsageRecord,
   UsageSpeed,
-} from "@deckcode/provider-core/server/usage";
+} from "@von/provider-core/server/usage";
 import * as Schema from "effect/Schema";
 
 import { CLAUDE_SYNTHETIC_MODEL } from "../provider/Drivers/claudeUsage.ts";

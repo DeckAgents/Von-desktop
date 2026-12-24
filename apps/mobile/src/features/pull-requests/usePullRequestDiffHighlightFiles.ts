@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { EnvironmentId } from "@deckcode/contracts";
+import { EnvironmentId } from "@von/contracts";
 import * as Option from "effect/Option";
 
 import { environmentCatalog } from "../../connection/catalog";

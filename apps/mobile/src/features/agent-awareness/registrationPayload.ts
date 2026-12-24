@@ -1,4 +1,4 @@
-import type { RelayDeviceRegistrationRequest } from "@deckcode/contracts/relay";
+import type { RelayDeviceRegistrationRequest } from "@von/contracts/relay";
 
 import type { Preferences } from "../../persistence/mobile-preferences";
 import { supportsAgentAwarenessPush } from "./capabilities";

@@ -1,6 +1,6 @@
-import { createDeviceEnvironmentAtoms } from "@deckcode/client-runtime/state/device";
-import { resolveDeviceHubAccess } from "@deckcode/client-runtime/state/deviceHubAccess";
-import type { EnvironmentId, ThreadId } from "@deckcode/contracts";
+import { createDeviceEnvironmentAtoms } from "@von/client-runtime/state/device";
+import { resolveDeviceHubAccess } from "@von/client-runtime/state/deviceHubAccess";
+import type { EnvironmentId, ThreadId } from "@von/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";

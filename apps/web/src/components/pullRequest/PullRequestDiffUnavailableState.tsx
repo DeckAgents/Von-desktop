@@ -1,4 +1,4 @@
-import type { ScopedThreadRef, SourceControlProviderKind } from "@deckcode/contracts";
+import type { ScopedThreadRef, SourceControlProviderKind } from "@von/contracts";
 import { T, useMessages, Var } from "gt-react";
 import { ExternalLinkIcon, TriangleAlertIcon } from "lucide-react";
 

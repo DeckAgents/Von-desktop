@@ -1,4 +1,4 @@
-import { DECKCHAT_PLAN_TUNNEL_LIMITS } from "@deckcode/contracts/relay";
+import { DECKCHAT_PLAN_TUNNEL_LIMITS } from "@von/contracts/relay";
 import { TriangleAlertIcon } from "lucide-react";
 import { msg, T, useGT } from "gt-react";
 import type { ReactNode } from "react";

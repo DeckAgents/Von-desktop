@@ -1,6 +1,6 @@
 import { T, useGT, useLocale, Var } from "gt-react";
-import { formatPercent, formatTokens, formatUsd } from "@deckcode/shared/usageFormat";
-import { isModelCostUnknown, type ModelTotals } from "@deckcode/shared/usageMerge";
+import { formatPercent, formatTokens, formatUsd } from "@von/shared/usageFormat";
+import { isModelCostUnknown, type ModelTotals } from "@von/shared/usageMerge";
 
 import { mergeAnsweredUsage, type EnvironmentUsageStatus } from "../../state/usage";
 import { ProviderInstanceIcon } from "../chat/model-picker/ProviderInstanceIcon";

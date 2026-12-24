@@ -1,9 +1,9 @@
 import type {
   EnvironmentPresentation,
   PreparedConnection,
-} from "@deckcode/client-runtime/connection";
-import { connectionCatalogDisplayUrl } from "@deckcode/client-runtime/connection";
-import type { EnvironmentId, ServerConfig } from "@deckcode/contracts";
+} from "@von/client-runtime/connection";
+import { connectionCatalogDisplayUrl } from "@von/client-runtime/connection";
+import type { EnvironmentId, ServerConfig } from "@von/contracts";
 import * as Option from "effect/Option";
 import { Atom } from "effect/reactivity";
 

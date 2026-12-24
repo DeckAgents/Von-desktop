@@ -1,4 +1,4 @@
-import type { MemoryCategory, MemoryFact, MemoryFactKind, MemoryScope } from "@deckcode/contracts";
+import type { MemoryCategory, MemoryFact, MemoryFactKind, MemoryScope } from "@von/contracts";
 
 const TRANSIENT_TASK_PATTERNS: ReadonlyArray<RegExp> = [
   /^(?:please\s+)?(?:fix|debug|check|refactor|update|edit|delete|remove|add|create|run|test|build|deploy|explain|summarize|find|search|look at)\b/i,

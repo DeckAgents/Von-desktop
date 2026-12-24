@@ -1,13 +1,13 @@
 import {
   createMcpApprovalCodeCommand,
   createPeerPairingCodeCommand,
-} from "@deckcode/client-runtime/state/peerPairingCode";
-import { runAtomCommand, squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/peerPairingCode";
+import { runAtomCommand, squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
 import type {
   AuthMcpClientAccess,
   AuthPairingCredentialResult,
   EnvironmentId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Result from "effect/Result";
 
 import { connectionAtomRuntime } from "../connection/runtime";

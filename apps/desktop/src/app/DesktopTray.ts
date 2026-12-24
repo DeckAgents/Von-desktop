@@ -1,4 +1,4 @@
-import type { DesktopTrayRecentItem } from "@deckcode/contracts";
+import type { DesktopTrayRecentItem } from "@von/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -29,7 +29,7 @@ export class DesktopTray extends Context.Service<
   {
     readonly setRecentItems: (items: ReadonlyArray<DesktopTrayRecentItem>) => Effect.Effect<void>;
   }
->()("@deckcode/desktop/app/DesktopTray") {}
+>()("@von/desktop/app/DesktopTray") {}
 
 const { logWarning: logTrayWarning } = makeComponentLogger("desktop-tray");
 

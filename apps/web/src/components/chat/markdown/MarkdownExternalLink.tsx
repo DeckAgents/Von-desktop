@@ -1,8 +1,8 @@
-import { faviconUrlForOrigin } from "@deckcode/shared/favicon";
+import { faviconUrlForOrigin } from "@von/shared/favicon";
 import { GlobeIcon } from "lucide-react";
 import { Children, memo, useState, type ReactNode } from "react";
 
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
 
 import { cn } from "../../../lib/utils";
 import { sourceControlIcon } from "../../../utils/sourceControlPresentation";

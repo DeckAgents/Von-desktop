@@ -1,4 +1,4 @@
-import { isListedThreadLineage } from "@deckcode/contracts";
+import { isListedThreadLineage } from "@von/contracts";
 
 import type { EnvironmentProject, EnvironmentThreadShell } from "./models.ts";
 import { mFallback, msg } from "gt-i18n";

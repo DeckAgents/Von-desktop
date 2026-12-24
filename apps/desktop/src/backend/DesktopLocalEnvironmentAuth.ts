@@ -1,7 +1,7 @@
-import { bootstrapRemoteBearerSession } from "@deckcode/client-runtime/authorization";
-import type { RemoteEnvironmentRequestError } from "@deckcode/client-runtime/rpc";
-import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@deckcode/contracts";
-import { currentDesktopBootstrapToken } from "@deckcode/shared/desktopBootstrapToken";
+import { bootstrapRemoteBearerSession } from "@von/client-runtime/authorization";
+import type { RemoteEnvironmentRequestError } from "@von/client-runtime/rpc";
+import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@von/contracts";
+import { currentDesktopBootstrapToken } from "@von/shared/desktopBootstrapToken";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -63,7 +63,7 @@ export class DesktopLocalEnvironmentAuth extends Context.Service<
   {
     readonly getBearerToken: Effect.Effect<string, DesktopLocalEnvironmentAuthError>;
   }
->()("@deckcode/desktop/backend/DesktopLocalEnvironmentAuth") {}
+>()("@von/desktop/backend/DesktopLocalEnvironmentAuth") {}
 
 /** @public */
 export const make = Effect.gen(function* () {

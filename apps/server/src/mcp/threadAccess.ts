@@ -13,14 +13,14 @@ import {
   type RuntimeMode,
   ThreadId,
   type OrchestrationV2ThreadShell,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   hasThreadLinks,
   parseThreadLinkHref,
   threadLinkCandidates,
   threadLinkRefs,
-} from "@deckcode/shared/threadLinks";
-import { hasPendingBackgroundSubagent } from "@deckcode/shared/orchestrationV2PendingBackgroundWork";
+} from "@von/shared/threadLinks";
+import { hasPendingBackgroundSubagent } from "@von/shared/orchestrationV2PendingBackgroundWork";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 

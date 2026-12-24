@@ -1,4 +1,4 @@
-import { createRuntimeCommand } from "@deckcode/client-runtime/state/runtime";
+import { createRuntimeCommand } from "@von/client-runtime/state/runtime";
 import * as Effect from "effect/Effect";
 import { AsyncResult, Atom, type AtomRegistry } from "effect/reactivity";
 

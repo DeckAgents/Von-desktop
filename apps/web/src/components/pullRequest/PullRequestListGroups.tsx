@@ -1,4 +1,4 @@
-import type { EnvironmentId, PullRequestAction } from "@deckcode/contracts";
+import type { EnvironmentId, PullRequestAction } from "@von/contracts";
 import { EyeIcon, LayersIcon, PenLineIcon, UsersIcon, type LucideIcon } from "lucide-react";
 import { useMessages } from "gt-react";
 import { useDeferredValue, type RefCallback } from "react";

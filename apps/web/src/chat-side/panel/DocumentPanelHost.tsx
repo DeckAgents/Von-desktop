@@ -3,8 +3,8 @@ import type {
   GeneratedDocument,
   ProjectId,
   ScopedThreadRef,
-} from "@deckcode/contracts";
-import { scopeThreadRef, scopedThreadKey } from "@deckcode/client-runtime/environment";
+} from "@von/contracts";
+import { scopeThreadRef, scopedThreadKey } from "@von/client-runtime/environment";
 import { useEffect, useState } from "react";
 
 import { observeResize } from "~/lib/observeResize";

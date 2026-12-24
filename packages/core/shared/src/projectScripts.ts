@@ -1,4 +1,4 @@
-import type { ProjectId, ProjectScript, ServerSettings } from "@deckcode/contracts";
+import type { ProjectId, ProjectScript, ServerSettings } from "@von/contracts";
 
 type ProjectScriptSettings = Pick<
   ServerSettings,

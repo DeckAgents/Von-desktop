@@ -4,11 +4,11 @@ import {
   type ModelSelection,
   type ServerProviderModel,
   TextGenerationError,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import type { MuseSettings } from "../settings.ts";
-import { sanitizeBranchFragment, sanitizeFeatureBranchName } from "@deckcode/shared/git";
-import { getModelSelectionStringOptionValue } from "@deckcode/shared/model";
-import { extractJsonObject } from "@deckcode/shared/schemaJson";
+import { sanitizeBranchFragment, sanitizeFeatureBranchName } from "@von/shared/git";
+import { getModelSelectionStringOptionValue } from "@von/shared/model";
+import { extractJsonObject } from "@von/shared/schemaJson";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
@@ -22,23 +22,23 @@ import {
 } from "./sdk.ts";
 import { museModelCapabilities, resolveMuseReasoningEffort } from "./modelCatalog.ts";
 import { isMuseUsageLimitFailure } from "./usageLimits.ts";
-import type { ProviderTextGeneration } from "@deckcode/provider-core/server/textGeneration";
+import type { ProviderTextGeneration } from "@von/provider-core/server/textGeneration";
 import {
   generatedThreadTitle,
   investigationUnsupported,
   TranscriptionPostProcessingOutput,
-} from "@deckcode/provider-core/server/textGenerationOperations";
+} from "@von/provider-core/server/textGenerationOperations";
 import {
   buildBranchNamePrompt,
   buildCommitMessagePrompt,
   buildPrContentPrompt,
   buildThreadTitlePrompt,
-} from "@deckcode/provider-core/server/textGenerationPrompts";
+} from "@von/provider-core/server/textGenerationPrompts";
 import {
   sanitizeCommitSubject,
   sanitizePrTitle,
   toJsonSchemaObject,
-} from "@deckcode/provider-core/server/textGenerationUtils";
+} from "@von/provider-core/server/textGenerationUtils";
 
 const SessionStarted = Schema.Struct({ session: Schema.Struct({ sessionId: Schema.String }) });
 const ItemNotification = Schema.Struct({

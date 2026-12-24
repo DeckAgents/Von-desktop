@@ -1,7 +1,7 @@
 import { DeviceHostUpdates } from "./DeviceHostUpdates";
-import type { DevicePlatform, DeviceServiceState, EnvironmentId } from "@deckcode/contracts";
+import type { DevicePlatform, DeviceServiceState, EnvironmentId } from "@von/contracts";
 import { Check, CircleAlert } from "lucide-react";
-import { AuthSettingsWriteScope } from "@deckcode/contracts";
+import { AuthSettingsWriteScope } from "@von/contracts";
 import { useAtomMount } from "@effect/atom-react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { useState } from "react";

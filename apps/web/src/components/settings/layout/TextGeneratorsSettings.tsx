@@ -6,8 +6,8 @@ import {
   type ServerProvider,
   TextGeneratorConfig,
   type TextGeneratorModel,
-} from "@deckcode/contracts";
-import { pickModelSelection } from "@deckcode/shared/model";
+} from "@von/contracts";
+import { pickModelSelection } from "@von/shared/model";
 import { AsyncResult } from "effect/reactivity";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

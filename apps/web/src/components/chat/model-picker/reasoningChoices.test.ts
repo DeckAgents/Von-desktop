@@ -1,4 +1,4 @@
-import type { SelectProviderOptionDescriptor } from "@deckcode/contracts";
+import type { SelectProviderOptionDescriptor } from "@von/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { reasoningChoices } from "./reasoningChoices";

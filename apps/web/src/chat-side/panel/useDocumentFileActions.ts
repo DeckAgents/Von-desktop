@@ -1,6 +1,6 @@
-import type { EnvironmentId, GeneratedDocument } from "@deckcode/contracts";
-import { resolveAssetUrl } from "@deckcode/client-runtime/state/assets";
-import { squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
+import type { EnvironmentId, GeneratedDocument } from "@von/contracts";
+import { resolveAssetUrl } from "@von/client-runtime/state/assets";
+import { squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
 import { msg } from "gt-react";
 
 import { downloadMedia } from "~/components/media/mediaContent";

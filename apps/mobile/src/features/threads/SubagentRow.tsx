@@ -1,15 +1,15 @@
-import { scopeProjectRef, scopeThreadRef } from "@deckcode/client-runtime/environment";
+import { scopeProjectRef, scopeThreadRef } from "@von/client-runtime/environment";
 import {
   normalizeProviderAccentColor,
   resolveProviderInstanceDisplayName,
   shouldShowInstanceBadge,
-} from "@deckcode/client-runtime/state/provider-instance-display";
+} from "@von/client-runtime/state/provider-instance-display";
 import {
   resolveSubagentMetadata,
   subagentCardDetail,
-} from "@deckcode/client-runtime/state/subagent-display";
-import { formatSubagentEffort } from "@deckcode/client-runtime/state/thread-execution";
-import type { EnvironmentId, OrchestrationV2Subagent } from "@deckcode/contracts";
+} from "@von/client-runtime/state/subagent-display";
+import { formatSubagentEffort } from "@von/client-runtime/state/thread-execution";
+import type { EnvironmentId, OrchestrationV2Subagent } from "@von/contracts";
 import { msg, T, useMessages, Var } from "gt-react-native";
 import type { ReactNode } from "react";
 import { View } from "react-native";

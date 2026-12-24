@@ -11,8 +11,8 @@ import {
   type ThreadPullRequestLink,
   type ThreadId,
   type ThreadPullRequestWatch,
-} from "@deckcode/contracts";
-import { commandIndicatesFailure } from "@deckcode/shared/toolOutput";
+} from "@von/contracts";
+import { commandIndicatesFailure } from "@von/shared/toolOutput";
 import {
   changeRequestsClosedBy,
   isChangeRequestCloseCommand,
@@ -40,7 +40,7 @@ import * as Stream from "effect/Stream";
 import {
   type ProviderChangeRequestWatchFingerprint,
   PullRequestProviderError,
-} from "@deckcode/source-control-core/server/PullRequestProvider";
+} from "@von/source-control-core/server/PullRequestProvider";
 import * as PullRequestService from "../pullRequest/PullRequestService.ts";
 import { forkParked } from "../runtime/serverActivation.ts";
 import * as Orchestrator from "./Orchestrator.ts";
@@ -240,7 +240,7 @@ export class PullRequestWatchReactor extends Context.Service<
     readonly start: () => Effect.Effect<void, never, Scope.Scope>;
     readonly sweep: Effect.Effect<void>;
   }
->()("deck/orchestration-v2/PullRequestWatchReactor") {}
+>()("von/orchestration-v2/PullRequestWatchReactor") {}
 
 /** @public */
 export const make = Effect.gen(function* () {

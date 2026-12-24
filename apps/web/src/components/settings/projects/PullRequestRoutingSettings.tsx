@@ -1,10 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
-import { resolveEnvironmentMachineKind } from "@deckcode/contracts";
+import { resolveEnvironmentMachineKind } from "@von/contracts";
 import {
   pullRequestRoutingConnectionKey,
   pullRequestRoutingPermissionFor,
   type PullRequestRoutingPermission,
-} from "@deckcode/client-runtime/connection";
+} from "@von/client-runtime/connection";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { useState } from "react";
 

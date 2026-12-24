@@ -1,16 +1,16 @@
 import { ProviderInstanceIcon } from "../chat/model-picker/ProviderInstanceIcon";
-import type { UsageProviderKind } from "@deckcode/contracts";
+import type { UsageProviderKind } from "@von/contracts";
 import { T, useGT, useLocale, useMessages } from "gt-react";
 import { useLayoutEffect, useRef, useState } from "react";
 
-import type { DailyTotals, HourlyTotals } from "@deckcode/shared/usageMerge";
+import type { DailyTotals, HourlyTotals } from "@von/shared/usageMerge";
 import {
   formatDayShort,
   formatHourShort,
   formatTokens,
   formatUsd,
-} from "@deckcode/shared/usageFormat";
-import { formatRelativeHourShort } from "@deckcode/shared/usageFormatCopy";
+} from "@von/shared/usageFormat";
+import { formatRelativeHourShort } from "@von/shared/usageFormatCopy";
 import { cn } from "~/lib/utils";
 import { PROVIDER_ORDER, PROVIDER_PRESENTATION } from "./usageProviders";
 import { observeResize } from "~/lib/observeResize";

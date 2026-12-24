@@ -12,10 +12,10 @@ import {
   type OrchestrationV2ThreadProjection,
   type ThreadGuestMessage,
   type ThreadGuestMessageStatus,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { formatAttachmentSize } from "@deckcode/client-runtime/state/attachments";
+import { formatAttachmentSize } from "@von/client-runtime/state/attachments";
 import { ArrowUpIcon, PaperclipIcon, XIcon } from "lucide-react";
 import {
   useEffect,

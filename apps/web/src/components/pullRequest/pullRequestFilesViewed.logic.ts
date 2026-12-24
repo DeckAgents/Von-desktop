@@ -1,4 +1,4 @@
-import type { PullRequestFileViewedState, PullRequestFilesViewedResult } from "@deckcode/contracts";
+import type { PullRequestFileViewedState, PullRequestFilesViewedResult } from "@von/contracts";
 
 export type FileViewedStates = ReadonlyMap<string, PullRequestFileViewedState>;
 

@@ -43,16 +43,16 @@ import {
   ClaudeSettings,
   CodexSettings,
   ProviderInstanceId,
-} from "@deckcode/contracts";
-import { makeKeyedCoalescingWorker } from "@deckcode/shared/KeyedCoalescingWorker";
-import * as KeyedLock from "@deckcode/shared/KeyedLock";
-import { AgentScope } from "@deckcode/shared/AgentScope";
-import { stripAppImageRuntimeEnv } from "@deckcode/shared/appImageRuntimeEnv";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { SpawnExecutableResolution, mergePathEntries } from "@deckcode/shared/shell";
+} from "@von/contracts";
+import { makeKeyedCoalescingWorker } from "@von/shared/KeyedCoalescingWorker";
+import * as KeyedLock from "@von/shared/KeyedLock";
+import { AgentScope } from "@von/shared/AgentScope";
+import { stripAppImageRuntimeEnv } from "@von/shared/appImageRuntimeEnv";
+import * as HostProcess from "@von/shared/HostProcess";
+import { SpawnExecutableResolution, mergePathEntries } from "@von/shared/shell";
 
-import { acpRegistryManagedBinaryDirectories } from "@deckcode/provider-acp-registry/server";
-import { getTerminalLabel } from "@deckcode/shared/terminalLabels";
+import { acpRegistryManagedBinaryDirectories } from "@von/provider-acp-registry/server";
+import { getTerminalLabel } from "@von/shared/terminalLabels";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
@@ -76,18 +76,18 @@ import * as SynchronizedRef from "effect/SynchronizedRef";
 
 import packageJson from "../../package.json" with { type: "json" };
 import * as ServerConfig from "../config.ts";
-import { mergeProviderInstanceEnvironment } from "@deckcode/provider-core/server/instanceEnvironment";
+import { mergeProviderInstanceEnvironment } from "@von/provider-core/server/instanceEnvironment";
 import { resolveCodexHomeLayout } from "../provider/Drivers/CodexHomeLayout.ts";
 import { makeClaudeEnvironment } from "../provider/Drivers/ClaudeHome.ts";
 import type { deriveProviderInstanceConfigMap } from "../provider/ProviderInstanceRegistryHydration.ts";
 import * as ServerSettings from "../runtime/serverSettings.ts";
 import { increment, terminalSessionsTotal } from "../observability/Metrics.ts";
-import { expandHomeVariable } from "@deckcode/provider-core/server/pathExpansion";
+import { expandHomeVariable } from "@von/provider-core/server/pathExpansion";
 import * as ProcessRunner from "../runtime/processRunner.ts";
 import * as PortScanner from "../preview/PortScanner.ts";
 import * as NativeTelemetryClient from "../resourceTelemetry/NativeTelemetryClient.ts";
 import { terminalOutputStream } from "./OutputProtocol.ts";
-import * as PtyAdapter from "@deckcode/shared/PtyAdapter";
+import * as PtyAdapter from "@von/shared/PtyAdapter";
 
 export {
   TerminalCwdError,
@@ -185,7 +185,7 @@ class TerminalProcessSignalError extends Schema.TaggedError<TerminalProcessSigna
 
 export class TerminalCwdRecovery extends Context.Reference<
   (error: TerminalCwdNotFoundError) => Effect.Effect<void, TerminalCwdNotFoundError>
->("deck/terminal/TerminalCwdRecovery", { defaultValue: () => (error) => Effect.fail(error) }) {}
+>("von/terminal/TerminalCwdRecovery", { defaultValue: () => (error) => Effect.fail(error) }) {}
 
 export class TerminalManager extends Context.Service<
   TerminalManager,
@@ -266,7 +266,7 @@ export class TerminalManager extends Context.Service<
       listener: (event: TerminalMetadataStreamEvent) => Effect.Effect<void>,
     ) => Effect.Effect<() => void>;
   }
->()("deck/terminal/Manager/TerminalManager") {}
+>()("von/terminal/Manager/TerminalManager") {}
 
 interface TerminalSubprocessInspectResult {
   readonly hasRunningSubprocess: boolean;

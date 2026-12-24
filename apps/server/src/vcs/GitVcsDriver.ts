@@ -39,10 +39,10 @@ import {
   type VcsStatusInput,
   type VcsStatusResult,
   type WorktreeSubmodules,
-} from "@deckcode/contracts";
-import { isMissingExecutable } from "@deckcode/source-control-core/server/discovery";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { quoteGitPatchPath } from "@deckcode/shared/gitPatchPath";
+} from "@von/contracts";
+import { isMissingExecutable } from "@von/source-control-core/server/discovery";
+import * as HostProcess from "@von/shared/HostProcess";
+import { quoteGitPatchPath } from "@von/shared/gitPatchPath";
 import {
   makeGitVcsDriverCore,
   PATCH_RENDER_PREFIX_ARGS,
@@ -349,7 +349,7 @@ export interface GitRemoteStatusOptions {
  * slow status fetch land. Its status read waits for a running fetch instead of using the last
  * fetched references after five seconds. The fetch keeps its own safety limit.
  */
-export const AwaitStatusFetch = Context.Reference<boolean>("deck/vcs/AwaitStatusFetch", {
+export const AwaitStatusFetch = Context.Reference<boolean>("von/vcs/AwaitStatusFetch", {
   defaultValue: () => false,
 });
 
@@ -398,14 +398,14 @@ export type RepositoryHooksPolicy =
   | { readonly _tag: "approved-push"; readonly digest: string | null };
 
 export const RepositoryHooks = Context.Reference<RepositoryHooksPolicy>(
-  "deck/vcs/RepositoryHooks",
+  "von/vcs/RepositoryHooks",
   {
     defaultValue: () => ({ _tag: "all" }),
   },
 );
 
 /** Set by background discovery so its Git commands run in their own small lane, not the user's. */
-export const BackgroundGitWork = Context.Reference<boolean>("deck/vcs/BackgroundGitWork", {
+export const BackgroundGitWork = Context.Reference<boolean>("von/vcs/BackgroundGitWork", {
   defaultValue: () => false,
 });
 
@@ -574,7 +574,7 @@ export class GitVcsDriver extends Context.Service<
     readonly invalidateRefs: (cwd: string) => Effect.Effect<void>;
     readonly listLocalBranchNames: (cwd: string) => Effect.Effect<string[], GitCommandError>;
   }
->()("deck/vcs/GitVcsDriver") {}
+>()("von/vcs/GitVcsDriver") {}
 
 const WORKSPACE_FILES_MAX_OUTPUT_BYTES = 16 * 1024 * 1024;
 const FLAGGED_INDEX_ENTRIES_MAX_BYTES = 1024 * 1024;

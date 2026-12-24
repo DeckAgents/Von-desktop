@@ -1,5 +1,5 @@
 import { getFiletypeFromFileName } from "@pierre/diffs";
-import type { ProjectContentMatch } from "@deckcode/contracts";
+import type { ProjectContentMatch } from "@von/contracts";
 import { memo, Suspense, use, type CSSProperties } from "react";
 
 import { resolveDiffThemeName } from "~/lib/diffRendering";

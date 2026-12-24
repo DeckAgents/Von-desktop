@@ -1,6 +1,6 @@
-import { errorDisplayMessage, thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { errorDisplayMessage, thrownErrorMessage } from "@von/client-runtime/errors";
 import { m as resolveMessage } from "~/i18n/messages";
-import { managedCapabilityDenial } from "@deckcode/client-runtime/contract-labels";
+import { managedCapabilityDenial } from "@von/client-runtime/contract-labels";
 import { SessionPermissions } from "../security/SessionPermissions";
 import { useSearch } from "@tanstack/react-router";
 import { ChevronRightIcon, EllipsisIcon } from "lucide-react";
@@ -23,12 +23,12 @@ import {
   type DesktopWslState,
   EnvironmentId,
   resolveEnvironmentMachineKind,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import * as Cause from "effect/Cause";
 
 import { isLocalEnvironmentDisabled } from "../../../utils/localEnvironment";

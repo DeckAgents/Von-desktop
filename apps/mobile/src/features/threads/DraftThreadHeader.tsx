@@ -1,15 +1,15 @@
 import { uuidv4 } from "../../lib/uuid";
 import * as Dialog from "../../components/ui/Dialog";
 import { useNavigation } from "@react-navigation/native";
-import { vcsActionLabelText } from "@deckcode/client-runtime/state/vcs";
+import { vcsActionLabelText } from "@von/client-runtime/state/vcs";
 import { useGT, useMessages } from "gt-react-native";
 import { AsyncResult } from "effect/reactivity";
 import * as Cause from "effect/Cause";
-import { AuthFilesystemReadScope, AuthSourceControlWriteScope } from "@deckcode/contracts";
+import { AuthFilesystemReadScope, AuthSourceControlWriteScope } from "@von/contracts";
 import type {
   EnvironmentProject,
   EnvironmentThreadShell,
-} from "@deckcode/client-runtime/state/shell";
+} from "@von/client-runtime/state/shell";
 import { useEnvironmentQuery } from "../../state/query";
 import { useEnvironmentScope } from "../../state/session";
 import { useAtomCommand } from "../../state/use-atom-command";

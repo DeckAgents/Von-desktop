@@ -1,20 +1,20 @@
-import { ComposerContextId } from "@deckcode/contracts";
+import { ComposerContextId } from "@von/contracts";
 import type {
   ComposerContextClipboardFragment,
   ComposerContextRecord,
   ScopedThreadRef,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   decodeComposerContextFragment,
   decodeComposerContextClipboardHtml,
-} from "@deckcode/shared/composerContextClipboard";
+} from "@von/shared/composerContextClipboard";
 import {
   collectComposerContextReferences,
   formatComposerContextReference,
   replaceComposerContextReferences,
   threadLinkContextReferences,
-} from "@deckcode/shared/composerContextReferences";
+} from "@von/shared/composerContextReferences";
 
 import { restorePastedMarkdownLinks } from "~/utils/markdown-clipboard";
 import { readThreadShell } from "~/state/entities";

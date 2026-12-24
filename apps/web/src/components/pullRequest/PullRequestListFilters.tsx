@@ -9,7 +9,7 @@ import type {
   PullRequestListFilters,
   PullRequestListState,
   SourceControlProviderKind,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   CircleCheckIcon,
   CircleDashedIcon,

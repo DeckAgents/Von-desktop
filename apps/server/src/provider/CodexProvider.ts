@@ -1,4 +1,4 @@
-import { resolveProviderProbeTimeoutMs } from "@deckcode/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@von/provider-core/server/snapshotProbe";
 import { pipe } from "effect/Function";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
@@ -30,15 +30,15 @@ import type {
   ProviderOptionDescriptor,
   ServerProviderModel,
   ServerProviderSkill,
-} from "@deckcode/contracts";
-import { PREFERRED_DEFAULT_CODEX_MODELS, ServerSettingsError } from "@deckcode/contracts";
+} from "@von/contracts";
+import { PREFERRED_DEFAULT_CODEX_MODELS, ServerSettingsError } from "@von/contracts";
 
 import {
   codexModelFamily,
   createModelCapabilities,
   formatCodexModelName,
-} from "@deckcode/shared/model";
-import { resolveSpawnCommand } from "@deckcode/shared/shell";
+} from "@von/shared/model";
+import { resolveSpawnCommand } from "@von/shared/shell";
 import {
   codexAppServerArgs,
   codexUsesStrictConfig,
@@ -52,16 +52,16 @@ import {
   providerProbeEnvironment,
   spawnAndCollect,
   type ServerProviderDraft,
-} from "@deckcode/provider-core/server/snapshotProbe";
-import { expandHomePath } from "@deckcode/provider-core/server/pathExpansion";
-import { makeUnavailableUsageLimits } from "@deckcode/provider-core/server/usageLimits";
+} from "@von/provider-core/server/snapshotProbe";
+import { expandHomePath } from "@von/provider-core/server/pathExpansion";
+import { makeUnavailableUsageLimits } from "@von/provider-core/server/usageLimits";
 import {
   codexRateLimitsFailureMessage,
   codexRateLimitsToLimits,
   type CodexRateLimitSnapshot,
   type CodexResetCreditsSummary,
 } from "./codexUsageLimits.ts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import * as HostProcess from "@von/shared/HostProcess";
 import packageJson from "../../package.json" with { type: "json" };
 const isCodexAppServerSpawnError = Schema.is(CodexErrors.CodexAppServerSpawnError);
 

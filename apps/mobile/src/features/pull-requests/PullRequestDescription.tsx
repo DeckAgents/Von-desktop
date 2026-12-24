@@ -1,5 +1,5 @@
-import { mediaReferenceFileName } from "@deckcode/client-runtime/media-reference";
-import { splitPullRequestBody } from "@deckcode/client-runtime/pull-request-markdown";
+import { mediaReferenceFileName } from "@von/client-runtime/media-reference";
+import { splitPullRequestBody } from "@von/client-runtime/pull-request-markdown";
 import {
   PullRequestImageAttachment,
   PullRequestMedia,

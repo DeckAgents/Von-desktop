@@ -1,12 +1,12 @@
-import { managedCapabilityDenial } from "@deckcode/client-runtime/contract-labels";
-import { runAtomCommand, squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
+import { managedCapabilityDenial } from "@von/client-runtime/contract-labels";
+import { runAtomCommand, squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
 import {
   AuthFilesystemReadScope,
   AuthTerminalOperateScope,
   type EnvironmentId,
   type ProjectId,
   type WorktreeLayoutCommand,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { msg } from "gt-react";
 
 import { m } from "../i18n/messages";

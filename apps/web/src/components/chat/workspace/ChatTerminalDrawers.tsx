@@ -1,9 +1,9 @@
-import type { ResolvedKeybindingsConfig } from "@deckcode/contracts";
+import type { ResolvedKeybindingsConfig } from "@von/contracts";
 import {
   parseScopedThreadKey,
   scopedThreadKey,
   scopeThreadRef,
-} from "@deckcode/client-runtime/environment";
+} from "@von/client-runtime/environment";
 import { useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { useComposerDraftStore } from "../../../stores/composerDraftStore";

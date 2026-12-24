@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@deckcode/contracts";
+import type { EnvironmentId } from "@von/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { T, useGT } from "gt-react";
 import { LogOutIcon } from "lucide-react";

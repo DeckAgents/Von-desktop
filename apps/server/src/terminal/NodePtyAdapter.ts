@@ -7,9 +7,9 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import * as HostProcess from "@von/shared/HostProcess";
 
-import * as PtyAdapter from "@deckcode/shared/PtyAdapter";
+import * as PtyAdapter from "@von/shared/PtyAdapter";
 
 export class NodePtyModuleLoadError extends Schema.TaggedError<NodePtyModuleLoadError>()(
   "NodePtyModuleLoadError",

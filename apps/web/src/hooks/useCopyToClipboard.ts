@@ -3,7 +3,7 @@ import * as Schema from "effect/Schema";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextClipboardHtml,
-} from "@deckcode/shared/composerContextClipboard";
+} from "@von/shared/composerContextClipboard";
 import { msg } from "gt-react";
 
 import { m } from "../i18n/messages";

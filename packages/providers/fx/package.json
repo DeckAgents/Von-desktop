@@ -1,5 +1,5 @@
 {
-  "name": "@deckcode/provider-fx",
+  "name": "@von/provider-fx",
   "private": true,
   "type": "module",
   "exports": {
@@ -25,10 +25,10 @@
     "test": "vp test run --config ../../../vite.config.ts --dir ."
   },
   "dependencies": {
-    "@deckcode/contracts": "workspace:*",
-    "@deckcode/provider-acp": "workspace:*",
-    "@deckcode/provider-core": "workspace:*",
-    "@deckcode/shared": "workspace:*",
+    "@von/contracts": "workspace:*",
+    "@von/provider-acp": "workspace:*",
+    "@von/provider-core": "workspace:*",
+    "@von/shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

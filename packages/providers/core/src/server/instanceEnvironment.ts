@@ -1,6 +1,6 @@
-import type { ProviderInstanceEnvironment } from "@deckcode/contracts";
-import { stripAppImageRuntimeEnv } from "@deckcode/shared/appImageRuntimeEnv";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import type { ProviderInstanceEnvironment } from "@von/contracts";
+import { stripAppImageRuntimeEnv } from "@von/shared/appImageRuntimeEnv";
+import * as HostProcess from "@von/shared/HostProcess";
 import * as Effect from "effect/Effect";
 
 import { expandHomeVariable } from "./pathExpansion.ts";

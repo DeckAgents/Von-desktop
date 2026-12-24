@@ -1,7 +1,7 @@
-import type { DiscoveredLocalServer } from "@deckcode/contracts";
-import { isLoopbackHost } from "@deckcode/shared/preview";
+import type { DiscoveredLocalServer } from "@von/contracts";
+import { isLoopbackHost } from "@von/shared/preview";
 
-import type { EnvironmentId } from "@deckcode/contracts";
+import type { EnvironmentId } from "@von/contracts";
 import { resolveDiscoveredServerUrl } from "~/browser/browserTargetResolver";
 import { useDiscoveredPortsState } from "~/stores/portDiscoveryState";
 

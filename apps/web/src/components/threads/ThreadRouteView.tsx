@@ -3,10 +3,10 @@ import {
   parseScopedThreadKey,
   scopedThreadKey,
   scopeProjectRef,
-} from "@deckcode/client-runtime/environment";
-import { parseThreadKey, threadKey } from "@deckcode/client-runtime/state/entities";
-import { visibilityParentKey } from "@deckcode/client-runtime/state/threads";
-import type { ScopedThreadRef } from "@deckcode/contracts";
+} from "@von/client-runtime/environment";
+import { parseThreadKey, threadKey } from "@von/client-runtime/state/entities";
+import { visibilityParentKey } from "@von/client-runtime/state/threads";
+import type { ScopedThreadRef } from "@von/contracts";
 import * as Option from "effect/Option";
 import { Navigate, useNavigate } from "@tanstack/react-router";
 import { T } from "gt-react";

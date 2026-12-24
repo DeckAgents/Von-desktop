@@ -1,4 +1,4 @@
-import type { ThreadId } from "@deckcode/contracts";
+import type { ThreadId } from "@von/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 

@@ -8,15 +8,15 @@ import {
   type ProviderSetupError,
   type ServerProviderModel,
   TextGenerationError,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import type { CursorSettings } from "../settings.ts";
 
-import * as TextGenerationOperations from "@deckcode/provider-core/server/textGenerationOperations";
+import * as TextGenerationOperations from "@von/provider-core/server/textGenerationOperations";
 import { cursorSdkModelSelection } from "./sdkModel.ts";
 import type { CursorAuth } from "./auth.ts";
 import * as CursorAgentSdk from "./CursorAgentSdk.ts";
 import * as CursorSdk from "./CursorSdk.ts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import * as HostProcess from "@von/shared/HostProcess";
 
 const CURSOR_TIMEOUT_MS = 180_000;
 

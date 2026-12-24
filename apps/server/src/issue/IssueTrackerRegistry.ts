@@ -1,14 +1,14 @@
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import type { IssueTrackerKind } from "@deckcode/contracts";
-import * as JiraDriver from "@deckcode/issue-tracker-jira/server/driver";
-import * as LinearDriver from "@deckcode/issue-tracker-linear/server/driver";
+import type { IssueTrackerKind } from "@von/contracts";
+import * as JiraDriver from "@von/issue-tracker-jira/server/driver";
+import * as LinearDriver from "@von/issue-tracker-linear/server/driver";
 import {
   isStandaloneIssueTracker,
   type IssueTrackerApi,
   type StandaloneIssueTrackerApi,
-} from "@deckcode/source-control-core/server/IssueTracker";
+} from "@von/source-control-core/server/IssueTracker";
 
 import * as BuiltInDrivers from "../sourceControl/builtInDrivers.ts";
 import * as IssueTrackerHostLive from "./IssueTrackerHostLive.ts";
@@ -22,7 +22,7 @@ export class IssueTrackerRegistry extends Context.Service<
     /** The trackers a user connects with a credential of their own, in registration order. */
     readonly standalone: ReadonlyArray<StandaloneIssueTrackerApi>;
   }
->()("deck/issue/IssueTrackerRegistry") {}
+>()("von/issue/IssueTrackerRegistry") {}
 
 /** Exported for tests, which stand a registry up from trackers they supply themselves. */
 export function fromTrackers(

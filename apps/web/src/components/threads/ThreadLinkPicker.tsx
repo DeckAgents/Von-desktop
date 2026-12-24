@@ -1,4 +1,4 @@
-import type { EnvironmentId, ThreadId } from "@deckcode/contracts";
+import type { EnvironmentId, ThreadId } from "@von/contracts";
 import { CheckIcon, MessageSquareIcon } from "lucide-react";
 import { T, useGT } from "gt-react";
 import { useState } from "react";

@@ -9,8 +9,8 @@ import * as EffectAcpSchemaV1 from "effect-acp/schema-v1";
 import {
   deriveToolActivityPresentation,
   mergeToolActivityData,
-} from "@deckcode/shared/toolActivity";
-import { DECK_MCP_TOOL_NAMES } from "@deckcode/shared/deckMcpToolPresentation";
+} from "@von/shared/toolActivity";
+import { DECK_MCP_TOOL_NAMES } from "@von/shared/deckMcpToolPresentation";
 import {
   acpChangedPathsOfToolCall,
   mergeAcpChangedPaths,
@@ -20,7 +20,7 @@ import type {
   OrchestrationV2ProviderThreadNativeMetadata,
   ThreadTokenUsageSnapshot,
   ToolLifecycleItemType,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);

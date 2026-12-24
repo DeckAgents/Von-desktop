@@ -1,4 +1,4 @@
-import type { VcsListRefsResult } from "@deckcode/contracts";
+import type { VcsListRefsResult } from "@von/contracts";
 import * as Option from "effect/Option";
 import { AsyncResult } from "effect/reactivity";
 

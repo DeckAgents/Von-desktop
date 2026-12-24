@@ -4,13 +4,13 @@ import {
   deregisterManagedRelayEnvironment,
   managedRelaySessionAtom,
   readManagedRelaySnapshotState,
-} from "@deckcode/client-runtime/relay";
+} from "@von/client-runtime/relay";
 import {
   createAtomCommandScheduler,
   createRuntimeCommand,
-} from "@deckcode/client-runtime/state/runtime";
-import type { EnvironmentId } from "@deckcode/contracts";
-import type { RelayClientEnvironmentRecord } from "@deckcode/contracts/relay";
+} from "@von/client-runtime/state/runtime";
+import type { EnvironmentId } from "@von/contracts";
+import type { RelayClientEnvironmentRecord } from "@von/contracts/relay";
 import { AsyncResult, Atom } from "effect/reactivity";
 
 import * as Runtime from "../../lib/runtime";

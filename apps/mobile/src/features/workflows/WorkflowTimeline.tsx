@@ -10,8 +10,8 @@ import {
   type WorkflowBeat,
   type WorkflowFeedRow,
   type WorkflowRunNode,
-} from "@deckcode/client-runtime/workflows";
-import type { WorkflowQuestion } from "@deckcode/contracts";
+} from "@von/client-runtime/workflows";
+import type { WorkflowQuestion } from "@von/contracts";
 import { useGT, useMessages } from "gt-react-native";
 import type { ReactNode } from "react";
 import { Pressable, StyleSheet, View } from "react-native";

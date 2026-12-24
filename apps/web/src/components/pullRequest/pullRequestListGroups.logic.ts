@@ -2,7 +2,7 @@ import type {
   PullRequestInvolvement,
   PullRequestListFilters,
   PullRequestListResult,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 import type { PullRequestTabStatusSeed } from "~/components/layout/RightPanelTabs";
 import { pullRequestSurfaceId } from "~/stores/rightPanelStore";

@@ -1,5 +1,5 @@
 import { RegistryContext } from "@effect/atom-react";
-import { runAtomCommand } from "@deckcode/client-runtime/state/runtime";
+import { runAtomCommand } from "@von/client-runtime/state/runtime";
 import { useContext, useEffect, useRef, useState } from "react";
 import {
   IMPORT_SOURCE_LABELS,
@@ -8,7 +8,7 @@ import {
   type ImportResult,
   type ImportSourceId,
   type ImportThreadSelection,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { FolderUpIcon, RefreshCwIcon, XIcon } from "lucide-react";
 import { T, useGT, Var } from "gt-react";
 

@@ -1,4 +1,4 @@
-import { OrchestratorMcpFailure } from "@deckcode/contracts";
+import { OrchestratorMcpFailure } from "@von/contracts";
 import * as Schema from "effect/Schema";
 import { McpSchema, Tool, Toolkit } from "effect/ai";
 

@@ -5,12 +5,12 @@ import {
   MAX_SNOOZE_PRESETS,
   SnoozePresetDay,
   type SnoozePresetSetting,
-} from "@deckcode/contracts/settings";
+} from "@von/contracts/settings";
 import {
   resolveSnoozePreset,
   resolveSnoozePresets,
   snoozePresetId,
-} from "@deckcode/client-runtime/state/thread-settled";
+} from "@von/client-runtime/state/thread-settled";
 import * as Equal from "effect/Equal";
 import * as Schema from "effect/Schema";
 import { msg, T, useGT, useLocale, useMessages, Var } from "gt-react";

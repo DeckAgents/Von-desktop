@@ -7,9 +7,9 @@ import {
   TextGeneratorError,
   type TextGeneratorModel,
   textGeneratorForSelection,
-} from "@deckcode/contracts";
-import * as TextGenerationOperations from "@deckcode/provider-core/server/textGenerationOperations";
-import * as SecretResolver from "@deckcode/secret-provider-core/server/SecretResolver";
+} from "@von/contracts";
+import * as TextGenerationOperations from "@von/provider-core/server/textGenerationOperations";
+import * as SecretResolver from "@von/secret-provider-core/server/SecretResolver";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Equal from "effect/Equal";
@@ -39,7 +39,7 @@ export class TextGenerators extends Context.Service<
       input: ListTextGeneratorModelsInput,
     ) => Effect.Effect<ListTextGeneratorModelsResult, TextGeneratorError>;
   }
->()("deck/textGeneration/TextGenerators") {}
+>()("von/textGeneration/TextGenerators") {}
 
 interface CachedModels {
   readonly config: TextGeneratorConfig;

@@ -1,10 +1,10 @@
-import type { UsageTokenTotals } from "@deckcode/contracts";
+import type { UsageTokenTotals } from "@von/contracts";
 import {
   isModelCostUnknown,
   type CategoryCost,
   type ModelTotals,
   type SpeedCost,
-} from "@deckcode/shared/usageMerge";
+} from "@von/shared/usageMerge";
 
 import { msg } from "gt-react";
 

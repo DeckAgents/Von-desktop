@@ -1,13 +1,13 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import { useScopedSettingsWriteAllowed } from "../layout/useScopedSettings";
-import { AuthSettingsWriteScope } from "@deckcode/contracts";
-import { EnvironmentId, type DeckProjectFileScript } from "@deckcode/contracts";
+import { AuthSettingsWriteScope } from "@von/contracts";
+import { EnvironmentId, type DeckProjectFileScript } from "@von/contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@deckcode/shared/keybindings";
+} from "@von/client-runtime/state/runtime";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@von/shared/keybindings";
 import { ChevronDownIcon, PlusIcon } from "lucide-react";
 import { T, useGT } from "gt-react";
 import { useState } from "react";

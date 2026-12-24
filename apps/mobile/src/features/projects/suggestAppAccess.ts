@@ -2,9 +2,9 @@ import type {
   EnvironmentId,
   SourceControlAppAccess,
   SourceControlAppAccessInput,
-} from "@deckcode/contracts";
-import { appSignInTargetForRemote } from "@deckcode/client-runtime/source-control-clients";
-import type { AtomCommandResult } from "@deckcode/client-runtime/state/runtime";
+} from "@von/contracts";
+import { appSignInTargetForRemote } from "@von/client-runtime/source-control-clients";
+import type { AtomCommandResult } from "@von/client-runtime/state/runtime";
 import { msg } from "gt-react-native";
 import { tryOpenExternalUrl } from "../../lib/openExternalUrl";
 

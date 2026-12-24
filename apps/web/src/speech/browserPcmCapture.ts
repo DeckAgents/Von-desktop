@@ -5,7 +5,7 @@ import {
   type VoiceStreamingSession,
   type VoiceInputErrorCode,
   type VoiceTranscriptionOptions,
-} from "@deckcode/client-runtime/voice-input";
+} from "@von/client-runtime/voice-input";
 import * as Schema from "effect/Schema";
 import { requestMicrophone } from "./requestMicrophone";
 import workletUrl from "./pcmWorklet.ts?worker&url";

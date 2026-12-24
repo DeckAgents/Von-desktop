@@ -1,4 +1,4 @@
-import type { RelayClientDeviceRecord } from "@deckcode/contracts/relay";
+import type { RelayClientDeviceRecord } from "@von/contracts/relay";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "~/i18n/messages";

@@ -1,6 +1,6 @@
-import type { EnvironmentConnectionPhase } from "@deckcode/client-runtime/connection";
-import type { EnvironmentShellStatus } from "@deckcode/client-runtime/state/shell";
-import type { EnvironmentThreadStatus } from "@deckcode/client-runtime/state/threads";
+import type { EnvironmentConnectionPhase } from "@von/client-runtime/connection";
+import type { EnvironmentShellStatus } from "@von/client-runtime/state/shell";
+import type { EnvironmentThreadStatus } from "@von/client-runtime/state/threads";
 import * as Option from "effect/Option";
 
 export function threadRouteIsHydrating(input: {

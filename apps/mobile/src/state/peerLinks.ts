@@ -3,9 +3,9 @@ import {
   linkableMachines,
   linkedEnvironmentNames,
   offersLinkedEnvironments,
-} from "@deckcode/client-runtime/link-request";
-import { createPeerLinkEnvironmentAtoms } from "@deckcode/client-runtime/state/peerLinks";
-import type { EnvironmentId } from "@deckcode/contracts";
+} from "@von/client-runtime/link-request";
+import { createPeerLinkEnvironmentAtoms } from "@von/client-runtime/state/peerLinks";
+import type { EnvironmentId } from "@von/contracts";
 import { useContext, useEffect, useEffectEvent, useMemo } from "react";
 
 import { connectionAtomRuntime } from "../connection/runtime";

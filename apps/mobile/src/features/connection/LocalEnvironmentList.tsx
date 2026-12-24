@@ -1,5 +1,5 @@
 import { T } from "gt-react-native";
-import type { EnvironmentId } from "@deckcode/contracts";
+import type { EnvironmentId } from "@von/contracts";
 import type { ComponentProps } from "react";
 import { View } from "react-native";
 

@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { DownloadIcon, CopyIcon, CheckIcon, Code2Icon, EyeIcon, Table2Icon } from "lucide-react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { m, type MessageResolver } from "~/i18n/messages";
@@ -12,9 +12,9 @@ import {
   type ProjectId,
   type ResolvedKeybindingsConfig,
   type ScopedThreadRef,
-} from "@deckcode/contracts";
-import { filePreviewDelimiter } from "@deckcode/shared/delimitedPreview";
-import { AuthFilesystemWriteScope } from "@deckcode/contracts";
+} from "@von/contracts";
+import { filePreviewDelimiter } from "@von/shared/delimitedPreview";
+import { AuthFilesystemWriteScope } from "@von/contracts";
 import {
   isWorkspaceAudioPreviewPath,
   isWorkspaceImagePreviewPath,
@@ -22,7 +22,7 @@ import {
   isWorkspaceVideoPreviewPath,
   officePreviewKind,
   binaryPreviewKind,
-} from "@deckcode/shared/filePreview";
+} from "@von/shared/filePreview";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
 import { Atom } from "effect/reactivity";
 import {
@@ -45,8 +45,8 @@ import { useFilesystemReadAccess } from "~/state/filesystem";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
-import { mediaFileReference } from "@deckcode/client-runtime/media-reference";
+} from "@von/client-runtime/state/runtime";
+import { mediaFileReference } from "@von/client-runtime/media-reference";
 import { FolderTree, Globe2, WrapTextIcon } from "lucide-react";
 import * as Schema from "effect/Schema";
 import {
@@ -77,8 +77,8 @@ import { PREFERRED_HIGHLIGHTER } from "~/lib/syntaxHighlighting";
 import { cn, isMacPlatform } from "~/lib/utils";
 import { requestWorkspaceFocus } from "~/lib/workspaceFocus";
 import type { ChatFileAttachment } from "~/types";
-import { isHostPath } from "@deckcode/shared/path";
-import { resolvePathLinkTarget } from "@deckcode/shared/fileLinks";
+import { isHostPath } from "@von/shared/path";
+import { resolvePathLinkTarget } from "@von/shared/fileLinks";
 import { ScrollArea } from "~/components/ui/scroll-area";
 import { stackedThreadToast, toastManager } from "~/components/ui/toast";
 import { type DraftId, useComposerDraftStore } from "~/stores/composerDraftStore";
@@ -103,7 +103,7 @@ import { FileExplorerPane } from "./FileExplorerPane";
 import { FileBreadcrumbs } from "./FileBreadcrumbs";
 import { breadcrumbPathOf, retainedBreadcrumbTrail, trailChildOf } from "./filePath";
 import { ChunkedMarkdown } from "./ChunkedMarkdown";
-import { splitMarkdown } from "@deckcode/shared/markdownChunks";
+import { splitMarkdown } from "@von/shared/markdownChunks";
 import {
   type FileCommentAnnotationEntry,
   type FileCommentAnnotationGroup,
@@ -136,7 +136,7 @@ import {
   shouldShowFileExplorer,
   workspaceAssetResource,
 } from "./filePreviewMode";
-import { setMarkdownTaskChecked } from "@deckcode/shared/markdownTaskEdits";
+import { setMarkdownTaskChecked } from "@von/shared/markdownTaskEdits";
 import { changeFileSaveSession, useFileSaveSession } from "./fileSaveSessions";
 import { revisionedQuery } from "~/state/revisionedQuery";
 import {

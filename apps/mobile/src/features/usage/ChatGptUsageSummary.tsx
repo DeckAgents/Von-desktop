@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@deckcode/contracts";
-import { CHATGPT_USAGE_URL } from "@deckcode/shared/usageLimits";
-import { collectExternalUsageLinks } from "@deckcode/shared/usageLimitsCopy";
+import type { EnvironmentId } from "@von/contracts";
+import { CHATGPT_USAGE_URL } from "@von/shared/usageLimits";
+import { collectExternalUsageLinks } from "@von/shared/usageLimitsCopy";
 import { T, useMessages, Var } from "gt-react-native";
 import { Pressable, View } from "react-native";
 import { tryOpenExternalUrl } from "../../lib/openExternalUrl";

@@ -1,16 +1,16 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { m as resolveMessage } from "../../../i18n/messages";
 import { useOrchestrationCommand } from "../../../state/use-orchestration-command";
-import { AuthOrchestrationOperateScope } from "@deckcode/contracts";
+import { AuthOrchestrationOperateScope } from "@von/contracts";
 import { useEnvironmentsWithScope } from "../../../state/session";
-import { mapAtomCommandResult, settlePromise } from "@deckcode/client-runtime/state/runtime";
-import { scopeProjectRef, scopeThreadRef } from "@deckcode/client-runtime/environment";
-import { planProjectRemoval } from "@deckcode/client-runtime/state/projects";
+import { mapAtomCommandResult, settlePromise } from "@von/client-runtime/state/runtime";
+import { scopeProjectRef, scopeThreadRef } from "@von/client-runtime/environment";
+import { planProjectRemoval } from "@von/client-runtime/state/projects";
 import {
   type EnvironmentId,
   type ProjectId,
   type SidebarProjectGroupingMode,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   checkProjectAccess,
   reportProjectFailure,
@@ -33,7 +33,7 @@ import { useComposerDraftStore } from "../../../stores/composerDraftStore";
 import { releaseProjectDraftUploads } from "../../../lib/composerDraftUploads";
 import { persistClientSettingsUpdate, useClientSettings } from "../../../hooks/useSettings";
 import { readLocalApi } from "../../../localApi";
-import { derivePhysicalProjectKey } from "@deckcode/client-runtime/state/project-grouping";
+import { derivePhysicalProjectKey } from "@von/client-runtime/state/project-grouping";
 import {
   PROJECT_GROUPING_MODE_LABELS,
   withProjectGroupingOverride,

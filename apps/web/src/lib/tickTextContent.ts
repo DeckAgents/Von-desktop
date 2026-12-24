@@ -1,4 +1,4 @@
-import { secondTick } from "@deckcode/client-runtime/clock";
+import { secondTick } from "@von/client-runtime/clock";
 
 /**
  * Ref callback that writes `format(Date.now())` into a node and, while `live`,

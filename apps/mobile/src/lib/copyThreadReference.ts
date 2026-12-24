@@ -1,4 +1,4 @@
-import type { ThreadReferenceCopyTarget } from "@deckcode/client-runtime/thread-reference";
+import type { ThreadReferenceCopyTarget } from "@von/client-runtime/thread-reference";
 import * as Haptics from "expo-haptics";
 
 import { writeComposerContextClipboard } from "./composerContextClipboard";

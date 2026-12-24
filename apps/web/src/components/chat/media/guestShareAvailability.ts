@@ -1,5 +1,5 @@
-import { managedCapabilityDenial } from "@deckcode/client-runtime/contract-labels";
-import type { EnvironmentId } from "@deckcode/contracts";
+import { managedCapabilityDenial } from "@von/client-runtime/contract-labels";
+import type { EnvironmentId } from "@von/contracts";
 import { Atom } from "effect/reactivity";
 
 import { environmentPresentations } from "~/state/presentation";

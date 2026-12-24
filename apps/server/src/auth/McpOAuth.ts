@@ -17,9 +17,9 @@ import {
   mcpClientScopes,
   parseMcpApprovalCode,
   type RuntimeMode,
-} from "@deckcode/contracts";
-import { DEFAULT_HOSTED_APP_URL } from "@deckcode/shared/connectAuth";
-import { encodeOAuthScope } from "@deckcode/shared/oauthScope";
+} from "@von/contracts";
+import { DEFAULT_HOSTED_APP_URL } from "@von/shared/connectAuth";
+import { encodeOAuthScope } from "@von/shared/oauthScope";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
@@ -238,7 +238,7 @@ export class McpOAuth extends Context.Service<
       readonly token: AuthMcpTokenRequest;
     }) => Effect.Effect<AuthMcpTokenResult, AuthMcpTokenError>;
   }
->()("deck/auth/McpOAuth") {}
+>()("von/auth/McpOAuth") {}
 
 const redirectWith = (
   redirectUri: string,

@@ -1,4 +1,4 @@
-import { PROVIDER_DISPLAY_NAMES, type ProviderDriverKind } from "@deckcode/contracts";
+import { PROVIDER_DISPLAY_NAMES, type ProviderDriverKind } from "@von/contracts";
 import * as Predicate from "effect/Predicate";
 import * as SqlError from "effect/sql/SqlError";
 

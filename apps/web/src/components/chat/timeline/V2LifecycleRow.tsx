@@ -1,15 +1,15 @@
 import { T, Var, msg, useGT, useMessages } from "gt-react";
 import { ThreadHoverCardPopup } from "../../threads/ThreadHoverCard";
 import { AgentElapsed } from "./AgentElapsed";
-import { projectedSubagentsToRuntime } from "@deckcode/client-runtime/state/subagentRuntime";
+import { projectedSubagentsToRuntime } from "@von/client-runtime/state/subagentRuntime";
 import { use, type ReactNode } from "react";
 import { useThreadShell, useProject } from "../../../state/entities";
-import type { SideThreadOpenIntent } from "@deckcode/client-runtime/side-thread";
+import type { SideThreadOpenIntent } from "@von/client-runtime/side-thread";
 import { SideThreadsOpenContext, useSideThreadTrigger } from "../../../hooks/useSideThreadTrigger";
 import { useLinkedThreadOpener } from "../../../state/linkedThreadView";
 import { SubagentTooltipContent } from "../cards/SubagentTooltipContent";
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef, scopeProjectRef } from "@deckcode/client-runtime/environment";
+import { scopeThreadRef, scopeProjectRef } from "@von/client-runtime/environment";
 import { environmentThreadDetails } from "../../../state/threads";
 import { EMPTY_SERVER_PROVIDERS, serverEnvironment } from "../../../state/server";
 import { MiddleTruncate } from "../../ui/middle-truncate";
@@ -20,11 +20,11 @@ import {
   type HandoffEndpoints,
   type HandoffTimelineRun,
   resolveModelSwitchChange,
-} from "@deckcode/client-runtime/handoff";
+} from "@von/client-runtime/handoff";
 import {
   formatSubagentDisplayTitle,
   subagentCardDetail,
-} from "@deckcode/client-runtime/state/subagent-display";
+} from "@von/client-runtime/state/subagent-display";
 import {
   ProviderDriverKind,
   type ModelSelection,
@@ -39,8 +39,8 @@ import {
   type EnvironmentId,
   type NodeId,
   type ScopedThreadRef,
-} from "@deckcode/contracts";
-import type { TimestampFormat } from "@deckcode/contracts/settings";
+} from "@von/contracts";
+import type { TimestampFormat } from "@von/contracts/settings";
 import {
   BotIcon,
   ChevronRightIcon,
@@ -71,7 +71,7 @@ import { subagentResumedSince } from "./V2LifecycleRow.logic";
 import { Button, InlineButton } from "../../ui/button";
 import { DeckWordmark } from "../../common/DeckWordmark";
 
-export type { HandoffTimelineRun } from "@deckcode/client-runtime/handoff";
+export type { HandoffTimelineRun } from "@von/client-runtime/handoff";
 
 export function V2LifecycleRow(props: {
   readonly item: OrchestrationV2TurnItem;

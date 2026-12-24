@@ -1,4 +1,4 @@
-import { epubPreviewUrl } from "@deckcode/shared/filePreview";
+import { epubPreviewUrl } from "@von/shared/filePreview";
 import { useGT } from "gt-react-native";
 import { useState } from "react";
 import { View } from "react-native";

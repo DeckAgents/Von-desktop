@@ -4,7 +4,7 @@ import type {
   DocumentContent,
   DocumentTemplateId,
   SpreadsheetSheet,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 /**
  * The four templates are content transforms: they impose a proven structure (title blocks,

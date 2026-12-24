@@ -1,13 +1,13 @@
-import type { ProjectId } from "@deckcode/contracts";
-import type { SidebarProjectSortOrder, SidebarThreadSortOrder } from "@deckcode/contracts/settings";
+import type { ProjectId } from "@von/contracts";
+import type { SidebarProjectSortOrder, SidebarThreadSortOrder } from "@von/contracts/settings";
 import {
   generateSpreadPinOrderKeys,
   LEADING_ORDER_TIER,
   pinOrderKeyBetween,
-} from "@deckcode/shared/pinOrderKey";
+} from "@von/shared/pinOrderKey";
 import type { EnvironmentThreadShell } from "./models.ts";
 
-export { generateSpreadPinOrderKeys, pinOrderKeyBetween } from "@deckcode/shared/pinOrderKey";
+export { generateSpreadPinOrderKeys, pinOrderKeyBetween } from "@von/shared/pinOrderKey";
 
 export interface ThreadSortInput {
   readonly createdAt: string;

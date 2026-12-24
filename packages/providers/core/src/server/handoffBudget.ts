@@ -7,8 +7,8 @@ import type {
   OrchestrationV2HistoricalMessage,
   OrchestrationV2ProviderThread,
   OrchestrationV2TurnItem,
-} from "@deckcode/contracts";
-import { withMessageSenderNote } from "@deckcode/contracts";
+} from "@von/contracts";
+import { withMessageSenderNote } from "@von/contracts";
 
 import * as Config from "effect/Config";
 

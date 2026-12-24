@@ -1,6 +1,6 @@
-import type { ThreadStructureRuntime } from "@deckcode/client-runtime/state/shell";
+import type { ThreadStructureRuntime } from "@von/client-runtime/state/shell";
 import { msg } from "gt-react";
-import { resolveThreadWorkingStartedAt } from "@deckcode/client-runtime/state/models";
+import { resolveThreadWorkingStartedAt } from "@von/client-runtime/state/models";
 import {
   type AssetResource,
   type OrchestrationV2Checkpoint,
@@ -16,31 +16,31 @@ import {
   type ToolActivitySource,
   type ThreadId,
   type TurnItemId,
-} from "@deckcode/contracts";
-import { extractToolActivityPresentation } from "@deckcode/client-runtime/work-log/tool-presentation";
-import { classifyToolActivity, collectToolFilePaths } from "@deckcode/shared/toolActivity";
-import { formatReadToolLabel, formatSearchToolLabel } from "@deckcode/shared/toolActivityCopy";
-import type { HtmlRenderReference } from "@deckcode/shared/htmlRender";
-import { turnItemDetailRevision } from "@deckcode/client-runtime/work-log/item-detail";
-import type { McpAppReference } from "@deckcode/shared/mcpApp";
+} from "@von/contracts";
+import { extractToolActivityPresentation } from "@von/client-runtime/work-log/tool-presentation";
+import { classifyToolActivity, collectToolFilePaths } from "@von/shared/toolActivity";
+import { formatReadToolLabel, formatSearchToolLabel } from "@von/shared/toolActivityCopy";
+import type { HtmlRenderReference } from "@von/shared/htmlRender";
+import { turnItemDetailRevision } from "@von/client-runtime/work-log/item-detail";
+import type { McpAppReference } from "@von/shared/mcpApp";
 import {
   htmlRenderFromToolItem,
   mcpAppFromToolItem,
   sentMessageFromToolItem,
-} from "@deckcode/shared/toolOutput";
+} from "@von/shared/toolOutput";
 import {
   contextCompactionLabel,
   workEntryIndicatesToolFailure,
-} from "@deckcode/client-runtime/work-log/presentation";
-import type { ThreadCheckpointSummary } from "@deckcode/client-runtime/state/thread-checkpoints";
-import { repositoryCheckpointScopeIds } from "@deckcode/client-runtime/state/thread-repositories";
+} from "@von/client-runtime/work-log/presentation";
+import type { ThreadCheckpointSummary } from "@von/client-runtime/state/thread-checkpoints";
+import { repositoryCheckpointScopeIds } from "@von/client-runtime/state/thread-repositories";
 import type {
   ThreadPendingApproval,
   ThreadPendingUserInput,
-} from "@deckcode/client-runtime/state/thread-requests";
-import type { ThreadRunSummary, ThreadRuntimeSummary } from "@deckcode/client-runtime/state/shell";
-import { threadRuntimeHasInterruptibleRun } from "@deckcode/client-runtime/state/thread-execution";
-import { turnItemIsWorkspacePreparation } from "@deckcode/client-runtime/state/turn-item-presentation";
+} from "@von/client-runtime/state/thread-requests";
+import type { ThreadRunSummary, ThreadRuntimeSummary } from "@von/client-runtime/state/shell";
+import { threadRuntimeHasInterruptibleRun } from "@von/client-runtime/state/thread-execution";
+import { turnItemIsWorkspacePreparation } from "@von/client-runtime/state/turn-item-presentation";
 
 import {
   isImageAttachment,
@@ -58,7 +58,7 @@ import { shallow } from "zustand/vanilla/shallow";
 export {
   workEntryDisplayIndicatesToolFailure,
   workEntryIndicatesToolFailure,
-} from "@deckcode/client-runtime/work-log/presentation";
+} from "@von/client-runtime/work-log/presentation";
 
 export type WorkLogToolLifecycleStatus =
   | "idle"
@@ -69,7 +69,7 @@ export type WorkLogToolLifecycleStatus =
   | "stopped";
 
 export interface WorkLogEntry {
-  readonly questionAnswer?: import("@deckcode/contracts").UserInputAttachmentAnswerPayload;
+  readonly questionAnswer?: import("@von/contracts").UserInputAttachmentAnswerPayload;
   readonly id: string;
   readonly createdAt: string;
   readonly runId?: RunId | null;

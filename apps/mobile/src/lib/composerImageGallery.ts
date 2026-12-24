@@ -1,5 +1,5 @@
-import { imageMimeType } from "@deckcode/shared/image";
-import type { EnvironmentId } from "@deckcode/contracts";
+import { imageMimeType } from "@von/shared/image";
+import type { EnvironmentId } from "@von/contracts";
 import type { FilePreviewItem } from "../components/ui/FilePreviewModal.types";
 import { isFileBackedComposerAttachment, type DraftComposerAttachment } from "./composerImages";
 import { remoteAttachmentImageSource } from "./filePreviewGallery";

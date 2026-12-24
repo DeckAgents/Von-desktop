@@ -1,7 +1,7 @@
 import {
   effectiveSnoozed,
   type ThreadSnoozeShell,
-} from "@deckcode/client-runtime/state/thread-settled";
+} from "@von/client-runtime/state/thread-settled";
 
 export type ThreadNotificationKind = "input" | "completion";
 

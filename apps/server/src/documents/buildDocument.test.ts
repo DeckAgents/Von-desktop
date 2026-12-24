@@ -1,5 +1,5 @@
 // @effect-diagnostics nodeBuiltinImport:off -- Tests verify real files on disk, so the raw fs and path modules are the point here.
-import { CreateDocumentInput, DocumentContent } from "@deckcode/contracts";
+import { CreateDocumentInput, DocumentContent } from "@von/contracts";
 import * as NodeFSP from "node:fs/promises";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";

@@ -1,11 +1,11 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
-import type { ScopedThreadRef } from "@deckcode/contracts";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
+import type { ScopedThreadRef } from "@von/contracts";
 import {
   pullRequestLinkProject,
   resolveLinkPullRequestInput,
-} from "@deckcode/client-runtime/pull-request-link-input";
+} from "@von/client-runtime/pull-request-link-input";
 import { useAtomValue } from "@effect/atom-react";
-import { settlePromise, squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
+import { settlePromise, squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
 import { msg, T, useGT } from "gt-react";
 import { useRef, useState } from "react";
 import { m } from "~/i18n/messages";

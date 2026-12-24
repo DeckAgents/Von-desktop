@@ -1,8 +1,8 @@
-import { squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
-import type { EnvironmentId, PullRequestDetail, PullRequestRef } from "@deckcode/contracts";
+import { squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
+import type { EnvironmentId, PullRequestDetail, PullRequestRef } from "@von/contracts";
 import { msg, T, useGT } from "gt-react";
 import { useState } from "react";
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
 
 import { m } from "~/i18n/messages";
 import { pullRequestEnvironment } from "~/state/pullRequests";
@@ -14,7 +14,7 @@ import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { PullRequestDetailTitleRow } from "./PullRequestDetailLayout";
 import { PullRequestEditButton } from "./PullRequestEditButton";
 import { readableFailure } from "./pullRequestDetail.logic";
-import { canEditPullRequestChangeRequest } from "@deckcode/client-runtime/pull-request-editing";
+import { canEditPullRequestChangeRequest } from "@von/client-runtime/pull-request-editing";
 
 import { changeRequestTermKind } from "./changeRequestTerm";
 

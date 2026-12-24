@@ -2,13 +2,13 @@ import { useNavigation, useRoute, StackActions } from "@react-navigation/native"
 import {
   isStandaloneIssueLink,
   resolveIssueLinkTarget,
-} from "@deckcode/client-runtime/issue-links";
+} from "@von/client-runtime/issue-links";
 import {
   nativePullRequestDestination,
   pullRequestCandidateForIssueLink,
 } from "../lib/pullRequestNavigation";
-import { isAtomCommandInterrupted } from "@deckcode/client-runtime/state/runtime";
-import { EnvironmentId, ThreadId } from "@deckcode/contracts";
+import { isAtomCommandInterrupted } from "@von/client-runtime/state/runtime";
+import { EnvironmentId, ThreadId } from "@von/contracts";
 import { useProjects, useThreadShell } from "../state/entities";
 import { tryOpenWebLink } from "../lib/openExternalUrl";
 import { appAtomRegistry } from "../state/atom-registry";

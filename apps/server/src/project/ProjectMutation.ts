@@ -1,4 +1,4 @@
-import { type ProjectMutation } from "@deckcode/contracts";
+import { type ProjectMutation } from "@von/contracts";
 import * as Effect from "effect/Effect";
 
 import { type ProjectCloneTracker } from "./ProjectCloneTracker.ts";

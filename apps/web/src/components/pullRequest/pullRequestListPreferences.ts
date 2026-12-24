@@ -6,7 +6,7 @@ import {
   PullRequestInvolvement,
   PullRequestListFilters,
   PullRequestListState,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 export const PullRequestListSort = Schema.Literals([
   "ready",

@@ -1,5 +1,5 @@
-import { scopedThreadKey } from "@deckcode/client-runtime/environment";
-import type { DevicePlatform, ScopedThreadRef } from "@deckcode/contracts";
+import { scopedThreadKey } from "@von/client-runtime/environment";
+import type { DevicePlatform, ScopedThreadRef } from "@von/contracts";
 import { create } from "zustand";
 
 export interface PreviewMiniPlayerPosition {

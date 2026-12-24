@@ -1,6 +1,6 @@
 /// <reference types="vite-plus/client" />
 
-import type { DesktopBridge, ThreadId } from "@deckcode/contracts";
+import type { DesktopBridge, ThreadId } from "@von/contracts";
 
 interface ImportMetaEnv {
   readonly VITE_HTTP_URL: string;

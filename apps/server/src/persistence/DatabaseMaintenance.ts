@@ -1,5 +1,5 @@
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import * as NodeSqliteClient from "@deckcode/shared/nodeSqliteClient";
+import * as HostProcess from "@von/shared/HostProcess";
+import * as NodeSqliteClient from "@von/shared/nodeSqliteClient";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -131,7 +131,7 @@ export class DatabaseMaintenance extends Context.Service<
       DatabaseInUseError | LegacyDatabaseRemoveError | LegacyDatabaseHasUnmigratedRecordsError
     >;
   }
->()("deck/persistence/DatabaseMaintenance") {}
+>()("von/persistence/DatabaseMaintenance") {}
 
 const isDomainError = Schema.is(Schema.Union([DatabaseMissingError, DatabaseInUseError]));
 

@@ -1,4 +1,4 @@
-import { makeProviderSettingsSchema, SourceControlProviderKind } from "@deckcode/contracts";
+import { makeProviderSettingsSchema, SourceControlProviderKind } from "@von/contracts";
 import {
   buildCommitUrl,
   changeRequestUrlBelow,
@@ -13,7 +13,7 @@ import {
   projectChangeRequestHost,
   remoteWebOrigin,
   type SourceControlAppSignIn,
-} from "@deckcode/source-control-core/shared/definition";
+} from "@von/source-control-core/shared/definition";
 
 import { gitHubMediaUrl, gitHubRawFileUrl } from "./gitHubMedia.ts";
 import { icon } from "./icon.ts";

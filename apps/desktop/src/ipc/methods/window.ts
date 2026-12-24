@@ -15,11 +15,11 @@ import {
   SystemSettingsPaneSchema,
   type DesktopEnvironmentBootstrap,
   type PickedThemeFile,
-} from "@deckcode/contracts";
-import { PROJECT_FAVICON_EXTENSIONS } from "@deckcode/shared/projectFavicon";
-import { resolveEditorCommand } from "@deckcode/shared/editor";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { isRelayTracingEnabled } from "@deckcode/shared/otelEnvironment";
+} from "@von/contracts";
+import { PROJECT_FAVICON_EXTENSIONS } from "@von/shared/projectFavicon";
+import { resolveEditorCommand } from "@von/shared/editor";
+import * as HostProcess from "@von/shared/HostProcess";
+import { isRelayTracingEnabled } from "@von/shared/otelEnvironment";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Effect from "effect/Effect";

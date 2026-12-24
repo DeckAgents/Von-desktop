@@ -1,5 +1,5 @@
-import { findSearchTokenRanges, splitSearchText } from "@deckcode/shared/paletteSearch";
-import type { EnvironmentThreadSearchMatch } from "@deckcode/client-runtime/state/thread-search";
+import { findSearchTokenRanges, splitSearchText } from "@von/shared/paletteSearch";
+import type { EnvironmentThreadSearchMatch } from "@von/client-runtime/state/thread-search";
 
 import { useGT } from "gt-react-native";
 

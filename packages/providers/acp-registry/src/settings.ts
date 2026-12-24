@@ -1,4 +1,4 @@
-import { CustomModelSetting, TrimmedString, makeProviderSettingsSchema } from "@deckcode/contracts";
+import { CustomModelSetting, TrimmedString, makeProviderSettingsSchema } from "@von/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

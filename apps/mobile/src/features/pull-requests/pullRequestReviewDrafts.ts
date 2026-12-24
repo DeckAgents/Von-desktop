@@ -1,6 +1,6 @@
-import type { PullRequestReviewCommentDraft } from "@deckcode/contracts";
+import type { PullRequestReviewCommentDraft } from "@von/contracts";
 import * as Schema from "effect/Schema";
-import { PullRequestReviewCommentDraft as CommentSchema } from "@deckcode/contracts";
+import { PullRequestReviewCommentDraft as CommentSchema } from "@von/contracts";
 import type { PullRequestParams } from "./usePullRequestDiff";
 
 export type PendingReviewComment = PullRequestReviewCommentDraft & {

@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { m as resolveMessage } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
 import { NotificationSettings } from "../shortcuts/NotificationSettings";
@@ -15,7 +15,7 @@ import {
   ProviderDriverKind,
   type ProviderInstanceId,
   type SidebarProjectGroupingMode,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   DEFAULT_UNIFIED_SETTINGS,
   type DiffLayout,
@@ -26,14 +26,14 @@ import {
   SidebarProjectSortOrder,
   ScreenReaderAnnouncements,
   ToolCallVisibility,
-} from "@deckcode/contracts/settings";
+} from "@von/contracts/settings";
 import {
   managedUpdatesDenial,
   managedUpdatesMessage,
-} from "@deckcode/client-runtime/contract-labels";
-import { desktopUpdateChannelOf } from "@deckcode/shared/cliRelease";
-import { createModelSelection, pickModelSelection } from "@deckcode/shared/model";
-import { resolvePastedPath } from "@deckcode/shared/path";
+} from "@von/client-runtime/contract-labels";
+import { desktopUpdateChannelOf } from "@von/shared/cliRelease";
+import { createModelSelection, pickModelSelection } from "@von/shared/model";
+import { resolvePastedPath } from "@von/shared/path";
 import * as Equal from "effect/Equal";
 import * as Schema from "effect/Schema";
 import { APP_VERSION, HOSTED_APP_CHANNEL, HOSTED_APP_CHANNEL_LABEL } from "../../../theme/branding";
@@ -117,7 +117,7 @@ import {
   SettingsSection,
 } from "./settingsLayout";
 import { useSearchableSetting } from "./settingsSearch";
-import { nativeLanguageName, SYSTEM_LANGUAGE } from "@deckcode/client-runtime/locales";
+import { nativeLanguageName, SYSTEM_LANGUAGE } from "@von/client-runtime/locales";
 import { SUPPORTED_LOCALES } from "../../../i18n/locales";
 import { BackgroundActivitySettingsRow } from "../projects/BackgroundActivitySettings";
 import { AdvancedSettings } from "../diagnostics/AdvancedSettings";

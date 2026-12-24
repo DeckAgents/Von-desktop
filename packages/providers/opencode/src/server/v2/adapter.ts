@@ -43,7 +43,7 @@ import {
   type ProviderInstanceId,
   type RunId,
   type RuntimeRequestId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import type * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -61,50 +61,50 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
-import * as ProviderHost from "@deckcode/provider-core/server/ProviderHost";
+import * as ProviderHost from "@von/provider-core/server/ProviderHost";
 import * as OpenCode2Client from "./OpenCode2Client.ts";
 import * as OpenCode2Server from "./OpenCode2Server.ts";
 import * as OpenCodeRuntime from "../OpenCodeRuntime.ts";
 import { readableProviderErrorMessage } from "../providerErrorMessage.ts";
-import * as McpProviderSessions from "@deckcode/provider-core/server/McpProviderSessions";
-import { buildRuntimeInstructions } from "@deckcode/provider-core/server/runtimeInstructions";
+import * as McpProviderSessions from "@von/provider-core/server/McpProviderSessions";
+import { buildRuntimeInstructions } from "@von/provider-core/server/runtimeInstructions";
 import {
   CHAT_MODE_SYSTEM_PROMPT,
   deckOrchestrationSystemPrompt,
-} from "@deckcode/provider-core/server/orchestrationInstructions";
-import { SKILL_MENTION_PATTERN } from "@deckcode/shared/composerInlineTokens";
-import { HTML_RENDER_TOOL_NAME } from "@deckcode/shared/htmlRender";
+} from "@von/provider-core/server/orchestrationInstructions";
+import { SKILL_MENTION_PATTERN } from "@von/shared/composerInlineTokens";
+import { HTML_RENDER_TOOL_NAME } from "@von/shared/htmlRender";
 import {
   htmlRenderFromToolItem,
   SEND_TO_USER_TOOL_NAME,
   sentMessageFromToolItem,
-} from "@deckcode/shared/toolOutput";
-import { compareSemverVersions } from "@deckcode/shared/semver";
-import * as KeyedLock from "@deckcode/shared/KeyedLock";
-import { modelSelectionsEqual } from "@deckcode/shared/model";
-import { causeErrorTag } from "@deckcode/shared/observability";
+} from "@von/shared/toolOutput";
+import { compareSemverVersions } from "@von/shared/semver";
+import * as KeyedLock from "@von/shared/KeyedLock";
+import { modelSelectionsEqual } from "@von/shared/model";
+import { causeErrorTag } from "@von/shared/observability";
 
 import {
   isProviderNativeImageAttachment,
   providerMessageTextWithAttachmentPaths,
-} from "@deckcode/provider-core/server/attachmentPrompt";
-import * as IdAllocator from "@deckcode/provider-core/server/IdAllocator";
+} from "@von/provider-core/server/attachmentPrompt";
+import * as IdAllocator from "@von/provider-core/server/IdAllocator";
 import {
   backgroundWorkNotification,
   type BackgroundWorkReport,
-} from "@deckcode/provider-core/server/notification";
-import * as ProviderContinuationRequests from "@deckcode/provider-core/server/ProviderContinuationRequests";
+} from "@von/provider-core/server/notification";
+import * as ProviderContinuationRequests from "@von/provider-core/server/ProviderContinuationRequests";
 import {
   makeProviderFailure,
   makeProviderRetryTurnItem,
-} from "@deckcode/provider-core/server/failure";
+} from "@von/provider-core/server/failure";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@deckcode/provider-core/server/subagentProjection";
-import * as ProviderAdapter from "@deckcode/provider-core/server/ProviderAdapter";
-import { turnScopedSelectionTransition } from "@deckcode/provider-core/server/selectionTransition";
+} from "@von/provider-core/server/subagentProjection";
+import * as ProviderAdapter from "@von/provider-core/server/ProviderAdapter";
+import { turnScopedSelectionTransition } from "@von/provider-core/server/selectionTransition";
 import { OPENCODE_PROVIDER, openCodePermissionRequestKind } from "../adapter.ts";
 import {
   openCodeCodeModeHtmlRenders,
@@ -1856,7 +1856,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
     });
 
     const syncRoster = Effect.fnUntraced(function* (state: ThreadState) {
-      const roster: Array<import("@deckcode/contracts").OrchestrationV2PendingBackgroundTask> =
+      const roster: Array<import("@von/contracts").OrchestrationV2PendingBackgroundTask> =
         runningCalls(state)
           .filter((call) => call.background)
           .map((call) => ({

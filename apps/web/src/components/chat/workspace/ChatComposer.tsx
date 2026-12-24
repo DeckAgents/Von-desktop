@@ -50,7 +50,7 @@ import type {
   ScopedThreadRef,
   ServerProvider,
   ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   EnvironmentRequestInvalidError,
   AuthOrchestrationOperateScope,
@@ -59,18 +59,18 @@ import {
   ProviderInstanceId,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   PRIMARY_LOCAL_ENVIRONMENT_ID,
-} from "@deckcode/contracts";
-import type { EnvironmentConnectionPresentation } from "@deckcode/client-runtime/connection";
-import { settlePromise, squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
+} from "@von/contracts";
+import type { EnvironmentConnectionPresentation } from "@von/client-runtime/connection";
+import { settlePromise, squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
 import * as Schema from "effect/Schema";
-import { formatComposerModelMention } from "@deckcode/client-runtime/composer-model-mentions";
-import { isPasteAsTextShortcut } from "@deckcode/client-runtime/text-paste";
-import { scopedThreadKey, scopeThreadRef } from "@deckcode/client-runtime/environment";
-import { serializeComposerFileLink } from "@deckcode/shared/composerTrigger";
+import { formatComposerModelMention } from "@von/client-runtime/composer-model-mentions";
+import { isPasteAsTextShortcut } from "@von/client-runtime/text-paste";
+import { scopedThreadKey, scopeThreadRef } from "@von/client-runtime/environment";
+import { serializeComposerFileLink } from "@von/shared/composerTrigger";
 import { type FolderDropTarget, folderDropTarget, resolveDroppedFolderPath } from "./folderDrop";
 import { splitTransferredFiles } from "./workspaceFileDrop";
-import { createModelSelection, normalizeModelSlug } from "@deckcode/shared/model";
-import { USAGE_LIMITS_COMMAND } from "@deckcode/shared/usageLimits";
+import { createModelSelection, normalizeModelSlug } from "@von/shared/model";
+import { USAGE_LIMITS_COMMAND } from "@von/shared/usageLimits";
 import {
   memo,
   type ReactNode,
@@ -174,7 +174,7 @@ import {
   formatComposerContextReference,
   threadContextRecord,
   toKindScopedComposerContextId,
-} from "@deckcode/shared/composerContextReferences";
+} from "@von/shared/composerContextReferences";
 import {
   shouldUseCompactComposerPrimaryActions,
   shouldUseCompactComposerFooter,
@@ -216,13 +216,13 @@ import { useThreadContextDrop, threadContextDropTargetProps } from "./threadCont
 import { droppedThreadContextRecord } from "./threadContextDrop.logic";
 import { readThreadShell } from "~/state/entities";
 import { useLinkedEnvironments } from "~/state/peerLinks";
-import { encodeComposerContextFragment } from "@deckcode/shared/composerContextClipboard";
+import { encodeComposerContextFragment } from "@von/shared/composerContextClipboard";
 import type {
   ComposerContextRecord,
   OrchestrationV2Run,
   ProviderOptionSelection,
   ThreadPullRequestLink,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { threadContextAttachment } from "~/lib/threadContextAttachment";
 import {
   type ComposerCommandItem,
@@ -268,14 +268,14 @@ import { toastManager } from "../../ui/toast";
 import { m as resolveMessage } from "../../../i18n/messages";
 import { BuildingIcon, CornerDownLeftIcon, PlayIcon, ReplyIcon } from "lucide-react";
 import { useNavigate } from "@tanstack/react-router";
-import { assistantCitationLabel } from "@deckcode/shared/assistantCitations";
+import { assistantCitationLabel } from "@von/shared/assistantCitations";
 import { assistantCitationNavigation } from "../../../lib/assistantCitationNavigation";
 import { Button } from "../../ui/button";
 import { Spinner } from "../../ui/spinner";
 import { useManagedPolicy } from "../../../state/managedPolicy";
 import { hasProviderSetup } from "../model-picker/ProviderStatusBanner";
 import { type AppModelOption, getAppModelOptionsForInstance } from "../../../models/modelSelection";
-import type { UnifiedSettings } from "@deckcode/contracts/settings";
+import type { UnifiedSettings } from "@von/contracts/settings";
 import { isVideoAttachment, type SessionPhase, type Thread } from "../../../types";
 import { type ComposerPromptHistoryPosition } from "../composer/composerPromptHistory";
 import { usePendingUserInputDraft } from "../composer/usePendingThreadRequests";
@@ -284,11 +284,11 @@ import {
   composerRunsDraftLocally,
   resolveComposerDispatchMode,
   type ComposerDispatchMode,
-} from "@deckcode/client-runtime/state/composer-dispatch";
+} from "@von/client-runtime/state/composer-dispatch";
 import {
   resolveProviderSkillsForCwd,
   resolveProviderSlashCommandsForCwd,
-} from "@deckcode/client-runtime/providerSkills";
+} from "@von/client-runtime/providerSkills";
 import { useMediaQuery } from "../../../hooks/useMediaQuery";
 import { Kbd } from "../../ui/kbd";
 import { useSoftwareKeyboardOpen } from "../../../hooks/useSoftwareKeyboardOpen";

@@ -1,4 +1,4 @@
-import { ProjectId, TaskFolderError, type WorktreeLayoutCommandKind } from "@deckcode/contracts";
+import { ProjectId, TaskFolderError, type WorktreeLayoutCommandKind } from "@von/contracts";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
@@ -23,7 +23,7 @@ export class LayoutCommandApprovals extends Context.Service<
       readonly command: string;
     }) => Effect.Effect<boolean, TaskFolderError>;
   }
->()("deck/workspace/LayoutCommandApprovals") {}
+>()("von/workspace/LayoutCommandApprovals") {}
 
 export const failed = (cause: unknown) =>
   new TaskFolderError({

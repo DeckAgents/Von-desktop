@@ -1,4 +1,4 @@
-import { serializeComposerFileLink } from "@deckcode/shared/composerTrigger";
+import { serializeComposerFileLink } from "@von/shared/composerTrigger";
 
 /** Keep TRIAGE_PLAYBOOK byte-identical to .github/triage/PLAYBOOK.md after unescaping backticks and backslashes. */
 

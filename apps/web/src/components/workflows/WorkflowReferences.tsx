@@ -2,8 +2,8 @@ import {
   workflowReferenceIssue,
   workflowReferenceLabel,
   workflowReferencePullRequest,
-} from "@deckcode/client-runtime/workflows";
-import type { EnvironmentId, WorkflowRunReference, WorkflowRunSubject } from "@deckcode/contracts";
+} from "@von/client-runtime/workflows";
+import type { EnvironmentId, WorkflowRunReference, WorkflowRunSubject } from "@von/contracts";
 import { useNavigate } from "@tanstack/react-router";
 import { T } from "gt-react";
 import { CircleCheckIcon, CircleDotIcon, ExternalLinkIcon, LinkIcon } from "lucide-react";

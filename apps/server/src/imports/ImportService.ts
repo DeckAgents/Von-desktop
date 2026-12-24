@@ -17,7 +17,7 @@ import {
   type ImportedProject,
   type ImportedThread,
   type ProjectId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as DateTime from "effect/DateTime";
@@ -310,7 +310,7 @@ function threadKey(t: ImportedThread): string {
 }
 
 export class ImportService extends Context.Service<ImportService, Effect.Success<typeof make>>()(
-  "deck/imports/ImportService",
+  "von/imports/ImportService",
 ) {}
 
 export const layer = Layer.effect(ImportService, make);

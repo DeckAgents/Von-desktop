@@ -1,4 +1,4 @@
-import type { AssetResource, EnvironmentId } from "@deckcode/contracts";
+import type { AssetResource, EnvironmentId } from "@von/contracts";
 
 import type { FileBackedComposerAttachment } from "../../lib/composerImages";
 import type { MediaActionsSource } from "../../lib/mediaActionsSource";

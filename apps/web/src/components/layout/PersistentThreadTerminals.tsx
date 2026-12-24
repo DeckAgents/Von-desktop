@@ -4,10 +4,10 @@ import {
   type ResolvedKeybindingsConfig,
   type ScopedThreadRef,
   type ThreadId,
-} from "@deckcode/contracts";
-import { scopeProjectRef } from "@deckcode/client-runtime/environment";
-import { projectScriptCwd, projectScriptRuntimeEnv } from "@deckcode/shared/projectScripts";
-import { resolveTerminalSessionLabel } from "@deckcode/shared/terminalLabelsCopy";
+} from "@von/contracts";
+import { scopeProjectRef } from "@von/client-runtime/environment";
+import { projectScriptCwd, projectScriptRuntimeEnv } from "@von/shared/projectScripts";
+import { resolveTerminalSessionLabel } from "@von/shared/terminalLabelsCopy";
 import { useMessages } from "gt-react";
 import { memo, useEffect } from "react";
 import { useComposerDraftStore } from "../../stores/composerDraftStore";

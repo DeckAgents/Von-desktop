@@ -24,8 +24,8 @@ import type {
   IssueTrackerScope,
   IssueViewerPermissions,
   StandaloneIssueTrackerDescriptor,
-} from "@deckcode/contracts";
-import { IssueTrackerKind as IssueTrackerKindSchema } from "@deckcode/contracts";
+} from "@von/contracts";
+import { IssueTrackerKind as IssueTrackerKindSchema } from "@von/contracts";
 import type { IssueLink } from "../shared/definition.ts";
 
 /**

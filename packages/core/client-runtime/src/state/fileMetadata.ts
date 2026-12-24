@@ -6,8 +6,8 @@ import {
   type ScopedThreadRef,
   type ThreadId,
   WS_METHODS,
-} from "@deckcode/contracts";
-import { normalizeProjectPathForComparison, resolveWorkspaceFilePath } from "@deckcode/shared/path";
+} from "@von/contracts";
+import { normalizeProjectPathForComparison, resolveWorkspaceFilePath } from "@von/shared/path";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";

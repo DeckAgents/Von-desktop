@@ -1,9 +1,9 @@
-import type { ScopedThreadRef } from "@deckcode/contracts";
+import type { ScopedThreadRef } from "@von/contracts";
 
 import ChatMarkdown from "~/components/composer/ChatMarkdown";
 import type { MarkdownExtensions } from "~/markdown/wordsHast";
-import { resolvePathLinkTarget } from "@deckcode/shared/fileLinks";
-import { maskMarkdownFrontmatter } from "@deckcode/shared/markdownFrontmatter";
+import { resolvePathLinkTarget } from "@von/shared/fileLinks";
+import { maskMarkdownFrontmatter } from "@von/shared/markdownFrontmatter";
 
 export function FileMarkdownPreview(props: {
   readonly cwd: string;

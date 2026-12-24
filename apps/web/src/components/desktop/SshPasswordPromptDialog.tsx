@@ -1,6 +1,6 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
-import { settlePromise } from "@deckcode/client-runtime/state/runtime";
-import type { DesktopSshPasswordPromptRequest } from "@deckcode/contracts";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
+import { settlePromise } from "@von/client-runtime/state/runtime";
+import type { DesktopSshPasswordPromptRequest } from "@von/contracts";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Cause from "effect/Cause";
 import { msg, T, useGT, Var } from "gt-react";

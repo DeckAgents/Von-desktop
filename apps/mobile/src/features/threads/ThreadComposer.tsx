@@ -2,12 +2,12 @@ import { Button } from "../../components/ui/Button";
 import * as Dialog from "../../components/ui/Dialog";
 import type { ComposerTextPaste } from "../../native/DeckComposerEditor.types";
 import { useAppearancePreferences } from "../settings/appearance/AppearancePreferencesProvider";
-import type { EnvironmentThreadShell } from "@deckcode/client-runtime/state/shell";
-import { settlePromise, squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
+import type { EnvironmentThreadShell } from "@von/client-runtime/state/shell";
+import { settlePromise, squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
 import { AsyncResult } from "effect/reactivity";
 import { useAtomValue } from "@effect/atom-react";
-import { clampFileAttachmentUploadBytes } from "@deckcode/client-runtime/state/attachments";
-import { pastedTextDisposition, replaceTextSelection } from "@deckcode/client-runtime/text-paste";
+import { clampFileAttachmentUploadBytes } from "@von/client-runtime/state/attachments";
+import { pastedTextDisposition, replaceTextSelection } from "@von/client-runtime/text-paste";
 import {
   AuthOrchestrationOperateScope,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
@@ -18,12 +18,12 @@ import {
   type ModelSelection,
   type ServerConfig as DeckServerConfig,
   type UsageLimitsReport,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   collectProviderUsageLimits,
   hasProviderUsageLimits,
   isUsageLimitsCommand,
-} from "@deckcode/shared/usageLimits";
+} from "@von/shared/usageLimits";
 import { StackActions, useFocusEffect, useNavigation } from "@react-navigation/native";
 import { msg, T, useGT, useMessages } from "gt-react-native";
 import type { ReactNode } from "react";
@@ -55,7 +55,7 @@ import { useProject, useVisibleThreadShells } from "../../state/entities";
 import { useMentionableEnvironments } from "../../state/environments";
 import { useLinkedEnvironments } from "../../state/peerLinks";
 import { useEnvironmentScopeDenied } from "../../state/session";
-import { scopeProjectRef } from "@deckcode/client-runtime/environment";
+import { scopeProjectRef } from "@von/client-runtime/environment";
 
 import { SymbolView } from "../../components/ui/AppSymbol";
 import { AppText as Text } from "../../components/ui/AppText";
@@ -80,7 +80,7 @@ import {
   ComposerInlineControl,
   ComposerToolbarRow,
 } from "../../components/ComposerToolbar";
-import { formatTokens } from "@deckcode/shared/usageFormat";
+import { formatTokens } from "@von/shared/usageFormat";
 import { ComposerModelControl } from "../../components/ComposerModelControl";
 import {
   composerStripAttachments,
@@ -98,7 +98,7 @@ import { Menu } from "../../components/ui/Menu";
 import {
   composerRunsDraftLocally,
   type ActiveTurnComposerAction,
-} from "@deckcode/client-runtime/state/composer-dispatch";
+} from "@von/client-runtime/state/composer-dispatch";
 import type { FollowUpBehavior } from "../../lib/followUpBehavior";
 import {
   resolveComposerSendPresentation,
@@ -109,8 +109,8 @@ import { ComposerCommandPopover } from "./ComposerCommandPopover";
 import { ComposerPopoverAnchor } from "./ComposerPopoverAnchor";
 import { ComposerQueuedEditAttachments } from "./ComposerQueuedEdit";
 import { useComposerCommandMenu } from "./use-composer-command-menu";
-import type { ComposerEnvironmentCandidate } from "@deckcode/client-runtime/composerThreadItems";
-import { offersLinkedEnvironments } from "@deckcode/client-runtime/link-request";
+import type { ComposerEnvironmentCandidate } from "@von/client-runtime/composerThreadItems";
+import { offersLinkedEnvironments } from "@von/client-runtime/link-request";
 import {
   ComposerDictationCancelAction,
   ComposerDictationDraftContent,

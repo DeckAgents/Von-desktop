@@ -1,4 +1,4 @@
-import type { PreviewStreamControl } from "@deckcode/client-runtime/preview/server-browser-stream";
+import type { PreviewStreamControl } from "@von/client-runtime/preview/server-browser-stream";
 
 type Dialog = PreviewStreamControl["dialog"];
 

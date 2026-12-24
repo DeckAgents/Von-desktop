@@ -1,10 +1,10 @@
-import type { EnvironmentId, ScopedThreadRef } from "@deckcode/contracts";
+import type { EnvironmentId, ScopedThreadRef } from "@von/contracts";
 import {
   HTML_RENDER_COLUMN_WIDTH,
   htmlRenderFileName,
   htmlRenderFrameHeight,
   type HtmlRenderReference,
-} from "@deckcode/shared/htmlRender";
+} from "@von/shared/htmlRender";
 import { T, useGT, Var } from "gt-react";
 import { Maximize2Icon } from "lucide-react";
 import { useEffect, useState } from "react";

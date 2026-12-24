@@ -1,4 +1,4 @@
-declare module "@deckcode/mobile-device-stream" {
+declare module "@von/mobile-device-stream" {
   const script: string;
   export default script;
 }

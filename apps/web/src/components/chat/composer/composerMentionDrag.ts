@@ -1,5 +1,5 @@
-import { PullRequestContextMetadata } from "@deckcode/contracts";
-import { serializeComposerFileLink } from "@deckcode/shared/composerTrigger";
+import { PullRequestContextMetadata } from "@von/contracts";
+import { serializeComposerFileLink } from "@von/shared/composerTrigger";
 import { Option, Schema } from "effect";
 
 export const COMPOSER_MENTION_DRAG_TYPE = "application/x-deckcode-composer-mention";

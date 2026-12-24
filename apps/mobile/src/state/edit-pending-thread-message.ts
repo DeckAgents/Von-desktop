@@ -1,4 +1,4 @@
-import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@deckcode/contracts";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@von/contracts";
 import { msg } from "gt-react-native";
 import { m } from "../i18n/messages";
 import { scopedThreadKey } from "../lib/scopedEntities";

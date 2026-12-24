@@ -30,7 +30,7 @@ import {
   type ProviderApprovalDecision,
   type RuntimeRequestId,
   type ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   type PendingThreadRequests,
   type ThreadUserInputQuestion,
@@ -39,8 +39,8 @@ import {
   resolvedQuestionDraftKeys,
   seedUserInputDraftAnswers,
   userInputDraftKey,
-} from "@deckcode/client-runtime/state/thread-requests";
-import { AuthOrchestrationOperateScope } from "@deckcode/contracts";
+} from "@von/client-runtime/state/thread-requests";
+import { AuthOrchestrationOperateScope } from "@von/contracts";
 import { Atom } from "effect/reactivity";
 
 import { environmentThreadDetails, threadEnvironment } from "./threads";
@@ -49,7 +49,7 @@ import {
   setPendingUserInputCustomAnswer,
   togglePendingUserInputOptionSelection,
   type PendingUserInputDraftAnswer,
-} from "@deckcode/client-runtime/state/pending-user-input";
+} from "@von/client-runtime/state/pending-user-input";
 import { appAtomRegistry } from "./atom-registry";
 import { useSelectedThreadPendingRequests } from "./use-thread-detail";
 import { useThreadSelection } from "./use-thread-selection";
@@ -374,7 +374,7 @@ export function useSelectedThreadRequests() {
     if (userInputResponsesInFlight.current.has(responseKey)) return;
     const attachmentsByQuestionId = new Map<
       string,
-      import("@deckcode/contracts").UserInputAttachments[string]
+      import("@von/contracts").UserInputAttachments[string]
     >();
     for (const question of activePendingUserInput.questions) {
       const key = questionAttachmentDraftKey(

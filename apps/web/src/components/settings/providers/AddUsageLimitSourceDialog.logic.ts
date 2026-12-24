@@ -1,4 +1,4 @@
-import { type UnifiedSettings, UsageLimitSourceId } from "@deckcode/contracts";
+import { type UnifiedSettings, UsageLimitSourceId } from "@von/contracts";
 
 export function sourceIdFromUrl(
   url: string,

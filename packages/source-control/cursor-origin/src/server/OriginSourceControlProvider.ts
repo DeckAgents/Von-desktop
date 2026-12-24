@@ -2,16 +2,16 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
-import { SourceControlProviderError, SourceControlProviderKind } from "@deckcode/contracts";
+import { SourceControlProviderError, SourceControlProviderKind } from "@von/contracts";
 import { CURSOR_ORIGIN_WEB_BASE_URL } from "../shared/definition.ts";
-import * as SourceControlProvider from "@deckcode/source-control-core/server/SourceControlProvider";
-import * as SourceControlHost from "@deckcode/source-control-core/server/SourceControlHost";
+import * as SourceControlProvider from "@von/source-control-core/server/SourceControlProvider";
+import * as SourceControlHost from "@von/source-control-core/server/SourceControlHost";
 import {
   probeSourceControlProvider,
   providerAuth,
   type SourceControlCliDiscoverySpec,
   type SourceControlManagedCliDiscoverySpec,
-} from "@deckcode/source-control-core/server/discovery";
+} from "@von/source-control-core/server/discovery";
 
 import * as OriginCli from "./OriginCli.ts";
 import {

@@ -1,4 +1,4 @@
-import type { WorktreeLayoutCommandKind } from "@deckcode/contracts";
+import type { WorktreeLayoutCommandKind } from "@von/contracts";
 import { msg, T, useMessages, Var } from "gt-react";
 import { useSyncExternalStore } from "react";
 

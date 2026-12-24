@@ -1,11 +1,11 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
-import { managedUpdatesDenial } from "@deckcode/client-runtime/contract-labels";
-import { type DesktopBridge, type DesktopUpdateState } from "@deckcode/contracts";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
+import { managedUpdatesDenial } from "@von/client-runtime/contract-labels";
+import { type DesktopBridge, type DesktopUpdateState } from "@von/contracts";
 import { TriangleAlertIcon } from "lucide-react";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { type ComponentProps, useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { settlePromise, squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
+import { settlePromise, squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
 import { isElectron } from "../../env";
 import { m } from "../../i18n/messages";
 import { useMediaQuery } from "../../hooks/useMediaQuery";

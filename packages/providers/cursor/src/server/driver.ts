@@ -2,7 +2,7 @@ import {
   ProviderDriverKind,
   ProviderSetupError,
   type ServerProviderModel,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { CursorSettings } from "../settings.ts";
 import type { SDKModel } from "@cursor/sdk";
 import * as Effect from "effect/Effect";
@@ -14,26 +14,26 @@ import * as HttpClient from "effect/http/HttpClient";
 import { cursorRateModel } from "./accountUsage.ts";
 import { readCursorUsageLimits } from "./usageLimits.ts";
 
-import * as ProviderHost from "@deckcode/provider-core/server/ProviderHost";
+import * as ProviderHost from "@von/provider-core/server/ProviderHost";
 import { makeCursorTextGeneration } from "./textGeneration.ts";
 import { makeCursorAdapterV2, type CursorAdapterV2DriverEnv } from "./adapter.ts";
-import { ProviderDriverError } from "@deckcode/provider-core/server/errors";
+import { ProviderDriverError } from "@von/provider-core/server/errors";
 import { buildInitialCursorProviderSnapshot, checkCursorProviderStatus } from "./status.ts";
 import * as CursorSdkCatalog from "./CursorSdkCatalog.ts";
-import { makeManagedServerProvider } from "@deckcode/provider-core/server/managedProvider";
+import { makeManagedServerProvider } from "@von/provider-core/server/managedProvider";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@deckcode/provider-core/server/driver";
-import { withInstanceIdentity } from "@deckcode/provider-core/server/instanceIdentity";
-import { mergeProviderInstanceEnvironment } from "@deckcode/provider-core/server/instanceEnvironment";
-import { makeManualOnlyProviderMaintenanceCapabilities } from "@deckcode/provider-core/server/maintenanceResolver";
+} from "@von/provider-core/server/driver";
+import { withInstanceIdentity } from "@von/provider-core/server/instanceIdentity";
+import { mergeProviderInstanceEnvironment } from "@von/provider-core/server/instanceEnvironment";
+import { makeManualOnlyProviderMaintenanceCapabilities } from "@von/provider-core/server/maintenanceResolver";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@deckcode/provider-core/server/snapshotSettings";
+} from "@von/provider-core/server/snapshotSettings";
 import { probeCursorSkills } from "./skills.ts";
 import { makeCursorAuth } from "./auth.ts";
 import * as CursorCredentialStore from "./credentialStore.ts";

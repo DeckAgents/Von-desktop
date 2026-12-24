@@ -4,10 +4,10 @@ import * as NodeCrypto from "node:crypto";
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 
-import type { ThreadId } from "@deckcode/contracts";
-import type * as ProviderEventLoggers from "@deckcode/provider-core/server/ProviderEventLoggers";
-import { makeAsyncRotatingFileSink } from "@deckcode/shared/logging";
-import { errorTag } from "@deckcode/shared/observability";
+import type { ThreadId } from "@von/contracts";
+import type * as ProviderEventLoggers from "@von/provider-core/server/ProviderEventLoggers";
+import { makeAsyncRotatingFileSink } from "@von/shared/logging";
+import { errorTag } from "@von/shared/observability";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

@@ -1,8 +1,8 @@
-import { findErrorTraceId, thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { findErrorTraceId, thrownErrorMessage } from "@von/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import { msg } from "gt-react";
 import { useState } from "react";
 

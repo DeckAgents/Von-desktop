@@ -3,7 +3,7 @@ import {
   ClientCapabilities,
   PlatformConnectionSource,
   Persistence,
-} from "@deckcode/client-runtime/platform";
+} from "@von/client-runtime/platform";
 import {
   BearerConnectionCredential,
   BearerConnectionProfile,
@@ -19,14 +19,14 @@ import {
   PrimaryConnectionTarget,
   sshTargetKey,
   Wakeups,
-} from "@deckcode/client-runtime/connection";
-import { bootstrapRemoteBearerSession } from "@deckcode/client-runtime/authorization";
-import { fetchRemoteEnvironmentDescriptor } from "@deckcode/client-runtime/environment";
+} from "@von/client-runtime/connection";
+import { bootstrapRemoteBearerSession } from "@von/client-runtime/authorization";
+import { fetchRemoteEnvironmentDescriptor } from "@von/client-runtime/environment";
 import {
   managedRelayAccountChanges,
   managedRelaySessionAtom,
-} from "@deckcode/client-runtime/relay";
-import { EnvironmentRpcRequestObserver } from "@deckcode/client-runtime/rpc";
+} from "@von/client-runtime/relay";
+import { EnvironmentRpcRequestObserver } from "@von/client-runtime/rpc";
 import {
   AuthStandardClientScopes,
   type DesktopBridge,
@@ -35,7 +35,7 @@ import {
   type DesktopSshEnvironmentTarget,
   type EnvironmentId,
   PRIMARY_LOCAL_ENVIRONMENT_ID,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

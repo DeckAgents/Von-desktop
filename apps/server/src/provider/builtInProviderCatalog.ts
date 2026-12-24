@@ -1,6 +1,6 @@
-import type { ProviderDriverKind, ProviderInstanceId, ServerProvider } from "@deckcode/contracts";
+import type { ProviderDriverKind, ProviderInstanceId, ServerProvider } from "@von/contracts";
 import type * as Stream from "effect/Stream";
-import type { ManagedServerProvider } from "@deckcode/provider-core/server/snapshot";
+import type { ManagedServerProvider } from "@von/provider-core/server/snapshot";
 
 export type ProviderSnapshotSource = {
   readonly instanceId: ProviderInstanceId;

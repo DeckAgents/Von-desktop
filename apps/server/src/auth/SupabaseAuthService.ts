@@ -15,7 +15,7 @@ import {
   type SupabaseAuthSetPasswordInput,
   type SupabaseAuthSignUpResult,
   type SupabaseAuthUser,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -26,7 +26,7 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import { fetch as undiciFetch } from "undici";
 
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import * as HostProcess from "@von/shared/HostProcess";
 import packageJson from "../../package.json" with { type: "json" };
 import * as ServerSecretStore from "./ServerSecretStore.ts";
 
@@ -89,7 +89,7 @@ export interface SupabaseAuthServiceShape {
 export class SupabaseAuthService extends Context.Service<
   SupabaseAuthService,
   SupabaseAuthServiceShape
->()("deck/auth/SupabaseAuthService") {}
+>()("von/auth/SupabaseAuthService") {}
 
 export function getSupabaseConfig(): { readonly url: string; readonly anonKey: string } {
   return {

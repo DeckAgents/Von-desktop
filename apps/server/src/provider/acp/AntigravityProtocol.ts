@@ -2,13 +2,13 @@ import type {
   ProviderApprovalOption,
   ProviderUserInputAnswers,
   UserInputQuestion,
-} from "@deckcode/contracts";
-import { isWorkspaceImagePreviewPath } from "@deckcode/shared/filePreview";
-import { resolveT3McpToolId } from "@deckcode/shared/deckMcpToolPresentation";
+} from "@von/contracts";
+import { isWorkspaceImagePreviewPath } from "@von/shared/filePreview";
+import { resolveT3McpToolId } from "@von/shared/deckMcpToolPresentation";
 import {
   MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH,
   MAX_TOOL_OUTPUT_IMAGES,
-} from "@deckcode/shared/toolOutput";
+} from "@von/shared/toolOutput";
 import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
@@ -18,13 +18,13 @@ import * as AcpWireSchema from "effect-acp/schema-v1";
 import {
   ACP_RAW_INPUT_PATH_KEYS,
   acpChangedPathsOfToolCall,
-} from "@deckcode/provider-acp/server/clientPolicy";
-import type { AcpAdapterV2Flavor } from "@deckcode/provider-acp/server/adapter";
-import { parseElicitationForm } from "@deckcode/provider-acp/server/elicitationForm";
+} from "@von/provider-acp/server/clientPolicy";
+import type { AcpAdapterV2Flavor } from "@von/provider-acp/server/adapter";
+import { parseElicitationForm } from "@von/provider-acp/server/elicitationForm";
 import {
   extractMcpToolCallIdentity,
   type AcpToolCallState,
-} from "@deckcode/provider-acp/server/runtimeModel";
+} from "@von/provider-acp/server/runtimeModel";
 
 import {
   ANTIGRAVITY_EDIT_DIFF_OMITTED,

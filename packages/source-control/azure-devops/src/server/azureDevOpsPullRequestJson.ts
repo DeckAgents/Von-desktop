@@ -1,7 +1,7 @@
 import {
   trimOptionalString as trimmed,
   normalizeRefName,
-} from "@deckcode/source-control-core/server/pullRequestUtils";
+} from "@von/source-control-core/server/pullRequestUtils";
 import * as Cause from "effect/Cause";
 import * as Exit from "effect/Exit";
 import * as Result from "effect/Result";
@@ -14,9 +14,9 @@ import type {
   PullRequestMergeMethod,
   PullRequestMergeability,
   PullRequestState,
-} from "@deckcode/contracts";
-import { TrimmedNonEmptyString } from "@deckcode/contracts";
-import { decodeJsonResult } from "@deckcode/shared/schemaJson";
+} from "@von/contracts";
+import { TrimmedNonEmptyString } from "@von/contracts";
+import { decodeJsonResult } from "@von/shared/schemaJson";
 
 import { azureDevOpsPullRequestWebUrl } from "./azureDevOpsPullRequests.ts";
 

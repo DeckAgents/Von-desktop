@@ -8,7 +8,7 @@ import {
   resolveProjectProviderInstanceEnabled,
   type ServerProvider,
   type ServerSettings,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 import { getOnboardingProviderState } from "./providerReadiness.logic";
 

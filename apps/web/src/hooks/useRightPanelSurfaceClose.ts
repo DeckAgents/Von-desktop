@@ -3,9 +3,9 @@ import {
   AuthPreviewOperateScope,
   AuthTerminalOperateScope,
   type ScopedThreadRef,
-} from "@deckcode/contracts";
-import { scopeThreadRef } from "@deckcode/client-runtime/environment";
-import { getTerminalLabel } from "@deckcode/shared/terminalLabelsCopy";
+} from "@von/contracts";
+import { scopeThreadRef } from "@von/client-runtime/environment";
+import { getTerminalLabel } from "@von/shared/terminalLabelsCopy";
 import { agentControlledBrowserCloseConfirmation } from "../components/chat/ChatView.logic";
 import { closePreviewSession } from "../components/preview/closePreviewSession";
 import { useThreadTerminalActions } from "../components/terminal/useThreadTerminalActions";

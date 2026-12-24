@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProviderInstanceId, RuntimeMode } from "@deckcode/contracts";
+import type { EnvironmentId, ProviderInstanceId, RuntimeMode } from "@von/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { use } from "react";
 import { T, useGT, useMessages } from "gt-react";

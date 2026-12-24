@@ -2,7 +2,7 @@ import type {
   EnvironmentId,
   ScopedProjectRef,
   SidebarProjectGroupingMode,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   buildProjectGroups,
   derivePhysicalProjectKey,
@@ -10,7 +10,7 @@ import {
   resolveScratchProjectScopeKey,
   selectGroupDefaultProject,
   type ProjectGroupingSettings,
-} from "@deckcode/client-runtime/state/project-grouping";
+} from "@von/client-runtime/state/project-grouping";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "../i18n/messages";

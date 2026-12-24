@@ -1,4 +1,4 @@
-import { LSOF_LOCAL_HOST_TOKENS } from "@deckcode/shared/preview";
+import { LSOF_LOCAL_HOST_TOKENS } from "@von/shared/preview";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 

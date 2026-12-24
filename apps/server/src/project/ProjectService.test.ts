@@ -5,7 +5,7 @@ import {
   DEFAULT_CHAT_CONTAINER_FOLDER,
   DEFAULT_CHAT_CONTAINER_TITLE,
   DOCUMENTS_DIRECTORY_NAME,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";

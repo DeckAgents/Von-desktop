@@ -6,10 +6,10 @@ import {
   type ClientConnectionMethod,
   EnvironmentId,
   type ExecutionEnvironmentDescriptor,
-} from "@deckcode/contracts";
-import { RelayEnvironmentConnectScope } from "@deckcode/contracts/relay";
-import * as KeyedLock from "@deckcode/shared/KeyedLock";
-import { withRelayClientTracing } from "@deckcode/shared/relayTracing";
+} from "@von/contracts";
+import { RelayEnvironmentConnectScope } from "@von/contracts/relay";
+import * as KeyedLock from "@von/shared/KeyedLock";
+import { withRelayClientTracing } from "@von/shared/relayTracing";
 import {
   exchangeRemoteDpopAccessToken,
   type RemoteEnvironmentAuthError,
@@ -125,7 +125,7 @@ export class RemoteEnvironmentAuthorization extends Context.Service<
       readonly directConnection?: DirectDpopConnection;
     }) => Effect.Effect<void, ConnectionAttemptError>;
   }
->()("@deckcode/client-runtime/authorization/service/RemoteEnvironmentAuthorization") {}
+>()("@von/client-runtime/authorization/service/RemoteEnvironmentAuthorization") {}
 
 const CACHED_ENDPOINT_SOCKET_TIMEOUT_MS = 3_000;
 const DPOP_AUTHORIZATION_TIMEOUT_MS = 30_000;

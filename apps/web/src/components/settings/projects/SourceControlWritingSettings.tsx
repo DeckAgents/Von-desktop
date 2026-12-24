@@ -5,13 +5,13 @@ import {
   type ServerSettings,
   type SourceControlWritingStyleMode,
   textGeneratorForSelection,
-} from "@deckcode/contracts";
-import { DEFAULT_UNIFIED_SETTINGS } from "@deckcode/contracts/settings";
-import { createModelSelection, pickModelSelection } from "@deckcode/shared/model";
+} from "@von/contracts";
+import { DEFAULT_UNIFIED_SETTINGS } from "@von/contracts/settings";
+import { createModelSelection, pickModelSelection } from "@von/shared/model";
 import {
   resolveReviewGuideModelSelection,
   resolveSourceControlWriterModelSelection,
-} from "@deckcode/shared/serverSettings";
+} from "@von/shared/serverSettings";
 import { msg, T, useGT, useMessages } from "gt-react";
 
 import {

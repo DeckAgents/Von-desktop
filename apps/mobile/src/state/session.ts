@@ -2,13 +2,13 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   createEnvironmentSessionAtoms,
   sessionDeniesScope,
-} from "@deckcode/client-runtime/state/session";
+} from "@von/client-runtime/state/session";
 import {
   type AuthEnvironmentScope,
   type AuthSessionState,
   type EnvironmentId,
   sessionGrantsScope,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { useMemo } from "react";

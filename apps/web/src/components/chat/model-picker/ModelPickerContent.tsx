@@ -7,14 +7,14 @@ import {
   type ProviderDriverKind,
   type ResolvedKeybindingsConfig,
   MODEL_PICKER_JUMP_KEYBINDING_COMMANDS,
-} from "@deckcode/contracts";
-import { resolveSelectableModel } from "@deckcode/shared/model";
+} from "@von/contracts";
+import { resolveSelectableModel } from "@von/shared/model";
 import { useAtomValue } from "@effect/atom-react";
 import {
   formatProviderUpdateRequiredNotice,
   providerUpdateChannelLags,
-} from "@deckcode/client-runtime/providerUpdateRequiredModels";
-import { groupModelsBySubProvider } from "@deckcode/client-runtime/providerSubProviders";
+} from "@von/client-runtime/providerUpdateRequiredModels";
+import { groupModelsBySubProvider } from "@von/client-runtime/providerSubProviders";
 import { useNavigate } from "@tanstack/react-router";
 import { LegendList, type LegendListRef } from "@legendapp/list/react";
 import {
@@ -39,7 +39,7 @@ import {
   parseModelPickerLegacySectionKey,
   parseModelPickerModelKey,
 } from "./modelPickerKeys";
-import { rankModelPickerSearch } from "@deckcode/client-runtime/model-search";
+import { rankModelPickerSearch } from "@von/client-runtime/model-search";
 import {
   Combobox,
   ComboboxEmpty,

@@ -1,4 +1,4 @@
-import type { ClientSettings, VoiceMicrophoneEntry } from "@deckcode/contracts";
+import type { ClientSettings, VoiceMicrophoneEntry } from "@von/contracts";
 
 import type { BrowserMicrophone } from "./browserMicrophones";
 

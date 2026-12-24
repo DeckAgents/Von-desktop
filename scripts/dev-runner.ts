@@ -4,10 +4,10 @@ import * as NodeOS from "node:os";
 
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as NetService from "@deckcode/shared/Net";
-import { resolveGitWorktreePath, resolveWorktreeDeckHome } from "@deckcode/shared/devHome";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { resolveSpawnCommand } from "@deckcode/shared/shell";
+import * as NetService from "@von/shared/Net";
+import { resolveGitWorktreePath, resolveWorktreeDeckHome } from "@von/shared/devHome";
+import * as HostProcess from "@von/shared/HostProcess";
+import { resolveSpawnCommand } from "@von/shared/shell";
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -75,22 +75,22 @@ export const DEFAULT_DECK_HOME = Effect.map(Effect.service(Path.Path), (path) =>
 const MODE_ARGS = {
   dev: [
     "run",
-    "--filter=@deckcode/contracts",
-    "--filter=@deckcode/web",
+    "--filter=@von/contracts",
+    "--filter=@von/web",
     "--filter=deck",
     "--parallel",
     "dev",
   ],
   "dev:server": ["run", "--filter=deck", "dev"],
-  "dev:web": ["run", "--filter=@deckcode/web", "dev"],
-  "dev:desktop": ["run", "--filter=@deckcode/desktop", "--filter=@deckcode/web", "dev"],
+  "dev:web": ["run", "--filter=@von/web", "dev"],
+  "dev:desktop": ["run", "--filter=@von/desktop", "--filter=@von/web", "dev"],
 } as const satisfies Record<string, ReadonlyArray<string>>;
 
 // `--built`: the web package rebuilds into apps/web/dist and the backend serves
 // it, so no Vite dev server runs.
 const BUILT_DEV_ARGS = [
   "run",
-  "--filter=@deckcode/web",
+  "--filter=@von/web",
   "--filter=deck",
   "--parallel",
   "dev:built",
@@ -787,7 +787,7 @@ export const runDevRunnerWithInput = Effect.fn("dev-runner.runDevRunnerWithInput
 
   const hostEnvironment = yield* HostProcess.Environment;
   // A dev server started inside a worktree defaults to that worktree's own
-  // (gitignored) `.deckcode` — see @deckcode/shared/devHome for why this must
+  // (gitignored) `.deckcode` — see @von/shared/devHome for why this must
   // outrank an ambient DECKCODE_HOME. `--home-dir` still wins.
   const worktreeHome = yield* resolveWorktreeDeckHome(yield* HostProcess.WorkingDirectory);
   // Trim before choosing: `--home-dir ""` is not a selection, and treating it

@@ -1,12 +1,12 @@
 import type { ToolCallDiffTarget } from "../../../stores/diffPanelStore";
-import type { SideThreadOpenIntent } from "@deckcode/client-runtime/side-thread";
-import type { ThreadRunSummary } from "@deckcode/client-runtime/state/models";
+import type { SideThreadOpenIntent } from "@von/client-runtime/side-thread";
+import type { ThreadRunSummary } from "@von/client-runtime/state/models";
 import type {
   ProviderApprovalDecision,
   ResponseContextRecord,
   RuntimeRequestId,
   WorktreeSetupSnapshot,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   type EnvironmentId,
   type MessageId,
@@ -17,19 +17,19 @@ import {
   type RunId,
   ThreadId,
   type TurnItemId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import type { AsyncResult, Atom } from "effect/reactivity";
-import type { CommandOutputView } from "@deckcode/client-runtime/state/command-output";
-import type { WorkflowOpening } from "@deckcode/client-runtime/state/subagentRuntime";
+import type { CommandOutputView } from "@von/client-runtime/state/command-output";
+import type { WorkflowOpening } from "@von/client-runtime/state/subagentRuntime";
 import { useEffect, useRef, createContext, type MouseEvent, type ReactNode } from "react";
 import { type LegendListRef } from "@legendapp/list/react";
-import type { CodexArtifactTemplate } from "@deckcode/shared/codexArtifactTemplates";
+import type { CodexArtifactTemplate } from "@von/shared/codexArtifactTemplates";
 import type { PendingApproval } from "../../../utils/session-logic";
 import { type ChatFileAttachment } from "../../../types";
 import { type ExpandedImageItem, ExpandedImagePreview } from "../media/ExpandedImagePreview";
 import { type AssistantCitationTarget } from "../media/AssistantCitationSource";
 import { type MessagesTimelineRow, type WorkGroupScrollAnchor } from "./MessagesTimeline.logic";
-import { type TimestampFormat } from "@deckcode/contracts/settings";
+import { type TimestampFormat } from "@von/contracts/settings";
 import type { TurnItemDetailSource } from "../../../state/queries";
 import { type HandoffTimelineRun } from "./V2LifecycleRow";
 

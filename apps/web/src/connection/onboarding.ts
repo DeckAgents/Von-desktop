@@ -1,9 +1,9 @@
-import { ConnectionOnboarding } from "@deckcode/client-runtime/connection";
+import { ConnectionOnboarding } from "@von/client-runtime/connection";
 import {
   createAtomCommandScheduler,
   createRuntimeCommand,
-} from "@deckcode/client-runtime/state/runtime";
-import type { DesktopSshEnvironmentTarget, EnvironmentId } from "@deckcode/contracts";
+} from "@von/client-runtime/state/runtime";
+import type { DesktopSshEnvironmentTarget, EnvironmentId } from "@von/contracts";
 import * as Effect from "effect/Effect";
 
 import { connectionAtomRuntime } from "./runtime";

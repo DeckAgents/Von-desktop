@@ -1,12 +1,12 @@
-import { PROVIDER_SEND_TURN_MAX_IMAGE_BYTES } from "@deckcode/contracts";
+import { PROVIDER_SEND_TURN_MAX_IMAGE_BYTES } from "@von/contracts";
 import {
   downscalableImageMimeType,
   fitImageAttachmentSize,
-} from "@deckcode/client-runtime/image-attachment-size";
+} from "@von/client-runtime/image-attachment-size";
 import {
   IMAGE_DIMENSIONS_HEADER_BYTES,
   readImageDimensions,
-} from "@deckcode/shared/imageDimensions";
+} from "@von/shared/imageDimensions";
 import { estimateBase64ByteSize } from "./base64";
 
 const PHOTO_JPEG_QUALITY = 0.85;

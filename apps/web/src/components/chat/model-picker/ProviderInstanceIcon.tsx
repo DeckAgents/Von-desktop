@@ -4,9 +4,9 @@ import {
   normalizeProviderAccentColor,
   providerAccentForegroundColor,
   providerInstanceInitials,
-} from "@deckcode/client-runtime/state/provider-instance-display";
+} from "@von/client-runtime/state/provider-instance-display";
 
-import { ProviderDriverKind } from "@deckcode/contracts";
+import { ProviderDriverKind } from "@von/contracts";
 import {
   AnthropicIcon,
   AntigravityIcon,

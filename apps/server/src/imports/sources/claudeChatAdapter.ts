@@ -1,4 +1,4 @@
-import type { ImportedMessage, ImportedProject } from "@deckcode/contracts";
+import type { ImportedMessage, ImportedProject } from "@von/contracts";
 
 import { buildThread, normalizeText, nowIso, toIso } from "../normalize.ts";
 import type {

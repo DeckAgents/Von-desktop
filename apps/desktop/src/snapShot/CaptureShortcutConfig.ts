@@ -10,7 +10,7 @@ import type {
   DesktopCaptureConfigApplied,
   DesktopCaptureConfigPreview,
   DesktopCaptureConfigRequest,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   captureConfigKeys,
   editCaptureConfig,

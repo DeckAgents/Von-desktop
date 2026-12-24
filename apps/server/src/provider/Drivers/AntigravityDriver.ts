@@ -1,18 +1,18 @@
-import * as McpProviderSessions from "@deckcode/provider-core/server/McpProviderSessions";
+import * as McpProviderSessions from "@von/provider-core/server/McpProviderSessions";
 import {
   AntigravitySettings,
   ProviderDriverKind,
   ProviderSetupError,
   RuntimeMode,
   settingsSecretLiteral,
-} from "@deckcode/contracts";
-import { writeFileStringAtomically } from "@deckcode/shared/atomicWrite";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { resolveSelfInvocation } from "@deckcode/shared/nodeRuntime";
+} from "@von/contracts";
+import { writeFileStringAtomically } from "@von/shared/atomicWrite";
+import * as HostProcess from "@von/shared/HostProcess";
+import { resolveSelfInvocation } from "@von/shared/nodeRuntime";
 import {
   NodeRuntimeUnavailableError,
   nodeRuntimeUnavailableMessage,
-} from "@deckcode/shared/nodeRuntime";
+} from "@von/shared/nodeRuntime";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
@@ -30,7 +30,7 @@ import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as AcpErrors from "effect-acp/errors";
 
-import * as ProviderHost from "@deckcode/provider-core/server/ProviderHost";
+import * as ProviderHost from "@von/provider-core/server/ProviderHost";
 import {
   isAntigravityTextGenerationAvailable,
   makeAntigravityTextGeneration,
@@ -58,33 +58,33 @@ import {
   OPEN_MODEL_ACCESS_RELEASE,
   type AntigravityAcpRuntimeInput,
 } from "../acp/AntigravityAcpSupport.ts";
-import type * as AcpSessionRuntime from "@deckcode/provider-acp/server/AcpSessionRuntime";
-import type { ServerProviderDraft } from "@deckcode/provider-core/server/snapshotProbe";
+import type * as AcpSessionRuntime from "@von/provider-acp/server/AcpSessionRuntime";
+import type { ServerProviderDraft } from "@von/provider-core/server/snapshotProbe";
 import {
   removeAntigravitySessionFiles,
   retireAntigravityRuntimeTempDirs,
 } from "../acp/AntigravitySessionFiles.ts";
-import * as IdAllocator from "@deckcode/provider-core/server/IdAllocator";
-import * as ProviderContinuationRequests from "@deckcode/provider-core/server/ProviderContinuationRequests";
+import * as IdAllocator from "@von/provider-core/server/IdAllocator";
+import * as ProviderContinuationRequests from "@von/provider-core/server/ProviderContinuationRequests";
 import {
   makeAntigravityAdapterV2,
   type AntigravityAdapterV2RuntimeInput,
 } from "../../orchestration-v2/Adapters/AntigravityAdapterV2.ts";
-import { makeAcpNativeLoggerFactory } from "@deckcode/provider-acp/server/nativeLogging";
+import { makeAcpNativeLoggerFactory } from "@von/provider-acp/server/nativeLogging";
 import { ProviderDriverError } from "../Errors.ts";
 import {
   AntigravityProbeIncompatibility,
   makeAntigravityProvider,
 } from "../AntigravityProvider.ts";
-import * as ProviderEventLoggers from "@deckcode/provider-core/server/ProviderEventLoggers";
-import * as ModelCatalog from "@deckcode/provider-core/server/ModelCatalog";
+import * as ProviderEventLoggers from "@von/provider-core/server/ProviderEventLoggers";
+import * as ModelCatalog from "@von/provider-core/server/ModelCatalog";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@deckcode/provider-core/server/driver";
-import { mergeProviderInstanceEnvironment } from "@deckcode/provider-core/server/instanceEnvironment";
-import { withInstanceIdentity } from "@deckcode/provider-core/server/instanceIdentity";
+} from "@von/provider-core/server/driver";
+import { mergeProviderInstanceEnvironment } from "@von/provider-core/server/instanceEnvironment";
+import { withInstanceIdentity } from "@von/provider-core/server/instanceIdentity";
 import { discoverAntigravitySkills, resolveAntigravityUserHome } from "./AntigravitySkills.ts";
 import {
   filterEnabledProviderSkills,

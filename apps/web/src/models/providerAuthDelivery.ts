@@ -1,5 +1,5 @@
-import { runAtomCommand } from "@deckcode/client-runtime/state/runtime";
-import { readCodexAuthDelivery } from "@deckcode/shared/codexAuthHandoff";
+import { runAtomCommand } from "@von/client-runtime/state/runtime";
+import { readCodexAuthDelivery } from "@von/shared/codexAuthHandoff";
 import { msg } from "gt-react";
 
 import { toastManager } from "../components/ui/toast";

@@ -1,4 +1,4 @@
-import { clampMcpAppHeight } from "@deckcode/shared/mcpApp";
+import { clampMcpAppHeight } from "@von/shared/mcpApp";
 
 export const MCP_APP_INLINE_MAX_HEIGHT = 420;
 

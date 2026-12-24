@@ -1,12 +1,12 @@
 import * as Context from "effect/Context";
-import * as NodeSqliteClient from "@deckcode/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@von/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as SqlSchema from "effect/sql/SqlSchema";
 
-import { AuthClientMetadata } from "@deckcode/contracts";
+import { AuthClientMetadata } from "@von/contracts";
 
 import { type AuthPairingLinkRepositoryError, PersistenceSqlError } from "./Errors.ts";
 
@@ -51,7 +51,7 @@ export class AuthConnectDeviceRepository extends Context.Service<
       keepProofKeyThumbprint: string | null,
     ) => Effect.Effect<number, AuthPairingLinkRepositoryError>;
   }
->()("deck/persistence/AuthConnectDevices/AuthConnectDeviceRepository") {}
+>()("von/persistence/AuthConnectDevices/AuthConnectDeviceRepository") {}
 
 const sqlError = (operation: string) => (cause: unknown) =>
   new PersistenceSqlError({ operation, cause });

@@ -1,4 +1,4 @@
-import type { DesktopTrayCommand, DesktopTrayRecentItem } from "@deckcode/contracts";
+import type { DesktopTrayCommand, DesktopTrayRecentItem } from "@von/contracts";
 import type * as Electron from "electron";
 import { msg } from "gt-i18n";
 

@@ -1,13 +1,13 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import {
   parseScopedThreadKey,
   scopeProjectRef,
   scopeThreadRef,
   scopedThreadKey,
-} from "@deckcode/client-runtime/environment";
-import { settlePromise, squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
-import { canSnooze, threadWokeAt } from "@deckcode/client-runtime/state/thread-settled";
-import { threadRuntimeCanArchive } from "@deckcode/client-runtime/state/models";
+} from "@von/client-runtime/environment";
+import { settlePromise, squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
+import { canSnooze, threadWokeAt } from "@von/client-runtime/state/thread-settled";
+import { threadRuntimeCanArchive } from "@von/client-runtime/state/models";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
@@ -16,8 +16,8 @@ import {
   type ScopedThreadRef,
   ThreadId,
   sessionGrantsScope,
-} from "@deckcode/contracts";
-import { resolveWorktreeCleanup } from "@deckcode/shared/projectSettings";
+} from "@von/contracts";
+import { resolveWorktreeCleanup } from "@von/shared/projectSettings";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import { AsyncResult } from "effect/reactivity";
@@ -29,7 +29,7 @@ import { useComposerDraftStore } from "../stores/composerDraftStore";
 import { environmentSession, readEnvironmentScope } from "../state/session";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { environmentServerConfigsAtom } from "../state/server";
-import { isScratchProject } from "@deckcode/client-runtime/state/projects";
+import { isScratchProject } from "@von/client-runtime/state/projects";
 import { orchestrationEnvironment } from "../state/orchestration";
 import { projectEnvironment } from "../state/projects";
 import { threadEnvironment } from "../state/threads";
@@ -59,7 +59,7 @@ import { buildThreadRouteParams, resolveThreadRouteRef } from "../utils/threadRo
 import { formatWorktreePathForDisplay, getOrphanedWorktreePathForThread } from "../utils/worktreeCleanup";
 import { stackedThreadToast, toastManager } from "../components/ui/toast";
 import { useClientSettings } from "./useSettings";
-import * as ThreadUndo from "@deckcode/client-runtime/state/thread-undo";
+import * as ThreadUndo from "@von/client-runtime/state/thread-undo";
 import { showThreadUndoNotice } from "./showThreadUndoNotice";
 import { useAtomCommand } from "../state/use-atom-command";
 import { threadTriagePermitted, useOrchestrationCommand } from "../state/use-orchestration-command";

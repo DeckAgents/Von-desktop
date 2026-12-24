@@ -2,12 +2,12 @@ import { msg, T, useGT, useMessages } from "gt-react";
 import { useChatSideMode } from "../../chat-side/mode/useChatSideMode";
 import { contextMenuSourceOf } from "../../utils/contextMenuSource";
 import { m, type MessageResolver } from "../../i18n/messages";
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
-import { scopeThreadRef } from "@deckcode/client-runtime/environment";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
+import { scopeThreadRef } from "@von/client-runtime/environment";
 import {
   threadRuntimeIsActive,
   type EnvironmentThreadShell,
-} from "@deckcode/client-runtime/state/shell";
+} from "@von/client-runtime/state/shell";
 import {
   useProjects,
   useQuietThreadShell,
@@ -17,7 +17,7 @@ import {
 import {
   threadPullRequestKeysEqual,
   visibleThreadPullRequests,
-} from "@deckcode/client-runtime/thread-pull-requests";
+} from "@von/client-runtime/thread-pull-requests";
 import type {
   ContextMenuItem,
   EnvironmentId,
@@ -27,9 +27,9 @@ import type {
   PullRequestState,
   ResolvedKeybindingsConfig,
   ThreadId,
-} from "@deckcode/contracts";
-import { getTerminalLabel } from "@deckcode/shared/terminalLabelsCopy";
-import { formatSubagentDisplayTitle } from "@deckcode/client-runtime/state/subagent-display";
+} from "@von/contracts";
+import { getTerminalLabel } from "@von/shared/terminalLabelsCopy";
+import { formatSubagentDisplayTitle } from "@von/client-runtime/state/subagent-display";
 import {
   closestCenter,
   DndContext,
@@ -103,7 +103,7 @@ import {
 import { useBrowserDefaults } from "~/browser/browserDefaults";
 import { ScrollArea } from "~/components/ui/scroll-area";
 import { PanelTabCloseButton } from "~/components/ui/panel-tab-close-button";
-import { faviconUrlForOrigin } from "@deckcode/shared/favicon";
+import { faviconUrlForOrigin } from "@von/shared/favicon";
 import { useTheme } from "~/hooks/useTheme";
 import { useDeviceState } from "~/state/device";
 import type { PreviewPanelInlineSize } from "~/hooks/usePreviewPanelInlineSize";

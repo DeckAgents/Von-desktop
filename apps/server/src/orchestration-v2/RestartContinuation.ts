@@ -1,5 +1,5 @@
-import { runRanAfter } from "@deckcode/shared/orchestrationV2ThreadError";
-import { resolveProjectSettings } from "@deckcode/shared/projectSettings";
+import { runRanAfter } from "@von/shared/orchestrationV2ThreadError";
+import { resolveProjectSettings } from "@von/shared/projectSettings";
 import {
   CommandId,
   isOrchestrationV2WorkActive,
@@ -8,7 +8,7 @@ import {
   type OrchestrationV2Run,
   type RunId,
   type ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import type {

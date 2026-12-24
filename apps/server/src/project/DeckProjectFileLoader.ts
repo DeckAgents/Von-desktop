@@ -6,8 +6,8 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import { DECK_PROJECT_FILE_NAME, type DeckProjectFile } from "@deckcode/contracts";
-import { DeckProjectFileFromJson } from "@deckcode/shared/deckProjectFile";
+import { DECK_PROJECT_FILE_NAME, type DeckProjectFile } from "@von/contracts";
+import { DeckProjectFileFromJson } from "@von/shared/deckProjectFile";
 
 const decodeT3ProjectFileJson = Schema.decodeEffect(DeckProjectFileFromJson);
 
@@ -31,7 +31,7 @@ export class DeckProjectFileLoader extends Context.Service<
     /** Never fails; missing/unreadable/invalid files return none, with warnings for invalid files. */
     readonly load: (workspaceRoot: string) => Effect.Effect<Option.Option<DeckProjectFile>>;
   }
->()("deck/project/DeckProjectFileLoader") {}
+>()("von/project/DeckProjectFileLoader") {}
 
 const logT3ProjectFileLoadError = (error: DeckProjectFileLoadError) =>
   Effect.logWarning(error).pipe(

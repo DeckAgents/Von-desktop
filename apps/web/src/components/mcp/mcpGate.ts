@@ -1,9 +1,9 @@
 import type {
   EnvironmentCloudLinkStateResult,
   EnvironmentConnectReachability,
-} from "@deckcode/contracts";
-import type { Discovery } from "@deckcode/client-runtime/relay";
-import type { RelayManagedEndpoint } from "@deckcode/contracts/relay";
+} from "@von/contracts";
+import type { Discovery } from "@von/client-runtime/relay";
+import type { RelayManagedEndpoint } from "@von/contracts/relay";
 
 import { msg } from "gt-react";
 

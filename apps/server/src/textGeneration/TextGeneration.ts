@@ -1,26 +1,26 @@
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import type { ModelSelection, ProjectId, ProviderInstanceId } from "@deckcode/contracts";
+import type { ModelSelection, ProjectId, ProviderInstanceId } from "@von/contracts";
 import {
   isProviderAvailable,
   isProviderTextGenerationCapable,
   resolveProjectProviderInstanceEnabled,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as DateTime from "effect/DateTime";
-import { exhaustedUsageWindow } from "@deckcode/shared/usageLimits";
-import { fallbackTextGenerationModelSelection } from "@deckcode/shared/serverSettings";
+import { exhaustedUsageWindow } from "@von/shared/usageLimits";
+import { fallbackTextGenerationModelSelection } from "@von/shared/serverSettings";
 import * as ServerSettings from "../runtime/serverSettings.ts";
-import type { ProviderTextGeneration } from "@deckcode/provider-core/server/textGeneration";
-import { TextGenerationError } from "@deckcode/contracts";
+import type { ProviderTextGeneration } from "@von/provider-core/server/textGeneration";
+import { TextGenerationError } from "@von/contracts";
 
 import * as ProviderInstallationGate from "../provider/ProviderInstallationGate.ts";
 import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
-import type { ProviderInstance } from "@deckcode/provider-core/server/driver";
+import type { ProviderInstance } from "@von/provider-core/server/driver";
 import * as SourceControlProviderRegistry from "../sourceControl/SourceControlProviderRegistry.ts";
 import * as ThreadTitleLinks from "./ThreadTitleLinks.ts";
 import * as TextGenerators from "./TextGenerators.ts";
-import * as TextGenerationOperations from "@deckcode/provider-core/server/textGenerationOperations";
+import * as TextGenerationOperations from "@von/provider-core/server/textGenerationOperations";
 
 export type {
   BranchNameGenerationInput,
@@ -35,10 +35,10 @@ export type {
   ThreadTitleGenerationResult,
   TranscriptionPostProcessingInput,
   TranscriptionPostProcessingResult,
-} from "@deckcode/provider-core/server/textGeneration";
+} from "@von/provider-core/server/textGeneration";
 
 export class TextGeneration extends Context.Service<TextGeneration, ProviderTextGeneration>()(
-  "deck/textGeneration/TextGeneration",
+  "von/textGeneration/TextGeneration",
 ) {}
 
 type TextGenerationOp =

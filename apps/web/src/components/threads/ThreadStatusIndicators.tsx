@@ -4,12 +4,12 @@ import {
   scopeProjectRef,
   scopedThreadKey,
   scopeThreadRef,
-} from "@deckcode/client-runtime/environment";
+} from "@von/client-runtime/environment";
 import { useSupportsMultiplePullRequests } from "~/hooks/useSupportsMultiplePullRequests";
 import { useStableCallback } from "~/hooks/useStableCallback";
 
-import { pullRequestDetailToVcsStatus } from "@deckcode/client-runtime/state/pull-requests";
-import type { EnvironmentThreadShell } from "@deckcode/client-runtime/state/shell";
+import { pullRequestDetailToVcsStatus } from "@von/client-runtime/state/pull-requests";
+import type { EnvironmentThreadShell } from "@von/client-runtime/state/shell";
 import {
   resolveEnvironmentMachineKind,
   type EnvironmentId,
@@ -17,7 +17,7 @@ import {
   type ThreadLinkedPullRequest,
   type ThreadPullRequestLink,
   type VcsStatusResult,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { TerminalIcon } from "lucide-react";
 import { m, type MessageResolver } from "../../i18n/messages";
@@ -31,7 +31,7 @@ import {
   resolveThreadPullRequestChains,
   type ThreadPullRequestBadge,
   visibleThreadPullRequests,
-} from "@deckcode/client-runtime/thread-pull-requests";
+} from "@von/client-runtime/thread-pull-requests";
 import { useRender } from "@base-ui/react/use-render";
 import {
   type ComponentType,
@@ -49,7 +49,7 @@ import { linkedPullRequestDetailAtom, useSharedPullRequestSummary } from "../../
 import { useThreadRunningTerminalIds } from "../../state/terminalSessions";
 import { vcsEnvironment } from "../../state/vcs";
 import { useUiStateStore } from "../../stores/uiStateStore";
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
 import {
   pullRequestMatchesSearchQuery,
   resolveThreadLastVisitedAt,
@@ -199,7 +199,7 @@ export function linkedPullRequestSnapshotStatus(
 export {
   resolveThreadPullRequestBadge,
   type ThreadPullRequestBadge,
-} from "@deckcode/client-runtime/thread-pull-requests";
+} from "@von/client-runtime/thread-pull-requests";
 
 export interface ThreadPullRequestBadgePresentation {
   readonly Icon: PullRequestGlyphIcon;

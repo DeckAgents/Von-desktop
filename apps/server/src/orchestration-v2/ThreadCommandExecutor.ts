@@ -1,5 +1,5 @@
-import type { ThreadId } from "@deckcode/contracts";
-import * as KeyedLock from "@deckcode/shared/KeyedLock";
+import type { ThreadId } from "@von/contracts";
+import * as KeyedLock from "@von/shared/KeyedLock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -14,7 +14,7 @@ export class ThreadCommandExecutor extends Context.Service<
      */
     readonly withDeletionLock: <A, E, R>(effect: Effect.Effect<A, E, R>) => Effect.Effect<A, E, R>;
   }
->()("deck/orchestration-v2/ThreadCommandExecutor") {}
+>()("von/orchestration-v2/ThreadCommandExecutor") {}
 
 export const make = Effect.gen(function* () {
   const deletion = yield* Semaphore.make(1);

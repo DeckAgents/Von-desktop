@@ -5,7 +5,7 @@ import {
   DesktopPreviewAnnotationVoiceEventSchema,
   DesktopPreviewRecordingInputSchema,
   DESKTOP_PREVIEW_RECORDING_CAPTURE_TRIGGER,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import type {
   DesktopPreviewAnnotationTheme,
   DesktopPreviewAnnotationVoiceConfig,
@@ -25,10 +25,10 @@ import type {
   DesktopPreviewTabDefaults,
   PreviewForwardedShortcut,
   PreviewAutomationLoadError,
-} from "@deckcode/contracts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { matchesKeybindingShortcut } from "@deckcode/shared/keybindings";
-import { normalizePreviewUrl } from "@deckcode/shared/preview";
+} from "@von/contracts";
+import * as HostProcess from "@von/shared/HostProcess";
+import { matchesKeybindingShortcut } from "@von/shared/keybindings";
+import { normalizePreviewUrl } from "@von/shared/preview";
 import {
   BrowserWindow,
   ClipboardItem,
@@ -4053,7 +4053,7 @@ export class PreviewManager extends Context.Service<
       listener: RecordingInputListener,
     ) => Effect.Effect<void, never, Scope.Scope>;
   }
->()("@deckcode/desktop/preview/Manager/PreviewManager") {}
+>()("@von/desktop/preview/Manager/PreviewManager") {}
 
 /** @public */
 export const make = Effect.gen(function* PreviewManagerMake() {

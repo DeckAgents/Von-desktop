@@ -1,4 +1,4 @@
-import type { DesktopTrayRecentItem, EnvironmentId, ThreadId } from "@deckcode/contracts";
+import type { DesktopTrayRecentItem, EnvironmentId, ThreadId } from "@von/contracts";
 import { useRouter } from "@tanstack/react-router";
 import { useEffect } from "react";
 

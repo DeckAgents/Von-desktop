@@ -3,7 +3,7 @@ import type {
   ContextMenuItem,
   ContextMenuSource,
   LocalApi,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { msg } from "gt-react";
 
 import { isWebUrl } from "./browser/webUrl";

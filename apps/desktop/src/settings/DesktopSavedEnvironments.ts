@@ -1,5 +1,5 @@
-import { EnvironmentId, type PersistedSavedEnvironmentRecord } from "@deckcode/contracts";
-import { fromLenientJson } from "@deckcode/shared/schemaJson";
+import { EnvironmentId, type PersistedSavedEnvironmentRecord } from "@von/contracts";
+import { fromLenientJson } from "@von/shared/schemaJson";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Base64 from "effect/encoding/Base64";
@@ -142,7 +142,7 @@ export class DesktopSavedEnvironments extends Context.Service<
       environmentId: string,
     ) => Effect.Effect<Option.Option<string>, DesktopSavedEnvironmentsGetSecretError>;
   }
->()("@deckcode/desktop/settings/DesktopSavedEnvironments") {}
+>()("@von/desktop/settings/DesktopSavedEnvironments") {}
 
 function toPersistedSavedEnvironmentRecord(
   record: PersistedSavedEnvironmentStorageRecord,

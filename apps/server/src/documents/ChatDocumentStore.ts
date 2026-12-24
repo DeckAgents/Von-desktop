@@ -6,7 +6,7 @@ import {
   GeneratedDocument,
   ProjectId,
   ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 // @effect-diagnostics-next-line nodeBuiltinImport:off -- A document row needs a fresh identity and build id.
 import * as NodeCrypto from "node:crypto";
 import * as Context from "effect/Context";
@@ -16,7 +16,7 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
-import * as NodeSqliteClient from "@deckcode/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@von/shared/nodeSqliteClient";
 import * as SqlSchema from "effect/sql/SqlSchema";
 
 /**
@@ -142,7 +142,7 @@ export class ChatDocumentStore extends Context.Service<
       projectId: ProjectId,
     ) => Effect.Effect<Option.Option<"chat" | "code">, ChatDocumentStoreError>;
   }
->()("deck/documents/ChatDocumentStore") {}
+>()("von/documents/ChatDocumentStore") {}
 
 export const make = Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;

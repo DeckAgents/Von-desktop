@@ -1,4 +1,4 @@
-import type { IssueAssigneeCandidate, IssueDetail, IssueLabelCandidate } from "@deckcode/contracts";
+import type { IssueAssigneeCandidate, IssueDetail, IssueLabelCandidate } from "@von/contracts";
 
 import { selectionChanges, type SelectionDraft } from "./pullRequestSelection.ts";
 

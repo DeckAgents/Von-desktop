@@ -1,11 +1,11 @@
 import { m } from "../../i18n/messages";
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import {
   AuthOrchestrationOperateScope,
   type EditorId,
   type EnvironmentId,
-} from "@deckcode/contracts";
-import { squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
+} from "@von/contracts";
+import { squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
 import { T, useGT, Var } from "gt-react";
 
 import { useOpenInPreferredEditor } from "../../utils/editorPreferences";

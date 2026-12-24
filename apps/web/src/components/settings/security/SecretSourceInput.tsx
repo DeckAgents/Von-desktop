@@ -4,10 +4,10 @@ import {
   type SecretProviderConfig,
   type SecretProviderId,
   type SecretProviderKind,
-} from "@deckcode/contracts";
-import { builtInSecretProviderDefinitions } from "@deckcode/secret-provider-definitions/registry";
-import { invalidSecretReferenceText } from "@deckcode/client-runtime/secret-request";
-import { hasFeatureFlag } from "@deckcode/client-runtime/state/server";
+} from "@von/contracts";
+import { builtInSecretProviderDefinitions } from "@von/secret-provider-definitions/registry";
+import { invalidSecretReferenceText } from "@von/client-runtime/secret-request";
+import { hasFeatureFlag } from "@von/client-runtime/state/server";
 import { useAtomValue } from "@effect/atom-react";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

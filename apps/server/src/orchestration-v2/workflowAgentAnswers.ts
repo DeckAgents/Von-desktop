@@ -1,4 +1,4 @@
-import type { OrchestrationV2WorkflowAgent } from "@deckcode/contracts";
+import type { OrchestrationV2WorkflowAgent } from "@von/contracts";
 
 import { field, text } from "./unknownField.ts";
 

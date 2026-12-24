@@ -1,12 +1,12 @@
-import type { EnvironmentThreadShell } from "@deckcode/client-runtime/state/shell";
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
+import type { EnvironmentThreadShell } from "@von/client-runtime/state/shell";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
 import {
   pullRequestListLines,
   resolveThreadPullRequestChains,
   threadPullRequestKeyOf,
   type PullRequestListLine,
-} from "@deckcode/client-runtime/thread-pull-requests";
+} from "@von/client-runtime/thread-pull-requests";
 import { useGT, useMessages } from "gt-react-native";
 import { memo, useMemo } from "react";
 import { Pressable, useWindowDimensions, View } from "react-native";

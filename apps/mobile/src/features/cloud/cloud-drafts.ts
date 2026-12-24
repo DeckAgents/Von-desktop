@@ -1,5 +1,5 @@
-import { EnvironmentRegistry, removedWithRelay } from "@deckcode/client-runtime/connection";
-import { createRuntimeCommand } from "@deckcode/client-runtime/state/runtime";
+import { EnvironmentRegistry, removedWithRelay } from "@von/client-runtime/connection";
+import { createRuntimeCommand } from "@von/client-runtime/state/runtime";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as SubscriptionRef from "effect/SubscriptionRef";

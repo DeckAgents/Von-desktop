@@ -13,12 +13,12 @@ import {
   connectionRoutes,
   isLearned,
   pendingRouteOrder,
-} from "@deckcode/client-runtime/connection";
-import { type EnvironmentId, sessionGrantsScope } from "@deckcode/contracts";
+} from "@von/client-runtime/connection";
+import { type EnvironmentId, sessionGrantsScope } from "@von/contracts";
 import {
   AUTH_SCOPE_OPTIONS,
   sessionPermissionsUnavailableMessage,
-} from "@deckcode/shared/authScopeOptions";
+} from "@von/shared/authScopeOptions";
 import { AsyncResult } from "effect/reactivity";
 import * as Option from "effect/Option";
 import { useState } from "react";

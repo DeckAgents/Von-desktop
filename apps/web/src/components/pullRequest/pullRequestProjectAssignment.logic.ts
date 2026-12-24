@@ -1,4 +1,4 @@
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
 import {
   PULL_REQUEST_LIST_PROJECT_LIMIT,
   type EnvironmentId,
@@ -7,7 +7,7 @@ import {
   type PullRequestProviderSummary,
   type RepositoryIdentity,
   type SourceControlProviderKind,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 export interface AssignableProject {
   readonly id: ProjectId;

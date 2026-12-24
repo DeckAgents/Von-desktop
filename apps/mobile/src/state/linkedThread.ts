@@ -2,8 +2,8 @@ import { useAtomSet, useAtomValue } from "@effect/atom-react";
 import {
   connectLinkedEnvironment,
   type LinkedThreadTarget,
-} from "@deckcode/client-runtime/linked-thread";
-import type { EnvironmentId, OrchestrationV2Subagent } from "@deckcode/contracts";
+} from "@von/client-runtime/linked-thread";
+import type { EnvironmentId, OrchestrationV2Subagent } from "@von/contracts";
 import { useState } from "react";
 
 import { connectPairingUrl, reachesEnvironment } from "../connection/onboarding";

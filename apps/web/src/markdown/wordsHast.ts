@@ -7,19 +7,19 @@ import {
 import wordsWasm from "@pierre/words/wasm";
 import { decodeHTML, decodeHTMLAttribute } from "entities";
 import { find, html as htmlSchema, svg as svgSchema } from "property-information";
-import { resolveCodexArtifactTemplate } from "@deckcode/shared/codexArtifactTemplates";
-import { resolveCodexFileCitationLink } from "@deckcode/shared/codexFileCitations";
-import type { ReferenceAutolink } from "@deckcode/client-runtime/source-control-clients";
-import { expandGithubEmojiAliases } from "@deckcode/client-runtime/pull-request-markdown";
-import { resolveChangeRequestMediaUrl } from "@deckcode/client-runtime/pull-request-references";
-import { expandIndentedCodeTabs } from "@deckcode/shared/markdownListIndentation";
-import { GITHUB_ALERT_MARKER } from "@deckcode/shared/markdownGithubAlerts";
-import { absoluteFilePathMatches } from "@deckcode/shared/markdownLinks";
+import { resolveCodexArtifactTemplate } from "@von/shared/codexArtifactTemplates";
+import { resolveCodexFileCitationLink } from "@von/shared/codexFileCitations";
+import type { ReferenceAutolink } from "@von/client-runtime/source-control-clients";
+import { expandGithubEmojiAliases } from "@von/client-runtime/pull-request-markdown";
+import { resolveChangeRequestMediaUrl } from "@von/client-runtime/pull-request-references";
+import { expandIndentedCodeTabs } from "@von/shared/markdownListIndentation";
+import { GITHUB_ALERT_MARKER } from "@von/shared/markdownGithubAlerts";
+import { absoluteFilePathMatches } from "@von/shared/markdownLinks";
 import {
   rehypeNormalizeLocalFileLinks,
   rehypePreserveImageSourceMeta,
   sanitizeChatHast,
-} from "@deckcode/shared/markdownHast";
+} from "@von/shared/markdownHast";
 
 import { rehypeChipPunctuation } from "../components/chat/markdown/markdownChipPunctuation";
 import { rehypeHeadingIds } from "../components/chat/markdown/markdownFragments";

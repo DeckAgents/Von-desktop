@@ -1,4 +1,4 @@
-import { createPreviewEnvironmentAtoms } from "@deckcode/client-runtime/state/preview";
+import { createPreviewEnvironmentAtoms } from "@von/client-runtime/state/preview";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

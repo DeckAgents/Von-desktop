@@ -3,13 +3,13 @@ import {
   createCloudAccountService,
   ManagedRelay,
   setManagedRelaySession,
-} from "@deckcode/client-runtime/relay";
+} from "@von/client-runtime/relay";
 import {
   reportAtomCommandResult,
   runAtomCommand,
   settleAsyncResult,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import * as Effect from "effect/Effect";
 import { useEffect, type ReactNode } from "react";
 

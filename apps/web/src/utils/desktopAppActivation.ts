@@ -7,7 +7,7 @@ import type {
   ProjectId,
   ScopedProjectRef,
   ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 export interface DesktopAppActivationProject {
   readonly id: ProjectId;

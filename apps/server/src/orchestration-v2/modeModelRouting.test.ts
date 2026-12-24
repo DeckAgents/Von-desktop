@@ -1,4 +1,4 @@
-import { ProviderInstanceId, type ModelSelection } from "@deckcode/contracts";
+import { ProviderInstanceId, type ModelSelection } from "@von/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

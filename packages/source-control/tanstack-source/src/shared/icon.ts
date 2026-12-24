@@ -1,4 +1,4 @@
-import type { SourceControlIcon } from "@deckcode/source-control-core/shared/definition";
+import type { SourceControlIcon } from "@von/source-control-core/shared/definition";
 
 /** The TanStack Source favicon, drawn in the text colour as the site draws it per theme. */
 export const icon: SourceControlIcon = {

@@ -1,16 +1,16 @@
-import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
-import type { VcsRef } from "@deckcode/client-runtime/state/vcs";
+import type { EnvironmentProject } from "@von/client-runtime/state/shell";
+import type { VcsRef } from "@von/client-runtime/state/vcs";
 import {
   type AtomCommandResult,
   mapAtomCommandResult,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import type {
   VcsListRefsInput,
   VcsListRefsResult,
   VcsSwitchRefInput,
   VcsSwitchRefResult,
-} from "@deckcode/contracts";
-import { deriveLocalBranchNameFromRemoteRef } from "@deckcode/shared/git";
+} from "@von/contracts";
+import { deriveLocalBranchNameFromRemoteRef } from "@von/shared/git";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import { msg } from "gt-react-native";

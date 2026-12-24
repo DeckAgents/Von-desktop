@@ -1,4 +1,4 @@
-import type { OrchestrationV2ThreadDetailSnapshot, ThreadId } from "@deckcode/contracts";
+import type { OrchestrationV2ThreadDetailSnapshot, ThreadId } from "@von/contracts";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 
@@ -27,4 +27,4 @@ export class ThreadSnapshotLoader extends Context.Service<
       threadId: ThreadId,
     ) => Effect.Effect<ThreadSnapshotLoadResult>;
   }
->()("@deckcode/client-runtime/state/threadSnapshotHttp/ThreadSnapshotLoader") {}
+>()("@von/client-runtime/state/threadSnapshotHttp/ThreadSnapshotLoader") {}

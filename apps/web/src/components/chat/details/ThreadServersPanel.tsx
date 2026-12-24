@@ -1,18 +1,18 @@
 import { useAtomValue } from "@effect/atom-react";
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
-import { scopeThreadRef } from "@deckcode/client-runtime/environment";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
+import { scopeThreadRef } from "@von/client-runtime/environment";
 import {
   AuthPreviewOperateScope,
   AuthTerminalOperateScope,
   type DiscoveredLocalServer,
   type EnvironmentId,
   type ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
-import { isLoopbackHost } from "@deckcode/shared/preview";
+} from "@von/client-runtime/state/runtime";
+import { isLoopbackHost } from "@von/shared/preview";
 import { T, useGT, Var } from "gt-react";
 import { m } from "~/i18n/messages";
 import { CableIcon, GlobeIcon, SquareIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";

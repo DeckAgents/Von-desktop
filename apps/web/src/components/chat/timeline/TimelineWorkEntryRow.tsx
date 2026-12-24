@@ -5,27 +5,27 @@ import {
   getQuestionAnswerText,
   getQuestionTextPreview,
   hasQuestionAnswer,
-} from "@deckcode/client-runtime/work-log/user-input";
+} from "@von/client-runtime/work-log/user-input";
 import {
   ORCHESTRATION_V2_WORKSPACE_PREPARATION_FAILURE_CODE,
   type EnvironmentId,
   ThreadId,
-} from "@deckcode/contracts";
-import { scopeThreadRef } from "@deckcode/client-runtime/environment";
+} from "@von/contracts";
+import { scopeThreadRef } from "@von/client-runtime/environment";
 import { Link } from "@tanstack/react-router";
-import { notificationChildThreadId } from "@deckcode/client-runtime/state/thread-execution";
+import { notificationChildThreadId } from "@von/client-runtime/state/thread-execution";
 import {
   resolveViewedImageAsset,
   resolveWorkEntryToolPresentation,
   toolGroupAction,
   workEntryViewedImagePath,
-} from "@deckcode/client-runtime/work-log/presentation";
-import { deckToolResultIndicatesFailure } from "@deckcode/client-runtime/deckToolSummary";
+} from "@von/client-runtime/work-log/presentation";
+import { deckToolResultIndicatesFailure } from "@von/client-runtime/deckToolSummary";
 import {
   turnItemHasDetail,
   turnItemNeedsDetailFetch,
-} from "@deckcode/client-runtime/work-log/item-detail";
-import { claudeSkillInvocation } from "@deckcode/shared/toolActivity";
+} from "@von/client-runtime/work-log/item-detail";
+import { claudeSkillInvocation } from "@von/shared/toolActivity";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { memo, use, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import {
@@ -854,7 +854,7 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
 function QuestionAnswerHistory({
   answer,
 }: {
-  answer: import("@deckcode/contracts").UserInputAttachmentAnswerPayload;
+  answer: import("@von/contracts").UserInputAttachmentAnswerPayload;
 }) {
   const { activeThreadEnvironmentId } = use(TimelineRowCtx);
   const attachments = Object.values(answer.attachmentsByQuestionId).flat();

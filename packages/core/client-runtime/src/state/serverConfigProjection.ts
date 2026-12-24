@@ -2,7 +2,7 @@ import {
   applyServerProviderDeltas,
   type ServerConfig,
   type ServerConfigStreamEvent,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Equal from "effect/Equal";
 import * as Option from "effect/Option";
 

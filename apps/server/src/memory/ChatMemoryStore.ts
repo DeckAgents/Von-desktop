@@ -19,7 +19,7 @@ import {
   type MemoryUpdateSettingsInput,
   ProjectId,
   ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 // @effect-diagnostics-next-line nodeBuiltinImport:off -- Fresh ids for facts and events have no other identity.
 import * as NodeCrypto from "node:crypto";
 import * as Context from "effect/Context";
@@ -27,12 +27,12 @@ import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
-import * as NodeSqliteClient from "@deckcode/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@von/shared/nodeSqliteClient";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as SqlSchema from "effect/sql/SqlSchema";
 
-import { estimateTextTokens } from "@deckcode/provider-core/server/handoffBudget";
+import { estimateTextTokens } from "@von/provider-core/server/handoffBudget";
 
 import { inspectFactText } from "./Blocklist.ts";
 import { normalizeFactText } from "./FactExtractor.ts";
@@ -207,7 +207,7 @@ export class ChatMemoryStore extends Context.Service<
       now?: DateTime.Utc | undefined,
     ) => Effect.Effect<ReadonlyArray<MemoryFactRecord>, ChatMemoryStoreError>;
   }
->()("deck/memory/ChatMemoryStore") {}
+>()("von/memory/ChatMemoryStore") {}
 
 const MemoryFactDbRow = Schema.Struct({
   factId: MemoryFactId,

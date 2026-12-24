@@ -8,28 +8,28 @@ import {
   type ToolActivityIcon,
   type OrchestrationV2TurnItem,
   type ThreadId,
-} from "@deckcode/contracts";
-import type { ToolCallVisibility } from "@deckcode/contracts/settings";
+} from "@von/contracts";
+import type { ToolCallVisibility } from "@von/contracts/settings";
 import {
   resolveT3McpSummaryAction,
   resolveT3McpToolDefinition,
   type DeckMcpToolDefinition,
   type DeckMcpToolSummaryAction,
-} from "@deckcode/shared/deckMcpToolPresentation";
-import { classifyMarkdownImageSource } from "@deckcode/client-runtime/markdown-images";
-import { resolveMediaSource } from "@deckcode/client-runtime/media-source";
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
-import { isWorkspaceImagePreviewPath } from "@deckcode/shared/mediaPreview";
-import { formatTokens } from "@deckcode/shared/usageFormat";
-import { classifyToolActivity } from "@deckcode/shared/toolActivity";
-import { toolOutputIndicatesFailure } from "@deckcode/shared/toolOutput";
+} from "@von/shared/deckMcpToolPresentation";
+import { classifyMarkdownImageSource } from "@von/client-runtime/markdown-images";
+import { resolveMediaSource } from "@von/client-runtime/media-source";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
+import { isWorkspaceImagePreviewPath } from "@von/shared/mediaPreview";
+import { formatTokens } from "@von/shared/usageFormat";
+import { classifyToolActivity } from "@von/shared/toolActivity";
+import { toolOutputIndicatesFailure } from "@von/shared/toolOutput";
 
 import {
   summarizeT3ToolCalls,
   deckToolOutcomeLabel,
   deckToolResultIndicatesFailure,
   type DeckToolSummaryCall,
-} from "@deckcode/client-runtime/deckToolSummary";
+} from "@von/client-runtime/deckToolSummary";
 import { mFallback, msg } from "gt-i18n";
 import { deckToolSentence } from "./deckToolSentences.ts";
 import type { MFunctionType } from "gt-i18n/types";
@@ -88,7 +88,7 @@ export function contextCompactionLabel(
 }
 
 export interface WorkLogPresentationEntry {
-  readonly questionAnswer?: import("@deckcode/contracts").UserInputAttachmentAnswerPayload;
+  readonly questionAnswer?: import("@von/contracts").UserInputAttachmentAnswerPayload;
   readonly id: string;
   readonly createdAt: string;
   readonly label: string;

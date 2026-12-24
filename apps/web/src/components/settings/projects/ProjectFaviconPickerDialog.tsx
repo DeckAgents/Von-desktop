@@ -1,8 +1,8 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { m as resolveMessage } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@deckcode/contracts";
-import { isWindowsAbsolutePath } from "@deckcode/shared/path";
+import type { EnvironmentId } from "@von/contracts";
+import { isWindowsAbsolutePath } from "@von/shared/path";
 import { msg, useGT, useMessages } from "gt-react";
 import { useState } from "react";
 

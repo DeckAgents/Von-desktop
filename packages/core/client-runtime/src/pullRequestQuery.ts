@@ -1,4 +1,4 @@
-import type { PullRequestListFilters } from "@deckcode/contracts";
+import type { PullRequestListFilters } from "@von/contracts";
 
 const REVIEW_VALUES: Record<string, PullRequestListFilters["review"]> = {
   approved: "approved",

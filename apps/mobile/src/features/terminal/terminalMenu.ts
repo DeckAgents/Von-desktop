@@ -1,15 +1,15 @@
-import { type KnownTerminalSession } from "@deckcode/client-runtime/state/terminal";
-import { DEFAULT_TERMINAL_ID, type ProjectScript } from "@deckcode/contracts";
-import { fileBasename, isWindowsAbsolutePath } from "@deckcode/shared/path";
-import { nextTerminalId } from "@deckcode/shared/terminalLabels";
-import { resolveTerminalSessionLabel } from "@deckcode/shared/terminalLabelsCopy";
+import { type KnownTerminalSession } from "@von/client-runtime/state/terminal";
+import { DEFAULT_TERMINAL_ID, type ProjectScript } from "@von/contracts";
+import { fileBasename, isWindowsAbsolutePath } from "@von/shared/path";
+import { nextTerminalId } from "@von/shared/terminalLabels";
+import { resolveTerminalSessionLabel } from "@von/shared/terminalLabelsCopy";
 import * as Arr from "effect/Array";
 import * as Order from "effect/Order";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 
-export { resolveTerminalSessionLabel } from "@deckcode/shared/terminalLabelsCopy";
+export { resolveTerminalSessionLabel } from "@von/shared/terminalLabelsCopy";
 
 export interface TerminalMenuSession {
   readonly terminalId: string;

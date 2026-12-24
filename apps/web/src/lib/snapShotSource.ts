@@ -1,4 +1,4 @@
-import type { SnapShotAccessibilityNode, SnapShotSource } from "@deckcode/contracts";
+import type { SnapShotAccessibilityNode, SnapShotSource } from "@von/contracts";
 
 export function resizeSnapShotSource(
   source: SnapShotSource,

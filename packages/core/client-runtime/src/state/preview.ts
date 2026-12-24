@@ -1,4 +1,4 @@
-import { WS_METHODS } from "@deckcode/contracts";
+import { WS_METHODS } from "@von/contracts";
 import * as Stream from "effect/Stream";
 import { Atom } from "effect/reactivity";
 

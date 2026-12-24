@@ -1,4 +1,4 @@
-import type { ThreadId, WorktreeSetupSnapshot } from "@deckcode/contracts";
+import type { ThreadId, WorktreeSetupSnapshot } from "@von/contracts";
 
 /** A subscription can close or replay an older value during the setup handoff. */
 export function resolveWorktreeSetupSnapshot(

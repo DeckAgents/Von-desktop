@@ -3,8 +3,8 @@ import {
   fetchRemoteSessionState,
   RemoteEnvironmentAuthUndeclaredStatusError,
   type RemoteEnvironmentAuthError,
-} from "@deckcode/client-runtime/authorization";
-import { fetchRemoteEnvironmentDescriptor } from "@deckcode/client-runtime/environment";
+} from "@von/client-runtime/authorization";
+import { fetchRemoteEnvironmentDescriptor } from "@von/client-runtime/environment";
 import {
   EnvironmentAuthInvalidError,
   DesktopDiscoveredSshHostSchema,
@@ -23,9 +23,9 @@ import {
   EnvironmentScopeRequiredError,
   AuthAccessTokenResult,
   AuthSessionState,
-} from "@deckcode/contracts";
-import { SshHttpBridgeError } from "@deckcode/ssh/errors";
-import { resolveLoopbackSshHttpBaseUrl } from "@deckcode/ssh/tunnel";
+} from "@von/contracts";
+import { SshHttpBridgeError } from "@von/ssh/errors";
+import { resolveLoopbackSshHttpBaseUrl } from "@von/ssh/tunnel";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

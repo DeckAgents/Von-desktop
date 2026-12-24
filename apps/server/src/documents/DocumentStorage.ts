@@ -5,8 +5,8 @@ import {
   type GeneratedDocument,
   ProjectId,
   ThreadId,
-} from "@deckcode/contracts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+} from "@von/contracts";
+import * as HostProcess from "@von/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -57,7 +57,7 @@ export class DocumentStorage extends Context.Service<
       request: BuildRequest,
     ) => Effect.Effect<StoredDocument, DocumentBuildError>;
   }
->()("deck/documents/DocumentStorage") {}
+>()("von/documents/DocumentStorage") {}
 
 const isDocumentBuildError = Schema.is(DocumentBuildError);
 

@@ -1,6 +1,6 @@
-import { boundedZip } from "@deckcode/client-runtime/zip/bounded-zip";
+import { boundedZip } from "@von/client-runtime/zip/bounded-zip";
 import JSZip from "jszip";
-import { checkZipDirectory } from "@deckcode/client-runtime/zip/directory";
+import { checkZipDirectory } from "@von/client-runtime/zip/directory";
 import { SaxesParser } from "saxes";
 import { externalUrl } from "./office/links";
 import { columnDigitWidth } from "./office/sheet-sizing";

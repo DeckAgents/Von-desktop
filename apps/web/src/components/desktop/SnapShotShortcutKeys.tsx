@@ -1,4 +1,4 @@
-import type { SnapShotShortcut } from "@deckcode/contracts";
+import type { SnapShotShortcut } from "@von/contracts";
 import { snapShotShortcutKeyLabels } from "../../lib/snapShotShortcut";
 import { Kbd, KbdGroup } from "../ui/kbd";
 

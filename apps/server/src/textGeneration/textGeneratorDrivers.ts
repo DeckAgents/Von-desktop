@@ -1,4 +1,4 @@
-import type { TextGeneratorKind, TextGeneratorModel } from "@deckcode/contracts";
+import type { TextGeneratorKind, TextGeneratorModel } from "@von/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import {

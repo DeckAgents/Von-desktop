@@ -1,8 +1,8 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
-import { splitFilePathPosition } from "@deckcode/shared/fileLinks";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
+import { splitFilePathPosition } from "@von/shared/fileLinks";
 import { isMacPlatform, isWindowsPlatform } from "../lib/utils";
 import { useAtomValue } from "@effect/atom-react";
-import { AuthOrchestrationOperateScope, type EnvironmentId } from "@deckcode/contracts";
+import { AuthOrchestrationOperateScope, type EnvironmentId } from "@von/contracts";
 import { msg } from "gt-react";
 import type { DragEvent } from "react";
 

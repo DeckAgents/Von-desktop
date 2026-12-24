@@ -98,7 +98,7 @@ export class ElectronUpdater extends Context.Service<
       listener: (...args: Args) => void,
     ) => Effect.Effect<void, never, Scope.Scope>;
   }
->()("@deckcode/desktop/electron/ElectronUpdater") {}
+>()("@von/desktop/electron/ElectronUpdater") {}
 
 /** @public */
 export const make = ElectronUpdater.of({

@@ -5,7 +5,7 @@ import type {
   VcsStatusRemoteResult,
   VcsStatusResult,
   VcsStatusStreamEvent,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Arr from "effect/Array";
 import * as Result from "effect/Result";
 

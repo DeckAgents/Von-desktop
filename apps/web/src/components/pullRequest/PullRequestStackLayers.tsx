@@ -1,4 +1,4 @@
-import type { PullRequestRef, PullRequestStack } from "@deckcode/contracts";
+import type { PullRequestRef, PullRequestStack } from "@von/contracts";
 import { CheckIcon } from "lucide-react";
 import { MenuItem, MenuGroupLabel } from "../ui/menu";
 import { PullRequestStackLayerContent } from "./PullRequestStackLayerContent";

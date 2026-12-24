@@ -1,5 +1,5 @@
-import type { ThreadActivitySnapshot } from "@deckcode/client-runtime/state/thread-activity-announcement";
-import type { RunId, OrchestrationV2RunStatus } from "@deckcode/contracts";
+import type { ThreadActivitySnapshot } from "@von/client-runtime/state/thread-activity-announcement";
+import type { RunId, OrchestrationV2RunStatus } from "@von/contracts";
 
 export interface ThreadActivityInput {
   readonly approvalRequestId: string | null;

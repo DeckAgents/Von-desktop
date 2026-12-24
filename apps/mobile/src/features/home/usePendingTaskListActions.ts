@@ -1,4 +1,4 @@
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
 import * as Dialog from "../../components/ui/Dialog";
 import { msg } from "gt-react-native";
 import { useCallback } from "react";

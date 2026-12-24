@@ -1,5 +1,5 @@
-import { scopedThreadKey } from "@deckcode/client-runtime/environment";
-import type { ScopedThreadRef } from "@deckcode/contracts";
+import { scopedThreadKey } from "@von/client-runtime/environment";
+import type { ScopedThreadRef } from "@von/contracts";
 import * as Equal from "effect/Equal";
 import { useEffect, useRef } from "react";
 import { create } from "zustand";

@@ -1,5 +1,5 @@
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import * as SharedObservability from "@deckcode/shared/observability";
+import * as HostProcess from "@von/shared/HostProcess";
+import * as SharedObservability from "@von/shared/observability";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

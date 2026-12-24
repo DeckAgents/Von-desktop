@@ -1,4 +1,4 @@
-import type { ServerProviderSubProvider } from "@deckcode/contracts";
+import type { ServerProviderSubProvider } from "@von/contracts";
 
 export interface SubProviderGroup<Model> {
   readonly subProvider: ServerProviderSubProvider;

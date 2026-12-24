@@ -1,4 +1,4 @@
-import type { EnvironmentId, SecretProviderConfig, SecretProviderId } from "@deckcode/contracts";
+import type { EnvironmentId, SecretProviderConfig, SecretProviderId } from "@von/contracts";
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
 import { T, useGT, useMessages, Var } from "gt-react";

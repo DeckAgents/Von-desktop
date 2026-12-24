@@ -1,4 +1,4 @@
-import { MessageId, RunId, ThreadId, TurnItemId } from "@deckcode/contracts";
+import { MessageId, RunId, ThreadId, TurnItemId } from "@von/contracts";
 import { describe, expect, it } from "vite-plus/test";
 import type { TimelineEntry } from "../../../utils/session-logic";
 import { deriveMessagesTimelineRows } from "./MessagesTimeline.logic";

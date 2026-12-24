@@ -9,12 +9,12 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import type { IssueTrackerAccountId, IssueTrackerKind } from "@deckcode/contracts";
+import type { IssueTrackerAccountId, IssueTrackerKind } from "@von/contracts";
 import {
   IssueTrackerError,
   type IssueTrackerCredential,
-} from "@deckcode/source-control-core/server/IssueTracker";
-import * as IssueTrackerHost from "@deckcode/source-control-core/server/IssueTrackerHost";
+} from "@von/source-control-core/server/IssueTracker";
+import * as IssueTrackerHost from "@von/source-control-core/server/IssueTrackerHost";
 
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 

@@ -1,7 +1,7 @@
 import {
   decodeThirdPartyLicenseManifest,
   type ThirdPartyLicenseManifest,
-} from "@deckcode/shared/thirdPartyLicenses";
+} from "@von/shared/thirdPartyLicenses";
 
 import { m } from "../../i18n/messages";
 
@@ -9,7 +9,7 @@ let cachedManifest: ThirdPartyLicenseManifest | undefined;
 
 export function getMobileThirdPartyLicenses(): ThirdPartyLicenseManifest {
   if (cachedManifest) return cachedManifest;
-  const generatedManifest: unknown = require("@deckcode/mobile-third-party-licenses");
+  const generatedManifest: unknown = require("@von/mobile-third-party-licenses");
   cachedManifest = decodeThirdPartyLicenseManifest(generatedManifest, m);
   return cachedManifest;
 }

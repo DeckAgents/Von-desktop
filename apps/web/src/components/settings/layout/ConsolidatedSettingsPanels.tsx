@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProviderInstanceId } from "@deckcode/contracts";
+import type { EnvironmentId, ProviderInstanceId } from "@von/contracts";
 
 import { MemorySettingsPanel } from "../../../chat-side/memory-ui/MemorySettingsPanel";
 import { AppearanceSettingsPanel } from "../appearance/AppearanceSettingsPanel";

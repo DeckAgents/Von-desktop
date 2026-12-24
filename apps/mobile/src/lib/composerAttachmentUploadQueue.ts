@@ -1,6 +1,6 @@
-import { EnvironmentId, type ServerConfig } from "@deckcode/contracts";
-import { clampFileAttachmentUploadBytes } from "@deckcode/client-runtime/state/attachments";
-import type { AttachmentUploadStatus } from "@deckcode/client-runtime/state/attachment-uploads";
+import { EnvironmentId, type ServerConfig } from "@von/contracts";
+import { clampFileAttachmentUploadBytes } from "@von/client-runtime/state/attachments";
+import type { AttachmentUploadStatus } from "@von/client-runtime/state/attachment-uploads";
 import { msg } from "gt-react-native";
 import { m, type MessageResolver } from "../i18n/messages";
 

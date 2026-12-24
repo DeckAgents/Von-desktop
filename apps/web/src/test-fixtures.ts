@@ -1,4 +1,4 @@
-import { presentThreadShell } from "@deckcode/client-runtime/state/shell";
+import { presentThreadShell } from "@von/client-runtime/state/shell";
 import {
   EnvironmentId,
   MessageId,
@@ -11,7 +11,7 @@ import {
   ProviderInstanceId,
   ThreadId,
   type OrchestrationV2ThreadProjection,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as DateTime from "effect/DateTime";
 
 import type { ChatMessage, Thread } from "./types";

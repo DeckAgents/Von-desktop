@@ -1,6 +1,6 @@
 import { Alert, AlertDescription } from "../ui/alert";
-import type { AuthSessionState } from "@deckcode/contracts";
-import { squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
+import type { AuthSessionState } from "@von/contracts";
+import { squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import React, { startTransition, useEffect, useEffectEvent, useRef, useState } from "react";
 
@@ -11,7 +11,7 @@ import {
   submitServerAuthCredential,
 } from "../../environments/primary";
 import { readHostedPairingRequest } from "../../utils/hostedPairing";
-import { resolveRemotePairingTarget } from "@deckcode/shared/remote";
+import { resolveRemotePairingTarget } from "@von/shared/remote";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { StandalonePage, StandalonePageHeader } from "../ui/standalone-page";

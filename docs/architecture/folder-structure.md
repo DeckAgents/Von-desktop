@@ -1,12 +1,12 @@
 # Repository Folder Structure
 
-This document defines the canonical layout of the repository. Every package keeps its original `@deckcode/*` package name while sitting inside a clear domain folder.
+This document defines the canonical layout of the repository. Every package keeps its original `@von/*` package name while sitting inside a clear domain folder.
 
 ```text
 .
 ├── apps/
-│   ├── desktop/              # Electron desktop app (@deckcode/desktop)
-│   ├── marketing/            # Astro marketing site (@deckcode/marketing)
+│   ├── desktop/              # Electron desktop app (@von/desktop)
+│   ├── marketing/            # Astro marketing site (@von/marketing)
 │   ├── mobile/               # React Native / Expo mobile client
 │   ├── server/               # Node.js server & orchestration runtime (deck)
 │   │   └── src/
@@ -14,7 +14,7 @@ This document defines the canonical layout of the repository. Every package keep
 │   │       ├── runtime/      # Process lifecycle, launcher, ownership, logging
 │   │       ├── storage/      # Attachments, cleanup, zip, worktrees dir, secrets
 │   │       └── <domain>/     # Feature modules (auth, git, mcp, persistence, provider, ...)
-│   └── web/                  # React web client (@deckcode/web)
+│   └── web/                  # React web client (@von/web)
 │       └── src/
 │           ├── composer/     # Composer editor, drafts, markdown source, mentions
 │           ├── models/       # Model ordering, selection, provider helpers

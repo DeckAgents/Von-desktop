@@ -1,4 +1,4 @@
-import { resolveLocale } from "@deckcode/client-runtime/locales";
+import { resolveLocale } from "@von/client-runtime/locales";
 
 import gtConfig from "../../gt.config.json";
 

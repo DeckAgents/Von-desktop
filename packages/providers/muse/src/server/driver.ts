@@ -1,6 +1,6 @@
-import { ProviderDriverKind, type ServerProvider } from "@deckcode/contracts";
+import { ProviderDriverKind, type ServerProvider } from "@von/contracts";
 import { MuseSettings } from "../settings.ts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import * as HostProcess from "@von/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Ref from "effect/Ref";
@@ -10,20 +10,20 @@ import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderLatestVersions from "@deckcode/provider-core/server/ProviderLatestVersions";
-import * as ProviderHost from "@deckcode/provider-core/server/ProviderHost";
-import * as McpProviderSessions from "@deckcode/provider-core/server/McpProviderSessions";
-import { expandHomePath } from "@deckcode/provider-core/server/pathExpansion";
+import * as ProviderLatestVersions from "@von/provider-core/server/ProviderLatestVersions";
+import * as ProviderHost from "@von/provider-core/server/ProviderHost";
+import * as McpProviderSessions from "@von/provider-core/server/McpProviderSessions";
+import { expandHomePath } from "@von/provider-core/server/pathExpansion";
 import { makeMuseTextGeneration } from "./textGeneration.ts";
-import { ProviderDriverError } from "@deckcode/provider-core/server/errors";
+import { ProviderDriverError } from "@von/provider-core/server/errors";
 import { makeMuseAdapterV2 } from "./adapter.ts";
-import * as IdAllocator from "@deckcode/provider-core/server/IdAllocator";
-import * as ProviderContinuationRequests from "@deckcode/provider-core/server/ProviderContinuationRequests";
+import * as IdAllocator from "@von/provider-core/server/IdAllocator";
+import * as ProviderContinuationRequests from "@von/provider-core/server/ProviderContinuationRequests";
 import { checkMuseProviderStatus, makePendingMuseProvider } from "./status.ts";
-import * as ProviderEventLoggers from "@deckcode/provider-core/server/ProviderEventLoggers";
-import { makeManagedServerProvider } from "@deckcode/provider-core/server/managedProvider";
-import type { ProviderUsageLimitsReport } from "@deckcode/provider-core/server/snapshot";
-import { makeUsageLimits } from "@deckcode/provider-core/server/usageLimits";
+import * as ProviderEventLoggers from "@von/provider-core/server/ProviderEventLoggers";
+import { makeManagedServerProvider } from "@von/provider-core/server/managedProvider";
+import type { ProviderUsageLimitsReport } from "@von/provider-core/server/snapshot";
+import { makeUsageLimits } from "@von/provider-core/server/usageLimits";
 import { enrichMuseSnapshot, latestMuseVersion, museMaintenance } from "./maintenance.ts";
 import { makeMuseEnvironment } from "./sdk.ts";
 import { museUsageReader } from "./usage.ts";
@@ -32,18 +32,18 @@ import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@deckcode/provider-core/server/driver";
-import { mergeProviderInstanceEnvironment } from "@deckcode/provider-core/server/instanceEnvironment";
+} from "@von/provider-core/server/driver";
+import { mergeProviderInstanceEnvironment } from "@von/provider-core/server/instanceEnvironment";
 import {
   makeCachedProviderMaintenanceResolution,
   resolveProviderMaintenanceCapabilitiesEffect,
-} from "@deckcode/provider-core/server/maintenanceResolver";
+} from "@von/provider-core/server/maintenanceResolver";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@deckcode/provider-core/server/snapshotSettings";
-import { withInstanceIdentity } from "@deckcode/provider-core/server/instanceIdentity";
+} from "@von/provider-core/server/snapshotSettings";
+import { withInstanceIdentity } from "@von/provider-core/server/instanceIdentity";
 
 const DRIVER_KIND = ProviderDriverKind.make("muse");
 const decodeMuseSettings = Schema.decodeSync(MuseSettings);

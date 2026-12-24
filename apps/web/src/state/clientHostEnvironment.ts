@@ -1,5 +1,5 @@
-import type { ConnectionTarget } from "@deckcode/client-runtime/connection";
-import type { EnvironmentId } from "@deckcode/contracts";
+import type { ConnectionTarget } from "@von/client-runtime/connection";
+import type { EnvironmentId } from "@von/contracts";
 import { Atom } from "effect/reactivity";
 import { isLoopbackHostname } from "../environments/primary/target";
 import { environmentPresentations } from "./presentation";

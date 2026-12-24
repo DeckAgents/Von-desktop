@@ -1,6 +1,6 @@
-import { ClientSettingsSchema, type ClientSettings } from "@deckcode/contracts";
-import { fromLenientJson } from "@deckcode/shared/schemaJson";
-import { resolveSymlinkTarget } from "@deckcode/shared/symlink";
+import { ClientSettingsSchema, type ClientSettings } from "@von/contracts";
+import { fromLenientJson } from "@von/shared/schemaJson";
+import { resolveSymlinkTarget } from "@von/shared/symlink";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -70,7 +70,7 @@ export class DesktopClientSettings extends Context.Service<
       settings: ClientSettings,
     ) => Effect.Effect<void, DesktopClientSettingsWriteError>;
   }
->()("@deckcode/desktop/settings/DesktopClientSettings") {}
+>()("@von/desktop/settings/DesktopClientSettings") {}
 
 const readClientSettings = (
   fileSystem: FileSystem.FileSystem,

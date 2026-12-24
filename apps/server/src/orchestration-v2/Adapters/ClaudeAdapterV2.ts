@@ -3,14 +3,14 @@ import {
   compactDynamicToolOutput,
   mcpToolResultOutput,
   toolOutputImages,
-} from "@deckcode/shared/toolOutput";
+} from "@von/shared/toolOutput";
 import { makeProviderTextDeltaCoalescer } from "./ProviderTextDeltaCoalescer.ts";
 import { claudeTaskOutputRoot, tailClaudeTaskOutput } from "./ClaudeTaskOutputTail.ts";
 import {
   dynamicToolTitle,
   formatReadToolLabel,
   formatSearchToolLabel,
-} from "@deckcode/shared/toolActivity";
+} from "@von/shared/toolActivity";
 import { field, text } from "../unknownField.ts";
 import { mergeWorkflowAgentMetadata, type WorkflowAgentMetadata } from "../workflowAgentAnswers.ts";
 import {
@@ -25,8 +25,8 @@ import {
   parseClaudeWorkflowRunHandles,
 } from "./claudeWorkflowProgress.ts";
 
-import { isWorkspaceImagePreviewPath } from "@deckcode/shared/filePreview";
-import { pastedUrl } from "@deckcode/shared/oauthCallback";
+import { isWorkspaceImagePreviewPath } from "@von/shared/filePreview";
+import { pastedUrl } from "@von/shared/oauthCallback";
 import {
   addClaudeLedgerUsage,
   claudeLedgerDelta,
@@ -73,26 +73,26 @@ import type {
 // @effect-diagnostics-next-line nodeBuiltinImport:off -- the SDK takes a Node ChildProcess for the CLI.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeUtil from "node:util";
-import { parseCliArgs } from "@deckcode/shared/cliArgs";
-import { fromLenientJson } from "@deckcode/shared/schemaJson";
+import { parseCliArgs } from "@von/shared/cliArgs";
+import { fromLenientJson } from "@von/shared/schemaJson";
 import {
   claudeMcpToolName,
   claudeMcpToolNamePart,
   claudeMcpToolPrefix,
   MCP_APP_OUTPUT_KEY,
   mcpAppToolResourceUri,
-} from "@deckcode/shared/mcpApp";
-import { AgentScope } from "@deckcode/shared/AgentScope";
+} from "@von/shared/mcpApp";
+import { AgentScope } from "@von/shared/AgentScope";
 import * as ProviderProcesses from "../../process/providerProcesses.ts";
 import * as SpawnWorker from "../../process/SpawnWorker.ts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { applyClaudePromptEffortPrefix } from "@deckcode/shared/model";
-import { compareSemverVersions } from "@deckcode/shared/semver";
+import * as HostProcess from "@von/shared/HostProcess";
+import { applyClaudePromptEffortPrefix } from "@von/shared/model";
+import { compareSemverVersions } from "@von/shared/semver";
 import {
   CLAUDE_RESUME_COMPACTION_COMPACT_ANSWER,
   CLAUDE_RESUME_COMPACTION_NEVER_ANSWER,
   formatClaudeResumeCompactionQuestion,
-} from "@deckcode/shared/claudeCompaction";
+} from "@von/shared/claudeCompaction";
 import {
   type AgentFeedbackMode,
   type ChatAttachment,
@@ -139,7 +139,7 @@ import {
   type ThreadId,
   resolveIdleCompaction,
   isDelegatedAppThread,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 import { FILE_HEADERS_ONLY, formatPatch, structuredPatch } from "diff";
 // @effect-diagnostics-next-line nodeBuiltinImport:off -- A synchronous digest inside the pure note filter.
@@ -198,9 +198,9 @@ import { NativeTelemetryClient } from "../../resourceTelemetry/NativeTelemetryCl
 import * as PortScanner from "../../preview/PortScanner.ts";
 import * as ProcessRunner from "../../runtime/processRunner.ts";
 import * as ServerSettings from "../../runtime/serverSettings.ts";
-import { expandHomePath } from "@deckcode/provider-core/server/pathExpansion";
-import { spawnAndCollect } from "@deckcode/provider-core/server/snapshotProbe";
-import { signalProcessGroup } from "@deckcode/provider-core/server/processGroup";
+import { expandHomePath } from "@von/provider-core/server/pathExpansion";
+import { spawnAndCollect } from "@von/provider-core/server/snapshotProbe";
+import { signalProcessGroup } from "@von/provider-core/server/processGroup";
 import {
   claudeLocalSettingsDirectory,
   claudeSignedOutMessage,
@@ -221,18 +221,18 @@ import {
   boundProviderEventForLogging,
   shouldPersistProviderEvent,
 } from "../../provider/EventNdjsonLogger.ts";
-import * as ProviderEventLoggers from "@deckcode/provider-core/server/ProviderEventLoggers";
+import * as ProviderEventLoggers from "@von/provider-core/server/ProviderEventLoggers";
 import {
   claudeRateLimitEventToUpdate,
   type ClaudeScopedLimitNames,
 } from "../../provider/claudeUsageLimits.ts";
-import type { ManagedServerProvider } from "@deckcode/provider-core/server/snapshot";
+import type { ManagedServerProvider } from "@von/provider-core/server/snapshot";
 import {
   DECK_CODE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH,
   DECK_CODE_ORCHESTRATION_INSTRUCTIONS,
-} from "@deckcode/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@deckcode/provider-core/server/runtimeInstructions";
-import type { NotebookKind } from "@deckcode/contracts";
+} from "@von/provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@von/provider-core/server/runtimeInstructions";
+import type { NotebookKind } from "@von/contracts";
 import {
   CLAUDE_CHAT_BUILT_IN_TOOLS,
   CLAUDE_CHAT_DISALLOWED_TOOLS,
@@ -243,33 +243,33 @@ import { buildTurnSystemPrompt, isChatProjectKind } from "../chatPersona.ts";
 import {
   mcpToolPresentation,
   normalizeMcpText,
-} from "@deckcode/provider-core/server/mcpToolPresentation";
-import * as McpProviderSession from "@deckcode/provider-core/server/mcpSession";
-import * as McpProviderSessions from "@deckcode/provider-core/server/McpProviderSessions";
-import * as IdAllocator from "@deckcode/provider-core/server/IdAllocator";
+} from "@von/provider-core/server/mcpToolPresentation";
+import * as McpProviderSession from "@von/provider-core/server/mcpSession";
+import * as McpProviderSessions from "@von/provider-core/server/McpProviderSessions";
+import * as IdAllocator from "@von/provider-core/server/IdAllocator";
 import {
   makeProviderFailure,
   makeProviderRetryTurnItem,
   PROVIDER_RETRY_BUDGET_MS,
   providerProcessExitGuidance,
-} from "@deckcode/provider-core/server/failure";
-import { turnScopedSelectionTransition } from "@deckcode/provider-core/server/selectionTransition";
-import { providerMessageTextWithAttachmentPaths } from "@deckcode/provider-core/server/attachmentPrompt";
-import * as ProviderAdapter from "@deckcode/provider-core/server/ProviderAdapter";
+} from "@von/provider-core/server/failure";
+import { turnScopedSelectionTransition } from "@von/provider-core/server/selectionTransition";
+import { providerMessageTextWithAttachmentPaths } from "@von/provider-core/server/attachmentPrompt";
+import * as ProviderAdapter from "@von/provider-core/server/ProviderAdapter";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriverCreateInput,
-} from "@deckcode/provider-core/server/adapterDriver";
+} from "@von/provider-core/server/adapterDriver";
 import {
   type BackgroundWorkReport,
   backgroundWorkNotification,
-} from "@deckcode/provider-core/server/notification";
-import * as ProviderContinuationRequests from "@deckcode/provider-core/server/ProviderContinuationRequests";
+} from "@von/provider-core/server/notification";
+import * as ProviderContinuationRequests from "@von/provider-core/server/ProviderContinuationRequests";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@deckcode/provider-core/server/subagentProjection";
+} from "@von/provider-core/server/subagentProjection";
 
 export const CLAUDE_PROVIDER = ProviderDriverKind.make("claudeAgent");
 /** The query exited before the turn attached, so the prompt was never offered. */
@@ -995,7 +995,7 @@ export interface ClaudeAgentSdkQueryRunnerShape {
 export class ClaudeAgentSdkQueryRunner extends Context.Service<
   ClaudeAgentSdkQueryRunner,
   ClaudeAgentSdkQueryRunnerShape
->()("deck/orchestration-v2/Adapters/ClaudeAdapterV2/ClaudeAgentSdkQueryRunner") {}
+>()("von/orchestration-v2/Adapters/ClaudeAdapterV2/ClaudeAgentSdkQueryRunner") {}
 
 export interface ClaudeAgentSdkSessionForkInput {
   readonly sessionId: string;

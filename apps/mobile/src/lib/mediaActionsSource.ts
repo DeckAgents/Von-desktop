@@ -1,5 +1,5 @@
-import type { MediaReference } from "@deckcode/client-runtime/media-reference";
-import type { AssetResource, EnvironmentId, ThreadId } from "@deckcode/contracts";
+import type { MediaReference } from "@von/client-runtime/media-reference";
+import type { AssetResource, EnvironmentId, ThreadId } from "@von/contracts";
 import type { FileBackedComposerAttachment } from "./composerImages";
 
 export type MediaActionsSource = {

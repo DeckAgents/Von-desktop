@@ -7,8 +7,8 @@ import { useMemo, useState } from "react";
 import { Platform } from "react-native";
 import { useGT, useMessages } from "gt-react-native";
 
-import type { EnvironmentThreadShell } from "@deckcode/client-runtime/state/shell";
-import { pickableProjectGroups } from "@deckcode/client-runtime/state/project-grouping";
+import type { EnvironmentThreadShell } from "@von/client-runtime/state/shell";
+import { pickableProjectGroups } from "@von/client-runtime/state/project-grouping";
 
 import { useProjects } from "../../state/entities";
 import { steadyNavigationThreadShellsAtom } from "../../state/threads";

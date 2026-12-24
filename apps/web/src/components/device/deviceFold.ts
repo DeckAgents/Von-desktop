@@ -1,5 +1,5 @@
-import type { DeviceHubAccess } from "@deckcode/client-runtime/state/deviceHubAccess";
-import { withDeviceHubQuery } from "@deckcode/client-runtime/state/deviceHubAccess";
+import type { DeviceHubAccess } from "@von/client-runtime/state/deviceHubAccess";
+import { withDeviceHubQuery } from "@von/client-runtime/state/deviceHubAccess";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
 

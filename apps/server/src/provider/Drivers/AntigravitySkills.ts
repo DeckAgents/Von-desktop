@@ -1,4 +1,4 @@
-import type { ServerProviderSkill } from "@deckcode/contracts";
+import type { ServerProviderSkill } from "@von/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";

@@ -1,15 +1,15 @@
-import type { ProviderDriverKind, ThreadId } from "@deckcode/contracts";
-import { causeErrorTag } from "@deckcode/shared/observability";
+import type { ProviderDriverKind, ThreadId } from "@von/contracts";
+import { causeErrorTag } from "@von/shared/observability";
 import * as Cause from "effect/Cause";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 
-import type * as ProviderEventLoggers from "@deckcode/provider-core/server/ProviderEventLoggers";
+import type * as ProviderEventLoggers from "@von/provider-core/server/ProviderEventLoggers";
 import {
   structuralProtocolMethod,
   summarizeNativeProtocolPayload,
-} from "@deckcode/provider-core/server/nativeProtocolLogging";
+} from "@von/provider-core/server/nativeProtocolLogging";
 import type * as AcpSessionRuntime from "./AcpSessionRuntime.ts";
 
 function formatRequestLogPayload(event: AcpSessionRuntime.AcpSessionRequestLogEvent) {

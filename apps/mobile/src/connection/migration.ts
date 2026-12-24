@@ -5,13 +5,13 @@ import {
   RelayConnectionRegistration,
   RelayConnectionTarget,
   BearerConnectionTarget,
-} from "@deckcode/client-runtime/connection";
+} from "@von/client-runtime/connection";
 import {
   type ConnectionCatalogDocument,
   EMPTY_CONNECTION_CATALOG_DOCUMENT,
   registerConnectionInCatalog,
-} from "@deckcode/client-runtime/platform";
-import { EnvironmentId } from "@deckcode/contracts";
+} from "@von/client-runtime/platform";
+import { EnvironmentId } from "@von/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

@@ -1,4 +1,4 @@
-import { CHAT_SIDE_PANEL_WIDTH_STORAGE_KEY, DEFAULT_PANEL_WIDTH } from "@deckcode/contracts";
+import { CHAT_SIDE_PANEL_WIDTH_STORAGE_KEY, DEFAULT_PANEL_WIDTH } from "@von/contracts";
 
 /**
  * The document panel's width is global: one client-wide value at

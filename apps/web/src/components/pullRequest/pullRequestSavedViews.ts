@@ -1,6 +1,6 @@
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
-import { SavedViewIdentity } from "@deckcode/client-runtime/saved-views";
+import { SavedViewIdentity } from "@von/client-runtime/saved-views";
 
 import type { SavedView, SavedViewsKind } from "../layout/SavedViewsMenu";
 import {

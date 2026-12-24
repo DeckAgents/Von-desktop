@@ -1,6 +1,6 @@
 // @effect-diagnostics globalJsonInEffect:off - JSON string literals embed paths safely into generated JavaScript.
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { resolveNodeExecutable } from "@deckcode/shared/nodeRuntime";
+import * as HostProcess from "@von/shared/HostProcess";
+import { resolveNodeExecutable } from "@von/shared/nodeRuntime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";

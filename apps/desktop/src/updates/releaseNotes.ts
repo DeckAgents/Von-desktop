@@ -1,6 +1,6 @@
-import type { DesktopUpdateChannel, DesktopUpdateReleaseNote } from "@deckcode/contracts";
+import type { DesktopUpdateChannel, DesktopUpdateReleaseNote } from "@von/contracts";
 
-import { desktopUpdateChannelOf } from "@deckcode/shared/cliRelease";
+import { desktopUpdateChannelOf } from "@von/shared/cliRelease";
 
 interface ElectronReleaseNoteInfo {
   readonly version: string;

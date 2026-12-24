@@ -4,8 +4,8 @@ import {
   stripSlashPrefixedWindowsDrive,
   isHostPath,
   isWindowsAbsolutePath,
-} from "@deckcode/shared/path";
-import { formatFilePathPosition, splitFilePathPosition } from "@deckcode/shared/fileLinks";
+} from "@von/shared/path";
+import { formatFilePathPosition, splitFilePathPosition } from "@von/shared/fileLinks";
 
 function normalizePathSeparators(path: string): string {
   return path.replaceAll("\\", "/");

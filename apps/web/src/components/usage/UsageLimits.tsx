@@ -7,17 +7,17 @@ import {
   ServerProviderResetCredits,
   ServerProviderUsageWindow,
   UsageProviderKind,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { useAtomValue } from "@effect/atom-react";
-import { normalizeProviderAccentColor } from "@deckcode/client-runtime/state/provider-instance-display";
-import { resetCreditFailureText } from "@deckcode/client-runtime/state/usage";
+import { normalizeProviderAccentColor } from "@von/client-runtime/state/provider-instance-display";
+import { resetCreditFailureText } from "@von/client-runtime/state/usage";
 import {
   type LimitPace,
   paceOf,
   paceRemainingPercent,
   remainingPercent,
   type ResetCreditChoice,
-} from "@deckcode/shared/usageLimits";
+} from "@von/shared/usageLimits";
 import { GaugeIcon, TrendingDownIcon, TrendingUpIcon } from "lucide-react";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { Fragment, useLayoutEffect, useState } from "react";
@@ -40,7 +40,7 @@ import {
 } from "../ui/alert-dialog";
 import { Button } from "../ui/button";
 import { UsageLimitsPooled } from "./UsageLimitsPooled";
-import { formatResetsIn, resetCreditChoices } from "@deckcode/shared/usageLimitsCopy";
+import { formatResetsIn, resetCreditChoices } from "@von/shared/usageLimitsCopy";
 import { PROVIDER_PRESENTATION } from "./usageProviders";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 

@@ -1,5 +1,5 @@
 {
-  "name": "@deckcode/issue-tracker-jira",
+  "name": "@von/issue-tracker-jira",
   "private": true,
   "type": "module",
   "exports": {
@@ -13,8 +13,8 @@
     "test": "vp test run --config ../../../vite.config.ts --dir ."
   },
   "dependencies": {
-    "@deckcode/contracts": "workspace:*",
-    "@deckcode/source-control-core": "workspace:*",
+    "@von/contracts": "workspace:*",
+    "@von/source-control-core": "workspace:*",
     "effect": "catalog:",
     "remark-gfm": "catalog:",
     "remark-parse": "catalog:",

@@ -1,6 +1,6 @@
-import { formatFilePathForClipboard } from "@deckcode/client-runtime/media-actions";
-import { resolvePathLinkTarget } from "@deckcode/shared/fileLinks";
-import { resolveFilesystemReadAccess } from "@deckcode/client-runtime/state/filesystem";
+import { formatFilePathForClipboard } from "@von/client-runtime/media-actions";
+import { resolvePathLinkTarget } from "@von/shared/fileLinks";
+import { resolveFilesystemReadAccess } from "@von/client-runtime/state/filesystem";
 import { environmentSession } from "../../state/session";
 import {
   StackActions,
@@ -19,20 +19,20 @@ import {
   ProjectReadFileError,
   type ProjectReadFileResult,
   ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { AsyncResult } from "effect/reactivity";
 import * as Schema from "effect/Schema";
-import { videoMimeType } from "@deckcode/shared/video";
+import { videoMimeType } from "@von/shared/video";
 import {
   filePreviewKind,
   isWorkspaceBrowserPreviewPath,
   isWorkspaceImagePreviewPath,
   mediaMimeTypeFromExtension,
-} from "@deckcode/shared/filePreview";
-import { mediaFileReference } from "@deckcode/client-runtime/media-reference";
+} from "@von/shared/filePreview";
+import { mediaFileReference } from "@von/client-runtime/media-reference";
 
 import { ScreenContent } from "../../components/ui/ScreenContent";
-import { filePreviewDelimiter, parseDelimitedPreview } from "@deckcode/shared/delimitedPreview";
+import { filePreviewDelimiter, parseDelimitedPreview } from "@von/shared/delimitedPreview";
 import { DelimitedFilePreview } from "./DelimitedFilePreview";
 import { AudioFilePreview } from "./AudioFilePreview";
 import { EpubFilePreview } from "./EpubFilePreview";

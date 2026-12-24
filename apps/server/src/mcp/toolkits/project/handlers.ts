@@ -10,7 +10,7 @@ import {
   type Project as ProjectRecord,
   type ServerProvider,
   DECK_PROJECT_FILE_NAME,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
 import * as Hex from "effect/encoding/Hex";
@@ -31,14 +31,14 @@ import * as GitVcsDriver from "../../../vcs/GitVcsDriver.ts";
 import * as ServerSettings from "../../../runtime/serverSettings.ts";
 import * as ProviderRegistry from "../../../provider/ProviderRegistry.ts";
 import * as DateTime from "effect/DateTime";
-import { resolveNewThreadModelSelection } from "@deckcode/shared/usageLimits";
+import { resolveNewThreadModelSelection } from "@von/shared/usageLimits";
 import {
   resolveProjectFileBackedSetting,
   resolveProjectSettings,
-} from "@deckcode/shared/projectSettings";
+} from "@von/shared/projectSettings";
 import { resolveEffectiveProjectDefaultModelSelection } from "../../../orchestration-v2/modeModelRouting.ts";
-import { resolveProjectScripts } from "@deckcode/shared/projectScripts";
-import { parseT3ProjectFile } from "@deckcode/shared/deckProjectFile";
+import { resolveProjectScripts } from "@von/shared/projectScripts";
+import { parseT3ProjectFile } from "@von/shared/deckProjectFile";
 import {
   providerOptionDescriptors,
   refuseAgentModePick,

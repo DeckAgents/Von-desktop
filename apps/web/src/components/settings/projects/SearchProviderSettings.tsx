@@ -1,4 +1,4 @@
-import type { EnvironmentId, SearchProviderKind } from "@deckcode/contracts";
+import type { EnvironmentId, SearchProviderKind } from "@von/contracts";
 import { useState } from "react";
 import { T, msg, useGT, useMessages } from "gt-react";
 

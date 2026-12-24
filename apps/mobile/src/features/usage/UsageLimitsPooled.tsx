@@ -1,8 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { EnvironmentId } from "@deckcode/contracts";
-import { providerClients } from "@deckcode/client-runtime/provider-clients";
-import { normalizeProviderAccentColor } from "@deckcode/client-runtime/state/provider-instance-display";
+import { EnvironmentId } from "@von/contracts";
+import { providerClients } from "@von/client-runtime/provider-clients";
+import { normalizeProviderAccentColor } from "@von/client-runtime/state/provider-instance-display";
 import {
   collectHttpQuotaSources,
   collectLimitAccounts,
@@ -12,12 +12,12 @@ import {
   remainingPercent,
   type LimitAccount,
   type LimitPoolWindow,
-} from "@deckcode/shared/usageLimits";
+} from "@von/shared/usageLimits";
 import {
   collectExternalUsageLinks,
   collectLimitNotices,
   cursorUsageWindowDetails,
-} from "@deckcode/shared/usageLimitsCopy";
+} from "@von/shared/usageLimitsCopy";
 import { msg, T, useGT, useMessages, Var } from "gt-react-native";
 import { Fragment, type ReactNode, useId, useState } from "react";
 import { Pressable, View } from "react-native";

@@ -1,4 +1,4 @@
-import type { TextGenerationPolicy } from "@deckcode/provider-core/server/textGenerationPolicy";
+import type { TextGenerationPolicy } from "@von/provider-core/server/textGenerationPolicy";
 
 export const conventionalCommitsTextGenerationPolicy: TextGenerationPolicy = {
   kind: "conventional_commits",

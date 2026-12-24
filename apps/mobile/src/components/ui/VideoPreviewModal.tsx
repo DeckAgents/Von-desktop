@@ -1,7 +1,7 @@
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
 import * as Dialog from "./Dialog";
 import { requireNativeModule } from "expo";
-import { settlePromise, squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
+import { settlePromise, squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
 import { AsyncResult } from "effect/reactivity";
 import { msg } from "gt-react-native";
 import { useEffect, useEffectEvent, useId } from "react";

@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { msg, T, useGT } from "gt-react";
 import { useEffect, useState } from "react";
 

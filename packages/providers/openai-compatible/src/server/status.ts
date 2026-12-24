@@ -1,6 +1,6 @@
-import { createModelCapabilities } from "@deckcode/shared/model";
-import { resolveProviderProbeTimeoutMs } from "@deckcode/provider-core/server/snapshotProbe";
-import { ServerProviderModel } from "@deckcode/contracts";
+import { createModelCapabilities } from "@von/shared/model";
+import { resolveProviderProbeTimeoutMs } from "@von/provider-core/server/snapshotProbe";
+import { ServerProviderModel } from "@von/contracts";
 import { OpenAICompatibleSettings } from "../settings.ts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -10,7 +10,7 @@ import {
   buildServerProvider,
   providerModelsFromSettings,
   type ProviderProbeResult,
-} from "@deckcode/provider-core/server/snapshotProbe";
+} from "@von/provider-core/server/snapshotProbe";
 import { listOpenAICompatibleModels, normalizeBaseUrl } from "./http.ts";
 
 const PRESENTATION = {

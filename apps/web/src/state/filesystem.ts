@@ -1,8 +1,8 @@
 import {
   createFilesystemEnvironmentAtoms,
   resolveFilesystemReadAccess,
-} from "@deckcode/client-runtime/state/filesystem";
-import type { EnvironmentId } from "@deckcode/contracts";
+} from "@von/client-runtime/state/filesystem";
+import type { EnvironmentId } from "@von/contracts";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 import { m, type MessageResolver } from "../i18n/messages";

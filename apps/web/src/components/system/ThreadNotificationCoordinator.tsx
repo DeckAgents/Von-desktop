@@ -4,18 +4,18 @@ import {
   type EnvironmentThreadShell,
   type PendingSubagentRequest,
   presentThreadShell,
-} from "@deckcode/client-runtime/state/models";
-import { isShownUnderParent } from "@deckcode/client-runtime/state/threads";
+} from "@von/client-runtime/state/models";
+import { isShownUnderParent } from "@von/client-runtime/state/threads";
 import type { AnyRouter } from "@tanstack/react-router";
-import { parseThreadKey, threadKey } from "@deckcode/client-runtime/state/entities";
+import { parseThreadKey, threadKey } from "@von/client-runtime/state/entities";
 import type {
   DesktopNotificationKind,
   EnvironmentId,
   OrchestrationV2ThreadShell,
   ThreadId,
-} from "@deckcode/contracts";
-import { monitorHoldsWakeCompletion } from "@deckcode/shared/orchestrationV2PendingBackgroundWork";
-import type { ClientSettings } from "@deckcode/contracts/settings";
+} from "@von/contracts";
+import { monitorHoldsWakeCompletion } from "@von/shared/orchestrationV2PendingBackgroundWork";
+import type { ClientSettings } from "@von/contracts/settings";
 import * as Option from "effect/Option";
 import type { AtomRegistry } from "effect/reactivity";
 import {

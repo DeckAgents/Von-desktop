@@ -6,7 +6,7 @@ import type {
   OrchestrationV2ThreadStreamItem,
   PeerLinkClientPairingResult,
   ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Effect from "effect/Effect";
 import * as Queue from "effect/Queue";
 import * as Result from "effect/Result";

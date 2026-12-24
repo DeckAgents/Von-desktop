@@ -1,4 +1,4 @@
-import { DesktopShellEnvironmentSnapshot, ShellEnvironmentPatch } from "@deckcode/contracts";
+import { DesktopShellEnvironmentSnapshot, ShellEnvironmentPatch } from "@von/contracts";
 import {
   applyShellEnvironment,
   buildEnvironmentCaptureCommand,
@@ -7,7 +7,7 @@ import {
   readUserLoginShell,
   setWindowsPath,
   windowsEnvironmentValueCommand,
-} from "@deckcode/shared/shell";
+} from "@von/shared/shell";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -97,7 +97,7 @@ export class DesktopShellEnvironment extends Context.Service<
     readonly discoveryFinished: Effect.Effect<boolean>;
     readonly updates: Stream.Stream<DesktopShellEnvironmentSnapshot>;
   }
->()("@deckcode/desktop/shell/DesktopShellEnvironment") {}
+>()("@von/desktop/shell/DesktopShellEnvironment") {}
 
 const LOGIN_SHELL_ENV_NAMES = [
   "PATH",

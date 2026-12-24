@@ -1,5 +1,5 @@
 {
-  "name": "@deckcode/provider-muse",
+  "name": "@von/provider-muse",
   "private": true,
   "type": "module",
   "exports": {
@@ -29,9 +29,9 @@
     "test": "vp test run --config ../../../vite.config.ts --dir ."
   },
   "dependencies": {
-    "@deckcode/contracts": "workspace:*",
-    "@deckcode/provider-core": "workspace:*",
-    "@deckcode/shared": "workspace:*",
+    "@von/contracts": "workspace:*",
+    "@von/provider-core": "workspace:*",
+    "@von/shared": "workspace:*",
     "@muse-code/sdk": "1.4.6",
     "effect": "catalog:"
   },

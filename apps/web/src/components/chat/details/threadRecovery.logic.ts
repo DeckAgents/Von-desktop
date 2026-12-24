@@ -3,7 +3,7 @@ import type {
   OrchestrationV2ProviderFailureClass,
   ProviderInstanceId,
   ServerProvider,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 export interface FallbackModelOption {
   readonly instanceId: ProviderInstanceId;

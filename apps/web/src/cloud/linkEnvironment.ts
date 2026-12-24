@@ -16,15 +16,15 @@ import {
   EnvironmentHttpUnauthorizedError,
   EnvironmentId,
   WS_METHODS,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   type RelayEnvironmentLinkResponse,
   type RelayManagedEndpointProviderKind,
-} from "@deckcode/contracts/relay";
-import { EnvironmentRegistry, EnvironmentSupervisor } from "@deckcode/client-runtime/connection";
-import { request, runStream } from "@deckcode/client-runtime/rpc";
-import { ManagedRelay, relayRequestFailureDetail } from "@deckcode/client-runtime/relay";
-import { executeConnectedEnvironmentHttpRequest } from "@deckcode/client-runtime/state/environmentHttpAuth";
+} from "@von/contracts/relay";
+import { EnvironmentRegistry, EnvironmentSupervisor } from "@von/client-runtime/connection";
+import { request, runStream } from "@von/client-runtime/rpc";
+import { ManagedRelay, relayRequestFailureDetail } from "@von/client-runtime/relay";
+import { executeConnectedEnvironmentHttpRequest } from "@von/client-runtime/state/environmentHttpAuth";
 
 import { m } from "../i18n/messages";
 import { resolveCloudPublicConfig } from "./publicConfig";

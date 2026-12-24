@@ -645,7 +645,7 @@ Depth is expressed with **translucency first, shadow second**. Surfaces stack: c
 - Don’t use hover-only affordances on touch-primary devices, and don’t abbreviate or hide labels in ways that break `gt-react` translations or RTL.
 - Don’t animate `width`, `height`, `top`, or `left` for indicators (height transitions are limited to collapsible panels via AnimatedHeight); don’t leave looping animations running offscreen.
 - Don’t hard-code English labels for Chat vs Code actions; use `resolveChatSideActionLabels(mode)` and `chatSideModeLabel`.
-- Don’t assume the product is called “Deck Code” in user-facing copy — visible branding is **Von**; internal ids (`deck-code`, `deckcode:*` storage keys, `@deckcode/*` packages) stay as-is for compatibility.
+- Don’t assume the product is called “Deck Code” in user-facing copy — visible branding is **Von**; internal ids (`deck-code`, `deckcode:*` storage keys, `@von/*` packages) stay as-is for compatibility.
 
 ---
 

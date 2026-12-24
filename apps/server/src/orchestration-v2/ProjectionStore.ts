@@ -1,24 +1,24 @@
-import type { ProjectThreadAwarenessV2Input } from "@deckcode/shared/agentAwareness";
-import { applyOrchestrationV2ThreadVisit, pendingGuestMessageCount } from "@deckcode/contracts";
+import type { ProjectThreadAwarenessV2Input } from "@von/shared/agentAwareness";
+import { applyOrchestrationV2ThreadVisit, pendingGuestMessageCount } from "@von/contracts";
 import { applyThreadPullRequestLinkUpdate } from "../sourceControl/threadPullRequests.ts";
 import { projectTurnItemForWire } from "./WireProjection.ts";
 import * as Stream from "effect/Stream";
-import * as NodeSqliteClient from "@deckcode/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@von/shared/nodeSqliteClient";
 import { makeThreadFind } from "./ThreadFind.ts";
-import { unsentManualContinuationSource } from "@deckcode/shared/orchestrationV2ManualContinuation";
+import { unsentManualContinuationSource } from "@von/shared/orchestrationV2ManualContinuation";
 import type {
   OrchestrationV2ThreadLinkMetadata,
   OrchestrationV2SearchThreadInput,
   OrchestrationV2SearchThreadResult,
   OrchestrationV2ThreadHistoryPage,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   latestRootProviderFailure,
   latestUnheldRun,
   runRanAfter,
   threadErrorSummary,
   usageLimitRunPresentedAsLatest,
-} from "@deckcode/shared/orchestrationV2ThreadError";
+} from "@von/shared/orchestrationV2ThreadError";
 import { threadPullRequestsOf } from "../sourceControl/threadPullRequests.ts";
 import {
   anchorsModelSwitch,
@@ -53,7 +53,7 @@ import type {
   ProviderThreadId,
   ProviderTurnId,
   RunAttemptId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   IDLE_COMPACTION_TEXT,
   idleCompactionOf,
@@ -86,12 +86,12 @@ import {
   NodeId,
   ProjectId,
   ProviderInstanceId,
-} from "@deckcode/contracts";
-import { createOrchestrationV2TurnItemVisibility } from "@deckcode/shared/orchestrationV2Timeline";
+} from "@von/contracts";
+import { createOrchestrationV2TurnItemVisibility } from "@von/shared/orchestrationV2Timeline";
 import {
   deriveBlockedOnThreadWait,
   derivePendingBackgroundWork,
-} from "@deckcode/shared/orchestrationV2PendingBackgroundWork";
+} from "@von/shared/orchestrationV2PendingBackgroundWork";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -101,8 +101,8 @@ import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 import type * as Statement from "effect/sql/Statement";
 
-import { MCP_APP_OUTPUT_KEY } from "@deckcode/shared/mcpApp";
-import { normalizeProjectPathForComparison } from "@deckcode/shared/path";
+import { MCP_APP_OUTPUT_KEY } from "@von/shared/mcpApp";
+import { normalizeProjectPathForComparison } from "@von/shared/path";
 import { threadHtmlRenderAttachmentIds } from "../storage/attachmentStore.ts";
 import { DELEGATED_TASK_MESSAGE_CONDITION } from "./delegatedTaskMessage.ts";
 import {
@@ -131,7 +131,7 @@ import {
   type SelectTimelinePageResult,
   type ThreadHistoryPrefix,
 } from "./threadHistoryPaging.ts";
-import { routineSpan } from "@deckcode/shared/observability";
+import { routineSpan } from "@von/shared/observability";
 
 export class ProjectionStoreApplyEventError extends Schema.TaggedError<ProjectionStoreApplyEventError>()(
   "ProjectionStoreApplyEventError",
@@ -908,7 +908,7 @@ type ProjectionWindow = Omit<
 };
 
 export class ProjectionStoreV2 extends Context.Service<ProjectionStoreV2, ProjectionStoreV2Shape>()(
-  "deck/orchestration-v2/ProjectionStore/ProjectionStoreV2",
+  "von/orchestration-v2/ProjectionStore/ProjectionStoreV2",
 ) {}
 
 // The provider batch owns the writer, so no other write can change these rows before it commits.
@@ -919,7 +919,7 @@ export interface ProviderBatchProjection {
 }
 export class ProviderBatchProjectionState extends Context.Reference<
   ProviderBatchProjection | undefined
->("deck/orchestration-v2/ProjectionStore/ProviderBatchProjectionState", {
+>("von/orchestration-v2/ProjectionStore/ProviderBatchProjectionState", {
   defaultValue: () => undefined,
 }) {}
 

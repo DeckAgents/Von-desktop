@@ -1,4 +1,4 @@
-import { resolveProviderProbeTimeoutMs } from "@deckcode/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@von/provider-core/server/snapshotProbe";
 import {
   AcpRegistryListProvidersResult,
   AcpRegistryOperationError,
@@ -10,7 +10,7 @@ import {
   type ProviderInstanceId,
   type ServerProviderSkill,
   type ServerProviderSlashCommand,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { AcpRegistrySettings } from "../settings.ts";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
@@ -27,19 +27,19 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import type * as EffectAcpErrors from "effect-acp/errors";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
-import * as PtyAdapter from "@deckcode/shared/PtyAdapter";
+import * as PtyAdapter from "@von/shared/PtyAdapter";
 import * as AcpRegistrySupport from "./AcpRegistrySupport.ts";
 import {
   findModelConfigOption,
   parseSessionModeState,
-} from "@deckcode/provider-acp/server/runtimeModel";
+} from "@von/provider-acp/server/runtimeModel";
 import {
   acpProviderOptionDescriptors,
   flattenSelectChoices,
   isAcpThoughtLevelOption,
-} from "@deckcode/provider-acp/server/sessionConfig";
+} from "@von/provider-acp/server/sessionConfig";
 import * as AcpRegistryRuntimeCoordinator from "./AcpRegistryRuntimeCoordinator.ts";
-import * as AcpSessionRuntime from "@deckcode/provider-acp/server/AcpSessionRuntime";
+import * as AcpSessionRuntime from "@von/provider-acp/server/AcpSessionRuntime";
 
 const MAX_AUTH_METHODS = 32;
 const MAX_MODELS = 256;

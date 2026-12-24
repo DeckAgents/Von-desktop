@@ -31,7 +31,7 @@ export async function runServerOrWorker() {
   } else if (command === "__cursor-sdk-worker") {
     const [NodeServices, { runCursorSdkWorker }] = await Promise.all([
       import("@effect/platform-node/NodeServices"),
-      import("@deckcode/provider-cursor/server/worker"),
+      import("@von/provider-cursor/server/worker"),
     ]);
     await runCursorSdkWorker(NodeServices.layer);
   } else if (command === "__ssh-helper") {

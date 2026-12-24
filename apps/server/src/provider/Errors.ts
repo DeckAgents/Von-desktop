@@ -12,7 +12,7 @@ export class ProviderInstanceNotFoundError extends Schema.TaggedError<ProviderIn
   }
 }
 
-export { ProviderDriverError } from "@deckcode/provider-core/server/errors";
+export { ProviderDriverError } from "@von/provider-core/server/errors";
 
 export class ProviderWorkspaceMissingError extends Schema.TaggedError<ProviderWorkspaceMissingError>()(
   "ProviderWorkspaceMissingError",

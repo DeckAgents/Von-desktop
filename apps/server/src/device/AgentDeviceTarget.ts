@@ -1,4 +1,4 @@
-import { DeviceOperationError } from "@deckcode/contracts";
+import { DeviceOperationError } from "@von/contracts";
 import * as Digest from "effect/crypto/Digest";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

@@ -1,4 +1,4 @@
-import { createChildThreadApprovalsAtom } from "@deckcode/client-runtime/state/thread-requests";
+import { createChildThreadApprovalsAtom } from "@von/client-runtime/state/thread-requests";
 import { useAtomValue } from "@effect/atom-react";
 import {
   createEnvironmentThreadDetailAtoms,
@@ -9,9 +9,9 @@ import {
   createOlderSettledThreadAtoms,
   createThreadEnvironmentAtoms,
   createThreadFamilyAtoms,
-} from "@deckcode/client-runtime/state/threads";
-import { createSteadyShellAtoms } from "@deckcode/client-runtime/state/shell";
-import type { EnvironmentId, ThreadId } from "@deckcode/contracts";
+} from "@von/client-runtime/state/threads";
+import { createSteadyShellAtoms } from "@von/client-runtime/state/shell";
+import type { EnvironmentId, ThreadId } from "@von/contracts";
 import { AsyncResult, Atom } from "effect/reactivity";
 
 import { environmentCatalog } from "../connection/catalog";

@@ -1,4 +1,4 @@
-import type { EnvironmentId, PullRequestRef } from "@deckcode/contracts";
+import type { EnvironmentId, PullRequestRef } from "@von/contracts";
 import { T } from "gt-react";
 import { useState } from "react";
 

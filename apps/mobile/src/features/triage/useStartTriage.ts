@@ -1,10 +1,10 @@
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
 import { pipe } from "effect/Function";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
-import type { EnvironmentId } from "@deckcode/contracts";
+} from "@von/client-runtime/state/runtime";
+import type { EnvironmentId } from "@von/contracts";
 import { useNavigation } from "@react-navigation/native";
 import * as Clipboard from "expo-clipboard";
 import { useGT } from "gt-react-native";

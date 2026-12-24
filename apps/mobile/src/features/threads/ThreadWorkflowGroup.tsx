@@ -1,17 +1,17 @@
-import { scopeThreadRef } from "@deckcode/client-runtime/environment";
+import { scopeThreadRef } from "@von/client-runtime/environment";
 import {
   isActiveSubagentStatus,
   type RuntimeSubagent,
   type SubagentWorkflowGroup,
-} from "@deckcode/client-runtime/state/subagentRuntime";
+} from "@von/client-runtime/state/subagentRuntime";
 import {
   ThreadId,
   type EnvironmentId,
   type OrchestrationV2Subagent,
   type ServerProvider,
-} from "@deckcode/contracts";
-import { deriveSubagentElapsedMs } from "@deckcode/shared/orchestrationTiming";
-import { formatDuration } from "@deckcode/shared/orchestrationTimingCopy";
+} from "@von/contracts";
+import { deriveSubagentElapsedMs } from "@von/shared/orchestrationTiming";
+import { formatDuration } from "@von/shared/orchestrationTimingCopy";
 import { T, useGT, useMessages } from "gt-react-native";
 import { useState, type ReactNode } from "react";
 import { ScrollView, View } from "react-native";

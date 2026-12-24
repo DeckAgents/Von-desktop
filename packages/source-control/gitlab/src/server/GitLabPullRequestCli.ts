@@ -1,9 +1,9 @@
-import { removeAgentCredits } from "@deckcode/source-control-core/server/mergeMessage";
-import { isCommitSha } from "@deckcode/source-control-core/server/pullRequestUtils";
+import { removeAgentCredits } from "@von/source-control-core/server/mergeMessage";
+import { isCommitSha } from "@von/source-control-core/server/pullRequestUtils";
 import {
   diffFileSection,
   truncateLongDiffLines,
-} from "@deckcode/source-control-core/server/diffFileRevisions";
+} from "@von/source-control-core/server/diffFileRevisions";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as DateTime from "effect/DateTime";
@@ -12,8 +12,8 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
-import { resolvePullRequestAuthorFilter, VcsProcessExitError } from "@deckcode/contracts";
-import { quoteGitPatchPath } from "@deckcode/shared/gitPatchPath";
+import { resolvePullRequestAuthorFilter, VcsProcessExitError } from "@von/contracts";
+import { quoteGitPatchPath } from "@von/shared/gitPatchPath";
 import type {
   PullRequestAction,
   PullRequestActor,
@@ -37,7 +37,7 @@ import type {
   PullRequestConversationThread,
   PullRequestReviewVerdict,
   PullRequestReviewerCandidateList,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 import * as GitLabCli from "./GitLabCli.ts";
 import {
@@ -99,7 +99,7 @@ import type {
   ProviderChangeRequestWatchFingerprint,
   ProviderFileStats,
   ProviderListCursor,
-} from "@deckcode/source-control-core/server/PullRequestProvider";
+} from "@von/source-control-core/server/PullRequestProvider";
 
 export class GitLabMergeRequestReadError extends Schema.TaggedError<GitLabMergeRequestReadError>()(
   "GitLabMergeRequestReadError",
@@ -692,7 +692,7 @@ export class GitLabPullRequestCli extends Context.Service<
       readonly reacted: boolean;
     }) => Effect.Effect<void, GitLabPullRequestCliError>;
   }
->()("@deckcode/source-control-gitlab/server/GitLabPullRequestCli") {}
+>()("@von/source-control-gitlab/server/GitLabPullRequestCli") {}
 
 function projectPath(repository: string): string {
   return encodeURIComponent(repository.trim());

@@ -1,5 +1,5 @@
-import { EnvironmentId } from "@deckcode/contracts";
-import { type EnvironmentConnectionPhase } from "@deckcode/client-runtime/connection";
+import { EnvironmentId } from "@von/contracts";
+import { type EnvironmentConnectionPhase } from "@von/client-runtime/connection";
 
 export interface SavedRemoteConnection {
   readonly environmentId: EnvironmentId;

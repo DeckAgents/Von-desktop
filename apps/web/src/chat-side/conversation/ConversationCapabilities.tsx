@@ -1,5 +1,5 @@
 import { createContext, use, type ReactNode } from "react";
-import type { GeneratedDocument } from "@deckcode/contracts";
+import type { GeneratedDocument } from "@von/contracts";
 
 /**
  * Which conversation surface a thread renders with. A notebook conversation is a project

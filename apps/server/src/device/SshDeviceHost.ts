@@ -4,11 +4,11 @@ import {
   DeviceToolVersions,
   deviceToolInstallMessage,
   type SshDeviceHostConfig,
-} from "@deckcode/contracts";
-import { runSshCommand, baseSshArgs, resolveSshCommand } from "@deckcode/ssh/command";
-import { SshCommandError } from "@deckcode/ssh/errors";
-import * as NetService from "@deckcode/shared/Net";
-import { waitForHttpReady } from "@deckcode/shared/httpReadiness";
+} from "@von/contracts";
+import { runSshCommand, baseSshArgs, resolveSshCommand } from "@von/ssh/command";
+import { SshCommandError } from "@von/ssh/errors";
+import * as NetService from "@von/shared/Net";
+import { waitForHttpReady } from "@von/shared/httpReadiness";
 import * as Digest from "effect/crypto/Digest";
 import * as Exit from "effect/Exit";
 import * as Effect from "effect/Effect";

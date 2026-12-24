@@ -3,11 +3,11 @@ import {
   SecretProviderKind,
   SecretProviderLabel,
   type SecretProviderConfig,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   OnePasswordSecretProviderConfig,
   type OnePasswordAccount,
-} from "@deckcode/secret-provider-onepassword/shared/definition";
+} from "@von/secret-provider-onepassword/shared/definition";
 import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";

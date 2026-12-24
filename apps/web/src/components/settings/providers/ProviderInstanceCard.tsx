@@ -31,13 +31,13 @@ import {
   type SecretReference,
   type ServerProvider,
   type ServerProviderModel,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 import {
   type CustomModelDefinition,
   readCustomModelEntries,
   toCustomModelSetting,
-} from "@deckcode/shared/model";
+} from "@von/shared/model";
 import { cn } from "../../../lib/utils";
 import { useCopyToClipboard } from "../../../hooks/useCopyToClipboard";
 import { useStableCallback } from "../../../hooks/useStableCallback";
@@ -50,12 +50,12 @@ import { Popover, PopoverPopup, PopoverTrigger } from "../../ui/popover";
 import { Switch } from "../../ui/switch";
 import { ManagedControl, ManagedNotice } from "../../system/ManagedPolicy";
 import { managedInstanceLocks, useManagedPolicy } from "../../../state/managedPolicy";
-import { disallowedProviderMessage, isManagedDriverAllowed } from "@deckcode/contracts";
+import { disallowedProviderMessage, isManagedDriverAllowed } from "@von/contracts";
 import { stackedThreadToast, toastManager } from "../../ui/toast";
 import type {
   ProviderClientDefinition,
   ProviderEnvironmentField,
-} from "@deckcode/provider-core/client";
+} from "@von/provider-core/client";
 import {
   deriveProviderSettingsFields,
   ProviderSettingsForm,

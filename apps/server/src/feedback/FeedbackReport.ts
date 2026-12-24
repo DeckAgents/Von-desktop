@@ -1,5 +1,5 @@
-import { AgentFeedbackKind, AgentFeedbackTrace } from "@deckcode/contracts";
-import { resolveT3McpToolId } from "@deckcode/shared/deckMcpToolPresentation";
+import { AgentFeedbackKind, AgentFeedbackTrace } from "@von/contracts";
+import { resolveT3McpToolId } from "@von/shared/deckMcpToolPresentation";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";

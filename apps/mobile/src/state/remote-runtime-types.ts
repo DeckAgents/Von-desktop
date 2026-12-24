@@ -1,6 +1,6 @@
-import { type EnvironmentConnectionPhase } from "@deckcode/client-runtime/connection";
-import type { MarkedText } from "@deckcode/client-runtime/errors";
-import { EnvironmentId, ThreadId, type ServerConfig } from "@deckcode/contracts";
+import { type EnvironmentConnectionPhase } from "@von/client-runtime/connection";
+import type { MarkedText } from "@von/client-runtime/errors";
+import { EnvironmentId, ThreadId, type ServerConfig } from "@von/contracts";
 
 export interface EnvironmentRuntimeState {
   readonly connectionState: EnvironmentConnectionPhase;

@@ -1,5 +1,5 @@
-import type { ScopedProjectRef, ScopedThreadRef } from "@deckcode/contracts";
-import { scopedThreadKey } from "@deckcode/client-runtime/environment";
+import type { ScopedProjectRef, ScopedThreadRef } from "@von/contracts";
+import { scopedThreadKey } from "@von/client-runtime/environment";
 
 import { type DraftId, useComposerDraftStore } from "../stores/composerDraftStore";
 import { releaseDraftAttachments } from "./attachmentUploadQueue";

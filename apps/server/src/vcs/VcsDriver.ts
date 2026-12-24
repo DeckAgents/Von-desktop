@@ -7,8 +7,8 @@ import type {
   VcsListRemotesResult,
   VcsListWorkspaceFilesResult,
   VcsRepositoryIdentity,
-} from "@deckcode/contracts";
-import { CheckpointRef } from "@deckcode/contracts";
+} from "@von/contracts";
+import { CheckpointRef } from "@von/contracts";
 import * as VcsProcess from "./VcsProcess.ts";
 
 export interface VcsCaptureCheckpointInput {
@@ -147,4 +147,4 @@ export class VcsDriver extends Context.Service<
     ) => Effect.Effect<ReadonlyArray<string>, VcsError>;
     readonly initRepository: (input: VcsInitInput) => Effect.Effect<void, VcsError>;
   }
->()("deck/vcs/VcsDriver") {}
+>()("von/vcs/VcsDriver") {}

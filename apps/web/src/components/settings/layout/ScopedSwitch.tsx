@@ -1,4 +1,4 @@
-import type { ServerSettings } from "@deckcode/contracts";
+import type { ServerSettings } from "@von/contracts";
 import type { ComponentProps } from "react";
 
 import { Switch } from "../../ui/switch";

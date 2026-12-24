@@ -1,6 +1,6 @@
 import { PROJECT_ICON_COLORS } from "./projectIconColors";
-import type { ProjectIconColor } from "@deckcode/contracts";
-import { projectMonogram } from "@deckcode/shared/projectMonogram";
+import type { ProjectIconColor } from "@von/contracts";
+import { projectMonogram } from "@von/shared/projectMonogram";
 
 export interface ProjectIdentity {
   readonly monogram: string;

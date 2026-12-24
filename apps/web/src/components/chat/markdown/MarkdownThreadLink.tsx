@@ -1,4 +1,4 @@
-import type { EnvironmentId, ScopedThreadRef } from "@deckcode/contracts";
+import type { EnvironmentId, ScopedThreadRef } from "@von/contracts";
 import { useNavigate } from "@tanstack/react-router";
 import { useGT, useMessages } from "gt-react";
 import { MessagesSquareIcon } from "lucide-react";
@@ -7,9 +7,9 @@ import {
   guessThreadLinkRef,
   threadLinkCandidates,
   type ThreadLink,
-} from "@deckcode/shared/threadLinks";
-import { unknownThreadLinkLabel } from "@deckcode/shared/threadLinksCopy";
-import { resolveLinkedThreadOpen } from "@deckcode/client-runtime/linked-thread";
+} from "@von/shared/threadLinks";
+import { unknownThreadLinkLabel } from "@von/shared/threadLinksCopy";
+import { resolveLinkedThreadOpen } from "@von/client-runtime/linked-thread";
 
 import { configuredHostedAppUrl } from "../../../utils/hostedPairing";
 import { useThreadRefs, useThreadShell } from "../../../state/entities";

@@ -1,16 +1,16 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
-import { filePreviewDelimiter } from "@deckcode/shared/delimitedPreview";
-import type { AssetResource, EnvironmentId, ScopedThreadRef } from "@deckcode/contracts";
-import { formatAttachmentSize } from "@deckcode/client-runtime/state/attachments";
-import { readFilePreviewResponse } from "@deckcode/client-runtime/file-preview";
-import { settlePromise } from "@deckcode/client-runtime/state/runtime";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
+import { filePreviewDelimiter } from "@von/shared/delimitedPreview";
+import type { AssetResource, EnvironmentId, ScopedThreadRef } from "@von/contracts";
+import { formatAttachmentSize } from "@von/client-runtime/state/attachments";
+import { readFilePreviewResponse } from "@von/client-runtime/file-preview";
+import { settlePromise } from "@von/client-runtime/state/runtime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Cause from "effect/Cause";
 import {
   filePreviewKind,
   officePreviewKind,
   FILE_TEXT_PREVIEW_MAX_BYTES,
-} from "@deckcode/shared/filePreview";
+} from "@von/shared/filePreview";
 import {
   ChevronRightIcon,
   DownloadIcon,
@@ -29,7 +29,7 @@ import { m, type MessageResolver } from "~/i18n/messages";
 
 import { useAssetUrlRefresh } from "~/assets/assetUrls";
 import ChatMarkdown from "~/components/composer/ChatMarkdown";
-import { maskMarkdownFrontmatter } from "@deckcode/shared/markdownFrontmatter";
+import { maskMarkdownFrontmatter } from "@von/shared/markdownFrontmatter";
 import { ScrollArea } from "~/components/ui/scroll-area";
 import { toastManager } from "~/components/ui/toast";
 import { namedClipboardTarget, useCopyToClipboard } from "~/hooks/useCopyToClipboard";

@@ -1,4 +1,4 @@
-import type { ThemeAppearance } from "@deckcode/shared/themePalettes";
+import type { ThemeAppearance } from "@von/shared/themePalettes";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";

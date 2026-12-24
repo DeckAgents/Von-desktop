@@ -1,5 +1,5 @@
 // User-wide ~/.pi/agent state makes continuation identity use default instance grouping.
-import { ProviderDriverKind, type ServerProvider } from "@deckcode/contracts";
+import { ProviderDriverKind, type ServerProvider } from "@von/contracts";
 import { PiSettings } from "../settings.ts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -8,36 +8,36 @@ import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderLatestVersions from "@deckcode/provider-core/server/ProviderLatestVersions";
-import * as ProviderHost from "@deckcode/provider-core/server/ProviderHost";
+import * as ProviderLatestVersions from "@von/provider-core/server/ProviderLatestVersions";
+import * as ProviderHost from "@von/provider-core/server/ProviderHost";
 import { piUsageReader } from "./usage.ts";
 import { makePiTextGeneration } from "./textGeneration.ts";
 import { PiAdapterV2Driver, type PiAdapterV2DriverEnv } from "./adapter.ts";
-import { ProviderDriverError } from "@deckcode/provider-core/server/errors";
+import { ProviderDriverError } from "@von/provider-core/server/errors";
 import {
   buildInitialPiProviderSnapshot,
   checkPiProviderStatus,
   discoverPiCommandsForCwd,
   enrichPiSnapshot,
 } from "./status.ts";
-import { makeManagedServerProvider } from "@deckcode/provider-core/server/managedProvider";
+import { makeManagedServerProvider } from "@von/provider-core/server/managedProvider";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@deckcode/provider-core/server/driver";
-import type { ServerProviderDraft } from "@deckcode/provider-core/server/snapshotProbe";
-import { mergeProviderInstanceEnvironment } from "@deckcode/provider-core/server/instanceEnvironment";
+} from "@von/provider-core/server/driver";
+import type { ServerProviderDraft } from "@von/provider-core/server/snapshotProbe";
+import { mergeProviderInstanceEnvironment } from "@von/provider-core/server/instanceEnvironment";
 import {
   makeCachedProviderMaintenanceResolution,
   makePackageManagedProviderMaintenanceResolver,
   resolveProviderMaintenanceCapabilitiesEffect,
-} from "@deckcode/provider-core/server/maintenanceResolver";
+} from "@von/provider-core/server/maintenanceResolver";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@deckcode/provider-core/server/snapshotSettings";
+} from "@von/provider-core/server/snapshotSettings";
 
 const decodePiSettings = Schema.decodeSync(PiSettings);
 

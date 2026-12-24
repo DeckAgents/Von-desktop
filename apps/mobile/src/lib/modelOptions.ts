@@ -2,7 +2,7 @@ import {
   normalizeProviderAccentColor,
   resolveProviderInstanceDisplayName,
   shouldShowInstanceBadge,
-} from "@deckcode/client-runtime/state/provider-instance-display";
+} from "@von/client-runtime/state/provider-instance-display";
 import { msg } from "gt-react-native";
 import { m } from "../i18n/messages";
 
@@ -12,18 +12,18 @@ import type {
   ProjectId,
   RuntimeMode,
   ServerConfig as DeckServerConfig,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   isManagedDriverAllowed,
   isProviderDriverKind,
   resolveProjectProviderInstanceEnabled,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   buildExplicitProviderOptionSelectionsFromDescriptors,
   getProviderOptionDescriptors,
-} from "@deckcode/shared/model";
-import { resolveModelShortName } from "@deckcode/client-runtime/provider-clients";
-import { resolveProvidersForCwd } from "@deckcode/client-runtime/providerSkills";
+} from "@von/shared/model";
+import { resolveModelShortName } from "@von/client-runtime/provider-clients";
+import { resolveProvidersForCwd } from "@von/client-runtime/providerSkills";
 
 /** The contracts `disallowedProviderMessage` English, as translatable sentences. */
 function disallowedProviderText(organization: string | undefined, label: string): string {

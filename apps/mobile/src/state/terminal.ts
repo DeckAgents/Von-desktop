@@ -1,4 +1,4 @@
-import { createTerminalEnvironmentAtoms } from "@deckcode/client-runtime/state/terminal";
+import { createTerminalEnvironmentAtoms } from "@von/client-runtime/state/terminal";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

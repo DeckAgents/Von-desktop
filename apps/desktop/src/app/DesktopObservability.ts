@@ -1,19 +1,19 @@
-import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@deckcode/contracts";
+import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@von/contracts";
 import {
   makeLocalFileTracer,
   makeTraceSink,
   nodeProcessRuntimeAttributes,
   processServiceInstanceId,
   type SignalExport,
-} from "@deckcode/shared/observability";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import * as SharedObservability from "@deckcode/shared/observability";
-import * as OtelEnvironment from "@deckcode/shared/otelEnvironment";
-import { releaseChannelOf, releaseResourceAttributes } from "@deckcode/shared/releaseResource";
+} from "@von/shared/observability";
+import * as HostProcess from "@von/shared/HostProcess";
+import * as SharedObservability from "@von/shared/observability";
+import * as OtelEnvironment from "@von/shared/otelEnvironment";
+import { releaseChannelOf, releaseResourceAttributes } from "@von/shared/releaseResource";
 import {
   parsePersistedServerObservabilitySettings,
   type PersistedServerObservabilitySettings,
-} from "@deckcode/shared/serverSettings";
+} from "@von/shared/serverSettings";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -64,7 +64,7 @@ export class DesktopBackendOutputLogFactory extends Context.Service<
   {
     readonly forInstance: (id: string) => Effect.Effect<DesktopBackendOutputLogShape>;
   }
->()("@deckcode/desktop/app/DesktopObservability/DesktopBackendOutputLogFactory") {}
+>()("@von/desktop/app/DesktopObservability/DesktopBackendOutputLogFactory") {}
 
 const textEncoder = new TextEncoder();
 const textDecoder = new TextDecoder();

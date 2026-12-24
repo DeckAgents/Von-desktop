@@ -1,11 +1,11 @@
 import { useAtomValue } from "@effect/atom-react";
-import { resolveFilesystemReadAccess } from "@deckcode/client-runtime/state/filesystem";
+import { resolveFilesystemReadAccess } from "@von/client-runtime/state/filesystem";
 import { Atom } from "effect/reactivity";
 import { useMemo } from "react";
 import { msg, useMessages } from "gt-react-native";
 
-import { deriveThreadCheckpointSummaries } from "@deckcode/client-runtime/state/thread-checkpoints";
-import type { EnvironmentId, ReviewDiffPreviewSource, ThreadId } from "@deckcode/contracts";
+import { deriveThreadCheckpointSummaries } from "@von/client-runtime/state/thread-checkpoints";
+import type { EnvironmentId, ReviewDiffPreviewSource, ThreadId } from "@von/contracts";
 
 import { useCheckpointDiff } from "../../state/queries";
 import { useEnvironmentQuery } from "../../state/query";

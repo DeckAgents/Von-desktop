@@ -1,4 +1,4 @@
-import type { UsageProviderKind } from "@deckcode/contracts";
+import type { UsageProviderKind } from "@von/contracts";
 
 export function providerColors(scheme: "light" | "dark"): Record<UsageProviderKind, string> {
   return {

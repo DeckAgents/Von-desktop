@@ -1,14 +1,14 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
-import { scopedThreadKey } from "@deckcode/client-runtime/environment";
-import { settlePromise } from "@deckcode/client-runtime/state/runtime";
-import type { DesktopPreviewAnnotationVoiceConfig } from "@deckcode/contracts";
-import { previewStreamDownloadUrl } from "@deckcode/client-runtime/preview/server-browser-stream";
+import { scopedThreadKey } from "@von/client-runtime/environment";
+import { settlePromise } from "@von/client-runtime/state/runtime";
+import type { DesktopPreviewAnnotationVoiceConfig } from "@von/contracts";
+import { previewStreamDownloadUrl } from "@von/client-runtime/preview/server-browser-stream";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import {
   AuthOrchestrationOperateScope,
   DEFAULT_BROWSER_PROFILE_ID,
@@ -19,14 +19,14 @@ import {
   DEFAULT_PREVIEW_ZOOM_FACTOR,
   PREVIEW_ZOOM_LEVELS,
   type PreviewAdjustInput,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   normalizePreviewUrl,
   isPreviewUrlNormalizationError,
   resolveAddressBarInput,
   previewPdfAssetUrl,
   resolveSearchUrlTemplate,
-} from "@deckcode/shared/preview";
+} from "@von/shared/preview";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 

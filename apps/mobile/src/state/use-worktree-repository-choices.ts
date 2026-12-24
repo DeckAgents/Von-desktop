@@ -1,8 +1,8 @@
 import {
   worktreeRepositoryChoices,
   type WorktreeRepositoryChoice,
-} from "@deckcode/client-runtime/state/thread-repositories";
-import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
+} from "@von/client-runtime/state/thread-repositories";
+import type { EnvironmentProject } from "@von/client-runtime/state/shell";
 
 import { filesystemEnvironment } from "./filesystem";
 import { useEnvironmentQuery } from "./query";

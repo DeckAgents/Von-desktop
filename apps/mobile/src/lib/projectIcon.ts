@@ -1,7 +1,7 @@
-import { isScratchProject } from "@deckcode/client-runtime/state/projects";
-import { ProjectIconColor, type ProjectIconOverride } from "@deckcode/contracts";
-import { isProjectFaviconFallbackUrl } from "@deckcode/shared/projectFavicon";
-import { projectMonogram } from "@deckcode/shared/projectMonogram";
+import { isScratchProject } from "@von/client-runtime/state/projects";
+import { ProjectIconColor, type ProjectIconOverride } from "@von/contracts";
+import { isProjectFaviconFallbackUrl } from "@von/shared/projectFavicon";
+import { projectMonogram } from "@von/shared/projectMonogram";
 import type { AppSymbolName } from "../components/ui/AppSymbol";
 
 export type ProjectIconGlyph =

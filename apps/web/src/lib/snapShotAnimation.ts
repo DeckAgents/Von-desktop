@@ -1,5 +1,5 @@
-import { scopedThreadKey } from "@deckcode/client-runtime/environment";
-import type { ScopedThreadRef, SnapShotSource } from "@deckcode/contracts";
+import { scopedThreadKey } from "@von/client-runtime/environment";
+import type { ScopedThreadRef, SnapShotSource } from "@von/contracts";
 
 import type { DraftId } from "../stores/composerDraftStore";
 import { getDesktopSnapShotBridge } from "./desktopSnapShot";

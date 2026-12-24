@@ -1,28 +1,28 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { m } from "~/i18n/messages";
-import { scopeProjectRef, scopeThreadRef } from "@deckcode/client-runtime/environment";
+import { scopeProjectRef, scopeThreadRef } from "@von/client-runtime/environment";
 import {
   getAddProjectInitialQuery,
   getCloneDestinationPath,
   getCloneDirectoryPath,
-} from "@deckcode/client-runtime/operations/projects";
+} from "@von/client-runtime/operations/projects";
 import {
   findPromptLinkProjects,
   findPromptLinkPullRequestThread,
   pickPromptLinkPullRequestThread,
   resolvePromptLinkModelSelection,
-} from "@deckcode/client-runtime/prompt-links";
+} from "@von/client-runtime/prompt-links";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
-import type { EnvironmentId, ProjectId } from "@deckcode/contracts";
+} from "@von/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@von/client-runtime/state/shell";
+import type { EnvironmentId, ProjectId } from "@von/contracts";
 import {
   type NewThreadLink,
   type PromptLinkRepository,
   promptLinkPullRequestUrl,
-} from "@deckcode/shared/promptLinks";
+} from "@von/shared/promptLinks";
 import { useAtomValue } from "@effect/atom-react";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { Atom } from "effect/reactivity";

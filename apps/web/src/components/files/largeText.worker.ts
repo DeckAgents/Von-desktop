@@ -1,4 +1,4 @@
-import { csvPreviewDelimiter, parseDelimitedPreview } from "@deckcode/shared/delimitedPreview";
+import { csvPreviewDelimiter, parseDelimitedPreview } from "@von/shared/delimitedPreview";
 import {
   LARGE_TEXT_MAX_BYTES,
   LARGE_TEXT_MAX_ROWS,

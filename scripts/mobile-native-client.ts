@@ -1,8 +1,8 @@
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { isCommandAvailable, resolveSpawnCommand } from "@deckcode/shared/shell";
+import * as HostProcess from "@von/shared/HostProcess";
+import { isCommandAvailable, resolveSpawnCommand } from "@von/shared/shell";
 import * as Clock from "effect/Clock";
 import * as Console from "effect/Console";
 import * as Context from "effect/Context";
@@ -1106,7 +1106,7 @@ const reportTelemetry = Effect.fn("nativeClient.reportTelemetry")(
           arch: yield* HostProcess.Architecture,
           ci: environment.CI === "true" || environment.CI === "1",
           runId: environment.GITHUB_RUN_ID ?? "",
-          tasks: [{ package: "@deckcode/mobile", task, source, savedMs: Math.round(savedMs) }],
+          tasks: [{ package: "@von/mobile", task, source, savedMs: Math.round(savedMs) }],
         }),
       ),
     );

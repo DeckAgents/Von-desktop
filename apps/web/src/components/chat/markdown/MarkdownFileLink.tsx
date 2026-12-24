@@ -1,12 +1,12 @@
 import { useNativeFileDrag } from "../../../utils/useNativeFileDrag";
 import { useAssetUrlState } from "../../../assets/assetUrls";
-import { formatFilePathForClipboard } from "@deckcode/client-runtime/media-actions";
+import { formatFilePathForClipboard } from "@von/client-runtime/media-actions";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@deckcode/client-runtime/state/runtime";
-import type { ContextMenuSource, EnvironmentId, ScopedThreadRef } from "@deckcode/contracts";
+} from "@von/client-runtime/state/runtime";
+import type { ContextMenuSource, EnvironmentId, ScopedThreadRef } from "@von/contracts";
 import { memo, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { useGT } from "gt-react";
 import { FolderIcon } from "lucide-react";

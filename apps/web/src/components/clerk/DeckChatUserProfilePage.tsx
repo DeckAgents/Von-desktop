@@ -1,4 +1,4 @@
-import { DECKCHAT_PLAN_TUNNEL_LIMITS, type RelayDeckChatLink } from "@deckcode/contracts/relay";
+import { DECKCHAT_PLAN_TUNNEL_LIMITS, type RelayDeckChatLink } from "@von/contracts/relay";
 import { MessageSquareIcon } from "lucide-react";
 import { T, useGT, Var } from "gt-react";
 import type { ReactNode } from "react";

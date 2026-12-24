@@ -1,4 +1,4 @@
-import { isZipError } from "@deckcode/client-runtime/zip/error";
+import { isZipError } from "@von/client-runtime/zip/error";
 import * as Schema from "effect/Schema";
 import type { PreviewFailureCode } from "./previewFailureMessages";
 

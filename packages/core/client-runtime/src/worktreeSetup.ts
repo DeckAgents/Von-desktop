@@ -1,4 +1,4 @@
-import type { OrchestrationV2Run, WorktreeSetupSnapshot } from "@deckcode/contracts";
+import type { OrchestrationV2Run, WorktreeSetupSnapshot } from "@von/contracts";
 
 export function resolveVisibleWorktreeSetup(input: {
   live: WorktreeSetupSnapshot | null;

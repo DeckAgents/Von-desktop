@@ -1,5 +1,5 @@
 /* oxlint-disable shadcn/no-raw-colors -- official Google and Gemini brand colors */
-import type { EnvironmentId } from "@deckcode/contracts";
+import type { EnvironmentId } from "@von/contracts";
 import { msg, useGT, useMessages } from "gt-react";
 import {
   ArrowLeftIcon,

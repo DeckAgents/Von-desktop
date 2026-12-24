@@ -3,7 +3,7 @@ import {
   ProviderInstanceId,
   ScheduledTaskId,
   type ScheduledTask,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

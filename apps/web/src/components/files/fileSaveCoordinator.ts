@@ -1,4 +1,4 @@
-import type { AtomCommandResult } from "@deckcode/client-runtime/state/runtime";
+import type { AtomCommandResult } from "@von/client-runtime/state/runtime";
 
 export interface FileSaveCoordinatorOptions<A, E> {
   readonly debounceMs: number;

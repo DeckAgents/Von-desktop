@@ -2,11 +2,11 @@ import {
   requireSettingsSecretLiteral,
   type ServerSettings,
   type SettingsSecretUnresolvedError,
-} from "@deckcode/contracts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { normalizeHost } from "@deckcode/source-control-core/server/pullRequestUtils";
-import * as SourceControlHost from "@deckcode/source-control-core/server/SourceControlHost";
-import { readSourceControlHostSettings } from "@deckcode/source-control-core/shared/definition";
+} from "@von/contracts";
+import * as HostProcess from "@von/shared/HostProcess";
+import { normalizeHost } from "@von/source-control-core/server/pullRequestUtils";
+import * as SourceControlHost from "@von/source-control-core/server/SourceControlHost";
+import { readSourceControlHostSettings } from "@von/source-control-core/shared/definition";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -97,7 +97,7 @@ export class TanStackSourceCredentials extends Context.Service<
     ) => Effect.Effect<TanStackSourceCredential, TanStackSourceCredentialUnavailableError>;
     readonly invalidate: (host: string) => Effect.Effect<void>;
   }
->()("@deckcode/source-control-tanstack-source/server/TanStackSourceCredentials") {}
+>()("@von/source-control-tanstack-source/server/TanStackSourceCredentials") {}
 
 /** `src` sends SRC_TOKEN only to SRC_HOST (default source.tanstack.com); so does Deck. */
 export function environmentToken(

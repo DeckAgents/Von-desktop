@@ -1,5 +1,5 @@
 {
-  "name": "@deckcode/source-control-github",
+  "name": "@von/source-control-github",
   "private": true,
   "type": "module",
   "exports": {
@@ -18,10 +18,10 @@
     "generate": "graphqlgen"
   },
   "dependencies": {
-    "@deckcode/contracts": "workspace:*",
-    "@deckcode/provider-core": "workspace:*",
-    "@deckcode/shared": "workspace:*",
-    "@deckcode/source-control-core": "workspace:*",
+    "@von/contracts": "workspace:*",
+    "@von/provider-core": "workspace:*",
+    "@von/shared": "workspace:*",
+    "@von/source-control-core": "workspace:*",
     "@effect/platform-node": "catalog:",
     "effect": "catalog:",
     "yaml": "catalog:"

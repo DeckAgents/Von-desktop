@@ -1,4 +1,4 @@
-import type { EnvironmentId, UsageModelFilter, UsageSummaryInput } from "@deckcode/contracts";
+import type { EnvironmentId, UsageModelFilter, UsageSummaryInput } from "@von/contracts";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import type { AtomRegistry } from "effect/reactivity";

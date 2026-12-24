@@ -5,7 +5,7 @@ import {
   ProjectId,
   type IssueListEntry,
   type IssueRef,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 /** Route params that name one issue. Plain strings, so a link can carry them. */
 export type IssueParams = {

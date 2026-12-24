@@ -1,4 +1,4 @@
-import { cutLineNoteStart } from "@deckcode/shared/diffCutLines";
+import { cutLineNoteStart } from "@von/shared/diffCutLines";
 
 const HIGHLIGHT_NAME = "deck-cut-line-note";
 

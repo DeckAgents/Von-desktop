@@ -1,9 +1,9 @@
-import type { DpopFailureReason } from "@deckcode/contracts";
+import type { DpopFailureReason } from "@von/contracts";
 import {
   DECKCHAT_PLAN_TUNNEL_LIMITS,
   type RelayEnvironmentStatusResponse,
   type RelayProtectedError,
-} from "@deckcode/contracts/relay";
+} from "@von/contracts/relay";
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";
 

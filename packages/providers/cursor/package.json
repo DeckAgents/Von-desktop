@@ -1,5 +1,5 @@
 {
-  "name": "@deckcode/provider-cursor",
+  "name": "@von/provider-cursor",
   "private": true,
   "type": "module",
   "exports": {
@@ -54,9 +54,9 @@
   },
   "dependencies": {
     "@cursor/sdk": "1.5.0",
-    "@deckcode/contracts": "workspace:*",
-    "@deckcode/provider-core": "workspace:*",
-    "@deckcode/shared": "workspace:*",
+    "@von/contracts": "workspace:*",
+    "@von/provider-core": "workspace:*",
+    "@von/shared": "workspace:*",
     "effect": "catalog:",
     "jsonc-parser": "3.3.1",
     "yaml": "catalog:"

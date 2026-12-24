@@ -1,5 +1,5 @@
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
-import { asLaunchingThread } from "@deckcode/client-runtime/state/thread-inbox";
+import { asLaunchingThread } from "@von/client-runtime/state/thread-inbox";
 import { ThreadHoverCard, ThreadHoverCardTrigger } from "../threads/ThreadHoverCard";
 import { ThreadTerminalStatusButton } from "../threads/ThreadStatusIndicators";
 import { discardComposerDraft } from "../../lib/discardComposerDraft";
@@ -8,7 +8,7 @@ import { contextMenuSourceOf } from "../../utils/contextMenuSource";
 import { requestCustomSnooze } from "../dialogs/CustomSnoozeDialog";
 import { useSupportsMultiplePullRequests } from "~/hooks/useSupportsMultiplePullRequests";
 import { useDeadlinePassed } from "~/hooks/useDeadline";
-import { resolveThreadCurrentPullRequestLink } from "@deckcode/client-runtime/thread-pull-requests";
+import { resolveThreadCurrentPullRequestLink } from "@von/client-runtime/thread-pull-requests";
 import { useDraggable } from "@dnd-kit/core";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
@@ -16,28 +16,28 @@ import {
   canSnooze,
   hasQueuedTurnStart,
   QUEUED_TURN_START_GRACE_MS,
-} from "@deckcode/client-runtime/state/thread-settled";
-import { formatDiffCount } from "@deckcode/client-runtime/diff-count";
+} from "@von/client-runtime/state/thread-settled";
+import { formatDiffCount } from "@von/client-runtime/diff-count";
 import {
   resolveSettledThreadTimestamp,
   resolveThreadActivityTimestamp,
-} from "@deckcode/client-runtime/state/thread-sort";
-import { type EnvironmentThreadSearchMatch } from "@deckcode/client-runtime/state/thread-search";
+} from "@von/client-runtime/state/thread-sort";
+import { type EnvironmentThreadSearchMatch } from "@von/client-runtime/state/thread-search";
 import {
   formatWorkingDurationLabel,
   resolveThreadProviderStack,
-} from "@deckcode/client-runtime/state/models";
-import { scopeThreadRef, scopedThreadKey } from "@deckcode/client-runtime/environment";
-import { toServerClock } from "@deckcode/client-runtime/clock";
+} from "@von/client-runtime/state/models";
+import { scopeThreadRef, scopedThreadKey } from "@von/client-runtime/environment";
+import { toServerClock } from "@von/client-runtime/clock";
 import {
   AuthOrchestrationOperateScope,
   type ContextMenuSource,
   type EnvironmentId,
   type EnvironmentMachineKind,
   type ScopedThreadRef,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
-import type { TimestampFormat } from "@deckcode/contracts/settings";
+import type { TimestampFormat } from "@von/contracts/settings";
 import {
   AlarmClockIcon,
   AlarmClockOffIcon,
@@ -90,7 +90,7 @@ import {
 } from "../../state/session";
 import { formatRelativeTime, parseTimestampDate } from "../../utils/timestampFormat";
 import type { SidebarThreadSummary } from "../../types";
-import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
+import type { EnvironmentProject } from "@von/client-runtime/state/shell";
 import { cn } from "~/lib/utils";
 import { textDirection } from "~/utils/textDirection";
 import { EnvironmentMachineIcon } from "../project/EnvironmentMachineIcon";

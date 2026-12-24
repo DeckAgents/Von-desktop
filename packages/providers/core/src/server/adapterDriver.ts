@@ -1,11 +1,11 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@deckcode/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@von/contracts";
 import type { ProviderDriverCreateInput } from "./driver.ts";
 export type { ProviderDriverCreateInput as ProviderAdapterDriverCreateInput } from "./driver.ts";
 import * as Schema from "effect/Schema";
 import type * as Effect from "effect/Effect";
 import type * as Scope from "effect/Scope";
 
-import type * as ProviderAdapter from "@deckcode/provider-core/server/ProviderAdapter";
+import type * as ProviderAdapter from "@von/provider-core/server/ProviderAdapter";
 
 export class ProviderAdapterDriverCreateError extends Schema.TaggedError<ProviderAdapterDriverCreateError>()(
   "ProviderAdapterDriverCreateError",

@@ -1,4 +1,4 @@
-import { MemoryFactId, type MemoryFactView, ProjectId } from "@deckcode/contracts";
+import { MemoryFactId, type MemoryFactView, ProjectId } from "@von/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

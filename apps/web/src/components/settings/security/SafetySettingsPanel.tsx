@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@deckcode/contracts";
+import type { EnvironmentId } from "@von/contracts";
 import { useState } from "react";
 import { T, useGT, useMessages } from "gt-react";
 

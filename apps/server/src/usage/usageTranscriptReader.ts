@@ -12,7 +12,7 @@ import type {
   SelectedFields,
   TranscriptUsageFormat,
   UsageRecord,
-} from "@deckcode/provider-core/server/usage";
+} from "@von/provider-core/server/usage";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

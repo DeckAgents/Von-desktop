@@ -2,18 +2,18 @@ import {
   scopedProjectKey,
   scopedThreadKey,
   scopeProjectRef,
-} from "@deckcode/client-runtime/environment";
+} from "@von/client-runtime/environment";
 import {
   type EnvironmentId,
   INCOGNITO_BROWSER_PROFILE_ID,
   type PreviewSessionSnapshot,
   type ScopedProjectRef,
   type ScopedThreadRef,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { create } from "zustand";
 import { useShallow } from "zustand/react/shallow";
 
-import { normalizePreviewUrl } from "@deckcode/shared/preview";
+import { normalizePreviewUrl } from "@von/shared/preview";
 import {
   previewStateAtom,
   previewThreadRefsAtom,
@@ -44,7 +44,7 @@ import {
   derivePhysicalProjectKey,
   selectProjectGroupingSettings,
   type ProjectGroupingSettings,
-} from "@deckcode/client-runtime/state/project-grouping";
+} from "@von/client-runtime/state/project-grouping";
 import { buildPhysicalToLogicalProjectKeyMap } from "../utils/sidebarProjectGrouping";
 import type { Project } from "../types";
 

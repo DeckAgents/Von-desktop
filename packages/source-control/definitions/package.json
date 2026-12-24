@@ -1,5 +1,5 @@
 {
-  "name": "@deckcode/source-control-definitions",
+  "name": "@von/source-control-definitions",
   "private": true,
   "type": "module",
   "exports": {
@@ -12,14 +12,14 @@
     "typecheck": "effect-tsgo tsrs --noEmit"
   },
   "dependencies": {
-    "@deckcode/source-control-azure-devops": "workspace:*",
-    "@deckcode/source-control-bitbucket": "workspace:*",
-    "@deckcode/source-control-core": "workspace:*",
-    "@deckcode/source-control-cursor-origin": "workspace:*",
-    "@deckcode/source-control-forgejo": "workspace:*",
-    "@deckcode/source-control-gitcafe": "workspace:*",
-    "@deckcode/source-control-github": "workspace:*",
-    "@deckcode/source-control-gitlab": "workspace:*",
-    "@deckcode/source-control-tanstack-source": "workspace:*"
+    "@von/source-control-azure-devops": "workspace:*",
+    "@von/source-control-bitbucket": "workspace:*",
+    "@von/source-control-core": "workspace:*",
+    "@von/source-control-cursor-origin": "workspace:*",
+    "@von/source-control-forgejo": "workspace:*",
+    "@von/source-control-gitcafe": "workspace:*",
+    "@von/source-control-github": "workspace:*",
+    "@von/source-control-gitlab": "workspace:*",
+    "@von/source-control-tanstack-source": "workspace:*"
   }
 }

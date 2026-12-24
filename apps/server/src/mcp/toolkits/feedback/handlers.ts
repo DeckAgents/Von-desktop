@@ -1,4 +1,4 @@
-import { OrchestratorMcpFailure } from "@deckcode/contracts";
+import { OrchestratorMcpFailure } from "@von/contracts";
 import * as Effect from "effect/Effect";
 
 import { FEEDBACK_CLI_CLIENT_LABEL } from "../../../feedback/FeedbackReport.ts";

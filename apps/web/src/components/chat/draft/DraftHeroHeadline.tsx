@@ -1,8 +1,8 @@
 import type { DraftId } from "~/stores/composerDraftStore";
 import { useComposerDraftStore } from "~/stores/composerDraftStore";
-import { resolveEnvironmentMachineKind, type ScopedProjectRef } from "@deckcode/contracts";
-import { scopedProjectKey, scopeProjectRef } from "@deckcode/client-runtime/environment";
-import { isScratchProject } from "@deckcode/client-runtime/state/projects";
+import { resolveEnvironmentMachineKind, type ScopedProjectRef } from "@von/contracts";
+import { scopedProjectKey, scopeProjectRef } from "@von/client-runtime/environment";
+import { isScratchProject } from "@von/client-runtime/state/projects";
 import { T, useGT } from "gt-react";
 import { FolderIcon, FolderPlusIcon, MessageSquareIcon } from "lucide-react";
 import { useAtomValue } from "@effect/atom-react";
@@ -21,8 +21,8 @@ import { useProjectContextMenu } from "~/hooks/useProjectContextMenu";
 import { useProjectPin } from "~/hooks/useProjectGroupUpdate";
 import { moveDraftToProject } from "~/lib/moveDraftToProject";
 import { useScratchProject } from "~/hooks/useScratchProject";
-import { isTriagePrompt } from "@deckcode/shared/triagePrompt";
-import { pickableProjectGroups } from "@deckcode/client-runtime/state/project-grouping";
+import { isTriagePrompt } from "@von/shared/triagePrompt";
+import { pickableProjectGroups } from "@von/client-runtime/state/project-grouping";
 import {
   buildSidebarProjectPickerEntries,
   projectGroupsSpanEnvironments,

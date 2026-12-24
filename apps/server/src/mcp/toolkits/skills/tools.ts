@@ -1,4 +1,4 @@
-import { OrchestratorMcpFailure, TrimmedNonEmptyString } from "@deckcode/contracts";
+import { OrchestratorMcpFailure, TrimmedNonEmptyString } from "@von/contracts";
 import * as Schema from "effect/Schema";
 import { Tool, Toolkit } from "effect/ai";
 

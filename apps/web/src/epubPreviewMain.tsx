@@ -1,4 +1,4 @@
-import { epubPreviewRequest } from "@deckcode/shared/filePreview";
+import { epubPreviewRequest } from "@von/shared/filePreview";
 import { T } from "gt-react";
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/inter";

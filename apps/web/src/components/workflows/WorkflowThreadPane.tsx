@@ -1,4 +1,4 @@
-import { type EnvironmentId, type ScopedThreadRef } from "@deckcode/contracts";
+import { type EnvironmentId, type ScopedThreadRef } from "@von/contracts";
 import { useNavigate } from "@tanstack/react-router";
 import { useGT } from "gt-react";
 

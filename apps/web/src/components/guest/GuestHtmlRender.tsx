@@ -1,4 +1,4 @@
-import { GUEST_RENDER_ROUTE, GUEST_SHARE_PARAM } from "@deckcode/contracts";
+import { GUEST_RENDER_ROUTE, GUEST_SHARE_PARAM } from "@von/contracts";
 import {
   type HtmlRenderReference,
   HTML_RENDER_COLUMN_WIDTH,
@@ -9,7 +9,7 @@ import {
   htmlRenderThemeMessage,
   readHtmlRenderContentHeight,
   readHtmlRenderLinkRequest,
-} from "@deckcode/shared/htmlRender";
+} from "@von/shared/htmlRender";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { useHtmlRenderTheme } from "~/hooks/useHtmlRenderTheme";

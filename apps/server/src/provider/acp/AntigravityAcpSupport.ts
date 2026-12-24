@@ -5,7 +5,7 @@ import {
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
   type ProviderSendTurnInput,
   type RuntimeMode,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -23,14 +23,14 @@ import {
   makeAntigravityStderrHandler,
   makeAntigravityStdoutTransform,
 } from "../antigravityAuthSupport.ts";
-import * as AcpSessionRuntime from "@deckcode/provider-acp/server/AcpSessionRuntime";
+import * as AcpSessionRuntime from "@von/provider-acp/server/AcpSessionRuntime";
 import {
   acpPermissionDisposition,
   unknownRecord,
   type AcpRuntimePolicy,
-} from "@deckcode/provider-acp/server/clientPolicy";
-import type { AcpSessionModeState } from "@deckcode/provider-acp/server/runtimeModel";
-import { DECK_MCP_TOOL_NAMES } from "@deckcode/shared/deckMcpToolPresentation";
+} from "@von/provider-acp/server/clientPolicy";
+import type { AcpSessionModeState } from "@von/provider-acp/server/runtimeModel";
+import { DECK_MCP_TOOL_NAMES } from "@von/shared/deckMcpToolPresentation";
 import packageJson from "../../../package.json" with { type: "json" };
 import { TOOL_CALL, TOOL_SEARCH } from "../../mcp/McpToolExposure.ts";
 import { normalizeAntigravitySessionUpdate } from "./AntigravityProtocol.ts";

@@ -8,10 +8,10 @@ import {
   isPrivateNetworkHost,
   isSharedAddressSpaceHost,
   isWildcardHost,
-} from "@deckcode/shared/hostClassification";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { QrCode } from "@deckcode/shared/qrCode";
-import { buildPairingAppLink } from "@deckcode/shared/remote";
+} from "@von/shared/hostClassification";
+import * as HostProcess from "@von/shared/HostProcess";
+import { QrCode } from "@von/shared/qrCode";
+import { buildPairingAppLink } from "@von/shared/remote";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import { HttpServer } from "effect/http";

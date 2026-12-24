@@ -1,7 +1,7 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { m } from "~/i18n/messages";
-import { FILL_PREVIEW_VIEWPORT, type ScopedThreadRef } from "@deckcode/contracts";
-import { previewPdfAssetUrl } from "@deckcode/shared/preview";
+import { FILL_PREVIEW_VIEWPORT, type ScopedThreadRef } from "@von/contracts";
+import { previewPdfAssetUrl } from "@von/shared/preview";
 import { useEnvironmentHttpBaseUrl } from "~/state/environments";
 import { PanelRightIcon, PictureInPicture2, XIcon } from "lucide-react";
 import {
@@ -15,7 +15,7 @@ import {
 import { T, useGT } from "gt-react";
 import { create } from "zustand";
 import { useAtomValue } from "@effect/atom-react";
-import { scopedThreadKey } from "@deckcode/client-runtime/environment";
+import { scopedThreadKey } from "@von/client-runtime/environment";
 
 import { useChatCanvas } from "../chat/workspace/ChatCanvasContext";
 import type { ChatCanvasPreview } from "../chat/workspace/chatCanvasLayout";
@@ -54,10 +54,10 @@ import { useRightPanelStore } from "~/stores/rightPanelStore";
 import { useDeviceState } from "~/state/device";
 
 import { DeviceStreamView } from "../device/DeviceStreamView";
-import type { DeviceScreenSize } from "@deckcode/client-runtime/device/stream";
+import type { DeviceScreenSize } from "@von/client-runtime/device/stream";
 import { Atom } from "effect/reactivity";
 import { deviceScreenKey, deviceStreamScreenAtom } from "../device/deviceStreamSession";
-import type { PreviewStreamViewport } from "@deckcode/client-runtime/preview/server-browser-stream";
+import type { PreviewStreamViewport } from "@von/client-runtime/preview/server-browser-stream";
 import { previewBridge } from "./previewBridge";
 import { PreviewUnreachable } from "./PreviewUnreachable";
 import { showPreviewPopup } from "./showPreviewPopup";

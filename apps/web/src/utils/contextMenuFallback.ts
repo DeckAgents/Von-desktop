@@ -1,4 +1,4 @@
-import type { ContextMenuItem, ContextMenuSource } from "@deckcode/contracts";
+import type { ContextMenuItem, ContextMenuSource } from "@von/contracts";
 import { msg } from "gt-react";
 
 import { m } from "../i18n/messages";

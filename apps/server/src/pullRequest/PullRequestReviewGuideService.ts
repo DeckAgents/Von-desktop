@@ -20,10 +20,10 @@ import {
   type PullRequestStack,
   type RepositoryIdentity,
   type ThreadPullRequestKey,
-} from "@deckcode/contracts";
-import type { ReviewGuideStackLayer } from "@deckcode/provider-core/server/textGeneration";
-import { withoutRemoteUrlCredentials } from "@deckcode/shared/cloneUrl";
-import { resolveProjectSettings } from "@deckcode/shared/projectSettings";
+} from "@von/contracts";
+import type { ReviewGuideStackLayer } from "@von/provider-core/server/textGeneration";
+import { withoutRemoteUrlCredentials } from "@von/shared/cloneUrl";
+import { resolveProjectSettings } from "@von/shared/projectSettings";
 import { sourceControlDefinitions } from "../sourceControl/sourceControlDefinitions.ts";
 
 import * as ServerConfig from "../config.ts";
@@ -54,7 +54,7 @@ export class PullRequestReviewGuideService extends Context.Service<
       PullRequestService.PullRequestError
     >;
   }
->()("deck/pullRequest/PullRequestReviewGuideService") {}
+>()("von/pullRequest/PullRequestReviewGuideService") {}
 
 const keyString = (key: ThreadPullRequestKey) => `${key.host}/${key.repository}#${key.number}`;
 

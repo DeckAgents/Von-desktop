@@ -9,9 +9,9 @@ import type {
   DesktopPortForward,
   DesktopPreviewTunnelAccessRequest,
   EnvironmentId,
-} from "@deckcode/contracts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import * as NetService from "@deckcode/shared/Net";
+} from "@von/contracts";
+import * as HostProcess from "@von/shared/HostProcess";
+import * as NetService from "@von/shared/Net";
 import type { NonEmptyReadonlyArray } from "effect/Array";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
@@ -330,7 +330,7 @@ export class LoopbackTunnel extends Context.Service<
       listener: (forwards: ReadonlyArray<DesktopPortForward>) => Effect.Effect<void>,
     ) => Effect.Effect<void, never, Scope.Scope>;
   }
->()("@deckcode/desktop/preview/LoopbackTunnel") {}
+>()("@von/desktop/preview/LoopbackTunnel") {}
 
 const make = Effect.gen(function* () {
   const electronWindow = yield* ElectronWindow.ElectronWindow;

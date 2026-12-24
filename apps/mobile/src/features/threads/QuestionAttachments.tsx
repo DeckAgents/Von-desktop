@@ -1,12 +1,12 @@
-import { settlePromise, squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
+import { settlePromise, squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
 import { AsyncResult } from "effect/reactivity";
 import * as Dialog from "../../components/ui/Dialog";
 import { TextInputWrapper } from "expo-paste-input";
 import { AppTextInput as TextInput } from "../../components/ui/AppText";
 import { useNativePaste } from "../../lib/useNativePaste";
 import { convertPastedImagesToAttachments } from "../../lib/composerImages";
-import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS, type UserInputQuestion } from "@deckcode/contracts";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS, type UserInputQuestion } from "@von/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { View, type TextInputInstance } from "react-native";
 import { useEffect, useEffectEvent, useRef, useState } from "react";

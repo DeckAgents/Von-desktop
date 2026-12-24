@@ -1,6 +1,6 @@
-import type { ChatAttachment } from "@deckcode/contracts";
+import type { ChatAttachment } from "@von/contracts";
 import { useGT, useMessages } from "gt-react";
-import { formatAttachmentSize } from "@deckcode/client-runtime/state/attachments";
+import { formatAttachmentSize } from "@von/client-runtime/state/attachments";
 
 import { useTheme } from "~/hooks/useTheme";
 import { cn } from "~/lib/utils";

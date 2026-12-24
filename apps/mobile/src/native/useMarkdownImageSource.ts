@@ -1,9 +1,9 @@
-import { resolveFilesystemReadAccess } from "@deckcode/client-runtime/state/filesystem";
+import { resolveFilesystemReadAccess } from "@von/client-runtime/state/filesystem";
 import { useEnvironmentPresentation } from "../state/presentation";
 import { useEnvironmentQuery } from "../state/query";
 import { resolveMobileMarkdownMediaSource } from "../lib/markdownMediaSource";
-import { resolveAssetUrl } from "@deckcode/client-runtime/state/assets";
-import type { EnvironmentId, ThreadId } from "@deckcode/contracts";
+import { resolveAssetUrl } from "@von/client-runtime/state/assets";
+import type { EnvironmentId, ThreadId } from "@von/contracts";
 import type { MarkdownImageSourceResolver } from "./SelectableMarkdownText.types";
 import { normalizeNativeMarkdownUrl } from "../lib/markdownLinks";
 import { useCallback } from "react";

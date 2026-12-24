@@ -1,13 +1,13 @@
 import { TimelinePendingApprovalRow } from "./TimelinePendingApprovalRow";
 import { WorkLogButton, WorkLogList, WorkLogRow } from "./WorkLog";
-import type { WorktreeSetupSnapshot } from "@deckcode/contracts";
-import { type ToolActivityIcon } from "@deckcode/contracts";
+import type { WorktreeSetupSnapshot } from "@von/contracts";
+import { type ToolActivityIcon } from "@von/contracts";
 import {
   liveThoughtLine,
   resolveViewedImageAsset,
   workEntriesViewedImagePaths,
-} from "@deckcode/client-runtime/work-log/presentation";
-import { resolveWorkGroupScrollAnchor } from "@deckcode/client-runtime/work-log/scroll-anchor";
+} from "@von/client-runtime/work-log/presentation";
+import { resolveWorkGroupScrollAnchor } from "@von/client-runtime/work-log/scroll-anchor";
 import { useAssetUrls } from "~/assets/assetUrls";
 import { observeResize } from "~/lib/observeResize";
 import { tickTextContent } from "~/lib/tickTextContent";
@@ -32,7 +32,7 @@ import { Popover, PopoverPopup, PopoverTrigger } from "../../ui/popover";
 import { Spinner } from "../../ui/spinner";
 import { WorktreeSetupCard } from "../cards/WorktreeSetupCard";
 import { cn } from "~/lib/utils";
-import { type TimestampFormat } from "@deckcode/contracts/settings";
+import { type TimestampFormat } from "@von/contracts/settings";
 import {
   TimelineRowCtx,
   TimelineRowActivityCtx,

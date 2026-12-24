@@ -1,4 +1,4 @@
-import type { MemoryCategory, MemoryFactView } from "@deckcode/contracts";
+import type { MemoryCategory, MemoryFactView } from "@von/contracts";
 import { msg } from "gt-react";
 
 import { m } from "../../i18n/messages";

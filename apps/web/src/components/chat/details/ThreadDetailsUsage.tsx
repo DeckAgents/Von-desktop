@@ -4,22 +4,22 @@ import type {
   ServerProviderUsageLimits,
   ServerProviderUsageWindow,
   UsageLimitSourceSnapshots,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   type LimitPace,
   type LimitPoolWindow,
   paceOf,
   paceRemainingPercent,
   remainingPercent,
-} from "@deckcode/shared/usageLimits";
-import { formatDuration, limitsNotice } from "@deckcode/shared/usageLimitsCopy";
+} from "@von/shared/usageLimits";
+import { formatDuration, limitsNotice } from "@von/shared/usageLimitsCopy";
 import { Link } from "@tanstack/react-router";
 import { msg, useGT, useLocale, useMessages } from "gt-react";
 import type { ReactNode } from "react";
 
 import { usePrimarySettings } from "../../../hooks/useSettings";
 import { useNowMinute } from "../../../hooks/useNowMinute";
-import type { ContextWindowSnapshot } from "@deckcode/client-runtime/state/context-window";
+import type { ContextWindowSnapshot } from "@von/client-runtime/state/context-window";
 import { formatContextWindowTokens } from "../../../lib/contextWindow";
 import { cn } from "../../../lib/utils";
 import { formatUpcomingTimestamp } from "../../../utils/timestampFormat";

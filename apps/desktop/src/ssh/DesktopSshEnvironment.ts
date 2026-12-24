@@ -2,12 +2,12 @@ import type {
   DesktopDiscoveredSshHost,
   DesktopSshEnvironmentBootstrap,
   DesktopSshEnvironmentTarget,
-} from "@deckcode/contracts";
-import { CLI_RELEASE_BASE_URL_ENV } from "@deckcode/shared/cliRelease";
-import * as NetService from "@deckcode/shared/Net";
-import * as SshAuth from "@deckcode/ssh/auth";
-import { resolveSshTarget } from "@deckcode/ssh/command";
-import { discoverSshHosts } from "@deckcode/ssh/config";
+} from "@von/contracts";
+import { CLI_RELEASE_BASE_URL_ENV } from "@von/shared/cliRelease";
+import * as NetService from "@von/shared/Net";
+import * as SshAuth from "@von/ssh/auth";
+import { resolveSshTarget } from "@von/ssh/command";
+import { discoverSshHosts } from "@von/ssh/config";
 import {
   SshCommandError,
   SshHostDiscoveryError,
@@ -16,8 +16,8 @@ import {
   SshPairingError,
   SshPasswordPromptError,
   SshReadinessError,
-} from "@deckcode/ssh/errors";
-import * as SshTunnel from "@deckcode/ssh/tunnel";
+} from "@von/ssh/errors";
+import * as SshTunnel from "@von/ssh/tunnel";
 import * as Context from "effect/Context";
 import type * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -72,7 +72,7 @@ export class DesktopSshEnvironment extends Context.Service<
     ) => Effect.Effect<void, DesktopSshEnvironmentOperationError>;
     readonly closeAllTunnels: Effect.Effect<void>;
   }
->()("@deckcode/desktop/ssh/DesktopSshEnvironment") {}
+>()("@von/desktop/ssh/DesktopSshEnvironment") {}
 
 export interface DesktopSshEnvironmentLayerOptions {
   readonly resolveCliRunner?: Effect.Effect<SshTunnel.RemoteT3RunnerOptions>;

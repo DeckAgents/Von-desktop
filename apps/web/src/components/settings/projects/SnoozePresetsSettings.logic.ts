@@ -1,5 +1,5 @@
-import type { SnoozePresetSetting } from "@deckcode/contracts/settings";
-import { resolveSnoozePreset } from "@deckcode/client-runtime/state/thread-settled";
+import type { SnoozePresetSetting } from "@von/contracts/settings";
+import { resolveSnoozePreset } from "@von/client-runtime/state/thread-settled";
 import * as Equal from "effect/Equal";
 
 /**

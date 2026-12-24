@@ -1,13 +1,13 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { PendingThreadRequests } from "@deckcode/client-runtime/state/thread-requests";
-import type { EnvironmentThreadStructure } from "@deckcode/client-runtime/state/models";
-import type { EnvironmentThread } from "@deckcode/client-runtime/state/shell";
+import type { PendingThreadRequests } from "@von/client-runtime/state/thread-requests";
+import type { EnvironmentThreadStructure } from "@von/client-runtime/state/models";
+import type { EnvironmentThread } from "@von/client-runtime/state/shell";
 import type {
   EnvironmentId,
   OrchestrationV2ThreadProjection,
   ScopedThreadRef,
   ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { Atom } from "effect/reactivity";
 
 import { environmentThreadDetails, useEnvironmentThread } from "./threads";

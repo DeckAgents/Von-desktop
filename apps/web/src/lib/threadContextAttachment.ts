@@ -1,7 +1,7 @@
-import type { EnvironmentId, OrchestrationV2ThreadTranscript } from "@deckcode/contracts";
-import { splitsSurrogatePair } from "@deckcode/shared/assistantCitations";
-import { toKindScopedComposerContextId } from "@deckcode/shared/composerContextReferences";
-import { threadTranscriptHeader } from "@deckcode/shared/threadTranscript";
+import type { EnvironmentId, OrchestrationV2ThreadTranscript } from "@von/contracts";
+import { splitsSurrogatePair } from "@von/shared/assistantCitations";
+import { toKindScopedComposerContextId } from "@von/shared/composerContextReferences";
+import { threadTranscriptHeader } from "@von/shared/threadTranscript";
 import * as DateTime from "effect/DateTime";
 
 export function threadContextAttachment(

@@ -1,5 +1,5 @@
-import type { DeviceHubAccess } from "@deckcode/client-runtime/device/hub-access";
-import type { DevicePlatform } from "@deckcode/contracts";
+import type { DeviceHubAccess } from "@von/client-runtime/device/hub-access";
+import type { DevicePlatform } from "@von/contracts";
 import type { PlatformOSType } from "react-native";
 
 export interface DeviceStreamConfiguration {

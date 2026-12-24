@@ -6,7 +6,7 @@ import {
   localSnoozeTime,
   resolveCustomSnooze,
   type CustomSnoozeInput,
-} from "@deckcode/client-runtime/state/thread-settled";
+} from "@von/client-runtime/state/thread-settled";
 import { Button } from "../ui/button";
 import { CalendarIcon } from "lucide-react";
 import { Calendar } from "../ui/calendar";

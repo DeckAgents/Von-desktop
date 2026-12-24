@@ -1,6 +1,6 @@
-import { findThreadSearchOccurrences } from "@deckcode/shared/threadSearch";
+import { findThreadSearchOccurrences } from "@von/shared/threadSearch";
 import { useEffect, useEffectEvent, useRef } from "react";
-import { THREAD_FIND_BLOCK_TAGS } from "@deckcode/shared/threadFindBlockTags";
+import { THREAD_FIND_BLOCK_TAGS } from "@von/shared/threadFindBlockTags";
 
 import { observeResize } from "~/lib/observeResize";
 

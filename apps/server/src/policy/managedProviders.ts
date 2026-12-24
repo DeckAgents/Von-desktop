@@ -14,17 +14,17 @@ import {
   resolveProviderInstanceEnabled,
   type RuntimeMode,
   type ServerSettings,
-} from "@deckcode/contracts";
-import { acpRegistryClient } from "@deckcode/provider-acp-registry/client";
-import { cursorClient } from "@deckcode/provider-cursor/client";
-import { fxClient } from "@deckcode/provider-fx/client";
-import { grokClient } from "@deckcode/provider-grok/client";
-import { kiroClient } from "@deckcode/provider-kiro/client";
-import { museClient } from "@deckcode/provider-muse/client";
-import { openCodeClient } from "@deckcode/provider-opencode/client";
-import { openAICompatibleClient } from "@deckcode/provider-openai-compatible/client";
-import { piClient } from "@deckcode/provider-pi/client";
-import type { ProviderClientDefinition } from "@deckcode/provider-core/client";
+} from "@von/contracts";
+import { acpRegistryClient } from "@von/provider-acp-registry/client";
+import { cursorClient } from "@von/provider-cursor/client";
+import { fxClient } from "@von/provider-fx/client";
+import { grokClient } from "@von/provider-grok/client";
+import { kiroClient } from "@von/provider-kiro/client";
+import { museClient } from "@von/provider-muse/client";
+import { openCodeClient } from "@von/provider-opencode/client";
+import { openAICompatibleClient } from "@von/provider-openai-compatible/client";
+import { piClient } from "@von/provider-pi/client";
+import type { ProviderClientDefinition } from "@von/provider-core/client";
 
 interface KnownDriver {
   readonly label: string;

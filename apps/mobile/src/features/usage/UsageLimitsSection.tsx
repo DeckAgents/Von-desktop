@@ -1,7 +1,7 @@
-import { resetCreditFailureText } from "@deckcode/client-runtime/state/usage";
+import { resetCreditFailureText } from "@von/client-runtime/state/usage";
 import * as Dialog from "../../components/ui/Dialog";
 import { RegistryContext, useAtomMount, useAtomValue } from "@effect/atom-react";
-import { normalizeProviderAccentColor } from "@deckcode/client-runtime/state/provider-instance-display";
+import { normalizeProviderAccentColor } from "@von/client-runtime/state/provider-instance-display";
 import {
   AuthProvidersManageScope,
   type EnvironmentId,
@@ -10,15 +10,15 @@ import {
   type ServerProvider,
   type ServerProviderResetCredits,
   type ServerProviderUsageWindow,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   type ResetCreditChoice,
   paceOf,
   paceRemainingPercent,
   remainingPercent,
   resetCountdown,
-} from "@deckcode/shared/usageLimits";
-import { formatDuration, limitsNotice, resetCreditChoices } from "@deckcode/shared/usageLimitsCopy";
+} from "@von/shared/usageLimits";
+import { formatDuration, limitsNotice, resetCreditChoices } from "@von/shared/usageLimitsCopy";
 import { msg, T, useGT, useMessages, Var } from "gt-react-native";
 import { type ReactNode, useContext, useRef, useState } from "react";
 import { Atom } from "effect/reactivity";

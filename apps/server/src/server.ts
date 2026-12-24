@@ -1,6 +1,6 @@
-import * as ProviderEventLoggers from "@deckcode/provider-core/server/ProviderEventLoggers";
+import * as ProviderEventLoggers from "@von/provider-core/server/ProviderEventLoggers";
 import * as DatabaseMigrationProgress from "./persistence/DatabaseMigrationProgress.ts";
-import type { RelayManagedEndpointRuntimeConfig } from "@deckcode/contracts/relay";
+import type { RelayManagedEndpointRuntimeConfig } from "@von/contracts/relay";
 import * as Random from "effect/Random";
 import * as EnvironmentKeys from "./cloud/environmentKeys.ts";
 import * as AssetSigner from "./assets/AssetSigner.ts";
@@ -19,9 +19,9 @@ import * as NodeHttp from "node:http";
 import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { EnvironmentHttpApi, type RepositoryIdentity } from "@deckcode/contracts";
-import * as FeatureFlags from "@deckcode/shared/FeatureFlags";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import { EnvironmentHttpApi, type RepositoryIdentity } from "@von/contracts";
+import * as FeatureFlags from "@von/shared/FeatureFlags";
+import * as HostProcess from "@von/shared/HostProcess";
 import * as Cause from "effect/Cause";
 import * as Duration from "effect/Duration";
 import * as Deferred from "effect/Deferred";
@@ -75,14 +75,14 @@ import * as ProviderUsageAnalytics from "./telemetry/ProviderUsageAnalytics.ts";
 import * as ModelManifest from "./provider/ModelManifest.ts";
 import * as ResetCreditCoordinator from "./provider/resetCreditCoordinator.ts";
 import * as EventNdjsonLogger from "./provider/EventNdjsonLogger.ts";
-import * as ProviderLatestVersions from "@deckcode/provider-core/server/ProviderLatestVersions";
-import * as McpProviderSessions from "@deckcode/provider-core/server/McpProviderSessions";
-import * as OpenCodeRuntime from "@deckcode/provider-opencode/server/OpenCodeRuntime";
-import * as OpenCodeServerLedger from "@deckcode/provider-opencode/server/OpenCodeServerLedger";
+import * as ProviderLatestVersions from "@von/provider-core/server/ProviderLatestVersions";
+import * as McpProviderSessions from "@von/provider-core/server/McpProviderSessions";
+import * as OpenCodeRuntime from "@von/provider-opencode/server/OpenCodeRuntime";
+import * as OpenCodeServerLedger from "@von/provider-opencode/server/OpenCodeServerLedger";
 import * as ProviderHostLive from "./provider/ProviderHostLive.ts";
 import * as ProviderMaintenanceRunner from "./provider/providerMaintenanceRunner.ts";
 import * as DocumentText from "./provider/DocumentText.ts";
-import * as AcpRegistrySupport from "@deckcode/provider-acp-registry/server/AcpRegistrySupport";
+import * as AcpRegistrySupport from "@von/provider-acp-registry/server/AcpRegistrySupport";
 import * as CheckpointDiffQuery from "./checkpointing/CheckpointDiffQuery.ts";
 import * as NativeChildWorkQuery from "./orchestration-v2/NativeChildWorkQuery.ts";
 import * as CheckpointStore from "./checkpointing/CheckpointStore.ts";
@@ -165,7 +165,7 @@ import * as GitWorkflowService from "./git/GitWorkflowService.ts";
 import * as ReviewService from "./review/ReviewService.ts";
 import * as SourceControlProviderRegistry from "./sourceControl/SourceControlProviderRegistry.ts";
 import * as PullRequestReadCache from "./pullRequest/PullRequestReadCache.ts";
-import * as SourceControlRateLimit from "@deckcode/source-control-core/server/SourceControlRateLimit";
+import * as SourceControlRateLimit from "@von/source-control-core/server/SourceControlRateLimit";
 import * as SourceControlRepositoryService from "./sourceControl/SourceControlRepositoryService.ts";
 import * as WorktreeSetupTracker from "./project/WorktreeSetupTracker.ts";
 import * as Observability from "./observability/Observability.ts";
@@ -229,9 +229,9 @@ import * as ResourceMonitorBinary from "./resourceTelemetry/ResourceMonitorBinar
 import * as ProcessGroupMetrics from "./resourceTelemetry/ProcessGroupMetrics.ts";
 import * as ResourceTelemetry from "./resourceTelemetry/ResourceTelemetry.ts";
 import * as AntigravityUsage from "./provider/Drivers/AntigravityUsage.ts";
-import { MuseUsageHome } from "@deckcode/provider-muse/server";
-import * as CursorAccountReader from "@deckcode/provider-cursor/server/CursorAccountReader";
-import * as CursorUsageAccounts from "@deckcode/provider-cursor/server/CursorUsageAccounts";
+import { MuseUsageHome } from "@von/provider-muse/server";
+import * as CursorAccountReader from "@von/provider-cursor/server/CursorAccountReader";
+import * as CursorUsageAccounts from "@von/provider-cursor/server/CursorUsageAccounts";
 import * as UsageService from "./usage/UsageService.ts";
 import * as CodexUsageHistory from "./usage/CodexUsageHistory.ts";
 import * as RuntimeLayer from "./orchestration-v2/runtimeLayer.ts";
@@ -261,15 +261,15 @@ import {
 } from "./runtime/startupAccess.ts";
 import * as OrchestrationHttp from "./orchestration-v2/http.ts";
 import * as ProjectHttp from "./project/http.ts";
-import * as NetService from "@deckcode/shared/Net";
-import * as RelayClient from "@deckcode/shared/relayClient";
+import * as NetService from "@von/shared/Net";
+import * as RelayClient from "@von/shared/relayClient";
 import {
   disableTailscaleServe,
   ensureTailscaleServe,
   readTailscaleServeRootHolder,
   readTailscaleServeRoutesTo,
   readTailscaleStatus,
-} from "@deckcode/tailscale";
+} from "@von/tailscale";
 import * as ServerActivation from "./runtime/serverActivation.ts";
 
 // Escaped MCP handoff provenance can exceed find-my-way's 100-character segment default.

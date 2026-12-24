@@ -7,7 +7,7 @@ import {
   SpeechStreamEvent,
   type SpeechStreamText,
   type SpeechTranscriptionOptions,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Schema from "effect/Schema";
 
 const decodeEvent = Schema.decodeUnknownSync(Schema.fromJsonString(SpeechStreamEvent));

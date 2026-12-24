@@ -1,5 +1,5 @@
-import type { SecretReference, SecretSourceCheckResult } from "@deckcode/contracts";
-import * as SecretResolver from "@deckcode/secret-provider-core/server/SecretResolver";
+import type { SecretReference, SecretSourceCheckResult } from "@von/contracts";
+import * as SecretResolver from "@von/secret-provider-core/server/SecretResolver";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -15,7 +15,7 @@ export class SecretCheck extends Context.Service<
      */
     readonly check: (reference: SecretReference) => Effect.Effect<SecretSourceCheckResult>;
   }
->()("deck/secrets/SecretCheck") {}
+>()("von/secrets/SecretCheck") {}
 
 const make = Effect.gen(function* () {
   const resolver = yield* SecretResolver.SecretResolver;

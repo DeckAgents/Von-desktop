@@ -3,7 +3,7 @@ import * as NodeCrypto from "node:crypto";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 
-import type { ImportedMessage, ImportedThread, ImportSourceId } from "@deckcode/contracts";
+import type { ImportedMessage, ImportedThread, ImportSourceId } from "@von/contracts";
 
 /** Stable SHA-256 over normalized content, for re-import convergence. */
 export function hashContent(

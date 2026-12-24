@@ -1,24 +1,24 @@
 import * as DateTime from "effect/DateTime";
 import { msg } from "gt-react";
-import { worktreeSetupAgentStarted } from "@deckcode/client-runtime/worktree-setup";
-import { resolveUserMessagePresentation } from "@deckcode/client-runtime/user-message";
+import { worktreeSetupAgentStarted } from "@von/client-runtime/worktree-setup";
+import { resolveUserMessagePresentation } from "@von/client-runtime/user-message";
 import {
   isLiveSubagentTurnItem,
   waitingOnSubagentsLabel,
-} from "@deckcode/client-runtime/state/subagentRuntime";
+} from "@von/client-runtime/state/subagentRuntime";
 import * as Equal from "effect/Equal";
 import { shallow } from "zustand/vanilla/shallow";
-import { claudeResumeCompactionAge } from "@deckcode/shared/claudeCompaction";
+import { claudeResumeCompactionAge } from "@von/shared/claudeCompaction";
 import {
   IDLE_COMPACTING_LABELS,
   IDLE_COMPACTION_TITLES,
-} from "@deckcode/client-runtime/user-message";
-import type { HandoffTimelineRun } from "@deckcode/client-runtime/handoff";
+} from "@von/client-runtime/user-message";
+import type { HandoffTimelineRun } from "@von/client-runtime/handoff";
 import { renderCodexDirectivesForCopy } from "~/markdown/markdownText";
 import {
   commandDisplayText,
   commandProgramName,
-} from "@deckcode/client-runtime/work-log/command-label";
+} from "@von/client-runtime/work-log/command-label";
 import {
   commandlessCommandLabel,
   genericCommandStatusLabel,
@@ -34,7 +34,7 @@ import {
   type ViewedImage,
   liveThoughtLine,
   workEntryHiddenByToolCallVisibility,
-} from "@deckcode/client-runtime/work-log/presentation";
+} from "@von/client-runtime/work-log/presentation";
 import {
   deriveRevertTurnCountByUserMessageId,
   isStreamingMessageTextUpdate,
@@ -67,23 +67,23 @@ import {
   RunId,
   type ThreadId,
   type TurnItemId,
-} from "@deckcode/contracts";
-import type { ThreadRunSummary } from "@deckcode/client-runtime/state/shell";
-import type { ToolCallVisibility } from "@deckcode/contracts/settings";
-import { resolveT3McpToolDefinition } from "@deckcode/shared/deckMcpToolPresentation";
-import { compactDynamicToolOutput } from "@deckcode/shared/toolOutput";
-import { htmlRenderReferencesEqual, type HtmlRenderReference } from "@deckcode/shared/htmlRender";
-import { mcpAppReferencesEqual, type McpAppReference } from "@deckcode/shared/mcpApp";
-import { formatDuration } from "@deckcode/shared/orchestrationTimingCopy";
+} from "@von/contracts";
+import type { ThreadRunSummary } from "@von/client-runtime/state/shell";
+import type { ToolCallVisibility } from "@von/contracts/settings";
+import { resolveT3McpToolDefinition } from "@von/shared/deckMcpToolPresentation";
+import { compactDynamicToolOutput } from "@von/shared/toolOutput";
+import { htmlRenderReferencesEqual, type HtmlRenderReference } from "@von/shared/htmlRender";
+import { mcpAppReferencesEqual, type McpAppReference } from "@von/shared/mcpApp";
+import { formatDuration } from "@von/shared/orchestrationTimingCopy";
 import { formatWorkspaceRelativePath } from "../../../utils/filePathDisplay";
 import { m, type MessageResolver } from "../../../i18n/messages";
-import { collectToolFilePaths } from "@deckcode/shared/toolActivity";
+import { collectToolFilePaths } from "@von/shared/toolActivity";
 import {
   dynamicToolTitle,
   formatReadToolLabel,
   formatSearchToolLabel,
-} from "@deckcode/shared/toolActivityCopy";
-import { isHostPath } from "@deckcode/shared/path";
+} from "@von/shared/toolActivityCopy";
+import { isHostPath } from "@von/shared/path";
 
 export function timelineEntryRunId(entry: TimelineEntry): RunId | null {
   if (entry.kind === "message") {

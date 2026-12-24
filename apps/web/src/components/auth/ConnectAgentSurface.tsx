@@ -6,10 +6,10 @@ import {
   AuthMcpAuthorizationRequest,
   isRuntimeModeAbove,
   parseMcpApprovalCode,
-} from "@deckcode/contracts";
-import { managedRuntimeModeCeilingMessage } from "@deckcode/client-runtime/contract-labels";
+} from "@von/contracts";
+import { managedRuntimeModeCeilingMessage } from "@von/client-runtime/contract-labels";
 import { Radio as RadioPrimitive } from "@base-ui/react/radio";
-import { isLoopbackHost } from "@deckcode/shared/preview";
+import { isLoopbackHost } from "@von/shared/preview";
 import { EyeIcon, type LucideIcon } from "lucide-react";
 import type * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

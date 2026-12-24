@@ -1,8 +1,8 @@
 import * as Equal from "effect/Equal";
 import { msg } from "gt-react";
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { m } from "~/i18n/messages";
-import { isClearComposerCommand, parseSideChatCommand } from "@deckcode/shared/composerTrigger";
+import { isClearComposerCommand, parseSideChatCommand } from "@von/shared/composerTrigger";
 import { readWorktreeBaseBranch } from "../../../stores/worktreeRepositoryChoiceStore";
 import { armFreshSession, disarmFreshSession, readFreshSessionArm } from "./freshSessionArms";
 import {
@@ -20,7 +20,7 @@ import {
   withMessageContext,
   makeThreadErrorSetter,
 } from "../ChatView.logic";
-import { isUsageLimitsCommand } from "@deckcode/shared/usageLimits";
+import { isUsageLimitsCommand } from "@von/shared/usageLimits";
 import {
   AuthOrchestrationOperateScope,
   DEFAULT_MODEL,
@@ -33,27 +33,27 @@ import {
   type ThreadId,
   ProviderInteractionMode,
   RuntimeMode,
-} from "@deckcode/contracts";
-import { wasBootstrapThreadDeleted } from "@deckcode/client-runtime/errors";
+} from "@von/contracts";
+import { wasBootstrapThreadDeleted } from "@von/client-runtime/errors";
 import {
   declinePendingApprovals,
   sendApprovalFeedback,
-} from "@deckcode/client-runtime/state/thread-requests";
+} from "@von/client-runtime/state/thread-requests";
 import {
   parseCodexFeedbackCommand,
   submitCodexFeedback,
   type CodexFeedbackSubmission,
-} from "@deckcode/client-runtime/state/threads";
+} from "@von/client-runtime/state/threads";
 import {
   scopedThreadKey,
   scopeProjectRef,
   scopeThreadRef,
-} from "@deckcode/client-runtime/environment";
-import { createModelSelection } from "@deckcode/shared/model";
+} from "@von/client-runtime/environment";
+import { createModelSelection } from "@von/shared/model";
 import { conversationCapabilitiesForProject } from "../../../chat-side/conversation/ConversationCapabilities";
 import { buildNotebookThreadCreation } from "../../../chat-side/conversation/notebookThreadCreation";
 import { useChatSideMode } from "../../../chat-side/mode/useChatSideMode";
-import { redactSecrets, scanForSecrets, type SecretMatch } from "@deckcode/shared/secretScan";
+import { redactSecrets, scanForSecrets, type SecretMatch } from "@von/shared/secretScan";
 import { type SetStateAction, useLayoutEffect, useRef, useState } from "react";
 import type { SecretScanBannerState } from "../cards/SecretScanBanner";
 import { useNavigate } from "@tanstack/react-router";
@@ -62,7 +62,7 @@ import {
   settlePromise,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import {
   type ComposerSubmissionIntent,
   collapseExpandedComposerCursor,
@@ -117,7 +117,7 @@ import {
 } from "./composerSend.logic";
 import { useMultipleModelSend } from "./useMultipleModelSend";
 import type { SideChatMessage } from "../workspace/useSideChat";
-import { type ComposerDispatchMode } from "@deckcode/client-runtime/state/composer-dispatch";
+import { type ComposerDispatchMode } from "@von/client-runtime/state/composer-dispatch";
 import {
   getUploadedAttachments,
   refreshExpiredAttachmentUploads,
@@ -140,7 +140,7 @@ import { useOrchestrationCommand } from "../../../state/use-orchestration-comman
 import {
   ATTACHMENT_ONLY_BOOTSTRAP_PROMPT,
   threadContextsOutsideEnvironment,
-} from "@deckcode/shared/composerContextReferences";
+} from "@von/shared/composerContextReferences";
 import {
   draftFanoutSelectionsAtom,
   draftSendState,
@@ -152,7 +152,7 @@ import {
 import type {
   EnvironmentProject,
   EnvironmentThreadShell,
-} from "@deckcode/client-runtime/state/shell";
+} from "@von/client-runtime/state/shell";
 import type { Dispatch } from "react";
 import type { ComposerThreadTarget } from "../../../stores/composerDraftStore";
 import type { ProviderInstanceEntry } from "../../../models/providerInstances";

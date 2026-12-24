@@ -3,8 +3,8 @@ import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
 import * as NodeSqlite from "node:sqlite";
 
-import type { OrchestrationV2ProviderFailure } from "@deckcode/contracts";
-import { makeProviderFailure } from "@deckcode/provider-core/server/failure";
+import type { OrchestrationV2ProviderFailure } from "@von/contracts";
+import { makeProviderFailure } from "@von/provider-core/server/failure";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

@@ -3,8 +3,8 @@ import type {
   ProviderInstanceId,
   ProviderOptionSelection,
   RuntimeMode,
-} from "@deckcode/contracts";
-import { createModelSelection } from "@deckcode/shared/model";
+} from "@von/contracts";
+import { createModelSelection } from "@von/shared/model";
 import { T, useGT, useMessages } from "gt-react";
 import { ChevronDownIcon } from "lucide-react";
 import { type ComponentProps, memo, use, useId, useRef, useState } from "react";

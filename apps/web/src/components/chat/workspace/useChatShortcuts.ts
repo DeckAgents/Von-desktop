@@ -1,4 +1,4 @@
-import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@deckcode/contracts";
+import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@von/contracts";
 import { useEffect, useEffectEvent } from "react";
 import { isCommandPaletteOpen } from "../../../stores/commandPaletteBus";
 import { resolveChatShortcutCommand, type ShortcutMatchContext } from "../../../utils/keybindings";

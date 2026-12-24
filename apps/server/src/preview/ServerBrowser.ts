@@ -47,13 +47,13 @@ import {
   ThreadId,
   SERVER_BROWSER_AUTOMATION_CLIENT_ID,
   type PreviewAppearancePreference,
-} from "@deckcode/contracts";
-import { AgentScope, agentScopeLauncherScript } from "@deckcode/shared/AgentScope";
-import { writeFileStringAtomically } from "@deckcode/shared/atomicWrite";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { appLinkUrl } from "@deckcode/shared/appLinks";
-import { normalizePreviewUrl } from "@deckcode/shared/preview";
-import { resolvePreviewViewport } from "@deckcode/shared/previewViewport";
+} from "@von/contracts";
+import { AgentScope, agentScopeLauncherScript } from "@von/shared/AgentScope";
+import { writeFileStringAtomically } from "@von/shared/atomicWrite";
+import * as HostProcess from "@von/shared/HostProcess";
+import { appLinkUrl } from "@von/shared/appLinks";
+import { normalizePreviewUrl } from "@von/shared/preview";
+import { resolvePreviewViewport } from "@von/shared/previewViewport";
 import * as NodeCrypto from "node:crypto";
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
@@ -404,7 +404,7 @@ export class ServerBrowser extends Context.Service<
 
     readonly profileReporter: Effect.Effect<ProfileReporter, never, Scope.Scope>;
   }
->()("deck/preview/ServerBrowser") {}
+>()("von/preview/ServerBrowser") {}
 
 interface ViewerState {
   readonly id: string;

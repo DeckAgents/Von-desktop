@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@deckcode/contracts";
+import type { ScopedThreadRef } from "@von/contracts";
 import { msg, useMessages } from "gt-react";
 
 import type { MessageResolver } from "../../i18n/messages";

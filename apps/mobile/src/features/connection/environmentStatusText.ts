@@ -2,8 +2,8 @@ import {
   connectionErrorText,
   connectionStatusText,
   type EnvironmentConnectionPresentation,
-} from "@deckcode/client-runtime/connection";
-import type { MarkedText } from "@deckcode/client-runtime/errors";
+} from "@von/client-runtime/connection";
+import type { MarkedText } from "@von/client-runtime/errors";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 

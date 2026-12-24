@@ -1,4 +1,4 @@
-import { FAVICON_DATA_URL_MAX_LENGTH } from "@deckcode/contracts";
+import { FAVICON_DATA_URL_MAX_LENGTH } from "@von/contracts";
 
 export const MAX_FAVICON_RESPONSE_BYTES = 100_000;
 export const MAX_FAVICON_CANDIDATES = 8;

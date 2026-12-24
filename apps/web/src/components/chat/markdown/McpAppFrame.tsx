@@ -1,4 +1,4 @@
-import type { EnvironmentId, ThreadId, TurnItemId } from "@deckcode/contracts";
+import type { EnvironmentId, ThreadId, TurnItemId } from "@von/contracts";
 import {
   makeMcpAppHost,
   McpAppHostRefusal,
@@ -8,8 +8,8 @@ import {
   type McpAppDisplayMode,
   type McpAppHost,
   type McpAppHostContext,
-} from "@deckcode/client-runtime/mcp-apps";
-import { squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/mcp-apps";
+import { squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
 import {
   clampMcpAppHeight,
   MCP_APP_COLOR_SCHEME_PARAM,
@@ -18,7 +18,7 @@ import {
   mcpAppAllowAttribute,
   mcpAppFileName,
   type McpAppReference,
-} from "@deckcode/shared/mcpApp";
+} from "@von/shared/mcpApp";
 import { msg, T, useGT, Var } from "gt-react";
 import { Minimize2Icon } from "lucide-react";
 import { useEffect, useRef, useState, type FocusEvent, type ToggleEvent } from "react";

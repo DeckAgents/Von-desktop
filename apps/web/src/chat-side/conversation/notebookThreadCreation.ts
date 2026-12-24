@@ -5,8 +5,8 @@ import type {
   ProjectId,
   RuntimeMode,
   ThreadId,
-} from "@deckcode/contracts";
-import type { ProjectSettingSource } from "@deckcode/shared/projectSettings";
+} from "@von/contracts";
+import type { ProjectSettingSource } from "@von/shared/projectSettings";
 
 export interface ConversationModeModelSettings {
   readonly defaultModelSelection: ModelSelection | null;

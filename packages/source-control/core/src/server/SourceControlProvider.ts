@@ -10,7 +10,7 @@ import type {
   SourceControlProviderKind,
   SourceControlRepositoryCloneUrls,
   SourceControlRepositoryVisibility,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 export interface SourceControlLinkSubject {
   readonly title: string;
@@ -244,4 +244,4 @@ export class SourceControlProvider extends Context.Service<
       readonly force?: boolean;
     }) => Effect.Effect<void, SourceControlProviderError>;
   }
->()("@deckcode/source-control-core/server/SourceControlProvider") {}
+>()("@von/source-control-core/server/SourceControlProvider") {}

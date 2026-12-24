@@ -1,7 +1,7 @@
 import { msg, useMessages } from "gt-react";
 import { useAtomValue } from "@effect/atom-react";
-import { connectionErrorText } from "@deckcode/client-runtime/connection";
-import { PROVIDER_DISPLAY_NAMES } from "@deckcode/contracts";
+import { connectionErrorText } from "@von/client-runtime/connection";
+import { PROVIDER_DISPLAY_NAMES } from "@von/contracts";
 
 import { APP_VERSION } from "~/theme/branding";
 import { isDesktopLocalConnectionTarget } from "~/connection/desktopLocal";

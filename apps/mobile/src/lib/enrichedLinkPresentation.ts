@@ -1,4 +1,4 @@
-import type { ComposerContextRecord, EnvironmentId, ThreadId } from "@deckcode/contracts";
+import type { ComposerContextRecord, EnvironmentId, ThreadId } from "@von/contracts";
 import {
   composerChipSizeSuffix,
   contextChipIcon,
@@ -7,7 +7,7 @@ import {
   type ContextChipIconRef,
   UNAVAILABLE_CONTEXT_CHIP_PRESENTATION,
 } from "./composerChipPresentation";
-import { formatComposerModelMention } from "@deckcode/client-runtime/composer-model-mentions";
+import { formatComposerModelMention } from "@von/client-runtime/composer-model-mentions";
 import type {
   SelectableMarkdownModel,
   SelectableMarkdownSkill,
@@ -15,9 +15,9 @@ import type {
 import {
   formatComposerContextHref,
   parseComposerContextHref,
-} from "@deckcode/shared/composerContextReferences";
-import { hasThreadLinks, parseThreadLinkHref } from "@deckcode/shared/threadLinks";
-import { EXTENSIONLESS_FILE_NAMES } from "@deckcode/shared/markdownLinks";
+} from "@von/shared/composerContextReferences";
+import { hasThreadLinks, parseThreadLinkHref } from "@von/shared/threadLinks";
+import { EXTENSIONLESS_FILE_NAMES } from "@von/shared/markdownLinks";
 
 export function enrichedContextLinkPresentation(
   href: string,

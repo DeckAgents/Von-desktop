@@ -1,4 +1,4 @@
-import { VoiceTranscriptionDestination } from "@deckcode/contracts";
+import { VoiceTranscriptionDestination } from "@von/contracts";
 import * as Schema from "effect/Schema";
 import { useSyncExternalStore } from "react";
 import { randomUUID } from "../lib/utils";

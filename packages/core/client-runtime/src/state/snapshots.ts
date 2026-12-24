@@ -1,4 +1,4 @@
-import type { EnvironmentId, OrchestrationV2ShellSnapshot } from "@deckcode/contracts";
+import type { EnvironmentId, OrchestrationV2ShellSnapshot } from "@von/contracts";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
 

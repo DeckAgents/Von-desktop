@@ -2,7 +2,7 @@ import {
   type ProviderInstanceId,
   textGeneratorForSelection,
   type UnifiedSettings,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { useGT } from "gt-react";
 
 import { mergeEnvironmentSettings } from "../../../hooks/useSettings";

@@ -5,7 +5,7 @@ import {
   type GeneratedDocument,
   type NotebookKind,
   type ProjectId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 export type ArtifactCategory = "all" | "documents" | "sheets" | "slides" | "pdfs" | "pages";
 

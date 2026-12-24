@@ -1,5 +1,5 @@
-import { SourceControlProviderKind } from "@deckcode/contracts";
-import { canonicalRepositoryPath } from "@deckcode/shared/git";
+import { SourceControlProviderKind } from "@von/contracts";
+import { canonicalRepositoryPath } from "@von/shared/git";
 import {
   buildCommitUrl,
   changeRequestUrlBelow,
@@ -9,7 +9,7 @@ import {
   parseIssuePath,
   parseCommitPath,
   remoteWebOrigin,
-} from "@deckcode/source-control-core/shared/definition";
+} from "@von/source-control-core/shared/definition";
 import { icon } from "./icon.ts";
 
 // Azure DevOps Server runs on any hostname; its `_git` route identifies it.

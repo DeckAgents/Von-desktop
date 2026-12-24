@@ -1,9 +1,9 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
-import type { AuthConnectDevice, EnvironmentId } from "@deckcode/contracts";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
+import type { AuthConnectDevice, EnvironmentId } from "@von/contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import * as DateTime from "effect/DateTime";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { useState } from "react";

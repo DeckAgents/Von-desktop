@@ -1,15 +1,15 @@
-import { squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
+import { squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
 import { AsyncResult } from "effect/reactivity";
-import type { EnvironmentThreadShell } from "@deckcode/client-runtime/state/shell";
-import { limitRecoveryOwnsSnooze } from "@deckcode/client-runtime/state/thread-execution";
-import type { EnvironmentId } from "@deckcode/contracts";
+import type { EnvironmentThreadShell } from "@von/client-runtime/state/shell";
+import { limitRecoveryOwnsSnooze } from "@von/client-runtime/state/thread-execution";
+import type { EnvironmentId } from "@von/contracts";
 import {
   CHATGPT_USAGE_LIMIT_CODE,
   CHATGPT_USAGE_URL,
   CHATGPT_WORKSPACE_ADMIN_REQUEST,
   CHATGPT_WORKSPACE_USAGE_LIMIT_CODE,
-} from "@deckcode/shared/usageLimits";
+} from "@von/shared/usageLimits";
 import * as Clipboard from "expo-clipboard";
 import { T, useGT } from "gt-react-native";
 import { m } from "../../i18n/messages";

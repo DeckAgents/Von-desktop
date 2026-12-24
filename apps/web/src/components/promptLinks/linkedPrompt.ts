@@ -1,4 +1,4 @@
-import type { LinkedPrompt } from "@deckcode/shared/promptLinks";
+import type { LinkedPrompt } from "@von/shared/promptLinks";
 import { msg } from "gt-react";
 
 import { type ComposerThreadTarget, useComposerDraftStore } from "~/stores/composerDraftStore";

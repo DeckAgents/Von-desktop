@@ -1,6 +1,6 @@
 // No Deck imports inside the string; resolve Pi and typebox from the user's Pi install.
-import { DECK_CODE_ORCHESTRATION_INSTRUCTIONS } from "@deckcode/provider-core/server/orchestrationInstructions";
-import { PULL_REQUEST_LINKING_INSTRUCTIONS } from "@deckcode/provider-core/server/runtimeInstructions";
+import { DECK_CODE_ORCHESTRATION_INSTRUCTIONS } from "@von/provider-core/server/orchestrationInstructions";
+import { PULL_REQUEST_LINKING_INSTRUCTIONS } from "@von/provider-core/server/runtimeInstructions";
 
 export const PI_DECK_MCP_EXTENSION_FILENAME = "pi-deck-mcp-extension.ts";
 

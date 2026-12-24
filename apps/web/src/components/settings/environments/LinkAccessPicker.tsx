@@ -1,4 +1,4 @@
-import { AuthMcpClientAccess } from "@deckcode/contracts";
+import { AuthMcpClientAccess } from "@von/contracts";
 import { T, useMessages } from "gt-react";
 import { useId } from "react";
 

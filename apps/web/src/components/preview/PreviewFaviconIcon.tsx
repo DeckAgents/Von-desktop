@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@deckcode/contracts";
+import type { ScopedThreadRef } from "@von/contracts";
 import { type ReactNode, useState } from "react";
 
 import { useFaviconForThreadUrl } from "~/stores/browserFaviconStore";

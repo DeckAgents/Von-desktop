@@ -4,8 +4,8 @@ import {
   type ProjectId,
   type RunId,
   type ThreadId,
-} from "@deckcode/contracts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+} from "@von/contracts";
+import * as HostProcess from "@von/shared/HostProcess";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

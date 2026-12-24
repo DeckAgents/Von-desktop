@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@deckcode/contracts";
-import { safeDecodeURIComponent } from "@deckcode/shared/markdownLinks";
+import type { EnvironmentId } from "@von/contracts";
+import { safeDecodeURIComponent } from "@von/shared/markdownLinks";
 import type { FilePreviewItem, FilePreviewSource } from "../components/ui/FilePreviewModal.types";
 
 export function remoteAttachmentImageSource(

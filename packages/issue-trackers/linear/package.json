@@ -1,5 +1,5 @@
 {
-  "name": "@deckcode/issue-tracker-linear",
+  "name": "@von/issue-tracker-linear",
   "private": true,
   "type": "module",
   "exports": {
@@ -18,8 +18,8 @@
     "generate": "graphqlgen"
   },
   "dependencies": {
-    "@deckcode/contracts": "workspace:*",
-    "@deckcode/source-control-core": "workspace:*",
+    "@von/contracts": "workspace:*",
+    "@von/source-control-core": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

@@ -6,7 +6,7 @@ import {
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
   PROVIDER_SEND_TURN_MAX_INPUT_CHARS,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   type ComposerContextReference,
   collectInlineContextIds,
@@ -37,14 +37,14 @@ import {
 import {
   fileAttachmentTooLargeMessage,
   formatAttachmentSize,
-} from "@deckcode/client-runtime/state/attachments";
+} from "@von/client-runtime/state/attachments";
 import { fileContextReference, imageContextReference } from "~/lib/composerContextRecords";
 import { isMacPlatform, randomUUID } from "~/lib/utils";
 import {
   nextPastedTextFileName,
   pastedTextDisposition,
   wouldTextPasteExceedLimit,
-} from "@deckcode/client-runtime/text-paste";
+} from "@von/client-runtime/text-paste";
 import {
   inheritComposerImageThumbnail,
   prepareImageForAttachment,

@@ -6,7 +6,7 @@ import {
   type ProviderOptionSelection,
   type ScopedThreadRef,
   type ServerProviderModel,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   buildExplicitProviderOptionSelectionsFromDescriptors,
   getProviderOptionCurrentValue,
@@ -14,7 +14,7 @@ import {
   isClaudeUltrathinkPrompt,
   resolveSelectableModel,
   withImplicitFastModeDefault,
-} from "@deckcode/shared/model";
+} from "@von/shared/model";
 
 import type { DraftId } from "../../../stores/composerDraftStore";
 import { getProviderModelCapabilities, keepsUnavailableModelOptions } from "../../../models/providerModels";

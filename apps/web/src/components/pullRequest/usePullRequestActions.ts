@@ -1,9 +1,9 @@
 import { useAtomCommand } from "~/state/use-atom-command";
-import { scopeProjectRef } from "@deckcode/client-runtime/environment";
+import { scopeProjectRef } from "@von/client-runtime/environment";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import type {
   EnvironmentId,
   ProjectId,
@@ -14,21 +14,21 @@ import type {
   PullRequestSummary,
   ScopedProjectRef,
   ScopedThreadRef,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { msg } from "gt-react";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import {
   sourceControlClients,
   type ChangeRequestTerminology,
-} from "@deckcode/client-runtime/source-control-clients";
-import { resolveProjectSettings } from "@deckcode/shared/projectSettings";
+} from "@von/client-runtime/source-control-clients";
+import { resolveProjectSettings } from "@von/shared/projectSettings";
 import { useClientSettings, useEnvironmentSettings } from "~/hooks/useSettings";
 import {
   deriveLogicalProjectKeyFromSettings,
   derivePhysicalProjectKey,
   selectProjectGroupingSettings,
-} from "@deckcode/client-runtime/state/project-grouping";
+} from "@von/client-runtime/state/project-grouping";
 import { buildPhysicalToLogicalProjectKeyMap } from "~/utils/sidebarProjectGrouping";
 import { useProjects } from "~/state/entities";
 import { usePrimaryEnvironmentId } from "~/state/environments";

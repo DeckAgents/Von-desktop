@@ -12,11 +12,11 @@ import {
   type ProjectUpdatePayload,
   type ProjectSnapshot,
   type ThreadId,
-} from "@deckcode/contracts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import * as KeyedLock from "@deckcode/shared/KeyedLock";
+} from "@von/contracts";
+import * as HostProcess from "@von/shared/HostProcess";
+import * as KeyedLock from "@von/shared/KeyedLock";
 import * as Clock from "effect/Clock";
-import { isWslSharePath } from "@deckcode/shared/path";
+import { isWslSharePath } from "@von/shared/path";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
@@ -31,7 +31,7 @@ import * as Schema from "effect/Schema";
 
 import { withCommandMetrics } from "../observability/Metrics.ts";
 import * as EventSink from "../orchestration-v2/EventSink.ts";
-import * as IdAllocator from "@deckcode/provider-core/server/IdAllocator";
+import * as IdAllocator from "@von/provider-core/server/IdAllocator";
 import * as LegacyV1ThreadImporter from "../orchestration-v2/legacy/LegacyV1ThreadImporter.ts";
 import * as ProjectionStore from "../orchestration-v2/ProjectionStore.ts";
 import {
@@ -199,7 +199,7 @@ export class ProjectService extends Context.Service<
       readonly documentsDirectory?: string;
     }) => Effect.Effect<Project, ProjectServiceError>;
   }
->()("deck/project/ProjectService") {}
+>()("von/project/ProjectService") {}
 
 const FOLDER_SYNC_INTERVAL_MS = 30_000;
 

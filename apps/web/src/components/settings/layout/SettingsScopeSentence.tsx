@@ -1,5 +1,5 @@
-import { resolveEnvironmentMachineKind } from "@deckcode/contracts";
-import { fileDisplayName } from "@deckcode/shared/path";
+import { resolveEnvironmentMachineKind } from "@von/contracts";
+import { fileDisplayName } from "@von/shared/path";
 import { CheckIcon, ChevronDownIcon, FolderIcon, LayersIcon } from "lucide-react";
 import { Fragment, useState, type ReactNode } from "react";
 import { T, useGT, useMessages, Var } from "gt-react";

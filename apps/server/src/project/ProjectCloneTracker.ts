@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@deckcode/contracts";
+import { SourceControlProviderKind } from "@von/contracts";
 import type {
   ProjectCloneSnapshot,
   ProjectCloneStage,
@@ -7,14 +7,14 @@ import type {
   ProjectId,
   SourceControlCloneProtocol,
   SourceControlRepositoryInfo,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   OrchestrationDispatchCommandError,
   PROJECT_CLONE_DETAIL_MAX_LENGTH,
   PROJECT_CLONE_ERROR_MAX_LENGTH,
   SourceControlRepositoryError,
-} from "@deckcode/contracts";
-import { splitsSurrogatePair } from "@deckcode/shared/assistantCitations";
+} from "@von/contracts";
+import { splitsSurrogatePair } from "@von/shared/assistantCitations";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -52,7 +52,7 @@ export class ProjectCloneTracker extends Context.Service<
     readonly get: (projectId: ProjectId) => Effect.Effect<ProjectCloneSnapshot | null>;
     readonly stream: Stream.Stream<ReadonlyArray<ProjectCloneSnapshot>>;
   }
->()("deck/project/ProjectCloneTracker") {}
+>()("von/project/ProjectCloneTracker") {}
 
 export interface ProjectCloneHooks {
   /** Fails with `ProjectConflictError` when another project already owns the destination. */

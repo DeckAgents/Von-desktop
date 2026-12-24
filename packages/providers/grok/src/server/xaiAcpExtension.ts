@@ -1,4 +1,4 @@
-import type { ProviderUserInputAnswers, UserInputQuestion } from "@deckcode/contracts";
+import type { ProviderUserInputAnswers, UserInputQuestion } from "@von/contracts";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -8,8 +8,8 @@ import * as Schema from "effect/Schema";
 import * as EffectAcpErrors from "effect-acp/errors";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
-import type * as AcpSessionRuntime from "@deckcode/provider-acp/server/AcpSessionRuntime";
-import type { AcpToolCallState } from "@deckcode/provider-acp/server/runtimeModel";
+import type * as AcpSessionRuntime from "@von/provider-acp/server/AcpSessionRuntime";
+import type { AcpToolCallState } from "@von/provider-acp/server/runtimeModel";
 
 export const xAiRateLimitedErrorCode = -32003;
 const completedXAiPromptIdLimit = 128;

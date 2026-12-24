@@ -1,9 +1,9 @@
-import { decodeComposerContextFragment } from "@deckcode/shared/composerContextClipboard";
+import { decodeComposerContextFragment } from "@von/shared/composerContextClipboard";
 import {
   collectComposerContextReferences,
   formatComposerContextHref,
   formatComposerContextReference,
-} from "@deckcode/shared/composerContextReferences";
+} from "@von/shared/composerContextReferences";
 import {
   markdownForNativeRendering,
   markdownWithFileEmbeds,

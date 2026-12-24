@@ -1,17 +1,17 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
-import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
-import { isAttachmentOnlyBootstrapPrompt } from "@deckcode/shared/composerContextReferences";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
+import type { EnvironmentProject } from "@von/client-runtime/state/shell";
+import { isAttachmentOnlyBootstrapPrompt } from "@von/shared/composerContextReferences";
 import {
   type ModelSelection,
   repositoryGroupingKeyOf,
   type ServerProvider,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   buildNewThreadLink,
   parsePromptLinkRepository,
   PROMPT_LINK_MAX_PROMPT_LENGTH,
   type PromptLinkRepository,
-} from "@deckcode/shared/promptLinks";
+} from "@von/shared/promptLinks";
 
 import { type ComposerThreadTarget, useComposerDraftStore } from "~/stores/composerDraftStore";
 import { writeTextToClipboard } from "~/hooks/useCopyToClipboard";

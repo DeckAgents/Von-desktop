@@ -1,4 +1,4 @@
-import type { DesktopDiscoveredSshHost } from "@deckcode/contracts";
+import type { DesktopDiscoveredSshHost } from "@von/contracts";
 
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";

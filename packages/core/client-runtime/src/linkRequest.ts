@@ -9,8 +9,8 @@ import {
   type PeerLinkSummary,
   resolveEnvironmentMachineKind,
   type ServerConfig,
-} from "@deckcode/contracts";
-import { isLocalLoopbackHost } from "@deckcode/shared/hostClassification";
+} from "@von/contracts";
+import { isLocalLoopbackHost } from "@von/shared/hostClassification";
 import * as Option from "effect/Option";
 
 import type { EnvironmentPresentation } from "./connection/presentation.ts";

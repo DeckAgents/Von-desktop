@@ -1,5 +1,5 @@
-import type { EnvironmentConnectionPhase } from "@deckcode/client-runtime/connection";
-import type { AssetUrlState as SharedAssetUrlState } from "@deckcode/client-runtime/state/assets";
+import type { EnvironmentConnectionPhase } from "@von/client-runtime/connection";
+import type { AssetUrlState as SharedAssetUrlState } from "@von/client-runtime/state/assets";
 
 export type AssetUrlFailureReason = "disconnected" | "failed" | "missing-file-access";
 

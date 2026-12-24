@@ -1,5 +1,5 @@
-import type { DesktopAppleSpeechResult } from "@deckcode/contracts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import type { DesktopAppleSpeechResult } from "@von/contracts";
+import * as HostProcess from "@von/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -70,7 +70,7 @@ export class AppleSpeech extends Context.Service<
       pcm: Uint8Array,
     ) => Effect.Effect<DesktopAppleSpeechResult>;
   }
->()("@deckcode/desktop/speech/AppleSpeech") {}
+>()("@von/desktop/speech/AppleSpeech") {}
 
 const unavailable: DesktopAppleSpeechResult = { ok: false, code: "unavailable" };
 const failed: DesktopAppleSpeechResult = { ok: false, code: "failed" };

@@ -1,16 +1,16 @@
 import { msg } from "gt-react";
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import type {
   EnvironmentProject,
   EnvironmentThreadShell,
-} from "@deckcode/client-runtime/state/shell";
+} from "@von/client-runtime/state/shell";
 import type { Dispatch } from "react";
 import type { ComposerHandleRef } from "../../../composer/composerHandleContext";
 import type { selectThreadTerminalUiState } from "../../../stores/terminalUiStateStore";
 import { useStableCallback } from "../../../hooks/useStableCallback";
 import { useThreadTerminalActions } from "../../terminal/useThreadTerminalActions";
-import { getTerminalLabel } from "@deckcode/shared/terminalLabelsCopy";
+import { getTerminalLabel } from "@von/shared/terminalLabelsCopy";
 import {
   AuthTerminalReadScope,
   AuthTerminalOperateScope,
@@ -18,13 +18,13 @@ import {
   type ProjectScript,
   type ScopedThreadRef,
   type ThreadId,
-} from "@deckcode/contracts";
-import { projectScriptTerminalInput } from "@deckcode/shared/projectScripts";
+} from "@von/contracts";
+import { projectScriptTerminalInput } from "@von/shared/projectScripts";
 import { type SetStateAction } from "react";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import { MAX_TERMINALS_PER_GROUP } from "../../../types";
 import {
   selectThreadRightPanelState,

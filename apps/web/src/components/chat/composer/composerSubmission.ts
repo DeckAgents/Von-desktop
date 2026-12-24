@@ -1,5 +1,5 @@
-import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@deckcode/contracts";
-import { expandAssistantCitationsForProvider } from "@deckcode/shared/assistantCitations";
+import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@von/contracts";
+import { expandAssistantCitationsForProvider } from "@von/shared/assistantCitations";
 import { msg } from "gt-react";
 
 import { getActiveLocale, m, type MessageResolver } from "../../../i18n/messages";

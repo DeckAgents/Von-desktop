@@ -1,4 +1,4 @@
-import { type NotebookKind, ProviderInstanceId, ThreadId } from "@deckcode/contracts";
+import { type NotebookKind, ProviderInstanceId, ThreadId } from "@von/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
@@ -12,8 +12,8 @@ import * as NetAddress from "effect/net/NetAddress";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import { CHAT_MODE_MCP_CAPABILITY } from "./chatToolPolicy.ts";
 import * as McpInvocationContext from "./McpInvocationContext.ts";
-import * as McpProviderSession from "@deckcode/provider-core/server/mcpSession";
-import { routineSpan } from "@deckcode/shared/observability";
+import * as McpProviderSession from "@von/provider-core/server/mcpSession";
+import { routineSpan } from "@von/shared/observability";
 
 export interface McpCredentialRequest {
   readonly threadId: ThreadId;
@@ -44,7 +44,7 @@ export interface McpSessionRegistryShape {
 export class McpSessionRegistry extends Context.Service<
   McpSessionRegistry,
   McpSessionRegistryShape
->()("deck/mcp/McpSessionRegistry") {}
+>()("von/mcp/McpSessionRegistry") {}
 
 interface AliveMark {
   readonly wallMs: number;

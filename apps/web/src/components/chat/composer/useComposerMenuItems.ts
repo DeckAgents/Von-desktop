@@ -2,11 +2,11 @@ import { useGT, useMessages } from "gt-react";
 import {
   legacyThreadPullRequestKey,
   threadPullRequestKeyOf,
-} from "@deckcode/client-runtime/thread-pull-requests";
+} from "@von/client-runtime/thread-pull-requests";
 import {
   matchComposerEnvironmentItems,
   matchComposerThreadItems,
-} from "@deckcode/client-runtime/composerThreadItems";
+} from "@von/client-runtime/composerThreadItems";
 import { useAtomValue } from "@effect/atom-react";
 import { useState } from "react";
 import type {
@@ -18,19 +18,19 @@ import type {
   ServerProvider,
   ThreadId,
   ThreadPullRequestLink,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   composerPullRequestsFromLinks,
   filterComposerPullRequestMatches,
   withLinkedComposerPullRequestsFirst,
-} from "@deckcode/shared/composerPullRequestMatches";
+} from "@von/shared/composerPullRequestMatches";
 import type { ComposerTrigger } from "../../../composer/composer-logic";
 import type { DraftId } from "../../../stores/composerDraftStore";
 import { basenameOfPath } from "../../../theme/pierre-icons";
 import {
   getProviderSkillsForSlashMenu,
   getProviderSlashCommandsForSlashMenu,
-} from "@deckcode/client-runtime/providerSkills";
+} from "@von/client-runtime/providerSkills";
 import { useVisibleThreadShells } from "~/state/entities";
 import { useEnvironmentIdentities, useEnvironmentMachines } from "~/state/environments";
 import { offersLinkedEnvironmentsAtom } from "~/state/peerLinks";

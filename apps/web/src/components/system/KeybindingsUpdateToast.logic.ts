@@ -1,4 +1,4 @@
-import type { ServerConfigStreamEvent } from "@deckcode/contracts";
+import type { ServerConfigStreamEvent } from "@von/contracts";
 
 const KEYBINDINGS_TOAST_COOLDOWN_MS = 2_000;
 

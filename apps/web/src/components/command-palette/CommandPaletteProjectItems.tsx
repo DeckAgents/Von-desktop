@@ -1,4 +1,4 @@
-import type { EnvironmentId, EnvironmentMachineKind } from "@deckcode/contracts";
+import type { EnvironmentId, EnvironmentMachineKind } from "@von/contracts";
 import { T, useGT } from "gt-react";
 
 import { m, type MessageResolver } from "../../i18n/messages";

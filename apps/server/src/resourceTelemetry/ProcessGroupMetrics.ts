@@ -1,4 +1,4 @@
-import type { ResourceTelemetryProcess } from "@deckcode/contracts";
+import type { ResourceTelemetryProcess } from "@von/contracts";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

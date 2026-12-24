@@ -22,17 +22,17 @@ import {
   type RuntimeMode,
   type ScopedThreadRef,
   type ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Schema from "effect/Schema";
 import { useEffect, useState } from "react";
 import { AsyncResult, Atom, type AtomRegistry } from "effect/reactivity";
 import * as Option from "effect/Option";
-import { parseScopedThreadKey, scopedThreadKey } from "@deckcode/client-runtime/environment";
+import { parseScopedThreadKey, scopedThreadKey } from "@von/client-runtime/environment";
 import type {
   EnvironmentShellState,
   EnvironmentThreadShell,
-} from "@deckcode/client-runtime/state/shell";
-import { draftModelPickMatchesThread } from "@deckcode/shared/model";
+} from "@von/client-runtime/state/shell";
+import { draftModelPickMatchesThread } from "@von/shared/model";
 
 import { writeFileAtomically } from "../lib/atomic-file";
 import { createComposerContextHistory, referencedComposerContext } from "../lib/composerContext";
@@ -42,9 +42,9 @@ import {
   formatComposerContextReference,
   sanitizeComposerContextLabel,
   replaceComposerContextReferences,
-} from "@deckcode/shared/composerContextReferences";
-import { imageMimeType } from "@deckcode/shared/image";
-import { videoMimeType } from "@deckcode/shared/video";
+} from "@von/shared/composerContextReferences";
+import { imageMimeType } from "@von/shared/image";
+import { videoMimeType } from "@von/shared/video";
 import { DraftComposerAttachmentSchema } from "../lib/composer-image-schema";
 import {
   composerAttachmentFileReferenceKey,

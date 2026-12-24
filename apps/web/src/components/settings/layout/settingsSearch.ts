@@ -1,14 +1,14 @@
 import { HOSTED_APP_CHANNEL } from "~/theme/branding";
 import { isElectron } from "~/env";
 import { isMacPlatform, isWindowsPlatform, normalizeSearchText } from "~/lib/utils";
-import { STATIC_KEYBINDING_COMMANDS, type KeybindingCommand } from "@deckcode/contracts";
-import type { EnvironmentId } from "@deckcode/contracts";
-import type { EnvironmentConnectionPhase } from "@deckcode/client-runtime/connection";
+import { STATIC_KEYBINDING_COMMANDS, type KeybindingCommand } from "@von/contracts";
+import type { EnvironmentId } from "@von/contracts";
+import type { EnvironmentConnectionPhase } from "@von/client-runtime/connection";
 import {
   sourceControlClients,
   type SourceControlDefinition,
-} from "@deckcode/client-runtime/source-control-clients";
-import { DEFAULT_KEYBINDINGS } from "@deckcode/shared/keybindings";
+} from "@von/client-runtime/source-control-clients";
+import { DEFAULT_KEYBINDINGS } from "@von/shared/keybindings";
 import * as Schema from "effect/Schema";
 import { decodeMsg, msg, useMessages } from "gt-react";
 import { TYPOGRAPHY_ADVANCED_STORAGE_KEY } from "../../../theme/appearanceFonts";

@@ -1,5 +1,5 @@
 {
-  "name": "@deckcode/source-control-tanstack-source",
+  "name": "@von/source-control-tanstack-source",
   "private": true,
   "type": "module",
   "exports": {
@@ -17,9 +17,9 @@
     "test": "vp test run --config ../../../vite.config.ts --dir ."
   },
   "dependencies": {
-    "@deckcode/contracts": "workspace:*",
-    "@deckcode/shared": "workspace:*",
-    "@deckcode/source-control-core": "workspace:*",
+    "@von/contracts": "workspace:*",
+    "@von/shared": "workspace:*",
+    "@von/source-control-core": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

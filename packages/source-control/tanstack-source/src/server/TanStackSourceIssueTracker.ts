@@ -4,13 +4,13 @@ import {
   type IssueComment,
   type IssueEvent,
   type IssueState,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   IssueTrackerError,
   type IssueScopeTarget,
   type IssueTrackerApi,
   type TrackerIssueSummary,
-} from "@deckcode/source-control-core/server/IssueTracker";
+} from "@von/source-control-core/server/IssueTracker";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

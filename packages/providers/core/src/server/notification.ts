@@ -5,7 +5,7 @@ import type {
   OrchestrationV2Subagent,
   OrchestrationV2TurnItem,
   ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 type NotificationOutcome = OrchestrationV2Notification["outcome"];
 

@@ -12,12 +12,12 @@ import {
   type IssueInvolvement,
   type IssueLinkedPullRequest,
   type IssueViewerPermissions,
-} from "@deckcode/contracts";
-import { decodeJsonResult } from "@deckcode/shared/schemaJson";
+} from "@von/contracts";
+import { decodeJsonResult } from "@von/shared/schemaJson";
 import {
   IssueTrackerError,
   type IssueTrackerApi,
-} from "@deckcode/source-control-core/server/IssueTracker";
+} from "@von/source-control-core/server/IssueTracker";
 
 import * as ForgejoCli from "./ForgejoCli.ts";
 import {

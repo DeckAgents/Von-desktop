@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { m as resolveMessage } from "~/i18n/messages";
 import { ProviderInstanceIcon } from "../../chat/model-picker/ProviderInstanceIcon";
 
@@ -10,9 +10,9 @@ import type { MessageResolver } from "../../../i18n/messages";
 import {
   deriveAvailableInstanceId,
   deriveInstanceId,
-} from "@deckcode/client-runtime/provider-instance-ids";
-import { squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
-import type { ProviderClientDefinition } from "@deckcode/provider-core/client";
+} from "@von/client-runtime/provider-instance-ids";
+import { squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
+import type { ProviderClientDefinition } from "@von/provider-core/client";
 import {
   type AcpRegistrySearchAgent,
   AuthProvidersManageScope,
@@ -22,7 +22,7 @@ import {
   type ProviderInstanceConfig,
   type ProviderInstanceEnvironmentVariable,
   isManagedDriverAllowed,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 import {
   useEnvironmentSettings,

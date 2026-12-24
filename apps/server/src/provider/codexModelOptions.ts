@@ -1,8 +1,8 @@
-import type { ModelSelection } from "@deckcode/contracts";
+import type { ModelSelection } from "@von/contracts";
 import {
   getModelSelectionBooleanOptionValue,
   getModelSelectionStringOptionValue,
-} from "@deckcode/shared/model";
+} from "@von/shared/model";
 
 export function getCodexServiceTierOptionValue(
   modelSelection: ModelSelection | null | undefined,

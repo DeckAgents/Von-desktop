@@ -1,5 +1,5 @@
 import { ChatGptUsageButton } from "../settings/providers/ChatGptUsageButton";
-import { usesChatGptSharing } from "@deckcode/shared/usageLimits";
+import { usesChatGptSharing } from "@von/shared/usageLimits";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import { useAtomValue } from "@effect/atom-react";
 import type { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
@@ -9,19 +9,19 @@ import {
   type EnvironmentId,
   type UsageProviderKind,
   type UsageSummaryInput,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { CircleAlertIcon, ChevronDownIcon, InfoIcon, SlidersHorizontalIcon } from "lucide-react";
 import { T, useGT, useLocale, useMessages, Var } from "gt-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { settlePromise } from "@deckcode/client-runtime/state/runtime";
+import { settlePromise } from "@von/client-runtime/state/runtime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Cause from "effect/Cause";
-import { refreshUsageLimits } from "@deckcode/client-runtime/state/usage";
+import { refreshUsageLimits } from "@von/client-runtime/state/usage";
 import {
   updatingProvidersLabel,
   usageEnvironmentProgress,
   usageLoadingState,
-} from "@deckcode/client-runtime/state/usage-progress";
+} from "@von/client-runtime/state/usage-progress";
 
 import {
   isCompatibleUsageContractVersion,
@@ -29,7 +29,7 @@ import {
   type DailyTotals,
   type HourlyTotals,
   type MergedUsage,
-} from "@deckcode/shared/usageMerge";
+} from "@von/shared/usageMerge";
 
 import { cn } from "../../lib/utils";
 import { usePrimarySettings } from "../../hooks/useSettings";
@@ -53,8 +53,8 @@ import {
   formatTokens,
   formatUsd,
   makeWindow,
-} from "@deckcode/shared/usageFormat";
-import { formatUsageContractMismatch, usageSourceMessages } from "@deckcode/shared/usageFormatCopy";
+} from "@von/shared/usageFormat";
+import { formatUsageContractMismatch, usageSourceMessages } from "@von/shared/usageFormatCopy";
 import { Button, InlineButton } from "../ui/button";
 import { ProviderInstanceIcon } from "../chat/model-picker/ProviderInstanceIcon";
 import {

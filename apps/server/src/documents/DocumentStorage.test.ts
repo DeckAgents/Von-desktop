@@ -1,10 +1,10 @@
 // @effect-diagnostics nodeBuiltinImport:off -- Tests verify real files on disk, so the raw fs and path modules are the point here.
 import { layer } from "@effect/vitest";
-import { ProjectId, ThreadId } from "@deckcode/contracts";
+import { ProjectId, ThreadId } from "@von/contracts";
 import * as NodePathModule from "@effect/platform-node-shared/NodePath";
 import * as NodeFileSystem from "@effect/platform-node-shared/NodeFileSystem";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import * as NodeSqliteClient from "@deckcode/shared/nodeSqliteClient";
+import * as HostProcess from "@von/shared/HostProcess";
+import * as NodeSqliteClient from "@von/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Layer from "effect/Layer";

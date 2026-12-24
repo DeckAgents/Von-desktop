@@ -2,19 +2,19 @@ import {
   type EnvironmentId,
   isProviderSendTurnSupportedImageMimeType,
   PROVIDER_SEND_TURN_MAX_FILE_BYTES,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   clampFileAttachmentUploadBytes,
   fileAttachmentTooLargeMessage,
-} from "@deckcode/client-runtime/state/attachments";
+} from "@von/client-runtime/state/attachments";
 import { msg } from "gt-react";
 
 import type { ComposerFileAttachment, ComposerImageAttachment } from "../../../stores/composerDraftStore";
 import { m, type MessageResolver } from "../../../i18n/messages";
 import { isHeicImageFile } from "../../../lib/imageCompression";
 import { isVideoAttachment, videoMimeType } from "../../../types";
-import { isSvgAttachment } from "@deckcode/shared/image";
-import { isWorkspaceImagePreviewPath } from "@deckcode/shared/mediaPreview";
+import { isSvgAttachment } from "@von/shared/image";
+import { isWorkspaceImagePreviewPath } from "@von/shared/mediaPreview";
 
 type ComposerAttachmentFileKind = "image" | "file" | "unsupported-image";
 

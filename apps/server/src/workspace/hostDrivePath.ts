@@ -1,5 +1,5 @@
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { isWindowsDrivePath } from "@deckcode/shared/path";
+import * as HostProcess from "@von/shared/HostProcess";
+import { isWindowsDrivePath } from "@von/shared/path";
 import * as Effect from "effect/Effect";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";

@@ -2,8 +2,8 @@
 import * as NodeCrypto from "node:crypto";
 import * as NodeFSP from "node:fs/promises";
 
-import { GitCommandError } from "@deckcode/contracts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import { GitCommandError } from "@von/contracts";
+import * as HostProcess from "@von/shared/HostProcess";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";

@@ -1,7 +1,7 @@
 // @effect-diagnostics-next-line nodeBuiltinImport:off -- the SDK's spawn hook returns a Node child process.
 import * as NodeChildProcess from "node:child_process";
 
-import { resolveProviderProbeTimeoutMs } from "@deckcode/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@von/provider-core/server/snapshotProbe";
 import {
   type ClaudeSettings,
   type ModelCapabilities,
@@ -9,7 +9,7 @@ import {
   type ServerProviderModel,
   type ServerProviderSlashCommand,
   type ServerProviderResetCredits,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -20,11 +20,11 @@ import * as Ref from "effect/Ref";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
-import { createModelCapabilities } from "@deckcode/shared/model";
-import { envTrampoline, supportsEnvChdir } from "@deckcode/shared/envTrampoline";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import { createModelCapabilities } from "@von/shared/model";
+import { envTrampoline, supportsEnvChdir } from "@von/shared/envTrampoline";
+import * as HostProcess from "@von/shared/HostProcess";
 import * as SpawnWorker from "../process/SpawnWorker.ts";
-import { resolveSpawnCommand } from "@deckcode/shared/shell";
+import { resolveSpawnCommand } from "@von/shared/shell";
 import {
   query as claudeQuery,
   type ModelInfo as ClaudeModelInfo,
@@ -46,7 +46,7 @@ import {
   providerProbeEnvironment,
   spawnAndCollect,
   type ServerProviderDraft,
-} from "@deckcode/provider-core/server/snapshotProbe";
+} from "@von/provider-core/server/snapshotProbe";
 import { resolveClaudeSdkExecutablePath } from "./Drivers/ClaudeExecutable.ts";
 import {
   claudeSignedOutMessage,
@@ -62,8 +62,8 @@ import {
   filterEnabledProviderSkills,
   readDisabledSkillDirectories,
 } from "../skills/skillPreferences.ts";
-import type { ProviderWorkspaceSnapshot } from "@deckcode/provider-core/server/driver";
-import { makeUnavailableUsageLimits } from "@deckcode/provider-core/server/usageLimits";
+import type { ProviderWorkspaceSnapshot } from "@von/provider-core/server/driver";
+import { makeUnavailableUsageLimits } from "@von/provider-core/server/usageLimits";
 import {
   type ClaudeScopedLimitNames,
   claudeUsageResponseToLimits,

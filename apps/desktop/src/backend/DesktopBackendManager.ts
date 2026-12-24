@@ -26,12 +26,12 @@ import {
   DesktopTelemetryControlMessage,
   type DesktopTelemetryControlMessage as DesktopTelemetryControlMessageValue,
   type DatabaseMigrationProgress,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   databaseMigrationProgress,
   isRunningDatabaseMigrations,
-} from "@deckcode/shared/databaseMigrationLog";
-import { waitForHttpReady as waitForHttpReadyShared } from "@deckcode/shared/httpReadiness";
+} from "@von/shared/databaseMigrationLog";
+import { waitForHttpReady as waitForHttpReadyShared } from "@von/shared/httpReadiness";
 
 import * as DesktopObservability from "../app/DesktopObservability.ts";
 import * as DesktopTelemetryPublisher from "../telemetry/DesktopTelemetryPublisher.ts";

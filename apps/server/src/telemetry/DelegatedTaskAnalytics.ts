@@ -3,7 +3,7 @@
  *
  * @module DelegatedTaskAnalytics
  */
-import type { OrchestrationV2DomainEvent } from "@deckcode/contracts";
+import type { OrchestrationV2DomainEvent } from "@von/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

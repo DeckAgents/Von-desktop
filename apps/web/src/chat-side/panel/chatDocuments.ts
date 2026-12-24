@@ -1,4 +1,4 @@
-import type { GeneratedDocument } from "@deckcode/contracts";
+import type { GeneratedDocument } from "@von/contracts";
 
 import type { TimelineEntry } from "~/utils/session-logic";
 

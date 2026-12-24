@@ -1,5 +1,5 @@
-import type { ServerProviderSkill } from "@deckcode/contracts";
-import { scoreQueryMatch } from "@deckcode/shared/searchRanking";
+import type { ServerProviderSkill } from "@von/contracts";
+import { scoreQueryMatch } from "@von/shared/searchRanking";
 
 /** Lower is better; `null` when the skill does not match. */
 export function scoreSlashSkillQuery(skill: ServerProviderSkill, query: string): number | null {

@@ -60,7 +60,7 @@ export interface NetServiceShape {
 }
 
 export class NetService extends Context.Service<NetService, NetServiceShape>()(
-  "@deckcode/shared/Net/NetService",
+  "@von/shared/Net/NetService",
 ) {}
 
 /** @public */

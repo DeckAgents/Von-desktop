@@ -3,22 +3,22 @@ import {
   AuthOrchestrationOperateScope,
   AuthOrchestrationReadScope,
   EnvironmentHttpApi,
-} from "@deckcode/contracts";
-import { isDevProxiedPath } from "@deckcode/shared/devProxy";
+} from "@von/contracts";
+import { isDevProxiedPath } from "@von/shared/devProxy";
 import {
   injectMcpAppCookieBootstrap,
   injectMcpAppDocumentBootstrap,
   injectMcpAppThemeBootstrap,
-} from "@deckcode/shared/mcpApp";
-import { FILE_PREVIEW_SCROLL_SCRIPT } from "@deckcode/shared/htmlRender";
-import { hostPreviewMimeTypeFromExtension } from "@deckcode/shared/filePreview";
+} from "@von/shared/mcpApp";
+import { FILE_PREVIEW_SCROLL_SCRIPT } from "@von/shared/htmlRender";
+import { hostPreviewMimeTypeFromExtension } from "@von/shared/filePreview";
 import {
   DESKTOP_READINESS_CHALLENGE_MAX_LENGTH,
   DESKTOP_READINESS_CHALLENGE_PARAM,
   DESKTOP_READINESS_PROOF_PATH,
   desktopReadinessProof,
-} from "@deckcode/shared/desktopReadinessProof";
-import { decodeOtlpTraceRecords } from "@deckcode/shared/observability";
+} from "@von/shared/desktopReadinessProof";
+import { decodeOtlpTraceRecords } from "@von/shared/observability";
 import * as ByteSize from "effect/ByteSize";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

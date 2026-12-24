@@ -1,4 +1,4 @@
-import type { GeneratedDocument } from "@deckcode/contracts";
+import type { GeneratedDocument } from "@von/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

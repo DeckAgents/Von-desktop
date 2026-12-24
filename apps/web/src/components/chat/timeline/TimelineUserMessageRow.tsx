@@ -1,6 +1,6 @@
 import { copySnapshot as copySnapshotToClipboard } from "../media/copySnapshot";
 import { InlineAudioPreview } from "../../files/InlineAudioPreview";
-import { filePreviewKind } from "@deckcode/shared/filePreview";
+import { filePreviewKind } from "@von/shared/filePreview";
 import type { MarkdownExtensions } from "~/markdown/wordsHast";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { findRevealRef } from "../markdown/markdownFindContext";
@@ -10,14 +10,14 @@ import {
   type ScheduledTaskId,
   type ServerProviderSkill,
   ThreadId,
-} from "@deckcode/contracts";
-import { scopeThreadRef } from "@deckcode/client-runtime/environment";
-import { resolveUserMessagePresentation } from "@deckcode/client-runtime/user-message";
+} from "@von/contracts";
+import { scopeThreadRef } from "@von/client-runtime/environment";
+import { resolveUserMessagePresentation } from "@von/client-runtime/user-message";
 import { useQuietThreadShell } from "../../../state/entities";
 import { useEnvironment } from "../../../state/environments";
 import { useEnvironmentQuery } from "../../../state/query";
 import { serverEnvironment } from "../../../state/server";
-import { replaceComposerContextReferences } from "@deckcode/shared/composerContextReferences";
+import { replaceComposerContextReferences } from "@von/shared/composerContextReferences";
 import { memo, use, useState, type ReactNode } from "react";
 import {
   createMessageAttachmentPreviewProjector,
@@ -68,12 +68,12 @@ import {
 import {
   collectComposerContextReferences,
   formatComposerContextReference,
-} from "@deckcode/shared/composerContextReferences";
+} from "@von/shared/composerContextReferences";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextClipboardHtml,
   encodeComposerContextFragment,
-} from "@deckcode/shared/composerContextClipboard";
+} from "@von/shared/composerContextClipboard";
 import { chatMarkdownClipboardPayload } from "../../../utils/markdown-clipboard";
 import type { ChatMarkdownContextReference } from "../../composer/ChatMarkdown";
 import { cn } from "~/lib/utils";

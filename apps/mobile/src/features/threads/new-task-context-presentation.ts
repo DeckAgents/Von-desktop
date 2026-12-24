@@ -1,7 +1,7 @@
-import { sanitizeNewRefName } from "@deckcode/shared/git";
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
+import { sanitizeNewRefName } from "@von/shared/git";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
-import { resolveSendEnvMode } from "@deckcode/shared/projectSettings";
+import { resolveSendEnvMode } from "@von/shared/projectSettings";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";

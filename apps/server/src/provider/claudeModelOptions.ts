@@ -1,10 +1,10 @@
-import type { ModelSelection } from "@deckcode/contracts";
+import type { ModelSelection } from "@von/contracts";
 import {
   getModelSelectionBooleanOptionValue,
   getModelSelectionStringOptionValue,
   getProviderOptionDescriptors,
   resolvePromptInjectedEffort,
-} from "@deckcode/shared/model";
+} from "@von/shared/model";
 
 import {
   BUNDLED_CLAUDE_MODEL_CATALOG,

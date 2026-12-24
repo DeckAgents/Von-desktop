@@ -1,4 +1,4 @@
-import type { OrchestrationV2PlanStep } from "@deckcode/contracts";
+import type { OrchestrationV2PlanStep } from "@von/contracts";
 import { useGT } from "gt-react";
 import { CheckCircle2Icon, CircleIcon, ListTodoIcon, Loader2Icon } from "lucide-react";
 import { memo } from "react";

@@ -3,7 +3,7 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import { expandHomePath } from "@deckcode/provider-core/server/pathExpansion";
+import { expandHomePath } from "@von/provider-core/server/pathExpansion";
 import {
   parseTimestampMs,
   tokenCount,
@@ -11,8 +11,8 @@ import {
   type ProviderUsageReader,
   type TranscriptUsageFormat,
   type UsageRecord,
-} from "@deckcode/provider-core/server/usage";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+} from "@von/provider-core/server/usage";
+import * as HostProcess from "@von/shared/HostProcess";
 import type { PiSettings } from "../settings.ts";
 import { PI_ARGUMENTS_WITH_VALUES, resolvePiLaunchArgs } from "./mcpInjection.ts";
 

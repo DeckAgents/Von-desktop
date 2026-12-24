@@ -1,12 +1,12 @@
-import type { ClaudeSettings, ProviderInstanceEnvironment } from "@deckcode/contracts";
+import type { ClaudeSettings, ProviderInstanceEnvironment } from "@von/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import { mergeProviderInstanceEnvironment } from "@deckcode/provider-core/server/instanceEnvironment";
-import { expandHomePath } from "@deckcode/provider-core/server/pathExpansion";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import { mergeProviderInstanceEnvironment } from "@von/provider-core/server/instanceEnvironment";
+import { expandHomePath } from "@von/provider-core/server/pathExpansion";
+import * as HostProcess from "@von/shared/HostProcess";
 
 import { readClaudeSettingsEnv } from "./ClaudeSkills.ts";
 

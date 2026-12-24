@@ -1,14 +1,14 @@
-import type { EnvironmentThreadShell } from "@deckcode/client-runtime/state/shell";
+import type { EnvironmentThreadShell } from "@von/client-runtime/state/shell";
 import type {
   PullRequestSummary,
   ThreadPullRequestKey,
   ThreadPullRequestLink,
   VcsStatusResult,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   sourceControlClients,
   type ChangeRequestTerminology,
-} from "@deckcode/client-runtime/source-control-clients";
+} from "@von/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../lib/changeRequestTerm";
 
 import {
@@ -16,7 +16,7 @@ import {
   resolveThreadCurrentPullRequestLink,
   resolveThreadPullRequestBadge,
   threadPullRequestKeyOf,
-} from "@deckcode/client-runtime/thread-pull-requests";
+} from "@von/client-runtime/thread-pull-requests";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../i18n/messages";

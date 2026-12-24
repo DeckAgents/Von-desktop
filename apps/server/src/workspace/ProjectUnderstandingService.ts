@@ -4,10 +4,10 @@ import {
   ProjectUnderstandingError,
   type ProjectUnderstandingRelatedFile,
   type ProjectUnderstandingState,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
-import * as NodeSqliteClient from "@deckcode/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@von/shared/nodeSqliteClient";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -156,7 +156,7 @@ export class ProjectUnderstandingService extends Context.Service<
       readonly limit?: number | undefined;
     }) => Effect.Effect<ReadonlyArray<ProjectUnderstandingRelatedFile>, ProjectUnderstandingError>;
   }
->()("deck/workspace/ProjectUnderstandingService") {}
+>()("von/workspace/ProjectUnderstandingService") {}
 
 export const make = Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;

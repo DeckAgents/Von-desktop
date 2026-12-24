@@ -1,6 +1,6 @@
-import { threadPullRequestLinkMode } from "@deckcode/client-runtime/thread-pull-request-compatibility";
-import type { PullRequestDetail } from "@deckcode/contracts";
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
+import { threadPullRequestLinkMode } from "@von/client-runtime/thread-pull-request-compatibility";
+import type { PullRequestDetail } from "@von/contracts";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
 import { useAtomValue } from "@effect/atom-react";
 import { Atom } from "effect/reactivity";
 import { useMemo } from "react";

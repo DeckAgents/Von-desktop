@@ -1,5 +1,5 @@
-import type { EnvironmentId, ProjectId } from "@deckcode/contracts";
-import { splitsSurrogatePair } from "@deckcode/shared/assistantCitations";
+import type { EnvironmentId, ProjectId } from "@von/contracts";
+import { splitsSurrogatePair } from "@von/shared/assistantCitations";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { type PullRequestListSort } from "../components/pullRequest/pullRequestListPreferences";

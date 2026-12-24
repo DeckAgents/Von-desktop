@@ -1,19 +1,19 @@
 import { m } from "../../i18n/messages";
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { ThreadDetailsControl } from "../chat/details/ThreadDetailsControl";
 import {
   AuthSettingsWriteScope,
   type EnvironmentId,
   type ProjectScript,
   type DeckProjectFileScript,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { useAtomValue } from "@effect/atom-react";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@deckcode/shared/keybindings";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@von/shared/keybindings";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
-import { projectScriptMenuLabel } from "@deckcode/shared/projectScriptsCopy";
+} from "@von/client-runtime/state/runtime";
+import { projectScriptMenuLabel } from "@von/shared/projectScriptsCopy";
 import { ChevronDownIcon, DownloadIcon, PlusIcon, SettingsIcon, WrenchIcon } from "lucide-react";
 import React, { useState } from "react";
 import { T, useGT, useMessages, Var } from "gt-react";

@@ -2,8 +2,8 @@ import { msg, T, useGT, useMessages } from "gt-react";
 import { useEffect, useImperativeHandle, useRef, useState, type RefObject } from "react";
 import { m } from "~/i18n/messages";
 import { Spinner } from "~/components/ui/spinner";
-import { parseDelimitedPreview } from "@deckcode/shared/delimitedPreview";
-import { formatAttachmentSize } from "@deckcode/client-runtime/state/attachments";
+import { parseDelimitedPreview } from "@von/shared/delimitedPreview";
+import { formatAttachmentSize } from "@von/client-runtime/state/attachments";
 import { useClientSettings } from "~/hooks/useSettings";
 import { FileSurfaceFailure, FileSurfaceLoading, FileSurfaceNotice } from "./fileSurfaceChrome";
 import {

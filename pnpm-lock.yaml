@@ -410,27 +410,27 @@ importers:
       '@crowecawcaw/xa11y':
         specifier: 0.15.4
         version: 0.15.4
-      '@deckcode/client-runtime':
-        specifier: workspace:*
-        version: link:../../packages/core/client-runtime
-      '@deckcode/contracts':
-        specifier: workspace:*
-        version: link:../../packages/core/contracts
-      '@deckcode/shared':
-        specifier: workspace:*
-        version: link:../../packages/core/shared
-      '@deckcode/ssh':
-        specifier: workspace:*
-        version: link:../../packages/infra/ssh
-      '@deckcode/tailscale':
-        specifier: workspace:*
-        version: link:../../packages/infra/tailscale
       '@effect/platform-node':
         specifier: 4.1.5
         version: 4.1.5(bufferutil@4.1.0)(effect@4.1.5(patch_hash=14a7acd734809d8dddbf2c19c4ec01fdd2ffae60a612de42b5ed29860216052a))(redis@6.2.1)(utf-8-validate@6.0.6)
       '@napi-rs/keyring':
         specifier: ^1.3.0
         version: 1.3.0
+      '@von/client-runtime':
+        specifier: workspace:*
+        version: link:../../packages/core/client-runtime
+      '@von/contracts':
+        specifier: workspace:*
+        version: link:../../packages/core/contracts
+      '@von/shared':
+        specifier: workspace:*
+        version: link:../../packages/core/shared
+      '@von/ssh':
+        specifier: workspace:*
+        version: link:../../packages/infra/ssh
+      '@von/tailscale':
+        specifier: workspace:*
+        version: link:../../packages/infra/tailscale
       dbus-next:
         specifier: 0.10.2
         version: 0.10.2(patch_hash=cfff57561b0ee59b5addb3b2e6c6f20906e967507a530ab67e8db8108e520ba4)
@@ -495,12 +495,12 @@ importers:
 
   apps/marketing:
     dependencies:
-      '@deckcode/shared':
-        specifier: workspace:*
-        version: link:../../packages/core/shared
       '@fontsource-variable/inter':
         specifier: ^5.3.0
         version: 5.3.0
+      '@von/shared':
+        specifier: workspace:*
+        version: link:../../packages/core/shared
       astro:
         specifier: ^7.3.5
         version: 7.3.5(@types/node@24.12.4)(@volar/typescript@2.4.28(typescript@6.0.3))(aws4fetch@1.0.20)(idb-keyval@6.2.1)(ioredis@5.11.0(supports-color@8.1.1))(jiti@2.7.0)(terser@5.48.0)(typescript@6.0.3)(unrun@0.2.39)(yaml@2.9.0)
@@ -526,27 +526,6 @@ importers:
       '@clerk/expo-native-components':
         specifier: 0.4.8
         version: 0.4.8(patch_hash=7a808b92da8460750b85818552e13be3fb73d111691c7db76965970351e124e4)(expo@58.0.26)(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(@types/react@19.3.0)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(react@19.3.0)(supports-color@8.1.1)(typescript@6.0.3)
-      '@deckcode/client-runtime':
-        specifier: workspace:*
-        version: link:../../packages/core/client-runtime
-      '@deckcode/contracts':
-        specifier: workspace:*
-        version: link:../../packages/core/contracts
-      '@deckcode/mobile-highlights-native':
-        specifier: file:./modules/deck-highlights
-        version: file:apps/mobile/modules/deck-highlights(react-native-nitro-modules@0.37.2(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(@types/react@19.3.0)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(react@19.3.0))
-      '@deckcode/mobile-review-diff-native':
-        specifier: file:./modules/deck-review-diff
-        version: file:apps/mobile/modules/deck-review-diff
-      '@deckcode/mobile-source-text':
-        specifier: file:./modules/deck-source-text
-        version: file:apps/mobile/modules/deck-source-text(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(@types/react@19.3.0)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(react@19.3.0)
-      '@deckcode/mobile-terminal-native':
-        specifier: file:./modules/deck-terminal
-        version: file:apps/mobile/modules/deck-terminal
-      '@deckcode/shared':
-        specifier: workspace:*
-        version: link:../../packages/core/shared
       '@effect/atom-react':
         specifier: 4.1.5
         version: 4.1.5(effect@4.1.5(patch_hash=14a7acd734809d8dddbf2c19c4ec01fdd2ffae60a612de42b5ed29860216052a))(react@19.3.0)(scheduler@0.28.0)
@@ -601,6 +580,27 @@ importers:
       '@tabler/icons-react-native':
         specifier: ^3.44.0
         version: 3.44.0(react-native-svg@15.16.1(patch_hash=97176e038999aa0812084a77d377c1608f734b186a50529b6b7abec74eff49d8)(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(@types/react@19.3.0)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(react@19.3.0))(react@19.3.0)
+      '@von/client-runtime':
+        specifier: workspace:*
+        version: link:../../packages/core/client-runtime
+      '@von/contracts':
+        specifier: workspace:*
+        version: link:../../packages/core/contracts
+      '@von/mobile-highlights-native':
+        specifier: file:./modules/deck-highlights
+        version: file:apps/mobile/modules/deck-highlights(react-native-nitro-modules@0.37.2(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(@types/react@19.3.0)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(react@19.3.0))
+      '@von/mobile-review-diff-native':
+        specifier: file:./modules/deck-review-diff
+        version: file:apps/mobile/modules/deck-review-diff
+      '@von/mobile-source-text':
+        specifier: file:./modules/deck-source-text
+        version: file:apps/mobile/modules/deck-source-text(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(@types/react@19.3.0)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(react@19.3.0)
+      '@von/mobile-terminal-native':
+        specifier: file:./modules/deck-terminal
+        version: file:apps/mobile/modules/deck-terminal
+      '@von/shared':
+        specifier: workspace:*
+        version: link:../../packages/core/shared
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -836,75 +836,6 @@ importers:
       '@cursor/sdk':
         specifier: 1.5.0
         version: 1.5.0(patch_hash=7fe8889d7916196c56006cf15a39abba4099feb2c567b4030b82a09364cee500)(zod@4.6.7)
-      '@deckcode/issue-tracker-jira':
-        specifier: workspace:*
-        version: link:../../packages/issue-trackers/jira
-      '@deckcode/issue-tracker-linear':
-        specifier: workspace:*
-        version: link:../../packages/issue-trackers/linear
-      '@deckcode/provider-acp':
-        specifier: workspace:*
-        version: link:../../packages/providers/acp
-      '@deckcode/provider-acp-registry':
-        specifier: workspace:*
-        version: link:../../packages/providers/acp-registry
-      '@deckcode/provider-core':
-        specifier: workspace:*
-        version: link:../../packages/providers/core
-      '@deckcode/provider-cursor':
-        specifier: workspace:*
-        version: link:../../packages/providers/cursor
-      '@deckcode/provider-fx':
-        specifier: workspace:*
-        version: link:../../packages/providers/fx
-      '@deckcode/provider-grok':
-        specifier: workspace:*
-        version: link:../../packages/providers/grok
-      '@deckcode/provider-kiro':
-        specifier: workspace:*
-        version: link:../../packages/providers/kiro
-      '@deckcode/provider-muse':
-        specifier: workspace:*
-        version: link:../../packages/providers/muse
-      '@deckcode/provider-openai-compatible':
-        specifier: workspace:*
-        version: link:../../packages/providers/openai-compatible
-      '@deckcode/provider-opencode':
-        specifier: workspace:*
-        version: link:../../packages/providers/opencode
-      '@deckcode/provider-pi':
-        specifier: workspace:*
-        version: link:../../packages/providers/pi
-      '@deckcode/source-control-azure-devops':
-        specifier: workspace:*
-        version: link:../../packages/source-control/azure-devops
-      '@deckcode/source-control-bitbucket':
-        specifier: workspace:*
-        version: link:../../packages/source-control/bitbucket
-      '@deckcode/source-control-core':
-        specifier: workspace:*
-        version: link:../../packages/source-control/core
-      '@deckcode/source-control-cursor-origin':
-        specifier: workspace:*
-        version: link:../../packages/source-control/cursor-origin
-      '@deckcode/source-control-definitions':
-        specifier: workspace:*
-        version: link:../../packages/source-control/definitions
-      '@deckcode/source-control-forgejo':
-        specifier: workspace:*
-        version: link:../../packages/source-control/forgejo
-      '@deckcode/source-control-gitcafe':
-        specifier: workspace:*
-        version: link:../../packages/source-control/gitcafe
-      '@deckcode/source-control-github':
-        specifier: workspace:*
-        version: link:../../packages/source-control/github
-      '@deckcode/source-control-gitlab':
-        specifier: workspace:*
-        version: link:../../packages/source-control/gitlab
-      '@deckcode/source-control-tanstack-source':
-        specifier: workspace:*
-        version: link:../../packages/source-control/tanstack-source
       '@effect/platform-node':
         specifier: 4.1.5
         version: 4.1.5(bufferutil@4.1.0)(effect@4.1.5(patch_hash=14a7acd734809d8dddbf2c19c4ec01fdd2ffae60a612de42b5ed29860216052a))(redis@6.2.1)(utf-8-validate@6.0.6)
@@ -920,6 +851,75 @@ importers:
       '@napi-rs/canvas':
         specifier: 1.0.13
         version: 1.0.13
+      '@von/issue-tracker-jira':
+        specifier: workspace:*
+        version: link:../../packages/issue-trackers/jira
+      '@von/issue-tracker-linear':
+        specifier: workspace:*
+        version: link:../../packages/issue-trackers/linear
+      '@von/provider-acp':
+        specifier: workspace:*
+        version: link:../../packages/providers/acp
+      '@von/provider-acp-registry':
+        specifier: workspace:*
+        version: link:../../packages/providers/acp-registry
+      '@von/provider-core':
+        specifier: workspace:*
+        version: link:../../packages/providers/core
+      '@von/provider-cursor':
+        specifier: workspace:*
+        version: link:../../packages/providers/cursor
+      '@von/provider-fx':
+        specifier: workspace:*
+        version: link:../../packages/providers/fx
+      '@von/provider-grok':
+        specifier: workspace:*
+        version: link:../../packages/providers/grok
+      '@von/provider-kiro':
+        specifier: workspace:*
+        version: link:../../packages/providers/kiro
+      '@von/provider-muse':
+        specifier: workspace:*
+        version: link:../../packages/providers/muse
+      '@von/provider-openai-compatible':
+        specifier: workspace:*
+        version: link:../../packages/providers/openai-compatible
+      '@von/provider-opencode':
+        specifier: workspace:*
+        version: link:../../packages/providers/opencode
+      '@von/provider-pi':
+        specifier: workspace:*
+        version: link:../../packages/providers/pi
+      '@von/source-control-azure-devops':
+        specifier: workspace:*
+        version: link:../../packages/source-control/azure-devops
+      '@von/source-control-bitbucket':
+        specifier: workspace:*
+        version: link:../../packages/source-control/bitbucket
+      '@von/source-control-core':
+        specifier: workspace:*
+        version: link:../../packages/source-control/core
+      '@von/source-control-cursor-origin':
+        specifier: workspace:*
+        version: link:../../packages/source-control/cursor-origin
+      '@von/source-control-definitions':
+        specifier: workspace:*
+        version: link:../../packages/source-control/definitions
+      '@von/source-control-forgejo':
+        specifier: workspace:*
+        version: link:../../packages/source-control/forgejo
+      '@von/source-control-gitcafe':
+        specifier: workspace:*
+        version: link:../../packages/source-control/gitcafe
+      '@von/source-control-github':
+        specifier: workspace:*
+        version: link:../../packages/source-control/github
+      '@von/source-control-gitlab':
+        specifier: workspace:*
+        version: link:../../packages/source-control/gitlab
+      '@von/source-control-tanstack-source':
+        specifier: workspace:*
+        version: link:../../packages/source-control/tanstack-source
       character-entities:
         specifier: 2.0.2
         version: 2.0.2
@@ -981,30 +981,6 @@ importers:
         specifier: ^4.6.5
         version: 4.6.7
     devDependencies:
-      '@deckcode/contracts':
-        specifier: workspace:*
-        version: link:../../packages/core/contracts
-      '@deckcode/secret-provider-core':
-        specifier: workspace:*
-        version: link:../../packages/secrets/core
-      '@deckcode/secret-provider-definitions':
-        specifier: workspace:*
-        version: link:../../packages/secrets/definitions
-      '@deckcode/secret-provider-onepassword':
-        specifier: workspace:*
-        version: link:../../packages/secrets/onepassword
-      '@deckcode/shared':
-        specifier: workspace:*
-        version: link:../../packages/core/shared
-      '@deckcode/ssh':
-        specifier: workspace:*
-        version: link:../../packages/infra/ssh
-      '@deckcode/tailscale':
-        specifier: workspace:*
-        version: link:../../packages/infra/tailscale
-      '@deckcode/web':
-        specifier: workspace:*
-        version: link:../web
       '@effect/graphql-generator':
         specifier: 'catalog:'
         version: 4.1.5(@effect/platform-node@4.1.5(bufferutil@4.1.0)(effect@4.1.5(patch_hash=14a7acd734809d8dddbf2c19c4ec01fdd2ffae60a612de42b5ed29860216052a))(redis@6.2.1)(utf-8-validate@6.0.6))(effect@4.1.5(patch_hash=14a7acd734809d8dddbf2c19c4ec01fdd2ffae60a612de42b5ed29860216052a))
@@ -1026,6 +1002,30 @@ importers:
       '@types/yauzl':
         specifier: ^3.4.0
         version: 3.4.0
+      '@von/contracts':
+        specifier: workspace:*
+        version: link:../../packages/core/contracts
+      '@von/secret-provider-core':
+        specifier: workspace:*
+        version: link:../../packages/secrets/core
+      '@von/secret-provider-definitions':
+        specifier: workspace:*
+        version: link:../../packages/secrets/definitions
+      '@von/secret-provider-onepassword':
+        specifier: workspace:*
+        version: link:../../packages/secrets/onepassword
+      '@von/shared':
+        specifier: workspace:*
+        version: link:../../packages/core/shared
+      '@von/ssh':
+        specifier: workspace:*
+        version: link:../../packages/infra/ssh
+      '@von/tailscale':
+        specifier: workspace:*
+        version: link:../../packages/infra/tailscale
+      '@von/web':
+        specifier: workspace:*
+        version: link:../web
       effect-acp:
         specifier: workspace:*
         version: link:../../packages/protocols/effect-acp
@@ -1071,24 +1071,6 @@ importers:
       '@daypicker/react':
         specifier: ^10.0.1
         version: 10.0.1(@types/react@19.3.0)(react@19.3.0)
-      '@deckcode/client-runtime':
-        specifier: workspace:*
-        version: link:../../packages/core/client-runtime
-      '@deckcode/contracts':
-        specifier: workspace:*
-        version: link:../../packages/core/contracts
-      '@deckcode/provider-core':
-        specifier: workspace:*
-        version: link:../../packages/providers/core
-      '@deckcode/secret-provider-definitions':
-        specifier: workspace:*
-        version: link:../../packages/secrets/definitions
-      '@deckcode/secret-provider-onepassword':
-        specifier: workspace:*
-        version: link:../../packages/secrets/onepassword
-      '@deckcode/shared':
-        specifier: workspace:*
-        version: link:../../packages/core/shared
       '@dnd-kit/core':
         specifier: ^6.3.1
         version: 6.3.1(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -1185,6 +1167,24 @@ importers:
       '@tiptap/starter-kit':
         specifier: ^3.31.3
         version: 3.31.3
+      '@von/client-runtime':
+        specifier: workspace:*
+        version: link:../../packages/core/client-runtime
+      '@von/contracts':
+        specifier: workspace:*
+        version: link:../../packages/core/contracts
+      '@von/provider-core':
+        specifier: workspace:*
+        version: link:../../packages/providers/core
+      '@von/secret-provider-definitions':
+        specifier: workspace:*
+        version: link:../../packages/secrets/definitions
+      '@von/secret-provider-onepassword':
+        specifier: workspace:*
+        version: link:../../packages/secrets/onepassword
+      '@von/shared':
+        specifier: workspace:*
+        version: link:../../packages/core/shared
       canvas-confetti:
         specifier: 1.9.4
         version: 1.9.4
@@ -1339,57 +1339,57 @@ importers:
 
   packages/core/client-runtime:
     dependencies:
-      '@deckcode/contracts':
-        specifier: workspace:*
-        version: link:../contracts
-      '@deckcode/issue-tracker-linear':
-        specifier: workspace:*
-        version: link:../../issue-trackers/linear
-      '@deckcode/provider-acp-registry':
-        specifier: workspace:*
-        version: link:../../providers/acp-registry
-      '@deckcode/provider-core':
-        specifier: workspace:*
-        version: link:../../providers/core
-      '@deckcode/provider-cursor':
-        specifier: workspace:*
-        version: link:../../providers/cursor
-      '@deckcode/provider-fx':
-        specifier: workspace:*
-        version: link:../../providers/fx
-      '@deckcode/provider-grok':
-        specifier: workspace:*
-        version: link:../../providers/grok
-      '@deckcode/provider-kiro':
-        specifier: workspace:*
-        version: link:../../providers/kiro
-      '@deckcode/provider-muse':
-        specifier: workspace:*
-        version: link:../../providers/muse
-      '@deckcode/provider-openai-compatible':
-        specifier: workspace:*
-        version: link:../../providers/openai-compatible
-      '@deckcode/provider-opencode':
-        specifier: workspace:*
-        version: link:../../providers/opencode
-      '@deckcode/provider-pi':
-        specifier: workspace:*
-        version: link:../../providers/pi
-      '@deckcode/secret-provider-definitions':
-        specifier: workspace:*
-        version: link:../../secrets/definitions
-      '@deckcode/shared':
-        specifier: workspace:*
-        version: link:../shared
-      '@deckcode/source-control-core':
-        specifier: workspace:*
-        version: link:../../source-control/core
-      '@deckcode/source-control-definitions':
-        specifier: workspace:*
-        version: link:../../source-control/definitions
       '@pierre/diffs':
         specifier: 1.7.0-beta.4
         version: 1.7.0-beta.4(patch_hash=7edcdd484a99c7ec0b2667499c4cb21d113ec9bea1f8570c0b0a030d33bbf1cd)(@shikijs/themes@4.2.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      '@von/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@von/issue-tracker-linear':
+        specifier: workspace:*
+        version: link:../../issue-trackers/linear
+      '@von/provider-acp-registry':
+        specifier: workspace:*
+        version: link:../../providers/acp-registry
+      '@von/provider-core':
+        specifier: workspace:*
+        version: link:../../providers/core
+      '@von/provider-cursor':
+        specifier: workspace:*
+        version: link:../../providers/cursor
+      '@von/provider-fx':
+        specifier: workspace:*
+        version: link:../../providers/fx
+      '@von/provider-grok':
+        specifier: workspace:*
+        version: link:../../providers/grok
+      '@von/provider-kiro':
+        specifier: workspace:*
+        version: link:../../providers/kiro
+      '@von/provider-muse':
+        specifier: workspace:*
+        version: link:../../providers/muse
+      '@von/provider-openai-compatible':
+        specifier: workspace:*
+        version: link:../../providers/openai-compatible
+      '@von/provider-opencode':
+        specifier: workspace:*
+        version: link:../../providers/opencode
+      '@von/provider-pi':
+        specifier: workspace:*
+        version: link:../../providers/pi
+      '@von/secret-provider-definitions':
+        specifier: workspace:*
+        version: link:../../secrets/definitions
+      '@von/shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@von/source-control-core':
+        specifier: workspace:*
+        version: link:../../source-control/core
+      '@von/source-control-definitions':
+        specifier: workspace:*
+        version: link:../../source-control/definitions
       '@zip.js/zip.js':
         specifier: 2.25.0
         version: 2.25.0(patch_hash=cb3596293f7a8a6cfe3fade1ab0be9aa33accc3e96e14c1fc8e17bcd333fdb36)
@@ -1446,15 +1446,15 @@ importers:
 
   packages/core/shared:
     dependencies:
-      '@deckcode/contracts':
-        specifier: workspace:*
-        version: link:../contracts
       '@noble/curves':
         specifier: 'catalog:'
         version: 1.9.1
       '@noble/hashes':
         specifier: 'catalog:'
         version: 1.8.0
+      '@von/contracts':
+        specifier: workspace:*
+        version: link:../contracts
       effect:
         specifier: 4.1.5
         version: 4.1.5(patch_hash=14a7acd734809d8dddbf2c19c4ec01fdd2ffae60a612de42b5ed29860216052a)
@@ -1543,10 +1543,10 @@ importers:
 
   packages/infra/ssh:
     dependencies:
-      '@deckcode/contracts':
+      '@von/contracts':
         specifier: workspace:*
         version: link:../../core/contracts
-      '@deckcode/shared':
+      '@von/shared':
         specifier: workspace:*
         version: link:../../core/shared
       effect:
@@ -1568,10 +1568,10 @@ importers:
 
   packages/infra/tailscale:
     dependencies:
-      '@deckcode/contracts':
+      '@von/contracts':
         specifier: workspace:*
         version: link:../../core/contracts
-      '@deckcode/shared':
+      '@von/shared':
         specifier: workspace:*
         version: link:../../core/shared
       effect:
@@ -1590,10 +1590,10 @@ importers:
 
   packages/issue-trackers/jira:
     dependencies:
-      '@deckcode/contracts':
+      '@von/contracts':
         specifier: workspace:*
         version: link:../../core/contracts
-      '@deckcode/source-control-core':
+      '@von/source-control-core':
         specifier: workspace:*
         version: link:../../source-control/core
       effect:
@@ -1621,10 +1621,10 @@ importers:
 
   packages/issue-trackers/linear:
     dependencies:
-      '@deckcode/contracts':
+      '@von/contracts':
         specifier: workspace:*
         version: link:../../core/contracts
-      '@deckcode/source-control-core':
+      '@von/source-control-core':
         specifier: workspace:*
         version: link:../../source-control/core
       effect:
@@ -1690,13 +1690,13 @@ importers:
 
   packages/providers/acp:
     dependencies:
-      '@deckcode/contracts':
+      '@von/contracts':
         specifier: workspace:*
         version: link:../../core/contracts
-      '@deckcode/provider-core':
+      '@von/provider-core':
         specifier: workspace:*
         version: link:../core
-      '@deckcode/shared':
+      '@von/shared':
         specifier: workspace:*
         version: link:../../core/shared
       diff:
@@ -1724,21 +1724,21 @@ importers:
 
   packages/providers/acp-registry:
     dependencies:
-      '@deckcode/contracts':
-        specifier: workspace:*
-        version: link:../../core/contracts
-      '@deckcode/provider-acp':
-        specifier: workspace:*
-        version: link:../acp
-      '@deckcode/provider-core':
-        specifier: workspace:*
-        version: link:../core
-      '@deckcode/shared':
-        specifier: workspace:*
-        version: link:../../core/shared
       '@noble/hashes':
         specifier: 'catalog:'
         version: 1.8.0
+      '@von/contracts':
+        specifier: workspace:*
+        version: link:../../core/contracts
+      '@von/provider-acp':
+        specifier: workspace:*
+        version: link:../acp
+      '@von/provider-core':
+        specifier: workspace:*
+        version: link:../core
+      '@von/shared':
+        specifier: workspace:*
+        version: link:../../core/shared
       effect:
         specifier: 4.1.5
         version: 4.1.5(patch_hash=14a7acd734809d8dddbf2c19c4ec01fdd2ffae60a612de42b5ed29860216052a)
@@ -1761,10 +1761,10 @@ importers:
 
   packages/providers/core:
     dependencies:
-      '@deckcode/contracts':
+      '@von/contracts':
         specifier: workspace:*
         version: link:../../core/contracts
-      '@deckcode/shared':
+      '@von/shared':
         specifier: workspace:*
         version: link:../../core/shared
       effect:
@@ -1789,13 +1789,13 @@ importers:
       '@cursor/sdk':
         specifier: 1.5.0
         version: 1.5.0(patch_hash=7fe8889d7916196c56006cf15a39abba4099feb2c567b4030b82a09364cee500)(zod@4.6.7)
-      '@deckcode/contracts':
+      '@von/contracts':
         specifier: workspace:*
         version: link:../../core/contracts
-      '@deckcode/provider-core':
+      '@von/provider-core':
         specifier: workspace:*
         version: link:../core
-      '@deckcode/shared':
+      '@von/shared':
         specifier: workspace:*
         version: link:../../core/shared
       effect:
@@ -1823,16 +1823,16 @@ importers:
 
   packages/providers/fx:
     dependencies:
-      '@deckcode/contracts':
+      '@von/contracts':
         specifier: workspace:*
         version: link:../../core/contracts
-      '@deckcode/provider-acp':
+      '@von/provider-acp':
         specifier: workspace:*
         version: link:../acp
-      '@deckcode/provider-core':
+      '@von/provider-core':
         specifier: workspace:*
         version: link:../core
-      '@deckcode/shared':
+      '@von/shared':
         specifier: workspace:*
         version: link:../../core/shared
       effect:
@@ -1857,16 +1857,16 @@ importers:
 
   packages/providers/grok:
     dependencies:
-      '@deckcode/contracts':
+      '@von/contracts':
         specifier: workspace:*
         version: link:../../core/contracts
-      '@deckcode/provider-acp':
+      '@von/provider-acp':
         specifier: workspace:*
         version: link:../acp
-      '@deckcode/provider-core':
+      '@von/provider-core':
         specifier: workspace:*
         version: link:../core
-      '@deckcode/shared':
+      '@von/shared':
         specifier: workspace:*
         version: link:../../core/shared
       effect:
@@ -1891,16 +1891,16 @@ importers:
 
   packages/providers/kiro:
     dependencies:
-      '@deckcode/contracts':
+      '@von/contracts':
         specifier: workspace:*
         version: link:../../core/contracts
-      '@deckcode/provider-acp':
+      '@von/provider-acp':
         specifier: workspace:*
         version: link:../acp
-      '@deckcode/provider-core':
+      '@von/provider-core':
         specifier: workspace:*
         version: link:../core
-      '@deckcode/shared':
+      '@von/shared':
         specifier: workspace:*
         version: link:../../core/shared
       effect:
@@ -1925,18 +1925,18 @@ importers:
 
   packages/providers/muse:
     dependencies:
-      '@deckcode/contracts':
-        specifier: workspace:*
-        version: link:../../core/contracts
-      '@deckcode/provider-core':
-        specifier: workspace:*
-        version: link:../core
-      '@deckcode/shared':
-        specifier: workspace:*
-        version: link:../../core/shared
       '@muse-code/sdk':
         specifier: 1.4.6
         version: 1.4.6(patch_hash=7b495b607fc5d76b444c7c4d58821e839726a30e6f3c53564f0d59f2d5b42101)(@types/node@24.12.4)
+      '@von/contracts':
+        specifier: workspace:*
+        version: link:../../core/contracts
+      '@von/provider-core':
+        specifier: workspace:*
+        version: link:../core
+      '@von/shared':
+        specifier: workspace:*
+        version: link:../../core/shared
       effect:
         specifier: 4.1.5
         version: 4.1.5(patch_hash=14a7acd734809d8dddbf2c19c4ec01fdd2ffae60a612de42b5ed29860216052a)
@@ -1956,13 +1956,13 @@ importers:
 
   packages/providers/openai-compatible:
     dependencies:
-      '@deckcode/contracts':
+      '@von/contracts':
         specifier: workspace:*
         version: link:../../core/contracts
-      '@deckcode/provider-core':
+      '@von/provider-core':
         specifier: workspace:*
         version: link:../core
-      '@deckcode/shared':
+      '@von/shared':
         specifier: workspace:*
         version: link:../../core/shared
       effect:
@@ -1984,15 +1984,6 @@ importers:
 
   packages/providers/opencode:
     dependencies:
-      '@deckcode/contracts':
-        specifier: workspace:*
-        version: link:../../core/contracts
-      '@deckcode/provider-core':
-        specifier: workspace:*
-        version: link:../core
-      '@deckcode/shared':
-        specifier: workspace:*
-        version: link:../../core/shared
       '@opencode-ai/sdk':
         specifier: ^1.3.15
         version: 1.15.13
@@ -2005,6 +1996,15 @@ importers:
       '@opencode/schema':
         specifier: 2.0.28
         version: 2.0.28
+      '@von/contracts':
+        specifier: workspace:*
+        version: link:../../core/contracts
+      '@von/provider-core':
+        specifier: workspace:*
+        version: link:../core
+      '@von/shared':
+        specifier: workspace:*
+        version: link:../../core/shared
       effect:
         specifier: 4.1.5
         version: 4.1.5(patch_hash=14a7acd734809d8dddbf2c19c4ec01fdd2ffae60a612de42b5ed29860216052a)
@@ -2024,13 +2024,13 @@ importers:
 
   packages/providers/pi:
     dependencies:
-      '@deckcode/contracts':
+      '@von/contracts':
         specifier: workspace:*
         version: link:../../core/contracts
-      '@deckcode/provider-core':
+      '@von/provider-core':
         specifier: workspace:*
         version: link:../core
-      '@deckcode/shared':
+      '@von/shared':
         specifier: workspace:*
         version: link:../../core/shared
       effect:
@@ -2052,7 +2052,7 @@ importers:
 
   packages/secrets/core:
     dependencies:
-      '@deckcode/contracts':
+      '@von/contracts':
         specifier: workspace:*
         version: link:../../core/contracts
       effect:
@@ -2074,25 +2074,25 @@ importers:
 
   packages/secrets/definitions:
     dependencies:
-      '@deckcode/secret-provider-core':
+      '@von/secret-provider-core':
         specifier: workspace:*
         version: link:../core
-      '@deckcode/secret-provider-onepassword':
+      '@von/secret-provider-onepassword':
         specifier: workspace:*
         version: link:../onepassword
 
   packages/secrets/onepassword:
     dependencies:
-      '@deckcode/contracts':
+      '@von/contracts':
         specifier: workspace:*
         version: link:../../core/contracts
-      '@deckcode/provider-core':
+      '@von/provider-core':
         specifier: workspace:*
         version: link:../../providers/core
-      '@deckcode/secret-provider-core':
+      '@von/secret-provider-core':
         specifier: workspace:*
         version: link:../core
-      '@deckcode/shared':
+      '@von/shared':
         specifier: workspace:*
         version: link:../../core/shared
       effect:
@@ -2114,13 +2114,13 @@ importers:
 
   packages/source-control/azure-devops:
     dependencies:
-      '@deckcode/contracts':
+      '@von/contracts':
         specifier: workspace:*
         version: link:../../core/contracts
-      '@deckcode/shared':
+      '@von/shared':
         specifier: workspace:*
         version: link:../../core/shared
-      '@deckcode/source-control-core':
+      '@von/source-control-core':
         specifier: workspace:*
         version: link:../core
       diff:
@@ -2145,16 +2145,16 @@ importers:
 
   packages/source-control/bitbucket:
     dependencies:
-      '@deckcode/contracts':
+      '@von/contracts':
         specifier: workspace:*
         version: link:../../core/contracts
-      '@deckcode/provider-core':
+      '@von/provider-core':
         specifier: workspace:*
         version: link:../../providers/core
-      '@deckcode/shared':
+      '@von/shared':
         specifier: workspace:*
         version: link:../../core/shared
-      '@deckcode/source-control-core':
+      '@von/source-control-core':
         specifier: workspace:*
         version: link:../core
       effect:
@@ -2176,10 +2176,10 @@ importers:
 
   packages/source-control/core:
     dependencies:
-      '@deckcode/contracts':
+      '@von/contracts':
         specifier: workspace:*
         version: link:../../core/contracts
-      '@deckcode/shared':
+      '@von/shared':
         specifier: workspace:*
         version: link:../../core/shared
       effect:
@@ -2198,21 +2198,21 @@ importers:
 
   packages/source-control/cursor-origin:
     dependencies:
-      '@deckcode/contracts':
-        specifier: workspace:*
-        version: link:../../core/contracts
-      '@deckcode/provider-core':
-        specifier: workspace:*
-        version: link:../../providers/core
-      '@deckcode/shared':
-        specifier: workspace:*
-        version: link:../../core/shared
-      '@deckcode/source-control-core':
-        specifier: workspace:*
-        version: link:../core
       '@effect/platform-node':
         specifier: 4.1.5
         version: 4.1.5(bufferutil@4.1.0)(effect@4.1.5(patch_hash=14a7acd734809d8dddbf2c19c4ec01fdd2ffae60a612de42b5ed29860216052a))(redis@6.2.1)(utf-8-validate@6.0.6)
+      '@von/contracts':
+        specifier: workspace:*
+        version: link:../../core/contracts
+      '@von/provider-core':
+        specifier: workspace:*
+        version: link:../../providers/core
+      '@von/shared':
+        specifier: workspace:*
+        version: link:../../core/shared
+      '@von/source-control-core':
+        specifier: workspace:*
+        version: link:../core
       effect:
         specifier: 4.1.5
         version: 4.1.5(patch_hash=14a7acd734809d8dddbf2c19c4ec01fdd2ffae60a612de42b5ed29860216052a)
@@ -2229,46 +2229,46 @@ importers:
 
   packages/source-control/definitions:
     dependencies:
-      '@deckcode/source-control-azure-devops':
+      '@von/source-control-azure-devops':
         specifier: workspace:*
         version: link:../azure-devops
-      '@deckcode/source-control-bitbucket':
+      '@von/source-control-bitbucket':
         specifier: workspace:*
         version: link:../bitbucket
-      '@deckcode/source-control-core':
+      '@von/source-control-core':
         specifier: workspace:*
         version: link:../core
-      '@deckcode/source-control-cursor-origin':
+      '@von/source-control-cursor-origin':
         specifier: workspace:*
         version: link:../cursor-origin
-      '@deckcode/source-control-forgejo':
+      '@von/source-control-forgejo':
         specifier: workspace:*
         version: link:../forgejo
-      '@deckcode/source-control-gitcafe':
+      '@von/source-control-gitcafe':
         specifier: workspace:*
         version: link:../gitcafe
-      '@deckcode/source-control-github':
+      '@von/source-control-github':
         specifier: workspace:*
         version: link:../github
-      '@deckcode/source-control-gitlab':
+      '@von/source-control-gitlab':
         specifier: workspace:*
         version: link:../gitlab
-      '@deckcode/source-control-tanstack-source':
+      '@von/source-control-tanstack-source':
         specifier: workspace:*
         version: link:../tanstack-source
 
   packages/source-control/forgejo:
     dependencies:
-      '@deckcode/contracts':
+      '@von/contracts':
         specifier: workspace:*
         version: link:../../core/contracts
-      '@deckcode/provider-core':
+      '@von/provider-core':
         specifier: workspace:*
         version: link:../../providers/core
-      '@deckcode/shared':
+      '@von/shared':
         specifier: workspace:*
         version: link:../../core/shared
-      '@deckcode/source-control-core':
+      '@von/source-control-core':
         specifier: workspace:*
         version: link:../core
       effect:
@@ -2290,16 +2290,16 @@ importers:
 
   packages/source-control/gitcafe:
     dependencies:
-      '@deckcode/contracts':
+      '@von/contracts':
         specifier: workspace:*
         version: link:../../core/contracts
-      '@deckcode/provider-core':
+      '@von/provider-core':
         specifier: workspace:*
         version: link:../../providers/core
-      '@deckcode/shared':
+      '@von/shared':
         specifier: workspace:*
         version: link:../../core/shared
-      '@deckcode/source-control-core':
+      '@von/source-control-core':
         specifier: workspace:*
         version: link:../core
       effect:
@@ -2318,21 +2318,21 @@ importers:
 
   packages/source-control/github:
     dependencies:
-      '@deckcode/contracts':
-        specifier: workspace:*
-        version: link:../../core/contracts
-      '@deckcode/provider-core':
-        specifier: workspace:*
-        version: link:../../providers/core
-      '@deckcode/shared':
-        specifier: workspace:*
-        version: link:../../core/shared
-      '@deckcode/source-control-core':
-        specifier: workspace:*
-        version: link:../core
       '@effect/platform-node':
         specifier: 4.1.5
         version: 4.1.5(bufferutil@4.1.0)(effect@4.1.5(patch_hash=14a7acd734809d8dddbf2c19c4ec01fdd2ffae60a612de42b5ed29860216052a))(redis@6.2.1)(utf-8-validate@6.0.6)
+      '@von/contracts':
+        specifier: workspace:*
+        version: link:../../core/contracts
+      '@von/provider-core':
+        specifier: workspace:*
+        version: link:../../providers/core
+      '@von/shared':
+        specifier: workspace:*
+        version: link:../../core/shared
+      '@von/source-control-core':
+        specifier: workspace:*
+        version: link:../core
       effect:
         specifier: 4.1.5
         version: 4.1.5(patch_hash=14a7acd734809d8dddbf2c19c4ec01fdd2ffae60a612de42b5ed29860216052a)
@@ -2355,13 +2355,13 @@ importers:
 
   packages/source-control/gitlab:
     dependencies:
-      '@deckcode/contracts':
+      '@von/contracts':
         specifier: workspace:*
         version: link:../../core/contracts
-      '@deckcode/shared':
+      '@von/shared':
         specifier: workspace:*
         version: link:../../core/shared
-      '@deckcode/source-control-core':
+      '@von/source-control-core':
         specifier: workspace:*
         version: link:../core
       effect:
@@ -2383,13 +2383,13 @@ importers:
 
   packages/source-control/tanstack-source:
     dependencies:
-      '@deckcode/contracts':
+      '@von/contracts':
         specifier: workspace:*
         version: link:../../core/contracts
-      '@deckcode/shared':
+      '@von/shared':
         specifier: workspace:*
         version: link:../../core/shared
-      '@deckcode/source-control-core':
+      '@von/source-control-core':
         specifier: workspace:*
         version: link:../core
       effect:
@@ -2408,15 +2408,6 @@ importers:
 
   scripts:
     dependencies:
-      '@deckcode/contracts':
-        specifier: workspace:*
-        version: link:../packages/core/contracts
-      '@deckcode/shared':
-        specifier: workspace:*
-        version: link:../packages/core/shared
-      '@deckcode/tailscale':
-        specifier: workspace:*
-        version: link:../packages/infra/tailscale
       '@e2e-dev/mobile':
         specifier: 0.12.6
         version: 0.12.6(e2e@0.24.0)
@@ -2435,6 +2426,15 @@ importers:
       '@oxlint/plugins':
         specifier: ^1.63.0
         version: 1.94.0
+      '@von/contracts':
+        specifier: workspace:*
+        version: link:../packages/core/contracts
+      '@von/shared':
+        specifier: workspace:*
+        version: link:../packages/core/shared
+      '@von/tailscale':
+        specifier: workspace:*
+        version: link:../packages/infra/tailscale
       agent-device:
         specifier: 0.21.41
         version: 0.21.41
@@ -3410,23 +3410,6 @@ packages:
     peerDependenciesMeta:
       '@types/react':
         optional: true
-
-  '@deckcode/mobile-highlights-native@file:apps/mobile/modules/deck-highlights':
-    resolution: {directory: apps/mobile/modules/deck-highlights, type: directory}
-    peerDependencies:
-      react-native-nitro-modules: '*'
-
-  '@deckcode/mobile-review-diff-native@file:apps/mobile/modules/deck-review-diff':
-    resolution: {directory: apps/mobile/modules/deck-review-diff, type: directory}
-
-  '@deckcode/mobile-source-text@file:apps/mobile/modules/deck-source-text':
-    resolution: {directory: apps/mobile/modules/deck-source-text, type: directory}
-    peerDependencies:
-      react: '*'
-      react-native: '*'
-
-  '@deckcode/mobile-terminal-native@file:apps/mobile/modules/deck-terminal':
-    resolution: {directory: apps/mobile/modules/deck-terminal, type: directory}
 
   '@dimforge/rapier3d-compat@0.12.0':
     resolution: {integrity: sha512-uekIGetywIgopfD97oDL5PfeezkFpNhwlzlaEYNOA0N6ghdsOvh/HYjSMek5Q2O1PYvRSDFcqFVJl4r4ZBwOow==}
@@ -6998,6 +6981,23 @@ packages:
     peerDependenciesMeta:
       typescript:
         optional: true
+
+  '@von/mobile-highlights-native@file:apps/mobile/modules/deck-highlights':
+    resolution: {directory: apps/mobile/modules/deck-highlights, type: directory}
+    peerDependencies:
+      react-native-nitro-modules: '*'
+
+  '@von/mobile-review-diff-native@file:apps/mobile/modules/deck-review-diff':
+    resolution: {directory: apps/mobile/modules/deck-review-diff, type: directory}
+
+  '@von/mobile-source-text@file:apps/mobile/modules/deck-source-text':
+    resolution: {directory: apps/mobile/modules/deck-source-text, type: directory}
+    peerDependencies:
+      react: '*'
+      react-native: '*'
+
+  '@von/mobile-terminal-native@file:apps/mobile/modules/deck-terminal':
+    resolution: {directory: apps/mobile/modules/deck-terminal, type: directory}
 
   '@vscode/emmet-helper@2.11.0':
     resolution: {integrity: sha512-QLxjQR3imPZPQltfbWRnHU6JecWTF1QSWhx3GAKQpslx7y3Dp6sIIXhKjiUJ/BR9FX8PVthjr9PD6pNwOJfAzw==}
@@ -13501,19 +13501,6 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.0
 
-  '@deckcode/mobile-highlights-native@file:apps/mobile/modules/deck-highlights(react-native-nitro-modules@0.37.2(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(@types/react@19.3.0)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(react@19.3.0))':
-    dependencies:
-      react-native-nitro-modules: 0.37.2(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(@types/react@19.3.0)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(react@19.3.0)
-
-  '@deckcode/mobile-review-diff-native@file:apps/mobile/modules/deck-review-diff': {}
-
-  '@deckcode/mobile-source-text@file:apps/mobile/modules/deck-source-text(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(@types/react@19.3.0)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(react@19.3.0)':
-    dependencies:
-      react: 19.3.0
-      react-native: 0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(@types/react@19.3.0)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1)(utf-8-validate@6.0.6)
-
-  '@deckcode/mobile-terminal-native@file:apps/mobile/modules/deck-terminal': {}
-
   '@dimforge/rapier3d-compat@0.12.0': {}
 
   '@dnd-kit/accessibility@3.1.1(react@19.3.0)':
@@ -16828,6 +16815,19 @@ snapshots:
       vscode-uri: 3.1.0
     optionalDependencies:
       typescript: 6.0.3
+
+  '@von/mobile-highlights-native@file:apps/mobile/modules/deck-highlights(react-native-nitro-modules@0.37.2(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(@types/react@19.3.0)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(react@19.3.0))':
+    dependencies:
+      react-native-nitro-modules: 0.37.2(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(@types/react@19.3.0)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(react@19.3.0)
+
+  '@von/mobile-review-diff-native@file:apps/mobile/modules/deck-review-diff': {}
+
+  '@von/mobile-source-text@file:apps/mobile/modules/deck-source-text(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(@types/react@19.3.0)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(react@19.3.0)':
+    dependencies:
+      react: 19.3.0
+      react-native: 0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(@types/react@19.3.0)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1)(utf-8-validate@6.0.6)
+
+  '@von/mobile-terminal-native@file:apps/mobile/modules/deck-terminal': {}
 
   '@vscode/emmet-helper@2.11.0':
     dependencies:

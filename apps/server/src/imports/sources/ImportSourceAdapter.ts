@@ -1,4 +1,4 @@
-import type { ImportedProject, ImportedThread, ImportSourceId } from "@deckcode/contracts";
+import type { ImportedProject, ImportedThread, ImportSourceId } from "@von/contracts";
 
 /** Result of auto-detecting a source on the environment host. */
 export interface AdapterDetection {

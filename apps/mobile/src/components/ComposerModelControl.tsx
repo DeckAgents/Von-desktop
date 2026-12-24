@@ -1,9 +1,9 @@
-import type { ModelSelection, ProviderDriverKind } from "@deckcode/contracts";
+import type { ModelSelection, ProviderDriverKind } from "@von/contracts";
 import { useGT, useMessages } from "gt-react-native";
 import {
   buildTraitsTriggerDisplay,
   getPromptControlledTraits,
-} from "@deckcode/client-runtime/model-traits";
+} from "@von/client-runtime/model-traits";
 import type { ModelOption } from "../lib/modelOptions";
 import { resolveProviderOptionDescriptors } from "../lib/providerOptions";
 import { AppText as Text } from "./ui/AppText";

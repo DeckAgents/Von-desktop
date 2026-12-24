@@ -1,5 +1,5 @@
-import type { ScopedThreadRef } from "@deckcode/contracts";
-import { threadContextRecord } from "@deckcode/shared/composerContextReferences";
+import type { ScopedThreadRef } from "@von/contracts";
+import { threadContextRecord } from "@von/shared/composerContextReferences";
 
 export type ThreadContextDropRef = ScopedThreadRef & { readonly title?: string };
 

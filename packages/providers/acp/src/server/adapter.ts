@@ -33,14 +33,14 @@ import {
   type ThreadId,
   isRuntimeModeAbove,
   type TurnTokenUsage,
-} from "@deckcode/contracts";
-import { AgentScope, AgentScopeThreadId } from "@deckcode/shared/AgentScope";
-import { parseGrepOutput } from "@deckcode/shared/grepOutput";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { HTML_RENDER_TOOL_NAME } from "@deckcode/shared/htmlRender";
-import { modelSelectionsEqual } from "@deckcode/shared/model";
-import { type SelfInvocation, selfInvocationArgs } from "@deckcode/shared/nodeRuntime";
-import { resolveT3McpToolId } from "@deckcode/shared/deckMcpToolPresentation";
+} from "@von/contracts";
+import { AgentScope, AgentScopeThreadId } from "@von/shared/AgentScope";
+import { parseGrepOutput } from "@von/shared/grepOutput";
+import * as HostProcess from "@von/shared/HostProcess";
+import { HTML_RENDER_TOOL_NAME } from "@von/shared/htmlRender";
+import { modelSelectionsEqual } from "@von/shared/model";
+import { type SelfInvocation, selfInvocationArgs } from "@von/shared/nodeRuntime";
+import { resolveT3McpToolId } from "@von/shared/deckMcpToolPresentation";
 import {
   compactDynamicToolOutput,
   compactT3McpToolOutput,
@@ -48,7 +48,7 @@ import {
   mcpToolResultOutput,
   omitToolOutputImageData,
   toolOutputImages,
-} from "@deckcode/shared/toolOutput";
+} from "@von/shared/toolOutput";
 import { FILE_HEADERS_ONLY, formatPatch, structuredPatch } from "diff";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
@@ -79,13 +79,13 @@ import {
   formatReadToolLabel,
   formatSearchToolLabel,
   searchToolLabelParts,
-} from "@deckcode/shared/toolActivity";
-import { isWorkspaceImagePreviewPath } from "@deckcode/shared/mediaPreview";
-import * as ProviderHost from "@deckcode/provider-core/server/ProviderHost";
+} from "@von/shared/toolActivity";
+import { isWorkspaceImagePreviewPath } from "@von/shared/mediaPreview";
+import * as ProviderHost from "@von/provider-core/server/ProviderHost";
 import { makeAcpMcpOverAcpBridge, type AcpMcpOverAcpBridge } from "./mcpOverAcpBridge.ts";
-import { mcpToolPresentation } from "@deckcode/provider-core/server/mcpToolPresentation";
-import * as McpProviderSessions from "@deckcode/provider-core/server/McpProviderSessions";
-import * as McpProviderSession from "@deckcode/provider-core/server/mcpSession";
+import { mcpToolPresentation } from "@von/provider-core/server/mcpToolPresentation";
+import * as McpProviderSessions from "@von/provider-core/server/McpProviderSessions";
+import * as McpProviderSession from "@von/provider-core/server/mcpSession";
 import {
   applyAcpAgentTerminalUpdate,
   MAX_AGENT_TERMINAL_OUTPUT_CHARS,
@@ -137,30 +137,30 @@ import * as AcpSessionRuntime from "./AcpSessionRuntime.ts";
 import {
   deckAcpPromptWithInstructions,
   type DeckAcpInstructionState,
-} from "@deckcode/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@deckcode/provider-core/server/runtimeInstructions";
-import * as IdAllocator from "@deckcode/provider-core/server/IdAllocator";
-import type * as ProviderContinuationRequests from "@deckcode/provider-core/server/ProviderContinuationRequests";
+} from "@von/provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@von/provider-core/server/runtimeInstructions";
+import * as IdAllocator from "@von/provider-core/server/IdAllocator";
+import type * as ProviderContinuationRequests from "@von/provider-core/server/ProviderContinuationRequests";
 import {
   type BackgroundWork,
   type BackgroundWorkReport,
   backgroundWorkNotification,
-} from "@deckcode/provider-core/server/notification";
+} from "@von/provider-core/server/notification";
 import {
   makeProviderFailure,
   makeProviderRetryTurnItem,
-} from "@deckcode/provider-core/server/failure";
-import { acpSelectionTransition } from "@deckcode/provider-core/server/selectionTransition";
+} from "@von/provider-core/server/failure";
+import { acpSelectionTransition } from "@von/provider-core/server/selectionTransition";
 import {
   isProviderNativeImageAttachment,
   providerMessageTextWithAttachmentPaths,
-} from "@deckcode/provider-core/server/attachmentPrompt";
+} from "@von/provider-core/server/attachmentPrompt";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@deckcode/provider-core/server/subagentProjection";
-import * as ProviderAdapter from "@deckcode/provider-core/server/ProviderAdapter";
+} from "@von/provider-core/server/subagentProjection";
+import * as ProviderAdapter from "@von/provider-core/server/ProviderAdapter";
 
 export const ACP_PROTOCOL = "acp.ndjson-jsonrpc" as const;
 

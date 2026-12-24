@@ -46,7 +46,7 @@ export default mergeConfig(
       tasks: {
         build: {
           command: "node scripts/build.ts",
-          dependsOn: ["@deckcode/web#build"],
+          dependsOn: ["@von/web#build"],
           cache: false,
         },
         // A local tsbuildinfo is leftover build state, not a typecheck input.

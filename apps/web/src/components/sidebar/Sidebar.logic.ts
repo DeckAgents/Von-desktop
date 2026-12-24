@@ -1,54 +1,54 @@
-import type { EnvironmentServerConfig } from "@deckcode/client-runtime/connection";
-import { scopeThreadRef, scopedThreadKey } from "@deckcode/client-runtime/environment";
-import { resolveThreadWorkingStartedAt } from "@deckcode/client-runtime/state/models";
-import { isShownUnderParent } from "@deckcode/client-runtime/state/threads";
-import { backgroundWorkHoldsCompletion } from "@deckcode/shared/orchestrationV2PendingBackgroundWork";
-import { threadPullRequestSearchTerms } from "@deckcode/shared/threadPullRequests";
+import type { EnvironmentServerConfig } from "@von/client-runtime/connection";
+import { scopeThreadRef, scopedThreadKey } from "@von/client-runtime/environment";
+import { resolveThreadWorkingStartedAt } from "@von/client-runtime/state/models";
+import { isShownUnderParent } from "@von/client-runtime/state/threads";
+import { backgroundWorkHoldsCompletion } from "@von/shared/orchestrationV2PendingBackgroundWork";
+import { threadPullRequestSearchTerms } from "@von/shared/threadPullRequests";
 import * as React from "react";
 import { msg } from "gt-react";
 import { m, type MessageResolver } from "../../i18n/messages";
 import {
   isAtomCommandInterrupted,
   type AtomCommandResult,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import { defaultAnimateLayoutChanges, type AnimateLayoutChanges } from "@dnd-kit/sortable";
 import {
   threadSearchMatchKey,
   threadSearchSubject,
   type ThreadSearchShell,
-} from "@deckcode/client-runtime/state/thread-search";
+} from "@von/client-runtime/state/thread-search";
 import {
   foldSearchQuery,
   rankSearchItems,
   scoreThreadSearch,
-} from "@deckcode/shared/paletteSearch";
+} from "@von/shared/paletteSearch";
 import {
   type ContextMenuItem,
   type EnvironmentId,
   type ResolvedKeybindingsConfig,
   type ScopedThreadRef,
   type ThreadId,
-} from "@deckcode/contracts";
-import type { SidebarProjectSortOrder, SidebarThreadSortOrder } from "@deckcode/contracts/settings";
+} from "@von/contracts";
+import type { SidebarProjectSortOrder, SidebarThreadSortOrder } from "@von/contracts/settings";
 import type { AsyncResult } from "effect/reactivity";
 import {
   effectiveSnoozed,
   hasUnseenRunFailure,
   type ThreadSnoozeShell,
-} from "@deckcode/client-runtime/state/thread-settled";
+} from "@von/client-runtime/state/thread-settled";
 import {
   getThreadSortTimestamp,
   planPinnedReorder,
   sortThreads,
   toSortableTimestamp,
   type ThreadSortInput,
-} from "@deckcode/client-runtime/state/thread-sort";
+} from "@von/client-runtime/state/thread-sort";
 import type { SidebarThreadSummary, Thread } from "../../types";
 import { normalizeSearchText } from "../../lib/utils";
 import { isLatestRunSettled } from "../../utils/session-logic";
-import { THREAD_STATUS_TEXT } from "@deckcode/client-runtime/state/thread-activity-announcement";
+import { THREAD_STATUS_TEXT } from "@von/client-runtime/state/thread-activity-announcement";
 import { observeIntersection } from "../../lib/observeIntersection";
-import { deadlineAfter, deadlineStore, type ClockStore } from "@deckcode/client-runtime/clock";
+import { deadlineAfter, deadlineStore, type ClockStore } from "@von/client-runtime/clock";
 import { useDeadlinePassed } from "../../hooks/useDeadline";
 import { legacyProjectCwdPreferenceKey } from "../../stores/uiStateStore";
 import { isElectron } from "../../env";
@@ -1127,14 +1127,14 @@ export function firstValidTimestampMs(
   return 0;
 }
 
-export { sortActiveThreadsByOrderKey as sortThreadsForSidebar } from "@deckcode/client-runtime/state/thread-sort";
+export { sortActiveThreadsByOrderKey as sortThreadsForSidebar } from "@von/client-runtime/state/thread-sort";
 export {
   sortInboxThreadsByReturn,
   sortWorkingThreadsBySend,
-} from "@deckcode/client-runtime/state/thread-inbox";
+} from "@von/client-runtime/state/thread-inbox";
 
-export { pinOrderKeyBetween } from "@deckcode/client-runtime/state/thread-sort";
-export { sortPinnedThreadsByOrderKey as sortPinnedThreadsForSidebar } from "@deckcode/client-runtime/state/thread-sort";
+export { pinOrderKeyBetween } from "@von/client-runtime/state/thread-sort";
+export { sortPinnedThreadsByOrderKey as sortPinnedThreadsForSidebar } from "@von/client-runtime/state/thread-sort";
 
 const EMPTY_CONTENT_MATCH_KEYS: ReadonlySet<string> = new Set<string>();
 

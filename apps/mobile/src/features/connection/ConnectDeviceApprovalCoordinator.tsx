@@ -1,11 +1,11 @@
 import { msg } from "gt-react-native";
-import { unseenConnectDevices } from "@deckcode/client-runtime/connect-device-notices";
+import { unseenConnectDevices } from "@von/client-runtime/connect-device-notices";
 import {
   AuthAccessWriteScope,
   type AuthConnectDevice,
   type AuthPairingLink,
   type EnvironmentId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { Fragment, useEffect, useEffectEvent } from "react";
 
 import * as Dialog from "../../components/ui/Dialog";

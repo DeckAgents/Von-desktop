@@ -1,4 +1,4 @@
-import type { EnvironmentId, PullRequestContextMetadata } from "@deckcode/contracts";
+import type { EnvironmentId, PullRequestContextMetadata } from "@von/contracts";
 import { useGT } from "gt-react";
 import { CircleDashedIcon, FilmIcon, ImageIcon } from "lucide-react";
 import {

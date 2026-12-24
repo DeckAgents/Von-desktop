@@ -5,8 +5,8 @@ import {
   type VcsRefreshStatusResult,
   type VcsStatusResult,
   WS_METHODS,
-} from "@deckcode/contracts";
-import { applyGitStatusStreamEvent } from "@deckcode/shared/git";
+} from "@von/contracts";
+import { applyGitStatusStreamEvent } from "@von/shared/git";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";

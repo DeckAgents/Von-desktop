@@ -8,10 +8,10 @@ import { OtlpExporter, OtlpSerialization, OtlpTracer } from "effect/observabilit
 import {
   settleAsyncResult,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
-import { safeErrorLogAttributes } from "@deckcode/client-runtime/errors";
+} from "@von/client-runtime/state/runtime";
+import { safeErrorLogAttributes } from "@von/client-runtime/errors";
 import { resolvePrimaryEnvironmentHttpUrl } from "../environments/primary";
-import { releaseChannelOf, releaseResourceAttributes } from "@deckcode/shared/releaseResource";
+import { releaseChannelOf, releaseResourceAttributes } from "@von/shared/releaseResource";
 import * as ClientTracer from "./clientTracer";
 import * as PrimaryEnvironmentHttpLayer from "../environments/primary/httpLayer";
 import { isElectron } from "../env";

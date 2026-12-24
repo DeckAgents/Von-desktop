@@ -12,8 +12,8 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as EffectAcpErrors from "effect-acp/errors";
 import type * as EffectAcpSchema from "effect-acp/compat";
 import * as NodeBuffer from "node:buffer";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { gitForWindowsBash, SpawnExecutableResolution } from "@deckcode/shared/shell";
+import * as HostProcess from "@von/shared/HostProcess";
+import { gitForWindowsBash, SpawnExecutableResolution } from "@von/shared/shell";
 
 const MAX_LIVE_TERMINALS = 16;
 const MAX_UNRELEASED_TERMINALS = 64;

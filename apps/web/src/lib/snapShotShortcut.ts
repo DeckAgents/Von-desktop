@@ -5,8 +5,8 @@ import {
   type KeybindingShortcut,
   type SnapShotModifier,
   type SnapShotShortcut,
-} from "@deckcode/contracts";
-import { parseKeybindingShortcut } from "@deckcode/shared/keybindings";
+} from "@von/contracts";
+import { parseKeybindingShortcut } from "@von/shared/keybindings";
 
 import { formatShortcutKeyLabel, formatShortcutLabel, shortcutConflictKey } from "../utils/keybindings";
 import { isMacPlatform, isWindowsPlatform } from "./utils";

@@ -1,9 +1,9 @@
-import { createAdvertisedEndpoint } from "@deckcode/shared/advertisedEndpoint";
+import { createAdvertisedEndpoint } from "@von/shared/advertisedEndpoint";
 import {
   ExecutionEnvironmentDescriptor,
   type AdvertisedEndpoint,
   type AdvertisedEndpointProvider,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   buildTailscaleHttpsBaseUrl,
   isTailscaleIpv4Address,
@@ -11,7 +11,7 @@ import {
   probeTailscaleHttpsEndpoint,
   readTailscaleStatus,
   type TailscaleStatus,
-} from "@deckcode/tailscale";
+} from "@von/tailscale";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as HttpClient from "effect/http/HttpClient";

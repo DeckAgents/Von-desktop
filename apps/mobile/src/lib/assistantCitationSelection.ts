@@ -1,9 +1,9 @@
-import { markdownMathRanges } from "@deckcode/shared/markdownMath";
-import { createAssistantTextSelector } from "@deckcode/shared/assistantCitations";
+import { markdownMathRanges } from "@von/shared/markdownMath";
+import { createAssistantTextSelector } from "@von/shared/assistantCitations";
 import {
   splitCodexArtifactTemplateMarkdown,
   renderCodexInlineDirectivesAsMarkdown,
-} from "@deckcode/shared/codexMarkdownDirectives";
+} from "@von/shared/codexMarkdownDirectives";
 import { splitMarkdownDetails } from "./markdownDetails";
 import {
   markdownReferenceDefinitions,

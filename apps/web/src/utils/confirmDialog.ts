@@ -1,4 +1,4 @@
-import type { ConfirmDialogOptions, ConfirmDialogVariant } from "@deckcode/contracts";
+import type { ConfirmDialogOptions, ConfirmDialogVariant } from "@von/contracts";
 
 export type ConfirmDialogState =
   | { readonly status: "idle" }

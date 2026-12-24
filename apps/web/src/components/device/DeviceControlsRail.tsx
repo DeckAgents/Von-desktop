@@ -1,4 +1,4 @@
-import type { DeviceHostSummary, DevicePlatform } from "@deckcode/contracts";
+import type { DeviceHostSummary, DevicePlatform } from "@von/contracts";
 import {
   Camera,
   ChevronLeft,

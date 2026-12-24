@@ -1,4 +1,4 @@
-import { stripDisplayedPlanMarkdown, proposedPlanTitle } from "@deckcode/shared/proposedPlanText";
+import { stripDisplayedPlanMarkdown, proposedPlanTitle } from "@von/shared/proposedPlanText";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "../i18n/messages";

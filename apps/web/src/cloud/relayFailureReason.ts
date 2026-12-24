@@ -1,4 +1,4 @@
-import { ManagedRelay, relayRequestFailureDetail } from "@deckcode/client-runtime/relay";
+import { ManagedRelay, relayRequestFailureDetail } from "@von/client-runtime/relay";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
 

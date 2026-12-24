@@ -21,11 +21,11 @@ import {
   type SourceControlRepositoryCloneUrls,
   type SourceControlRepositoryInfo,
   type SourceControlRepositoryLookupInput,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 import * as ServerConfig from "../config.ts";
-import { expandHomePath } from "@deckcode/provider-core/server/pathExpansion";
-import * as SourceControlRateLimit from "@deckcode/source-control-core/server/SourceControlRateLimit";
+import { expandHomePath } from "@von/provider-core/server/pathExpansion";
+import * as SourceControlRateLimit from "@von/source-control-core/server/SourceControlRateLimit";
 import {
   gitLfsDownloadProgressLine,
   isGitFilterProgressLine,
@@ -33,10 +33,10 @@ import {
   type GitCloneProgressLine,
 } from "../project/gitCloneProgress.ts";
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
-import * as SourceControlProvider from "@deckcode/source-control-core/server/SourceControlProvider";
+import * as SourceControlProvider from "@von/source-control-core/server/SourceControlProvider";
 import * as SourceControlProviderRegistry from "./SourceControlProviderRegistry.ts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { cloneUrlForProtocol, cloneUrlProtocol } from "@deckcode/shared/cloneUrl";
+import * as HostProcess from "@von/shared/HostProcess";
+import { cloneUrlForProtocol, cloneUrlProtocol } from "@von/shared/cloneUrl";
 const isSourceControlRepositoryError = Schema.is(SourceControlRepositoryError);
 const isSourceControlProviderError = Schema.is(SourceControlProviderError);
 const isGitCommandError = Schema.is(GitCommandError);
@@ -61,7 +61,7 @@ export class SourceControlRepositoryService extends Context.Service<
       input: SourceControlPublishRepositoryInput,
     ) => Effect.Effect<SourceControlPublishRepositoryResult, SourceControlRepositoryError>;
   }
->()("deck/sourceControl/SourceControlRepositoryService") {}
+>()("von/sourceControl/SourceControlRepositoryService") {}
 
 export interface SourceControlPreparedClone {
   readonly destinationPath: string;

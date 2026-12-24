@@ -1,4 +1,4 @@
-import { AuthPreviewOperateScope, type EnvironmentId } from "@deckcode/contracts";
+import { AuthPreviewOperateScope, type EnvironmentId } from "@von/contracts";
 import type { AnyRouter } from "@tanstack/react-router";
 import { msg } from "gt-react";
 
@@ -19,7 +19,7 @@ import {
 import { createScratchProjectActions } from "../hooks/useScratchProject";
 import { getClientSettings } from "../hooks/useSettings";
 import { startNewThreadFromContext } from "../lib/chatThreadActions";
-import { selectProjectGroupingSettings } from "@deckcode/client-runtime/state/project-grouping";
+import { selectProjectGroupingSettings } from "@von/client-runtime/state/project-grouping";
 import { selectActiveRightPanel, useRightPanelStore } from "../stores/rightPanelStore";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { buildSidebarProjectSnapshots } from "../utils/sidebarProjectGrouping";

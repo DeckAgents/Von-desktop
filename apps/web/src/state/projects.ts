@@ -1,13 +1,13 @@
-import { createEnvironmentProjectAtoms } from "@deckcode/client-runtime/state/projects";
-import { createProjectEnvironmentAtoms } from "@deckcode/client-runtime/state/projects";
-import { createEnvironmentRpcQueryAtomFamily } from "@deckcode/client-runtime/state/runtime";
-import { WS_METHODS } from "@deckcode/contracts";
+import { createEnvironmentProjectAtoms } from "@von/client-runtime/state/projects";
+import { createProjectEnvironmentAtoms } from "@von/client-runtime/state/projects";
+import { createEnvironmentRpcQueryAtomFamily } from "@von/client-runtime/state/runtime";
+import { WS_METHODS } from "@von/contracts";
 
 import { environmentCatalog } from "../connection/catalog";
 import { connectionAtomRuntime } from "../connection/runtime";
 import { environmentShell, environmentSnapshotAtom, expectsPrimaryEnvironment } from "./shell";
-import { parseScopedProjectKey } from "@deckcode/client-runtime/environment";
-import { AVAILABLE_CONNECTION_STATE } from "@deckcode/client-runtime/connection";
+import { parseScopedProjectKey } from "@von/client-runtime/environment";
+import { AVAILABLE_CONNECTION_STATE } from "@von/client-runtime/connection";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { serverEnvironment } from "./server";
 

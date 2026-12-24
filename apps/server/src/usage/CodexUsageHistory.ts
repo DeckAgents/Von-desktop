@@ -1,6 +1,6 @@
-import { ModelSelection } from "@deckcode/contracts";
-import type { UsageSpeed } from "@deckcode/provider-core/server/usage";
-import * as NodeSqliteClient from "@deckcode/shared/nodeSqliteClient";
+import { ModelSelection } from "@von/contracts";
+import type { UsageSpeed } from "@von/provider-core/server/usage";
+import * as NodeSqliteClient from "@von/shared/nodeSqliteClient";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -38,7 +38,7 @@ export class CodexUsageHistory extends Context.Service<
       CodexUsageHistoryReadError
     >;
   }
->()("deck/usage/CodexUsageHistory") {}
+>()("von/usage/CodexUsageHistory") {}
 
 const make = Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;

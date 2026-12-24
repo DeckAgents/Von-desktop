@@ -1,8 +1,8 @@
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import type { EnvironmentThreadShell } from "@deckcode/client-runtime/state/models";
-import { scopedThreadKey, scopeThreadRef } from "@deckcode/client-runtime/environment";
-import type { ContextMenuSource } from "@deckcode/contracts";
+import type { EnvironmentThreadShell } from "@von/client-runtime/state/models";
+import { scopedThreadKey, scopeThreadRef } from "@von/client-runtime/environment";
+import type { ContextMenuSource } from "@von/contracts";
 import { ChevronDownIcon, FolderIcon, FolderOpenIcon, SquarePenIcon } from "lucide-react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { memo } from "react";

@@ -1,4 +1,4 @@
-import { OrchestratorMcpFailure } from "@deckcode/contracts";
+import { OrchestratorMcpFailure } from "@von/contracts";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 

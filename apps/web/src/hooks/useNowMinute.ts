@@ -1,4 +1,4 @@
-import { minuteTick } from "@deckcode/client-runtime/clock";
+import { minuteTick } from "@von/client-runtime/clock";
 import { useSyncExternalStore } from "react";
 
 export function useNowMinute(): string {

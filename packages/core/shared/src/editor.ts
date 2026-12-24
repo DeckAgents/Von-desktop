@@ -1,4 +1,4 @@
-import type { EDITORS } from "@deckcode/contracts";
+import type { EDITORS } from "@von/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";

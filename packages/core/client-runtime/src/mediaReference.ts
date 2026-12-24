@@ -1,6 +1,6 @@
-import { isWindowsAbsolutePath } from "@deckcode/shared/path";
+import { isWindowsAbsolutePath } from "@von/shared/path";
 
-import { safeDecodeURIComponent } from "@deckcode/shared/markdownLinks";
+import { safeDecodeURIComponent } from "@von/shared/markdownLinks";
 
 export type MediaReference =
   | {

@@ -1,6 +1,6 @@
 import PptxGenJS from "pptxgenjs";
 
-import type { DocumentBlock, DocumentContent, DeckSlide } from "@deckcode/contracts";
+import type { DocumentBlock, DocumentContent, DeckSlide } from "@von/contracts";
 
 import { renderChartPng, renderDiagramPng } from "./charts.ts";
 

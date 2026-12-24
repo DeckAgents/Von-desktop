@@ -8,8 +8,8 @@ import {
   hasRelayRoute,
   presentConnectionDiagnosis,
   type EnvironmentPresentation,
-} from "@deckcode/client-runtime/connection";
-import type { EnvironmentId } from "@deckcode/contracts";
+} from "@von/client-runtime/connection";
+import type { EnvironmentId } from "@von/contracts";
 import Constants from "expo-constants";
 import { AsyncResult } from "effect/reactivity";
 import { View } from "react-native";

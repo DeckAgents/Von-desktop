@@ -1,5 +1,5 @@
 import { type ComposerImageAttachment, type DraftId } from "../../../stores/composerDraftStore";
-import { type ScopedThreadRef } from "@deckcode/contracts";
+import { type ScopedThreadRef } from "@von/contracts";
 import {
   getPendingSnapShotAnimations,
   pendingSnapShotAnimationIdsForTarget,

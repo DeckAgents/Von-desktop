@@ -1,7 +1,7 @@
-import { settlePromise, squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
+import { settlePromise, squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
 import { AsyncResult } from "effect/reactivity";
-import type { EnvironmentId, ThreadId } from "@deckcode/contracts";
-import { formatDiffCount } from "@deckcode/client-runtime/diff-count";
+import type { EnvironmentId, ThreadId } from "@von/contracts";
+import { formatDiffCount } from "@von/client-runtime/diff-count";
 import { LegendList } from "@legendapp/list/react-native";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import { AppBar } from "../../components/ui/AppBar";

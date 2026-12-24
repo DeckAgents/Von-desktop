@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@deckcode/contracts";
-import type { SourceControlDefinition } from "@deckcode/client-runtime/source-control-clients";
+import type { EnvironmentId } from "@von/contracts";
+import type { SourceControlDefinition } from "@von/client-runtime/source-control-clients";
 import * as Equal from "effect/Equal";
 import { T } from "gt-react";
 import { useState } from "react";

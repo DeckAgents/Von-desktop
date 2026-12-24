@@ -1,7 +1,7 @@
-import type { EnvironmentPresentation, NetworkStatus } from "@deckcode/client-runtime/connection";
-import type { EnvironmentCatalogState } from "@deckcode/client-runtime/state/connections";
-import type { EnvironmentId } from "@deckcode/contracts";
-import { createEnvironmentSummaryAtoms } from "@deckcode/client-runtime/state/presentation";
+import type { EnvironmentPresentation, NetworkStatus } from "@von/client-runtime/connection";
+import type { EnvironmentCatalogState } from "@von/client-runtime/state/connections";
+import type { EnvironmentId } from "@von/contracts";
+import { createEnvironmentSummaryAtoms } from "@von/client-runtime/state/presentation";
 import { Atom } from "effect/reactivity";
 
 import { projectWorkspaceConnectionState } from "./workspaceModel";

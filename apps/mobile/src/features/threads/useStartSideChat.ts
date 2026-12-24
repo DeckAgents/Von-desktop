@@ -1,18 +1,18 @@
-import { scopeThreadRef } from "@deckcode/client-runtime/environment";
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
-import type { StartThreadTurnInput } from "@deckcode/client-runtime/operations";
+import { scopeThreadRef } from "@von/client-runtime/environment";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
+import type { StartThreadTurnInput } from "@von/client-runtime/operations";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import {
   MessageId,
   ThreadId,
   type ModelSelection,
   type RuntimeMode,
   type ScopedThreadRef,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { msg, useGT } from "gt-react-native";
 import { m } from "../../i18n/messages";
 

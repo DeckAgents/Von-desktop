@@ -1,5 +1,5 @@
-import { usesChatGptSharing } from "@deckcode/shared/usageLimits";
-import type { ServerProvider } from "@deckcode/contracts";
+import { usesChatGptSharing } from "@von/shared/usageLimits";
+import type { ServerProvider } from "@von/contracts";
 import { T, useGT } from "gt-react";
 import { useId } from "react";
 import { OpenAI } from "../../common/Icons";

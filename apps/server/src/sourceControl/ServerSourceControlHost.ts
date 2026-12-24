@@ -1,5 +1,5 @@
-import * as SecretResolver from "@deckcode/secret-provider-core/server/SecretResolver";
-import * as SourceControlHost from "@deckcode/source-control-core/server/SourceControlHost";
+import * as SecretResolver from "@von/secret-provider-core/server/SecretResolver";
+import * as SourceControlHost from "@von/source-control-core/server/SourceControlHost";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 

@@ -5,8 +5,8 @@ import {
   assetUrlStateFromResult,
   blockedAssetUrlState,
   EMPTY_ASSET_URL_ATOM,
-} from "@deckcode/client-runtime/state/assets";
-import { AssetResource, type AssetCreateUrlResult, EnvironmentId } from "@deckcode/contracts";
+} from "@von/client-runtime/state/assets";
+import { AssetResource, type AssetCreateUrlResult, EnvironmentId } from "@von/contracts";
 import * as Schema from "effect/Schema";
 import { AsyncResult, Atom } from "effect/reactivity";
 

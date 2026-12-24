@@ -1,4 +1,4 @@
-import { normalizeHost } from "@deckcode/source-control-core/server/pullRequestUtils";
+import { normalizeHost } from "@von/source-control-core/server/pullRequestUtils";
 import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

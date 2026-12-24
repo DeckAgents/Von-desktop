@@ -4,7 +4,7 @@ import {
   isModifierPairShortcut,
   type DesktopSnapShotSetupAction,
   type DesktopSnapShotState,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { useState, type ReactNode } from "react";
 import { MacAccessibilityIcon, MacScreenRecordingIcon } from "../../common/Icons";
 import { CaptureShortcutConfig } from "./CaptureShortcutConfig";

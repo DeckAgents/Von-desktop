@@ -1,8 +1,8 @@
 import { useGT, useMessages } from "gt-react-native";
 import { useAtom, useAtomValue } from "@effect/atom-react";
-import { serverUpdateFailureText } from "@deckcode/client-runtime/state/server";
-import { squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
-import type { EnvironmentId } from "@deckcode/contracts";
+import { serverUpdateFailureText } from "@von/client-runtime/state/server";
+import { squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
+import type { EnvironmentId } from "@von/contracts";
 import { AsyncResult } from "effect/reactivity";
 import { useState } from "react";
 import { View } from "react-native";

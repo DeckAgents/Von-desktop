@@ -4,8 +4,8 @@ export const config: VercelConfig = {
   git: {
     deploymentEnabled: false,
   },
-  installCommand: "npm install -g vite-plus && vp install --filter '@deckcode/marketing...'",
-  buildCommand: "vp run --filter @deckcode/marketing build",
+  installCommand: "npm install -g vite-plus && vp install --filter '@von/marketing...'",
+  buildCommand: "vp run --filter @von/marketing build",
   outputDirectory: "dist",
   // One URL per page: `/download/` and `/download` both served 200 before, which splits ranking signals.
   trailingSlash: false,

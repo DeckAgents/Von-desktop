@@ -6,13 +6,13 @@ import type {
   ProviderDriverKind,
   ProviderInstanceId,
   OrchestrationV2Subagent,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   resolveSubagentMetadata,
   subagentDetailPreview,
-} from "@deckcode/client-runtime/state/subagent-display";
-import { readSelectedEffortValue } from "@deckcode/client-runtime/state/thread-execution";
-import { resolveSelectableModel } from "@deckcode/shared/model";
+} from "@von/client-runtime/state/subagent-display";
+import { readSelectedEffortValue } from "@von/client-runtime/state/thread-execution";
+import { resolveSelectableModel } from "@von/shared/model";
 import { getTraitsSpeedDisplay, TraitsSpeedIcon } from "../model-picker/TraitsSpeed";
 import { useGT, useMessages } from "gt-react";
 import type { ReactNode } from "react";

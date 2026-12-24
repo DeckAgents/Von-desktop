@@ -1,19 +1,19 @@
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../lib/changeRequestTerm";
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
 import * as Dialog from "../components/ui/Dialog";
 import {
   type EnvironmentProject,
   type EnvironmentThreadShell,
-} from "@deckcode/client-runtime/state/shell";
+} from "@von/client-runtime/state/shell";
 import {
   type AtomCommand,
   type AtomCommandResult,
   reportAtomCommandResult,
-} from "@deckcode/client-runtime/state/runtime";
-import { threadFamilyRead, type ThreadFamilyRead } from "@deckcode/client-runtime/state/threads";
-import { deriveThreadTitleSeed } from "@deckcode/client-runtime/operations";
-import { managedRuntimeModeDenial } from "@deckcode/client-runtime/contract-labels";
+} from "@von/client-runtime/state/runtime";
+import { threadFamilyRead, type ThreadFamilyRead } from "@von/client-runtime/state/threads";
+import { deriveThreadTitleSeed } from "@von/client-runtime/operations";
+import { managedRuntimeModeDenial } from "@von/client-runtime/contract-labels";
 import {
   AuthOrchestrationOperateScope,
   CommandId,
@@ -22,8 +22,8 @@ import {
   MessageId,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   type EnvironmentId,
-} from "@deckcode/contracts";
-import { buildTemporaryWorktreeBranchName } from "@deckcode/shared/git";
+} from "@von/contracts";
+import { buildTemporaryWorktreeBranchName } from "@von/shared/git";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";

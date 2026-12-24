@@ -1,5 +1,5 @@
-import { deadlineAfter } from "@deckcode/client-runtime/clock";
-import type { EnvironmentId } from "@deckcode/contracts";
+import { deadlineAfter } from "@von/client-runtime/clock";
+import type { EnvironmentId } from "@von/contracts";
 import { useState } from "react";
 
 import { useDeadlinePassed } from "./useDeadline";

@@ -1,4 +1,4 @@
-import type { ReviewRiskLabel, ReviewTestsStatus } from "@deckcode/contracts";
+import type { ReviewRiskLabel, ReviewTestsStatus } from "@von/contracts";
 
 export const DEFAULT_LARGE_CHANGE_LINES = 400;
 

@@ -1,7 +1,7 @@
-import { PASTED_TEXT_ATTACHMENT_THRESHOLD_BYTES } from "@deckcode/client-runtime/text-paste";
-import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@deckcode/contracts";
-import { collectComposerInlineTokens } from "@deckcode/shared/composerInlineTokens";
-import { markdownMathRanges } from "@deckcode/shared/markdownMath";
+import { PASTED_TEXT_ATTACHMENT_THRESHOLD_BYTES } from "@von/client-runtime/text-paste";
+import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@von/contracts";
+import { collectComposerInlineTokens } from "@von/shared/composerInlineTokens";
+import { markdownMathRanges } from "@von/shared/markdownMath";
 import { composerContextEditorTokens, composerSkillLabels } from "../lib/composerContext";
 import { useComposerModelTokens } from "./useComposerModelTokens";
 import { requireNativeView } from "expo";

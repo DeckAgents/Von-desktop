@@ -3,16 +3,16 @@ import {
   pullRequestLinkCommit,
   resolvePullRequestReviewAnchor,
   type PullRequestAnchor,
-} from "@deckcode/shared/pullRequestAnchor";
-import { projectChangeRequestUrl } from "@deckcode/client-runtime/change-request-links";
-import { normalizeThreadPullRequestKey } from "@deckcode/client-runtime/thread-pull-requests";
+} from "@von/shared/pullRequestAnchor";
+import { projectChangeRequestUrl } from "@von/client-runtime/change-request-links";
+import { normalizeThreadPullRequestKey } from "@von/client-runtime/thread-pull-requests";
 import { useAtomValue } from "@effect/atom-react";
 import { usePullRequestStack } from "~/state/usePullRequestStack";
-import { scopeProjectRef, scopeThreadRef } from "@deckcode/client-runtime/environment";
+import { scopeProjectRef, scopeThreadRef } from "@von/client-runtime/environment";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
@@ -27,7 +27,7 @@ import {
   type PullRequestSummary,
   resolveEnvironmentMachineKind,
   type ScopedThreadRef,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   ArrowDownUpIcon,
   ArrowLeftIcon,
@@ -80,7 +80,7 @@ import { gitEnvironment } from "~/state/git";
 import { PullRequestStackMenu } from "./PullRequestStackMenu";
 import { pullRequestCompletionScope } from "./PullRequestMarkdownTextarea";
 import { PullRequestChangeBreakdownStat } from "./PullRequestChangeBreakdownStat";
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
 import { PullRequestThreadLinks } from "./PullRequestThreadLinks";
 import { vcsEnvironment } from "~/state/vcs";
 import { RelativeTime } from "~/components/common/RelativeTime";

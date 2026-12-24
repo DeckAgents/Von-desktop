@@ -1,4 +1,4 @@
-import type { EditorId } from "@deckcode/contracts";
+import type { EditorId } from "@von/contracts";
 import { FolderClosedIcon } from "lucide-react";
 
 import { isMacPlatform, isWindowsPlatform } from "~/lib/utils";

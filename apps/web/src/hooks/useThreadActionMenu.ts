@@ -1,5 +1,5 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
-import { scopeProjectRef } from "@deckcode/client-runtime/environment";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
+import { scopeProjectRef } from "@von/client-runtime/environment";
 import { requestCustomSnooze } from "../components/dialogs/CustomSnoozeDialog";
 import { openGuestShareDialog } from "../components/chat/media/guestShareDialogState";
 import {
@@ -7,14 +7,14 @@ import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
-import { canSnooze, effectiveSnoozed } from "@deckcode/client-runtime/state/thread-settled";
+} from "@von/client-runtime/state/runtime";
+import { canSnooze, effectiveSnoozed } from "@von/client-runtime/state/thread-settled";
 import {
   AuthOrchestrationOperateScope,
   type ScopedThreadRef,
   type ThreadId,
   type ContextMenuSource,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { useRouter } from "@tanstack/react-router";
 import { msg } from "gt-react";
 
@@ -30,7 +30,7 @@ import { titleRegenerationToast } from "../components/system/threadTitleRegenera
 import { stackedThreadToast, toastManager } from "../components/ui/toast";
 import { copyThreadReference } from "../lib/copyThreadReference";
 import { m } from "../i18n/messages";
-import { threadChipCopyTarget } from "@deckcode/client-runtime/thread-reference";
+import { threadChipCopyTarget } from "@von/client-runtime/thread-reference";
 import { threadEnvironment } from "../state/threads";
 import { threadTriagePermitted, useOrchestrationCommand } from "../state/use-orchestration-command";
 import { readEnvironmentScope } from "../state/session";
@@ -47,9 +47,9 @@ import {
   deriveLogicalProjectKeyFromSettings,
   derivePhysicalProjectKey,
   selectProjectGroupingSettings,
-} from "@deckcode/client-runtime/state/project-grouping";
+} from "@von/client-runtime/state/project-grouping";
 import { buildPhysicalToLogicalProjectKeyMap } from "../utils/sidebarProjectGrouping";
-import { threadRuntimeCanArchive } from "@deckcode/client-runtime/state/models";
+import { threadRuntimeCanArchive } from "@von/client-runtime/state/models";
 import { useCopyToClipboard } from "./useCopyToClipboard";
 import { useNewThreadHandler } from "./useHandleNewThread";
 import { useClientSettings } from "./useSettings";

@@ -1,4 +1,4 @@
-import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@deckcode/contracts";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@von/contracts";
 
 export function remainingComposerAttachmentSlots(
   attachmentCount: number,

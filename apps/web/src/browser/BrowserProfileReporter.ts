@@ -1,7 +1,7 @@
-import type { EnvironmentServerConfig } from "@deckcode/client-runtime/connection";
-import { runAtomCommand } from "@deckcode/client-runtime/state/runtime";
-import { AuthPreviewOperateScope, type EnvironmentId } from "@deckcode/contracts";
-import type { ClientSettings } from "@deckcode/contracts/settings";
+import type { EnvironmentServerConfig } from "@von/client-runtime/connection";
+import { runAtomCommand } from "@von/client-runtime/state/runtime";
+import { AuthPreviewOperateScope, type EnvironmentId } from "@von/contracts";
+import type { ClientSettings } from "@von/contracts/settings";
 import { Atom } from "effect/reactivity";
 
 import {

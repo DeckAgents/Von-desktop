@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import {
   cancelEnvironmentSpeechModelDownload,
@@ -10,9 +10,9 @@ import {
   selectEnvironmentSpeechModel,
   updateEnvironmentSpeechAcceleration,
   updateEnvironmentSpeechModelUnloadTimeout,
-} from "@deckcode/client-runtime/voice-input";
-import type { PreparedConnection } from "@deckcode/client-runtime/connection";
-import { openRouterIcon } from "@deckcode/client-runtime/provider-clients";
+} from "@von/client-runtime/voice-input";
+import type { PreparedConnection } from "@von/client-runtime/connection";
+import { openRouterIcon } from "@von/client-runtime/provider-clients";
 import {
   AuthFilesystemReadScope,
   AuthSettingsWriteScope,
@@ -29,15 +29,15 @@ import {
   type SpeechCustomWords,
   type SpeechModelUnloadTimeout,
   type VoiceShortcutMode,
-} from "@deckcode/contracts";
-import { createModelSelection, pickModelSelection } from "@deckcode/shared/model";
-import { resolveSpeechPostProcessingModelSelection } from "@deckcode/shared/serverSettings";
+} from "@von/contracts";
+import { createModelSelection, pickModelSelection } from "@von/shared/model";
+import { resolveSpeechPostProcessingModelSelection } from "@von/shared/serverSettings";
 import {
   cloudSpeechLanguages,
   recommendSpeechModels,
   speechModelDownloadPercent,
   type SpeechRecommendationRole,
-} from "@deckcode/shared/speech";
+} from "@von/shared/speech";
 import {
   ArrowDownUpIcon,
   AudioLinesIcon,

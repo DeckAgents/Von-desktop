@@ -1,6 +1,6 @@
-import type { UsageProviderKind } from "@deckcode/contracts";
+import type { UsageProviderKind } from "@von/contracts";
 
-import { ProviderDriverKind } from "@deckcode/contracts";
+import { ProviderDriverKind } from "@von/contracts";
 
 import type { UsageMetric } from "./usageShortcuts";
 

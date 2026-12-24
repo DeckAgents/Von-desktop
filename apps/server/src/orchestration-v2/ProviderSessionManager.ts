@@ -1,6 +1,6 @@
-import { AgentScope } from "@deckcode/shared/AgentScope";
-import * as KeyedLock from "@deckcode/shared/KeyedLock";
-import { resolveProjectSettings } from "@deckcode/shared/projectSettings";
+import { AgentScope } from "@von/shared/AgentScope";
+import * as KeyedLock from "@von/shared/KeyedLock";
+import { resolveProjectSettings } from "@von/shared/projectSettings";
 import {
   CommandId,
   isOrchestrationV2WorkActive,
@@ -21,7 +21,7 @@ import {
   type OrchestrationV2TurnItem,
   type ProviderThreadId,
   type ProviderTurnId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -54,7 +54,7 @@ import {
 import { ProviderWorkspaceMissingError } from "../provider/Errors.ts";
 import * as ProviderInstallationGate from "../provider/ProviderInstallationGate.ts";
 import * as ProjectService from "../project/ProjectService.ts";
-import * as McpProviderSessions from "@deckcode/provider-core/server/McpProviderSessions";
+import * as McpProviderSessions from "@von/provider-core/server/McpProviderSessions";
 import * as ServerSettings from "../runtime/serverSettings.ts";
 import { mcpCapabilitiesForProjectKind } from "../mcp/chatToolPolicy.ts";
 import * as McpSessionRegistry from "../mcp/McpSessionRegistry.ts";
@@ -69,14 +69,14 @@ import {
   mergeRestartCancelledBackgroundWork,
 } from "./RestartBackgroundNote.ts";
 import * as CommandOutputHub from "./CommandOutputHub.ts";
-import * as IdAllocator from "@deckcode/provider-core/server/IdAllocator";
+import * as IdAllocator from "@von/provider-core/server/IdAllocator";
 import * as ProviderEventIngestor from "./ProviderEventIngestor.ts";
-import * as ProviderAdapter from "@deckcode/provider-core/server/ProviderAdapter";
-import { makeProviderFailure } from "@deckcode/provider-core/server/failure";
+import * as ProviderAdapter from "@von/provider-core/server/ProviderAdapter";
+import { makeProviderFailure } from "@von/provider-core/server/failure";
 import {
   endOrphanedNativeSubagent,
   endRunlessRootTurns,
-} from "@deckcode/provider-core/server/subagentProjection";
+} from "@von/provider-core/server/subagentProjection";
 import * as ProviderAdapterRegistry from "./ProviderAdapterRegistry.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
 
@@ -325,7 +325,7 @@ export interface ProviderSessionManagerV2Shape {
 export class ProviderSessionManagerV2 extends Context.Service<
   ProviderSessionManagerV2,
   ProviderSessionManagerV2Shape
->()("deck/orchestration-v2/ProviderSessionManager/ProviderSessionManagerV2") {}
+>()("von/orchestration-v2/ProviderSessionManager/ProviderSessionManagerV2") {}
 
 interface LiveSessionEntry {
   readonly attachedThreadIds: ReadonlySet<ThreadId>;

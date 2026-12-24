@@ -1,8 +1,8 @@
-import { parsePullRequestAnchor } from "@deckcode/shared/pullRequestAnchor";
-import { resolveChangeRequestLinkTarget } from "@deckcode/client-runtime/change-request-links";
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
-import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
-import { EnvironmentId, ProjectId, type IssueRef } from "@deckcode/contracts";
+import { parsePullRequestAnchor } from "@von/shared/pullRequestAnchor";
+import { resolveChangeRequestLinkTarget } from "@von/client-runtime/change-request-links";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
+import type { EnvironmentProject } from "@von/client-runtime/state/shell";
+import { EnvironmentId, ProjectId, type IssueRef } from "@von/contracts";
 
 /** The PullRequest route for a change request link from a project, or null for the browser. */
 export function nativePullRequestDestination(

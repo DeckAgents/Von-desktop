@@ -1,4 +1,4 @@
-import type { ResolvedKeybindingsConfig } from "@deckcode/contracts";
+import type { ResolvedKeybindingsConfig } from "@von/contracts";
 import { useGT } from "gt-react";
 import { PinIcon, PinOffIcon } from "lucide-react";
 import type { KeyboardEvent } from "react";

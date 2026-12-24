@@ -1,10 +1,10 @@
-import type { AtomCommandResult } from "@deckcode/client-runtime/state/runtime";
+import type { AtomCommandResult } from "@von/client-runtime/state/runtime";
 import type {
   EnvironmentId,
   PreviewCloseInput,
   PreviewSessionSnapshot,
   ScopedThreadRef,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 import { rendersServerTabNatively } from "~/browser/previewRuntime";
 import { useClosedViewStore } from "~/stores/closedViewStore";

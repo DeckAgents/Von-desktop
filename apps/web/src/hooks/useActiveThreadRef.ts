@@ -1,5 +1,5 @@
-import { scopeThreadRef } from "@deckcode/client-runtime/environment";
-import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@deckcode/contracts";
+import { scopeThreadRef } from "@von/client-runtime/environment";
+import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@von/contracts";
 import { useState } from "react";
 
 function toThreadRef(

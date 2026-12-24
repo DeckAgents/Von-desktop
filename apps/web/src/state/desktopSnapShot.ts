@@ -1,5 +1,5 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
-import type { DesktopSnapShotState } from "@deckcode/contracts";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
+import type { DesktopSnapShotState } from "@von/contracts";
 import * as Option from "effect/Option";
 import { Atom, type AtomRegistry } from "effect/reactivity";
 import { msg } from "gt-react";

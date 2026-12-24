@@ -1,4 +1,4 @@
-import type { EnvironmentId, EnvironmentMachineKind } from "@deckcode/contracts";
+import type { EnvironmentId, EnvironmentMachineKind } from "@von/contracts";
 import { useGT } from "gt-react";
 
 import type { SidebarProjectSnapshot } from "~/utils/sidebarProjectGrouping";

@@ -1,6 +1,6 @@
-import type { DesktopSshPasswordPromptRequest } from "@deckcode/contracts";
-import { DesktopSshPasswordPromptResolutionInputSchema } from "@deckcode/contracts";
-import type { SshPasswordRequest } from "@deckcode/ssh/auth";
+import type { DesktopSshPasswordPromptRequest } from "@von/contracts";
+import { DesktopSshPasswordPromptResolutionInputSchema } from "@von/contracts";
+import type { SshPasswordRequest } from "@von/ssh/auth";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
@@ -190,7 +190,7 @@ export class DesktopSshPasswordPrompts extends Context.Service<
       input: DesktopSshPasswordPromptResolutionInput,
     ) => Effect.Effect<void, DesktopSshPasswordPromptResolveError>;
   }
->()("@deckcode/desktop/ssh/DesktopSshPasswordPrompts") {}
+>()("@von/desktop/ssh/DesktopSshPasswordPrompts") {}
 
 interface PendingSshPasswordPrompt {
   readonly requestId: string;

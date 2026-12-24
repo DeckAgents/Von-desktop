@@ -1,9 +1,9 @@
 import { useNativeFileDrag } from "../../utils/useNativeFileDrag";
-import { resolvePathLinkTarget } from "@deckcode/shared/fileLinks";
+import { resolvePathLinkTarget } from "@von/shared/fileLinks";
 import { useAtomValue } from "@effect/atom-react";
 import { documentChipKindForFileName } from "~/theme/pierre-icons";
-import { isProviderSkillUserInvocable } from "@deckcode/client-runtime/providerSkills";
-import { formatProviderSkillDisplayName } from "@deckcode/shared/inlineSkills";
+import { isProviderSkillUserInvocable } from "@von/client-runtime/providerSkills";
+import { formatProviderSkillDisplayName } from "@von/shared/inlineSkills";
 import {
   Extension,
   findChildren,
@@ -34,15 +34,15 @@ import type {
   AssistantCitation,
   ComposerContextClipboardFragment,
   ServerProviderSkill,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   serializeAssistantCitation,
   withAssistantCitationComment,
-} from "@deckcode/shared/assistantCitations";
+} from "@von/shared/assistantCitations";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextClipboardHtml,
-} from "@deckcode/shared/composerContextClipboard";
+} from "@von/shared/composerContextClipboard";
 import {
   createContext,
   use,

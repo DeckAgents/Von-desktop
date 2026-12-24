@@ -1,5 +1,5 @@
-import { SecretProviderKind } from "@deckcode/contracts";
-import { defineSecretProvider } from "@deckcode/secret-provider-core/shared/definition";
+import { SecretProviderKind } from "@von/contracts";
+import { defineSecretProvider } from "@von/secret-provider-core/shared/definition";
 import * as Schema from "effect/Schema";
 
 const ACCOUNT_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;

@@ -1,9 +1,9 @@
-import type { ProviderOptionDescriptor } from "@deckcode/contracts";
+import type { ProviderOptionDescriptor } from "@von/contracts";
 import {
   isDefaultReasoningChoice,
   orderReasoningChoices,
   selectableProviderOptionChoices,
-} from "@deckcode/client-runtime/model-traits";
+} from "@von/client-runtime/model-traits";
 
 type SelectDescriptor = Extract<ProviderOptionDescriptor, { type: "select" }>;
 

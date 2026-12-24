@@ -1,4 +1,4 @@
-import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@deckcode/contracts";
+import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@von/contracts";
 
 import { resolveShortcutCommand, type ShortcutMatchContext } from "../utils/keybindings";
 import { isEditableFocused } from "../lib/editableFocus";

@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@deckcode/contracts";
-import { buildProjectGroups } from "@deckcode/client-runtime/state/project-grouping";
+import type { EnvironmentId } from "@von/contracts";
+import { buildProjectGroups } from "@von/client-runtime/state/project-grouping";
 import { useLocale, useMessages } from "gt-react-native";
 import {
   createContext,

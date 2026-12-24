@@ -1,17 +1,17 @@
-import { SourceControlProviderKind } from "@deckcode/contracts";
+import { SourceControlProviderKind } from "@von/contracts";
 import * as Schema from "effect/Schema";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import { SourceControlProviderError, type ChangeRequest } from "@deckcode/contracts";
+import { SourceControlProviderError, type ChangeRequest } from "@von/contracts";
 import {
   parseGitRemoteHost,
   unknownRemoteProvider as unknownHostProvider,
-} from "@deckcode/source-control-core/shared/definition";
+} from "@von/source-control-core/shared/definition";
 
 import * as GitLabCli from "./GitLabCli.ts";
 import * as GitLabChangeRequestTemplate from "./gitLabChangeRequestTemplate.ts";
-import * as SourceControlHost from "@deckcode/source-control-core/server/SourceControlHost";
-import * as SourceControlProvider from "@deckcode/source-control-core/server/SourceControlProvider";
+import * as SourceControlHost from "@von/source-control-core/server/SourceControlHost";
+import * as SourceControlProvider from "@von/source-control-core/server/SourceControlProvider";
 import {
   combinedAuthOutput,
   firstSafeAuthLine,
@@ -21,7 +21,7 @@ import {
   type SourceControlAuthProbeInput,
   type SourceControlCliDiscoverySpec,
   type SourceControlUnknownRemoteRefinementInput,
-} from "@deckcode/source-control-core/server/discovery";
+} from "@von/source-control-core/server/discovery";
 import { findAuthenticatedGitLabHost, parseGitLabAuthStatusHosts } from "./gitLabAuthStatus.ts";
 
 const decodeLinkSubject = Schema.decodeUnknownEffect(

@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@deckcode/contracts";
+import type { ScopedThreadRef } from "@von/contracts";
 
 /** Desktop ids must distinguish environments and server restarts; server tab ids are process-local. */
 export function previewRuntimeTabId(

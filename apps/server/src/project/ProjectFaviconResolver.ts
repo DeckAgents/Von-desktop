@@ -1,4 +1,4 @@
-import { safeDecodeURIComponent } from "@deckcode/shared/markdownLinks";
+import { safeDecodeURIComponent } from "@von/shared/markdownLinks";
 import * as Cache from "effect/Cache";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -123,7 +123,7 @@ export class ProjectFaviconResolver extends Context.Service<
     /** Forgets cached lookups for a workspace whose files changed, such as a finished clone. */
     readonly invalidate: (cwd: string) => Effect.Effect<void>;
   }
->()("deck/project/ProjectFaviconResolver") {}
+>()("von/project/ProjectFaviconResolver") {}
 
 function* extractIconHrefs(source: string): Generator<string> {
   for (const [tag] of source.matchAll(HTML_LINK_RE)) {

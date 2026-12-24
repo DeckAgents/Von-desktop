@@ -1,4 +1,4 @@
-import { EDITORS, type EditorId } from "@deckcode/contracts";
+import { EDITORS, type EditorId } from "@von/contracts";
 
 import { getLocalFileManagerName } from "~/lib/utils";
 import { msg } from "gt-react";

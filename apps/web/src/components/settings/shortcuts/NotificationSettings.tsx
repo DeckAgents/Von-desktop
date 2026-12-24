@@ -1,4 +1,4 @@
-import { settlePromise } from "@deckcode/client-runtime/state/runtime";
+import { settlePromise } from "@von/client-runtime/state/runtime";
 import { useGT, useMessages } from "gt-react";
 import { useState } from "react";
 

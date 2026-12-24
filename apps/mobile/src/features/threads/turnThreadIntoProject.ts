@@ -2,10 +2,10 @@ import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
-import type { EnvironmentThreadShell } from "@deckcode/client-runtime/state/shell";
-import { AuthOrchestrationOperateScope } from "@deckcode/contracts";
+} from "@von/client-runtime/state/runtime";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
+import type { EnvironmentThreadShell } from "@von/client-runtime/state/shell";
+import { AuthOrchestrationOperateScope } from "@von/contracts";
 import * as Haptics from "expo-haptics";
 import { msg } from "gt-react-native";
 

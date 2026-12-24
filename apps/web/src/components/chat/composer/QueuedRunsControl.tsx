@@ -1,16 +1,16 @@
-import { scopeThreadRef } from "@deckcode/client-runtime/environment";
+import { scopeThreadRef } from "@von/client-runtime/environment";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
-import { deriveThreadQueueWorkflowState } from "@deckcode/client-runtime/state/thread-workflows";
-import { assistantCitationsToPlainText } from "@deckcode/shared/assistantCitations";
-import { isSlashCommand } from "@deckcode/shared/composerTrigger";
+} from "@von/client-runtime/state/runtime";
+import { deriveThreadQueueWorkflowState } from "@von/client-runtime/state/thread-workflows";
+import { assistantCitationsToPlainText } from "@von/shared/assistantCitations";
+import { isSlashCommand } from "@von/shared/composerTrigger";
 import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
-} from "@deckcode/shared/composerContextReferences";
-import { composerFileLinksToPlainText } from "@deckcode/shared/composerInlineTokens";
+} from "@von/shared/composerContextReferences";
+import { composerFileLinksToPlainText } from "@von/shared/composerInlineTokens";
 import {
   parseGoalCommand,
   type ChatAttachment as ContractChatAttachment,
@@ -18,8 +18,8 @@ import {
   type MessageId,
   type RunId,
   type ThreadId,
-} from "@deckcode/contracts";
-import { resolveUserMessagePresentation } from "@deckcode/client-runtime/user-message";
+} from "@von/contracts";
+import { resolveUserMessagePresentation } from "@von/client-runtime/user-message";
 import {
   ArrowUpIcon,
   CalendarClockIcon,
@@ -31,7 +31,7 @@ import {
 } from "lucide-react";
 import * as DateTime from "effect/DateTime";
 import { msg, T, useGT, useMessages } from "gt-react";
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { useId, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from "react";
 
 import { useAssetUrls } from "../../../assets/assetUrls";
@@ -46,7 +46,7 @@ import { toastManager } from "../../ui/toast";
 import { m } from "../../../i18n/messages";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../../ui/tooltip";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
-import type { TimestampFormat } from "@deckcode/contracts/settings";
+import type { TimestampFormat } from "@von/contracts/settings";
 import { GuestMessageName } from "../media/guestMessageStyle";
 import { TimelineRowTimestamp } from "../timeline/TimelineRowParts";
 import { FoldedMessageHeader, useScheduledTaskTitle } from "../timeline/TimelineUserMessageRow";

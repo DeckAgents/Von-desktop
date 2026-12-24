@@ -1,4 +1,4 @@
-import type { ResearchSource } from "@deckcode/contracts";
+import type { ResearchSource } from "@von/contracts";
 
 const CITATION_PATTERN = /\[(\d+)\]/g;
 

@@ -1,4 +1,4 @@
-import { imageMimeType } from "@deckcode/shared/image";
+import { imageMimeType } from "@von/shared/image";
 import type {
   ChatFileAttachment as ContractChatFileAttachment,
   ChatImageAttachment as ContractChatImageAttachment,
@@ -16,16 +16,16 @@ import type {
   OrchestrationV2LinkedSender,
   ScheduledTaskId,
   ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import type {
   EnvironmentProject,
   EnvironmentThreadShell,
   ThreadRuntimeSummary,
-} from "@deckcode/client-runtime/state/shell";
-import type { ThreadCheckpointSummary } from "@deckcode/client-runtime/state/thread-checkpoints";
-import { videoMimeType } from "@deckcode/shared/video";
+} from "@von/client-runtime/state/shell";
+import type { ThreadCheckpointSummary } from "@von/client-runtime/state/thread-checkpoints";
+import { videoMimeType } from "@von/shared/video";
 
-export { videoMimeType } from "@deckcode/shared/video";
+export { videoMimeType } from "@von/shared/video";
 
 export type SessionPhase = "disconnected" | "connecting" | "ready" | "running";
 export const DEFAULT_RUNTIME_MODE: RuntimeMode = "full-access";
@@ -73,7 +73,7 @@ export function isVideoAttachment(attachment: ChatFileAttachment): boolean {
 }
 
 export interface ChatMessage {
-  readonly context?: import("@deckcode/contracts").OrchestrationMessageContext | undefined;
+  readonly context?: import("@von/contracts").OrchestrationMessageContext | undefined;
   readonly id: MessageId;
   readonly role: "user" | "assistant" | "system";
   readonly text: string;
@@ -85,7 +85,7 @@ export interface ChatMessage {
   readonly scheduledTaskId?: ScheduledTaskId;
   readonly senderThreadId?: ThreadId;
   readonly linkedSender?: OrchestrationV2LinkedSender;
-  readonly idleCompaction?: import("@deckcode/contracts").OrchestrationV2IdleCompaction;
+  readonly idleCompaction?: import("@von/contracts").OrchestrationV2IdleCompaction;
   readonly createdAt: string;
   readonly updatedAt: string;
   readonly inputIntent?: OrchestrationV2UserMessageInputIntent | undefined;

@@ -1,5 +1,5 @@
-import type { EnvironmentShellStatus } from "@deckcode/client-runtime/state/shell";
-import type { EnvironmentId, MessageId, ProjectId } from "@deckcode/contracts";
+import type { EnvironmentShellStatus } from "@von/client-runtime/state/shell";
+import type { EnvironmentId, MessageId, ProjectId } from "@von/contracts";
 
 import { m, type MessageResolver } from "../i18n/messages";
 import { deriveUnsentThreadTitle } from "../lib/projectThreadStartTurn";

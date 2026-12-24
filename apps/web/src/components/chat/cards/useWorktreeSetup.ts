@@ -1,12 +1,12 @@
-import type { ThreadStructure } from "@deckcode/client-runtime/state/shell";
+import type { ThreadStructure } from "@von/client-runtime/state/shell";
 import type {
   EnvironmentId,
   RunId,
   ScopedThreadRef,
   ThreadId,
   WorktreeSetupSnapshot,
-} from "@deckcode/contracts";
-import { workspacePreparationRetryRunIds } from "@deckcode/client-runtime/state/turn-item-presentation";
+} from "@von/contracts";
+import { workspacePreparationRetryRunIds } from "@von/client-runtime/state/turn-item-presentation";
 import { useState } from "react";
 import { useStableCallback } from "../../../hooks/useStableCallback";
 import { useEnvironmentQuery } from "../../../state/query";
@@ -17,7 +17,7 @@ import { useTerminalUiStateStore } from "../../../stores/terminalUiStateStore";
 import type { Thread } from "../../../types";
 import { focusTerminal } from "../../../lib/terminalFocus";
 import { resolveVisibleWorktreeSetup, resolveWorktreeSetupProgress } from "../ChatView.logic";
-import { worktreeSetupAgentStarted } from "@deckcode/client-runtime/worktree-setup";
+import { worktreeSetupAgentStarted } from "@von/client-runtime/worktree-setup";
 
 // Share in-flight preparation retries across ChatView instances.
 const retryingWorkspacePreparationRunIds = new Set<RunId>();

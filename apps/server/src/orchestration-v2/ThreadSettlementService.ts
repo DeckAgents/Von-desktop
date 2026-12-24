@@ -2,10 +2,10 @@ import {
   backgroundWorkHoldsCompletion,
   isPullRequestWatchTask,
   turnItemUpdateCanEndBackgroundWork,
-} from "@deckcode/shared/orchestrationV2PendingBackgroundWork";
-import { resolveProjectScripts, settleProjectScript } from "@deckcode/shared/projectScripts";
-import { resolveProjectSettings } from "@deckcode/shared/projectSettings";
-import { visibleThreadPullRequests } from "@deckcode/shared/threadPullRequests";
+} from "@von/shared/orchestrationV2PendingBackgroundWork";
+import { resolveProjectScripts, settleProjectScript } from "@von/shared/projectScripts";
+import { resolveProjectSettings } from "@von/shared/projectSettings";
+import { visibleThreadPullRequests } from "@von/shared/threadPullRequests";
 import {
   CommandId,
   isDelegatedAppThread,
@@ -13,8 +13,8 @@ import {
   type ThreadId,
   type OrchestrationV2DomainEvent,
   type OrchestrationV2ThreadShell,
-} from "@deckcode/contracts";
-import { makeDrainableWorker } from "@deckcode/shared/DrainableWorker";
+} from "@von/contracts";
+import { makeDrainableWorker } from "@von/shared/DrainableWorker";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -288,9 +288,9 @@ export class ThreadSettlementServiceV2 extends Context.Service<
     readonly start: () => Effect.Effect<void, never, Scope.Scope>;
     readonly drain: Effect.Effect<void>;
   }
->()("deck/orchestration-v2/ThreadSettlementService/ThreadSettlementServiceV2") {}
+>()("von/orchestration-v2/ThreadSettlementService/ThreadSettlementServiceV2") {}
 
-function autoSettlementConfigured(settings: import("@deckcode/contracts").ServerSettings): boolean {
+function autoSettlementConfigured(settings: import("@von/contracts").ServerSettings): boolean {
   if (settings.sidebarAutoSettleOnMerge || settings.sidebarAutoSettleAfterDays !== null) {
     return true;
   }
@@ -303,7 +303,7 @@ function autoSettlementConfigured(settings: import("@deckcode/contracts").Server
 
 /** @internal Exported for tests. */
 export function autoSettlementSettingsKey(
-  settings: import("@deckcode/contracts").ServerSettings,
+  settings: import("@von/contracts").ServerSettings,
 ): string {
   return JSON.stringify([
     settings.sidebarAutoSettleOnMerge,

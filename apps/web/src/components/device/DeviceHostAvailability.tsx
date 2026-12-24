@@ -1,4 +1,4 @@
-import type { DevicePlatformAvailability } from "@deckcode/contracts";
+import type { DevicePlatformAvailability } from "@von/contracts";
 import { useGT } from "gt-react";
 import { Check, Minus } from "lucide-react";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";

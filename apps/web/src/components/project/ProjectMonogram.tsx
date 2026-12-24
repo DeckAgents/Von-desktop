@@ -1,4 +1,4 @@
-import type { ProjectIconColor } from "@deckcode/contracts";
+import type { ProjectIconColor } from "@von/contracts";
 import { projectIconColorClassName } from "../../utils/projectIconColors";
 import { cn } from "~/lib/utils";
 

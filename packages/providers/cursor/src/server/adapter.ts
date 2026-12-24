@@ -9,8 +9,8 @@ import type {
   SettingSource,
   ToolCall,
 } from "@cursor/sdk";
-import { formatReadToolLabel, formatSearchToolLabel } from "@deckcode/shared/toolActivity";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import { formatReadToolLabel, formatSearchToolLabel } from "@von/shared/toolActivity";
+import * as HostProcess from "@von/shared/HostProcess";
 import {
   isOrchestrationV2WorkActive,
   defaultInstanceIdForDriver,
@@ -31,7 +31,7 @@ import {
   type ServerProviderModel,
   type ServerProviderSkill,
   type ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -44,12 +44,12 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import * as ProviderContinuationRequests from "@deckcode/provider-core/server/ProviderContinuationRequests";
-import * as ProviderHost from "@deckcode/provider-core/server/ProviderHost";
-import { backgroundWorkNotification } from "@deckcode/provider-core/server/notification";
-import { mcpToolPresentation } from "@deckcode/provider-core/server/mcpToolPresentation";
-import * as McpProviderSessions from "@deckcode/provider-core/server/McpProviderSessions";
-import * as McpProviderSession from "@deckcode/provider-core/server/mcpSession";
+import * as ProviderContinuationRequests from "@von/provider-core/server/ProviderContinuationRequests";
+import * as ProviderHost from "@von/provider-core/server/ProviderHost";
+import { backgroundWorkNotification } from "@von/provider-core/server/notification";
+import { mcpToolPresentation } from "@von/provider-core/server/mcpToolPresentation";
+import * as McpProviderSessions from "@von/provider-core/server/McpProviderSessions";
+import * as McpProviderSession from "@von/provider-core/server/mcpSession";
 import { CursorTransportFailure } from "./transportFailure.ts";
 import { cursorContextWindowTokens, cursorSdkModelSelection } from "./sdkModel.ts";
 import {
@@ -63,21 +63,21 @@ import { cursorWorkspaceMcpServers } from "./workspaceMcpServers.ts";
 import {
   CHAT_MODE_SYSTEM_PROMPT,
   deckOrchestrationPrompt,
-} from "@deckcode/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@deckcode/provider-core/server/runtimeInstructions";
-import * as IdAllocator from "@deckcode/provider-core/server/IdAllocator";
-import { makeProviderFailure } from "@deckcode/provider-core/server/failure";
-import { turnScopedSelectionTransition } from "@deckcode/provider-core/server/selectionTransition";
+} from "@von/provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@von/provider-core/server/runtimeInstructions";
+import * as IdAllocator from "@von/provider-core/server/IdAllocator";
+import { makeProviderFailure } from "@von/provider-core/server/failure";
+import { turnScopedSelectionTransition } from "@von/provider-core/server/selectionTransition";
 import {
   isProviderNativeImageAttachment,
   providerMessageTextWithAttachmentPaths,
-} from "@deckcode/provider-core/server/attachmentPrompt";
-import * as ProviderAdapter from "@deckcode/provider-core/server/ProviderAdapter";
+} from "@von/provider-core/server/attachmentPrompt";
+import * as ProviderAdapter from "@von/provider-core/server/ProviderAdapter";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@deckcode/provider-core/server/subagentProjection";
+} from "@von/provider-core/server/subagentProjection";
 import * as CursorAgentSdk from "./CursorAgentSdk.ts";
 import { isCursorSdkError } from "./sdk.ts";
 export { cursorSdkModelSelection } from "./sdkModel.ts";

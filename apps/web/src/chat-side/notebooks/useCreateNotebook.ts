@@ -1,9 +1,9 @@
-import { scopeProjectRef } from "@deckcode/client-runtime/environment";
+import { scopeProjectRef } from "@von/client-runtime/environment";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
-import type { EnvironmentId, ProjectId } from "@deckcode/contracts";
+} from "@von/client-runtime/state/runtime";
+import type { EnvironmentId, ProjectId } from "@von/contracts";
 import { msg } from "gt-react";
 
 import { stackedThreadToast, toastManager } from "../../components/ui/toast";

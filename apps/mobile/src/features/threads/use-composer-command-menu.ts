@@ -1,4 +1,4 @@
-import { threadPullRequestKeyOf } from "@deckcode/client-runtime/thread-pull-requests";
+import { threadPullRequestKeyOf } from "@von/client-runtime/thread-pull-requests";
 import * as Dialog from "../../components/ui/Dialog";
 import type {
   EnvironmentId,
@@ -6,22 +6,22 @@ import type {
   ServerProvider,
   ThreadId,
   ThreadPullRequestLink,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   type ComposerEnvironmentCandidate,
   matchComposerEnvironmentItems,
   matchComposerThreadItems,
-} from "@deckcode/client-runtime/composerThreadItems";
-import type { EnvironmentThreadShell } from "@deckcode/client-runtime/state/models";
+} from "@von/client-runtime/composerThreadItems";
+import type { EnvironmentThreadShell } from "@von/client-runtime/state/models";
 
 const EMPTY_THREAD_SHELLS: ReadonlyArray<EnvironmentThreadShell> = [];
 const EMPTY_ENVIRONMENTS: ReadonlyArray<ComposerEnvironmentCandidate> = [];
 const NO_LINKED_ENVIRONMENTS: ReadonlyMap<EnvironmentId, string> = new Map();
-import { COMPOSER_CONTEXT_MAX_RECORDS } from "@deckcode/contracts";
+import { COMPOSER_CONTEXT_MAX_RECORDS } from "@von/contracts";
 import {
   formatComposerContextReference,
   threadContextRecord,
-} from "@deckcode/shared/composerContextReferences";
+} from "@von/shared/composerContextReferences";
 import { environmentComposerContext, pullRequestComposerContext } from "../../lib/composerContext";
 import { uuidv4 } from "../../lib/uuid";
 import {
@@ -29,18 +29,18 @@ import {
   setComposerDraftContext,
   useComposerDraftSelection,
 } from "../../state/use-composer-drafts";
-import { USAGE_LIMITS_COMMAND } from "@deckcode/shared/usageLimits";
+import { USAGE_LIMITS_COMMAND } from "@von/shared/usageLimits";
 import {
   detectComposerTrigger,
   replaceTextRange,
   serializeComposerFileLink,
   type ComposerTrigger,
-} from "@deckcode/shared/composerTrigger";
+} from "@von/shared/composerTrigger";
 import {
   insertRankedSearchResult,
   normalizeSearchQuery,
   scoreQueryMatch,
-} from "@deckcode/shared/searchRanking";
+} from "@von/shared/searchRanking";
 import {
   dedupeProviderSkillsByName,
   getProviderSkillsForSlashMenu,
@@ -48,11 +48,11 @@ import {
   isProviderSkillUserInvocable,
   resolveProviderSkillsForCwd,
   resolveProviderSlashCommandsForCwd,
-} from "@deckcode/client-runtime/providerSkills";
+} from "@von/client-runtime/providerSkills";
 import {
   formatComposerModelMention,
   rankComposerModelMentions,
-} from "@deckcode/client-runtime/composer-model-mentions";
+} from "@von/client-runtime/composer-model-mentions";
 import { useAtomRefresh } from "@effect/atom-react";
 import { Atom } from "effect/reactivity";
 import { msg, useGT, useMessages } from "gt-react-native";

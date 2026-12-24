@@ -1,4 +1,4 @@
-import type { GeneratedDocument } from "@deckcode/contracts";
+import type { GeneratedDocument } from "@von/contracts";
 
 /**
  * Pure open/close/tab transitions for a chat's document panel (see `documentPanelRules.test.ts`).

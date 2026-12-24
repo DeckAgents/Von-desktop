@@ -1,5 +1,5 @@
-import type { OrchestrationV2Run, OrchestrationV2RunStatus, RunId } from "@deckcode/contracts";
-import { latestExecutedRun } from "@deckcode/shared/orchestrationV2ThreadError";
+import type { OrchestrationV2Run, OrchestrationV2RunStatus, RunId } from "@von/contracts";
+import { latestExecutedRun } from "@von/shared/orchestrationV2ThreadError";
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";
 

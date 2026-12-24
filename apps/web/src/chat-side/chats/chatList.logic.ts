@@ -1,4 +1,4 @@
-import type { EnvironmentId, NotebookKind, ProjectId, ThreadId } from "@deckcode/contracts";
+import type { EnvironmentId, NotebookKind, ProjectId, ThreadId } from "@von/contracts";
 import { msg } from "gt-react";
 
 import { m } from "../../i18n/messages";

@@ -1,8 +1,8 @@
-import { isProviderSkillUserInvocable } from "@deckcode/client-runtime/providerSkills";
-import type { ServerProviderSkill } from "@deckcode/contracts";
-import { assistantCitationLabel } from "@deckcode/shared/assistantCitations";
-import { formatProviderSkillDisplayName } from "@deckcode/shared/inlineSkills";
-import { fileDisplayName } from "@deckcode/shared/path";
+import { isProviderSkillUserInvocable } from "@von/client-runtime/providerSkills";
+import type { ServerProviderSkill } from "@von/contracts";
+import { assistantCitationLabel } from "@von/shared/assistantCitations";
+import { formatProviderSkillDisplayName } from "@von/shared/inlineSkills";
+import { fileDisplayName } from "@von/shared/path";
 import {
   CircleDashedIcon,
   ImageIcon,

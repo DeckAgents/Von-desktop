@@ -1,8 +1,8 @@
-import type { OrchestrationV2RunStatus, RunId } from "@deckcode/contracts";
+import type { OrchestrationV2RunStatus, RunId } from "@von/contracts";
 import {
   backgroundWorkHoldsCompletion,
   monitorHoldsWakeCompletion,
-} from "@deckcode/shared/orchestrationV2PendingBackgroundWork";
+} from "@von/shared/orchestrationV2PendingBackgroundWork";
 
 import { msg } from "gt-react";
 
@@ -11,7 +11,7 @@ import type { SidebarThreadSummary } from "../../types";
 import {
   runOutcomeText,
   THREAD_STATUS_TEXT,
-} from "@deckcode/client-runtime/state/thread-activity-announcement";
+} from "@von/client-runtime/state/thread-activity-announcement";
 
 export interface BackgroundThreadSnapshot {
   readonly key: string;

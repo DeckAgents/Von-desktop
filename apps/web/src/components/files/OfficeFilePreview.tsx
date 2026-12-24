@@ -1,4 +1,4 @@
-import type { OfficePreviewKind } from "@deckcode/shared/filePreview";
+import type { OfficePreviewKind } from "@von/shared/filePreview";
 import { lazy, Suspense } from "react";
 
 import { FileSurfaceLoading } from "./fileSurfaceChrome";

@@ -1,4 +1,4 @@
-import type { NotebookKind, ProviderInteractionMode } from "@deckcode/contracts";
+import type { NotebookKind, ProviderInteractionMode } from "@von/contracts";
 import type { McpToolExposureMode } from "./mcpSession.ts";
 
 /**

@@ -11,10 +11,10 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as SqlClient from "effect/sql/SqlClient";
 
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import * as HostProcess from "@von/shared/HostProcess";
 
 import * as OrchestrationEventStore from "../persistence/OrchestrationEventStore.ts";
-import { windowsPowerShellPath } from "@deckcode/shared/windowsSystem";
+import { windowsPowerShellPath } from "@von/shared/windowsSystem";
 import { forkParked } from "../runtime/serverActivation.ts";
 import * as Settings from "../runtime/serverSettings.ts";
 

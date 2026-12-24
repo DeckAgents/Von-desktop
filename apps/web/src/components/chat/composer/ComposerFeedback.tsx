@@ -1,7 +1,7 @@
 import {
   codexFeedbackNotice,
   type CodexFeedbackSubmission,
-} from "@deckcode/client-runtime/state/threads";
+} from "@von/client-runtime/state/threads";
 import { msg } from "gt-react";
 import { MessageSquareIcon } from "lucide-react";
 

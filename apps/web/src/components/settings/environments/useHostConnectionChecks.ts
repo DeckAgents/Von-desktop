@@ -1,8 +1,8 @@
-import { AuthSettingsWriteScope } from "@deckcode/contracts";
+import { AuthSettingsWriteScope } from "@von/contracts";
 import { readEnvironmentScope } from "../../../state/session";
 import { useRef, useState } from "react";
-import { squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
-import type { SshDeviceHostConfig } from "@deckcode/contracts";
+import { squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
+import type { SshDeviceHostConfig } from "@von/contracts";
 import { deviceEnvironment } from "../../../state/device";
 import { useAtomCommand } from "../../../state/use-atom-command";
 import {

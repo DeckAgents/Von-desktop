@@ -1,5 +1,5 @@
-import type { ProjectEntry } from "@deckcode/contracts";
-import { normalizeSearchQuery } from "@deckcode/shared/searchRanking";
+import type { ProjectEntry } from "@von/contracts";
+import { normalizeSearchQuery } from "@von/shared/searchRanking";
 
 export const PROJECT_FILE_PICKER_RESULT_LIMIT = 200;
 

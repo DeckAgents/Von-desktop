@@ -2,13 +2,13 @@ import {
   scopedProjectKey,
   scopeProjectRef,
   scopeThreadRef,
-} from "@deckcode/client-runtime/environment";
+} from "@von/client-runtime/environment";
 import {
   DEFAULT_SERVER_SETTINGS,
   type ScopedProjectRef,
   type DeckProjectFile,
   type ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { type AnyRouter, useRouter } from "@tanstack/react-router";
 import {
   composerDraftHasUserContent,
@@ -26,8 +26,8 @@ import {
   resolveGroupDefaultProject,
   selectProjectGroupingSettings,
   type ProjectGroupingSettings,
-} from "@deckcode/client-runtime/state/project-grouping";
-import { resolveNewThreadEnvMode, resolveProjectSettings } from "@deckcode/shared/projectSettings";
+} from "@von/client-runtime/state/project-grouping";
+import { resolveNewThreadEnvMode, resolveProjectSettings } from "@von/shared/projectSettings";
 import {
   readProjects,
   readThreadShell,
@@ -42,7 +42,7 @@ import {
   resolveNewThreadModelSelectionOverride,
   threadHasStarted,
 } from "../lib/chatThreadActions";
-import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
+import type { EnvironmentProject } from "@von/client-runtime/state/shell";
 import { trackPendingWorkspaceDefault } from "../lib/draftWorkspaceDefaults";
 import { peekT3ProjectFile, readT3ProjectFile } from "../lib/deckProjectFileDefaults";
 import { appAtomRegistry } from "../rpc/atomRegistry";
@@ -58,7 +58,7 @@ import { defaultProjectFallbackReadyAtom } from "../state/projects";
 import { useThreadRouteTarget } from "./useThreadRouteTarget";
 import { readUnloadedThreadCount } from "../state/olderSettledShelf";
 import { resolveProjectDefaultProviderModelSelection } from "../models/providerInstances";
-import { resolveNewThreadModelSelection } from "@deckcode/shared/usageLimits";
+import { resolveNewThreadModelSelection } from "@von/shared/usageLimits";
 
 export const LAST_USED_PROJECT_STORAGE_KEY = "deckcode:last-used-project:v1";
 export const lastUsedProjectKeySchema = Schema.NullOr(Schema.String);

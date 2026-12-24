@@ -1,5 +1,5 @@
 import { msg, useGT } from "gt-react";
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import { useLoadBalancedEnvironment } from "../../../hooks/useLoadBalancedEnvironment";
 import { useLogicalProjectEnvironments } from "../../../hooks/useLogicalProjectEnvironments";
@@ -12,17 +12,17 @@ import {
   resolveProjectProviderInstanceEnabled,
   type ScopedProjectRef,
   type ThreadContextRecord,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   scopedThreadKey,
   scopeProjectRef,
   scopeThreadRef,
-} from "@deckcode/client-runtime/environment";
+} from "@von/client-runtime/environment";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
-import { isTriagePrompt, replaceTriagePlaybookLink } from "@deckcode/shared/triagePrompt";
+} from "@von/client-runtime/state/runtime";
+import { isTriagePrompt, replaceTriagePlaybookLink } from "@von/shared/triagePrompt";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { shallow } from "zustand/shallow";
@@ -30,7 +30,7 @@ import { stackedThreadToast, toastManager } from "../../ui/toast";
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@deckcode/client-runtime/state/project-grouping";
+} from "@von/client-runtime/state/project-grouping";
 import { useComposerDraftStore, DraftId } from "../../../stores/composerDraftStore";
 import { type EnvironmentPresentation, useEnvironmentProviders } from "../../../state/environments";
 import { currentClientMetadata } from "../../../connection/platform";

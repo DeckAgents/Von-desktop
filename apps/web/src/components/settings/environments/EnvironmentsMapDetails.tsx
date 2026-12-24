@@ -1,11 +1,11 @@
 import { useAtomValue } from "@effect/atom-react";
-import { connectionStatusTitle } from "@deckcode/client-runtime/connection";
-import type { PeerLinkHealth } from "@deckcode/client-runtime/state/peerLinks";
+import { connectionStatusTitle } from "@von/client-runtime/connection";
+import type { PeerLinkHealth } from "@von/client-runtime/state/peerLinks";
 import {
   AuthMcpClientAccess,
   type EnvironmentId,
   resolveEnvironmentMachineKind,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as DateTime from "effect/DateTime";
 import { T, useGT, useMessages } from "gt-react";
 import { ArrowRightIcon, ClockAlertIcon, PlusIcon, TriangleAlertIcon, XIcon } from "lucide-react";

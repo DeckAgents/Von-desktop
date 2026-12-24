@@ -1,6 +1,6 @@
 import { Button } from "../../../components/ui/Button";
-import type { PullRequestReviewGuide } from "@deckcode/contracts";
-import { stopFilePaths } from "@deckcode/client-runtime/review-guide-tour";
+import type { PullRequestReviewGuide } from "@von/contracts";
+import { stopFilePaths } from "@von/client-runtime/review-guide-tour";
 import { useGT } from "gt-react-native";
 import { Pressable, View } from "react-native";
 import { AppText as Text } from "../../../components/ui/AppText";

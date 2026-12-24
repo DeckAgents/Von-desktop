@@ -1,17 +1,17 @@
-import { availableScratchWorkspaceRoot } from "@deckcode/client-runtime/operations/projects";
-import { isScratchProject } from "@deckcode/client-runtime/state/projects";
-import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
+import { availableScratchWorkspaceRoot } from "@von/client-runtime/operations/projects";
+import { isScratchProject } from "@von/client-runtime/state/projects";
+import type { EnvironmentProject } from "@von/client-runtime/state/shell";
 import {
   type EnvironmentId,
   type ProjectId,
   resolveEnvironmentMachineKind,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 import type { EnvironmentOption } from "../components/branch/BranchToolbar.logic";
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@deckcode/client-runtime/state/project-grouping";
+} from "@von/client-runtime/state/project-grouping";
 import { useProjects } from "../state/entities";
 import { useEnvironments, usePrimaryEnvironmentId } from "../state/environments";
 import { useClientSettings } from "./useSettings";

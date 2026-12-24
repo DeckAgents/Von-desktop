@@ -1,10 +1,10 @@
-import { resolveAssetUrl } from "@deckcode/client-runtime/state/assets";
+import { resolveAssetUrl } from "@von/client-runtime/state/assets";
 import {
   isAssetAttachmentNotFoundFailure,
   runAttachmentUploadCycle,
   verifyPersistedAttachmentUpload,
-} from "@deckcode/client-runtime/state/attachments";
-import { runAtomCommand, squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/attachments";
+import { runAtomCommand, squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
 import { msg } from "gt-react-native";
 import { m } from "../i18n/messages";
 import type {
@@ -12,11 +12,11 @@ import type {
   ChatImageAttachment,
   EnvironmentId,
   UploadChatImageAttachment,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   AuthOrchestrationOperateScope,
   PROVIDER_SEND_TURN_SUPPORTED_IMAGE_MIME_TYPES,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 
@@ -32,12 +32,12 @@ import {
   type DraftComposerAttachment,
   type DraftComposerImageAttachment,
 } from "./composerImages";
-import { imageMimeType } from "@deckcode/shared/image";
+import { imageMimeType } from "@von/shared/image";
 import { uuidv4 } from "./uuid";
 import {
   attachmentUploadError,
   type AttachmentUploadError,
-} from "@deckcode/client-runtime/state/attachment-uploads";
+} from "@von/client-runtime/state/attachment-uploads";
 
 export type UploadedMobileAttachment =
   | UploadChatImageAttachment

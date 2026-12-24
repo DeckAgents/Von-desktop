@@ -1,15 +1,15 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { contextMenuSourceOf } from "../../utils/contextMenuSource";
 import {
   formatFilePathForClipboard,
   type MediaActionId,
-} from "@deckcode/client-runtime/media-actions";
+} from "@von/client-runtime/media-actions";
 import {
   mediaReferenceFileName,
   type MediaReference,
-} from "@deckcode/client-runtime/media-reference";
-import { resolveAssetUrl } from "@deckcode/client-runtime/state/assets";
-import { settlePromise, squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/media-reference";
+import { resolveAssetUrl } from "@von/client-runtime/state/assets";
+import { settlePromise, squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
 import {
   AuthFilesystemReadScope,
   type AssetResource,
@@ -18,7 +18,7 @@ import {
   sessionGrantsScope,
   type SessionGrantInput,
   type ContextMenuSource,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { AsyncResult } from "effect/reactivity";
 import { msg } from "gt-react";
 import { useRef, useState, type ReactElement } from "react";

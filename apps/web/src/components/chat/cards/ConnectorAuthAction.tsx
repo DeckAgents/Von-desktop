@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@deckcode/contracts";
+import type { EnvironmentId } from "@von/contracts";
 import { T, useGT } from "gt-react";
 import { CheckIcon, ExternalLinkIcon, PlugIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";

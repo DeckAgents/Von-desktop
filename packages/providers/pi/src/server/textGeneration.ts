@@ -4,19 +4,19 @@ import * as Queue from "effect/Queue";
 import * as Schema from "effect/Schema";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { ProviderDriverKind, TextGenerationError } from "@deckcode/contracts";
-import { getModelSelectionStringOptionValue } from "@deckcode/shared/model";
+import { ProviderDriverKind, TextGenerationError } from "@von/contracts";
+import { getModelSelectionStringOptionValue } from "@von/shared/model";
 import {
   brokenVersionDetail,
   noCompatibilityPolicy,
   type ProviderCompatibilityLookup,
-} from "@deckcode/provider-core/server/compatibility";
-import { parseGenericCliVersion } from "@deckcode/provider-core/server/snapshotProbe";
+} from "@von/provider-core/server/compatibility";
+import { parseGenericCliVersion } from "@von/provider-core/server/snapshotProbe";
 import type { PiSettings } from "../settings.ts";
 
 import { makePiRpcConnection, piRecordField, piRecordString, resolvePiModelSlug } from "./rpc.ts";
 import { buildPiRpcLaunch, resolvePiLaunchArgs } from "./mcpInjection.ts";
-import * as TextGenerationOperations from "@deckcode/provider-core/server/textGenerationOperations";
+import * as TextGenerationOperations from "@von/provider-core/server/textGenerationOperations";
 import { isPiThinkingLevel } from "./modelCapabilities.ts";
 import { runPiVersionCommand } from "./status.ts";
 

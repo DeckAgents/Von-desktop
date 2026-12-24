@@ -8,13 +8,13 @@ import {
   RelayConnectionTarget,
   SshConnectionProfile,
   SshConnectionTarget,
-} from "@deckcode/client-runtime/connection";
+} from "@von/client-runtime/connection";
 import {
   ConnectionCatalogDocument as RuntimeConnectionCatalogDocument,
   type ConnectionCatalogDocument as RuntimeConnectionCatalogDocumentType,
-} from "@deckcode/client-runtime/platform";
-import type { PersistedSavedEnvironmentRecord } from "@deckcode/contracts";
-import { fromLenientJson } from "@deckcode/shared/schemaJson";
+} from "@von/client-runtime/platform";
+import type { PersistedSavedEnvironmentRecord } from "@von/contracts";
+import { fromLenientJson } from "@von/shared/schemaJson";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -173,7 +173,7 @@ export class DesktopConnectionCatalogStore extends Context.Service<
       DesktopConnectionCatalogStoreWriteError | DesktopConnectionCatalogStoreProtectionError
     >;
   }
->()("@deckcode/desktop/app/DesktopConnectionCatalogStore") {}
+>()("@von/desktop/app/DesktopConnectionCatalogStore") {}
 
 function decodeSecretBytes(
   catalogPath: string,

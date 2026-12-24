@@ -1,7 +1,7 @@
-import { scopeThreadRef } from "@deckcode/client-runtime/environment";
-import type { EnvironmentShellStatus } from "@deckcode/client-runtime/state/shell";
-import type { EnvironmentThreadState } from "@deckcode/client-runtime/state/threads";
-import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@deckcode/contracts";
+import { scopeThreadRef } from "@von/client-runtime/environment";
+import type { EnvironmentShellStatus } from "@von/client-runtime/state/shell";
+import type { EnvironmentThreadState } from "@von/client-runtime/state/threads";
+import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@von/contracts";
 import * as Option from "effect/Option";
 import type { DraftId } from "../stores/composerDraftStore";
 

@@ -20,11 +20,11 @@ import {
   makeCopilotSubagentRouting,
 } from "./copilotAcp.ts";
 import { prefersHttpMcpTransport } from "./mcpTransport.ts";
-import { defaultInstanceIdForDriver, ProviderDriverKind } from "@deckcode/contracts";
-import { readCustomModelEntries } from "@deckcode/shared/model";
+import { defaultInstanceIdForDriver, ProviderDriverKind } from "@von/contracts";
+import { readCustomModelEntries } from "@von/shared/model";
 import { AcpRegistrySettings } from "../settings.ts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { resolveSelfInvocation, type SelfInvocation } from "@deckcode/shared/nodeRuntime";
+import * as HostProcess from "@von/shared/HostProcess";
+import { resolveSelfInvocation, type SelfInvocation } from "@von/shared/nodeRuntime";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -37,9 +37,9 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import type * as EffectAcpSchema from "effect-acp/compat";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import * as McpProviderSessions from "@deckcode/provider-core/server/McpProviderSessions";
-import * as ProviderContinuationRequests from "@deckcode/provider-core/server/ProviderContinuationRequests";
-import * as ProviderHost from "@deckcode/provider-core/server/ProviderHost";
+import * as McpProviderSessions from "@von/provider-core/server/McpProviderSessions";
+import * as ProviderContinuationRequests from "@von/provider-core/server/ProviderContinuationRequests";
+import * as ProviderHost from "@von/provider-core/server/ProviderHost";
 import {
   acpRegistryLiveCatalogKey,
   normalizeAcpRegistryCommands,
@@ -48,24 +48,24 @@ import {
 } from "./probe.ts";
 import * as AcpRegistrySupport from "./AcpRegistrySupport.ts";
 import * as AcpRegistryRuntimeCoordinator from "./AcpRegistryRuntimeCoordinator.ts";
-import * as AcpSessionRuntime from "@deckcode/provider-acp/server/AcpSessionRuntime";
-import { makeAcpNativeLoggerFactory } from "@deckcode/provider-acp/server/nativeLogging";
-import * as ProviderEventLoggers from "@deckcode/provider-core/server/ProviderEventLoggers";
-import { mergeProviderInstanceEnvironment } from "@deckcode/provider-core/server/instanceEnvironment";
-import * as IdAllocator from "@deckcode/provider-core/server/IdAllocator";
-import { makeProviderFailure } from "@deckcode/provider-core/server/failure";
+import * as AcpSessionRuntime from "@von/provider-acp/server/AcpSessionRuntime";
+import { makeAcpNativeLoggerFactory } from "@von/provider-acp/server/nativeLogging";
+import * as ProviderEventLoggers from "@von/provider-core/server/ProviderEventLoggers";
+import { mergeProviderInstanceEnvironment } from "@von/provider-core/server/instanceEnvironment";
+import * as IdAllocator from "@von/provider-core/server/IdAllocator";
+import { makeProviderFailure } from "@von/provider-core/server/failure";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@deckcode/provider-core/server/adapterDriver";
+} from "@von/provider-core/server/adapterDriver";
 import {
   AcpProviderCapabilitiesV2,
   makeAcpAdapterV2,
   type AcpAdapterV2ExtensionContext,
   type AcpAdapterV2Flavor,
   type AcpAdapterV2RuntimeInput,
-} from "@deckcode/provider-acp/server/adapter";
+} from "@von/provider-acp/server/adapter";
 
 export const ACP_REGISTRY_PROVIDER = ProviderDriverKind.make("acpRegistry");
 export const ACP_REGISTRY_DEFAULT_INSTANCE_ID = defaultInstanceIdForDriver(ACP_REGISTRY_PROVIDER);

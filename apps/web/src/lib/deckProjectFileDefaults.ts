@@ -3,9 +3,9 @@ import {
   type EnvironmentId,
   type ProjectReadFileResult,
   type DeckProjectFile,
-} from "@deckcode/contracts";
-import { parseT3ProjectFile } from "@deckcode/shared/deckProjectFile";
-import { executeAtomQuery } from "@deckcode/client-runtime/state/runtime";
+} from "@von/contracts";
+import { parseT3ProjectFile } from "@von/shared/deckProjectFile";
+import { executeAtomQuery } from "@von/client-runtime/state/runtime";
 import { AsyncResult } from "effect/reactivity";
 
 import {

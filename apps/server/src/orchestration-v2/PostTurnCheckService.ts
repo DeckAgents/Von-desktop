@@ -4,7 +4,7 @@ import {
   type RunId,
   type ThreadId,
   TurnItemId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -17,7 +17,7 @@ import {
   isDocsOnlyChange,
   spawnTestCommand,
 } from "../workspace/ProjectTestRunner.ts";
-import * as IdAllocator from "@deckcode/provider-core/server/IdAllocator";
+import * as IdAllocator from "@von/provider-core/server/IdAllocator";
 import * as CommandOutputHub from "./CommandOutputHub.ts";
 import * as EventSink from "./EventSink.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
@@ -37,7 +37,7 @@ export interface PostTurnCheckServiceShape {
 export class PostTurnCheckService extends Context.Service<
   PostTurnCheckService,
   PostTurnCheckServiceShape
->()("deck/orchestration-v2/PostTurnCheckService") {}
+>()("von/orchestration-v2/PostTurnCheckService") {}
 
 function testRunKey(threadId: ThreadId, itemId: TurnItemId): string {
   return `${threadId}\u0000${itemId}`;

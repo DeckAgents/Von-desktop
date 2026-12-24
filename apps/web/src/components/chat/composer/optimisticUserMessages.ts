@@ -1,5 +1,5 @@
-import type { MessageId, ThreadId } from "@deckcode/contracts";
-import { parseUrl } from "@deckcode/shared/url";
+import type { MessageId, ThreadId } from "@von/contracts";
+import { parseUrl } from "@von/shared/url";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { AsyncResult, Atom } from "effect/reactivity";

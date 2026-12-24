@@ -1,6 +1,6 @@
-import { normalizeGitRemoteUrl } from "@deckcode/shared/git";
-import { isSshRemoteUrl } from "@deckcode/shared/sourceControl";
-import { parseGitRemoteHost } from "@deckcode/source-control-core/shared/definition";
+import { normalizeGitRemoteUrl } from "@von/shared/git";
+import { isSshRemoteUrl } from "@von/shared/sourceControl";
+import { parseGitRemoteHost } from "@von/source-control-core/shared/definition";
 import { definition } from "../shared/definition.ts";
 import { isGitHubHost } from "./GitHubCredentials.ts";
 

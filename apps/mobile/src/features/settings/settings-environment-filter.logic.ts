@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@deckcode/contracts";
+import type { EnvironmentId } from "@von/contracts";
 
 /**
  * Toggles one connected environment in the Settings scope. `null` means every environment.

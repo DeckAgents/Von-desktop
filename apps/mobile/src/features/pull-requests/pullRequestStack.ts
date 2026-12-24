@@ -1,5 +1,5 @@
-import type { ChangeRequestTerminology } from "@deckcode/client-runtime/source-control-clients";
-import type { PullRequestRef, PullRequestStack, ThreadPullRequestLink } from "@deckcode/contracts";
+import type { ChangeRequestTerminology } from "@von/client-runtime/source-control-clients";
+import type { PullRequestRef, PullRequestStack, ThreadPullRequestLink } from "@von/contracts";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";

@@ -6,15 +6,15 @@ import {
   type OrchestrationV2Subagent,
   type RuntimeRequestId,
   type ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import type * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 
-import { reportLabel } from "@deckcode/provider-core/server/notification";
-import * as KeyedLock from "@deckcode/shared/KeyedLock";
+import { reportLabel } from "@von/provider-core/server/notification";
+import * as KeyedLock from "@von/shared/KeyedLock";
 
 import { forkParked } from "../runtime/serverActivation.ts";
 import * as Orchestrator from "./Orchestrator.ts";
@@ -26,7 +26,7 @@ export class DelegatedTaskQuestionReactor extends Context.Service<
     readonly start: () => Effect.Effect<void, never, Scope.Scope>;
     readonly handle: (event: OrchestrationV2DomainEvent) => Effect.Effect<void>;
   }
->()("deck/orchestration-v2/DelegatedTaskQuestionReactor") {}
+>()("von/orchestration-v2/DelegatedTaskQuestionReactor") {}
 
 const make = Effect.gen(function* () {
   const engine = yield* Orchestrator.OrchestratorV2;

@@ -1,21 +1,21 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
-import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@deckcode/contracts";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
+import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@von/contracts";
 import { readEnvironmentScope } from "../../../state/session";
 import {
   isAtomCommandInterrupted,
   mapAtomCommandResult,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import {
   type EnvironmentId,
   type ProjectId,
   type ProjectScript,
   type ResolvedKeybindingsConfig,
   type ServerSettings,
-} from "@deckcode/contracts";
-import { resolveProjectScripts } from "@deckcode/shared/projectScripts";
-import { clearProjectSettingsOverrides } from "@deckcode/shared/projectSettings";
+} from "@von/contracts";
+import { resolveProjectScripts } from "@von/shared/projectScripts";
+import { clearProjectSettingsOverrides } from "@von/shared/projectSettings";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import { msg } from "gt-react";

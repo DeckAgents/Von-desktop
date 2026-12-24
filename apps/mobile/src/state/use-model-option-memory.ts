@@ -1,4 +1,4 @@
-import type { ProviderOptionSelection } from "@deckcode/contracts";
+import type { ProviderOptionSelection } from "@von/contracts";
 import { appAtomRegistry } from "./atom-registry";
 import {
   modelOptionMemoryAtom,

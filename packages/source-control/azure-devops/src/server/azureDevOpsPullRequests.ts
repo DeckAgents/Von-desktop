@@ -1,15 +1,15 @@
 import {
   trimOptionalString,
   normalizeRefName,
-} from "@deckcode/source-control-core/server/pullRequestUtils";
+} from "@von/source-control-core/server/pullRequestUtils";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Exit from "effect/Exit";
 import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
-import { PositiveInt, TrimmedNonEmptyString } from "@deckcode/contracts";
-import { decodeJsonResult } from "@deckcode/shared/schemaJson";
+import { PositiveInt, TrimmedNonEmptyString } from "@von/contracts";
+import { decodeJsonResult } from "@von/shared/schemaJson";
 
 export interface NormalizedAzureDevOpsPullRequestRecord {
   readonly number: number;

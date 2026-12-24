@@ -3,17 +3,17 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import { mergeProviderInstanceEnvironment } from "@deckcode/provider-core/server/instanceEnvironment";
-import { expandHomePath } from "@deckcode/provider-core/server/pathExpansion";
-import { providerProbeEnvironment } from "@deckcode/provider-core/server/snapshotProbe";
+import { mergeProviderInstanceEnvironment } from "@von/provider-core/server/instanceEnvironment";
+import { expandHomePath } from "@von/provider-core/server/pathExpansion";
+import { providerProbeEnvironment } from "@von/provider-core/server/snapshotProbe";
 import {
   tokenCount,
   totalTokens,
   type ProviderUsageReader,
   type TranscriptUsageFormat,
   type UsageRecord,
-} from "@deckcode/provider-core/server/usage";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+} from "@von/provider-core/server/usage";
+import * as HostProcess from "@von/shared/HostProcess";
 import type { MuseSettings } from "../settings.ts";
 import { makeMuseEnvironment } from "./sdk.ts";
 import * as MuseUsageHome from "./MuseUsageHome.ts";

@@ -9,13 +9,13 @@ import {
   linkedThreadFailure,
   type LinkedThreadFailure,
   type LinkedThreadTarget,
-} from "@deckcode/client-runtime/linked-thread";
+} from "@von/client-runtime/linked-thread";
 import {
   toolCallLines,
   turnItemDetailRevision,
   turnItemOutputText,
-} from "@deckcode/client-runtime/work-log/item-detail";
-import { EnvironmentId, ThreadId } from "@deckcode/contracts";
+} from "@von/client-runtime/work-log/item-detail";
+import { EnvironmentId, ThreadId } from "@von/contracts";
 import { T, useGT, useLocale, useMessages } from "gt-react-native";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type * as React from "react";

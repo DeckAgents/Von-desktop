@@ -6,10 +6,10 @@ import {
   type SafetyStateResult,
   type SkillScanPreviewInput,
   type SkillScanPreviewResult,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 // @effect-diagnostics-next-line nodeBuiltinImport:off -- Fresh ids for safety audit entries have no other identity.
 import * as NodeCrypto from "node:crypto";
-import * as NodeSqliteClient from "@deckcode/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@von/shared/nodeSqliteClient";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -52,7 +52,7 @@ export class SafetyService extends Context.Service<
     readonly clearRecords: () => Effect.Effect<SafetyStateResult, SafetyRequestError>;
     readonly setSafeBox: (enabled: boolean) => Effect.Effect<SafetyStateResult, SafetyRequestError>;
   }
->()("deck/skills/SafetyService") {}
+>()("von/skills/SafetyService") {}
 
 export const make = Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;

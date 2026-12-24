@@ -1,5 +1,5 @@
-import type { VoiceInputState } from "@deckcode/client-runtime/voice-input";
-import type { ResolvedKeybindingsConfig } from "@deckcode/contracts";
+import type { VoiceInputState } from "@von/client-runtime/voice-input";
+import type { ResolvedKeybindingsConfig } from "@von/contracts";
 import { useEffect, useRef, type RefObject } from "react";
 
 import { isCommandPaletteOpen } from "../stores/commandPaletteBus";

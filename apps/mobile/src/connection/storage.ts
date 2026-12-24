@@ -8,15 +8,15 @@ import {
   replaceCatalogValue,
   Persistence,
   ThreadTriageOutboxStore,
-} from "@deckcode/client-runtime/platform";
-import { TokenStore } from "@deckcode/client-runtime/authorization";
+} from "@von/client-runtime/platform";
+import { TokenStore } from "@von/client-runtime/authorization";
 import {
   ConnectionTransientError,
   CredentialStore,
   ProfileStore,
   PullRequestRoutingPermissions,
   makePullRequestRoutingPermissions,
-} from "@deckcode/client-runtime/connection";
+} from "@von/client-runtime/connection";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

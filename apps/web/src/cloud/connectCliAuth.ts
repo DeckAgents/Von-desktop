@@ -3,8 +3,8 @@ import {
   connectLoopbackRedirectUri,
   CONNECT_OAUTH_SCOPES,
   type ConnectAuthorizeRequest,
-} from "@deckcode/shared/connectAuth";
-import { clerkFrontendApiUrlFromPublishableKey } from "@deckcode/shared/relayAuth";
+} from "@von/shared/connectAuth";
+import { clerkFrontendApiUrlFromPublishableKey } from "@von/shared/relayAuth";
 
 import { isHostedStaticApp } from "../utils/hostedPairing";
 import { hasCloudPublicConfig, resolveCloudPublicConfig, trimNonEmpty } from "./publicConfig";

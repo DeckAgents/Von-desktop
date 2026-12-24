@@ -9,8 +9,8 @@ import type {
   ScopedThreadRef,
   ThreadLinkedPullRequest,
   ThreadPullRequestLink,
-} from "@deckcode/contracts";
-import { scopedThreadKey } from "@deckcode/client-runtime/environment";
+} from "@von/contracts";
+import { scopedThreadKey } from "@von/client-runtime/environment";
 import { lazy, Suspense } from "react";
 import { LinkedThreadPane } from "./LinkedThreadPane";
 import SideThreadPane from "./SideThreadPane";

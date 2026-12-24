@@ -1,5 +1,5 @@
-import type { IssueState, IssueTrackerKind } from "@deckcode/contracts";
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
+import type { IssueState, IssueTrackerKind } from "@von/contracts";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
 import { CircleCheckIcon, CircleDotIcon, CircleSlashIcon, TicketIcon } from "lucide-react";
 
 import { cn } from "~/lib/utils";

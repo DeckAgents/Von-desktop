@@ -1,5 +1,5 @@
-import type { VoiceInputState } from "@deckcode/client-runtime/voice-input";
-import { speechModelDownloadPercent } from "@deckcode/shared/speech";
+import type { VoiceInputState } from "@von/client-runtime/voice-input";
+import { speechModelDownloadPercent } from "@von/shared/speech";
 import { msg, useGT, useMessages } from "gt-react";
 import { CheckIcon, MicIcon, XIcon } from "lucide-react";
 import { useEffect, useState, type PointerEvent, type ReactElement } from "react";

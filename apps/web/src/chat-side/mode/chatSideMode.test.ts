@@ -3,7 +3,7 @@ import {
   CHAT_SIDE_MODE_STORAGE_KEY,
   DEFAULT_CHAT_SIDE_MODE,
   type ServerFeatureFlags,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 import {
   type ChatSideModeStorage,

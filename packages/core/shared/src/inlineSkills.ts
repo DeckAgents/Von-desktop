@@ -1,4 +1,4 @@
-import type { ServerProviderSkill } from "@deckcode/contracts";
+import type { ServerProviderSkill } from "@von/contracts";
 
 export type InlineSkill = Pick<ServerProviderSkill, "name" | "displayName">;
 

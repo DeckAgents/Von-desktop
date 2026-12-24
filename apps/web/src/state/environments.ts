@@ -3,9 +3,9 @@ import {
   connectionCatalogDisplayUrl,
   hasRelayRoute,
   type EnvironmentPresentation as BaseEnvironmentPresentation,
-} from "@deckcode/client-runtime/connection";
-import { Discovery } from "@deckcode/client-runtime/relay";
-import type { EnvironmentId } from "@deckcode/contracts";
+} from "@von/client-runtime/connection";
+import { Discovery } from "@von/client-runtime/relay";
+import type { EnvironmentId } from "@von/contracts";
 import * as Option from "effect/Option";
 import { useState } from "react";
 

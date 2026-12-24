@@ -1,5 +1,5 @@
-import type { EnvironmentProject } from "@deckcode/client-runtime/state/models";
-import type { EnvironmentConnectionSummary } from "@deckcode/client-runtime/state/presentation";
+import type { EnvironmentProject } from "@von/client-runtime/state/models";
+import type { EnvironmentConnectionSummary } from "@von/client-runtime/state/presentation";
 
 export type PullRequestEnvironmentTarget = {
   readonly environmentId: string;

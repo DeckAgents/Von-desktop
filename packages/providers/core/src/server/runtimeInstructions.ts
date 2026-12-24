@@ -1,4 +1,4 @@
-import type { AgentFeedbackMode } from "@deckcode/contracts";
+import type { AgentFeedbackMode } from "@von/contracts";
 
 import type { ProviderAdapterV2RuntimePolicy } from "./ProviderAdapter.ts";
 

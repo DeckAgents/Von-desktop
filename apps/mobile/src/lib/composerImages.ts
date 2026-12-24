@@ -1,8 +1,8 @@
 import {
   clampFileAttachmentUploadBytes,
   fileAttachmentTooLargeMessage,
-} from "@deckcode/client-runtime/state/attachments";
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
+} from "@von/client-runtime/state/attachments";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
 import {
   isProviderSendTurnSupportedImageMimeType,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
@@ -11,8 +11,8 @@ import {
   type EnvironmentId,
   type PastedTextAttachmentSource,
   type UploadChatImageAttachment,
-} from "@deckcode/contracts";
-import type { AttachmentUploadStatus } from "@deckcode/client-runtime/state/attachment-uploads";
+} from "@von/contracts";
+import type { AttachmentUploadStatus } from "@von/client-runtime/state/attachment-uploads";
 import type { DocumentPickerResult } from "expo-document-picker";
 import { msg } from "gt-react-native";
 import { m } from "../i18n/messages";
@@ -22,8 +22,8 @@ import {
   isComposerAttachmentFileRetained,
   resolveOwnedComposerAttachmentFileUri,
 } from "./composerAttachmentFiles";
-import { imageMimeType } from "@deckcode/shared/image";
-import { videoMimeType } from "@deckcode/shared/video";
+import { imageMimeType } from "@von/shared/image";
+import { videoMimeType } from "@von/shared/video";
 import { fitComposerImage, renderPhoto } from "./composerImageFit";
 import { beginForegroundHandoff } from "./foreground-handoff";
 import { uuidv4 } from "./uuid";

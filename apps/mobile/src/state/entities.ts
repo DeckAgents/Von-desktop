@@ -1,12 +1,12 @@
 import { useAtomValue } from "@effect/atom-react";
-import { deriveReportedModelSelection } from "@deckcode/client-runtime/state/thread-execution";
+import { deriveReportedModelSelection } from "@von/client-runtime/state/thread-execution";
 
 import { appAtomRegistry } from "./atom-registry";
 import type {
   EnvironmentProject,
   EnvironmentThread,
   EnvironmentThreadShell,
-} from "@deckcode/client-runtime/state/shell";
+} from "@von/client-runtime/state/shell";
 import {
   allowsPreviewTunnel,
   EnvironmentId,
@@ -15,8 +15,8 @@ import {
   type ScopedProjectRef,
   type ScopedThreadRef,
   type ServerConfig,
-} from "@deckcode/contracts";
-import { scopeThreadRef } from "@deckcode/client-runtime/environment";
+} from "@von/contracts";
+import { scopeThreadRef } from "@von/client-runtime/environment";
 import {
   guessThreadLinkRef,
   hasThreadLinks,
@@ -24,8 +24,8 @@ import {
   threadLinkCandidates,
   threadLinkRefs,
   type ThreadLink,
-} from "@deckcode/shared/threadLinks";
-import { relabelThreadLinks } from "@deckcode/shared/threadLinksCopy";
+} from "@von/shared/threadLinks";
+import { relabelThreadLinks } from "@von/shared/threadLinksCopy";
 import * as Schema from "effect/Schema";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { msg, useGT, useMessages } from "gt-react-native";

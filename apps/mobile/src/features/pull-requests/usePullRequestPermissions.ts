@@ -3,9 +3,9 @@ import {
   canEditPullRequestChangeRequest,
   canEditPullRequestComment,
   canEditPullRequestMaintainerEdits,
-} from "@deckcode/client-runtime/pull-request-editing";
-import { canReactPullRequestComment } from "@deckcode/client-runtime/pull-request-reactions";
-import type { PullRequestComment, PullRequestDetail } from "@deckcode/contracts";
+} from "@von/client-runtime/pull-request-editing";
+import { canReactPullRequestComment } from "@von/client-runtime/pull-request-reactions";
+import type { PullRequestComment, PullRequestDetail } from "@von/contracts";
 import { usePullRequestConnected } from "./usePullRequestConnected";
 import { composerPullRequests } from "../../state/pull-requests";
 import { pullRequestTarget, type PullRequestParams } from "./usePullRequestDiff";

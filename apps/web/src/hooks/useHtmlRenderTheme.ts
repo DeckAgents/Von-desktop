@@ -1,4 +1,4 @@
-import { HTML_RENDER_DEFAULT_FONTS, htmlRenderTheme } from "@deckcode/shared/htmlRender";
+import { HTML_RENDER_DEFAULT_FONTS, htmlRenderTheme } from "@von/shared/htmlRender";
 import { useSyncExternalStore } from "react";
 
 import { appearanceFontStack } from "../theme/appearanceFonts";

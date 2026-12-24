@@ -6,8 +6,8 @@ import {
   type VoiceInputControllerDependencies,
   type VoiceInputErrorCode,
   type VoiceInputState,
-} from "@deckcode/client-runtime/voice-input";
-import type { PreparedConnection } from "@deckcode/client-runtime/connection";
+} from "@von/client-runtime/voice-input";
+import type { PreparedConnection } from "@von/client-runtime/connection";
 import type {
   CloudSpeechModelId,
   CloudSpeechProvider,
@@ -18,9 +18,9 @@ import type {
   SpeechPostProcessingOptions,
   SpeechStreamText,
   SpeechTranscriptionOptions,
-} from "@deckcode/contracts";
-import { DEFAULT_CLIENT_SETTINGS, EnvironmentInternalError } from "@deckcode/contracts";
-import { resolveSpeechVocabulary } from "@deckcode/shared/speech";
+} from "@von/contracts";
+import { DEFAULT_CLIENT_SETTINGS, EnvironmentInternalError } from "@von/contracts";
+import { resolveSpeechVocabulary } from "@von/shared/speech";
 import * as Schema from "effect/Schema";
 import { useEffect, useSyncExternalStore } from "react";
 

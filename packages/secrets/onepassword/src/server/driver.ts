@@ -1,6 +1,6 @@
-import { spawnAndCollect } from "@deckcode/provider-core/server/snapshotProbe";
-import { defineSecretProviderDriver } from "@deckcode/secret-provider-core/server/driver";
-import { resolveSpawnCommand } from "@deckcode/shared/shell";
+import { spawnAndCollect } from "@von/provider-core/server/snapshotProbe";
+import { defineSecretProviderDriver } from "@von/secret-provider-core/server/driver";
+import { resolveSpawnCommand } from "@von/shared/shell";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

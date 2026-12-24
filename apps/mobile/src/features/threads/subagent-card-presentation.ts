@@ -1,6 +1,6 @@
-import { isActiveSubagentStatus } from "@deckcode/client-runtime/state/subagentRuntime";
-import type { OrchestrationV2Subagent } from "@deckcode/contracts";
-import { formatDuration } from "@deckcode/shared/orchestrationTimingCopy";
+import { isActiveSubagentStatus } from "@von/client-runtime/state/subagentRuntime";
+import type { OrchestrationV2Subagent } from "@von/contracts";
+import { formatDuration } from "@von/shared/orchestrationTimingCopy";
 import * as DateTime from "effect/DateTime";
 
 import { m, type MessageResolver } from "../../i18n/messages";

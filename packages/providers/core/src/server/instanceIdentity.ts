@@ -1,7 +1,7 @@
-import type { ProviderDriverKind, ServerProvider } from "@deckcode/contracts";
+import type { ProviderDriverKind, ServerProvider } from "@von/contracts";
 
-import type { ProviderInstance } from "@deckcode/provider-core/server/driver";
-import type { ServerProviderDraft } from "@deckcode/provider-core/server/snapshotProbe";
+import type { ProviderInstance } from "@von/provider-core/server/driver";
+import type { ServerProviderDraft } from "@von/provider-core/server/snapshotProbe";
 
 export const withInstanceIdentity =
   (input: {

@@ -1,30 +1,30 @@
-import { ProviderDriverKind, TextGenerationError } from "@deckcode/contracts";
+import { ProviderDriverKind, TextGenerationError } from "@von/contracts";
 import { OpenAICompatibleSettings } from "../settings.ts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import * as HostProcess from "@von/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
-import * as ProviderHost from "@deckcode/provider-core/server/ProviderHost";
-import { makeManagedServerProvider } from "@deckcode/provider-core/server/managedProvider";
-import type { ProviderMaintenanceCapabilities } from "@deckcode/provider-core/server/maintenance";
+import * as ProviderHost from "@von/provider-core/server/ProviderHost";
+import { makeManagedServerProvider } from "@von/provider-core/server/managedProvider";
+import type { ProviderMaintenanceCapabilities } from "@von/provider-core/server/maintenance";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@deckcode/provider-core/server/snapshotSettings";
+} from "@von/provider-core/server/snapshotSettings";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@deckcode/provider-core/server/driver";
-import { withInstanceIdentity } from "@deckcode/provider-core/server/instanceIdentity";
-import { mergeProviderInstanceEnvironment } from "@deckcode/provider-core/server/instanceEnvironment";
-import { ProviderDriverError } from "@deckcode/provider-core/server/errors";
+} from "@von/provider-core/server/driver";
+import { withInstanceIdentity } from "@von/provider-core/server/instanceIdentity";
+import { mergeProviderInstanceEnvironment } from "@von/provider-core/server/instanceEnvironment";
+import { ProviderDriverError } from "@von/provider-core/server/errors";
 import { makeOpenAICompatibleAdapterV2 } from "./adapter.ts";
 import { checkOpenAICompatibleStatus, makePendingOpenAICompatibleProvider } from "./status.ts";
-import * as IdAllocator from "@deckcode/provider-core/server/IdAllocator";
+import * as IdAllocator from "@von/provider-core/server/IdAllocator";
 
 const DRIVER_KIND = ProviderDriverKind.make("openaiCompatible");
 const decodeSettings = Schema.decodeSync(OpenAICompatibleSettings);

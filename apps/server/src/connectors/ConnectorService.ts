@@ -14,7 +14,7 @@ import {
   type ConnectorSetPermissionInput,
   type ConnectorsListResult,
   CustomizeRpcError,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -138,7 +138,7 @@ export interface ConnectorServiceShape {
 }
 
 export class ConnectorService extends Context.Service<ConnectorService, ConnectorServiceShape>()(
-  "deck/connectors/ConnectorService",
+  "von/connectors/ConnectorService",
 ) {}
 
 const make = Effect.gen(function* () {

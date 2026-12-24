@@ -11,13 +11,13 @@ import {
   type OrchestrationV2LinkedSender,
   type RuntimeMode,
   type ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Context from "effect/Context";
 import type * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
-import type { McpToolExposureMode } from "@deckcode/provider-core/server/mcpSession";
-import { formatThreadLink, hostedThreadLink } from "@deckcode/shared/threadLinks";
+import type { McpToolExposureMode } from "@von/provider-core/server/mcpSession";
+import { formatThreadLink, hostedThreadLink } from "@von/shared/threadLinks";
 
 const ALL_MCP_CAPABILITIES = [
   "preview",
@@ -197,7 +197,7 @@ export const threadLinkFor = (
 export class McpInvocationContext extends Context.Service<
   McpInvocationContext,
   McpInvocationScope
->()("deck/mcp/McpInvocationContext") {}
+>()("von/mcp/McpInvocationContext") {}
 
 /**
  * `McpSchema.EnabledWhen` for tools a delegated child must not see or call.

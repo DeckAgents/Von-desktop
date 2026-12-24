@@ -1,4 +1,4 @@
-import type { ProviderDriverKind, ServerProviderCompatibilityAdvisory } from "@deckcode/contracts";
+import type { ProviderDriverKind, ServerProviderCompatibilityAdvisory } from "@von/contracts";
 import * as Effect from "effect/Effect";
 
 /** Rates a detected provider version against the host's compatibility policy. */

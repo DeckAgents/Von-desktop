@@ -1,5 +1,5 @@
 import { useGT } from "gt-react";
-import type { ScopedThreadRef } from "@deckcode/contracts";
+import type { ScopedThreadRef } from "@von/contracts";
 import { X } from "lucide-react";
 
 import { isValidHistoryTimestamp, type BrowserHistoryEntry } from "~/stores/browserHistoryStore";

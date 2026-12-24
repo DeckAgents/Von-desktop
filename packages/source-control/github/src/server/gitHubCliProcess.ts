@@ -1,8 +1,8 @@
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import * as SourceControlHost from "@deckcode/source-control-core/server/SourceControlHost";
+import * as HostProcess from "@von/shared/HostProcess";
+import * as SourceControlHost from "@von/source-control-core/server/SourceControlHost";
 
 const SESSION_ADDRESS_PREFIX = "DBUS_SESSION_BUS_ADDRESS=";
 

@@ -5,11 +5,11 @@ import {
   ThreadId,
   type DiscoveredLocalServer,
   type PreviewStopLocalServerInput,
-} from "@deckcode/contracts";
-import { signalProcessGroup } from "@deckcode/provider-core/server/processGroup";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { windowsSystem32Path } from "@deckcode/shared/windowsSystem";
-import { isLoopbackHost, LSOF_LOCAL_HOST_TOKENS } from "@deckcode/shared/preview";
+} from "@von/contracts";
+import { signalProcessGroup } from "@von/provider-core/server/processGroup";
+import * as HostProcess from "@von/shared/HostProcess";
+import { windowsSystem32Path } from "@von/shared/windowsSystem";
+import { isLoopbackHost, LSOF_LOCAL_HOST_TOKENS } from "@von/shared/preview";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -71,7 +71,7 @@ export class PortDiscovery extends Context.Service<
       input: PreviewStopLocalServerInput,
     ) => Effect.Effect<void, PreviewStopLocalServerError>;
   }
->()("deck/preview/PortScanner/PortDiscovery") {}
+>()("von/preview/PortScanner/PortDiscovery") {}
 
 /**
  * Agents launch with this set to their thread, and every job they start inherits it, so a

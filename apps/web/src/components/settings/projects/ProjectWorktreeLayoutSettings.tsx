@@ -1,10 +1,10 @@
-import { managedCapabilityDenial } from "@deckcode/client-runtime/contract-labels";
-import { squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
+import { managedCapabilityDenial } from "@von/client-runtime/contract-labels";
+import { squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
 import {
   AuthTerminalOperateScope,
   type WorktreeLayoutCommand,
   type WorktreeLayoutCommandKind,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { useState } from "react";
 

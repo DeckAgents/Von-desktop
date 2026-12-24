@@ -1,16 +1,16 @@
 import {
   legacyThreadPullRequestKey,
   threadPullRequestKeyOf,
-} from "@deckcode/client-runtime/thread-pull-requests";
+} from "@von/client-runtime/thread-pull-requests";
 import {
   composerPullRequestsFromLinks,
   filterComposerPullRequestMatches,
   withLinkedComposerPullRequestsFirst,
-} from "@deckcode/shared/composerPullRequestMatches";
-import { resolveFilesystemReadAccess } from "@deckcode/client-runtime/state/filesystem";
+} from "@von/shared/composerPullRequestMatches";
+import { resolveFilesystemReadAccess } from "@von/client-runtime/state/filesystem";
 import { environmentSession } from "./session";
 import { useEnvironmentPresentation } from "./presentation";
-import type { VcsRefTarget } from "@deckcode/client-runtime/state/vcs";
+import type { VcsRefTarget } from "@von/client-runtime/state/vcs";
 import type {
   EnvironmentId,
   OrchestrationV2ProjectedTurnItem,
@@ -19,7 +19,7 @@ import type {
   VcsListRefsInput,
   VcsListRefsResult,
   VcsRef,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   createThreadSearchResultsAtomFamily,
   makeThreadSearchKey,
@@ -28,12 +28,12 @@ import {
   type SettledThreadSearch,
   type ThreadSearchResultsState,
   type ThreadSearchScope,
-} from "@deckcode/client-runtime/state/thread-search";
-import { THREAD_SEARCH_QUERY_MAX_LENGTH } from "@deckcode/contracts";
-import { messageSearchTokens } from "@deckcode/shared/paletteSearch";
+} from "@von/client-runtime/state/thread-search";
+import { THREAD_SEARCH_QUERY_MAX_LENGTH } from "@von/contracts";
+import { messageSearchTokens } from "@von/shared/paletteSearch";
 import { useAtomValue } from "@effect/atom-react";
 import * as Cause from "effect/Cause";
-import { turnItemDetailRevision } from "@deckcode/client-runtime/work-log/item-detail";
+import { turnItemDetailRevision } from "@von/client-runtime/work-log/item-detail";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { useEffect, useMemo, useState } from "react";

@@ -13,10 +13,10 @@ import {
   type DesktopUpdateChannel,
   type DesktopUpdateStatusReport,
   type ResourceTelemetrySourceStatus,
-} from "@deckcode/contracts";
-import { resolveServerBackgroundActivitySettings } from "@deckcode/shared/backgroundActivitySettings";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { applyShellEnvironment } from "@deckcode/shared/shell";
+} from "@von/contracts";
+import { resolveServerBackgroundActivitySettings } from "@von/shared/backgroundActivitySettings";
+import * as HostProcess from "@von/shared/HostProcess";
+import { applyShellEnvironment } from "@von/shared/shell";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -210,7 +210,7 @@ export class DesktopTelemetryReceiver extends Context.Service<
       Scope.Scope
     >;
   }
->()("deck/resourceTelemetry/DesktopTelemetryReceiver") {}
+>()("von/resourceTelemetry/DesktopTelemetryReceiver") {}
 
 class DesktopShellCertificatesUpdateFailed extends Schema.TaggedError<DesktopShellCertificatesUpdateFailed>()(
   "DesktopShellCertificatesUpdateFailed",

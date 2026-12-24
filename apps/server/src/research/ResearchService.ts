@@ -14,8 +14,8 @@ import {
   type ResearchTestProviderInput,
   type ResearchTestProviderResult,
   type SearchProviderKind,
-} from "@deckcode/contracts";
-import * as NodeSqliteClient from "@deckcode/shared/nodeSqliteClient";
+} from "@von/contracts";
+import * as NodeSqliteClient from "@von/shared/nodeSqliteClient";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -52,7 +52,7 @@ export class ResearchService extends Context.Service<
       input: ResearchSaveReportInput,
     ) => Effect.Effect<ResearchSaveReportResult, ResearchRequestError>;
   }
->()("deck/research/ResearchService") {}
+>()("von/research/ResearchService") {}
 
 async function fetchProviderResults(params: {
   readonly provider: SearchProviderKind;

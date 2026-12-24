@@ -1,15 +1,15 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { m, type MessageResolver } from "../../i18n/messages";
 import { ThreadContextDragGhost } from "../chat/workspace/ThreadContextDragGhost";
-import { threadPullRequestLinkMode } from "@deckcode/client-runtime/thread-pull-request-compatibility";
-import { visibleThreadPullRequests } from "@deckcode/shared/threadPullRequests";
+import { threadPullRequestLinkMode } from "@von/client-runtime/thread-pull-request-compatibility";
+import { visibleThreadPullRequests } from "@von/shared/threadPullRequests";
 
 import {
   scopedThreadKey,
   scopeProjectRef,
   scopeThreadRef,
-} from "@deckcode/client-runtime/environment";
+} from "@von/client-runtime/environment";
 import {
   canCreateProjectInEnvironment,
   getCloneDestinationBrowsePath,
@@ -31,22 +31,22 @@ import {
   sortAddProjectProviderSources,
   type AddProjectRemoteSource,
   type AddProjectRemoteSourceReadiness,
-} from "@deckcode/client-runtime/operations/projects";
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
-import { connectionStatusText } from "@deckcode/client-runtime/connection";
-import { resolveThreadReferenceCopyTarget } from "@deckcode/client-runtime/thread-reference";
+} from "@von/client-runtime/operations/projects";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
+import { connectionStatusText } from "@von/client-runtime/connection";
+import { resolveThreadReferenceCopyTarget } from "@von/client-runtime/thread-reference";
 import {
   canPreloadBrowsePath,
   createBrowseNavigationCoordinator,
   filterFilesystemBrowseEntries,
   getFilesystemBrowsePath,
   getFilesystemBrowseTabCompletion,
-} from "@deckcode/client-runtime/state/filesystem";
+} from "@von/client-runtime/state/filesystem";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
@@ -58,8 +58,8 @@ import {
   PRIMARY_LOCAL_ENVIRONMENT_ID,
   resolveEnvironmentMachineKind,
   type ScopedProjectRef,
-} from "@deckcode/contracts";
-import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
+} from "@von/contracts";
+import type { EnvironmentProject } from "@von/client-runtime/state/shell";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import {
   ArrowLeftIcon,
@@ -157,7 +157,7 @@ import {
   useVisibleThreadShells,
   waitForProject,
 } from "../../state/entities";
-import { isShownUnderParent, visibleLinkedThreads } from "@deckcode/client-runtime/state/threads";
+import { isShownUnderParent, visibleLinkedThreads } from "@von/client-runtime/state/threads";
 import {
   resolveThreadActionProjectRef,
   startNewThreadFromContext,
@@ -174,8 +174,8 @@ import {
   isScratchProject,
   isUnsupportedWindowsProjectPath,
   resolveProjectPathForDispatch,
-} from "@deckcode/client-runtime/state/projects";
-import { resolvePastedPath } from "@deckcode/shared/path";
+} from "@von/client-runtime/state/projects";
+import { resolvePastedPath } from "@von/shared/path";
 import {
   dispatchCommandPalette,
   getCommandPaletteReturnFocus,
@@ -187,8 +187,8 @@ import {
   selectActiveRightPanel,
   useRightPanelStore,
 } from "../../stores/rightPanelStore";
-import { getLatestThreadForProject, sortThreads } from "@deckcode/client-runtime/state/thread-sort";
-import { effectiveSnoozed } from "@deckcode/client-runtime/state/thread-settled";
+import { getLatestThreadForProject, sortThreads } from "@von/client-runtime/state/thread-sort";
+import { effectiveSnoozed } from "@von/client-runtime/state/thread-settled";
 import {
   cn,
   getLocalFileManagerName,
@@ -293,14 +293,14 @@ import type { ChatComposerHandle } from "../chat/workspace/ChatComposer";
 import {
   isPickableProjectMember,
   pickableProjectGroups,
-} from "@deckcode/client-runtime/state/project-grouping";
+} from "@von/client-runtime/state/project-grouping";
 import { buildSidebarProjectPickerEntries } from "../../utils/sidebarProjectGrouping";
 import { PullRequestGlyph } from "~/components/pullRequest/pullRequestIcons";
 import { readPullRequestListPreferences } from "~/components/pullRequest/pullRequestListPreferences";
 import { readIssueListPreferences } from "~/components/issue/issueListPreferences";
 import { IssueGlyph } from "~/components/issue/issuePresentation";
 import { useThreadRouteTarget } from "../../hooks/useThreadRouteTarget";
-import { threadRecentUse } from "@deckcode/shared/paletteSearch";
+import { threadRecentUse } from "@von/shared/paletteSearch";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
 const EMPTY_BROWSE_ENTRIES: FilesystemBrowseResult["entries"] = [];

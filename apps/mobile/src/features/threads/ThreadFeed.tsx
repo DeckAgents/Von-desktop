@@ -1,16 +1,16 @@
 import { CollapsibleUserMessageBody } from "./CollapsibleUserMessageBody";
 import { msg, T, useGT, useLocale, useMessages } from "gt-react-native";
 import { m } from "../../i18n/messages";
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
-import { toServerClock } from "@deckcode/client-runtime/clock";
-import { formatDuration } from "@deckcode/shared/orchestrationTimingCopy";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
+import { toServerClock } from "@von/client-runtime/clock";
+import { formatDuration } from "@von/shared/orchestrationTimingCopy";
 import { Sheet } from "../../components/ui/Sheet";
 import { ListActionRow } from "../../components/ui/ListActionRow";
 import { ListSection } from "../../components/ui/ListSection";
 import { collectMobileAssistantTextSelectors } from "../../lib/assistantCitationSelection";
 import { Button } from "../../components/ui/Button";
 import * as Dialog from "../../components/ui/Dialog";
-import { ASSISTANT_CITATION_MAX_TEXT_LENGTH, type AssistantCitation } from "@deckcode/contracts";
+import { ASSISTANT_CITATION_MAX_TEXT_LENGTH, type AssistantCitation } from "@von/contracts";
 import { useOpenPullRequest } from "../../native/useOpenPullRequest";
 import { useWorkspaceSettledContentWidth } from "../layout/workspace-content-width";
 import { useVisibleSecondClock } from "./use-visible-second-clock";
@@ -29,7 +29,7 @@ import {
   enrichedSkillInstructionsPath,
   enrichedSkillReference,
 } from "../../lib/enrichedLinkPresentation";
-import { formatProviderSkillDisplayName } from "@deckcode/shared/inlineSkills";
+import { formatProviderSkillDisplayName } from "@von/shared/inlineSkills";
 import {
   ThreadContextDivider,
   ThreadStatusLine,
@@ -57,15 +57,15 @@ import {
 import * as Haptics from "expo-haptics";
 import { KeyboardAwareLegendList } from "@legendapp/list/keyboard";
 import { useViewabilityAmount, type LegendListRef } from "@legendapp/list/react-native";
-import { scopeThreadRef } from "@deckcode/client-runtime/environment";
-import type { HandoffEndpoints } from "@deckcode/client-runtime/handoff";
+import { scopeThreadRef } from "@von/client-runtime/environment";
+import type { HandoffEndpoints } from "@von/client-runtime/handoff";
 import {
   IDLE_COMPACTING_LABELS,
   resolveUserMessageFileCards,
   resolveUserMessagePresentation,
-} from "@deckcode/client-runtime/user-message";
-import { canForkProjectedAssistantItem } from "@deckcode/client-runtime/state/thread-workflows";
-import type { WorkflowOpening } from "@deckcode/client-runtime/state/subagentRuntime";
+} from "@von/client-runtime/user-message";
+import { canForkProjectedAssistantItem } from "@von/client-runtime/state/thread-workflows";
+import type { WorkflowOpening } from "@von/client-runtime/state/subagentRuntime";
 import {
   AuthFilesystemReadScope,
   idleCompactionOf,
@@ -81,52 +81,52 @@ import {
   type RunId,
   type ScheduledTaskId,
   type ScopedThreadRef,
-} from "@deckcode/contracts";
-import type { ToolCallVisibility } from "@deckcode/contracts/settings";
-import { encodeComposerContextFragment } from "@deckcode/shared/composerContextClipboard";
+} from "@von/contracts";
+import type { ToolCallVisibility } from "@von/contracts/settings";
+import { encodeComposerContextFragment } from "@von/shared/composerContextClipboard";
 import {
   hasThreadLinks,
   hostedThreadLink,
   parseThreadLinkHref,
   threadLinkRefs,
-} from "@deckcode/shared/threadLinks";
-import { PROMPT_LINK_MAX_PROMPT_LENGTH } from "@deckcode/shared/promptLinks";
+} from "@von/shared/threadLinks";
+import { PROMPT_LINK_MAX_PROMPT_LENGTH } from "@von/shared/promptLinks";
 import {
   parseComposerContextHref,
   collectComposerContextReferences,
   replaceComposerContextReferences,
   formatComposerContextReference,
-} from "@deckcode/shared/composerContextReferences";
+} from "@von/shared/composerContextReferences";
 import { ComposerContextSheet } from "../../components/ComposerContextSheet";
 import { writeComposerContextClipboard } from "../../lib/composerContextClipboard";
-import type { CodexArtifactTemplate } from "@deckcode/shared/codexArtifactTemplates";
-import { codexArtifactTemplatePresentationLabel } from "@deckcode/shared/codexArtifactTemplatesCopy";
-import { resolveAssetUrl } from "@deckcode/client-runtime/state/assets";
-import { formatAttachmentSize } from "@deckcode/client-runtime/state/attachments";
+import type { CodexArtifactTemplate } from "@von/shared/codexArtifactTemplates";
+import { codexArtifactTemplatePresentationLabel } from "@von/shared/codexArtifactTemplatesCopy";
+import { resolveAssetUrl } from "@von/client-runtime/state/assets";
+import { formatAttachmentSize } from "@von/client-runtime/state/attachments";
 import {
   executeAtomQuery,
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
-import { classifyMarkdownImageSource } from "@deckcode/client-runtime/markdown-images";
+} from "@von/client-runtime/state/runtime";
+import { classifyMarkdownImageSource } from "@von/client-runtime/markdown-images";
 import {
   contextCompactionTokenCounts,
   resolveViewedImageAsset,
   viewedImageMarkdownSource,
-} from "@deckcode/client-runtime/work-log/presentation";
+} from "@von/client-runtime/work-log/presentation";
 import {
   renderCodexInlineDirectivesAsMarkdown,
   splitCodexArtifactTemplateMarkdown,
-} from "@deckcode/shared/codexMarkdownDirectives";
+} from "@von/shared/codexMarkdownDirectives";
 import {
   CHAT_LIST_ANCHOR_OFFSET,
   resolveChatListAnchoredEndSpace,
-} from "@deckcode/shared/chatList";
-import { imageMimeType } from "@deckcode/shared/image";
-import { videoMimeType } from "@deckcode/shared/video";
+} from "@von/shared/chatList";
+import { imageMimeType } from "@von/shared/image";
+import { videoMimeType } from "@von/shared/video";
 import { SymbolView, type AppSymbolName } from "../../components/ui/AppSymbol";
-import { textDirection } from "@deckcode/shared/textDirection";
+import { textDirection } from "@von/shared/textDirection";
 import { useFocusEffect, useIsFocused, useNavigation } from "@react-navigation/native";
 import { useNativeWorkspaceColumnsSupported } from "../../native/NativeWorkspaceColumns";
 import { useDeviceType } from "../../native/native-layout-metrics";
@@ -277,7 +277,7 @@ import {
 } from "./pending-thread-feed";
 import type { QueuedThreadMessage } from "../../state/thread-outbox-model";
 import { resolveThreadFeedFixedItemSize } from "./thread-feed-item-size";
-import { htmlRenderFrameHeight } from "@deckcode/shared/htmlRender";
+import { htmlRenderFrameHeight } from "@von/shared/htmlRender";
 import { htmlRenderRowHeight, ThreadHtmlRender } from "./HtmlRenderWebView";
 import { ThreadMcpApp } from "./McpAppWebView";
 import { assetEnvironment, useAssetUrl, useRefreshAssetUrl } from "../../state/assets";
@@ -292,7 +292,7 @@ import {
   pickWorkspaceLinkMatch,
   WORKSPACE_BASENAME_LOOKUP_LIMIT,
   workspaceLinkLookupQuery,
-} from "@deckcode/client-runtime/workspace-basename-lookup";
+} from "@von/client-runtime/workspace-basename-lookup";
 import {
   resolveThreadLink,
   useEnvironmentPreviewTunnelOff,

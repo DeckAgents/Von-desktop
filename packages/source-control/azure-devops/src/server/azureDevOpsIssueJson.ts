@@ -16,9 +16,9 @@ import type {
   IssueReaction,
   IssueReactionContent,
   IssueState,
-} from "@deckcode/contracts";
-import { decodeJsonResult } from "@deckcode/shared/schemaJson";
-import type { TrackerIssueSummary } from "@deckcode/source-control-core/server/IssueTracker";
+} from "@von/contracts";
+import { decodeJsonResult } from "@von/shared/schemaJson";
+import type { TrackerIssueSummary } from "@von/source-control-core/server/IssueTracker";
 
 /** Lowercased names of the states a project treats as finished, read by `closedStateNames`. */
 export type ClosedStates = ReadonlySet<string>;

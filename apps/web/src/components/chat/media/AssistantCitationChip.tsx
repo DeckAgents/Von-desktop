@@ -1,9 +1,9 @@
-import { scopeThreadRef } from "@deckcode/client-runtime/environment";
-import type { AssistantCitation, ResponseContextRecord } from "@deckcode/contracts";
+import { scopeThreadRef } from "@von/client-runtime/environment";
+import type { AssistantCitation, ResponseContextRecord } from "@von/contracts";
 import {
   assistantCitationLabel,
   serializeAssistantCitation,
-} from "@deckcode/shared/assistantCitations";
+} from "@von/shared/assistantCitations";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useGT } from "gt-react";
 import { PencilIcon, QuoteIcon } from "lucide-react";

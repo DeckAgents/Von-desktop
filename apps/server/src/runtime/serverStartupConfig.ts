@@ -1,13 +1,13 @@
-import * as NetService from "@deckcode/shared/Net";
-import { isWildcardHost, normalizeHostname } from "@deckcode/shared/hostClassification";
+import * as NetService from "@von/shared/Net";
+import { isWildcardHost, normalizeHostname } from "@von/shared/hostClassification";
 import {
   OtlpHeadersFromString,
   OtlpProtocol,
   type SignalExport,
-} from "@deckcode/shared/observability";
-import * as OtelEnvironment from "@deckcode/shared/otelEnvironment";
-import { parsePersistedServerObservabilitySettings } from "@deckcode/shared/serverSettings";
-import { DesktopBackendBootstrap } from "@deckcode/contracts";
+} from "@von/shared/observability";
+import * as OtelEnvironment from "@von/shared/otelEnvironment";
+import { parsePersistedServerObservabilitySettings } from "@von/shared/serverSettings";
+import { DesktopBackendBootstrap } from "@von/contracts";
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

@@ -1,9 +1,9 @@
-import { formatFilePathForClipboard } from "@deckcode/client-runtime/media-actions";
-import { fileBasename } from "@deckcode/shared/path";
-import type { ThreadId } from "@deckcode/contracts";
+import { formatFilePathForClipboard } from "@von/client-runtime/media-actions";
+import { fileBasename } from "@von/shared/path";
+import type { ThreadId } from "@von/contracts";
 import { resolveMarkdownLinkPresentation } from "../../lib/markdownLinks";
 import type { MarkdownFileContextMenu } from "../../native/SelectableMarkdownText.types";
-import { hostPreviewMimeTypeFromExtension } from "@deckcode/shared/filePreview";
+import { hostPreviewMimeTypeFromExtension } from "@von/shared/filePreview";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";

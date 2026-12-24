@@ -1,4 +1,4 @@
-import { createOrchestrationEnvironmentAtoms } from "@deckcode/client-runtime/state/orchestration";
+import { createOrchestrationEnvironmentAtoms } from "@von/client-runtime/state/orchestration";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 import { environmentShell } from "./shell";

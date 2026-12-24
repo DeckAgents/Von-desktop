@@ -1,6 +1,6 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
-import type { DesktopBridge, DesktopUpdateChannel, DesktopUpdateState } from "@deckcode/contracts";
-import { acceptsTrackSwitchRelease } from "@deckcode/shared/cliRelease";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
+import type { DesktopBridge, DesktopUpdateChannel, DesktopUpdateState } from "@von/contracts";
+import { acceptsTrackSwitchRelease } from "@von/shared/cliRelease";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "../../../i18n/messages";

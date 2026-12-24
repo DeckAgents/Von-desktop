@@ -1,5 +1,5 @@
-import type { GeneratedDocument } from "@deckcode/contracts";
-import { formatAttachmentSize } from "@deckcode/client-runtime/state/attachments";
+import type { GeneratedDocument } from "@von/contracts";
+import { formatAttachmentSize } from "@von/client-runtime/state/attachments";
 import {
   DownloadIcon,
   ExternalLinkIcon,

@@ -7,8 +7,8 @@ import {
   type SecretRequestAnswerInput,
   type ServerConfig,
   type ServerSettings,
-} from "@deckcode/contracts";
-import { builtInSecretProviderDefinitions } from "@deckcode/secret-provider-definitions/registry";
+} from "@von/contracts";
+import { builtInSecretProviderDefinitions } from "@von/secret-provider-definitions/registry";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { mFallback, msg } from "gt-i18n";

@@ -8,16 +8,16 @@ import {
   type ServerLifecycleWelcomePayload,
   type ServerProvider,
   type ServerSettings,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   AVAILABLE_CONNECTION_STATE,
   presentConnectionState,
   type EnvironmentPresentation,
-} from "@deckcode/client-runtime/connection";
-import { createServerEnvironmentAtoms } from "@deckcode/client-runtime/state/server";
-import { createOutdatedServerUpdateCommand } from "@deckcode/client-runtime/state/outdatedServerUpdate";
-import { createEnvironmentServerConfigsAtom } from "@deckcode/client-runtime/state/shell";
-import { mergeWithDefaultKeybindings } from "@deckcode/shared/keybindings";
+} from "@von/client-runtime/connection";
+import { createServerEnvironmentAtoms } from "@von/client-runtime/state/server";
+import { createOutdatedServerUpdateCommand } from "@von/client-runtime/state/outdatedServerUpdate";
+import { createEnvironmentServerConfigsAtom } from "@von/client-runtime/state/shell";
+import { mergeWithDefaultKeybindings } from "@von/shared/keybindings";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
 

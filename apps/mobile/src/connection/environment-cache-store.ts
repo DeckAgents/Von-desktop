@@ -6,8 +6,8 @@ import {
   makeStoredShellSnapshotEncoder,
   makeStoredThreadSnapshotEncoder,
   makeThreadCacheWriteOrder,
-} from "@deckcode/client-runtime/platform";
-import { type EnvironmentId, ServerConfig, VcsListRefsResult } from "@deckcode/contracts";
+} from "@von/client-runtime/platform";
+import { type EnvironmentId, ServerConfig, VcsListRefsResult } from "@von/contracts";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";

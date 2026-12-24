@@ -1,7 +1,7 @@
-import { shouldPreserveAssistantLineBreaks } from "@deckcode/shared/assistantInsights";
-import { MessageId, type TurnItemId } from "@deckcode/contracts";
-import { canForkProjectedAssistantItem } from "@deckcode/client-runtime/state/thread-workflows";
-import { agentWorkingDirectories } from "@deckcode/client-runtime/workspace-basename-lookup";
+import { shouldPreserveAssistantLineBreaks } from "@von/shared/assistantInsights";
+import { MessageId, type TurnItemId } from "@von/contracts";
+import { canForkProjectedAssistantItem } from "@von/client-runtime/state/thread-workflows";
+import { agentWorkingDirectories } from "@von/client-runtime/workspace-basename-lookup";
 import { T, useGT, useMessages } from "gt-react";
 import { use, useState } from "react";
 import { type ChatMessage } from "../../../types";

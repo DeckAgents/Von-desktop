@@ -1,10 +1,10 @@
-import type { EnvironmentId, ProviderThreadId, ThreadId } from "@deckcode/contracts";
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
+import type { EnvironmentId, ProviderThreadId, ThreadId } from "@von/contracts";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import * as Haptics from "expo-haptics";
 import { msg, T, useGT, useMessages } from "gt-react-native";
 import { useRef, useState } from "react";

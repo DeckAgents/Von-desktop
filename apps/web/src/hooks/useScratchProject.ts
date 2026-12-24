@@ -1,14 +1,14 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { RegistryContext } from "@effect/atom-react";
-import { scopeProjectRef } from "@deckcode/client-runtime/environment";
-import { availableScratchWorkspaceRoot } from "@deckcode/client-runtime/operations/projects";
+import { scopeProjectRef } from "@von/client-runtime/environment";
+import { availableScratchWorkspaceRoot } from "@von/client-runtime/operations/projects";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
-import type { EnvironmentId } from "@deckcode/contracts";
+} from "@von/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@von/client-runtime/state/shell";
+import type { EnvironmentId } from "@von/contracts";
 import type { AtomRegistry } from "effect/reactivity";
 import { msg } from "gt-react";
 import { useContext } from "react";

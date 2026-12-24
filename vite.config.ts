@@ -34,9 +34,9 @@ const RESTRICTED_IMPORT_PATHS = [
       "Use LegendList from @legendapp/list/react-native, with renderScrollComponent={NativeScrollView} in a screen. Pass whatever renderItem reads through extraData: rows only re-render when their item or extraData changes.",
   },
   {
-    name: "@deckcode/client-runtime",
+    name: "@von/client-runtime",
     message:
-      "Import from an explicit @deckcode/client-runtime/* subpath. The package has no root export.",
+      "Import from an explicit @von/client-runtime/* subpath. The package has no root export.",
   },
   {
     name: "@pierre/diffs/react",
@@ -407,16 +407,16 @@ export default defineConfig({
                     "expo",
                     "expo-*",
                     "lucide-react",
-                    "@deckcode/client-runtime",
-                    "@deckcode/client-runtime/*",
+                    "@von/client-runtime",
+                    "@von/client-runtime/*",
                     "../client/*",
                     "../server/*",
                     "../../client/*",
                     "../../server/*",
                     "../../../client/*",
                     "../../../server/*",
-                    "@deckcode/source-control-*/client/*",
-                    "@deckcode/source-control-*/server/*",
+                    "@von/source-control-*/client/*",
+                    "@von/source-control-*/server/*",
                   ],
                   message:
                     "Shared forge definitions load on the server and every client; keep UI and server code out.",
@@ -436,7 +436,7 @@ export default defineConfig({
               patterns: [
                 {
                   group: [
-                    "@deckcode/source-control-*/client/*",
+                    "@von/source-control-*/client/*",
                     "../client/*",
                     "../../client/*",
                     "../../../client/*",
@@ -580,7 +580,7 @@ export default defineConfig({
           "react/jsx-no-constructed-context-values": "off",
           "react/memo-dependencies": "error",
           "react/preserve-manual-memoization": "error",
-          // Render-time clock reads use @deckcode/client-runtime/clock or state seeded with the
+          // Render-time clock reads use @von/client-runtime/clock or state seeded with the
           // time; any other read carries a suppression that says why. oxlint also flags time reads
           // inside event handlers (oxc#27309); those suppressions cite it.
           "react/purity": "error",

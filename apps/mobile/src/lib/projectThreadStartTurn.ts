@@ -8,12 +8,12 @@ import {
   type ProjectId,
   type ProviderInteractionMode,
   type RuntimeMode,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   deriveThreadTitleSeed,
   threadTitleTextFromPrompt,
-} from "@deckcode/client-runtime/operations";
-import { splitsSurrogatePair } from "@deckcode/shared/assistantCitations";
+} from "@von/client-runtime/operations";
+import { splitsSurrogatePair } from "@von/shared/assistantCitations";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../i18n/messages";

@@ -5,11 +5,11 @@ import {
   ProjectId,
   type ThreadId,
   VcsProcessSpawnError,
-} from "@deckcode/contracts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { DOCUMENTS_DIRECTORY_NAME } from "@deckcode/contracts";
-import { notebookFolderCandidate } from "@deckcode/shared/notebookPaths";
-import { foldLatinDiacritics, newProjectFolderName } from "@deckcode/shared/path";
+} from "@von/contracts";
+import * as HostProcess from "@von/shared/HostProcess";
+import { DOCUMENTS_DIRECTORY_NAME } from "@von/contracts";
+import { notebookFolderCandidate } from "@von/shared/notebookPaths";
+import { foldLatinDiacritics, newProjectFolderName } from "@von/shared/path";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -143,7 +143,7 @@ export class ManagedProjectFolders extends Context.Service<
       NamedProjectError
     >;
   }
->()("deck/project/ManagedProjectFolders") {}
+>()("von/project/ManagedProjectFolders") {}
 
 const folderWords = (text: string) =>
   foldLatinDiacritics(text)

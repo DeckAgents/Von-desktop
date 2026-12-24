@@ -5,8 +5,8 @@ import * as Option from "effect/Option";
 import * as PlatformError from "effect/PlatformError";
 import * as Schema from "effect/Schema";
 
-import { writeFileStringAtomically } from "@deckcode/shared/atomicWrite";
-import { hashTelemetryId } from "@deckcode/shared/telemetryId";
+import { writeFileStringAtomically } from "@von/shared/atomicWrite";
+import { hashTelemetryId } from "@von/shared/telemetryId";
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import { CLOUD_LINKED_USER_ID } from "../cloud/config.ts";
 import * as ServerConfig from "../config.ts";

@@ -1,4 +1,4 @@
-import type { EnvironmentId, GeneratedDocument, ScopedThreadRef } from "@deckcode/contracts";
+import type { EnvironmentId, GeneratedDocument, ScopedThreadRef } from "@von/contracts";
 
 import { createdDocumentLineText, type CreatedDocumentLineItem } from "./createdDocumentLine";
 import { InlineDocumentCanvas } from "./InlineDocumentCanvas";

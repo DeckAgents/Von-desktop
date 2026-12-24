@@ -5,7 +5,7 @@ import {
   DesktopBrowserEvent,
   type DesktopBrowserEvent as DesktopBrowserEventType,
   type PreviewAutomationLoadError,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Context from "effect/Context";
 import * as NodePath from "node:path";
 import * as Effect from "effect/Effect";
@@ -195,7 +195,7 @@ export class DesktopBrowserHost extends Context.Service<
       readonly active: boolean;
     }>;
   }
->()("@deckcode/desktop/preview/DesktopBrowserHost") {}
+>()("@von/desktop/preview/DesktopBrowserHost") {}
 
 export const make = Effect.gen(function* () {
   const outbox = yield* PubSub.unbounded<DesktopBrowserEventType>();

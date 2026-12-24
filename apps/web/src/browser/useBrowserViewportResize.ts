@@ -1,4 +1,4 @@
-import type { PreviewViewportSetting, PreviewViewportSize } from "@deckcode/contracts";
+import type { PreviewViewportSetting, PreviewViewportSize } from "@von/contracts";
 import {
   useEffect,
   useRef,

@@ -1,4 +1,4 @@
-import { type OrchestrationV2Command, WS_METHODS } from "@deckcode/contracts";
+import { type OrchestrationV2Command, WS_METHODS } from "@von/contracts";
 
 export interface FeatureUsage {
   readonly feature: string;

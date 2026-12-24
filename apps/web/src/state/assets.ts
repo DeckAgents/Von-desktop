@@ -1,9 +1,9 @@
-import type { ProjectFaviconTarget } from "@deckcode/client-runtime/project-favicon-cache";
+import type { ProjectFaviconTarget } from "@von/client-runtime/project-favicon-cache";
 import {
   createAssetEnvironmentAtoms,
   createProjectFaviconUrlAtomFamily,
   projectFaviconResource,
-} from "@deckcode/client-runtime/state/assets";
+} from "@von/client-runtime/state/assets";
 import { Atom } from "effect/reactivity";
 
 import { connectionAtomRuntime } from "../connection/runtime";

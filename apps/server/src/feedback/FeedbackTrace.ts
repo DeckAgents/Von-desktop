@@ -1,4 +1,4 @@
-import type { OrchestrationV2Run, OrchestrationV2TurnItem } from "@deckcode/contracts";
+import type { OrchestrationV2Run, OrchestrationV2TurnItem } from "@von/contracts";
 import * as DateTime from "effect/DateTime";
 
 import { FEEDBACK_TRACE_TURNS, type FeedbackTrace, resolveT3ToolName } from "./FeedbackReport.ts";

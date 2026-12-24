@@ -1,10 +1,10 @@
-import { Connection } from "@deckcode/client-runtime/connection";
-import { ShellSnapshotLoader } from "@deckcode/client-runtime/state/shell";
-import { PullRequestDiffLoader } from "@deckcode/client-runtime/state/pull-requests";
+import { Connection } from "@von/client-runtime/connection";
+import { ShellSnapshotLoader } from "@von/client-runtime/state/shell";
+import { PullRequestDiffLoader } from "@von/client-runtime/state/pull-requests";
 import {
   BoundedThreadSnapshotLoader,
   ThreadHistoryController,
-} from "@deckcode/client-runtime/state/threads";
+} from "@von/client-runtime/state/threads";
 import * as Layer from "effect/Layer";
 import { Atom } from "effect/reactivity";
 

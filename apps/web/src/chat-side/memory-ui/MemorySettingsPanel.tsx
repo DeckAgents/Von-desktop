@@ -10,7 +10,7 @@ import {
   type MemoryGuidedProfileState,
   type MemoryProfile,
   type MemorySuggestion,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   CheckIcon,
   DownloadIcon,

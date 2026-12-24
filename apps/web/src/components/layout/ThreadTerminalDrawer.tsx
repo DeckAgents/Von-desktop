@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { contextMenuSourceOf } from "../../utils/contextMenuSource";
 import { workspaceAreaProps } from "../../lib/workspaceFocus";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
@@ -8,14 +8,14 @@ import {
   isAtomCommandInterrupted,
   executeAtomQuery,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import {
   INITIAL_TERMINAL_OUTPUT_CURSOR,
   readTerminalOutputUpdate,
   type TerminalOutputCursor,
   type TerminalOutputUpdate,
   type TerminalSessionState,
-} from "@deckcode/client-runtime/state/terminal";
+} from "@von/client-runtime/state/terminal";
 import {
   Plus,
   Square,
@@ -36,8 +36,8 @@ import {
   type ResolvedKeybindingsConfig,
   type ScopedThreadRef,
   type ThreadId,
-} from "@deckcode/contracts";
-import { getTerminalLabel } from "@deckcode/shared/terminalLabelsCopy";
+} from "@von/contracts";
+import { getTerminalLabel } from "@von/shared/terminalLabelsCopy";
 import * as Schema from "effect/Schema";
 import { AsyncResult } from "effect/reactivity";
 import {

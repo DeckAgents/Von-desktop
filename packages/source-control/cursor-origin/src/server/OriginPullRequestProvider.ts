@@ -12,8 +12,8 @@ import type {
   PullRequestMergeability,
   PullRequestReviewThread,
   PullRequestViewerPermissions,
-} from "@deckcode/contracts";
-import { SourceControlProviderKind } from "@deckcode/contracts";
+} from "@von/contracts";
+import { SourceControlProviderKind } from "@von/contracts";
 import {
   PullRequestProviderError,
   type ProviderChangeRequest,
@@ -21,7 +21,7 @@ import {
   type ProviderChangeRequestDetail,
   type ProviderRepositoryRef,
   type PullRequestProviderApi,
-} from "@deckcode/source-control-core/server/PullRequestProvider";
+} from "@von/source-control-core/server/PullRequestProvider";
 
 import * as OriginCli from "./OriginCli.ts";
 import {

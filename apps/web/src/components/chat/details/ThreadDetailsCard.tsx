@@ -7,7 +7,7 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
-import type { ScopedThreadRef } from "@deckcode/contracts";
+import type { ScopedThreadRef } from "@von/contracts";
 import { ScrollArea } from "../../ui/scroll-area";
 import { cn } from "../../../lib/utils";
 import { Popover, PopoverPopup, PopoverCreateHandle } from "../../ui/popover";

@@ -1,5 +1,5 @@
-import { type ServerLifecycleWelcomePayload } from "@deckcode/contracts";
-import { scopedProjectKey, scopeProjectRef } from "@deckcode/client-runtime/environment";
+import { type ServerLifecycleWelcomePayload } from "@von/contracts";
+import { scopedProjectKey, scopeProjectRef } from "@von/client-runtime/environment";
 import {
   Outlet,
   Link,
@@ -48,7 +48,7 @@ import {
   deriveLogicalProjectKeyFromSettings,
   derivePhysicalProjectKeyFromPath,
   selectProjectGroupingSettings,
-} from "@deckcode/client-runtime/state/project-grouping";
+} from "@von/client-runtime/state/project-grouping";
 import { useUiStateStore } from "../stores/uiStateStore";
 import { configureClientTracing } from "../observability/clientTracing";
 import { resolveInitialServerAuthGateState } from "../environments/primary";

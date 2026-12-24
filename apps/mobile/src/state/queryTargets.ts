@@ -1,4 +1,4 @@
-import type { EnvironmentId, ThreadId } from "@deckcode/contracts";
+import type { EnvironmentId, ThreadId } from "@von/contracts";
 
 export interface CheckpointDiffTarget {
   readonly environmentId: EnvironmentId | null;

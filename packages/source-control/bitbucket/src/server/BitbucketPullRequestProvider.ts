@@ -1,6 +1,6 @@
-import { resolvePullRequestAuthorFilter, SourceControlProviderKind } from "@deckcode/contracts";
+import { resolvePullRequestAuthorFilter, SourceControlProviderKind } from "@von/contracts";
 import * as Effect from "effect/Effect";
-import type { PullRequestCapabilities, PullRequestViewerPermissions } from "@deckcode/contracts";
+import type { PullRequestCapabilities, PullRequestViewerPermissions } from "@von/contracts";
 
 import * as BitbucketApi from "./BitbucketApi.ts";
 import * as BitbucketPullRequestApi from "./BitbucketPullRequestApi.ts";
@@ -12,7 +12,7 @@ import {
   type ProviderChangeRequestDetail,
   type ProviderChangeRequestSummary,
   type PullRequestProviderApi,
-} from "@deckcode/source-control-core/server/PullRequestProvider";
+} from "@von/source-control-core/server/PullRequestProvider";
 import type { BitbucketPullRequest } from "./bitbucketPullRequestJson.ts";
 import { definition } from "../shared/definition.ts";
 

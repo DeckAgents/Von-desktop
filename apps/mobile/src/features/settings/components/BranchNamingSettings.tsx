@@ -1,5 +1,5 @@
 import { msg, T, useGT, useMessages } from "gt-react-native";
-import { BranchNamingMode, type ServerSettingsPatch } from "@deckcode/contracts";
+import { BranchNamingMode, type ServerSettingsPatch } from "@von/contracts";
 import { useEffect, useEffectEvent, useRef } from "react";
 import { View } from "react-native";
 

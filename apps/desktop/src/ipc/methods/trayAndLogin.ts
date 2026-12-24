@@ -1,4 +1,4 @@
-import { DesktopTrayRecentItemSchema } from "@deckcode/contracts";
+import { DesktopTrayRecentItemSchema } from "@von/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

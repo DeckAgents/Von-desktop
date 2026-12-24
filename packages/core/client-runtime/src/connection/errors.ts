@@ -1,5 +1,5 @@
-import type { ClientConnectionMethod, EnvironmentId } from "@deckcode/contracts";
-import type { RelayProtectedError } from "@deckcode/contracts/relay";
+import type { ClientConnectionMethod, EnvironmentId } from "@von/contracts";
+import type { RelayProtectedError } from "@von/contracts/relay";
 import type { ManagedRelayClientError } from "../relay/managedRelay.ts";
 import { msg } from "gt-i18n";
 import { dpopFailureText, relayProtectedErrorText } from "../relay/errorPresentation.ts";

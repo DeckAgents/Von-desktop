@@ -1,24 +1,24 @@
-import { resolveLinkedThreadOpen } from "@deckcode/client-runtime/linked-thread";
+import { resolveLinkedThreadOpen } from "@von/client-runtime/linked-thread";
 import {
   formatSubagentDisplayTitle,
   resolveSubagentMetadata,
   subagentCardDetail,
   subagentDetailPreview,
-} from "@deckcode/client-runtime/state/subagent-display";
+} from "@von/client-runtime/state/subagent-display";
 import {
   isActiveSubagentStatus,
   promptTitle,
   type RuntimeSubagent,
   type SubagentWorkflowGroup,
-} from "@deckcode/client-runtime/state/subagentRuntime";
-import { REASONING_EFFORT_OPTION_IDS } from "@deckcode/client-runtime/state/thread-execution";
+} from "@von/client-runtime/state/subagentRuntime";
+import { REASONING_EFFORT_OPTION_IDS } from "@von/client-runtime/state/thread-execution";
 import type {
   EnvironmentId,
   OrchestrationV2Subagent,
   ServerProvider,
   ThreadId,
-} from "@deckcode/contracts";
-import { resolveSelectableModel } from "@deckcode/shared/model";
+} from "@von/contracts";
+import { resolveSelectableModel } from "@von/shared/model";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";

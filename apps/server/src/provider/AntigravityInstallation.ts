@@ -1,16 +1,16 @@
 // @effect-diagnostics nodeBuiltinImport:off - Effect has no incremental digest or free-space query.
-import { expandHomePath } from "@deckcode/provider-core/server/pathExpansion";
+import { expandHomePath } from "@von/provider-core/server/pathExpansion";
 import * as ModelManifest from "./ModelManifest.ts";
-import { cliArchiveTarCommand } from "@deckcode/shared/cliRelease";
-import { compareSemverVersions } from "@deckcode/shared/semver";
+import { cliArchiveTarCommand } from "@von/shared/cliRelease";
+import { compareSemverVersions } from "@von/shared/semver";
 import {
   ProviderDriverKind,
   type ProviderInstallState,
   type ServerProviderCompatibilityAdvisory,
-} from "@deckcode/contracts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { resolveNodeExecutable, nodeRuntimeUnavailableMessage } from "@deckcode/shared/nodeRuntime";
-import { resolveCommandPath } from "@deckcode/shared/shell";
+} from "@von/contracts";
+import * as HostProcess from "@von/shared/HostProcess";
+import { resolveNodeExecutable, nodeRuntimeUnavailableMessage } from "@von/shared/nodeRuntime";
+import { resolveCommandPath } from "@von/shared/shell";
 import * as Clock from "effect/Clock";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -127,7 +127,7 @@ interface AntigravityInstallationService {
 export class AntigravityInstallation extends Context.Service<
   AntigravityInstallation,
   AntigravityInstallationService
->()("deck/provider/AntigravityInstallation") {
+>()("von/provider/AntigravityInstallation") {
   static readonly layer = Layer.effect(
     AntigravityInstallation,
     Effect.gen(function* () {

@@ -11,9 +11,9 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { buildRemoteNodeEnvScript } from "@deckcode/ssh/tunnel";
-import { satisfiesSemverRange } from "@deckcode/shared/semver";
+import * as HostProcess from "@von/shared/HostProcess";
+import { buildRemoteNodeEnvScript } from "@von/ssh/tunnel";
+import { satisfiesSemverRange } from "@von/shared/semver";
 
 import * as DesktopEnvironment from "../app/DesktopEnvironment.ts";
 import * as DesktopManagedPolicy from "../app/DesktopManagedPolicy.ts";
@@ -124,7 +124,7 @@ export class DesktopWslEnvironment extends Context.Service<
       options?: EnsureWslNodePtyOptions,
     ) => Effect.Effect<EnsureWslNodePtyResult>;
   }
->()("@deckcode/desktop/wsl/DesktopWslEnvironment") {}
+>()("@von/desktop/wsl/DesktopWslEnvironment") {}
 
 const buildDistroArgs = (distro: string | null): ReadonlyArray<string> =>
   distro ? ["-d", distro] : [];

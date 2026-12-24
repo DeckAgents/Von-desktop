@@ -1,9 +1,9 @@
-import type { ComposerContextId, ComposerContextKind } from "@deckcode/contracts";
+import type { ComposerContextId, ComposerContextKind } from "@von/contracts";
 import {
   collectComposerContextReferences,
   formatComposerContextReference,
   replaceComposerContextReferences,
-} from "@deckcode/shared/composerContextReferences";
+} from "@von/shared/composerContextReferences";
 
 export interface ComposerContextReference {
   kind: ComposerContextKind;

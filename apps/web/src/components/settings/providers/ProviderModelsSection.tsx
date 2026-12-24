@@ -5,9 +5,9 @@ import {
   ProviderDriverKind,
   type ProviderInstanceId,
   type ServerProviderModel,
-} from "@deckcode/contracts";
-import { isReasoningControl } from "@deckcode/client-runtime/model-traits";
-import { type CustomModelDefinition, normalizeCustomModelSlug } from "@deckcode/shared/model";
+} from "@von/contracts";
+import { isReasoningControl } from "@von/client-runtime/model-traits";
+import { type CustomModelDefinition, normalizeCustomModelSlug } from "@von/shared/model";
 
 import { useStableCallback } from "../../../hooks/useStableCallback";
 import type { MessageResolver } from "../../../i18n/messages";

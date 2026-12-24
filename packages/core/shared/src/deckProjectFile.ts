@@ -1,7 +1,7 @@
 import * as Exit from "effect/Exit";
 import * as Schema from "effect/Schema";
 
-import { DeckProjectFile, DECK_PROJECT_FILE_SCHEMA_URL } from "@deckcode/contracts";
+import { DeckProjectFile, DECK_PROJECT_FILE_SCHEMA_URL } from "@von/contracts";
 
 import { fromLenientJson } from "./schemaJson.ts";
 

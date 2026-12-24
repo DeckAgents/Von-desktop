@@ -4,7 +4,7 @@ import {
   withEmbeddedScripts,
   type EmbeddedScript,
   type SyntaxToken,
-} from "@deckcode/client-runtime/work-log/embedded-scripts";
+} from "@von/client-runtime/work-log/embedded-scripts";
 
 import { resolveDiffThemeName } from "../../../lib/diffRendering";
 import { getSyntaxHighlighterPromise } from "../../../lib/syntaxHighlighting";

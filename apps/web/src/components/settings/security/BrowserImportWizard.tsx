@@ -1,7 +1,7 @@
 import { PermissionChecklist, PermissionContinueButton } from "../../permissions/PermissionChecklist";
 import { usePermissionStatus } from "../../permissions/usePermissionStatus";
-import { browserImportFailureMessage } from "@deckcode/client-runtime/contract-labels";
-import type { BROWSER_IMPORT_FAILURE_COPY, BrowserImportSource } from "@deckcode/contracts";
+import { browserImportFailureMessage } from "@von/client-runtime/contract-labels";
+import type { BROWSER_IMPORT_FAILURE_COPY, BrowserImportSource } from "@von/contracts";
 import { ArrowDownIcon, ArrowRightIcon, CheckIcon, HardDriveIcon } from "lucide-react";
 import { useRef, useState } from "react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";

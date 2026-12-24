@@ -1,16 +1,16 @@
 import {
   managedNightlyDeniedMessage,
   managedUpdatesDenial,
-} from "@deckcode/client-runtime/contract-labels";
-import type { ServerUpdateState } from "@deckcode/client-runtime/state/server";
+} from "@von/client-runtime/contract-labels";
+import type { ServerUpdateState } from "@von/client-runtime/state/server";
 import {
   type DesktopUpdateChannel,
   type EnvironmentId,
   type ServerConfig,
   type ServerSelfUpdateCapability,
-} from "@deckcode/contracts";
-import { cliReleaseChannelOf, desktopUpdateChannelOf } from "@deckcode/shared/cliRelease";
-import { compareSemverVersions } from "@deckcode/shared/semver";
+} from "@von/contracts";
+import { cliReleaseChannelOf, desktopUpdateChannelOf } from "@von/shared/cliRelease";
+import { compareSemverVersions } from "@von/shared/semver";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "~/i18n/messages";

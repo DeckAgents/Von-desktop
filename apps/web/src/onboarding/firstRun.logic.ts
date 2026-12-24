@@ -1,4 +1,4 @@
-import { normalizeProjectPathForComparison } from "@deckcode/shared/path";
+import { normalizeProjectPathForComparison } from "@von/shared/path";
 
 export type FirstRunDecision = "pending" | "app" | "wizard";
 

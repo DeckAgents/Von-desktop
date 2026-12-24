@@ -5,8 +5,8 @@ import type {
   TerminalSessionSnapshot,
   TerminalSummary,
   ThreadId,
-} from "@deckcode/contracts";
-import { DEFAULT_MAX_TERMINAL_BUFFER_BYTES } from "@deckcode/contracts";
+} from "@von/contracts";
+import { DEFAULT_MAX_TERMINAL_BUFFER_BYTES } from "@von/contracts";
 import {
   appendOutput,
   clearOutput,
@@ -24,7 +24,7 @@ export {
   type TerminalOutputState,
   type TerminalOutputUpdate,
 } from "./terminalOutput.ts";
-export { DEFAULT_MAX_TERMINAL_BUFFER_BYTES } from "@deckcode/contracts";
+export { DEFAULT_MAX_TERMINAL_BUFFER_BYTES } from "@von/contracts";
 
 /** The PTY grid every renderer of a shared terminal draws. */
 export interface TerminalGrid {

@@ -1,4 +1,4 @@
-import type { TerminalSummary } from "@deckcode/contracts";
+import type { TerminalSummary } from "@von/contracts";
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";
 

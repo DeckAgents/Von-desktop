@@ -51,4 +51,4 @@ export class PtyAdapter extends Context.Service<
   {
     readonly spawn: (input: PtySpawnInput) => Effect.Effect<PtyProcess, PtySpawnError>;
   }
->()("@deckcode/shared/PtyAdapter") {}
+>()("@von/shared/PtyAdapter") {}

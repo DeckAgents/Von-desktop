@@ -1,12 +1,12 @@
-import { builtInSourceControlDefinitions } from "@deckcode/source-control-definitions/registry";
+import { builtInSourceControlDefinitions } from "@von/source-control-definitions/registry";
 import {
   HostCredentialSettings,
   readSourceControlHostSettings,
   type SourceControlAppSignIn,
   type SourceControlDefinition,
-} from "@deckcode/source-control-core/shared/definition";
-import type { ServerSettings, SourceControlAppAccessInput } from "@deckcode/contracts";
-import { parseGitRemoteRepository } from "@deckcode/shared/git";
+} from "@von/source-control-core/shared/definition";
+import type { ServerSettings, SourceControlAppAccessInput } from "@von/contracts";
+import { parseGitRemoteRepository } from "@von/shared/git";
 
 export {
   isMonochromeSourceControlIcon,
@@ -21,7 +21,7 @@ export {
   type SourceControlDefinition,
   type SourceControlHostCredentials,
   type SourceControlIcon,
-} from "@deckcode/source-control-core/shared/definition";
+} from "@von/source-control-core/shared/definition";
 
 export const sourceControlClients = builtInSourceControlDefinitions;
 

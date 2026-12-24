@@ -1,12 +1,12 @@
-import { ProviderDriverKind, type CodexSettings } from "@deckcode/contracts";
+import { ProviderDriverKind, type CodexSettings } from "@von/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as PlatformError from "effect/PlatformError";
 
-import { expandHomePath } from "@deckcode/provider-core/server/pathExpansion";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import { expandHomePath } from "@von/provider-core/server/pathExpansion";
+import * as HostProcess from "@von/shared/HostProcess";
 
 export interface CodexHomeLayout {
   readonly mode: "direct" | "authOverlay";

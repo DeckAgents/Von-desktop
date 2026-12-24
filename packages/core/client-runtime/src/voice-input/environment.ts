@@ -1,8 +1,8 @@
-import { encodeSpeechPcmRequest } from "@deckcode/shared/speech";
+import { encodeSpeechPcmRequest } from "@von/shared/speech";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
-import { CloudSpeechError, SPEECH_STREAM_PATH } from "@deckcode/contracts";
+import { CloudSpeechError, SPEECH_STREAM_PATH } from "@von/contracts";
 import type {
   CloudSpeechModelId,
   CloudSpeechProvider,
@@ -12,7 +12,7 @@ import type {
   SpeechModelUnloadTimeout,
   SpeechTranscriptionOptions,
   SpeechPostProcessingOptions,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 import * as RemoteEnvironmentAuthorization from "../authorization/service.ts";
 import type { PreparedConnection } from "../connection/model.ts";

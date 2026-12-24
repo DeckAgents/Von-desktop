@@ -1,5 +1,5 @@
-import type { ModelSelection, ProjectId, ServerProvider } from "@deckcode/contracts";
-import type { UnifiedSettings } from "@deckcode/contracts/settings";
+import type { ModelSelection, ProjectId, ServerProvider } from "@von/contracts";
+import type { UnifiedSettings } from "@von/contracts/settings";
 import { msg } from "gt-react";
 
 import { resolveEffectiveDefaultModelSelection } from "../../../models/modelSelection";

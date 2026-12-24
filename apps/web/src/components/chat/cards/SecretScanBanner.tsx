@@ -1,4 +1,4 @@
-import type { SecretMatch } from "@deckcode/shared/secretScan";
+import type { SecretMatch } from "@von/shared/secretScan";
 import { msg, T } from "gt-react";
 import { ShieldAlertIcon } from "lucide-react";
 import { m, type MessageResolver } from "../../../i18n/messages";

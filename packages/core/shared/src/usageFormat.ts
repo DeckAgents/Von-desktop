@@ -4,7 +4,7 @@ import {
   type UsageResolution,
   type UsageSource,
   type UsageSummaryInput,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 import { sourceIdentity } from "./usageMerge.ts";
 

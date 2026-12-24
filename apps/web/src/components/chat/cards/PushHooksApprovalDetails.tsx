@@ -1,5 +1,5 @@
-import { pushHooksApprovalRows } from "@deckcode/client-runtime/state/thread-requests";
-import type { ProviderApprovalPushHooks } from "@deckcode/contracts";
+import { pushHooksApprovalRows } from "@von/client-runtime/state/thread-requests";
+import type { ProviderApprovalPushHooks } from "@von/contracts";
 import { useMessages } from "gt-react";
 
 /** The branch and hooks a push hooks approval names, under its question. */

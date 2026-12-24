@@ -1,14 +1,14 @@
 import { useGT } from "gt-react";
 import { useEffect, useRef } from "react";
-import type { DuoViewer } from "@deckcode/client-runtime/device/duo-viewer";
-import type { DeviceModelSource } from "@deckcode/client-runtime/device/model";
-import type { createPhoneInteraction } from "@deckcode/client-runtime/device/phone-interaction";
-import { createCanvasFrameSink } from "@deckcode/client-runtime/device/frame";
-import type { DeviceScreenSize, DeviceStreamClient } from "@deckcode/client-runtime/device/stream";
-import { createDuoPinch } from "@deckcode/client-runtime/device/duo-control";
+import type { DuoViewer } from "@von/client-runtime/device/duo-viewer";
+import type { DeviceModelSource } from "@von/client-runtime/device/model";
+import type { createPhoneInteraction } from "@von/client-runtime/device/phone-interaction";
+import { createCanvasFrameSink } from "@von/client-runtime/device/frame";
+import type { DeviceScreenSize, DeviceStreamClient } from "@von/client-runtime/device/stream";
+import { createDuoPinch } from "@von/client-runtime/device/duo-control";
 import { mountDeviceViewer } from "./mountDeviceViewer";
 
-const loadDuoViewer = () => import("@deckcode/client-runtime/device/duo-viewer");
+const loadDuoViewer = () => import("@von/client-runtime/device/duo-viewer");
 
 export function DeviceDuoViewport(props: {
   readonly model: DeviceModelSource;

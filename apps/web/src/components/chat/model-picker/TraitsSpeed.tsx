@@ -1,5 +1,5 @@
-import type { ProviderDriverKind, ProviderOptionDescriptor } from "@deckcode/contracts";
-import { getProviderOptionCurrentValue } from "@deckcode/shared/model";
+import type { ProviderDriverKind, ProviderOptionDescriptor } from "@von/contracts";
+import { getProviderOptionCurrentValue } from "@von/shared/model";
 import { msg, T } from "gt-react";
 import { ZapIcon } from "lucide-react";
 import { m, type MessageResolver } from "~/i18n/messages";

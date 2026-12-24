@@ -2,10 +2,10 @@ import {
   type ServerProviderAuth,
   type ServerProviderModel,
   type ServerProviderSubProvider,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import type { FxSettings } from "../settings.ts";
-import { createModelCapabilities } from "@deckcode/shared/model";
-import { resolveSpawnCommand } from "@deckcode/shared/shell";
+import { createModelCapabilities } from "@von/shared/model";
+import { resolveSpawnCommand } from "@von/shared/shell";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -37,7 +37,7 @@ import {
   providerProbeEnvironment,
   resolveProviderProbeTimeoutMs,
   spawnAndCollect,
-} from "@deckcode/provider-core/server/snapshotProbe";
+} from "@von/provider-core/server/snapshotProbe";
 
 const fxPresentation = (fullAccess: boolean) => ({
   displayName: "fx",

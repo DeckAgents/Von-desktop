@@ -1,5 +1,5 @@
-import { EnvironmentId, type ExecutionEnvironmentDescriptor } from "@deckcode/contracts";
-import { RelayEnvironmentEndpointFailure } from "@deckcode/contracts/relay";
+import { EnvironmentId, type ExecutionEnvironmentDescriptor } from "@von/contracts";
+import { RelayEnvironmentEndpointFailure } from "@von/contracts/relay";
 import * as Schema from "effect/Schema";
 
 import { MarkedText } from "../errors/translatable.ts";

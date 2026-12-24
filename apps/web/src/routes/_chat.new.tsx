@@ -1,5 +1,5 @@
-import { scopeProjectRef } from "@deckcode/client-runtime/environment";
-import { parseNewThreadLink } from "@deckcode/shared/promptLinksCopy";
+import { scopeProjectRef } from "@von/client-runtime/environment";
+import { parseNewThreadLink } from "@von/shared/promptLinksCopy";
 import { useAtomValue } from "@effect/atom-react";
 import { createFileRoute, useLocation } from "@tanstack/react-router";
 import { T, useMessages } from "gt-react";

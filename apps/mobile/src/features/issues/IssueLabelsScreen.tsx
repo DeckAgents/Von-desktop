@@ -6,9 +6,9 @@ import {
   issuePicksFor,
   issueWriteAfterPicks,
   noIssuePicks,
-} from "@deckcode/client-runtime/issue-selection";
-import { isSelected, toggleSelection } from "@deckcode/client-runtime/pull-request-selection";
-import type { IssueLabelCandidate } from "@deckcode/contracts";
+} from "@von/client-runtime/issue-selection";
+import { isSelected, toggleSelection } from "@von/client-runtime/pull-request-selection";
+import type { IssueLabelCandidate } from "@von/contracts";
 import { msg, useGT } from "gt-react-native";
 import { useEffect, useState } from "react";
 

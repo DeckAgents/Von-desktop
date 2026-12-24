@@ -10,10 +10,10 @@ import type {
   ProjectReadFileResult,
   ProjectWriteFileInput,
   ProjectWriteFileResult,
-} from "@deckcode/contracts";
-import { expandHomePath } from "@deckcode/provider-core/server/pathExpansion";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { isNetworkPath } from "@deckcode/shared/path";
+} from "@von/contracts";
+import { expandHomePath } from "@von/provider-core/server/pathExpansion";
+import * as HostProcess from "@von/shared/HostProcess";
+import { isNetworkPath } from "@von/shared/path";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -133,7 +133,7 @@ export class WorkspaceFileSystem extends Context.Service<
       | KnownWorkspaces.UnknownWorkspaceError
     >;
   }
->()("deck/workspace/WorkspaceFileSystem") {}
+>()("von/workspace/WorkspaceFileSystem") {}
 
 const UTF8_BOM = "\uFEFF";
 

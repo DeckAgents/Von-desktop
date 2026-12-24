@@ -1,19 +1,19 @@
 import {
   classifyMarkdownImageSource,
   markdownImageSourceFragment,
-} from "@deckcode/client-runtime/markdown-images";
+} from "@von/client-runtime/markdown-images";
 import {
   audioMimeTypeFromExtension,
   mediaMimeTypeFromExtension,
-} from "@deckcode/shared/mediaPreview";
-import { splitFilePathPosition } from "@deckcode/shared/fileLinks";
-import { parseMarkdownFileLink } from "@deckcode/shared/markdownLinks";
+} from "@von/shared/mediaPreview";
+import { splitFilePathPosition } from "@von/shared/fileLinks";
+import { parseMarkdownFileLink } from "@von/shared/markdownLinks";
 import {
   mediaFileReference,
   mediaUrlReference,
   mediaReferenceFileName,
-} from "@deckcode/client-runtime/media-reference";
-import type { EnvironmentId, ThreadId } from "@deckcode/contracts";
+} from "@von/client-runtime/media-reference";
+import type { EnvironmentId, ThreadId } from "@von/contracts";
 import { normalizeNativeMarkdownUrl, resolveMarkdownLinkPresentation } from "./markdownLinks";
 import { resolveMobileMarkdownMediaSource } from "./markdownMediaSource";
 

@@ -2,10 +2,10 @@ import {
   connectLoopbackRedirectUri,
   CONNECT_OAUTH_SCOPES,
   DEFAULT_HOSTED_APP_URL,
-} from "@deckcode/shared/connectAuth";
-import { clerkFrontendApiUrlFromPublishableKey } from "@deckcode/shared/relayAuth";
-import { isRelayTracingEnabled } from "@deckcode/shared/otelEnvironment";
-import { normalizeSecureRelayUrl } from "@deckcode/shared/relayUrl";
+} from "@von/shared/connectAuth";
+import { clerkFrontendApiUrlFromPublishableKey } from "@von/shared/relayAuth";
+import { isRelayTracingEnabled } from "@von/shared/otelEnvironment";
+import { normalizeSecureRelayUrl } from "@von/shared/relayUrl";
 import * as Config from "effect/Config";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";

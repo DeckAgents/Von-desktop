@@ -1,9 +1,9 @@
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { BookmarkIcon, FileIcon, FileTextIcon } from "lucide-react";
 import { memo, useEffect, useEffectEvent, useRef, useState, type RefObject } from "react";
-import { assistantCitationsToPlainText } from "@deckcode/shared/assistantCitations";
-import { replaceComposerContextReferences } from "@deckcode/shared/composerContextReferences";
-import { composerFileLinksToPlainText } from "@deckcode/shared/composerInlineTokens";
+import { assistantCitationsToPlainText } from "@von/shared/assistantCitations";
+import { replaceComposerContextReferences } from "@von/shared/composerContextReferences";
+import { composerFileLinksToPlainText } from "@von/shared/composerInlineTokens";
 
 import { RelativeTime } from "../../common/RelativeTime";
 import { m, type MessageResolver } from "~/i18n/messages";

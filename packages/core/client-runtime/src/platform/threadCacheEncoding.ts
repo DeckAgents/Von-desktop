@@ -1,8 +1,8 @@
-import { OrchestrationV2ThreadProjectionJson } from "@deckcode/contracts";
+import { OrchestrationV2ThreadProjectionJson } from "@von/contracts";
 import {
   omitLocalVisibleTurnItems,
   restoreLocalVisibleTurnItems,
-} from "@deckcode/shared/orchestrationV2BoundedSnapshot";
+} from "@von/shared/orchestrationV2BoundedSnapshot";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

@@ -2,8 +2,8 @@ import type {
   EnvironmentId,
   IssueTrackerConnectionList,
   ScopedThreadRef,
-} from "@deckcode/contracts";
-import { resolveIssueLinkTarget } from "@deckcode/client-runtime/issue-links";
+} from "@von/contracts";
+import { resolveIssueLinkTarget } from "@von/client-runtime/issue-links";
 import { useNavigate } from "@tanstack/react-router";
 import type { MouseEvent } from "react";
 

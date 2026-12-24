@@ -7,7 +7,7 @@ import {
   ORCHESTRATION_PROTOCOL_VERSION,
   SETTINGS_SECRET_REFERENCES_CAPABILITY,
   type ExecutionEnvironmentDescriptor,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 import { ConnectionBlockedError } from "./model.ts";
 

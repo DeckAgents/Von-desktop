@@ -1,14 +1,14 @@
-import { formatProviderSkillDisplayName } from "@deckcode/shared/inlineSkills";
-import type { ServerProviderSkill } from "@deckcode/contracts";
+import { formatProviderSkillDisplayName } from "@von/shared/inlineSkills";
+import type { ServerProviderSkill } from "@von/contracts";
 import {
   dedupeProviderSkillsByName,
   isProviderSkillUserInvocable,
-} from "@deckcode/client-runtime/providerSkills";
+} from "@von/client-runtime/providerSkills";
 import {
   insertRankedSearchResult,
   normalizeSearchQuery,
   scoreQueryMatch,
-} from "@deckcode/shared/searchRanking";
+} from "@von/shared/searchRanking";
 
 export function scoreProviderSkill(skill: ServerProviderSkill, query: string): number | null {
   const normalizedName = skill.name.toLowerCase();

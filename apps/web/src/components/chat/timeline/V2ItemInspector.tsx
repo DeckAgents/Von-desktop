@@ -4,7 +4,7 @@ import type {
   EnvironmentId,
   OrchestrationV2ProjectedTurnItem,
   ScopedThreadRef,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   isJsonToolText,
   toolCallLines,
@@ -12,9 +12,9 @@ import {
   turnItemNeedsDetailFetch,
   turnItemOutputImages,
   turnItemOutputText,
-} from "@deckcode/client-runtime/work-log/item-detail";
-import { formatDiffCount } from "@deckcode/client-runtime/diff-count";
-import { isJavaScriptReplTool } from "@deckcode/shared/toolActivity";
+} from "@von/client-runtime/work-log/item-detail";
+import { formatDiffCount } from "@von/client-runtime/diff-count";
+import { isJavaScriptReplTool } from "@von/shared/toolActivity";
 import { ExternalLinkIcon } from "lucide-react";
 import { memo, type ReactNode, Suspense, use } from "react";
 

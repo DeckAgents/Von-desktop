@@ -1,6 +1,6 @@
 import type * as Canvas from "@napi-rs/canvas";
 
-import type { DocumentBlock } from "@deckcode/contracts";
+import type { DocumentBlock } from "@von/contracts";
 
 let canvasModulePromise: Promise<typeof import("@napi-rs/canvas")> | undefined;
 

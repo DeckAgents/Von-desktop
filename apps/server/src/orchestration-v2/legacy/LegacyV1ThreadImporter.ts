@@ -20,9 +20,9 @@ import {
   ThreadLinkedPullRequest,
   ThreadPullRequestLink,
   TurnItemId,
-} from "@deckcode/contracts";
-import * as KeyedLock from "@deckcode/shared/KeyedLock";
-import * as NodeSqliteClient from "@deckcode/shared/nodeSqliteClient";
+} from "@von/contracts";
+import * as KeyedLock from "@von/shared/KeyedLock";
+import * as NodeSqliteClient from "@von/shared/nodeSqliteClient";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -33,7 +33,7 @@ import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 
 import * as EventSink from "../EventSink.ts";
-import { randomUuidV4 } from "@deckcode/provider-core/server/randomUuid";
+import { randomUuidV4 } from "@von/provider-core/server/randomUuid";
 
 const IMPORT_EVENT_PREFIX = "migration:v1";
 const TRANSCRIPT_EVENT_BATCH_SIZE = 100;
@@ -119,7 +119,7 @@ export interface LegacyV1ThreadImporterShape {
 export class LegacyV1ThreadImporter extends Context.Service<
   LegacyV1ThreadImporter,
   LegacyV1ThreadImporterShape
->()("deck/orchestration-v2/legacy/LegacyV1ThreadImporter") {}
+>()("von/orchestration-v2/legacy/LegacyV1ThreadImporter") {}
 
 const decodeModelSelection = Schema.decodeUnknownOption(ModelSelection);
 const decodeAttachments = Schema.decodeUnknownOption(Schema.Array(ChatAttachment));

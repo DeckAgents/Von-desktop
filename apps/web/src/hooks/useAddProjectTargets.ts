@@ -1,6 +1,6 @@
-import { canCreateProjectInEnvironment } from "@deckcode/client-runtime/operations/projects";
-import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
-import { AuthSourceControlWriteScope, resolveEnvironmentMachineKind } from "@deckcode/contracts";
+import { canCreateProjectInEnvironment } from "@von/client-runtime/operations/projects";
+import type { EnvironmentProject } from "@von/client-runtime/state/shell";
+import { AuthSourceControlWriteScope, resolveEnvironmentMachineKind } from "@von/contracts";
 
 import type { EnvironmentOption } from "../components/branch/BranchToolbar.logic";
 import { useEnvironments } from "../state/environments";

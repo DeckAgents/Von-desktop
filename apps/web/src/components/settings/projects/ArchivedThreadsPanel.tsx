@@ -1,18 +1,18 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
-import type { ContextMenuSource } from "@deckcode/contracts";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
+import type { ContextMenuSource } from "@von/contracts";
 import { contextMenuSourceOf } from "../../../utils/contextMenuSource";
 import { m as resolveMessage } from "~/i18n/messages";
 import { settingsScopeEnvironmentLabels } from "../layout/settingsScopeAxis";
 import { Spinner } from "~/components/ui/spinner";
 import { ArchiveIcon, ArchiveX, Trash2Icon } from "lucide-react";
-import { scopeThreadRef, scopedThreadKey } from "@deckcode/client-runtime/environment";
-import { presentThreadShell } from "@deckcode/client-runtime/state/shell";
+import { scopeThreadRef, scopedThreadKey } from "@von/client-runtime/environment";
+import { presentThreadShell } from "@von/client-runtime/state/shell";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import { useSettingsScope } from "../layout/SettingsScopeContext";
 import { useThreadActions } from "../../../hooks/useThreadActions";
 import { readLocalApi } from "../../../localApi";

@@ -20,12 +20,12 @@ import {
   cliReleaseAssetUrl,
   type CliArchivePlatformKey,
   parseChecksums,
-} from "@deckcode/shared/cliRelease";
+} from "@von/shared/cliRelease";
 
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import * as HostProcess from "@von/shared/HostProcess";
 
 import * as ProcessRunner from "../runtime/processRunner.ts";
-import { windowsPowerShellPath } from "@deckcode/shared/windowsSystem";
+import { windowsPowerShellPath } from "@von/shared/windowsSystem";
 import { isExactServiceVersion, parseServiceState, SERVICE_STATE_FILE } from "./serviceProtocol.ts";
 
 const PINNED_RUNTIME_DIR = "runtime";

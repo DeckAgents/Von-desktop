@@ -7,11 +7,11 @@ import {
   type ProjectScopedServerSettingKey,
   type ServerSettings,
   type ServerSettingsPatch,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   clearProjectSettingsOverrides,
   resolveProjectSettings,
-} from "@deckcode/shared/projectSettings";
+} from "@von/shared/projectSettings";
 
 import { msg } from "gt-react-native";
 

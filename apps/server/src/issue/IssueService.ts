@@ -40,8 +40,8 @@ import {
   type IssueUpdateInput,
   type OrchestrationProjectShell,
   type ProjectId,
-} from "@deckcode/contracts";
-import * as SourceControlRateLimit from "@deckcode/source-control-core/server/SourceControlRateLimit";
+} from "@von/contracts";
+import * as SourceControlRateLimit from "@von/source-control-core/server/SourceControlRateLimit";
 import {
   IssueTrackerError,
   isStandaloneIssueTracker,
@@ -50,9 +50,9 @@ import {
   type StandaloneIssueTrackerApi,
   type TrackerIssueDetail,
   type TrackerIssueLink,
-} from "@deckcode/source-control-core/server/IssueTracker";
-import { asIssueTrackerAccount } from "@deckcode/source-control-core/server/IssueTrackerHost";
-import { parseUrl } from "@deckcode/shared/url";
+} from "@von/source-control-core/server/IssueTracker";
+import { asIssueTrackerAccount } from "@von/source-control-core/server/IssueTrackerHost";
+import { parseUrl } from "@von/shared/url";
 
 import * as IssueTrackerBindings from "../persistence/IssueTrackerBindings.ts";
 import * as ProjectService from "../project/ProjectService.ts";
@@ -233,7 +233,7 @@ export class IssueService extends Context.Service<
       IssueError
     >;
   }
->()("deck/issue/IssueService") {}
+>()("von/issue/IssueService") {}
 
 const make = Effect.gen(function* () {
   const registry = yield* IssueTrackerRegistry.IssueTrackerRegistry;

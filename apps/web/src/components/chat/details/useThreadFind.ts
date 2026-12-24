@@ -1,6 +1,6 @@
-import type { InlineSkill } from "@deckcode/shared/inlineSkills";
-import type { OrchestrationV2SearchThreadResult, ScopedThreadRef } from "@deckcode/contracts";
-import { scopedThreadKey } from "@deckcode/client-runtime/environment";
+import type { InlineSkill } from "@von/shared/inlineSkills";
+import type { OrchestrationV2SearchThreadResult, ScopedThreadRef } from "@von/contracts";
+import { scopedThreadKey } from "@von/client-runtime/environment";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { orchestrationEnvironment } from "~/state/orchestration";
 import { useRenderedAppearance } from "~/hooks/useTheme";

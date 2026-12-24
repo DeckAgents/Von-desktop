@@ -3,7 +3,7 @@ import {
   type MessageId,
   type RunId,
   type ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";

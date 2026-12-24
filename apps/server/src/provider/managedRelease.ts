@@ -1,4 +1,4 @@
-import { compareSemverVersions, parseSemver } from "@deckcode/shared/semver";
+import { compareSemverVersions, parseSemver } from "@von/shared/semver";
 
 // A non-semver installed version counts any other release as an update.
 const isNewer = (candidate: string, current: string) =>

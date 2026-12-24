@@ -1,4 +1,4 @@
-import { sanitizeFeatureBranchName } from "@deckcode/shared/git";
+import { sanitizeFeatureBranchName } from "@von/shared/git";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import { useGT } from "gt-react-native";
 import { useState } from "react";

@@ -1,8 +1,8 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
-import { scopeProjectRef, scopeThreadRef } from "@deckcode/client-runtime/environment";
-import { planProjectRemoval } from "@deckcode/client-runtime/state/projects";
-import { mapAtomCommandResult, settlePromise } from "@deckcode/client-runtime/state/runtime";
-import type { ContextMenuSource } from "@deckcode/contracts";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
+import { scopeProjectRef, scopeThreadRef } from "@von/client-runtime/environment";
+import { planProjectRemoval } from "@von/client-runtime/state/projects";
+import { mapAtomCommandResult, settlePromise } from "@von/client-runtime/state/runtime";
+import type { ContextMenuSource } from "@von/contracts";
 import { useGT, useMessages } from "gt-react";
 
 import { stackedThreadToast, toastManager } from "../components/ui/toast";

@@ -1,6 +1,6 @@
-import { TextGenerationError } from "@deckcode/contracts";
+import { TextGenerationError } from "@von/contracts";
 import { FxSettings } from "../settings.ts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import * as HostProcess from "@von/shared/HostProcess";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -9,37 +9,37 @@ import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderHost from "@deckcode/provider-core/server/ProviderHost";
-import * as ProviderLatestVersions from "@deckcode/provider-core/server/ProviderLatestVersions";
+import * as ProviderHost from "@von/provider-core/server/ProviderHost";
+import * as ProviderLatestVersions from "@von/provider-core/server/ProviderLatestVersions";
 import { type FxAdapterV2DriverEnv, makeFxAdapterV2Driver } from "./adapter.ts";
-import { ProviderDriverError } from "@deckcode/provider-core/server/errors";
+import { ProviderDriverError } from "@von/provider-core/server/errors";
 import {
   buildInitialFxProviderSnapshot,
   checkFxProviderStatus,
   readFxDefaultChoice,
 } from "./status.ts";
-import { makeManagedServerProvider } from "@deckcode/provider-core/server/managedProvider";
+import { makeManagedServerProvider } from "@von/provider-core/server/managedProvider";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@deckcode/provider-core/server/driver";
-import { withInstanceIdentity } from "@deckcode/provider-core/server/instanceIdentity";
-import { mergeProviderInstanceEnvironment } from "@deckcode/provider-core/server/instanceEnvironment";
-import { expandHomePath } from "@deckcode/provider-core/server/pathExpansion";
+} from "@von/provider-core/server/driver";
+import { withInstanceIdentity } from "@von/provider-core/server/instanceIdentity";
+import { mergeProviderInstanceEnvironment } from "@von/provider-core/server/instanceEnvironment";
+import { expandHomePath } from "@von/provider-core/server/pathExpansion";
 import { discoverFxSkills } from "./skills.ts";
 import {
   enrichProviderSnapshotWithVersionAdvisory,
   makeCachedProviderMaintenanceResolution,
   resolveProviderMaintenanceCapabilitiesEffect,
-} from "@deckcode/provider-core/server/maintenanceResolver";
+} from "@von/provider-core/server/maintenanceResolver";
 import { fetchLatestFxVersion, makeFxMaintenance } from "./maintenance.ts";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@deckcode/provider-core/server/snapshotSettings";
-import type { ProviderTextGeneration } from "@deckcode/provider-core/server/textGeneration";
+} from "@von/provider-core/server/snapshotSettings";
+import type { ProviderTextGeneration } from "@von/provider-core/server/textGeneration";
 import { FX_DRIVER_KIND } from "./acpSupport.ts";
 
 const decodeFxSettings = Schema.decodeSync(FxSettings);

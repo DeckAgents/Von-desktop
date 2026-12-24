@@ -1,4 +1,4 @@
-import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@deckcode/contracts";
+import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@von/contracts";
 import { T, useLocale, Var } from "gt-react";
 
 import { languageLabel } from "./SpeechLanguageSelect";

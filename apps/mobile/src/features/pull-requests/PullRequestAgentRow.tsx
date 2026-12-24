@@ -1,4 +1,4 @@
-import type { PullRequestDetail } from "@deckcode/contracts";
+import type { PullRequestDetail } from "@von/contracts";
 import { Menu } from "../../components/ui/Menu";
 import { PullRequestCardRow } from "./PullRequestControls";
 import type { PullRequestAgentTask } from "./pullRequestAgentTasks";

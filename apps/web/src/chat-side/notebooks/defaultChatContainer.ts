@@ -5,7 +5,7 @@ import {
   type EnvironmentId,
   type NotebookKind,
   type ProjectId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 export interface ChatContainerProjectLike {
   readonly id: ProjectId;

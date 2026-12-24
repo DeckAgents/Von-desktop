@@ -11,9 +11,9 @@ import {
   DESKTOP_APP_ACTIVATION_PROTOCOL_VERSION,
   DesktopAppActivationRequest,
   type DesktopAppActivationResponse,
-} from "@deckcode/contracts";
-import { resolveDesktopAppControlAddress } from "@deckcode/shared/desktopAppControl";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+} from "@von/contracts";
+import { resolveDesktopAppControlAddress } from "@von/shared/desktopAppControl";
+import * as HostProcess from "@von/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -288,7 +288,7 @@ export class DesktopAppActivation extends Context.Service<
     readonly setRendererReady: (ready: boolean) => Effect.Effect<void>;
     readonly complete: (response: DesktopAppActivationResponse) => Effect.Effect<void>;
   }
->()("@deckcode/desktop/app/DesktopAppActivation") {}
+>()("@von/desktop/app/DesktopAppActivation") {}
 
 const { logWarning } = makeComponentLogger("desktop-app-activation");
 

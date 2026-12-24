@@ -1,4 +1,4 @@
-import type { ProviderDriverKind, ProviderInstanceId } from "@deckcode/contracts";
+import type { ProviderDriverKind, ProviderInstanceId } from "@von/contracts";
 import { msg } from "gt-react";
 
 import { getActiveLocale, m, type MessageResolver } from "../../../i18n/messages";

@@ -1,5 +1,5 @@
-import { scopeThreadRef } from "@deckcode/client-runtime/environment";
-import type { ScopedThreadRef } from "@deckcode/contracts";
+import { scopeThreadRef } from "@von/client-runtime/environment";
+import type { ScopedThreadRef } from "@von/contracts";
 import { useNavigate } from "@tanstack/react-router";
 
 import { type LinkedThreadSurface, linkedThreadRouteParams } from "../utils/linkedThreadSurface";

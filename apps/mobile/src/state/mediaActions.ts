@@ -1,5 +1,5 @@
-import { settlePromise, squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
+import { settlePromise, squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
 import * as Dialog from "../components/ui/Dialog";
 import type { MediaActionsSource } from "../lib/mediaActionsSource";
 import { useNavigation } from "@react-navigation/native";
@@ -8,13 +8,13 @@ import { m } from "../i18n/messages";
 import {
   formatFilePathForClipboard,
   type MediaActionId,
-} from "@deckcode/client-runtime/media-actions";
+} from "@von/client-runtime/media-actions";
 import {
   AuthFilesystemReadScope,
   type EnvironmentId,
   sessionGrantsScope,
   type SessionGrantInput,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { normalizeNativeMarkdownUrl } from "../lib/markdownLinks";
 import { AsyncResult } from "effect/reactivity";
 import * as Haptics from "expo-haptics";

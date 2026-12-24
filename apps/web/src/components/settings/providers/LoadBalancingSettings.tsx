@@ -1,4 +1,4 @@
-import { resolveEnvironmentMachineKind } from "@deckcode/contracts";
+import { resolveEnvironmentMachineKind } from "@von/contracts";
 import { msg, T, useGT, useMessages } from "gt-react";
 
 import {

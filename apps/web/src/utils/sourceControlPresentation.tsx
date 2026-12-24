@@ -1,14 +1,14 @@
 import type { ElementType } from "react";
-import type { SourceControlProviderInfo } from "@deckcode/contracts";
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
+import type { SourceControlProviderInfo } from "@von/contracts";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
 import type {
   ChangeRequestTerminology,
   SourceControlDefinition,
-} from "@deckcode/client-runtime/source-control-clients";
+} from "@von/client-runtime/source-control-clients";
 import { PullRequestGlyph } from "~/components/pullRequest/pullRequestIcons";
 import { SourceControlIconArtwork } from "../components/threads/SourceControlIconArtwork";
 
-export type { ChangeRequestTerminology } from "@deckcode/client-runtime/source-control-clients";
+export type { ChangeRequestTerminology } from "@von/client-runtime/source-control-clients";
 
 type SourceControlIcon = ElementType<{ className?: string }>;
 

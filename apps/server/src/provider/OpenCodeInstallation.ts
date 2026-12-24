@@ -3,14 +3,14 @@ import {
   ProviderDriverKind,
   type ProviderInstallState,
   type ServerProviderCompatibilityAdvisory,
-} from "@deckcode/contracts";
-import { expandHomePath } from "@deckcode/provider-core/server/pathExpansion";
-import { probeOpenCodeBinary, type ProbedOpenCode } from "@deckcode/provider-opencode/server";
-import * as OpenCodeRuntime from "@deckcode/provider-opencode/server/OpenCodeRuntime";
-import { cliArchiveTarCommand, parseChecksums } from "@deckcode/shared/cliRelease";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { compareSemverVersions } from "@deckcode/shared/semver";
-import { resolveCommandPath, resolveSpawnCommand } from "@deckcode/shared/shell";
+} from "@von/contracts";
+import { expandHomePath } from "@von/provider-core/server/pathExpansion";
+import { probeOpenCodeBinary, type ProbedOpenCode } from "@von/provider-opencode/server";
+import * as OpenCodeRuntime from "@von/provider-opencode/server/OpenCodeRuntime";
+import { cliArchiveTarCommand, parseChecksums } from "@von/shared/cliRelease";
+import * as HostProcess from "@von/shared/HostProcess";
+import { compareSemverVersions } from "@von/shared/semver";
+import { resolveCommandPath, resolveSpawnCommand } from "@von/shared/shell";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
@@ -271,7 +271,7 @@ export interface OpenCodeInstallationService {
 export class OpenCodeInstallation extends Context.Service<
   OpenCodeInstallation,
   OpenCodeInstallationService
->()("deck/provider/OpenCodeInstallation") {
+>()("von/provider/OpenCodeInstallation") {
   static readonly layer = Layer.effect(
     OpenCodeInstallation,
     Effect.gen(function* () {

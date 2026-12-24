@@ -2,11 +2,11 @@ import { ThreadDetailsControl } from "../chat/details/ThreadDetailsControl";
 import { contextMenuSourceOf } from "../../utils/contextMenuSource";
 import { ComposerContextLabel } from "../composer/ComposerContextLabel";
 import { useRightPanelStore } from "../../stores/rightPanelStore";
-import { scopeProjectRef, scopeThreadRef } from "@deckcode/client-runtime/environment";
+import { scopeProjectRef, scopeThreadRef } from "@von/client-runtime/environment";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
@@ -14,7 +14,7 @@ import {
   type EnvironmentId,
   type VcsRef,
   type ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { GitBranchIcon } from "lucide-react";
 import {
@@ -45,7 +45,7 @@ import { cn } from "../../lib/utils";
 import { THREAD_DETAILS_PANEL_ICON_CLASS } from "../chat/details/threadDetailsPanelStyles";
 import { ThreadDetailsThreadPrRows } from "../chat/details/ThreadDetailsPrRows";
 import { ThreadDetailsIssueRows } from "../chat/details/ThreadDetailsIssueRows";
-import { parsePullRequestReference } from "@deckcode/client-runtime/pull-request-link-input";
+import { parsePullRequestReference } from "@von/client-runtime/pull-request-link-input";
 import { getSourceControlPresentation } from "../../utils/sourceControlPresentation";
 import { changeRequestTermKind } from "../pullRequest/changeRequestTerm";
 import { useComposerMenuProps } from "../chat/composer/composerEventScope";

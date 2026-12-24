@@ -1,5 +1,5 @@
-import type { ProviderOptionDescriptor } from "@deckcode/contracts";
-import { isOffReasoningChoice, orderReasoningChoices } from "@deckcode/client-runtime/model-traits";
+import type { ProviderOptionDescriptor } from "@von/contracts";
+import { isOffReasoningChoice, orderReasoningChoices } from "@von/client-runtime/model-traits";
 import { ZapIcon } from "lucide-react";
 
 import type { ComposerControlSize } from "../composer/ComposerControl";

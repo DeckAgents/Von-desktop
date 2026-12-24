@@ -1,10 +1,10 @@
-import { squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
+import { squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
 import {
   findProjectByPath,
   inferProjectTitleFromPath,
-} from "@deckcode/client-runtime/state/projects";
+} from "@von/client-runtime/state/projects";
 import { useAtomValue } from "@effect/atom-react";
-import type { DesktopAppActivationRequest } from "@deckcode/contracts";
+import type { DesktopAppActivationRequest } from "@von/contracts";
 import { msg } from "gt-react";
 
 import { handleDesktopAppActivationRequest } from "../utils/desktopAppActivation";

@@ -1,4 +1,4 @@
-import type { DesktopBridge } from "@deckcode/contracts";
+import type { DesktopBridge } from "@von/contracts";
 
 const SNAP_SHOT_FOCUS_EVENT = "deckcode:focus-composer";
 

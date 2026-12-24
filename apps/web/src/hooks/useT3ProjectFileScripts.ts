@@ -3,8 +3,8 @@ import {
   type EnvironmentId,
   type DeckProjectFile,
   type DeckProjectFileScript,
-} from "@deckcode/contracts";
-import { parseT3ProjectFile } from "@deckcode/shared/deckProjectFile";
+} from "@von/contracts";
+import { parseT3ProjectFile } from "@von/shared/deckProjectFile";
 
 import { useProjectFileQuery } from "~/components/files/projectFilesQueryState";
 

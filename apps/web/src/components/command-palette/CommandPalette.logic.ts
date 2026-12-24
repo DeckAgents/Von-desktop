@@ -1,4 +1,4 @@
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
 import {
   foldSearchQuery,
   PALETTE_SECONDARY_LIMIT,
@@ -9,8 +9,8 @@ import {
   type SearchMatchHint,
   type SearchRange,
   type ThreadSearchSubject,
-} from "@deckcode/shared/paletteSearch";
-import { threadSearchSubject } from "@deckcode/client-runtime/state/thread-search";
+} from "@von/shared/paletteSearch";
+import { threadSearchSubject } from "@von/client-runtime/state/thread-search";
 import type { CommandPaletteLinkedThreads } from "../../stores/commandPaletteBus";
 import type { DraftId } from "../../stores/composerDraftStore";
 import {
@@ -19,7 +19,7 @@ import {
   buildAddProjectRemoteSourceReadiness,
   type AddProjectRemoteSource,
   type AddProjectRemoteSourceReadiness,
-} from "@deckcode/client-runtime/operations/projects";
+} from "@von/client-runtime/operations/projects";
 import {
   type ScopedThreadRef,
   type EnvironmentId,
@@ -30,9 +30,9 @@ import {
   type SourceControlDiscoveryResult,
   type SourceControlRepositoryInfo,
   THREAD_JUMP_KEYBINDING_COMMANDS,
-} from "@deckcode/contracts";
-import { filterFilesystemBrowseEntries } from "@deckcode/client-runtime/state/filesystem";
-import { isShownUnderParent } from "@deckcode/client-runtime/state/threads";
+} from "@von/contracts";
+import { filterFilesystemBrowseEntries } from "@von/client-runtime/state/filesystem";
+import { isShownUnderParent } from "@von/client-runtime/state/threads";
 import { type ReactNode } from "react";
 import { msg } from "gt-react";
 import { m, type MessageResolver } from "../../i18n/messages";

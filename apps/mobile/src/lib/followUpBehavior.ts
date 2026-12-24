@@ -1,4 +1,4 @@
-import type { ActiveTurnComposerAction } from "@deckcode/client-runtime/state/composer-dispatch";
+import type { ActiveTurnComposerAction } from "@von/client-runtime/state/composer-dispatch";
 
 export type FollowUpBehavior = Extract<ActiveTurnComposerAction, "queue" | "steer">;
 

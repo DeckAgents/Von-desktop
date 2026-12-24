@@ -1,5 +1,5 @@
-import { tokenizeCliArgs } from "@deckcode/shared/cliArgs";
-import { compareSemverVersions, parseSemver } from "@deckcode/shared/semver";
+import { tokenizeCliArgs } from "@von/shared/cliArgs";
+import { compareSemverVersions, parseSemver } from "@von/shared/semver";
 
 const DECKCODE_CODEX_LAUNCH_ARGS_ENV = "DECKCODE_CODEX_LAUNCH_ARGS";
 

@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@deckcode/contracts";
+import type { ScopedThreadRef } from "@von/contracts";
 
 import { browserMiniPlayerSource, usePreviewMiniPlayerStore } from "~/stores/previewMiniPlayerStore";
 import { whenPreviewTabKnown } from "~/stores/previewStateStore";

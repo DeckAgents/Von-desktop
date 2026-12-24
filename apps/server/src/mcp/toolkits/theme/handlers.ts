@@ -1,6 +1,6 @@
-import { OrchestratorMcpFailure } from "@deckcode/contracts";
-import { THEME_GUIDE } from "@deckcode/shared/themeCss";
-import { MOBILE_THEME_IDS } from "@deckcode/shared/themePalettes";
+import { OrchestratorMcpFailure } from "@von/contracts";
+import { THEME_GUIDE } from "@von/shared/themeCss";
+import { MOBILE_THEME_IDS } from "@von/shared/themePalettes";
 import * as Effect from "effect/Effect";
 import * as Struct from "effect/Struct";
 import * as EnvironmentTheme from "../../../environment/environmentTheme.ts";

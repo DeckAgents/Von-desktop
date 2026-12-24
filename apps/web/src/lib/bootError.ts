@@ -1,4 +1,4 @@
-import type { DesktopBridge, DesktopUpdateState } from "@deckcode/contracts";
+import type { DesktopBridge, DesktopUpdateState } from "@von/contracts";
 
 const DOWNLOAD_URL = "https://deckcode.app/download";
 const ISSUE_URL = "https://github.com/ianimatethings12-stack/deck-code/issues/new";

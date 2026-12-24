@@ -4,7 +4,7 @@ import {
   type MobileFontId,
   type MobileMonoFontId,
 } from "./fontFamilies";
-import { BUILT_IN_THEME_IDS, type BuiltInThemeId } from "@deckcode/shared/themePalettes";
+import { BUILT_IN_THEME_IDS, type BuiltInThemeId } from "@von/shared/themePalettes";
 import {
   type MobileThemeAppearance,
   type MobileThemeId,

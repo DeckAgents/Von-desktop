@@ -1,17 +1,17 @@
-import type { ArchivedSnapshotEntry } from "@deckcode/client-runtime/state/threads";
+import type { ArchivedSnapshotEntry } from "@von/client-runtime/state/threads";
 import {
   scopeProject,
   scopeThreadShell,
   type EnvironmentProject,
   type EnvironmentThreadShell,
-} from "@deckcode/client-runtime/state/shell";
-import { threadSearchSubject } from "@deckcode/client-runtime/state/thread-search";
-import type { EnvironmentId } from "@deckcode/contracts";
+} from "@von/client-runtime/state/shell";
+import { threadSearchSubject } from "@von/client-runtime/state/thread-search";
+import type { EnvironmentId } from "@von/contracts";
 import {
   foldSearchQuery,
   rankSearchItems,
   scoreThreadSearch,
-} from "@deckcode/shared/paletteSearch";
+} from "@von/shared/paletteSearch";
 import * as Arr from "effect/Array";
 import * as Order from "effect/Order";
 

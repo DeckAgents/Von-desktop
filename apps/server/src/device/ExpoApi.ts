@@ -18,7 +18,7 @@ import {
 } from "effect/graphql";
 import { HttpClient } from "effect/http";
 import * as Headers from "effect/http/Headers";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import * as HostProcess from "@von/shared/HostProcess";
 
 import { ExpoApiGraphQLGroup, type DeckEasSimulatorSession } from "./ExpoApi.graphql.ts";
 import type { DeviceRunSessionStatus } from "../../schema/expo.graphql.ts";
@@ -154,7 +154,7 @@ export interface CreateEasSessionInput {
 
 /** Sends every operation with the resolved credential. */
 class ExpoAuth extends GraphQLMiddleware.Service<ExpoAuth>()(
-  "deck/server/device/ExpoApi/ExpoAuth",
+  "von/server/device/ExpoApi/ExpoAuth",
 ) {}
 
 const ExpoGroup = ExpoApiGraphQLGroup.middleware(ExpoAuth);

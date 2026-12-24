@@ -1,11 +1,11 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { m as resolveMessage } from "~/i18n/messages";
 import { ProcessSignalActions } from "./ProcessSignalActions";
-import { resolveUsageAccess } from "@deckcode/client-runtime/state/usage-access";
+import { resolveUsageAccess } from "@von/client-runtime/state/usage-access";
 import { environmentSession } from "../../../state/session";
-import { AuthOrchestrationOperateScope } from "@deckcode/contracts";
+import { AuthOrchestrationOperateScope } from "@von/contracts";
 import { readEnvironmentScope, useEnvironmentScope } from "../../../state/session";
-import { AuthEnvironmentMaintainScope } from "@deckcode/contracts";
+import { AuthEnvironmentMaintainScope } from "@von/contracts";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import {
   AlertTriangleIcon,
@@ -18,7 +18,7 @@ import {
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import { useRef, useState, type ReactNode } from "react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import type { MessageResolver } from "../../../i18n/messages";
@@ -26,7 +26,7 @@ import type {
   ServerProcessDiagnosticsEntry,
   ServerProcessResourceHistorySummary,
   ServerProcessSignal,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 

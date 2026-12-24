@@ -1,4 +1,4 @@
-import type { FilePreviewKind } from "@deckcode/shared/filePreview";
+import type { FilePreviewKind } from "@von/shared/filePreview";
 
 export function attachmentDocumentPresentation(input: {
   kind: FilePreviewKind;

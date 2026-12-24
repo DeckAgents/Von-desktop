@@ -1,4 +1,4 @@
-import type { DesktopPreviewRecordingInput } from "@deckcode/contracts";
+import type { DesktopPreviewRecordingInput } from "@von/contracts";
 
 import { readPreviewAnnotationTheme } from "./annotationTheme";
 

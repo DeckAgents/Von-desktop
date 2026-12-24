@@ -4,7 +4,7 @@ import {
   type DesktopAppActivationFailure,
   type DesktopAppActivationRequest,
   type DesktopAppActivationResponse,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 interface PendingActivation {
   readonly request: DesktopAppActivationRequest;

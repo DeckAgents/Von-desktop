@@ -1,4 +1,4 @@
-import type { ScreenReaderAnnouncements } from "@deckcode/contracts";
+import type { ScreenReaderAnnouncements } from "@von/contracts";
 import { memo, useEffect, useRef } from "react";
 
 import { useLiveRegion } from "../../../hooks/useLiveRegion";
@@ -9,7 +9,7 @@ import {
   nextThreadAnnouncement,
   type ThreadActivitySnapshot,
   type ThreadAnnouncementMemory,
-} from "@deckcode/client-runtime/state/thread-activity-announcement";
+} from "@von/client-runtime/state/thread-activity-announcement";
 import {
   nextTurnDetailAnnouncement,
   NO_TURN_DETAIL,

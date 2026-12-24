@@ -1,5 +1,5 @@
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
-import { videoMimeType } from "@deckcode/shared/video";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
+import { videoMimeType } from "@von/shared/video";
 import { T, useGT, useMessages } from "gt-react-native";
 import { Modal, Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

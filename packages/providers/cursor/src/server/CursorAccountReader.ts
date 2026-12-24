@@ -16,7 +16,7 @@ export class CursorAccountReader extends Context.Service<
       untilMs: number,
     ) => Effect.Effect<CursorAccountUsageReadResult>;
   }
->()("@deckcode/provider-cursor/server/CursorAccountReader") {}
+>()("@von/provider-cursor/server/CursorAccountReader") {}
 
 export const layer = Layer.effect(
   CursorAccountReader,

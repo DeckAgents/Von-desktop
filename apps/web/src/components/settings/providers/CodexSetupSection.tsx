@@ -1,23 +1,23 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { m as resolveMessage } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
-import { AuthProvidersManageScope, ProviderDriverKind } from "@deckcode/contracts";
+import { AuthProvidersManageScope, ProviderDriverKind } from "@von/contracts";
 import { readPreparedConnection, useEnvironmentScope } from "../../../state/session";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import type {
   ChatGptHandoffInput,
   ChatGptTransferredProfile,
   EnvironmentId,
   ProviderInstanceId,
   ServerProvider,
-} from "@deckcode/contracts";
-import { codexAuthHandoffUrl } from "@deckcode/shared/codexAuthHandoff";
-import { providerAuthReturnUrl } from "@deckcode/shared/providerAuthReturnUrl";
-import { isLoopbackHost } from "@deckcode/shared/preview";
+} from "@von/contracts";
+import { codexAuthHandoffUrl } from "@von/shared/codexAuthHandoff";
+import { providerAuthReturnUrl } from "@von/shared/providerAuthReturnUrl";
+import { isLoopbackHost } from "@von/shared/preview";
 import { CheckIcon, ChevronRightIcon, ExternalLinkIcon } from "lucide-react";
 import {
   Children,

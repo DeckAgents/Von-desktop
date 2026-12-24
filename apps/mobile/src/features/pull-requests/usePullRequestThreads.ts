@@ -1,9 +1,9 @@
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
-import { visibleLinkedThreads } from "@deckcode/client-runtime/state/threads";
+import { visibleLinkedThreads } from "@von/client-runtime/state/threads";
 import { AsyncResult } from "effect/reactivity";
 import { useGT } from "gt-react-native";
-import { settlePromise, squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
+import { settlePromise, squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
 import * as Dialog from "../../components/ui/Dialog";
 import {
   StackActions,
@@ -11,18 +11,18 @@ import {
   useNavigationState,
   useRoute,
 } from "@react-navigation/native";
-import { threadPullRequestLinkMode } from "@deckcode/client-runtime/thread-pull-request-compatibility";
+import { threadPullRequestLinkMode } from "@von/client-runtime/thread-pull-request-compatibility";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
   ThreadId,
   type PullRequestDetail,
   type PullRequestLinkedThreadsResult,
-} from "@deckcode/contracts";
-import { formatComposerContextReference } from "@deckcode/shared/composerContextReferences";
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
+} from "@von/contracts";
+import { formatComposerContextReference } from "@von/shared/composerContextReferences";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
-import { normalizeThreadPullRequestKey } from "@deckcode/client-runtime/thread-pull-requests";
+import { normalizeThreadPullRequestKey } from "@von/client-runtime/thread-pull-requests";
 import { useRef, useState } from "react";
 import { pullRequestComposerContext } from "../../lib/composerContext";
 import { scopedThreadKey } from "../../lib/scopedEntities";

@@ -4,9 +4,9 @@ import * as NodeFSP from "node:fs/promises";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 
-import { ProviderDriverKind, ProviderInstanceId, type ServerProvider } from "@deckcode/contracts";
-import * as OpenCodeRuntime from "@deckcode/provider-opencode/server/OpenCodeRuntime";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import { ProviderDriverKind, ProviderInstanceId, type ServerProvider } from "@von/contracts";
+import * as OpenCodeRuntime from "@von/provider-opencode/server/OpenCodeRuntime";
+import * as HostProcess from "@von/shared/HostProcess";
 import * as NodeFileSystem from "@effect/platform-node-shared/NodeFileSystem";
 import * as NodePathModule from "@effect/platform-node-shared/NodePath";
 import { it as effectIt } from "@effect/vitest";

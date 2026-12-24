@@ -1,4 +1,4 @@
-import { formatAttachmentSize } from "@deckcode/client-runtime/state/attachments";
+import { formatAttachmentSize } from "@von/client-runtime/state/attachments";
 import {
   ChevronLeftIcon,
   ChevronRightIcon,

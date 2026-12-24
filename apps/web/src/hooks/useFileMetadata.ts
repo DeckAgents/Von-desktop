@@ -2,18 +2,18 @@ import {
   AuthFilesystemReadScope,
   type EnvironmentId,
   type ScopedThreadRef,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   parseFileUrlHref,
   resolvePathLinkTarget,
   splitFilePathPosition,
-} from "@deckcode/shared/fileLinks";
+} from "@von/shared/fileLinks";
 import {
   isAbsolutePath,
   isNetworkPath,
   normalizeProjectPathForComparison,
-} from "@deckcode/shared/path";
-import { safeDecodeURIComponent } from "@deckcode/shared/markdownLinks";
+} from "@von/shared/path";
+import { safeDecodeURIComponent } from "@von/shared/markdownLinks";
 import { useContext } from "react";
 
 import { useEnvironmentScope } from "../state/session";

@@ -1,5 +1,5 @@
-import { DesktopThemeSchema, type DesktopTheme } from "@deckcode/contracts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import { DesktopThemeSchema, type DesktopTheme } from "@von/contracts";
+import * as HostProcess from "@von/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -29,7 +29,7 @@ export class ElectronTheme extends Context.Service<
     readonly setSource: (theme: DesktopTheme) => Effect.Effect<void, ElectronThemeSetSourceError>;
     readonly onUpdated: (listener: () => void) => Effect.Effect<void, never, Scope.Scope>;
   }
->()("@deckcode/desktop/electron/ElectronTheme") {}
+>()("@von/desktop/electron/ElectronTheme") {}
 
 type WatchSystemColorScheme = (onChange: (scheme: LinuxColorScheme) => void) => {
   readonly stop: () => void;

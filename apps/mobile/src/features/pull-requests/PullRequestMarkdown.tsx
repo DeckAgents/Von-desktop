@@ -1,8 +1,8 @@
 import {
   splitPullRequestBody,
   type PullRequestBodySegment,
-} from "@deckcode/client-runtime/pull-request-markdown";
-import { markdownTaskMarkerOffset } from "@deckcode/shared/markdownTaskList";
+} from "@von/client-runtime/pull-request-markdown";
+import { markdownTaskMarkerOffset } from "@von/shared/markdownTaskList";
 import type { ReactNode } from "react";
 import { View } from "react-native";
 import { useProject } from "../../state/entities";
@@ -12,16 +12,16 @@ import {
   PullRequestMediaContext,
   usePullRequestMediaUrl,
 } from "./PullRequestMedia";
-import { videoMimeType } from "@deckcode/shared/video";
+import { videoMimeType } from "@von/shared/video";
 import { createContext, useContext, useMemo, useState } from "react";
 import {
   changeRequestReferenceAutolinker,
   resolveChangeRequestMediaUrl,
-} from "@deckcode/client-runtime/pull-request-references";
+} from "@von/client-runtime/pull-request-references";
 import {
   sourceControlClients,
   type ReferenceAutolink,
-} from "@deckcode/client-runtime/source-control-clients";
+} from "@von/client-runtime/source-control-clients";
 import { nativePullRequestMarkdown } from "./pullRequestAutolinks";
 
 import { useOpenPullRequest } from "../../native/useOpenPullRequest";

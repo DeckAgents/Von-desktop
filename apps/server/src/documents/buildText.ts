@@ -1,4 +1,4 @@
-import type { DocumentBlock, DocumentContent } from "@deckcode/contracts";
+import type { DocumentBlock, DocumentContent } from "@von/contracts";
 
 import { renderChartPng, renderDiagramPng } from "./charts.ts";
 

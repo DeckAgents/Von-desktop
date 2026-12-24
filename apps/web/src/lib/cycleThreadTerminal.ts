@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@deckcode/contracts";
+import type { ScopedThreadRef } from "@von/contracts";
 
 import { selectThreadRightPanelState, useRightPanelStore } from "../stores/rightPanelStore";
 import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../stores/terminalUiStateStore";

@@ -1,4 +1,4 @@
-import { normalizeProviderAccentColor } from "@deckcode/client-runtime/state/provider-instance-display";
+import { normalizeProviderAccentColor } from "@von/client-runtime/state/provider-instance-display";
 import {
   collectLimitAccounts,
   collectLimitPools,
@@ -6,7 +6,7 @@ import {
   type LimitAccount,
   type LimitPoolWindow,
   type LimitPresentations,
-} from "@deckcode/shared/usageLimits";
+} from "@von/shared/usageLimits";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../i18n/messages";

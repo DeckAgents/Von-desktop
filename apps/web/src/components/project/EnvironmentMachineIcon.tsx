@@ -1,4 +1,4 @@
-import type { EnvironmentMachineKind } from "@deckcode/contracts";
+import type { EnvironmentMachineKind } from "@von/contracts";
 import { msg } from "gt-react";
 import { CloudIcon, LaptopIcon, MonitorIcon, ServerIcon, type LucideProps } from "lucide-react";
 import type { FunctionComponent, SVGProps } from "react";

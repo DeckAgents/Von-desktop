@@ -4,18 +4,18 @@ import {
   CodexSettings,
   isProviderDriverKind,
   ProviderDriverKind,
-} from "@deckcode/contracts";
-import { acpRegistryClient } from "@deckcode/provider-acp-registry/client";
-import { makeProviderClientRegistry, type ProviderIcon } from "@deckcode/provider-core/client";
-import { modelShortName } from "@deckcode/provider-core/modelShortName";
-import { cursorClient } from "@deckcode/provider-cursor/client";
-import { fxClient } from "@deckcode/provider-fx/client";
-import { grokClient } from "@deckcode/provider-grok/client";
-import { kiroClient } from "@deckcode/provider-kiro/client";
-import { museClient } from "@deckcode/provider-muse/client";
-import { openCodeClient } from "@deckcode/provider-opencode/client";
-import { openAICompatibleClient } from "@deckcode/provider-openai-compatible/client";
-import { piClient } from "@deckcode/provider-pi/client";
+} from "@von/contracts";
+import { acpRegistryClient } from "@von/provider-acp-registry/client";
+import { makeProviderClientRegistry, type ProviderIcon } from "@von/provider-core/client";
+import { modelShortName } from "@von/provider-core/modelShortName";
+import { cursorClient } from "@von/provider-cursor/client";
+import { fxClient } from "@von/provider-fx/client";
+import { grokClient } from "@von/provider-grok/client";
+import { kiroClient } from "@von/provider-kiro/client";
+import { museClient } from "@von/provider-muse/client";
+import { openCodeClient } from "@von/provider-opencode/client";
+import { openAICompatibleClient } from "@von/provider-openai-compatible/client";
+import { piClient } from "@von/provider-pi/client";
 
 // OpenRouter's Ink and Cloud glyphs from https://openrouter.ai/brand.
 export const openRouterIcon: ProviderIcon = {

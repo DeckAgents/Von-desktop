@@ -1,7 +1,7 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
-import { managedCapabilityDenial } from "@deckcode/client-runtime/contract-labels";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
+import { managedCapabilityDenial } from "@von/client-runtime/contract-labels";
 import { useAtomValue } from "@effect/atom-react";
-import { connectionStatusTitle } from "@deckcode/client-runtime/connection";
+import { connectionStatusTitle } from "@von/client-runtime/connection";
 import { AsyncResult } from "effect/reactivity";
 import {
   ChevronDownIcon,
@@ -26,7 +26,7 @@ import type {
   ScheduledTaskUpsertInput,
   ScheduledTaskWebhookDeliverySummary,
   ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   DEFAULT_WEBHOOK_PROMPT,
   emptyWebhookFilterDraft,
@@ -34,9 +34,9 @@ import {
   removeWebhookFilterDraft,
   WEBHOOK_FILTER_OPS,
   type WebhookFilterDraft,
-} from "@deckcode/client-runtime/scheduled-task-webhook";
-import { scheduleTimeZoneLabel } from "@deckcode/client-runtime/scheduled-task-time-zone";
-import { scheduledTaskWorktreeBaseRef } from "@deckcode/client-runtime/scheduled-task-worktree";
+} from "@von/client-runtime/scheduled-task-webhook";
+import { scheduleTimeZoneLabel } from "@von/client-runtime/scheduled-task-time-zone";
+import { scheduledTaskWorktreeBaseRef } from "@von/client-runtime/scheduled-task-worktree";
 import {
   MAX_WEBHOOK_DELIVERY_AGE_MINUTES,
   MAX_WEBHOOK_FILTERS,
@@ -44,11 +44,11 @@ import {
   ProviderInstanceId,
   resolveEnvironmentMachineKind,
   scheduledTaskThreadMode,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import { msg, T, useGT, useLocale, useMessages, Var } from "gt-react";
 import { m, type MessageResolver } from "../../../i18n/messages";
 
@@ -57,7 +57,7 @@ import { useClientSettings, useEnvironmentSettings } from "../../../hooks/useSet
 import { getCustomModelOptionsByInstance, selectsPlanAgent } from "../../../models/modelSelection";
 import { providerInstanceEntriesFor } from "../../../models/providerInstances";
 import { requestConfirmDialog } from "../../../utils/confirmDialog";
-import { webhookAddress } from "@deckcode/client-runtime/webhook-address";
+import { webhookAddress } from "@von/client-runtime/webhook-address";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useCopyToClipboard } from "../../../hooks/useCopyToClipboard";
 import { useNowMinute } from "../../../hooks/useNowMinute";
@@ -73,7 +73,7 @@ import {
   useVisibleThreadShells,
 } from "../../../state/entities";
 import { buildThreadRouteParams } from "../../../utils/threadRoutes";
-import { scopeThreadRef } from "@deckcode/client-runtime/environment";
+import { scopeThreadRef } from "@von/client-runtime/environment";
 import { environmentAtomList, environmentIdsKey } from "../../../state/environmentAtomList";
 import { usePaginatedBranches, useThreadSearch } from "../../../state/queries";
 import { formatEnvironmentQueryError, useEnvironmentQuery } from "../../../state/query";
@@ -83,8 +83,8 @@ import { useAtomCommand } from "../../../state/use-atom-command";
 import { WorktreeBaseBranchPicker } from "../../branch/WorktreeBaseBranchPicker";
 import { EnvironmentMachineIcon } from "../../project/EnvironmentMachineIcon";
 import { ConnectionStatusDot, connectionPhaseDotClassName } from "../../project/ConnectionStatusDot";
-import { AuthOrchestrationOperateScope, clampManagedRuntimeMode } from "@deckcode/contracts";
-import { resolvePastedPath } from "@deckcode/shared/path";
+import { AuthOrchestrationOperateScope, clampManagedRuntimeMode } from "@von/contracts";
+import { resolvePastedPath } from "@von/shared/path";
 import { useManagedPolicy } from "~/state/managedPolicy";
 import { ManagedNotice } from "../../system/ManagedPolicy";
 import { readEnvironmentScope } from "~/state/session";
@@ -119,7 +119,7 @@ import { Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyMedia } from "..
 import { Skeleton } from "../../ui/skeleton";
 import { ProviderModelPicker } from "../../chat/model-picker/ProviderModelPicker";
 import { TraitsPicker } from "../../chat/model-picker/TraitsPicker";
-import { createModelSelection } from "@deckcode/shared/model";
+import { createModelSelection } from "@von/shared/model";
 import { Badge } from "../../ui/badge";
 import { Button } from "../../ui/button";
 import {

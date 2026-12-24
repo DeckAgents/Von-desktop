@@ -1,11 +1,11 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
-import { scopeProjectRef } from "@deckcode/client-runtime/environment";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
+import { scopeProjectRef } from "@von/client-runtime/environment";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
-import type { EnvironmentId } from "@deckcode/contracts";
+} from "@von/client-runtime/state/runtime";
+import type { EnvironmentId } from "@von/contracts";
 import { useRouter } from "@tanstack/react-router";
 import { msg } from "gt-react";
 

@@ -1,4 +1,4 @@
-import type { DesktopUpdateState } from "@deckcode/contracts";
+import type { DesktopUpdateState } from "@von/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";

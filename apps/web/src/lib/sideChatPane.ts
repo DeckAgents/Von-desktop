@@ -1,16 +1,16 @@
-import { scopeThreadRef } from "@deckcode/client-runtime/environment";
+import { scopeThreadRef } from "@von/client-runtime/environment";
 import {
   resolveSideThreadOpenTarget,
   type SideThreadOpenIntent,
-} from "@deckcode/client-runtime/side-thread";
+} from "@von/client-runtime/side-thread";
 import type {
   OrchestrationV2ThreadShell,
   ScopedThreadRef,
   SideThreadOpenTarget,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 import type { ToolCallDiffTarget } from "../stores/diffPanelStore";
-import type { LinkedThreadTarget } from "@deckcode/client-runtime/linked-thread";
+import type { LinkedThreadTarget } from "@von/client-runtime/linked-thread";
 import type { useNavigate } from "@tanstack/react-router";
 
 import { getClientSettings } from "../hooks/useSettings";

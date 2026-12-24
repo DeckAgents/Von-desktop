@@ -5,10 +5,10 @@ import {
   buildMenuItems,
   getGitActionDisabledReason,
   requiresDefaultBranchConfirmation,
-} from "@deckcode/client-runtime/state/vcs";
-import type { ThreadRepositorySection } from "@deckcode/client-runtime/state/thread-repositories";
-import { EnvironmentId, ThreadId } from "@deckcode/contracts";
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
+} from "@von/client-runtime/state/vcs";
+import type { ThreadRepositorySection } from "@von/client-runtime/state/thread-repositories";
+import { EnvironmentId, ThreadId } from "@von/contracts";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../../lib/changeRequestTerm";
 import {
   CommonActions,

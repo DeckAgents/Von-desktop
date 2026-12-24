@@ -1,9 +1,9 @@
-import { collectComposerModelMentions } from "@deckcode/client-runtime/composer-model-mentions";
-import type { EnvironmentId, ScopedThreadRef, ServerProviderSkill } from "@deckcode/contracts";
-import { formatProviderSkillDisplayName } from "@deckcode/shared/inlineSkills";
+import { collectComposerModelMentions } from "@von/client-runtime/composer-model-mentions";
+import type { EnvironmentId, ScopedThreadRef, ServerProviderSkill } from "@von/contracts";
+import { formatProviderSkillDisplayName } from "@von/shared/inlineSkills";
 import { T, useGT } from "gt-react";
 import { Children, cloneElement, isValidElement, type ReactNode } from "react";
-import { matchInlineSkills } from "@deckcode/shared/inlineSkills";
+import { matchInlineSkills } from "@von/shared/inlineSkills";
 
 import { useRightPanelStore } from "~/stores/rightPanelStore";
 import { SKILL_CHIP_ICON_SVG } from "../../composer/composerInlineChip";

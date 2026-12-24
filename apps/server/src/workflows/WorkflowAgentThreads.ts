@@ -7,10 +7,10 @@ import {
   ProviderInstanceId,
   type RunId,
   ThreadId,
-} from "@deckcode/contracts";
-import { subagentResultForRun } from "@deckcode/provider-core/server/subagentProjection";
-import { resolveProjectSettings } from "@deckcode/shared/projectSettings";
-import { resolveNewThreadModelSelection } from "@deckcode/shared/usageLimits";
+} from "@von/contracts";
+import { subagentResultForRun } from "@von/provider-core/server/subagentProjection";
+import { resolveProjectSettings } from "@von/shared/projectSettings";
+import { resolveNewThreadModelSelection } from "@von/shared/usageLimits";
 import * as Digest from "effect/crypto/Digest";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
@@ -36,7 +36,7 @@ import {
 } from "./WorkflowAgents.ts";
 import { noteReference } from "./runReferences.ts";
 import { type IssueAddress, linkedPullRequestReferences, WorkflowForge } from "./WorkflowForge.ts";
-import { withoutRoutineSpans } from "@deckcode/shared/observability";
+import { withoutRoutineSpans } from "@von/shared/observability";
 
 // A turn can run for hours. Each look is bounded so a wait that lost its event is asked again.
 const WAIT_SLICE = Duration.minutes(10);

@@ -23,7 +23,7 @@ import {
   isSecretReference,
   type SecretReference,
   withIdleCompaction,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Cache from "effect/Cache";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -31,7 +31,7 @@ import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
 import * as Equal from "effect/Equal";
 import * as Effect from "effect/Effect";
-import * as NodeSqliteClient from "@deckcode/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@von/shared/nodeSqliteClient";
 import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -45,17 +45,17 @@ import * as Semaphore from "effect/Semaphore";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 import * as SqlClient from "effect/sql/SqlClient";
-import { writeFileStringAtomically } from "@deckcode/shared/atomicWrite";
-import { resolveSymlinkTarget } from "@deckcode/shared/symlink";
+import { writeFileStringAtomically } from "@von/shared/atomicWrite";
+import { resolveSymlinkTarget } from "@von/shared/symlink";
 import * as ServerConfig from "../config.ts";
-import { type DeepPartial, deepMerge } from "@deckcode/shared/Struct";
-import { fromJsonStringPretty, fromLenientJson } from "@deckcode/shared/schemaJson";
+import { type DeepPartial, deepMerge } from "@von/shared/Struct";
+import { fromJsonStringPretty, fromLenientJson } from "@von/shared/schemaJson";
 import {
   applyServerSettingsPatch,
   deriveLegacyProjectOverrides,
   fallbackTextGenerationModelSelection,
   isModelSelectionProviderEnabled,
-} from "@deckcode/shared/serverSettings";
+} from "@von/shared/serverSettings";
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
 import { secretProviderDefinitions } from "../secrets/secretProviderDefinitions.ts";
@@ -77,7 +77,7 @@ import {
 export {
   resolveReviewGuideModelSelection,
   resolveSourceControlWriterModelSelection,
-} from "@deckcode/shared/serverSettings";
+} from "@von/shared/serverSettings";
 
 /** OpenCode gateways whose `-free` models require no API key. */
 export const OPENCODE_FREE_GATEWAYS: ReadonlySet<string> = new Set(["opencode", "opencode-go"]);
@@ -504,7 +504,7 @@ export class ServerSettingsService extends Context.Service<
     /** Subscribe before reading a snapshot to retain changes before lazy stream startup. */
     readonly subscribeChanges: Effect.Effect<Stream.Stream<ServerSettings>, never, Scope.Scope>;
   }
->()("deck/runtime/serverSettings/ServerSettingsService") {
+>()("von/runtime/serverSettings/ServerSettingsService") {
   static readonly layerTest = (
     overrides: DeepPartial<ServerSettings> = {},
     managedPolicy?: ManagedPolicySummary,

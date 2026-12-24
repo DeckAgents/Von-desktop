@@ -1,8 +1,8 @@
 import { Debouncer } from "@tanstack/react-pacer";
-import { PullRequestMergeMethod } from "@deckcode/contracts";
+import { PullRequestMergeMethod } from "@von/contracts";
 import * as Schema from "effect/Schema";
 import { create } from "zustand";
-import { normalizeProjectPathForComparison } from "@deckcode/client-runtime/state/projects";
+import { normalizeProjectPathForComparison } from "@von/client-runtime/state/projects";
 
 export const PERSISTED_STATE_KEY = "deckcode:ui-state:v1";
 const LEGACY_PERSISTED_STATE_KEYS = [

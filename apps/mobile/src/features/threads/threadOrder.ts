@@ -1,12 +1,12 @@
-import type { EnvironmentThreadShell } from "@deckcode/client-runtime/state/shell";
+import type { EnvironmentThreadShell } from "@von/client-runtime/state/shell";
 import {
   activeThreadSortKey,
   generateSpreadPinOrderKeys,
   pinOrderKeyBetween,
   planPinnedReorder,
-} from "@deckcode/client-runtime/state/thread-sort";
-import { effectiveSnoozed } from "@deckcode/client-runtime/state/thread-settled";
-import type { EnvironmentId } from "@deckcode/contracts";
+} from "@von/client-runtime/state/thread-sort";
+import { effectiveSnoozed } from "@von/client-runtime/state/thread-settled";
+import type { EnvironmentId } from "@von/contracts";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";

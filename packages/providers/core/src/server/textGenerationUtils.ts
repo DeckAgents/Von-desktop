@@ -1,4 +1,4 @@
-import { TextGenerationError } from "@deckcode/contracts";
+import { TextGenerationError } from "@von/contracts";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

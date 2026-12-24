@@ -1,4 +1,4 @@
-import type { OrchestrationV2Run, OrchestrationV2ThreadProjection } from "@deckcode/contracts";
+import type { OrchestrationV2Run, OrchestrationV2ThreadProjection } from "@von/contracts";
 
 import { cancelledBeforeStart } from "./RestartBackgroundNote.ts";
 

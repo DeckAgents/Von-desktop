@@ -1,4 +1,4 @@
-import { type EnvironmentId, type WorkflowRunSubject } from "@deckcode/contracts";
+import { type EnvironmentId, type WorkflowRunSubject } from "@von/contracts";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { WorkflowIcon } from "lucide-react";
 import * as Schema from "effect/Schema";
@@ -38,7 +38,7 @@ import {
   type WorkflowListTab,
   type WorkflowRunNode,
   workflowRunInvolves,
-} from "@deckcode/client-runtime/workflows";
+} from "@von/client-runtime/workflows";
 
 const WORKFLOWS_GUIDE_URL =
   "https://github.com/ianimatethings12-stack/deck-code/blob/main/docs/user/workflows.md";

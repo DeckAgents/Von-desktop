@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@deckcode/contracts";
-import { splitFilePathPosition } from "@deckcode/shared/fileLinks";
+import type { EnvironmentId } from "@von/contracts";
+import { splitFilePathPosition } from "@von/shared/fileLinks";
 import { msg } from "gt-react";
 
 import { m } from "../../../i18n/messages";

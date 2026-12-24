@@ -1,4 +1,4 @@
-import type { PickedElementPayload, PreviewAnnotationPayload } from "@deckcode/contracts";
+import type { PickedElementPayload, PreviewAnnotationPayload } from "@von/contracts";
 
 function isStringOrNull(value: unknown): value is string | null {
   return value === null || typeof value === "string";

@@ -1,5 +1,5 @@
-import { type UserInputAttachmentAnswerPayload } from "@deckcode/contracts";
-import { composerContextProviderTextForDisplay } from "@deckcode/shared/composerContextReferences";
+import { type UserInputAttachmentAnswerPayload } from "@von/contracts";
+import { composerContextProviderTextForDisplay } from "@von/shared/composerContextReferences";
 
 function record(value: unknown): Record<string, unknown> | undefined {
   return value !== null && typeof value === "object" && !Array.isArray(value)

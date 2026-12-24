@@ -1,10 +1,10 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { m as resolveMessage } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
-import { settlePromise, squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
-import type { DesktopUpdateChannel } from "@deckcode/contracts";
-import { acceptsTrackSwitchRelease, desktopUpdateChannelOf } from "@deckcode/shared/cliRelease";
-import { isMacPlatform } from "@deckcode/shared/keybindings";
+import { settlePromise, squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
+import type { DesktopUpdateChannel } from "@von/contracts";
+import { acceptsTrackSwitchRelease, desktopUpdateChannelOf } from "@von/shared/cliRelease";
+import { isMacPlatform } from "@von/shared/keybindings";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { useState } from "react";
 import { AsyncResult } from "effect/reactivity";

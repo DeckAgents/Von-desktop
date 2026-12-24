@@ -9,15 +9,15 @@ import type {
   ServerSettings,
   SourceControlDiscoveryResult,
   SourceControlRepositoryInfo,
-} from "@deckcode/contracts";
-import { SourceControlProviderKind } from "@deckcode/contracts";
-import { cloneUrlRepositoryPath, isScpLikeCloneUrl } from "@deckcode/shared/cloneUrl";
+} from "@von/contracts";
+import { SourceControlProviderKind } from "@von/contracts";
+import { cloneUrlRepositoryPath, isScpLikeCloneUrl } from "@von/shared/cloneUrl";
 import {
   isAbsolutePath,
   isExplicitRelativePath,
   isHostPath,
   newProjectFolderName,
-} from "@deckcode/shared/path";
+} from "@von/shared/path";
 import * as Arr from "effect/Array";
 import * as Option from "effect/Option";
 import * as Order from "effect/Order";

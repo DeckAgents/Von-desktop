@@ -1,13 +1,13 @@
 import {
   capitalizeTerm,
   sourceControlClients,
-} from "@deckcode/client-runtime/source-control-clients";
+} from "@von/client-runtime/source-control-clients";
 import {
   COMPOSER_CONTEXT_PREVIEW_COMMENT_MAX_CHARS,
   COMPOSER_CONTEXT_REVIEW_DIFF_MAX_CHARS,
   COMPOSER_CONTEXT_REVIEW_TEXT_MAX_CHARS,
   COMPOSER_CONTEXT_TERMINAL_TEXT_MAX_CHARS,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import type {
   ChatFileAttachment,
   ChatImageAttachment,
@@ -27,15 +27,15 @@ import type {
   TerminalContextRecord,
   ThreadContextRecord,
   ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { decodeMsg, msg } from "gt-react";
-import { upgradeLegacyContextMessage } from "@deckcode/shared/composerContextLegacy";
-import { encodeComposerContextFragment } from "@deckcode/shared/composerContextClipboard";
+import { upgradeLegacyContextMessage } from "@von/shared/composerContextLegacy";
+import { encodeComposerContextFragment } from "@von/shared/composerContextClipboard";
 import {
   collectComposerContextReferences,
   sanitizeComposerContextLabel,
   toKindScopedComposerContextId,
-} from "@deckcode/shared/composerContextReferences";
+} from "@von/shared/composerContextReferences";
 
 import {
   type ComposerContextReference,

@@ -5,7 +5,7 @@ import {
   isWindowsDrivePath,
   normalizeProjectPathForComparison,
   normalizeProjectPathForDispatch,
-} from "@deckcode/shared/path";
+} from "@von/shared/path";
 
 export { normalizeProjectPathForComparison };
 

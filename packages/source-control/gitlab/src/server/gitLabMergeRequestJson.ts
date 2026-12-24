@@ -1,4 +1,4 @@
-import { trimOptionalString as trimmed } from "@deckcode/source-control-core/server/pullRequestUtils";
+import { trimOptionalString as trimmed } from "@von/source-control-core/server/pullRequestUtils";
 import * as Cause from "effect/Cause";
 import * as Exit from "effect/Exit";
 import * as Result from "effect/Result";
@@ -21,11 +21,11 @@ import type {
   PullRequestConversationThread,
   PullRequestReviewerCandidate,
   PullRequestState,
-} from "@deckcode/contracts";
-import { TrimmedNonEmptyString } from "@deckcode/contracts";
-import { quoteGitPatchPath } from "@deckcode/shared/gitPatchPath";
-import { decodeJsonResult } from "@deckcode/shared/schemaJson";
-import type { ProviderChangeRequestWatchFingerprint } from "@deckcode/source-control-core/server/PullRequestProvider";
+} from "@von/contracts";
+import { TrimmedNonEmptyString } from "@von/contracts";
+import { quoteGitPatchPath } from "@von/shared/gitPatchPath";
+import { decodeJsonResult } from "@von/shared/schemaJson";
+import type { ProviderChangeRequestWatchFingerprint } from "@von/source-control-core/server/PullRequestProvider";
 
 /** Unknown pipeline or merge status values must not fail the whole payload. */
 const RawUserSchema = Schema.Struct({

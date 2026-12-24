@@ -1,5 +1,5 @@
 import { T, useGT, useMessages } from "gt-react";
-import type { SideThreadOpenIntent } from "@deckcode/client-runtime/side-thread";
+import type { SideThreadOpenIntent } from "@von/client-runtime/side-thread";
 import { useSideThreadTrigger } from "../../../hooks/useSideThreadTrigger";
 import { useAtomValue } from "@effect/atom-react";
 import {
@@ -8,13 +8,13 @@ import {
   workflowOpeningHeadline,
   type RuntimeSubagent,
   type WorkflowOpening,
-} from "@deckcode/client-runtime/state/subagentRuntime";
+} from "@von/client-runtime/state/subagentRuntime";
 import type {
   EnvironmentId,
   ProviderDriverKind,
   ProviderInstanceId,
   ServerProvider,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { ChevronRightIcon, WorkflowIcon } from "lucide-react";
 import { useState } from "react";
 

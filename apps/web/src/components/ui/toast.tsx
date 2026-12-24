@@ -10,7 +10,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import { type ScopedThreadRef, type ThreadId } from "@deckcode/contracts";
+import { type ScopedThreadRef, type ThreadId } from "@von/contracts";
 import {
   CircleAlertIcon,
   CircleCheckIcon,

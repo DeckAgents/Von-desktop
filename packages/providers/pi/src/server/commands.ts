@@ -1,4 +1,4 @@
-import { type ServerProviderSkill, type ServerProviderSlashCommand } from "@deckcode/contracts";
+import { type ServerProviderSkill, type ServerProviderSlashCommand } from "@von/contracts";
 import * as Predicate from "effect/Predicate";
 
 // Pi RPC get_commands omits TUI builtins. Advertise /compact so Deck can map it to RPC compact.

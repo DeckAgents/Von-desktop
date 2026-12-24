@@ -1,5 +1,5 @@
-import { formatAttachmentSize } from "@deckcode/client-runtime/state/attachments";
-import type { EnvironmentId, GeneratedDocument, ProjectId } from "@deckcode/contracts";
+import { formatAttachmentSize } from "@von/client-runtime/state/attachments";
+import type { EnvironmentId, GeneratedDocument, ProjectId } from "@von/contracts";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { T, useGT } from "gt-react";
 import {

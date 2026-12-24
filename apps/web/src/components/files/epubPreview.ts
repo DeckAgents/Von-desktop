@@ -1,5 +1,5 @@
 import { sha1 } from "@noble/hashes/legacy";
-import { parseUrl } from "@deckcode/shared/url";
+import { parseUrl } from "@von/shared/url";
 import type JSZip from "jszip";
 import {
   archivePath,

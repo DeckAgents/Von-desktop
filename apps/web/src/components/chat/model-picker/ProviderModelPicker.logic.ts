@@ -1,4 +1,4 @@
-import type { ProviderDriverKind } from "@deckcode/contracts";
+import type { ProviderDriverKind } from "@von/contracts";
 
 import type { ModelEsque } from "./providerIconUtils";
 

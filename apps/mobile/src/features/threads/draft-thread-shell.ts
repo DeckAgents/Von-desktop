@@ -1,4 +1,4 @@
-import { presentThreadShell } from "@deckcode/client-runtime/state/shell";
+import { presentThreadShell } from "@von/client-runtime/state/shell";
 import type {
   EnvironmentId,
   ThreadId,
@@ -6,7 +6,7 @@ import type {
   ModelSelection,
   RuntimeMode,
   ProviderInteractionMode,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as DateTime from "effect/DateTime";
 import { msg } from "gt-react-native";
 

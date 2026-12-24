@@ -1,4 +1,4 @@
-import type { SourceControlIcon as SourceControlIconArtwork } from "@deckcode/client-runtime/source-control-clients";
+import type { SourceControlIcon as SourceControlIconArtwork } from "@von/client-runtime/source-control-clients";
 import { useId } from "react";
 import Svg, { Defs, LinearGradient, Path, Stop } from "react-native-svg";
 import { withUniwind } from "uniwind";

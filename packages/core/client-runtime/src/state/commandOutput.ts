@@ -1,9 +1,9 @@
-import type { OrchestrationV2CommandOutputFrame } from "@deckcode/contracts";
+import type { OrchestrationV2CommandOutputFrame } from "@von/contracts";
 import {
   appendTerminalOutput,
   EMPTY_TERMINAL_OUTPUT,
   type TerminalOutputState,
-} from "@deckcode/shared/terminalOutput";
+} from "@von/shared/terminalOutput";
 
 /** One command row's output as a client holds it. */
 export interface CommandOutputView {

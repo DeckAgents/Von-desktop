@@ -1,19 +1,19 @@
 import {
   appendTrackedFolders,
   suggestedTrackedFolders,
-} from "@deckcode/client-runtime/state/projects";
+} from "@von/client-runtime/state/projects";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
+} from "@von/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@von/client-runtime/state/shell";
 import {
   AuthFilesystemReadScope,
   AuthOrchestrationOperateScope,
   PROJECT_TRACKED_FOLDERS_MAX,
   type ProjectTrackedFolder,
   type WorkspaceFolderState,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { msg, T, useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
 import { Pressable } from "react-native";

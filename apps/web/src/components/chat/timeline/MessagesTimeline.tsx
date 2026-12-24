@@ -1,7 +1,7 @@
 import { T, useGT, useMessages, Var } from "gt-react";
-import type { SideThreadOpenIntent } from "@deckcode/client-runtime/side-thread";
-import type { ThreadRunSummary } from "@deckcode/client-runtime/state/models";
-import { threadErrorText } from "@deckcode/client-runtime/state/threads";
+import type { SideThreadOpenIntent } from "@von/client-runtime/side-thread";
+import type { ThreadRunSummary } from "@von/client-runtime/state/models";
+import { threadErrorText } from "@von/client-runtime/state/threads";
 import { threadEnvironment } from "../../../state/threads";
 import { useAtomCommand } from "../../../state/use-atom-command";
 import type { ToolCallDiffTarget } from "../../../stores/diffPanelStore";
@@ -11,7 +11,7 @@ import { MarkdownFindContext } from "../markdown/markdownFindContext";
 import { useChatCanvas } from "../workspace/ChatCanvasContext";
 import { WorkLogBlock } from "./WorkLog";
 import { TimelinePendingApprovalRow } from "./TimelinePendingApprovalRow";
-import type { WorktreeSetupSnapshot } from "@deckcode/contracts";
+import type { WorktreeSetupSnapshot } from "@von/contracts";
 import { deriveTimelineMinimapItems } from "./timelineMinimapItems";
 import {
   type AssistantCitation,
@@ -22,10 +22,10 @@ import {
   type ServerProviderSkill,
   type RunId,
   ThreadId,
-} from "@deckcode/contracts";
-import { parseScopedThreadKey } from "@deckcode/client-runtime/environment";
-import { resolveWorkGroupScrollAnchor } from "@deckcode/client-runtime/work-log/scroll-anchor";
-import type { WorkflowOpening } from "@deckcode/client-runtime/state/subagentRuntime";
+} from "@von/contracts";
+import { parseScopedThreadKey } from "@von/client-runtime/environment";
+import { resolveWorkGroupScrollAnchor } from "@von/client-runtime/work-log/scroll-anchor";
+import type { WorkflowOpening } from "@von/client-runtime/state/subagentRuntime";
 import { observeResize } from "~/lib/observeResize";
 import { preserveReadingPosition } from "~/lib/preserveReadingPosition";
 import { useStableCallback } from "~/hooks/useStableCallback";
@@ -36,7 +36,7 @@ const EMPTY_RESPONDING_REQUEST_IDS: TimelineRowSharedState["respondingRequestIds
 
 const NOOP_OPEN_ATTACHMENT = (_attachment: ChatFileAttachment) => {};
 
-import { resolveChatListAnchoredEndSpace } from "@deckcode/shared/chatList";
+import { resolveChatListAnchoredEndSpace } from "@von/shared/chatList";
 import { observeVisibleAnimation } from "../../../lib/visibleAnimation";
 import {
   memo,
@@ -56,7 +56,7 @@ import {
   type MaintainScrollAtEndOptions,
 } from "@legendapp/list/react";
 import { type PendingApproval, type TimelineEntry } from "../../../utils/session-logic";
-import type { CodexArtifactTemplate } from "@deckcode/shared/codexArtifactTemplates";
+import type { CodexArtifactTemplate } from "@von/shared/codexArtifactTemplates";
 import { type ChatFileAttachment, type TurnDiffSummary } from "../../../types";
 import {
   ArrowRightIcon,
@@ -80,7 +80,7 @@ import { AssistantSelectionToolbar } from "../media/AssistantSelectionToolbar";
 import type { AssistantCitationSourceAnchor } from "~/lib/assistantTextSelection";
 import { type AssistantCitationRequest } from "../media/AssistantCitationSource";
 import { useAssistantCitationTarget } from "../media/useAssistantCitationTarget";
-import { worktreeSetupAgentStarted } from "@deckcode/client-runtime/worktree-setup";
+import { worktreeSetupAgentStarted } from "@von/client-runtime/worktree-setup";
 import { resolveCitationPhase, type CitedHistory } from "../media/citationProcedure";
 import {
   resolveTimelineIsAtEnd,
@@ -102,7 +102,7 @@ import { WorktreeSetupCard } from "../cards/WorktreeSetupCard";
 import { useOpenPrLink } from "~/lib/openPullRequestLink";
 import { useMediaQuery } from "~/hooks/useMediaQuery";
 import { cn } from "~/lib/utils";
-import { type TimestampFormat } from "@deckcode/contracts/settings";
+import { type TimestampFormat } from "@von/contracts/settings";
 import { type HandoffTimelineRun } from "./V2LifecycleRow";
 import { TimelineSystemDivider } from "./TimelineSystemDivider";
 import { useConversationCapabilities } from "../../../chat-side/conversation/ConversationCapabilities";

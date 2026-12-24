@@ -2,8 +2,8 @@ import {
   createAtomCommandScheduler,
   createEnvironmentRpcCommand,
   createEnvironmentRpcQueryAtomFamily,
-} from "@deckcode/client-runtime/state/runtime";
-import { WS_METHODS } from "@deckcode/contracts";
+} from "@von/client-runtime/state/runtime";
+import { WS_METHODS } from "@von/contracts";
 import * as Effect from "effect/Effect";
 
 import { connectionAtomRuntime } from "../connection/runtime";

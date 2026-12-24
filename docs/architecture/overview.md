@@ -8,17 +8,17 @@ This document consolidates **five detailed technical review documents** examinin
 
 ### 1.1 Product Identity
 
-**Deck Code** (`@deckcode/monorepo`) is a local-first, multi-provider AI coding workspace and agent orchestration platform. Unlike single-vendor CLIs or IDE extensions bound to one model family, Deck Code acts as a unified **agent control plane** that can run, stream, interrupt, checkpoint, fork, delegate, and visually inspect work across **12 built-in coding agent drivers** while providing full Git/worktree isolation, integrated browser/device previews, terminal sessions, PR/issue workflows, and third-party tool connectors.
+**Deck Code** (`@von/monorepo`) is a local-first, multi-provider AI coding workspace and agent orchestration platform. Unlike single-vendor CLIs or IDE extensions bound to one model family, Deck Code acts as a unified **agent control plane** that can run, stream, interrupt, checkpoint, fork, delegate, and visually inspect work across **12 built-in coding agent drivers** while providing full Git/worktree isolation, integrated browser/device previews, terminal sessions, PR/issue workflows, and third-party tool connectors.
 
 ### 1.2 Delivery Surfaces (`apps/*`)
 
 | App              | Package Name          | Stack                                                                                            | Role                                                                                                                                                                                                                                                    |
 | ---------------- | --------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Desktop**      | `@deckcode/desktop`   | Electron (`boot.ts`, `main.ts`, `preload.ts`, `DesktopApp.ts`)                                   | Cross-platform desktop shell (Windows NSIS, macOS `.dmg` arm64/x64, Linux `.AppImage`) with window-controls overlay, auto-updater, CLI shim (`DesktopCliShim.ts`), macOS permission preloads, Linux secret storage, and bundled speech/server runtimes. |
-| **Web UI**       | `@deckcode/web`       | React + Vite (`vite-plus`) + TanStack Router + Tailwind CSS v4 + `@effect/atom-react`            | Primary workspace UI shared by Electron and browser clients.                                                                                                                                                                                            |
+| **Desktop**      | `@von/desktop`   | Electron (`boot.ts`, `main.ts`, `preload.ts`, `DesktopApp.ts`)                                   | Cross-platform desktop shell (Windows NSIS, macOS `.dmg` arm64/x64, Linux `.AppImage`) with window-controls overlay, auto-updater, CLI shim (`DesktopCliShim.ts`), macOS permission preloads, Linux secret storage, and bundled speech/server runtimes. |
+| **Web UI**       | `@von/web`       | React + Vite (`vite-plus`) + TanStack Router + Tailwind CSS v4 + `@effect/atom-react`            | Primary workspace UI shared by Electron and browser clients.                                                                                                                                                                                            |
 | **Server / CLI** | `deck`                | Node.js `26.13.1` + Effect-TS + SQLite (`effect/sql`)                                            | Local daemon hosting `orchestration-v2`, RPC/WebSocket server, HTTP asset/preview endpoints, MCP HTTP server, Git/VCS operations, and provider child processes.                                                                                         |
-| **Mobile**       | `@deckcode/mobile`    | Expo / React Native (`components`, `connection`, `features`, `native`, `persistence`, `widgets`) | Companion mobile client for remote thread monitoring, approvals, and prompt dispatch.                                                                                                                                                                   |
-| **Marketing**    | `@deckcode/marketing` | Web                                                                                              | Product marketing site.                                                                                                                                                                                                                                 |
+| **Mobile**       | `@von/mobile`    | Expo / React Native (`components`, `connection`, `features`, `native`, `persistence`, `widgets`) | Companion mobile client for remote thread monitoring, approvals, and prompt dispatch.                                                                                                                                                                   |
+| **Marketing**    | `@von/marketing` | Web                                                                                              | Product marketing site.                                                                                                                                                                                                                                 |
 
 ### 1.3 Core User Workflows
 
@@ -37,9 +37,9 @@ This document consolidates **five detailed technical review documents** examinin
 The monorepo uses **`pnpm@12.14.0`** workspaces, **`vite-plus`** (`vp`) for build/test/lint/fmt, and **`@effect/tsgo`** (`0.67.1`) for Effect-aware typechecking:
 
 - **Core & Shared**:
-  - `@deckcode/contracts`: Shared Effect Schema definitions, branded IDs (`EnvironmentId`, `ThreadId`, `ProjectId`, `RunId`, `MessageId`, `CommandId`, `ProviderInstanceId`, `RuntimeMode`, `ProviderInteractionMode`), and `WS_METHODS` RPC contracts (`packages/contracts/src/rpc.ts`).
-  - `@deckcode/shared`: Cross-runtime utilities (`inlineSkills.ts`, `composerInlineTokens.ts`, `composerContextReferences.ts`, `searchRanking.ts`, `themePalettes.ts`, `themeCss.ts`, `orchestrationV2ThreadError.ts`, `databaseMigrationLog.ts`).
-  - `@deckcode/client-runtime`: Client-side state atoms, provider skill/model resolution (`providerSkills.ts`, `composer-model-mentions`), and RPC client bindings.
+  - `@von/contracts`: Shared Effect Schema definitions, branded IDs (`EnvironmentId`, `ThreadId`, `ProjectId`, `RunId`, `MessageId`, `CommandId`, `ProviderInstanceId`, `RuntimeMode`, `ProviderInteractionMode`), and `WS_METHODS` RPC contracts (`packages/contracts/src/rpc.ts`).
+  - `@von/shared`: Cross-runtime utilities (`inlineSkills.ts`, `composerInlineTokens.ts`, `composerContextReferences.ts`, `searchRanking.ts`, `themePalettes.ts`, `themeCss.ts`, `orchestrationV2ThreadError.ts`, `databaseMigrationLog.ts`).
+  - `@von/client-runtime`: Client-side state atoms, provider skill/model resolution (`providerSkills.ts`, `composer-model-mentions`), and RPC client bindings.
 - **Provider & Protocol Packages (13)**:
   - `provider-core`, `provider-acp`, `provider-acp-registry`, `provider-cursor`, `provider-fx`, `provider-grok`, `provider-kiro`, `provider-muse`, `provider-openai-compatible`, `provider-opencode`, `provider-pi`, `effect-acp`, `effect-codex-app-server`.
 - **Source Control Packages (9)**:
@@ -136,7 +136,7 @@ The server exposes a strongly typed RPC surface grouped by domain:
 The composer architecture preserves **plain Markdown/prompt text as the single source of truth** while rendering rich interactive inline nodes:
 
 - **Token Pipeline**:
-  - `composer-editor-mentions.ts` + `@deckcode/shared/composerInlineTokens` detect inline tokens (ignoring code blocks and math ranges) into `ComposerPromptSegment`s.
+  - `composer-editor-mentions.ts` + `@von/shared/composerInlineTokens` detect inline tokens (ignoring code blocks and math ranges) into `ComposerPromptSegment`s.
   - `composer-rich-text-doc.ts` converts segments into Tiptap `atom: true` inline nodes and round-trips them via `serializeEditorDoc` / `readAtomSource`:
     - `composer-mention` (`@path/to/file`)
     - `composer-skill` (`$skill-name` → `SkillChipPopover`)

@@ -1,4 +1,4 @@
-import { formatFilePathForClipboard } from "@deckcode/client-runtime/media-actions";
+import { formatFilePathForClipboard } from "@von/client-runtime/media-actions";
 import { useGT } from "gt-react";
 import { CheckIcon, CopyIcon } from "lucide-react";
 import { useRef } from "react";

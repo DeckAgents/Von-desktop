@@ -1,7 +1,7 @@
 import {
   resolveProviderSkillSourceKind,
   type ProviderSkillSourceKind,
-} from "@deckcode/client-runtime/providerSkills";
+} from "@von/client-runtime/providerSkills";
 import type {
   EnvironmentId,
   EnvironmentMachineKind,
@@ -9,9 +9,9 @@ import type {
   ScopedThreadRef,
   ServerProviderSkill,
   ServerProviderSlashCommand,
-} from "@deckcode/contracts";
-import type { ComposerTriggerKind } from "@deckcode/shared/composerTrigger";
-import { formatProviderSkillDisplayName } from "@deckcode/shared/inlineSkills";
+} from "@von/contracts";
+import type { ComposerTriggerKind } from "@von/shared/composerTrigger";
+import { formatProviderSkillDisplayName } from "@von/shared/inlineSkills";
 import { msg, useMessages } from "gt-react-native";
 import { memo } from "react";
 import { Pressable, ScrollView, StyleSheet, View, type ViewStyle } from "react-native";

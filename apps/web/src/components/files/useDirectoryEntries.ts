@@ -1,7 +1,7 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
-import type { EnvironmentId, ProjectEntry } from "@deckcode/contracts";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
+import type { EnvironmentId, ProjectEntry } from "@von/contracts";
 import { useAtomMount, useAtomSubscribe } from "@effect/atom-react";
-import { executeAtomQuery } from "@deckcode/client-runtime/state/runtime";
+import { executeAtomQuery } from "@von/client-runtime/state/runtime";
 import * as Cause from "effect/Cause";
 import { msg } from "gt-react";
 import { useEffect, useRef, useState } from "react";

@@ -9,7 +9,7 @@ import type {
   SourceControlProviderDiscoveryItem,
   VcsDriverKind,
   VcsDiscoveryItem,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { useSettingsScope } from "../layout/SettingsScopeContext";
 import { ProjectDefaultsSettings } from "./ProjectDefaultsSettings";
 import { useLiveRefresh } from "../../../hooks/useLiveRefresh";
@@ -50,9 +50,9 @@ import {
 } from "../layout/settingsLayout";
 import { useSearchableSetting, sourceControlHostSettingsSearchId } from "../layout/settingsSearch";
 import { PullRequestGlyph } from "~/components/pullRequest/pullRequestIcons";
-import { sourceControlInstallHintText } from "@deckcode/client-runtime/contract-labels";
-import { isSourceControlProviderOffered } from "@deckcode/client-runtime/operations/projects";
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
+import { sourceControlInstallHintText } from "@von/client-runtime/contract-labels";
+import { isSourceControlProviderOffered } from "@von/client-runtime/operations/projects";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
 import { sourceControlIcon } from "~/utils/sourceControlPresentation";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
 

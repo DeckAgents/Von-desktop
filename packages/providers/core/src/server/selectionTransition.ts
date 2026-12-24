@@ -1,4 +1,4 @@
-import type { ModelSelection, OrchestrationV2ProviderCapabilities } from "@deckcode/contracts";
+import type { ModelSelection, OrchestrationV2ProviderCapabilities } from "@von/contracts";
 
 export interface ProviderSelectionTransitionInput {
   readonly current: ModelSelection;

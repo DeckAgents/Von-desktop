@@ -1,4 +1,4 @@
-import { providerAuthReturnUrl } from "@deckcode/shared/providerAuthReturnUrl";
+import { providerAuthReturnUrl } from "@von/shared/providerAuthReturnUrl";
 
 export const codexAuthReturnUrl = providerAuthReturnUrl;
 

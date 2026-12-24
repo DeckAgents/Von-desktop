@@ -1,4 +1,4 @@
-import type { ProjectEntry } from "@deckcode/contracts";
+import type { ProjectEntry } from "@von/contracts";
 
 export interface FileTreeNode {
   readonly path: string;

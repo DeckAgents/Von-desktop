@@ -1,4 +1,4 @@
-import { providerProbeEnvironment } from "@deckcode/provider-core/server/snapshotProbe";
+import { providerProbeEnvironment } from "@von/provider-core/server/snapshotProbe";
 
 /** Suppress probe-time updater consoles on Windows; preserve update settings for other invocations. */
 export function grokProbeEnvironment(environment: NodeJS.ProcessEnv): NodeJS.ProcessEnv {

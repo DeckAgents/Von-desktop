@@ -1,4 +1,4 @@
-import type { ScheduledTaskWebhookFilter } from "@deckcode/contracts";
+import type { ScheduledTaskWebhookFilter } from "@von/contracts";
 
 import { webhookExpressionResolver, type WebhookRequest } from "./webhookTemplate.ts";
 

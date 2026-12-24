@@ -1,5 +1,5 @@
 /* oxlint-disable shadcn/no-raw-colors -- official Google brand colors */
-import type { EnvironmentId } from "@deckcode/contracts";
+import type { EnvironmentId } from "@von/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { T, useGT } from "gt-react";
 import {

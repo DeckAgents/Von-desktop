@@ -3,8 +3,8 @@ import {
   pinThreadRepository,
   unpinThreadRepository,
   type PinnedThreadRepository,
-} from "@deckcode/client-runtime/state/thread-repositories";
-import type { ScopedThreadRef } from "@deckcode/contracts";
+} from "@von/client-runtime/state/thread-repositories";
+import type { ScopedThreadRef } from "@von/contracts";
 import { Atom } from "effect/reactivity";
 
 import { appAtomRegistry } from "./atom-registry";

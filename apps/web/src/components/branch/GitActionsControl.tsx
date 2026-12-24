@@ -1,5 +1,5 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
-import { sourceControlInstallHintText } from "@deckcode/client-runtime/contract-labels";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
+import { sourceControlInstallHintText } from "@von/client-runtime/contract-labels";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { m, type MessageResolver } from "../../i18n/messages";
 import { changeRequestTermKind } from "../pullRequest/changeRequestTerm";
@@ -12,11 +12,11 @@ import {
   type ProjectId,
   type ScopedThreadRef,
   type ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import type {
   GitStackedAction,
   SourceControlCloneProtocol,
@@ -24,7 +24,7 @@ import type {
   SourceControlPublishRepositoryResult,
   SourceControlRepositoryVisibility,
   VcsStatusResult,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { useNavigate } from "@tanstack/react-router";
 import * as Option from "effect/Option";
 import { memo, useEffect, useEffectEvent, useId, useRef, useState } from "react";
@@ -119,7 +119,7 @@ import { useAtomCommand } from "~/state/use-atom-command";
 import { gitEnvironment } from "~/state/git";
 import { vcsActionManager, vcsEnvironment, vcsStatusRevalidation } from "~/state/vcs";
 import { randomUUID } from "~/lib/utils";
-import { resolvePathLinkTarget } from "@deckcode/shared/fileLinks";
+import { resolvePathLinkTarget } from "@von/shared/fileLinks";
 import { type DraftId, useComposerDraftStore } from "~/stores/composerDraftStore";
 import {
   THREAD_DETAILS_PANEL_CHEVRON_CLASS,
@@ -132,10 +132,10 @@ import { getSourceControlPresentation, sourceControlIcon } from "~/utils/sourceC
 import {
   isSourceControlProviderOffered,
   type OfferedSourceControlProviders,
-} from "@deckcode/client-runtime/operations/projects";
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
-import { scopeProjectRef } from "@deckcode/client-runtime/environment";
-import { formatDiffCount } from "@deckcode/client-runtime/diff-count";
+} from "@von/client-runtime/operations/projects";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
+import { scopeProjectRef } from "@von/client-runtime/environment";
+import { formatDiffCount } from "@von/client-runtime/diff-count";
 import { ChangeBreakdownGrid } from "../pullRequest/ChangeBreakdownGrid";
 import { useOpenLink } from "~/browser/useOpenLink";
 

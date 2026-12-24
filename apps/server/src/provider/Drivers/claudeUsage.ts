@@ -1,16 +1,16 @@
-import type { ClaudeSettings } from "@deckcode/contracts";
+import type { ClaudeSettings } from "@von/contracts";
 import * as Effect from "effect/Effect";
 import * as Path from "effect/Path";
 
-import { expandHomePath } from "@deckcode/provider-core/server/pathExpansion";
+import { expandHomePath } from "@von/provider-core/server/pathExpansion";
 import {
   parseTimestampMs,
   tokenCount,
   type ProviderUsageReader,
   type TranscriptUsageFormat,
   type UsageRecord,
-} from "@deckcode/provider-core/server/usage";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+} from "@von/provider-core/server/usage";
+import * as HostProcess from "@von/shared/HostProcess";
 
 // Claude Code uses this model for local placeholders that never reached the API.
 export const CLAUDE_SYNTHETIC_MODEL = "<synthetic>";

@@ -5,14 +5,14 @@ import {
   terminalOutputReplay,
   type KnownTerminalSession,
   type TerminalSessionState,
-} from "@deckcode/client-runtime/state/terminal";
+} from "@von/client-runtime/state/terminal";
 import {
   AuthTerminalReadScope,
   AuthTerminalOperateScope,
   ThreadId,
   type EnvironmentId,
   type TerminalAttachInput,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { useMemo } from "react";
 
 import { useEnvironmentQuery } from "./query";

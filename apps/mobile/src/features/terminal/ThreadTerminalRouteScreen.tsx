@@ -8,8 +8,8 @@ import {
   EnvironmentId,
   ThreadId,
   sessionGrantsScope,
-} from "@deckcode/contracts";
-import { type KnownTerminalSession } from "@deckcode/client-runtime/state/terminal";
+} from "@von/contracts";
+import { type KnownTerminalSession } from "@von/client-runtime/state/terminal";
 import { SymbolView } from "../../components/ui/AppSymbol";
 import { AppBar } from "../../components/ui/AppBar";
 import { useNativeColumnLayoutMetrics } from "../../native/native-layout-metrics";

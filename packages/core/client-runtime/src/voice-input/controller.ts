@@ -1,6 +1,6 @@
 import { errorDisplayMessage } from "../errors/translatable.ts";
 import * as Schema from "effect/Schema";
-import { replaceTextRange } from "@deckcode/shared/composerTrigger";
+import { replaceTextRange } from "@von/shared/composerTrigger";
 
 import {
   VoiceTranscriptionError,

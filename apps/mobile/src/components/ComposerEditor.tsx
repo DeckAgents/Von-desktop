@@ -1,19 +1,19 @@
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
 import * as Dialog from "./ui/Dialog";
-import { ComposerContextId } from "@deckcode/contracts";
+import { ComposerContextId } from "@von/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { AsyncResult } from "effect/reactivity";
-import { settlePromise, squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
+import { settlePromise, squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
 import { T, useGT } from "gt-react-native";
 import { useEffect, useState } from "react";
-import type { EnvironmentId } from "@deckcode/contracts";
-import { encodeComposerContextFragment } from "@deckcode/shared/composerContextClipboard";
-import { collectComposerContextReferences } from "@deckcode/shared/composerContextReferences";
+import type { EnvironmentId } from "@von/contracts";
+import { encodeComposerContextFragment } from "@von/shared/composerContextClipboard";
+import { collectComposerContextReferences } from "@von/shared/composerContextReferences";
 import {
   collectAssistantCitations,
   serializeAssistantCitation,
   withAssistantCitationComment,
-} from "@deckcode/shared/assistantCitations";
+} from "@von/shared/assistantCitations";
 import { AssistantCitationSheet } from "./AssistantCitationSheet";
 import { ComposerEditor as NativeComposerEditor } from "../native/DeckComposerEditor";
 import type { ComposerEditorProps as NativeComposerEditorProps } from "../native/DeckComposerEditor";

@@ -1,14 +1,14 @@
 import { msg } from "gt-react";
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { m } from "~/i18n/messages";
-import type { ModelSelection, RuntimeMode, ScopedThreadRef } from "@deckcode/contracts";
-import { scopeThreadRef } from "@deckcode/client-runtime/environment";
-import type { StartThreadTurnInput } from "@deckcode/client-runtime/operations";
+import type { ModelSelection, RuntimeMode, ScopedThreadRef } from "@von/contracts";
+import { scopeThreadRef } from "@von/client-runtime/environment";
+import type { StartThreadTurnInput } from "@von/client-runtime/operations";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import { useRef } from "react";
 
 import { newMessageId, newThreadId } from "~/lib/utils";

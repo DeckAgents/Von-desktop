@@ -1,4 +1,4 @@
-import { ProviderDriverKind } from "@deckcode/contracts";
+import { ProviderDriverKind } from "@von/contracts";
 import { GrokSettings } from "../settings.ts";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -8,12 +8,12 @@ import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderLatestVersions from "@deckcode/provider-core/server/ProviderLatestVersions";
-import * as ProviderHost from "@deckcode/provider-core/server/ProviderHost";
-import * as ProviderEventLoggers from "@deckcode/provider-core/server/ProviderEventLoggers";
+import * as ProviderLatestVersions from "@von/provider-core/server/ProviderLatestVersions";
+import * as ProviderHost from "@von/provider-core/server/ProviderHost";
+import * as ProviderEventLoggers from "@von/provider-core/server/ProviderEventLoggers";
 import { makeGrokTextGeneration } from "./textGeneration.ts";
 import { GrokAdapterV2Driver, type GrokAdapterV2DriverEnv } from "./adapter.ts";
-import { ProviderDriverError } from "@deckcode/provider-core/server/errors";
+import { ProviderDriverError } from "@von/provider-core/server/errors";
 import {
   buildInitialGrokProviderSnapshot,
   checkGrokProviderStatus,
@@ -21,14 +21,14 @@ import {
 } from "./status.ts";
 import { grokUsageReader } from "./usage.ts";
 import { readGrokAccount } from "./usageLimits.ts";
-import { makeManagedServerProvider } from "@deckcode/provider-core/server/managedProvider";
+import { makeManagedServerProvider } from "@von/provider-core/server/managedProvider";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@deckcode/provider-core/server/driver";
-import { withInstanceIdentity } from "@deckcode/provider-core/server/instanceIdentity";
-import { mergeProviderInstanceEnvironment } from "@deckcode/provider-core/server/instanceEnvironment";
+} from "@von/provider-core/server/driver";
+import { withInstanceIdentity } from "@von/provider-core/server/instanceIdentity";
+import { mergeProviderInstanceEnvironment } from "@von/provider-core/server/instanceEnvironment";
 import { discoverGrokSkills } from "./skills.ts";
 import {
   homebrewOwnershipFromCommandPath,
@@ -40,12 +40,12 @@ import {
   resolveHomebrewProviderMaintenance,
   resolveMiseProviderMaintenance,
   resolveProviderMaintenanceCapabilitiesEffect,
-} from "@deckcode/provider-core/server/maintenanceResolver";
+} from "@von/provider-core/server/maintenanceResolver";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@deckcode/provider-core/server/snapshotSettings";
+} from "@von/provider-core/server/snapshotSettings";
 const decodeGrokSettings = Schema.decodeSync(GrokSettings);
 
 const DRIVER_KIND = ProviderDriverKind.make("grok");

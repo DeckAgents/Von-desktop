@@ -30,7 +30,7 @@ import {
   type ScopedThreadRef,
   ThreadId,
   SnapShotSource,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   parseScopedProjectKey,
   parseScopedThreadKey,
@@ -38,7 +38,7 @@ import {
   scopeProjectRef,
   scopedThreadKey,
   scopeThreadRef,
-} from "@deckcode/client-runtime/environment";
+} from "@von/client-runtime/environment";
 import * as Schema from "effect/Schema";
 import * as Equal from "effect/Equal";
 import * as Effect from "effect/Effect";
@@ -48,13 +48,13 @@ import {
   draftModelPickMatchesThread,
   normalizeCustomModelSlug,
   normalizeModelSlug,
-} from "@deckcode/shared/model";
+} from "@von/shared/model";
 import { AsyncResult, Atom, type AtomRegistry } from "effect/reactivity";
 import * as Option from "effect/Option";
 import type {
   EnvironmentShellState,
   EnvironmentThreadShell,
-} from "@deckcode/client-runtime/state/shell";
+} from "@von/client-runtime/state/shell";
 import { waitForDraftHeroTransition } from "../components/chat/draft/draftHeroTransition";
 import { getLocalStorageItem } from "../hooks/useLocalStorage";
 import { readThreadPreviewState } from "./previewStateStore";
@@ -102,8 +102,8 @@ import {
   replaceComposerContextReferences,
   toComposerContextId,
   toKindScopedComposerContextId,
-} from "@deckcode/shared/composerContextReferences";
-import { UnifiedSettings } from "@deckcode/contracts/settings";
+} from "@von/shared/composerContextReferences";
+import { UnifiedSettings } from "@von/contracts/settings";
 
 const isElementContextDetails = Schema.is(ElementContextDetails);
 import { ReviewCommentContextSchema, type ReviewCommentContext } from "../utils/reviewCommentContext";

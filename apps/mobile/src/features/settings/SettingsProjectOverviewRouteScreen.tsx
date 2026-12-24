@@ -1,21 +1,21 @@
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
 import { T, useGT } from "gt-react-native";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 import { AppText as Text, AppTextInput } from "../../components/ui/AppText";
 import { Button } from "../../components/ui/Button";
 import { ProjectFavicon } from "../../components/ProjectFavicon";
 import * as Dialog from "../../components/ui/Dialog";
-import { AuthOrchestrationOperateScope } from "@deckcode/contracts";
-import { planProjectRemoval } from "@deckcode/client-runtime/state/projects";
+import { AuthOrchestrationOperateScope } from "@von/contracts";
+import { planProjectRemoval } from "@von/client-runtime/state/projects";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import {
   deriveProjectGroupLabel,
   type ProjectGroup,
-} from "@deckcode/client-runtime/state/project-grouping";
-import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
+} from "@von/client-runtime/state/project-grouping";
+import type { EnvironmentProject } from "@von/client-runtime/state/shell";
 import { useNavigation } from "@react-navigation/native";
 import { useRef, useState } from "react";
 import { Platform, Pressable, View } from "react-native";

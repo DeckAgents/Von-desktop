@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { ThreadDetailsControl } from "./ThreadDetailsControl";
 import { T, useGT, useMessages, Var } from "gt-react";
 import type { MessageResolver } from "~/i18n/messages";
@@ -10,12 +10,12 @@ import {
   type EnvironmentId,
   type ScheduledTask,
   type ThreadId,
-} from "@deckcode/contracts";
-import type { TimestampFormat } from "@deckcode/contracts/settings";
+} from "@von/contracts";
+import type { TimestampFormat } from "@von/contracts/settings";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 
 import { ThreadDetailsSection } from "./ThreadDetailsSection";
 import { useClientSettings } from "../../../hooks/useSettings";

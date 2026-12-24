@@ -1,4 +1,4 @@
-import { fromLenientJson } from "@deckcode/shared/schemaJson";
+import { fromLenientJson } from "@von/shared/schemaJson";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

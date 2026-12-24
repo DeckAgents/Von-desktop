@@ -9,18 +9,18 @@ import {
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
   COMPOSER_CONTEXT_MAX_RECORDS,
   type EnvironmentId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   decodeComposerContextClipboardHtml,
   decodeComposerContextFragment,
   encodeComposerContextFragment,
-} from "@deckcode/shared/composerContextClipboard";
+} from "@von/shared/composerContextClipboard";
 import {
   threadContextsOutsideEnvironment,
   threadLinkContextReferences,
-} from "@deckcode/shared/composerContextReferences";
-import { executeAtomQuery, squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
-import { resolveAssetUrl } from "@deckcode/client-runtime/state/assets";
+} from "@von/shared/composerContextReferences";
+import { executeAtomQuery, squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
+import { resolveAssetUrl } from "@von/client-runtime/state/assets";
 import * as Option from "effect/Option";
 import { appAtomRegistry } from "../state/atom-registry";
 import { assetEnvironment } from "../state/assets";

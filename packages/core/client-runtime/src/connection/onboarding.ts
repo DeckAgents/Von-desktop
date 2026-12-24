@@ -1,7 +1,7 @@
 import { msg } from "gt-i18n";
 import { detailFromError, translatableDetail } from "../errors/translatable.ts";
-import type { DesktopSshEnvironmentTarget, EnvironmentId } from "@deckcode/contracts";
-import { resolveRemotePairingTarget } from "@deckcode/shared/remote";
+import type { DesktopSshEnvironmentTarget, EnvironmentId } from "@von/contracts";
+import { resolveRemotePairingTarget } from "@von/shared/remote";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -89,7 +89,7 @@ export class ConnectionOnboarding extends Context.Service<
       readonly environmentId: EnvironmentId;
     }) => Effect.Effect<boolean>;
   }
->()("@deckcode/client-runtime/connection/onboarding/ConnectionOnboarding") {}
+>()("@von/client-runtime/connection/onboarding/ConnectionOnboarding") {}
 
 const resolvePairingTarget = Effect.fn("clientRuntime.connection.onboarding.resolvePairingTarget")(
   function* (input: PairingConnectionInput) {

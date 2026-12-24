@@ -1,5 +1,5 @@
-import type { NotebookKind } from "@deckcode/contracts";
-import type { McpToolExposureMode } from "@deckcode/provider-core/server/mcpSession";
+import type { NotebookKind } from "@von/contracts";
+import type { McpToolExposureMode } from "@von/provider-core/server/mcpSession";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 
@@ -60,7 +60,7 @@ export class McpToolExposure extends Context.Service<
       projectKind?: NotebookKind,
     ) => boolean;
   }
->()("deck/mcp/McpToolExposure") {}
+>()("von/mcp/McpToolExposure") {}
 
 const score = (
   tool: Pick<SearchableTool, "name" | "description">,

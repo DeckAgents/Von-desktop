@@ -4,8 +4,8 @@ import {
   type ServerConfig,
   type ServerFeatureFlags,
   DEFAULT_CHAT_SIDE_MODE,
-} from "@deckcode/contracts";
-import { hasFeatureFlag } from "@deckcode/client-runtime/state/server";
+} from "@von/contracts";
+import { hasFeatureFlag } from "@von/client-runtime/state/server";
 
 export interface ChatSideModeStorage {
   getItem: (name: string) => string | null;

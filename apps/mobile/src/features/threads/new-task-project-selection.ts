@@ -1,16 +1,16 @@
-import type { EnvironmentConnectionPhase } from "@deckcode/client-runtime/connection";
-import { availableScratchWorkspaceRoot } from "@deckcode/client-runtime/operations/projects";
+import type { EnvironmentConnectionPhase } from "@von/client-runtime/connection";
+import { availableScratchWorkspaceRoot } from "@von/client-runtime/operations/projects";
 import {
   isPickableProjectMember,
   isRepositoryRootProject,
-} from "@deckcode/client-runtime/state/project-grouping";
-import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
+} from "@von/client-runtime/state/project-grouping";
+import type { EnvironmentProject } from "@von/client-runtime/state/shell";
 import {
   repositoryGroupingKeyOf,
   type EnvironmentId,
   type ServerConfig,
-} from "@deckcode/contracts";
-import { fileBasename } from "@deckcode/shared/path";
+} from "@von/contracts";
+import { fileBasename } from "@von/shared/path";
 
 import { scopedProjectKey } from "../../lib/scopedEntities";
 import type { HomeProjectScope } from "../home/homeThreadList";

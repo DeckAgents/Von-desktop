@@ -1,4 +1,4 @@
-import type { SourceControlMediaUrl } from "@deckcode/source-control-core/shared/definition";
+import type { SourceControlMediaUrl } from "@von/source-control-core/shared/definition";
 
 /**
  * Only hosts where a credential is what decides the answer belong here. `objects.githubusercontent.com`

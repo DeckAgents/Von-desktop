@@ -7,7 +7,7 @@ import {
   type UsageSourceFingerprint,
   type UsageSummary,
   type UsageTokenTotals,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 export interface EnvironmentUsage {
   readonly environmentId: EnvironmentId;

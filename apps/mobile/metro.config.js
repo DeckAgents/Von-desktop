@@ -32,9 +32,9 @@ config.resolver = {
   ],
   extraNodeModules: {
     ...config.resolver?.extraNodeModules,
-    "@deckcode/mobile-third-party-licenses": generatedLicenseModuleRoot,
-    "@deckcode/mobile-device-stream": generatedDeviceStreamRoot,
-    "@deckcode/mobile-preview-stream": generatedPreviewStreamRoot,
+    "@von/mobile-third-party-licenses": generatedLicenseModuleRoot,
+    "@von/mobile-device-stream": generatedDeviceStreamRoot,
+    "@von/mobile-preview-stream": generatedPreviewStreamRoot,
   },
 };
 

@@ -5,7 +5,7 @@ import type {
   SkillMarketplaceCategory,
   SkillScope,
   SkillSummary,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { useNavigate } from "@tanstack/react-router";
 import { T, useGT } from "gt-react";
 import {

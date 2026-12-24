@@ -1,10 +1,10 @@
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import type { SourceControlProviderKind } from "@deckcode/contracts";
+import type { SourceControlProviderKind } from "@von/contracts";
 
 import * as BuiltInDrivers from "../sourceControl/builtInDrivers.ts";
-import type { PullRequestProviderApi } from "@deckcode/source-control-core/server/PullRequestProvider";
+import type { PullRequestProviderApi } from "@von/source-control-core/server/PullRequestProvider";
 
 export class PullRequestProviderRegistry extends Context.Service<
   PullRequestProviderRegistry,
@@ -12,7 +12,7 @@ export class PullRequestProviderRegistry extends Context.Service<
     readonly get: (kind: SourceControlProviderKind) => PullRequestProviderApi | null;
     readonly kinds: ReadonlyArray<SourceControlProviderKind>;
   }
->()("deck/pullRequest/PullRequestProviderRegistry") {}
+>()("von/pullRequest/PullRequestProviderRegistry") {}
 
 export function fromProviders(
   providers: ReadonlyArray<PullRequestProviderApi>,

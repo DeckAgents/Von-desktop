@@ -1,4 +1,4 @@
-import type { DesktopNotificationKind, DesktopNotificationRequest } from "@deckcode/contracts";
+import type { DesktopNotificationKind, DesktopNotificationRequest } from "@von/contracts";
 import type * as Electron from "electron";
 
 export const NOTIFICATION_TOAST_ACTION_ORIGIN = "https://notification-toast.invalid";

@@ -1,5 +1,5 @@
-import type { EnvironmentThreadShell } from "@deckcode/client-runtime/state/models";
-import { resolveProviderInstanceDisplayName } from "@deckcode/client-runtime/state/provider-instance-display";
+import type { EnvironmentThreadShell } from "@von/client-runtime/state/models";
+import { resolveProviderInstanceDisplayName } from "@von/client-runtime/state/provider-instance-display";
 import { CircleAlertIcon, GitBranchIcon } from "lucide-react";
 import { useGT } from "gt-react";
 

@@ -3,9 +3,9 @@ import type {
   OrchestrationV2ProviderThread,
   OrchestrationV2Run,
   OrchestrationV2TurnItem,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import type * as DateTime from "effect/DateTime";
-import type * as IdAllocator from "@deckcode/provider-core/server/IdAllocator";
+import type * as IdAllocator from "@von/provider-core/server/IdAllocator";
 
 export function makeInterruptResultTurnItem(input: {
   readonly idAllocator: IdAllocator.IdAllocatorV2["Service"];

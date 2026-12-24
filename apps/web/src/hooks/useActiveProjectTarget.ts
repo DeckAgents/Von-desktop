@@ -1,5 +1,5 @@
-import { scopeThreadRef } from "@deckcode/client-runtime/environment";
-import type { EnvironmentId, ScopedThreadRef } from "@deckcode/contracts";
+import { scopeThreadRef } from "@von/client-runtime/environment";
+import type { EnvironmentId, ScopedThreadRef } from "@von/contracts";
 
 import { useProjects } from "~/state/entities";
 

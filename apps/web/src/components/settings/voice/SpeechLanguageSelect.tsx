@@ -1,5 +1,5 @@
-import type { EnvironmentSpeechStatus } from "@deckcode/contracts";
-import { effectiveSpeechLanguage } from "@deckcode/shared/speech";
+import type { EnvironmentSpeechStatus } from "@von/contracts";
+import { effectiveSpeechLanguage } from "@von/shared/speech";
 import { useGT, useLocale } from "gt-react";
 import { updateClientSettings, useClientSettings } from "../../../hooks/useSettings";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../../ui/select";

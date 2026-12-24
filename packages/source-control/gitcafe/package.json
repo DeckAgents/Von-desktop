@@ -1,5 +1,5 @@
 {
-  "name": "@deckcode/source-control-gitcafe",
+  "name": "@von/source-control-gitcafe",
   "private": true,
   "type": "module",
   "exports": {
@@ -17,10 +17,10 @@
     "test": "vp test run --config ../../../vite.config.ts --dir ."
   },
   "dependencies": {
-    "@deckcode/contracts": "workspace:*",
-    "@deckcode/provider-core": "workspace:*",
-    "@deckcode/shared": "workspace:*",
-    "@deckcode/source-control-core": "workspace:*",
+    "@von/contracts": "workspace:*",
+    "@von/provider-core": "workspace:*",
+    "@von/shared": "workspace:*",
+    "@von/source-control-core": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

@@ -1,29 +1,29 @@
-import { ProviderDriverKind, TextGenerationError } from "@deckcode/contracts";
+import { ProviderDriverKind, TextGenerationError } from "@von/contracts";
 import { KiroSettings } from "../settings.ts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import * as HostProcess from "@von/shared/HostProcess";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import type * as ProviderHost from "@deckcode/provider-core/server/ProviderHost";
+import type * as ProviderHost from "@von/provider-core/server/ProviderHost";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@deckcode/provider-core/server/driver";
-import { ProviderDriverError } from "@deckcode/provider-core/server/errors";
-import { mergeProviderInstanceEnvironment } from "@deckcode/provider-core/server/instanceEnvironment";
-import { expandHomePath } from "@deckcode/provider-core/server/pathExpansion";
-import { withInstanceIdentity } from "@deckcode/provider-core/server/instanceIdentity";
-import { makeManualOnlyProviderMaintenanceCapabilities } from "@deckcode/provider-core/server/maintenanceResolver";
-import { makeManagedServerProvider } from "@deckcode/provider-core/server/managedProvider";
+} from "@von/provider-core/server/driver";
+import { ProviderDriverError } from "@von/provider-core/server/errors";
+import { mergeProviderInstanceEnvironment } from "@von/provider-core/server/instanceEnvironment";
+import { expandHomePath } from "@von/provider-core/server/pathExpansion";
+import { withInstanceIdentity } from "@von/provider-core/server/instanceIdentity";
+import { makeManualOnlyProviderMaintenanceCapabilities } from "@von/provider-core/server/maintenanceResolver";
+import { makeManagedServerProvider } from "@von/provider-core/server/managedProvider";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@deckcode/provider-core/server/snapshotSettings";
-import type { ProviderTextGeneration } from "@deckcode/provider-core/server/textGeneration";
+} from "@von/provider-core/server/snapshotSettings";
+import type { ProviderTextGeneration } from "@von/provider-core/server/textGeneration";
 import { type KiroAdapterV2DriverEnv, makeKiroAdapterV2Driver } from "./adapter.ts";
 import {
   buildInitialKiroProviderSnapshot,

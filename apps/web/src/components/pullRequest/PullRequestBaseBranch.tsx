@@ -1,4 +1,4 @@
-import type { PullRequestUpdateMethod } from "@deckcode/contracts";
+import type { PullRequestUpdateMethod } from "@von/contracts";
 import { T, useGT } from "gt-react";
 import { TriangleAlertIcon } from "lucide-react";
 import type { ReactNode } from "react";

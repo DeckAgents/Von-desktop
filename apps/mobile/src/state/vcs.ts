@@ -1,7 +1,7 @@
 import {
   createVcsActionManager,
   createVcsEnvironmentAtoms,
-} from "@deckcode/client-runtime/state/vcs";
+} from "@von/client-runtime/state/vcs";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

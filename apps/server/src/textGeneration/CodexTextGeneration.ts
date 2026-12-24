@@ -12,30 +12,30 @@ import {
   DEFAULT_TEXT_GENERATION_REASONING_EFFORT,
   type ServerProviderModel,
   TextGenerationError,
-} from "@deckcode/contracts";
-import { resolveSpawnCommand } from "@deckcode/shared/shell";
+} from "@von/contracts";
+import { resolveSpawnCommand } from "@von/shared/shell";
 
 import { resolveAttachmentPath } from "../storage/attachmentStore.ts";
 import * as ServerConfig from "../config.ts";
-import { expandHomePath } from "@deckcode/provider-core/server/pathExpansion";
+import { expandHomePath } from "@von/provider-core/server/pathExpansion";
 import {
   codexExecLaunchArgs,
   codexMcpListLaunchArgs,
   resolveCodexLaunchArgs,
 } from "../provider/codexLaunchArgs.ts";
 import { codexAppServerEnvironment } from "../provider/CodexProvider.ts";
-import * as TextGenerationOperations from "@deckcode/provider-core/server/textGenerationOperations";
+import * as TextGenerationOperations from "@von/provider-core/server/textGenerationOperations";
 import {
   normalizeCliError,
   toJsonSchemaObject,
-} from "@deckcode/provider-core/server/textGenerationUtils";
+} from "@von/provider-core/server/textGenerationUtils";
 import {
   codexModelFamily,
   getModelSelectionStringOptionValue,
   readCustomModelEntries,
-} from "@deckcode/shared/model";
+} from "@von/shared/model";
 import { getCodexServiceTierOptionValue } from "../provider/codexModelOptions.ts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import * as HostProcess from "@von/shared/HostProcess";
 
 const CODEX_TIMEOUT_MS = 180_000;
 const CODEX_MCP_LIST_TIMEOUT_MS = 10_000;
@@ -71,7 +71,7 @@ export const makeCodexTextGeneration = Effect.fn("makeCodexTextGeneration")(func
   getModels: Effect.Effect<ReadonlyArray<ServerProviderModel>> = Effect.succeed([]),
   resolveRuntime?: Effect.Effect<
     import("../provider/CodexManagedRuntime.ts").CodexEffectiveRuntime,
-    import("@deckcode/contracts").ProviderSetupError,
+    import("@von/contracts").ProviderSetupError,
     Scope.Scope
   >,
 ) {

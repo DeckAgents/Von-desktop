@@ -1,16 +1,16 @@
-import type { ClaudeSettings, ServerProviderSkill } from "@deckcode/contracts";
+import type { ClaudeSettings, ServerProviderSkill } from "@von/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { tokenizeCliArgs } from "@deckcode/shared/cliArgs";
-import { fromLenientJson } from "@deckcode/shared/schemaJson";
-import { SKILL_MENTION_PATTERN } from "@deckcode/shared/composerInlineTokens";
+import * as HostProcess from "@von/shared/HostProcess";
+import { tokenizeCliArgs } from "@von/shared/cliArgs";
+import { fromLenientJson } from "@von/shared/schemaJson";
+import { SKILL_MENTION_PATTERN } from "@von/shared/composerInlineTokens";
 import { parse as parseYamlDocument } from "yaml";
 
-import { expandHomePath } from "@deckcode/provider-core/server/pathExpansion";
+import { expandHomePath } from "@von/provider-core/server/pathExpansion";
 
 import { claudeAccountConfigPath, readClaudeOauthAccount } from "../claudeResetCredits.ts";
 

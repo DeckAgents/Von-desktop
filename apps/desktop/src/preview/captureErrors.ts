@@ -1,4 +1,4 @@
-import { PreviewCaptureFailure } from "@deckcode/contracts";
+import { PreviewCaptureFailure } from "@von/contracts";
 import * as Cause from "effect/Cause";
 import type { PreviewManagerError } from "./Manager.ts";
 

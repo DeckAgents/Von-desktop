@@ -4,9 +4,9 @@ import {
   threadSearchSubject,
   type EnvironmentThreadSearchMatch,
   type ShownOrder,
-} from "@deckcode/client-runtime/state/thread-search";
-import type { EnvironmentThreadShell } from "@deckcode/client-runtime/state/shell";
-import { foldSearchQuery, rankMessageMatches } from "@deckcode/shared/paletteSearch";
+} from "@von/client-runtime/state/thread-search";
+import type { EnvironmentThreadShell } from "@von/client-runtime/state/shell";
+import { foldSearchQuery, rankMessageMatches } from "@von/shared/paletteSearch";
 import { useMemo, useState } from "react";
 
 const NO_MATCHES: ReadonlyMap<string, EnvironmentThreadSearchMatch> = new Map();

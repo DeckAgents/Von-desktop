@@ -14,16 +14,16 @@ import {
   type UsageLimitSourceId,
   isSecretReference,
   secretSettingsFields,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Predicate from "effect/Predicate";
-import { acpRegistryClient } from "@deckcode/provider-acp-registry/client";
-import { cursorClient } from "@deckcode/provider-cursor/client";
-import { grokClient } from "@deckcode/provider-grok/client";
-import { kiroClient } from "@deckcode/provider-kiro/client";
-import { museClient } from "@deckcode/provider-muse/client";
-import { openCodeClient } from "@deckcode/provider-opencode/client";
-import { openAICompatibleClient } from "@deckcode/provider-openai-compatible/client";
-import { piClient } from "@deckcode/provider-pi/client";
+import { acpRegistryClient } from "@von/provider-acp-registry/client";
+import { cursorClient } from "@von/provider-cursor/client";
+import { grokClient } from "@von/provider-grok/client";
+import { kiroClient } from "@von/provider-kiro/client";
+import { museClient } from "@von/provider-muse/client";
+import { openCodeClient } from "@von/provider-opencode/client";
+import { openAICompatibleClient } from "@von/provider-openai-compatible/client";
+import { piClient } from "@von/provider-pi/client";
 import {
   readSecretFieldValues,
   SOURCE_CONTROL_HOST_SECRET_FIELDS,

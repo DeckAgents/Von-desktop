@@ -1,4 +1,4 @@
-import type { ServerProviderSkill } from "@deckcode/contracts";
+import type { ServerProviderSkill } from "@von/contracts";
 
 /**
  * Claude expands one skill per message only when `/name` starts the text block.

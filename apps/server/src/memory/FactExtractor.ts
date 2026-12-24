@@ -1,4 +1,4 @@
-import type { ExtractedMemoryFact, MemoryFactKind, MemoryScope } from "@deckcode/contracts";
+import type { ExtractedMemoryFact, MemoryFactKind, MemoryScope } from "@von/contracts";
 
 /**
  * Deterministic extraction of durable facts from a settled conversation's user message: a sentence

@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId, ProviderDriverKind } from "@deckcode/contracts";
+import type { EnvironmentId, ProviderDriverKind } from "@von/contracts";
 import { T, Var } from "gt-react";
 import { InfoIcon } from "lucide-react";
 

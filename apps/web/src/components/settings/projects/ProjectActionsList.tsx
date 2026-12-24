@@ -1,4 +1,4 @@
-import type { ProjectScript, ResolvedKeybindingsConfig } from "@deckcode/contracts";
+import type { ProjectScript, ResolvedKeybindingsConfig } from "@von/contracts";
 import { T, useGT } from "gt-react";
 import { SettingsIcon } from "lucide-react";
 import { shortcutLabelForCommand } from "../../../utils/keybindings";

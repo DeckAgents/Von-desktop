@@ -1,5 +1,5 @@
-import type { RunId, ScopedThreadRef, ThreadLinkedPullRequest } from "@deckcode/contracts";
-import { scopedThreadKey } from "@deckcode/client-runtime/environment";
+import type { RunId, ScopedThreadRef, ThreadLinkedPullRequest } from "@von/contracts";
+import { scopedThreadKey } from "@von/client-runtime/environment";
 import { useEffect, useRef } from "react";
 import { useDiffPanelStore } from "../stores/diffPanelStore";
 import {

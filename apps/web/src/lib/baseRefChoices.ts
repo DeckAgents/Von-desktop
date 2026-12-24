@@ -1,4 +1,4 @@
-import type { VcsRef } from "@deckcode/contracts";
+import type { VcsRef } from "@von/contracts";
 
 export interface BaseRefChoice {
   readonly id: string;

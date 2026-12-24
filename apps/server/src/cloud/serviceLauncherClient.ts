@@ -1,5 +1,5 @@
-import type { ServerSelfUpdateOutcome } from "@deckcode/contracts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import type { ServerSelfUpdateOutcome } from "@von/contracts";
+import * as HostProcess from "@von/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
@@ -89,7 +89,7 @@ interface ServiceLauncherProcess {
 }
 
 export const ServiceLauncherHostProcess = Context.Reference<ServiceLauncherProcess>(
-  "deck/cloud/serviceLauncherHostProcess",
+  "von/cloud/serviceLauncherHostProcess",
   {
     defaultValue: () => ({
       connected: process.connected && process.send !== undefined,
@@ -123,7 +123,7 @@ export class ServiceLauncherClient extends Context.Service<
       readonly baseDir: string;
     }) => Effect.Effect<ServerSelfUpdateOutcome | undefined, ServiceLauncherClientError>;
   }
->()("deck/cloud/serviceLauncherClient") {}
+>()("von/cloud/serviceLauncherClient") {}
 
 const resolveStartup = Effect.fn("cloud.service_launcher_client.resolve_startup")(
   function* (options?: { readonly currentVersion?: string }) {

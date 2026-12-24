@@ -1,5 +1,5 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@deckcode/contracts";
+import type { EnvironmentId } from "@von/contracts";
 import { AsyncResult } from "effect/reactivity";
 import { useMessages } from "gt-react";
 import { useContext } from "react";

@@ -19,9 +19,9 @@ import {
   type OrchestrationV2TurnItem,
   ThreadId,
   TurnItemId,
-} from "@deckcode/contracts";
-import { chatMarkdownImageSources } from "@deckcode/shared/markdownPipeline";
-import { htmlRenderFromToolItem } from "@deckcode/shared/toolOutput";
+} from "@von/contracts";
+import { chatMarkdownImageSources } from "@von/shared/markdownPipeline";
+import { htmlRenderFromToolItem } from "@von/shared/toolOutput";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
@@ -196,7 +196,7 @@ export class GuestShareService extends Context.Service<
       path: string,
     ) => Effect.Effect<{ readonly path: string; readonly mimeType: string }, GuestShareAccessError>;
   }
->()("deck/guest/GuestShareService") {}
+>()("von/guest/GuestShareService") {}
 
 /** A reply a guest's stream sent, with its image sources once a media request parsed them. */
 interface SentReply {

@@ -2,8 +2,8 @@ import {
   managedNightlyDeniedMessage,
   managedUpdatesMessage,
   type ManagedPolicyDocument,
-} from "@deckcode/contracts";
-import type { CliReleaseChannel } from "@deckcode/shared/cliRelease";
+} from "@von/contracts";
+import type { CliReleaseChannel } from "@von/shared/cliRelease";
 
 /**
  * The update mirror the policy sends updates to, or `undefined` for the public releases. It wins

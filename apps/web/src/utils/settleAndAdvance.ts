@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@deckcode/contracts";
+import type { ScopedThreadRef } from "@von/contracts";
 
 type SettleAndAdvance = (threadRef: ScopedThreadRef) => void;
 

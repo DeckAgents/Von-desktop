@@ -1,4 +1,4 @@
-import type { BrowserSearchEngine } from "@deckcode/contracts";
+import type { BrowserSearchEngine } from "@von/contracts";
 import * as Schema from "effect/Schema";
 
 import { isLocalLoopbackHost } from "./hostClassification.ts";

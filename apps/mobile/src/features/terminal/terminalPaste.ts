@@ -2,7 +2,7 @@ import {
   chunkTerminalWrite,
   terminalWritePhase,
   type TerminalWriteInput,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 import { encodeTerminalPaste } from "./terminalInput";
 

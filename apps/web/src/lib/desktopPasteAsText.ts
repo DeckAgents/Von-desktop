@@ -1,4 +1,4 @@
-import type { DesktopBridge } from "@deckcode/contracts";
+import type { DesktopBridge } from "@von/contracts";
 
 export const DESKTOP_PASTE_AS_TEXT_EVENT = "deck:paste-as-text";
 

@@ -13,10 +13,10 @@ import { THREAD_LIST_ROW_LAYOUT } from "../threads/threadListAnimations";
 import {
   type EnvironmentProject,
   type EnvironmentThreadShell,
-} from "@deckcode/client-runtime/state/shell";
-import { pickableProjectGroups } from "@deckcode/client-runtime/state/project-grouping";
-import { threadSearchMatchKey } from "@deckcode/client-runtime/state/thread-search";
-import { type EnvironmentId, type SidebarProjectGroupingMode } from "@deckcode/contracts";
+} from "@von/client-runtime/state/shell";
+import { pickableProjectGroups } from "@von/client-runtime/state/project-grouping";
+import { threadSearchMatchKey } from "@von/client-runtime/state/thread-search";
+import { type EnvironmentId, type SidebarProjectGroupingMode } from "@von/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import {
   use,

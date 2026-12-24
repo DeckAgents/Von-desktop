@@ -6,9 +6,9 @@ import {
   type ProviderInstanceId,
   type ServerProvider,
   type ServerProviderCompatibilityAdvisory,
-} from "@deckcode/contracts";
-import { brokenVersionDetail } from "@deckcode/provider-core/server/compatibility";
-import { satisfiesSemverRange } from "@deckcode/shared/semver";
+} from "@von/contracts";
+import { brokenVersionDetail } from "@von/provider-core/server/compatibility";
+import { satisfiesSemverRange } from "@von/shared/semver";
 import * as Schema from "effect/Schema";
 import packageJson from "../../package.json" with { type: "json" };
 

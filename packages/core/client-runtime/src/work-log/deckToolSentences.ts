@@ -2,7 +2,7 @@ import { msg } from "gt-i18n";
 
 /**
  * Whole sentences for each Deck MCP tool row, keyed by the tool's labels from
- * `@deckcode/shared/deckMcpToolPresentation`. Resolve with `{ status }`, and for
+ * `@von/shared/deckMcpToolPresentation`. Resolve with `{ status }`, and for
  * `changeRequest` also `{ changeRequest, number }`.
  */
 export interface DeckToolSentence {

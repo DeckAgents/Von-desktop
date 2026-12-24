@@ -1,4 +1,4 @@
-import { isWebhookDedupeTemplate, scheduledTaskThreadMode } from "@deckcode/contracts";
+import { isWebhookDedupeTemplate, scheduledTaskThreadMode } from "@von/contracts";
 import type {
   ModelSelection,
   ServerConfig,
@@ -9,20 +9,20 @@ import type {
   ScheduledTaskUpsertSchedule,
   ScheduledTaskWebhookSignature,
   ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
-import { DEFAULT_SERVER_SETTINGS } from "@deckcode/contracts";
+import { DEFAULT_SERVER_SETTINGS } from "@von/contracts";
 import {
   parseMaxDeliveryAge,
   parseWebhookFilterDrafts,
   webhookFilterDrafts,
   webhookFilterDraftsChanged,
   type WebhookFilterDraft,
-} from "@deckcode/client-runtime/scheduled-task-webhook";
+} from "@von/client-runtime/scheduled-task-webhook";
 import {
   resolveProjectSettings,
   type LegacyProjectSettingsFields,
-} from "@deckcode/shared/projectSettings";
+} from "@von/shared/projectSettings";
 import {
   buildModelOptions,
   resolveDefaultableModelSelection,

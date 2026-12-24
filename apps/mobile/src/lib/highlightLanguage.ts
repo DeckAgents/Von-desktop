@@ -1,4 +1,4 @@
-import "@deckcode/client-runtime/assembly-highlighting";
+import "@von/client-runtime/assembly-highlighting";
 import {
   getFiletypeFromFileName,
   setCustomExtension,

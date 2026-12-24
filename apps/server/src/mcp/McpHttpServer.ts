@@ -29,7 +29,7 @@ import {
   RuntimeMode,
   OrchestrationV2LinkedSender,
   ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 import packageJson from "../../package.json" with { type: "json" };
 import { parseBearerToken } from "../auth/EnvironmentAuth.ts";
@@ -60,18 +60,18 @@ import * as McpInvocationContext from "./McpInvocationContext.ts";
 import * as McpToolAccess from "./McpToolAccess.ts";
 import * as McpToolExposure from "./McpToolExposure.ts";
 import * as McpWebhookTransport from "./McpWebhookTransport.ts";
-import { HTML_RENDER_TOOL_NAME } from "@deckcode/shared/htmlRender";
+import { HTML_RENDER_TOOL_NAME } from "@von/shared/htmlRender";
 import {
   compactT3McpToolOutput,
   MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH,
   MAX_TOOL_OUTPUT_IMAGES,
-} from "@deckcode/shared/toolOutput";
-import { resolveT3McpToolId } from "@deckcode/shared/deckMcpToolPresentation";
-import * as McpProviderSessions from "@deckcode/provider-core/server/McpProviderSessions";
+} from "@von/shared/toolOutput";
+import { resolveT3McpToolId } from "@von/shared/deckMcpToolPresentation";
+import * as McpProviderSessions from "@von/provider-core/server/McpProviderSessions";
 import {
   MCP_TOOL_EXPOSURE_HEADER,
   parseMcpToolExposureMode,
-} from "@deckcode/provider-core/server/mcpSession";
+} from "@von/provider-core/server/mcpSession";
 import * as OrchestratorMcpService from "./OrchestratorMcpService.ts";
 import { PreviewControlsToolkit } from "./toolkits/previewControls/tools.ts";
 import * as PreviewControlsHandlers from "./toolkits/previewControls/handlers.ts";
@@ -128,7 +128,7 @@ import * as DocumentHandlers from "./toolkits/document/handlers.ts";
 import { HtmlPreviewTool, HtmlPreviewToolkit, HtmlRenderToolkit } from "./toolkits/html/tools.ts";
 import { MCP_HTTP_PATH } from "../http/httpCors.ts";
 import { requestUrl } from "../http/requestUrl.ts";
-import { routineSpan } from "@deckcode/shared/observability";
+import { routineSpan } from "@von/shared/observability";
 
 const mcpResourceMetadataUrl = (request: HttpServerRequest.HttpServerRequest) =>
   requestUrl(request).pipe(
@@ -175,7 +175,7 @@ export class McpClientAuthenticator extends Context.Service<
       request: HttpServerRequest.HttpServerRequest,
     ) => Effect.Effect<McpInvocationContext.McpInvocationScope | undefined>;
   }
->()("deck/mcp/McpHttpServer/McpClientAuthenticator") {}
+>()("von/mcp/McpHttpServer/McpClientAuthenticator") {}
 
 type AuthenticatedHttpEffect = Effect.Effect<
   HttpServerResponse.HttpServerResponse,

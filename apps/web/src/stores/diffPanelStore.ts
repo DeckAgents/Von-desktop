@@ -1,7 +1,7 @@
-import type { ThreadStructureVisibleTurnItem } from "@deckcode/client-runtime/state/shell";
-import { turnItemDetailRevision } from "@deckcode/client-runtime/work-log/item-detail";
-import { scopedThreadKey } from "@deckcode/client-runtime/environment";
-import type { RunId, ScopedThreadRef, ThreadId, TurnItemId } from "@deckcode/contracts";
+import type { ThreadStructureVisibleTurnItem } from "@von/client-runtime/state/shell";
+import { turnItemDetailRevision } from "@von/client-runtime/work-log/item-detail";
+import { scopedThreadKey } from "@von/client-runtime/environment";
+import type { RunId, ScopedThreadRef, ThreadId, TurnItemId } from "@von/contracts";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 

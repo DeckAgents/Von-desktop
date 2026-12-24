@@ -1,4 +1,4 @@
-import { isTestChangedFile } from "@deckcode/shared/changedFileKind";
+import { isTestChangedFile } from "@von/shared/changedFileKind";
 import type { ReviewParsedDiff } from "../review/reviewModel";
 
 export function filterPullRequestTestFiles(

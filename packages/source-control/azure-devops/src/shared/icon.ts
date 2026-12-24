@@ -1,4 +1,4 @@
-import type { SourceControlIcon } from "@deckcode/source-control-core/shared/definition";
+import type { SourceControlIcon } from "@von/source-control-core/shared/definition";
 
 // Microsoft Azure DevOps mark via selfhst/icons (CC BY 4.0): https://github.com/selfhst/icons/blob/main/svg/azure-devops.svg
 export const icon: SourceControlIcon = {

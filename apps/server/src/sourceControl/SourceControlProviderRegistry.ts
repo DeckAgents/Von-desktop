@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@deckcode/contracts";
+import { SourceControlProviderKind } from "@von/contracts";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -12,18 +12,18 @@ import * as Stream from "effect/Stream";
 import {
   SourceControlProviderError,
   type SourceControlProviderDiscoveryItem,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 import * as BuiltInDrivers from "./builtInDrivers.ts";
 import { sourceControlDefinitions } from "./sourceControlDefinitions.ts";
-import * as SourceControlProvider from "@deckcode/source-control-core/server/SourceControlProvider";
+import * as SourceControlProvider from "@von/source-control-core/server/SourceControlProvider";
 import {
   probeSourceControlProvider,
   refineUnknownRemoteProvider,
   type SourceControlProviderDiscoverySpec,
   type UnknownRemoteVerdict,
-} from "@deckcode/source-control-core/server/discovery";
-import * as SourceControlHost from "@deckcode/source-control-core/server/SourceControlHost";
+} from "@von/source-control-core/server/discovery";
+import * as SourceControlHost from "@von/source-control-core/server/SourceControlHost";
 
 import * as ServerConfig from "../config.ts";
 import * as ServerSettings from "../runtime/serverSettings.ts";
@@ -67,7 +67,7 @@ export class SourceControlProviderRegistry extends Context.Service<
     >;
     readonly discover: Effect.Effect<ReadonlyArray<SourceControlProviderDiscoveryItem>>;
   }
->()("deck/sourceControl/SourceControlProviderRegistry") {}
+>()("von/sourceControl/SourceControlProviderRegistry") {}
 
 function unsupportedProvider(
   kind: SourceControlProviderKind,

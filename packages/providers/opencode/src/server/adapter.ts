@@ -9,9 +9,9 @@ import type {
   Todo as OpenCodeTodo,
   ToolPart,
 } from "@opencode-ai/sdk/v2";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { getModelSelectionStringOptionValue } from "@deckcode/shared/model";
-import { causeErrorTag } from "@deckcode/shared/observability";
+import * as HostProcess from "@von/shared/HostProcess";
+import { getModelSelectionStringOptionValue } from "@von/shared/model";
+import { causeErrorTag } from "@von/shared/observability";
 import {
   type AgentFeedbackMode,
   defaultInstanceIdForDriver,
@@ -38,7 +38,7 @@ import {
   type RuntimeRequestId,
   type ThreadId,
   settingsSecretLiteral,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { OpenCodeSettings } from "../settings.ts";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
@@ -56,35 +56,35 @@ import * as Semaphore from "effect/Semaphore";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 
-import { brokenVersionDetail } from "@deckcode/provider-core/server/compatibility";
-import * as ProviderHost from "@deckcode/provider-core/server/ProviderHost";
-import { mcpToolPresentation } from "@deckcode/provider-core/server/mcpToolPresentation";
-import * as McpProviderSessions from "@deckcode/provider-core/server/McpProviderSessions";
-import * as ProviderEventLoggers from "@deckcode/provider-core/server/ProviderEventLoggers";
+import { brokenVersionDetail } from "@von/provider-core/server/compatibility";
+import * as ProviderHost from "@von/provider-core/server/ProviderHost";
+import { mcpToolPresentation } from "@von/provider-core/server/mcpToolPresentation";
+import * as McpProviderSessions from "@von/provider-core/server/McpProviderSessions";
+import * as ProviderEventLoggers from "@von/provider-core/server/ProviderEventLoggers";
 import {
   structuralProtocolMethod,
   summarizeNativeProtocolPayload,
-} from "@deckcode/provider-core/server/nativeProtocolLogging";
-import { mergeProviderInstanceEnvironment } from "@deckcode/provider-core/server/instanceEnvironment";
-import { deckOrchestrationSystemPrompt } from "@deckcode/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@deckcode/provider-core/server/runtimeInstructions";
+} from "@von/provider-core/server/nativeProtocolLogging";
+import { mergeProviderInstanceEnvironment } from "@von/provider-core/server/instanceEnvironment";
+import { deckOrchestrationSystemPrompt } from "@von/provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@von/provider-core/server/runtimeInstructions";
 import * as OpenCodeRuntime from "./OpenCodeRuntime.ts";
 import { readableProviderErrorMessage } from "./providerErrorMessage.ts";
-import * as IdAllocator from "@deckcode/provider-core/server/IdAllocator";
-import * as ProviderContinuationRequests from "@deckcode/provider-core/server/ProviderContinuationRequests";
-import { makeProviderFailure } from "@deckcode/provider-core/server/failure";
-import { turnScopedSelectionTransition } from "@deckcode/provider-core/server/selectionTransition";
-import { providerMessageTextWithAttachmentPaths } from "@deckcode/provider-core/server/attachmentPrompt";
-import * as ProviderAdapter from "@deckcode/provider-core/server/ProviderAdapter";
+import * as IdAllocator from "@von/provider-core/server/IdAllocator";
+import * as ProviderContinuationRequests from "@von/provider-core/server/ProviderContinuationRequests";
+import { makeProviderFailure } from "@von/provider-core/server/failure";
+import { turnScopedSelectionTransition } from "@von/provider-core/server/selectionTransition";
+import { providerMessageTextWithAttachmentPaths } from "@von/provider-core/server/attachmentPrompt";
+import * as ProviderAdapter from "@von/provider-core/server/ProviderAdapter";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@deckcode/provider-core/server/adapterDriver";
+} from "@von/provider-core/server/adapterDriver";
 import {
   makeSubagentChildThread,
   subagentThreadTitle,
-} from "@deckcode/provider-core/server/subagentProjection";
+} from "@von/provider-core/server/subagentProjection";
 import { openCodeCommandFailed, openCodeToolOutput, openCodeToolTurnItem } from "./toolItems.ts";
 
 export const OPENCODE_PROVIDER = ProviderDriverKind.make("opencode");

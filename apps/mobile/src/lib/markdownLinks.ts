@@ -1,12 +1,12 @@
-import { fileBasename } from "@deckcode/shared/path";
-import { fileLinkLabel } from "@deckcode/shared/fileLinks";
+import { fileBasename } from "@von/shared/path";
+import { fileLinkLabel } from "@von/shared/fileLinks";
 import {
   inlineCodeFilePathCandidate,
   normalizeMarkdownLinkDestination,
   parseMarkdownFileLink,
-} from "@deckcode/shared/markdownLinks";
-import { parseThreadLinkHref } from "@deckcode/shared/threadLinks";
-import { videoMimeType } from "@deckcode/shared/video";
+} from "@von/shared/markdownLinks";
+import { parseThreadLinkHref } from "@von/shared/threadLinks";
+import { videoMimeType } from "@von/shared/video";
 
 import type { MARKDOWN_FILE_ICON_SOURCES } from "./markdownFileIcons.generated";
 

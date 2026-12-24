@@ -9,13 +9,13 @@ import {
   type WorkspaceListFoldersResult,
   type WorkspaceScanFoldersInput,
   type WorkspaceScanFoldersResult,
-} from "@deckcode/contracts";
-import { expandHomePath } from "@deckcode/provider-core/server/pathExpansion";
-import { splitsSurrogatePair } from "@deckcode/shared/assistantCitations";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { fromLenientJson } from "@deckcode/shared/schemaJson";
-import { DECK_PROJECT_FILE_NAME } from "@deckcode/contracts";
-import { parseT3ProjectFile } from "@deckcode/shared/deckProjectFile";
+} from "@von/contracts";
+import { expandHomePath } from "@von/provider-core/server/pathExpansion";
+import { splitsSurrogatePair } from "@von/shared/assistantCitations";
+import * as HostProcess from "@von/shared/HostProcess";
+import { fromLenientJson } from "@von/shared/schemaJson";
+import { DECK_PROJECT_FILE_NAME } from "@von/contracts";
+import { parseT3ProjectFile } from "@von/shared/deckProjectFile";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -75,7 +75,7 @@ export class WorkspaceFolders extends Context.Service<
       input: WorkspaceScanFoldersInput,
     ) => Effect.Effect<WorkspaceScanFoldersResult, WorkspaceFoldersError>;
   }
->()("deck/workspace/WorkspaceFolders") {}
+>()("von/workspace/WorkspaceFolders") {}
 
 const DETECTION_CONCURRENCY = 8;
 // What `ProjectTrackedFolder.name` allows.

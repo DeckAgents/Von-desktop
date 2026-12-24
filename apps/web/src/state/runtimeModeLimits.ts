@@ -2,7 +2,7 @@ import type {
   EnvironmentId,
   ProviderInstanceId,
   ProviderRuntimeModeLimit,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { createContext } from "react";
 
 import { useEnvironmentQuery } from "./query";

@@ -1,4 +1,4 @@
-import type { ShortcutKeyboardLayoutMap } from "@deckcode/shared/keybindings";
+import type { ShortcutKeyboardLayoutMap } from "@von/shared/keybindings";
 
 interface KeyboardLayoutSource extends Partial<
   Pick<EventTarget, "addEventListener" | "removeEventListener">

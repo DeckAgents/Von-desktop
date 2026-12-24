@@ -1,4 +1,4 @@
-import { formatDayShort, formatHourShort } from "@deckcode/shared/usageFormat";
+import { formatDayShort, formatHourShort } from "@von/shared/usageFormat";
 
 import { DEFAULT_LOCALE } from "../../i18n/locales";
 

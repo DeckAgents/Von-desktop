@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { EnvironmentId } from "@deckcode/contracts";
+import type { EnvironmentId } from "@von/contracts";
 import { ContextChipLabel } from "../../composer/ContextChip";
 import { WorkspaceEntryIcon } from "../workspace/WorkspaceEntryIcon";
 

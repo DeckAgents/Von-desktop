@@ -4,20 +4,20 @@ import {
   AuthSettingsWriteScope,
   AuthProvidersManageScope,
   AuthOrchestrationReadScope,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { useEnvironmentScope, readEnvironmentScope } from "../../../state/session";
 import { useAtomValue } from "@effect/atom-react";
-import { connectionErrorText, connectionStatusTitle } from "@deckcode/client-runtime/connection";
+import { connectionErrorText, connectionStatusTitle } from "@von/client-runtime/connection";
 import {
   errorDisplayMessage,
   safeErrorLogAttributes,
   thrownErrorMessage,
-} from "@deckcode/client-runtime/errors";
+} from "@von/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import {
   defaultInstanceIdForDriver,
   type EnvironmentId,
@@ -31,12 +31,12 @@ import {
   resolveEnvironmentMachineKind,
   resolveProjectProviderInstanceEnabled,
   resolveProviderInstanceEnabled,
-} from "@deckcode/contracts";
-import { DEFAULT_UNIFIED_SETTINGS, type UnifiedSettings } from "@deckcode/contracts/settings";
+} from "@von/contracts";
+import { DEFAULT_UNIFIED_SETTINGS, type UnifiedSettings } from "@von/contracts/settings";
 import {
   getBackgroundActivityPresetSettings,
   resolveServerBackgroundActivitySettings,
-} from "@deckcode/shared/backgroundActivitySettings";
+} from "@von/shared/backgroundActivitySettings";
 import * as Arr from "effect/Array";
 import * as Duration from "effect/Duration";
 import * as Result from "effect/Result";

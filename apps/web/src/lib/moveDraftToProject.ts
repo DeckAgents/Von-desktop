@@ -1,9 +1,9 @@
-import { scopeProjectRef } from "@deckcode/client-runtime/environment";
+import { scopeProjectRef } from "@von/client-runtime/environment";
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@deckcode/client-runtime/state/project-grouping";
-import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
+} from "@von/client-runtime/state/project-grouping";
+import type { EnvironmentProject } from "@von/client-runtime/state/shell";
 
 import {
   composerDraftHasUserContent,

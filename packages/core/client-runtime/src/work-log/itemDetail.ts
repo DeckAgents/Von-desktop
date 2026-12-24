@@ -2,14 +2,14 @@ import type {
   AssetResource,
   OrchestrationV2FileSearchResult,
   OrchestrationV2TurnItem,
-} from "@deckcode/contracts";
-import { commandItemOutput } from "@deckcode/shared/commandOutput";
-import { MCP_APP_OUTPUT_KEY } from "@deckcode/shared/mcpApp";
+} from "@von/contracts";
+import { commandItemOutput } from "@von/shared/commandOutput";
+import { MCP_APP_OUTPUT_KEY } from "@von/shared/mcpApp";
 import {
   mcpToolResultOutput,
   toolOutputImageBlocks,
   toolOutputImages,
-} from "@deckcode/shared/toolOutput";
+} from "@von/shared/toolOutput";
 import * as DateTime from "effect/DateTime";
 
 const MAX_TEXT_BLOCK_DEPTH = 4;

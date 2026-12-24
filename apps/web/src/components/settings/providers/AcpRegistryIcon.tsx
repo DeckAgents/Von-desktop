@@ -5,7 +5,7 @@ import { useId, useState } from "react";
 import {
   resolveOfficialAcpRegistryIconUrl,
   officialAcpRegistryIconUrlForAgentId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 import { cn } from "../../../lib/utils";
 import { ACPRegistryIcon } from "../../common/Icons";

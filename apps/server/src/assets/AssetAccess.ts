@@ -1,4 +1,4 @@
-import type { AssetResource } from "@deckcode/contracts";
+import type { AssetResource } from "@von/contracts";
 import {
   AssetAttachmentNotFoundError,
   AssetSourceControlMediaUrlValidationError,
@@ -18,26 +18,26 @@ import {
   NativeAppIconReference,
   TurnItemId,
   EnvironmentThemeId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   hostPreviewMimeTypeFromExtension,
   isWorkspaceAudioPreviewPath,
   isWorkspacePreviewEntryPath,
   isWorkspaceVideoPreviewPath,
   WORKSPACE_BROWSER_PREVIEW_EXTENSIONS,
-} from "@deckcode/shared/filePreview";
+} from "@von/shared/filePreview";
 import {
   IMAGE_DIMENSIONS_HEADER_BYTES,
   readImageDimensions,
   type ImageDimensions,
-} from "@deckcode/shared/imageDimensions";
-import { MCP_APP_MAX_HTML_BYTES } from "@deckcode/shared/mcpApp";
+} from "@von/shared/imageDimensions";
+import { MCP_APP_MAX_HTML_BYTES } from "@von/shared/mcpApp";
 import {
   isProjectFaviconPath,
   PROJECT_FAVICON_FALLBACK_MARKER,
-} from "@deckcode/shared/projectFavicon";
-import { isNetworkPath } from "@deckcode/shared/path";
-import { MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH, toolOutputImages } from "@deckcode/shared/toolOutput";
+} from "@von/shared/projectFavicon";
+import { isNetworkPath } from "@von/shared/path";
+import { MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH, toolOutputImages } from "@von/shared/toolOutput";
 import * as Clock from "effect/Clock";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
@@ -58,7 +58,7 @@ import {
 import * as ServerConfig from "../config.ts";
 import { findThemeBackground } from "../environment/environmentTheme.ts";
 import * as Orchestrator from "../orchestration-v2/Orchestrator.ts";
-import { expandHomePath } from "@deckcode/provider-core/server/pathExpansion";
+import { expandHomePath } from "@von/provider-core/server/pathExpansion";
 import * as ProjectFaviconResolver from "../project/ProjectFaviconResolver.ts";
 import { isWithinRoot } from "../workspace/KnownWorkspaces.ts";
 import * as WorkspacePaths from "../workspace/WorkspacePaths.ts";
@@ -74,7 +74,7 @@ import {
   type OpenMediaFile,
 } from "./MediaFile.ts";
 import * as WorkspacePreviewRevisions from "./WorkspacePreviewRevisions.ts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import * as HostProcess from "@von/shared/HostProcess";
 
 export const ASSET_ROUTE_PREFIX = "/api/assets";
 

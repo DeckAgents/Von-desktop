@@ -1,5 +1,5 @@
-import { rankComposerModelMentions } from "@deckcode/client-runtime/composer-model-mentions";
-import type { ProviderInstanceId } from "@deckcode/contracts";
+import { rankComposerModelMentions } from "@von/client-runtime/composer-model-mentions";
+import type { ProviderInstanceId } from "@von/contracts";
 
 import { isProviderInstancePickerReady, type ProviderInstanceEntry } from "../../../models/providerInstances";
 import type { ComposerCommandItem } from "./ComposerCommandMenu";

@@ -23,11 +23,11 @@ import {
   type RuntimeRequestId,
   type ServerProviderModel,
   type ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import type { MuseSettings } from "../settings.ts";
-import { AgentScope } from "@deckcode/shared/AgentScope";
-import { getModelSelectionStringOptionValue } from "@deckcode/shared/model";
-import { formatDuration } from "@deckcode/shared/orchestrationTiming";
+import { AgentScope } from "@von/shared/AgentScope";
+import { getModelSelectionStringOptionValue } from "@von/shared/model";
+import { formatDuration } from "@von/shared/orchestrationTiming";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -39,11 +39,11 @@ import * as Semaphore from "effect/Semaphore";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 
-import * as ProviderHost from "@deckcode/provider-core/server/ProviderHost";
-import * as McpProviderSession from "@deckcode/provider-core/server/mcpSession";
-import * as McpProviderSessions from "@deckcode/provider-core/server/McpProviderSessions";
-import { CHAT_MODE_SYSTEM_PROMPT } from "@deckcode/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@deckcode/provider-core/server/runtimeInstructions";
+import * as ProviderHost from "@von/provider-core/server/ProviderHost";
+import * as McpProviderSession from "@von/provider-core/server/mcpSession";
+import * as McpProviderSessions from "@von/provider-core/server/McpProviderSessions";
+import { CHAT_MODE_SYSTEM_PROMPT } from "@von/provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@von/provider-core/server/runtimeInstructions";
 import { museModelCapabilities, resolveMuseReasoningEffort } from "./modelCatalog.ts";
 import {
   MuseApproval,
@@ -79,29 +79,29 @@ import {
   type createMuseSdkHost,
   type MuseSdkHost,
 } from "./sdk.ts";
-import type * as ProviderEventLoggers from "@deckcode/provider-core/server/ProviderEventLoggers";
-import type { ManagedServerProvider } from "@deckcode/provider-core/server/snapshot";
+import type * as ProviderEventLoggers from "@von/provider-core/server/ProviderEventLoggers";
+import type { ManagedServerProvider } from "@von/provider-core/server/snapshot";
 import {
   providerMessageTextWithAttachmentPaths,
   isProviderNativeImageAttachment,
-} from "@deckcode/provider-core/server/attachmentPrompt";
-import * as IdAllocator from "@deckcode/provider-core/server/IdAllocator";
-import * as ProviderAdapter from "@deckcode/provider-core/server/ProviderAdapter";
+} from "@von/provider-core/server/attachmentPrompt";
+import * as IdAllocator from "@von/provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@von/provider-core/server/ProviderAdapter";
 import {
   backgroundWorkNotification,
   type BackgroundWorkReport,
-} from "@deckcode/provider-core/server/notification";
-import type * as ProviderContinuationRequests from "@deckcode/provider-core/server/ProviderContinuationRequests";
+} from "@von/provider-core/server/notification";
+import type * as ProviderContinuationRequests from "@von/provider-core/server/ProviderContinuationRequests";
 import {
   makeProviderFailure,
   makeProviderRetryTurnItem,
-} from "@deckcode/provider-core/server/failure";
+} from "@von/provider-core/server/failure";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@deckcode/provider-core/server/subagentProjection";
-import { turnScopedSelectionTransition } from "@deckcode/provider-core/server/selectionTransition";
+} from "@von/provider-core/server/subagentProjection";
+import { turnScopedSelectionTransition } from "@von/provider-core/server/selectionTransition";
 import { museItemStatus, museToolPresentation } from "./itemPresentation.ts";
 
 const MUSE_PROVIDER = ProviderDriverKind.make("muse");

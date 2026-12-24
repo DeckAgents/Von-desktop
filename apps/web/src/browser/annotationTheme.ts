@@ -1,4 +1,4 @@
-import type { DesktopPreviewAnnotationTheme } from "@deckcode/contracts";
+import type { DesktopPreviewAnnotationTheme } from "@von/contracts";
 
 const readVariable = (styles: CSSStyleDeclaration, name: string, fallback: string): string =>
   styles.getPropertyValue(name).trim() || fallback;

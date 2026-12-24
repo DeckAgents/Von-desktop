@@ -1,4 +1,4 @@
-import type { IssueDetail, IssueEvent } from "@deckcode/contracts";
+import type { IssueDetail, IssueEvent } from "@von/contracts";
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";
 

@@ -1,5 +1,5 @@
-import { scopeProjectRef } from "@deckcode/client-runtime/environment";
-import type { ThreadContextRecord, ProjectId } from "@deckcode/contracts";
+import { scopeProjectRef } from "@von/client-runtime/environment";
+import type { ThreadContextRecord, ProjectId } from "@von/contracts";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { MessagesSquareIcon } from "lucide-react";
 import { useGT } from "gt-react";

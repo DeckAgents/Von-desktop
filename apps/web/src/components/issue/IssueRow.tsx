@@ -1,5 +1,5 @@
-import type { EnvironmentIssueEntry } from "@deckcode/client-runtime/issue-list";
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import type { EnvironmentIssueEntry } from "@von/client-runtime/issue-list";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { BotIcon, MessageSquareIcon, MoreHorizontalIcon } from "lucide-react";
 import { memo, useState } from "react";
 import { T, useGT, useMessages } from "gt-react";

@@ -1,8 +1,8 @@
-import { WS_METHODS } from "@deckcode/contracts";
+import { WS_METHODS } from "@von/contracts";
 import {
   createEnvironmentRpcCommand,
   createEnvironmentRpcQueryAtomFamily,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 
 import { connectionAtomRuntime } from "../../connection/runtime";
 

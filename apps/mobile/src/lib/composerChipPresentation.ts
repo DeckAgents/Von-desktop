@@ -1,6 +1,6 @@
-import { formatAttachmentSize } from "@deckcode/client-runtime/state/attachments";
-import { imageMimeType } from "@deckcode/shared/image";
-import { videoMimeType } from "@deckcode/shared/video";
+import { formatAttachmentSize } from "@von/client-runtime/state/attachments";
+import { imageMimeType } from "@von/shared/image";
+import { videoMimeType } from "@von/shared/video";
 
 import type { CONTEXT_CHIP_ICON_SOURCES } from "./contextChipIcons.generated";
 import { resolveMarkdownFileIcon, type MarkdownFileIcon } from "./markdownLinks";

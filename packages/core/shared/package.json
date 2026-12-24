@@ -1,5 +1,5 @@
 {
-  "name": "@deckcode/shared",
+  "name": "@von/shared",
   "private": true,
   "type": "module",
   "exports": {
@@ -713,7 +713,7 @@
     "test": "vp test run --config ../../../vite.config.ts --dir ."
   },
   "dependencies": {
-    "@deckcode/contracts": "workspace:*",
+    "@von/contracts": "workspace:*",
     "@noble/curves": "catalog:",
     "@noble/hashes": "catalog:",
     "effect": "catalog:",

@@ -1,4 +1,4 @@
-import type { ServerConfig } from "@deckcode/contracts";
+import type { ServerConfig } from "@von/contracts";
 import * as Option from "effect/Option";
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";

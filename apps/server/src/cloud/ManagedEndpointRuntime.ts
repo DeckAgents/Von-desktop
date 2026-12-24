@@ -1,7 +1,7 @@
-import type { RelayManagedEndpointRuntimeConfig } from "@deckcode/contracts/relay";
-import { RotatingFileSink, RotatingFileSinkError } from "@deckcode/shared/logging";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import * as RelayClient from "@deckcode/shared/relayClient";
+import type { RelayManagedEndpointRuntimeConfig } from "@von/contracts/relay";
+import { RotatingFileSink, RotatingFileSinkError } from "@von/shared/logging";
+import * as HostProcess from "@von/shared/HostProcess";
+import * as RelayClient from "@von/shared/relayClient";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
 import * as Context from "effect/Context";
@@ -88,7 +88,7 @@ export class CloudManagedEndpointRuntime extends Context.Service<
     readonly tunnelConnected: Stream.Stream<void>;
     readonly withLinkStateLock: <A, E, R>(effect: Effect.Effect<A, E, R>) => Effect.Effect<A, E, R>;
   }
->()("deck/cloud/ManagedEndpointRuntime/CloudManagedEndpointRuntime") {}
+>()("von/cloud/ManagedEndpointRuntime/CloudManagedEndpointRuntime") {}
 
 interface ActiveConnector {
   readonly child: ChildProcessSpawner.ChildProcessHandle;

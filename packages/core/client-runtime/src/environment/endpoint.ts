@@ -1,4 +1,4 @@
-export * from "@deckcode/shared/advertisedEndpoint";
+export * from "@von/shared/advertisedEndpoint";
 
 export const environmentEndpointUrl = (httpBaseUrl: string, pathname: string): string => {
   const url = new URL(httpBaseUrl);

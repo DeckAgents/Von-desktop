@@ -1,9 +1,9 @@
 import { m } from "../../i18n/messages";
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@deckcode/client-runtime/environment";
-import { squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
-import { ProviderInstanceId, type ThreadId } from "@deckcode/contracts";
+import { scopeThreadRef } from "@von/client-runtime/environment";
+import { squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
+import { ProviderInstanceId, type ThreadId } from "@von/contracts";
 import { useNavigate, useParams } from "@tanstack/react-router";
 import { useEffect, useEffectEvent, useState } from "react";
 import { T, useGT, Var } from "gt-react";

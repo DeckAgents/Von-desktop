@@ -1,4 +1,4 @@
-import type { DesktopAppBranding } from "@deckcode/contracts";
+import type { DesktopAppBranding } from "@von/contracts";
 import {
   formatAppDisplayName,
   resolveHostedAppChannelLabel,

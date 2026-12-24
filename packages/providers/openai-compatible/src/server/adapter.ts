@@ -1,5 +1,5 @@
 // @effect-diagnostics tryCatchInEffectGen:off
-import { ProviderDriverKind, type ModelSelection } from "@deckcode/contracts";
+import { ProviderDriverKind, type ModelSelection } from "@von/contracts";
 import { OpenAICompatibleSettings } from "../settings.ts";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
@@ -9,9 +9,9 @@ import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import * as IdAllocator from "@deckcode/provider-core/server/IdAllocator";
-import * as ProviderAdapter from "@deckcode/provider-core/server/ProviderAdapter";
-import { turnScopedSelectionTransition } from "@deckcode/provider-core/server/selectionTransition";
+import * as IdAllocator from "@von/provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@von/provider-core/server/ProviderAdapter";
+import { turnScopedSelectionTransition } from "@von/provider-core/server/selectionTransition";
 
 import { createChatCompletion, type OpenAICompatibleConnection } from "./http.ts";
 

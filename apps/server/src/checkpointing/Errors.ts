@@ -1,4 +1,4 @@
-import { NonNegativeInt, ThreadId, type VcsError } from "@deckcode/contracts";
+import { NonNegativeInt, ThreadId, type VcsError } from "@von/contracts";
 import * as Schema from "effect/Schema";
 
 import type { ProjectionRepositoryError } from "../persistence/Errors.ts";

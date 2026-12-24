@@ -1,5 +1,5 @@
 import ChatMarkdown from "./ChatMarkdown";
-import { isSvgAttachment } from "@deckcode/shared/image";
+import { isSvgAttachment } from "@von/shared/image";
 import { ReadOnlySourcePreview } from "../files/AttachmentFilePreview";
 import type {
   ChatAttachment,
@@ -8,9 +8,9 @@ import type {
   EnvironmentId,
   PreviewAnnotationPayload,
   ThreadContextRecord,
-} from "@deckcode/contracts";
-import { formatAttachmentSize } from "@deckcode/client-runtime/state/attachments";
-import { videoMimeType } from "@deckcode/shared/video";
+} from "@von/contracts";
+import { formatAttachmentSize } from "@von/client-runtime/state/attachments";
+import { videoMimeType } from "@von/shared/video";
 import { MessageCircleIcon, MousePointerClickIcon } from "lucide-react";
 import { createContext, type ReactElement, type ReactNode, use } from "react";
 import { msg, T, useGT, useMessages } from "gt-react";

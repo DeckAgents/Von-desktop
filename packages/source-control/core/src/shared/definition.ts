@@ -8,13 +8,13 @@ import {
   type SourceControlProviderInfo,
   TrimmedNonEmptyString,
   TrimmedString,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   canonicalRepositoryPath,
   normalizeGitRemoteUrl,
   parseGitRemoteRepository,
-} from "@deckcode/shared/git";
-import { userlessScpRemoteHost } from "@deckcode/shared/sourceControl";
+} from "@von/shared/git";
+import { userlessScpRemoteHost } from "@von/shared/sourceControl";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as SchemaTransformation from "effect/SchemaTransformation";

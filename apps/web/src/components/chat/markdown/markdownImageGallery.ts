@@ -1,5 +1,5 @@
-import { mediaKindFromPath } from "@deckcode/shared/mediaPreview";
-import { mediaUrlReference } from "@deckcode/client-runtime/media-reference";
+import { mediaKindFromPath } from "@von/shared/mediaPreview";
+import { mediaUrlReference } from "@von/client-runtime/media-reference";
 import type { ExpandedImageItem, ExpandedImagePreview } from "../media/ExpandedImagePreview";
 import { resolveExternalWebLinkHost } from "../workspace/externalLinkContextMenu";
 import { resolveProtocolRelativeMediaUrl } from "../../media/mediaContent";

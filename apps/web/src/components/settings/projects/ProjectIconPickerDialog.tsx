@@ -1,6 +1,6 @@
 import { deriveProjectIdentity } from "../../../utils/projectIdentity";
 import { ProjectMonogram } from "../../project/ProjectMonogram";
-import type { ProjectIconColor, ProjectIconOverride } from "@deckcode/contracts";
+import type { ProjectIconColor, ProjectIconOverride } from "@von/contracts";
 import { T, useGT, useMessages } from "gt-react";
 import { createElement, useState } from "react";
 import {

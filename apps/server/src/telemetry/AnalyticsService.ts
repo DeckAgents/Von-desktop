@@ -1,7 +1,7 @@
 // Deck ingest retains events and deduplicates retries by UUID.
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { isCiEnvironment, isDoNotTrackSet } from "@deckcode/shared/otelEnvironment";
-import type { ClientOs } from "@deckcode/contracts";
+import * as HostProcess from "@von/shared/HostProcess";
+import { isCiEnvironment, isDoNotTrackSet } from "@von/shared/otelEnvironment";
+import type { ClientOs } from "@von/contracts";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
 import * as ConfigProvider from "effect/ConfigProvider";
@@ -129,7 +129,7 @@ export class AnalyticsService extends Context.Service<
       observedBy: "server" | "client",
     ) => Effect.Effect<void>;
   }
->()("deck/telemetry/AnalyticsService") {}
+>()("von/telemetry/AnalyticsService") {}
 
 function serverOsFromNodePlatform(platform: string): ClientOs {
   switch (platform) {

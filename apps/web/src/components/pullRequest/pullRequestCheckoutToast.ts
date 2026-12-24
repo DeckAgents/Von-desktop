@@ -1,4 +1,4 @@
-import type { ChangeRequestTerminology } from "@deckcode/client-runtime/source-control-clients";
+import type { ChangeRequestTerminology } from "@von/client-runtime/source-control-clients";
 import { msg } from "gt-react";
 
 import { m } from "~/i18n/messages";

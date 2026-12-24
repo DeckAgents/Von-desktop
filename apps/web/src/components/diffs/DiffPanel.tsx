@@ -5,15 +5,15 @@ import type { FileDiffContentsLoader, FileDiffMetadata } from "@pierre/diffs";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
-import { safeErrorLogAttributes } from "@deckcode/client-runtime/errors";
-import { scopeThreadRef } from "@deckcode/client-runtime/environment";
+} from "@von/client-runtime/state/runtime";
+import { safeErrorLogAttributes } from "@von/client-runtime/errors";
+import { scopeThreadRef } from "@von/client-runtime/environment";
 import {
   CHECKPOINT_DIFF_TRUNCATED_MARKER,
   type ReviewBranchCommitsResult,
   type ScopedThreadRef,
   type RunId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   ArrowRightIcon,
   CheckIcon,
@@ -50,7 +50,7 @@ import {
   useDiffPanelStore,
 } from "../../stores/diffPanelStore";
 import { useLocalStorage } from "../../hooks/useLocalStorage";
-import { isTestChangedFile } from "@deckcode/shared/changedFileKind";
+import { isTestChangedFile } from "@von/shared/changedFileKind";
 import { useHideTestFiles } from "./useHideTestFiles";
 import { useRenderedAppearance } from "../../hooks/useTheme";
 import { useStableCallback } from "../../hooks/useStableCallback";
@@ -121,7 +121,7 @@ import { useReviewFilePatches } from "./useReviewFilePatches";
 import { DiffFileLoadingBoundary } from "./DiffFileLoadingBoundary";
 import { DiffFileStatus } from "./DiffFileStatus";
 import { useThreadRouteRef } from "../../hooks/useThreadRouteTarget";
-import { projectCommitUrl } from "@deckcode/client-runtime/change-request-links";
+import { projectCommitUrl } from "@von/client-runtime/change-request-links";
 import {
   isRelativePathInsideFolder,
   repositorySectionForPath,
@@ -129,7 +129,7 @@ import {
   threadGitRepositories,
   turnDiffSections,
   type TurnDiffSection,
-} from "@deckcode/client-runtime/state/thread-repositories";
+} from "@von/client-runtime/state/thread-repositories";
 import { useOpenLink } from "../../browser/useOpenLink";
 
 type DiffThemeType = "light" | "dark";

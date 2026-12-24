@@ -1,5 +1,5 @@
-import type { ServerSettings, ServerSettingsPatch } from "@deckcode/contracts";
-import { isModelSelectionProviderEnabled } from "@deckcode/shared/serverSettings";
+import type { ServerSettings, ServerSettingsPatch } from "@von/contracts";
+import { isModelSelectionProviderEnabled } from "@von/shared/serverSettings";
 import * as Struct from "effect/Struct";
 
 import type { EnvironmentConnectionPhase } from "../connection/presentation.ts";

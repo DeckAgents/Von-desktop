@@ -2,8 +2,8 @@ import {
   DEFAULT_PROVIDER_HEALTH_REFRESH_INTERVAL,
   type ServerProvider,
   ServerSettingsError,
-} from "@deckcode/contracts";
-import { resolveServerBackgroundActivitySettings } from "@deckcode/shared/backgroundActivitySettings";
+} from "@von/contracts";
+import { resolveServerBackgroundActivitySettings } from "@von/shared/backgroundActivitySettings";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

@@ -1,9 +1,9 @@
 import { useSyncExternalStore } from "react";
-import type { OrchestrationMessageContext } from "@deckcode/contracts";
+import type { OrchestrationMessageContext } from "@von/contracts";
 import {
   collectComposerContextReferences,
   replaceComposerContextReferences,
-} from "@deckcode/shared/composerContextReferences";
+} from "@von/shared/composerContextReferences";
 
 import type { ReviewRenderableLineRow } from "./reviewModel";
 import { msg } from "gt-react-native";

@@ -1,8 +1,8 @@
-import { resolveProviderProbeTimeoutMs } from "@deckcode/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@von/provider-core/server/snapshotProbe";
 import type { SendUserTurnOptions } from "@muse-code/sdk";
-import { ModelCapabilities, ServerProviderModel } from "@deckcode/contracts";
+import { ModelCapabilities, ServerProviderModel } from "@von/contracts";
 import { MuseSettings } from "../settings.ts";
-import { createModelCapabilities, getProviderOptionDescriptors } from "@deckcode/shared/model";
+import { createModelCapabilities, getProviderOptionDescriptors } from "@von/shared/model";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import {

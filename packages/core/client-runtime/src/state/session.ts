@@ -8,7 +8,7 @@ import {
   EnvironmentScopeRequiredError,
   type ServerConfig,
   sessionGrantsScope,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

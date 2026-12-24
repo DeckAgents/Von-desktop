@@ -1,4 +1,4 @@
-import { OrchestratorMcpFailure } from "@deckcode/contracts";
+import { OrchestratorMcpFailure } from "@von/contracts";
 import * as Option from "effect/Option";
 import * as Project from "../../../project/ProjectService.ts";
 import { readThread, unavailable } from "../../threadAccess.ts";

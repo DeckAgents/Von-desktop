@@ -7,22 +7,22 @@ import {
   type Project,
   type RuntimeRequestId,
   type ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   RelayApi,
   type RelayAgentActivityPublishProofPayload,
   type RelayAgentActivityState,
-} from "@deckcode/contracts/relay";
+} from "@von/contracts/relay";
 import {
   type SubagentRequestAwareness,
   projectThreadAwarenessV2,
   subagentAwaitsUser,
   turnItemCanChangeUserWait,
-} from "@deckcode/shared/agentAwareness";
-import { turnItemUpdateCanEndBackgroundWork } from "@deckcode/shared/orchestrationV2PendingBackgroundWork";
-import { makeDrainableWorker } from "@deckcode/shared/DrainableWorker";
-import { withRelayClientTracing } from "@deckcode/shared/relayTracing";
-import { normalizeRelayIssuer, RELAY_ACTIVITY_PUBLISH_TYP } from "@deckcode/shared/relayJwt";
+} from "@von/shared/agentAwareness";
+import { turnItemUpdateCanEndBackgroundWork } from "@von/shared/orchestrationV2PendingBackgroundWork";
+import { makeDrainableWorker } from "@von/shared/DrainableWorker";
+import { withRelayClientTracing } from "@von/shared/relayTracing";
+import { normalizeRelayIssuer, RELAY_ACTIVITY_PUBLISH_TYP } from "@von/shared/relayJwt";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -63,7 +63,7 @@ export class AgentAwarenessRelay extends Context.Service<
     readonly requestCatchUp: () => Effect.Effect<void>;
     readonly start: () => Effect.Effect<void, never, Scope.Scope>;
   }
->()("deck/relay/AgentAwarenessRelay") {}
+>()("von/relay/AgentAwarenessRelay") {}
 
 function eventThreadId(event: OrchestrationV2DomainEvent): ThreadId {
   return event.threadId;

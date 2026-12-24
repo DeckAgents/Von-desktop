@@ -3,14 +3,14 @@ import {
   type EnvironmentId,
   type ScopedThreadRef,
   type ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { contextMenuSourceOf } from "~/utils/contextMenuSource";
-import { scopeThreadRef } from "@deckcode/client-runtime/environment";
-import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
+import { scopeThreadRef } from "@von/client-runtime/environment";
+import type { EnvironmentProject } from "@von/client-runtime/state/shell";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import { T, useGT, Var } from "gt-react";
 import { ChevronDownIcon } from "lucide-react";
 import {

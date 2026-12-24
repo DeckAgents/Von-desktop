@@ -1,4 +1,4 @@
-import type { ResolvedKeybindingsConfig } from "@deckcode/contracts";
+import type { ResolvedKeybindingsConfig } from "@von/contracts";
 
 import { isTerminalCloseShortcut, type ShortcutEventLike } from "../utils/keybindings";
 

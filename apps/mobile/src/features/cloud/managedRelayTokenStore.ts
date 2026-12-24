@@ -1,4 +1,4 @@
-import { ManagedRelay } from "@deckcode/client-runtime/relay";
+import { ManagedRelay } from "@von/client-runtime/relay";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as SecureStore from "expo-secure-store";

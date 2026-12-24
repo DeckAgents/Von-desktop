@@ -1,5 +1,5 @@
-import { providerClients } from "@deckcode/client-runtime/provider-clients";
-import type { EnvironmentId, UsageLimitsReport } from "@deckcode/contracts";
+import { providerClients } from "@von/client-runtime/provider-clients";
+import type { EnvironmentId, UsageLimitsReport } from "@von/contracts";
 import { T, useGT } from "gt-react-native";
 import { Pressable, ScrollView, View } from "react-native";
 

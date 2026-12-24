@@ -1,4 +1,4 @@
-import type { ConnectorCategory } from "@deckcode/contracts";
+import type { ConnectorCategory } from "@von/contracts";
 
 export interface CuratedConnectorSeed {
   readonly id: string;

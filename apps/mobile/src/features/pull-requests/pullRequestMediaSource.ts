@@ -1,5 +1,5 @@
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
-import { SOURCE_CONTROL_MEDIA_ASSET, type EnvironmentId } from "@deckcode/contracts";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
+import { SOURCE_CONTROL_MEDIA_ASSET, type EnvironmentId } from "@von/contracts";
 import type { FilePreviewItem } from "../../components/ui/FilePreviewModal.types";
 
 export interface PullRequestMediaLocation {

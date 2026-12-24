@@ -1,4 +1,4 @@
-import type { OrchestrationV2Subagent } from "@deckcode/contracts";
+import type { OrchestrationV2Subagent } from "@von/contracts";
 import * as DateTime from "effect/DateTime";
 
 const ACTIVE_SUBAGENT_STATUSES = new Set<OrchestrationV2Subagent["status"]>([

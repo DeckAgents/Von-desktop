@@ -1,4 +1,4 @@
-import type { ProviderDriverKind } from "@deckcode/contracts";
+import type { ProviderDriverKind } from "@von/contracts";
 import type * as Effect from "effect/Effect";
 
 export interface ProviderMaintenanceCapabilities {

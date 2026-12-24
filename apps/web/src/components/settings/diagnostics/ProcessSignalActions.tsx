@@ -1,4 +1,4 @@
-import type { ServerProcessSignal } from "@deckcode/contracts";
+import type { ServerProcessSignal } from "@von/contracts";
 import { T, useGT, Var } from "gt-react";
 
 import { InlineButton } from "../../ui/button";

@@ -1,9 +1,9 @@
-import { scheduleTimeZoneLabel } from "@deckcode/client-runtime/scheduled-task-time-zone";
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { scheduleTimeZoneLabel } from "@von/client-runtime/scheduled-task-time-zone";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import {
   AuthOrchestrationOperateScope,
   clampManagedRuntimeMode,
@@ -11,7 +11,7 @@ import {
   type ProjectId,
   type ScheduledTask,
   type ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { msg, T, useGT, useLocale, useMessages } from "gt-react";
 import { type ReactNode, useRef, useState } from "react";

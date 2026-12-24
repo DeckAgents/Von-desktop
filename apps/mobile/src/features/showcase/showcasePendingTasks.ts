@@ -1,4 +1,4 @@
-import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
+import type { EnvironmentProject } from "@von/client-runtime/state/shell";
 import {
   CommandId,
   DEFAULT_PROVIDER_INTERACTION_MODE,
@@ -6,7 +6,7 @@ import {
   MessageId,
   ProviderInstanceId,
   ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 import type { QueuedThreadMessage } from "../../state/thread-outbox-model";
 

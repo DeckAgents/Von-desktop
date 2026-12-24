@@ -1,8 +1,8 @@
-import { vcsActionLabelText } from "@deckcode/client-runtime/state/vcs";
+import { vcsActionLabelText } from "@von/client-runtime/state/vcs";
 import { useMessages } from "gt-react-native";
 import { useMemo } from "react";
 
-import { dedupeRemoteBranchesWithLocalMatches } from "@deckcode/shared/git";
+import { dedupeRemoteBranchesWithLocalMatches } from "@von/shared/git";
 
 import { useBranches } from "./queries";
 import { useEnvironmentQuery } from "./query";

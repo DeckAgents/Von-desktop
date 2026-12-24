@@ -2,14 +2,14 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import {
   AuthOrchestrationOperateScope,
   type ChatAttachment,
   type GuestMessageId,
   type ScopedThreadRef,
   type ThreadGuestShare,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { msg, T, useGT } from "gt-react";
 import { CheckIcon, CopyIcon, Share2Icon, UserIcon } from "lucide-react";
 import { useState } from "react";

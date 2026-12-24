@@ -1,4 +1,4 @@
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
 import {
   ClientSettingsSchema,
   type ClientSettingsPatch,
@@ -14,15 +14,15 @@ import {
   ServerSettings,
   type DeckProjectFile,
   type ServerSettingsPatch,
-} from "@deckcode/contracts";
-import type { EnvironmentConnectionPhase } from "@deckcode/client-runtime/connection";
+} from "@von/contracts";
+import type { EnvironmentConnectionPhase } from "@von/client-runtime/connection";
 import {
   clearProjectSettingsOverrides,
   resolveProjectSettings,
   resolveWorktreeCleanup,
   type ProjectSettingSource,
-} from "@deckcode/shared/projectSettings";
-import { applyServerSettingsPatch } from "@deckcode/shared/serverSettings";
+} from "@von/shared/projectSettings";
+import { applyServerSettingsPatch } from "@von/shared/serverSettings";
 import * as Equal from "effect/Equal";
 import * as Cause from "effect/Cause";
 import { Atom } from "effect/reactivity";

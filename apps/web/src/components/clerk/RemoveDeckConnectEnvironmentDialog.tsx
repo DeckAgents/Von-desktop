@@ -1,5 +1,5 @@
-import { Discovery } from "@deckcode/client-runtime/relay";
-import type { EnvironmentId } from "@deckcode/contracts";
+import { Discovery } from "@von/client-runtime/relay";
+import type { EnvironmentId } from "@von/contracts";
 import { T, useGT, Var } from "gt-react";
 import { useState } from "react";
 

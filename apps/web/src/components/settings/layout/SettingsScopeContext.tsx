@@ -2,8 +2,8 @@ import {
   type EnvironmentId,
   DECK_PROJECT_FILE_NAME,
   type DeckProjectFile,
-} from "@deckcode/contracts";
-import { parseT3ProjectFile } from "@deckcode/shared/deckProjectFile";
+} from "@von/contracts";
+import { parseT3ProjectFile } from "@von/shared/deckProjectFile";
 import { useAtomValue } from "@effect/atom-react";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { useMessages } from "gt-react";

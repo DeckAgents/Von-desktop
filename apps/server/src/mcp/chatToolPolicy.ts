@@ -1,7 +1,7 @@
-import type { NotebookKind } from "@deckcode/contracts";
-import type { McpToolExposureMode } from "@deckcode/provider-core/server/mcpSession";
-import { HTML_RENDER_TOOL_NAME } from "@deckcode/shared/htmlRender";
-import { SEND_TO_USER_TOOL_NAME } from "@deckcode/shared/toolOutput";
+import type { NotebookKind } from "@von/contracts";
+import type { McpToolExposureMode } from "@von/provider-core/server/mcpSession";
+import { HTML_RENDER_TOOL_NAME } from "@von/shared/htmlRender";
+import { SEND_TO_USER_TOOL_NAME } from "@von/shared/toolOutput";
 
 import type { McpCapability } from "./McpInvocationContext.ts";
 

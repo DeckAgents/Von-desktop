@@ -1,6 +1,6 @@
-import { formatFilePathPosition, resolvePathLinkTarget } from "@deckcode/shared/fileLinks";
+import { formatFilePathPosition, resolvePathLinkTarget } from "@von/shared/fileLinks";
 
-import { workspaceRelativeFilePath } from "@deckcode/shared/path";
+import { workspaceRelativeFilePath } from "@von/shared/path";
 import type { MarkdownFileLinkMeta } from "./markdown-links";
 
 interface MarkdownFileHostPath {

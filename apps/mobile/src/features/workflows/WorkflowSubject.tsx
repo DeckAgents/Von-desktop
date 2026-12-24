@@ -3,8 +3,8 @@ import {
   workflowReferenceLabel,
   workflowReferencePullRequest,
   workflowReferenceThreadId,
-} from "@deckcode/client-runtime/workflows";
-import type { EnvironmentId, WorkflowRunSubject } from "@deckcode/contracts";
+} from "@von/client-runtime/workflows";
+import type { EnvironmentId, WorkflowRunSubject } from "@von/contracts";
 import { StackActions, useNavigation } from "@react-navigation/native";
 
 import { tryOpenExternalUrl } from "../../lib/openExternalUrl";

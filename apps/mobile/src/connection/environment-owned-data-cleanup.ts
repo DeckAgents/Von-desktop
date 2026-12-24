@@ -1,6 +1,6 @@
-import { safeErrorLogAttributes } from "@deckcode/client-runtime/errors";
-import { Persistence } from "@deckcode/client-runtime/platform";
-import type { EnvironmentId } from "@deckcode/contracts";
+import { safeErrorLogAttributes } from "@von/client-runtime/errors";
+import { Persistence } from "@von/client-runtime/platform";
+import type { EnvironmentId } from "@von/contracts";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";

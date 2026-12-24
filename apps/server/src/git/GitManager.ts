@@ -20,7 +20,7 @@ import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
-import { groupCommitsForReleaseNotes } from "@deckcode/shared/releaseNotesDraft";
+import { groupCommitsForReleaseNotes } from "@von/shared/releaseNotesDraft";
 import { parseMergeTreeConflicts } from "./ConflictPrediction.ts";
 import {
   GitActionProgressEvent,
@@ -52,22 +52,22 @@ import {
   type ThreadPullRequestKey,
   type VcsCreateWorktreeInput,
   type VcsCreateWorktreeResult,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   hasProjectSettingsOverrides,
   resolveProjectSettings,
-} from "@deckcode/shared/projectSettings";
+} from "@von/shared/projectSettings";
 import {
   mergeGitStatusParts,
   resolveAutoFeatureBranchName,
   sanitizeBranchFragment,
   sanitizeFeatureBranchName,
-} from "@deckcode/shared/git";
-import { isSshRemoteUrl } from "@deckcode/shared/sourceControl";
+} from "@von/shared/git";
+import { isSshRemoteUrl } from "@von/shared/sourceControl";
 import {
   type ChangeRequestTerminology,
   UNKNOWN_SOURCE_CONTROL_CLIENT,
-} from "@deckcode/source-control-core/shared/definition";
+} from "@von/source-control-core/shared/definition";
 import {
   normalizeThreadPullRequestKey,
   threadPullRequestKeyOf,
@@ -78,12 +78,12 @@ import {
   GitManagerError,
   GitPullRequestMaterializationError,
   trimAsciiWhitespace,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   historicalMessage,
   renderHistory,
   selectHistory,
-} from "@deckcode/provider-core/server/handoffBudget";
+} from "@von/provider-core/server/handoffBudget";
 import * as TextGeneration from "../textGeneration/TextGeneration.ts";
 import {
   conventionalCommitsTextGenerationPolicy,
@@ -99,13 +99,13 @@ import * as ProviderRegistry from "../provider/ProviderRegistry.ts";
 import { extractBranchNameFromRemoteRef } from "./remoteRefs.ts";
 import { detachStackFrame } from "./detachStackFrame.ts";
 import * as ServerSettings from "../runtime/serverSettings.ts";
-import type { GitManagerServiceError } from "@deckcode/contracts";
+import type { GitManagerServiceError } from "@von/contracts";
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
 import { isNonRepositoryGitStderr } from "../vcs/GitVcsDriverCore.ts";
-import * as SourceControlProvider from "@deckcode/source-control-core/server/SourceControlProvider";
-import * as SourceControlRateLimit from "@deckcode/source-control-core/server/SourceControlRateLimit";
+import * as SourceControlProvider from "@von/source-control-core/server/SourceControlProvider";
+import * as SourceControlRateLimit from "@von/source-control-core/server/SourceControlRateLimit";
 import * as SourceControlProviderRegistry from "../sourceControl/SourceControlProviderRegistry.ts";
-import type { ChangeRequest } from "@deckcode/contracts";
+import type { ChangeRequest } from "@von/contracts";
 
 export interface GitActionProgressReporter {
   readonly publish: (event: GitActionProgressEvent) => Effect.Effect<void, never>;
@@ -264,7 +264,7 @@ export class GitManager extends Context.Service<
       Scope.Scope
     >;
   }
->()("deck/git/GitManager") {}
+>()("von/git/GitManager") {}
 
 const COMMIT_TIMEOUT_MS = 10 * 60_000;
 const MAX_PROGRESS_TEXT_LENGTH = 500;
@@ -324,7 +324,7 @@ interface SharedPrLookupGitReads {
 }
 
 const prLookupGitReads = Context.Reference<SharedPrLookupGitReads | null>(
-  "deck/GitManager/prLookupGitReads",
+  "von/GitManager/prLookupGitReads",
   { defaultValue: () => null },
 );
 

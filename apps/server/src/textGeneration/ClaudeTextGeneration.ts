@@ -8,20 +8,20 @@ import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
-import { type ClaudeSettings, TextGenerationError } from "@deckcode/contracts";
-import { resolveSpawnCommand } from "@deckcode/shared/shell";
-import { deepMerge } from "@deckcode/shared/Struct";
+import { type ClaudeSettings, TextGenerationError } from "@von/contracts";
+import { resolveSpawnCommand } from "@von/shared/shell";
+import { deepMerge } from "@von/shared/Struct";
 
-import * as TextGenerationOperations from "@deckcode/provider-core/server/textGenerationOperations";
+import * as TextGenerationOperations from "@von/provider-core/server/textGenerationOperations";
 import {
   normalizeCliError,
   toJsonSchemaObject,
-} from "@deckcode/provider-core/server/textGenerationUtils";
+} from "@von/provider-core/server/textGenerationUtils";
 import {
   getModelSelectionBooleanOptionValue,
   getModelSelectionStringOptionValue,
   getProviderOptionDescriptors,
-} from "@deckcode/shared/model";
+} from "@von/shared/model";
 import {
   BUNDLED_CLAUDE_MODEL_CATALOG,
   type ClaudeModelCatalog,

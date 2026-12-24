@@ -1,4 +1,4 @@
-import type { PullRequestStack } from "@deckcode/contracts";
+import type { PullRequestStack } from "@von/contracts";
 import { useMessages } from "gt-react";
 import { cn } from "~/lib/utils";
 import { resolvePullRequestState } from "./pullRequestPresentation";

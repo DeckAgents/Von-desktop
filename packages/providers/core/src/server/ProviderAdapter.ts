@@ -1,4 +1,4 @@
-import type { NotebookKind, OrchestrationV2HistoricalMessage } from "@deckcode/contracts";
+import type { NotebookKind, OrchestrationV2HistoricalMessage } from "@von/contracts";
 import {
   type AgentFeedbackMode,
   ChatAttachment,
@@ -36,7 +36,7 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Context from "effect/Context";
 import * as Schema from "effect/Schema";
 import type * as Effect from "effect/Effect";
@@ -916,4 +916,4 @@ export class ProviderAdapterV2 extends Context.Service<
       input: ProviderAdapterV2OpenSessionInput,
     ) => Effect.Effect<ProviderAdapterV2SessionRuntime, ProviderAdapterV2Error, Scope.Scope>;
   }
->()("@deckcode/provider-core/server/ProviderAdapter/ProviderAdapterV2") {}
+>()("@von/provider-core/server/ProviderAdapter/ProviderAdapterV2") {}

@@ -1,4 +1,4 @@
-import type { ServerProvider } from "@deckcode/contracts";
+import type { ServerProvider } from "@von/contracts";
 
 const CHECKED_AT_ONLY_KEYS = new Set(["usageLimits", "versionAdvisory"]);
 

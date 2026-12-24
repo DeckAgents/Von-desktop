@@ -1,15 +1,15 @@
-import type { ClientSettings } from "@deckcode/contracts/settings";
+import type { ClientSettings } from "@von/contracts/settings";
 import type {
   AssistantCitation,
   EnvironmentId,
   ResolvedKeybindingsConfig,
-} from "@deckcode/contracts";
-import type { ComposerPathSearchTarget } from "@deckcode/client-runtime/state/threads";
+} from "@von/contracts";
+import type { ComposerPathSearchTarget } from "@von/client-runtime/state/threads";
 import {
   serializeAssistantCitation,
   withAssistantCitationComment,
-} from "@deckcode/shared/assistantCitations";
-import { detectComposerPullRequestTrigger, isPathWord } from "@deckcode/shared/composerTrigger";
+} from "@von/shared/assistantCitations";
+import { detectComposerPullRequestTrigger, isPathWord } from "@von/shared/composerTrigger";
 import {
   splitPromptIntoComposerSegments,
   type ComposerPromptSegment,
@@ -339,4 +339,4 @@ export function extendReplacementRangeForTrailingSpace(
   return text[rangeEnd] === " " ? rangeEnd + 1 : rangeEnd;
 }
 
-export { replaceTextRange } from "@deckcode/shared/composerTrigger";
+export { replaceTextRange } from "@von/shared/composerTrigger";

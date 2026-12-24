@@ -7,10 +7,10 @@ import {
   type CustomModelSetting,
   type ServerProvider,
   type ServerProviderModel,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { AcpRegistrySettings } from "../settings.ts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { createModelCapabilities } from "@deckcode/shared/model";
+import * as HostProcess from "@von/shared/HostProcess";
+import { createModelCapabilities } from "@von/shared/model";
 import * as Clock from "effect/Clock";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -26,27 +26,27 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderHost from "@deckcode/provider-core/server/ProviderHost";
+import * as ProviderHost from "@von/provider-core/server/ProviderHost";
 import { AcpRegistryAdapterV2Driver, type AcpRegistryAdapterV2DriverEnv } from "./adapter.ts";
 import { makeAcpRegistryTextGeneration } from "./textGeneration.ts";
-import { ProviderDriverError } from "@deckcode/provider-core/server/errors";
-import { makeManagedServerProvider } from "@deckcode/provider-core/server/managedProvider";
-import { mergeProviderInstanceEnvironment } from "@deckcode/provider-core/server/instanceEnvironment";
+import { ProviderDriverError } from "@von/provider-core/server/errors";
+import { makeManagedServerProvider } from "@von/provider-core/server/managedProvider";
+import { mergeProviderInstanceEnvironment } from "@von/provider-core/server/instanceEnvironment";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@deckcode/provider-core/server/driver";
+} from "@von/provider-core/server/driver";
 import {
   providerModelsFromSettings,
   providerProbeEnvironment,
-} from "@deckcode/provider-core/server/snapshotProbe";
-import { makeManualOnlyProviderMaintenanceCapabilities } from "@deckcode/provider-core/server/maintenanceResolver";
+} from "@von/provider-core/server/snapshotProbe";
+import { makeManualOnlyProviderMaintenanceCapabilities } from "@von/provider-core/server/maintenanceResolver";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@deckcode/provider-core/server/snapshotSettings";
+} from "@von/provider-core/server/snapshotSettings";
 import {
   type AcpRegistryAvailableCommands,
   type AcpRegistryConfigurationProbe,

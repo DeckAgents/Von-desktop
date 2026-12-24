@@ -1,4 +1,4 @@
-import type { DesktopBridge, DesktopUpdateState } from "@deckcode/contracts";
+import type { DesktopBridge, DesktopUpdateState } from "@von/contracts";
 import { msg, T } from "gt-react";
 import { ArrowRightIcon } from "lucide-react";
 

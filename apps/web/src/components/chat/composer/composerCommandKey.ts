@@ -3,7 +3,7 @@ import { type ComposerCommandItem } from "./ComposerCommandMenu";
 import {
   type ComposerDispatchMode,
   resolveComposerDispatchMode,
-} from "@deckcode/client-runtime/state/composer-dispatch";
+} from "@von/client-runtime/state/composer-dispatch";
 import { type ComposerPromptEditorHandle } from "../../composer/ComposerPromptEditorTiptap";
 import {
   type ComposerPromptHistoryMentions,
@@ -23,7 +23,7 @@ import {
   type EnvironmentContextRecord,
   type PreviewAnnotationPayload,
   type ThreadContextRecord,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { type ReviewCommentContext } from "../../../utils/reviewCommentContext";
 import { composerTargetKey } from "../../../stores/composerDraftStore";
 import {

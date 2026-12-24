@@ -5,8 +5,8 @@ import {
   type EnvironmentId,
   type ScopedProjectRef,
   type SidebarProjectGroupingMode,
-} from "@deckcode/contracts";
-import type { ClientSettings } from "@deckcode/contracts/settings";
+} from "@von/contracts";
+import type { ClientSettings } from "@von/contracts/settings";
 
 import type { EnvironmentProject } from "./models.ts";
 import { normalizeProjectPathForComparison, preferredPathSeparator } from "./projects.ts";

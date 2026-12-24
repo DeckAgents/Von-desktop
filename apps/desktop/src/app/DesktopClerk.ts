@@ -9,14 +9,14 @@ import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
 
-import { codexAuthDeliveryUrl, readCodexAuthHandoff } from "@deckcode/shared/codexAuthHandoff";
+import { codexAuthDeliveryUrl, readCodexAuthHandoff } from "@von/shared/codexAuthHandoff";
 import { receiveCodexAuthCallback, CodexAuthCallbackError } from "./CodexAuthCallback.ts";
 import * as ElectronShell from "../electron/ElectronShell.ts";
-import { providerAuthReturnUrl } from "@deckcode/shared/providerAuthReturnUrl";
-import { promptLinkAppPath } from "@deckcode/shared/promptLinks";
-import { readPairingAppLink } from "@deckcode/shared/remote";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { clerkFrontendApiHostnameFromPublishableKey } from "@deckcode/shared/relayAuth";
+import { providerAuthReturnUrl } from "@von/shared/providerAuthReturnUrl";
+import { promptLinkAppPath } from "@von/shared/promptLinks";
+import { readPairingAppLink } from "@von/shared/remote";
+import * as HostProcess from "@von/shared/HostProcess";
+import { clerkFrontendApiHostnameFromPublishableKey } from "@von/shared/relayAuth";
 import * as ElectronApp from "../electron/ElectronApp.ts";
 import * as ElectronProtocol from "../electron/ElectronProtocol.ts";
 import * as ElectronWindow from "../electron/ElectronWindow.ts";
@@ -64,7 +64,7 @@ export class DesktopClerk extends Context.Service<
       | Scope.Scope
     >;
   }
->()("@deckcode/desktop/app/DesktopClerk") {}
+>()("@von/desktop/app/DesktopClerk") {}
 
 function resolveDesktopClerkFrontendApiHostname(
   publishableKey: string | undefined,

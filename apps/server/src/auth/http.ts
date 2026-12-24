@@ -20,10 +20,10 @@ import {
   EnvironmentAuthenticatedAuth,
   EnvironmentAuthenticatedPrincipal,
   mcpClientScopes,
-} from "@deckcode/contracts";
-import type { AuthEnvironmentScope, DpopFailureReason } from "@deckcode/contracts";
-import { parseOAuthScope } from "@deckcode/shared/oauthScope";
-import { causeErrorTag } from "@deckcode/shared/observability";
+} from "@von/contracts";
+import type { AuthEnvironmentScope, DpopFailureReason } from "@von/contracts";
+import { parseOAuthScope } from "@von/shared/oauthScope";
+import { causeErrorTag } from "@von/shared/observability";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

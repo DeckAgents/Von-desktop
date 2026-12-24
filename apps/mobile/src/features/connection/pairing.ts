@@ -1,4 +1,4 @@
-import { readHostedPairingRequest } from "@deckcode/shared/remote";
+import { readHostedPairingRequest } from "@von/shared/remote";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react-native";
 

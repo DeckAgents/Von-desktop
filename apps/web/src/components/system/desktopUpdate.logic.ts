@@ -1,10 +1,10 @@
-import { desktopTrackMismatchText } from "@deckcode/client-runtime/state/server";
+import { desktopTrackMismatchText } from "@von/client-runtime/state/server";
 import type {
   DesktopBridge,
   DesktopUpdateActionResult,
   DesktopUpdateState,
-} from "@deckcode/contracts";
-import { desktopUpdateChannelOf } from "@deckcode/shared/cliRelease";
+} from "@von/contracts";
+import { desktopUpdateChannelOf } from "@von/shared/cliRelease";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "../../i18n/messages";

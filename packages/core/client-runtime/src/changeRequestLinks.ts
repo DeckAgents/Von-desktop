@@ -3,8 +3,8 @@ import type {
   ProjectId,
   PullRequestRef,
   RepositoryIdentity,
-} from "@deckcode/contracts";
-import type { ChangeRequestLink } from "@deckcode/source-control-core/shared/definition";
+} from "@von/contracts";
+import type { ChangeRequestLink } from "@von/source-control-core/shared/definition";
 
 import { sourceControlClients } from "./sourceControlClients.ts";
 

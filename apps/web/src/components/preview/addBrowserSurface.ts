@@ -1,8 +1,8 @@
 import {
   mapAtomCommandResult,
   type AtomCommandResult,
-} from "@deckcode/client-runtime/state/runtime";
-import type { PreviewSessionSnapshot, ScopedThreadRef } from "@deckcode/contracts";
+} from "@von/client-runtime/state/runtime";
+import type { PreviewSessionSnapshot, ScopedThreadRef } from "@von/contracts";
 
 import type { BrowserSettingsReadError, OpenPreviewMutation } from "~/browser/openFileInPreview";
 import { selectThreadRightPanelState, useRightPanelStore } from "~/stores/rightPanelStore";

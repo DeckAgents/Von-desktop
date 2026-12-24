@@ -43,7 +43,7 @@ export interface AgentScopeCommand {
   readonly unit?: string | undefined;
 }
 
-export const AgentScope = Context.Reference<AgentScopeShape>("@deckcode/shared/AgentScope", {
+export const AgentScope = Context.Reference<AgentScopeShape>("@von/shared/AgentScope", {
   defaultValue: () => ({
     wrap: ({ command, args }) => Effect.succeed({ command, args }),
     oomKilled: () => Effect.succeed(false),
@@ -54,7 +54,7 @@ export const AgentScope = Context.Reference<AgentScopeShape>("@deckcode/shared/A
 });
 
 export const AgentScopeThreadId = Context.Reference<string | undefined>(
-  "@deckcode/shared/AgentScope/ThreadId",
+  "@von/shared/AgentScope/ThreadId",
   { defaultValue: () => undefined },
 );
 

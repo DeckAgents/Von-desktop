@@ -1,9 +1,9 @@
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
-import { type ChatAttachment, type ModelSelection, TextGenerationError } from "@deckcode/contracts";
-import { formatGeneratedBranchName, sanitizeFeatureBranchName } from "@deckcode/shared/git";
-import { extractJsonObject } from "@deckcode/shared/schemaJson";
+import { type ChatAttachment, type ModelSelection, TextGenerationError } from "@von/contracts";
+import { formatGeneratedBranchName, sanitizeFeatureBranchName } from "@von/shared/git";
+import { extractJsonObject } from "@von/shared/schemaJson";
 
 import type { ProviderTextGeneration } from "./textGeneration.ts";
 import {

@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProviderInstanceId, ThreadId } from "@deckcode/contracts";
+import type { EnvironmentId, ProviderInstanceId, ThreadId } from "@von/contracts";
 import type * as Effect from "effect/Effect";
 
 /**

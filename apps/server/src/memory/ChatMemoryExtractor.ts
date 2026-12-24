@@ -4,7 +4,7 @@ import {
   type MessageId,
   type RunId,
   ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 // @effect-diagnostics-next-line nodeBuiltinImport:off -- A fresh event id has no other identity.
 import * as NodeCrypto from "node:crypto";
 import * as Cause from "effect/Cause";

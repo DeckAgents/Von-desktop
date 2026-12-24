@@ -1,4 +1,4 @@
-import type { DeviceServiceState, EnvironmentId } from "@deckcode/contracts";
+import type { DeviceServiceState, EnvironmentId } from "@von/contracts";
 import { T, useGT } from "gt-react";
 import { useState } from "react";
 import { Button } from "~/components/ui/button";

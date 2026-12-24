@@ -1,4 +1,4 @@
-import type { IssueListEntry } from "@deckcode/contracts";
+import type { IssueListEntry } from "@von/contracts";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { ExternalLinkIcon } from "lucide-react";
 

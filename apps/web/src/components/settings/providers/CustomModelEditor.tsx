@@ -1,8 +1,8 @@
 import { PlusIcon, XIcon } from "lucide-react";
 import { T, useGT, useMessages } from "gt-react";
 import { useState, type SetStateAction } from "react";
-import type { ProviderDriverKind, ServerProviderModel } from "@deckcode/contracts";
-import type { CustomModelDefinition } from "@deckcode/shared/model";
+import type { ProviderDriverKind, ServerProviderModel } from "@von/contracts";
+import type { CustomModelDefinition } from "@von/shared/model";
 
 import { cn } from "../../../lib/utils";
 import { Button } from "../../ui/button";

@@ -1,7 +1,7 @@
 // exceljs is CJS: the default import is its module.exports (Workbook lives there) under every loader.
 import ExcelJS from "exceljs";
 
-import type { DocumentBlock, DocumentContent, SpreadsheetSheet } from "@deckcode/contracts";
+import type { DocumentBlock, DocumentContent, SpreadsheetSheet } from "@von/contracts";
 
 import { renderChartPng, renderDiagramPng } from "./charts.ts";
 

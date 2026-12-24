@@ -1,15 +1,15 @@
 import { msg, T, useGT, useMessages } from "gt-react";
 import type { MessageResolver } from "~/i18n/messages";
 import { useNativeFileDrag } from "../../../utils/useNativeFileDrag";
-import { resolvePathLinkTarget } from "@deckcode/shared/fileLinks";
+import { resolvePathLinkTarget } from "@von/shared/fileLinks";
 import { documentChipKindForFileName } from "~/theme/pierre-icons";
-import { isSvgAttachment } from "@deckcode/shared/image";
+import { isSvgAttachment } from "@von/shared/image";
 import { useRenderedAppearance } from "../../../hooks/useTheme";
 import { PullRequestGlyph } from "../../pullRequest/pullRequestIcons";
 import { ReadOnlySourcePreview } from "../../files/AttachmentFilePreview";
 import { useRightPanelStore } from "~/stores/rightPanelStore";
-import { COMPOSER_CONTEXT_KINDS } from "@deckcode/contracts";
-import { formatAttachmentSize } from "@deckcode/client-runtime/state/attachments";
+import { COMPOSER_CONTEXT_KINDS } from "@von/contracts";
+import { formatAttachmentSize } from "@von/client-runtime/state/attachments";
 import { use, type ReactNode } from "react";
 import { FileDiff } from "@pierre/diffs/react";
 import { DiffWorkerPoolProvider } from "../../diffs/DiffWorkerPoolProvider";
@@ -30,7 +30,7 @@ import { EnvironmentContextChip } from "../../composer/EnvironmentContextChip";
 import { ThreadContextChip } from "../../threads/ThreadContextChip";
 import { ResponseReplyCard } from "./AssistantCitationChip";
 import { MessageCircleIcon, MousePointerClickIcon, PaintbrushIcon } from "lucide-react";
-import type { ComposerContextId, KnownComposerContextRecord } from "@deckcode/contracts";
+import type { ComposerContextId, KnownComposerContextRecord } from "@von/contracts";
 import { buildExpandedImagePreview } from "./ExpandedImagePreview";
 import { WorkspaceEntryIcon, WorkspaceEntryTooltip } from "../workspace/WorkspaceEntryIcon";
 import { TerminalContextInlineChip } from "./TerminalContextInlineChip";
@@ -51,7 +51,7 @@ import {
   reviewCommentRangeText,
   reviewCommentSectionText,
 } from "~/lib/composerContextRecords";
-import { formatComposerContextReference } from "@deckcode/shared/composerContextReferences";
+import { formatComposerContextReference } from "@von/shared/composerContextReferences";
 import { ContextChip, ContextChipLabel, type ContextChipKind } from "../../composer/ContextChip";
 import { createContextPresentationRegistry } from "../../composer/contextPresentationRegistry";
 import type { ChatMarkdownContextReference } from "../../composer/ChatMarkdown";
@@ -281,7 +281,7 @@ function UserMessageElementDetails({
 }
 
 interface UserMessageContextRenderContext {
-  environmentId: import("@deckcode/contracts").EnvironmentId;
+  environmentId: import("@von/contracts").EnvironmentId;
   reference: ChatMarkdownContextReference;
   annotationImage: ChatImageAttachment | null;
   attachment: ChatImageAttachment | ChatFileAttachment | null;

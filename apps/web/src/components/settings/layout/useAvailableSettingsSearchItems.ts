@@ -1,6 +1,6 @@
 import { useMessages } from "gt-react";
-import { hasFeatureFlag } from "@deckcode/client-runtime/state/server";
-import { AuthEnvironmentMaintainScope } from "@deckcode/contracts";
+import { hasFeatureFlag } from "@von/client-runtime/state/server";
+import { AuthEnvironmentMaintainScope } from "@von/contracts";
 
 import { usePrimaryCloudLinkState } from "~/cloud/cloudLinkState";
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";

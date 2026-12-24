@@ -1,11 +1,11 @@
-import { AuthFilesystemReadScope } from "@deckcode/contracts";
+import { AuthFilesystemReadScope } from "@von/contracts";
 import { readEnvironmentScope } from "../../state/session";
-import { executeAtomQuery } from "@deckcode/client-runtime/state/runtime";
-import type { EnvironmentId } from "@deckcode/contracts";
+import { executeAtomQuery } from "@von/client-runtime/state/runtime";
+import type { EnvironmentId } from "@von/contracts";
 import {
   isWorkspaceBrowserPreviewPath,
   isWorkspaceImagePreviewPath,
-} from "@deckcode/shared/filePreview";
+} from "@von/shared/filePreview";
 
 import { appAtomRegistry } from "../../state/atom-registry";
 import { projectEnvironment } from "../../state/projects";

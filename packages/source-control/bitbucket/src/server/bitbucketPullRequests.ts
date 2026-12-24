@@ -1,8 +1,8 @@
-import { trimOptionalString } from "@deckcode/source-control-core/server/pullRequestUtils";
+import { trimOptionalString } from "@von/source-control-core/server/pullRequestUtils";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { PositiveInt, TrimmedNonEmptyString } from "@deckcode/contracts";
+import { PositiveInt, TrimmedNonEmptyString } from "@von/contracts";
 
 export interface NormalizedBitbucketPullRequestRecord {
   readonly number: number;

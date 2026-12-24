@@ -1,13 +1,13 @@
-import { resolveUserMessagePresentation } from "@deckcode/client-runtime/user-message";
+import { resolveUserMessagePresentation } from "@von/client-runtime/user-message";
 import {
   EnvironmentContextRecord,
   type OrchestrationMessageContext,
   ThreadContextRecord,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   ATTACHMENT_ONLY_BOOTSTRAP_PROMPT,
   collectComposerContextReferences,
-} from "@deckcode/shared/composerContextReferences";
+} from "@von/shared/composerContextReferences";
 import { Schema } from "effect";
 import { PLAN_IMPLEMENTATION_PROMPT_PREFIX } from "../../../composer/proposedPlan";
 

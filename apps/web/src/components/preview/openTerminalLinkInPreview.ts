@@ -1,5 +1,5 @@
-import type { ScopedThreadRef } from "@deckcode/contracts";
-import { isAtomCommandInterrupted } from "@deckcode/client-runtime/state/runtime";
+import type { ScopedThreadRef } from "@von/contracts";
+import { isAtomCommandInterrupted } from "@von/client-runtime/state/runtime";
 import * as Schema from "effect/Schema";
 
 import { resolveBrowserDefaults } from "~/browser/browserDefaults";

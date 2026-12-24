@@ -3,7 +3,7 @@ import type {
   EnvironmentId,
   GeneratedDocument,
   ScopedThreadRef,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { useAssetUrlState } from "~/assets/assetUrls";
 import { BrowserDocumentFrame } from "~/components/files/BrowserDocumentFrame";
 import { ChunkedMarkdown } from "~/components/files/ChunkedMarkdown";
@@ -11,7 +11,7 @@ import { DelimitedTablePreview } from "~/components/files/DelimitedTablePreview"
 import OfficeViewer from "~/components/files/OfficeViewer";
 import { FileSurfaceLoading } from "~/components/files/fileSurfaceChrome";
 import { useProjectFileQuery } from "~/components/files/projectFilesQueryState";
-import { splitMarkdown } from "@deckcode/shared/markdownChunks";
+import { splitMarkdown } from "@von/shared/markdownChunks";
 import { msg } from "gt-react";
 
 import { m } from "~/i18n/messages";

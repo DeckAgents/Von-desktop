@@ -1,14 +1,14 @@
-import { pullRequestFilterProjects } from "@deckcode/client-runtime/pull-request-project-filter";
-import type { EnvironmentProject } from "@deckcode/client-runtime/state/models";
+import { pullRequestFilterProjects } from "@von/client-runtime/pull-request-project-filter";
+import type { EnvironmentProject } from "@von/client-runtime/state/models";
 import {
   ISSUE_LIST_MAX_EXCLUDED_PROJECTS,
   type EnvironmentId,
   type IssueListInput,
   type ProjectId,
-} from "@deckcode/contracts";
-import { splitsSurrogatePair } from "@deckcode/shared/assistantCitations";
+} from "@von/contracts";
+import { splitsSurrogatePair } from "@von/shared/assistantCitations";
 
-import type { IssueListTarget } from "@deckcode/client-runtime/state/issues";
+import type { IssueListTarget } from "@von/client-runtime/state/issues";
 
 import type { IssuesSearch } from "./IssuesPage";
 

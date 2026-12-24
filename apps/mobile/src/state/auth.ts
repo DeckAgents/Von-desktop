@@ -1,4 +1,4 @@
-import { createAuthEnvironmentAtoms } from "@deckcode/client-runtime/state/auth";
+import { createAuthEnvironmentAtoms } from "@von/client-runtime/state/auth";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

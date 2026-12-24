@@ -1,6 +1,6 @@
-import { turnDiffSections } from "@deckcode/client-runtime/state/thread-repositories";
-import type { EnvironmentId, OrchestrationGetTurnDiffResult, ThreadId } from "@deckcode/contracts";
-import { quoteGitPatchPath, unquoteGitPatchPath } from "@deckcode/shared/gitPatchPath";
+import { turnDiffSections } from "@von/client-runtime/state/thread-repositories";
+import type { EnvironmentId, OrchestrationGetTurnDiffResult, ThreadId } from "@von/contracts";
+import { quoteGitPatchPath, unquoteGitPatchPath } from "@von/shared/gitPatchPath";
 import * as Effect from "effect/Effect";
 import { Atom, type AtomRegistry } from "effect/reactivity";
 

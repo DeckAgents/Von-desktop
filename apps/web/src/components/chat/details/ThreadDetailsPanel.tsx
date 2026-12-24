@@ -6,10 +6,10 @@ import type {
   ResearchSource,
   ResolvedKeybindingsConfig,
   ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
-import { scopeProjectRef } from "@deckcode/client-runtime/environment";
-import { isScratchProject } from "@deckcode/client-runtime/state/projects";
+import { scopeProjectRef } from "@von/client-runtime/environment";
+import { isScratchProject } from "@von/client-runtime/state/projects";
 
 import type { ComposerThreadTarget, DraftId } from "../../../stores/composerDraftStore";
 import { useT3ProjectFileState } from "../../../hooks/useT3ProjectFileScripts";

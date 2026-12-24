@@ -1,4 +1,4 @@
-import type { EnvironmentId, SecretReference, UnifiedSettings } from "@deckcode/contracts";
+import type { EnvironmentId, SecretReference, UnifiedSettings } from "@von/contracts";
 import { T, useGT, Var } from "gt-react";
 import { useId, useState } from "react";
 

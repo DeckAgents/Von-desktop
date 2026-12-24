@@ -1,5 +1,5 @@
-import type { EnvironmentThreadShell } from "@deckcode/client-runtime/state/shell";
-import { THREAD_JUMP_KEYBINDING_COMMANDS } from "@deckcode/contracts";
+import type { EnvironmentThreadShell } from "@von/client-runtime/state/shell";
+import { THREAD_JUMP_KEYBINDING_COMMANDS } from "@von/contracts";
 
 import type { PendingNewTask } from "../../state/pending-new-tasks-model";
 import type { ThreadListV2ListItem } from "../threads/threadListV2";

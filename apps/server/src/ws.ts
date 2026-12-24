@@ -4,14 +4,14 @@ import {
   IssueOperationError,
   type IssueTrackerKind,
   OrchestrationDispatchCommandError,
-} from "@deckcode/contracts";
-import { buildIssueBranchName } from "@deckcode/shared/branchLinkParser";
+} from "@von/contracts";
+import { buildIssueBranchName } from "@von/shared/branchLinkParser";
 import { detectLocalProviders } from "./provider/LocalProviderDetect.ts";
 import { checkRepoHealth } from "./workspace/RepoHealthCheck.ts";
 // @effect-diagnostics-next-line nodeBuiltinImport:off -- A synchronous digest inside the pure provider mapping.
 import * as NodeCrypto from "node:crypto";
-import * as FeatureFlags from "@deckcode/shared/FeatureFlags";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import * as FeatureFlags from "@von/shared/FeatureFlags";
+import * as HostProcess from "@von/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as NodeHttpServerRequest from "@effect/platform-node/NodeHttpServerRequest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -127,7 +127,7 @@ import {
   type PullRequestRef,
   WS_METHODS,
   WsRpcGroup,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   HttpRouter,
   HttpServerRequest,
@@ -200,7 +200,7 @@ import {
   projectThreadProjectionForWire,
   threadStreamEventItem,
 } from "./orchestration-v2/WireProjection.ts";
-import { dedupeSnapshotBodies } from "@deckcode/shared/orchestrationV2DedupedBodies";
+import { dedupeSnapshotBodies } from "@von/shared/orchestrationV2DedupedBodies";
 import * as ProjectStore from "./orchestration-v2/ProjectStore.ts";
 import * as ChatDocumentStore from "./documents/ChatDocumentStore.ts";
 import * as ChatMemoryStore from "./memory/ChatMemoryStore.ts";
@@ -216,8 +216,8 @@ import * as ProviderRegistry from "./provider/ProviderRegistry.ts";
 import * as SecretCheck from "./secrets/SecretCheck.ts";
 import * as AcpRegistrySessions from "./provider/AcpRegistrySessions.ts";
 import * as ProviderInstanceRegistry from "./provider/ProviderInstanceRegistry.ts";
-import * as AcpRegistrySupport from "@deckcode/provider-acp-registry/server/AcpRegistrySupport";
-import * as AcpRegistryRuntimeCoordinator from "@deckcode/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
+import * as AcpRegistrySupport from "@von/provider-acp-registry/server/AcpRegistrySupport";
+import * as AcpRegistryRuntimeCoordinator from "@von/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
 import * as ProviderMaintenanceRunner from "./provider/providerMaintenanceRunner.ts";
 import * as ProviderAuthService from "./provider/ProviderAuthService.ts";
 import * as ProviderInstallation from "./provider/providerInstallation.ts";
@@ -226,7 +226,7 @@ import * as NpmRelease from "./cloud/npmRelease.ts";
 import * as RelayTracing from "./cloud/relayTracing.ts";
 import * as ServerLifecycleEvents from "./runtime/serverLifecycleEvents.ts";
 import * as ServerRuntimeStartup from "./runtime/serverRuntimeStartup.ts";
-import * as SecretResolver from "@deckcode/secret-provider-core/server/SecretResolver";
+import * as SecretResolver from "@von/secret-provider-core/server/SecretResolver";
 import * as ManagedProviders from "./policy/managedProviders.ts";
 import * as ServerSettings from "./runtime/serverSettings.ts";
 import { invalidateSettingsSecrets } from "./sourceControl/sourceControlHostSecrets.ts";
@@ -318,18 +318,18 @@ import * as VcsProjectConfig from "./vcs/VcsProjectConfig.ts";
 import * as PairingGrantStore from "./auth/PairingGrantStore.ts";
 import * as SessionStore from "./auth/SessionStore.ts";
 import { failEnvironmentAuthInvalid, failEnvironmentInternal } from "./auth/http.ts";
-import * as SourceControlRateLimit from "@deckcode/source-control-core/server/SourceControlRateLimit";
-import { isNetworkPath } from "@deckcode/shared/path";
-import * as RelayClient from "@deckcode/shared/relayClient";
+import * as SourceControlRateLimit from "@von/source-control-core/server/SourceControlRateLimit";
+import { isNetworkPath } from "@von/shared/path";
+import * as RelayClient from "@von/shared/relayClient";
 import {
   SOCKET_FRAME_PARTS_QUERY_PARAM,
   splitLargeSocketFrames,
-} from "@deckcode/shared/socketFrameParts";
-import { isTelemetryIdHash } from "@deckcode/shared/telemetryId";
+} from "@von/shared/socketFrameParts";
+import { isTelemetryIdHash } from "@von/shared/telemetryId";
 import {
   sameUsageLimitCommandCoverage,
   withUsageLimitsCommands,
-} from "@deckcode/shared/usageLimits";
+} from "@von/shared/usageLimits";
 import * as AgentSessionScanner from "./project/AgentSessionScanner.ts";
 import * as AgentSessionImporter from "./project/AgentSessionImporter.ts";
 import * as ImportService from "./imports/ImportService.ts";

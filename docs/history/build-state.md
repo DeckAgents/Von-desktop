@@ -25,9 +25,9 @@ Update this file at the end of every wave. A fresh session must be able to resum
 ## Commands
 
 - Root typecheck: `pnpm typecheck` (workspace-wide).
-- Web: `pnpm --filter @deckcode/web typecheck`, `pnpm --filter @deckcode/web test`.
-- Server: `pnpm --filter @deckcode/server typecheck`, `pnpm --filter @deckcode/server test`.
-- Desktop: `pnpm --filter @deckcode/desktop typecheck`, `pnpm --filter @deckcode/desktop test`.
+- Web: `pnpm --filter @von/web typecheck`, `pnpm --filter @von/web test`.
+- Server: `pnpm --filter @von/server typecheck`, `pnpm --filter @von/server test`.
+- Desktop: `pnpm --filter @von/desktop typecheck`, `pnpm --filter @von/desktop test`.
 - Single test file from repo root: `pnpm exec vp test run <path>`.
 
 ## Baseline
@@ -108,8 +108,8 @@ Update this file at the end of every wave. A fresh session must be able to resum
   caveat from the thread-1 report did not reproduce here).
 - `7597f3db` merge thread 2 (`e7e519eb`): clean merge, no conflicts. Gates after merge: web typecheck 0 errors +
   tests 6 files pass, server typecheck 0 errors under src + tests pass, root `pnpm typecheck` EXIT=0.
-- Thread 1 report caveats: server package is named `deck`, not `@deckcode/server`; web typecheck must run as
-  `pnpm exec vp run typecheck` inside apps/web (the bare `pnpm --filter @deckcode/web typecheck` fails oddly).
+- Thread 1 report caveats: server package is named `deck`, not `@von/server`; web typecheck must run as
+  `pnpm exec vp run typecheck` inside apps/web (the bare `pnpm --filter @von/web typecheck` fails oddly).
 
 ## Pending
 

@@ -1,6 +1,6 @@
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
 import { useAtomCommand } from "~/state/use-atom-command";
-import type { EnvironmentId, PullRequestDetailView, PullRequestRef } from "@deckcode/contracts";
+import type { EnvironmentId, PullRequestDetailView, PullRequestRef } from "@von/contracts";
 import { SendIcon } from "lucide-react";
 import { msg, T, useGT } from "gt-react";
 import { useEffect, useState, type RefObject } from "react";

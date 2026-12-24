@@ -1,12 +1,12 @@
-import type { ProjectTrackedFolder } from "@deckcode/contracts";
-import { hasTrailingPathSeparator } from "@deckcode/client-runtime/state/projects";
-import { splitsSurrogatePair } from "@deckcode/shared/assistantCitations";
+import type { ProjectTrackedFolder } from "@von/contracts";
+import { hasTrailingPathSeparator } from "@von/client-runtime/state/projects";
+import { splitsSurrogatePair } from "@von/shared/assistantCitations";
 import {
   fileBasename,
   isAbsolutePath,
   normalizeProjectPathForDispatch,
   workspaceRelativeFilePath,
-} from "@deckcode/shared/path";
+} from "@von/shared/path";
 
 /** Relative to the project folder when inside it, absolute otherwise. */
 export function trackedFolderDisplayPath(path: string, workspaceRoot: string): string {

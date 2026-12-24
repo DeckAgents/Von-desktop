@@ -8,7 +8,7 @@ import {
   type KnownComposerContextRecord,
   type ScopedThreadRef,
   type ThreadContextRecord,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 import type { Nodes } from "mdast";
 import remarkParse from "remark-parse";
@@ -526,10 +526,10 @@ export function threadContextsOutsideEnvironment(input: {
 }
 
 export function remapComposerContextAttachments(
-  context: import("@deckcode/contracts").OrchestrationMessageContext | undefined,
+  context: import("@von/contracts").OrchestrationMessageContext | undefined,
   before: ReadonlyArray<{ readonly id?: string | undefined }>,
   after: ReadonlyArray<{ readonly id: string }>,
-): import("@deckcode/contracts").OrchestrationMessageContext | undefined {
+): import("@von/contracts").OrchestrationMessageContext | undefined {
   if (context === undefined) return undefined;
   const ids = new Map(
     before.flatMap((attachment, index) => {

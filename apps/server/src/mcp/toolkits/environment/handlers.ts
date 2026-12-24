@@ -1,4 +1,4 @@
-import { OrchestratorMcpFailure, type ServerSettings } from "@deckcode/contracts";
+import { OrchestratorMcpFailure, type ServerSettings } from "@von/contracts";
 import * as Effect from "effect/Effect";
 import * as Environment from "../../../environment/ServerEnvironment.ts";
 import * as ThreadCommandExecutor from "../../../orchestration-v2/ThreadCommandExecutor.ts";

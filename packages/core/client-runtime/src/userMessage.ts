@@ -8,14 +8,14 @@ import {
   type OrchestrationV2IdleCompaction,
   type OrchestrationV2UserMessageInputIntent,
   ScheduledTaskId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
-} from "@deckcode/shared/composerContextReferences";
-import { filePreviewKind } from "@deckcode/shared/filePreview";
-import { imageMimeType } from "@deckcode/shared/image";
-import { videoMimeType } from "@deckcode/shared/video";
+} from "@von/shared/composerContextReferences";
+import { filePreviewKind } from "@von/shared/filePreview";
+import { imageMimeType } from "@von/shared/image";
+import { videoMimeType } from "@von/shared/video";
 import { msg } from "gt-i18n";
 
 /** The working row while Von's own compaction runs. */

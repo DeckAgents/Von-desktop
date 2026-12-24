@@ -7,7 +7,7 @@ import {
   type MobileThemeVariables,
 } from "./mobileTheme";
 
-import { DECK_CODE_LIGHT_THEME_COLORS } from "@deckcode/shared/themePalettes";
+import { DECK_CODE_LIGHT_THEME_COLORS } from "@von/shared/themePalettes";
 
 const MOBILE_THEME_VARIABLE_NAMES = Object.keys(
   createMobileThemeVariables(DECK_CODE_LIGHT_THEME_COLORS, "light"),

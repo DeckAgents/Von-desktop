@@ -1,5 +1,5 @@
 /**
- * Translatable copies of the English labels in `@deckcode/contracts` helpers. Same ids, same
+ * Translatable copies of the English labels in `@von/contracts` helpers. Same ids, same
  * English; apps call these instead of the contracts helpers so the text follows the UI language.
  */
 import {
@@ -14,8 +14,8 @@ import {
   type RuntimeMode,
   type WorktreeSetupStageId,
   worktreeSetupStageLabel as contractsWorktreeSetupStageLabel,
-} from "@deckcode/contracts";
-import type { IdleCompactionMode } from "@deckcode/contracts/settings";
+} from "@von/contracts";
+import type { IdleCompactionMode } from "@von/contracts/settings";
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";
 

@@ -1,5 +1,5 @@
-import { formatDiffCount } from "@deckcode/client-runtime/diff-count";
-import type { PullRequestChangeBreakdown } from "@deckcode/contracts";
+import { formatDiffCount } from "@von/client-runtime/diff-count";
+import type { PullRequestChangeBreakdown } from "@von/contracts";
 import { msg, useGT, useMessages } from "gt-react";
 
 const KIND_LABELS = {

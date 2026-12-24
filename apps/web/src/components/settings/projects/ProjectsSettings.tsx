@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@deckcode/contracts";
+import { EnvironmentId } from "@von/contracts";
 import { T, useGT } from "gt-react";
 import { LayersIcon } from "lucide-react";
 

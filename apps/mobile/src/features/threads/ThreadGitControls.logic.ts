@@ -1,4 +1,4 @@
-import { splitsSurrogatePair } from "@deckcode/shared/assistantCitations";
+import { splitsSurrogatePair } from "@von/shared/assistantCitations";
 
 function truncateMiddle(value: string, maxLength: number): string {
   if (value.length <= maxLength) {

@@ -1,4 +1,4 @@
-import { trimAsciiWhitespace } from "@deckcode/contracts";
+import { trimAsciiWhitespace } from "@von/contracts";
 
 export function parseRemoteNamesInGitOrder(stdout: string): ReadonlyArray<string> {
   const remoteNames: Array<string> = [];

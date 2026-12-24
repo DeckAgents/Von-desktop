@@ -1,9 +1,9 @@
-import type { RepositoryIdentity, SourceControlProviderError } from "@deckcode/contracts";
-import { parseGitRemoteHost } from "@deckcode/source-control-core/shared/definition";
-import { repositoryPathFromRemoteUrl } from "@deckcode/source-control-core/server/SourceControlProvider";
-import { withoutRemoteUrlCredentials } from "@deckcode/shared/cloneUrl";
-import { canonicalRepositoryPath, normalizeGitRemoteUrl } from "@deckcode/shared/git";
-import { isSshRemoteUrl } from "@deckcode/shared/sourceControl";
+import type { RepositoryIdentity, SourceControlProviderError } from "@von/contracts";
+import { parseGitRemoteHost } from "@von/source-control-core/shared/definition";
+import { repositoryPathFromRemoteUrl } from "@von/source-control-core/server/SourceControlProvider";
+import { withoutRemoteUrlCredentials } from "@von/shared/cloneUrl";
+import { canonicalRepositoryPath, normalizeGitRemoteUrl } from "@von/shared/git";
+import { isSshRemoteUrl } from "@von/shared/sourceControl";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Data from "effect/Data";
@@ -17,7 +17,7 @@ import * as Path from "effect/Path";
 import * as ProcessRunner from "../runtime/processRunner.ts";
 import { sourceControlDefinitions } from "../sourceControl/sourceControlDefinitions.ts";
 import { explicitBareRepositoryEnv, unsetInheritedRepositoryEnv } from "../vcs/VcsProcess.ts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import * as HostProcess from "@von/shared/HostProcess";
 
 const DEFAULT_REPOSITORY_IDENTITY_CACHE_CAPACITY = 512;
 // Minute-by-minute sweeps need cached hits; clone, publish and PR discovery force refresh.
@@ -39,7 +39,7 @@ export class RepositoryIdentityResolver extends Context.Service<
       options?: { readonly refresh?: boolean },
     ) => Effect.Effect<RepositoryIdentity | null>;
   }
->()("deck/project/RepositoryIdentityResolver") {}
+>()("von/project/RepositoryIdentityResolver") {}
 
 // Local paths such as GitButler's gb-local=. would give unrelated repos the same identity.
 function isLocalRemoteUrl(url: string): boolean {

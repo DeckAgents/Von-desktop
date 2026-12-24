@@ -1,4 +1,4 @@
-import type { ProviderInstanceId } from "@deckcode/contracts";
+import type { ProviderInstanceId } from "@von/contracts";
 import * as Arr from "effect/Array";
 import * as Order from "effect/Order";
 

@@ -1,5 +1,5 @@
-import { DESKTOP_UPDATE_RESTART_MARKER_FILE } from "@deckcode/contracts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import { DESKTOP_UPDATE_RESTART_MARKER_FILE } from "@von/contracts";
+import * as HostProcess from "@von/shared/HostProcess";
 import * as Config from "effect/Config";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -15,7 +15,7 @@ import { CliError } from "effect/cli";
 import { HttpClient } from "effect/http";
 import * as Schema from "effect/Schema";
 
-import { CLI_RELEASE_BASE_URL_ENV } from "@deckcode/shared/cliRelease";
+import { CLI_RELEASE_BASE_URL_ENV } from "@von/shared/cliRelease";
 
 import * as ProcessRunner from "../runtime/processRunner.ts";
 import { acquireServiceSelectionLock } from "./serviceSelectionLock.ts";
@@ -808,7 +808,7 @@ export class BootService extends Context.Service<
     readonly uninstall: Effect.Effect<boolean, BootServiceError>;
     readonly status: Effect.Effect<BootServiceStatus, BootServiceError>;
   }
->()("deck/cloud/bootService") {}
+>()("von/cloud/bootService") {}
 
 export interface BootServiceHost {
   readonly execPath: string;

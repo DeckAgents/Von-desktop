@@ -1,4 +1,4 @@
-import type { ProjectIconColor } from "@deckcode/contracts";
+import type { ProjectIconColor } from "@von/contracts";
 import { msg } from "gt-react";
 
 /* Intentional decorative palette for user-selectable project icon color swatches. */

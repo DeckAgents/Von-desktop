@@ -25,7 +25,7 @@ import {
   connectionRoutes,
   isLearned,
   pendingRouteOrder,
-} from "@deckcode/client-runtime/connection";
+} from "@von/client-runtime/connection";
 import { GripVerticalIcon, PlusIcon, XIcon } from "lucide-react";
 import { T, useGT, useMessages } from "gt-react";
 import { useState } from "react";

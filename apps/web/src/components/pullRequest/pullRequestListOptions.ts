@@ -1,4 +1,4 @@
-import type { PullRequestInvolvement, PullRequestListState } from "@deckcode/contracts";
+import type { PullRequestInvolvement, PullRequestListState } from "@von/contracts";
 import {
   CalendarArrowDownIcon,
   CalendarArrowUpIcon,

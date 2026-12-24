@@ -1,4 +1,4 @@
-import { PreviewCaptureFailure, type PreviewCaptureFailureEncoded } from "@deckcode/contracts";
+import { PreviewCaptureFailure, type PreviewCaptureFailureEncoded } from "@von/contracts";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

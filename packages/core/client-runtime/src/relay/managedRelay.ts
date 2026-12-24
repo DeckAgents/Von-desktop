@@ -30,11 +30,11 @@ import {
   RelayProtectedError,
   type RelayProtectedError as RelayProtectedErrorType,
   RelayUnregisterDeviceEndpoint,
-} from "@deckcode/contracts/relay";
-import { encodeOAuthScope, oauthScopeSetEquals } from "@deckcode/shared/oauthScope";
-import { decodeRelayJwt } from "@deckcode/shared/relayJwt";
-import { withRelayClientTracing } from "@deckcode/shared/relayTracing";
-import { normalizeSecureRelayUrl } from "@deckcode/shared/relayUrl";
+} from "@von/contracts/relay";
+import { encodeOAuthScope, oauthScopeSetEquals } from "@von/shared/oauthScope";
+import { decodeRelayJwt } from "@von/shared/relayJwt";
+import { withRelayClientTracing } from "@von/shared/relayTracing";
+import { normalizeSecureRelayUrl } from "@von/shared/relayUrl";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -343,7 +343,7 @@ export class ManagedRelayDpopSigner extends Context.Service<
       input: ManagedRelayDpopProofInput,
     ) => Effect.Effect<string, ManagedRelayDpopProofCreationError>;
   }
->()("@deckcode/client-runtime/relay/managedRelay/ManagedRelayDpopSigner") {}
+>()("@von/client-runtime/relay/managedRelay/ManagedRelayDpopSigner") {}
 
 export const MANAGED_RELAY_REQUEST_TIMEOUT_MS = 10_000;
 
@@ -434,7 +434,7 @@ export class ManagedRelayClient extends Context.Service<
     }) => Effect.Effect<RelayAgentActivitySnapshotResponse, ManagedRelayClientError>;
     readonly resetTokenCache: Effect.Effect<void>;
   }
->()("@deckcode/client-runtime/relay/managedRelay/ManagedRelayClient") {}
+>()("@von/client-runtime/relay/managedRelay/ManagedRelayClient") {}
 
 const isRelayProtectedError = Schema.is(RelayProtectedError);
 

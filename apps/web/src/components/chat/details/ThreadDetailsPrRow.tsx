@@ -1,13 +1,13 @@
-import { resolvePullRequestDetailChecks } from "@deckcode/client-runtime/pull-request-checks";
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
+import { resolvePullRequestDetailChecks } from "@von/client-runtime/pull-request-checks";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../pullRequest/changeRequestTerm";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { PullRequestChangeBreakdownRows } from "../../pullRequest/PullRequestChangeBreakdownStat";
 import { ThreadDetailsControl } from "./ThreadDetailsControl";
 import { PullRequestGlyph } from "../../pullRequest/pullRequestIcons";
-import { selectEnvironmentQueryData } from "@deckcode/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
-import type { EnvironmentId, ProjectId, PullRequestRef } from "@deckcode/contracts";
+import { selectEnvironmentQueryData } from "@von/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@von/client-runtime/state/shell";
+import type { EnvironmentId, ProjectId, PullRequestRef } from "@von/contracts";
 import {
   ArrowUpRightIcon,
   EyeIcon,

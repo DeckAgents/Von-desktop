@@ -6,7 +6,7 @@ import {
   selectRunningSubprocessTerminalIds,
   type KnownTerminalSession,
   type TerminalSessionState,
-} from "@deckcode/client-runtime/state/terminal";
+} from "@von/client-runtime/state/terminal";
 import {
   EnvironmentId,
   ThreadId,
@@ -14,7 +14,7 @@ import {
   AuthTerminalOperateScope,
   TerminalAttachInput,
   type TerminalSummary,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

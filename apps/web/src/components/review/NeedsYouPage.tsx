@@ -1,4 +1,4 @@
-import type { EnvironmentId, ReviewInboxItem } from "@deckcode/contracts";
+import type { EnvironmentId, ReviewInboxItem } from "@von/contracts";
 import { useSearch } from "@tanstack/react-router";
 import {
   AlertTriangleIcon,

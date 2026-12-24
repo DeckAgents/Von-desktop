@@ -1,8 +1,8 @@
-import { makeThreadPullRequests } from "@deckcode/source-control-core/shared/threadPullRequests";
+import { makeThreadPullRequests } from "@von/source-control-core/shared/threadPullRequests";
 
 import { sourceControlDefinitions } from "./sourceControlDefinitions.ts";
 
-export { visibleThreadPullRequests } from "@deckcode/shared/threadPullRequests";
+export { visibleThreadPullRequests } from "@von/shared/threadPullRequests";
 
 export const {
   normalizeThreadPullRequestKey,

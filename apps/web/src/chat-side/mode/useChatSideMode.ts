@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { useAtomValue } from "@effect/atom-react";
-import type { ChatSideMode } from "@deckcode/contracts";
+import type { ChatSideMode } from "@von/contracts";
 
 import { primaryServerConfigAtom } from "../../state/server";
 import { chatSideModeStore, resolveChatSideAvailable } from "./chatSideMode";

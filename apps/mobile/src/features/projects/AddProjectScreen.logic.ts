@@ -1,6 +1,6 @@
-import { canCreateProjectInEnvironment } from "@deckcode/client-runtime/operations/projects";
-import type { EnvironmentConnectionPhase } from "@deckcode/client-runtime/connection";
-import { type EnvironmentId, FilesystemBrowseError } from "@deckcode/contracts";
+import { canCreateProjectInEnvironment } from "@von/client-runtime/operations/projects";
+import type { EnvironmentConnectionPhase } from "@von/client-runtime/connection";
+import { type EnvironmentId, FilesystemBrowseError } from "@von/contracts";
 import * as Schema from "effect/Schema";
 
 import { newTaskFlowKey } from "../threads/new-task-flow-state";

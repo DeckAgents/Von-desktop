@@ -1,6 +1,6 @@
-import { ORCHESTRATION_V2_WS_METHODS } from "@deckcode/contracts";
-import { createOrchestrationEnvironmentAtoms } from "@deckcode/client-runtime/state/orchestration";
-import { createEnvironmentRpcCommand } from "@deckcode/client-runtime/state/runtime";
+import { ORCHESTRATION_V2_WS_METHODS } from "@von/contracts";
+import { createOrchestrationEnvironmentAtoms } from "@von/client-runtime/state/orchestration";
+import { createEnvironmentRpcCommand } from "@von/client-runtime/state/runtime";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 import { environmentShell } from "./shell";

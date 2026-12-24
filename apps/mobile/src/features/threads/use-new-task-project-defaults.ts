@@ -1,10 +1,10 @@
-import { resolveFilesystemReadAccess } from "@deckcode/client-runtime/state/filesystem";
-import { isScratchProject } from "@deckcode/client-runtime/state/projects";
-import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
-import type { ProjectReadFileResult } from "@deckcode/contracts";
-import { DEFAULT_SERVER_SETTINGS, DECK_PROJECT_FILE_NAME } from "@deckcode/contracts";
-import { resolveNewThreadEnvMode, resolveProjectSettings } from "@deckcode/shared/projectSettings";
-import { parseT3ProjectFile } from "@deckcode/shared/deckProjectFile";
+import { resolveFilesystemReadAccess } from "@von/client-runtime/state/filesystem";
+import { isScratchProject } from "@von/client-runtime/state/projects";
+import type { EnvironmentProject } from "@von/client-runtime/state/shell";
+import type { ProjectReadFileResult } from "@von/contracts";
+import { DEFAULT_SERVER_SETTINGS, DECK_PROJECT_FILE_NAME } from "@von/contracts";
+import { resolveNewThreadEnvMode, resolveProjectSettings } from "@von/shared/projectSettings";
+import { parseT3ProjectFile } from "@von/shared/deckProjectFile";
 
 import { m } from "../../i18n/messages";
 import { useEnvironmentServerConfig } from "../../state/entities";

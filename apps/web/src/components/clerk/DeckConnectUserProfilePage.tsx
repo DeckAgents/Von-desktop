@@ -1,10 +1,10 @@
-import { findErrorTraceId, thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { findErrorTraceId, thrownErrorMessage } from "@von/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
-import type { EnvironmentId } from "@deckcode/contracts";
-import type { RelayClientEnvironmentRecord } from "@deckcode/contracts/relay";
+} from "@von/client-runtime/state/runtime";
+import type { EnvironmentId } from "@von/contracts";
+import type { RelayClientEnvironmentRecord } from "@von/contracts/relay";
 import { ServerIcon } from "lucide-react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { useRef, useState } from "react";

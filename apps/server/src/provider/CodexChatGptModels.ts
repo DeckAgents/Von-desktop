@@ -1,4 +1,4 @@
-import type { ServerProviderModel } from "@deckcode/contracts";
+import type { ServerProviderModel } from "@von/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { HttpClient, HttpClientRequest } from "effect/http";

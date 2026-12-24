@@ -1,4 +1,4 @@
-import type { ScopedProjectRef } from "@deckcode/contracts";
+import type { ScopedProjectRef } from "@von/contracts";
 import { flushSync } from "react-dom";
 
 import { type DraftId, type DraftSessionState, useComposerDraftStore } from "../stores/composerDraftStore";

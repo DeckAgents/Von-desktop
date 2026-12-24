@@ -1,5 +1,5 @@
-import type { ProviderApprovalPushHooks } from "@deckcode/contracts";
-import type * as McpProviderSessions from "@deckcode/provider-core/server/McpProviderSessions";
+import type { ProviderApprovalPushHooks } from "@von/contracts";
+import type * as McpProviderSessions from "@von/provider-core/server/McpProviderSessions";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -21,7 +21,7 @@ export class McpClientInput extends Context.Service<
     /** Where a thread's adapter finds what Von asks through the thread's own client. */
     readonly sessions?: McpProviderSessions.McpProviderSessions["Service"] | undefined;
   }
->()("deck/mcp/McpClientInput") {}
+>()("von/mcp/McpClientInput") {}
 
 /**
  * "asked": the request went out with this call's answer, so the handler ends now and runs again

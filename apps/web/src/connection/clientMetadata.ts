@@ -3,7 +3,7 @@ import type {
   AuthClientPresentationMetadata,
   ClientOs,
   DesktopBridge,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 export interface BrowserIdentity {
   readonly userAgent: string;

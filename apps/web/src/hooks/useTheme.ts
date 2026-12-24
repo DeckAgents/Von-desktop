@@ -1,6 +1,6 @@
 import { pipe } from "effect/Function";
-import type { DesktopBridge } from "@deckcode/contracts";
-import { safeErrorLogAttributes } from "@deckcode/client-runtime/errors";
+import type { DesktopBridge } from "@von/contracts";
+import { safeErrorLogAttributes } from "@von/client-runtime/errors";
 import * as Schema from "effect/Schema";
 import { useSyncExternalStore } from "react";
 import {

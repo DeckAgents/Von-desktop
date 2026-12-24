@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@deckcode/contracts";
+import { EnvironmentId } from "@von/contracts";
 
 import type { RelayEnvironmentView } from "../connection/useConnectionController";
 import type { ConnectedEnvironmentSummary } from "../../state/remote-runtime-types";

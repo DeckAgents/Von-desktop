@@ -1,4 +1,4 @@
-import { resolveQueuedEditExit } from "@deckcode/client-runtime/queued-run-edit";
+import { resolveQueuedEditExit } from "@von/client-runtime/queued-run-edit";
 import type {
   ChatAttachment,
   ChatFileAttachment,
@@ -9,7 +9,7 @@ import type {
   ModelSelection,
   OrchestrationMessageContext,
   ResponseContextRecord,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Equal from "effect/Equal";
 import {
   composerDraftHasUserContent,

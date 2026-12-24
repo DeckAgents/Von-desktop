@@ -1,4 +1,4 @@
-import { MCP_APP_DOCUMENT_MESSAGE } from "@deckcode/shared/mcpApp";
+import { MCP_APP_DOCUMENT_MESSAGE } from "@von/shared/mcpApp";
 
 // Android exposes `ReactNativeWebView` to every frame, so a frame nested in the
 // app could post to React Native directly. The outer page therefore wraps what

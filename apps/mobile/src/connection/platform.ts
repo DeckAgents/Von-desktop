@@ -1,14 +1,14 @@
-import { ClientCapabilities, PlatformConnectionSource } from "@deckcode/client-runtime/platform";
+import { ClientCapabilities, PlatformConnectionSource } from "@von/client-runtime/platform";
 import {
   ConnectionBlockedError,
   ConnectionTransientError,
   Connectivity,
   Wakeups,
-} from "@deckcode/client-runtime/connection";
+} from "@von/client-runtime/connection";
 import {
   managedRelayAccountChanges,
   managedRelaySessionAtom,
-} from "@deckcode/client-runtime/relay";
+} from "@von/client-runtime/relay";
 import * as Clock from "effect/Clock";
 import { msg } from "gt-react-native";
 import { m } from "../i18n/messages";

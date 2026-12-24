@@ -2,11 +2,11 @@ import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import type * as AcpSchema from "effect-acp/compat";
 import * as AcpErrors from "effect-acp/errors";
-import type { AcpToolCallState } from "@deckcode/provider-acp/server/runtimeModel";
+import type { AcpToolCallState } from "@von/provider-acp/server/runtimeModel";
 import type {
   AcpAdapterV2ExtensionContext,
   AcpAdapterV2SubagentUpdate,
-} from "@deckcode/provider-acp/server/adapter";
+} from "@von/provider-acp/server/adapter";
 
 // The opt-in raw feed identifies each chunk by the preceding assistant.*_delta task call id.
 

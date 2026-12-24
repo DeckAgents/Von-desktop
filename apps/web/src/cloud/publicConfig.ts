@@ -1,8 +1,8 @@
 import {
   clerkFrontendApiHostnameFromPublishableKey,
   relayClerkTokenOptions,
-} from "@deckcode/shared/relayAuth";
-import { normalizeSecureRelayUrl } from "@deckcode/shared/relayUrl";
+} from "@von/shared/relayAuth";
+import { normalizeSecureRelayUrl } from "@von/shared/relayUrl";
 import * as Schema from "effect/Schema";
 
 import { isHostedStaticApp } from "../utils/hostedPairing";

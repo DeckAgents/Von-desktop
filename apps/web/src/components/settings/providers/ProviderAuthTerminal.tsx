@@ -1,4 +1,4 @@
-import type { ProviderAuthResponse } from "@deckcode/contracts";
+import type { ProviderAuthResponse } from "@von/contracts";
 import { useGT } from "gt-react";
 import { useEffect, useRef, useState } from "react";
 import { GhosttyTerminalSurface } from "../../../terminal/ghostty/surface";

@@ -2,8 +2,8 @@
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { SpawnExecutableResolution } from "@deckcode/shared/shell";
+import * as HostProcess from "@von/shared/HostProcess";
+import { SpawnExecutableResolution } from "@von/shared/shell";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 

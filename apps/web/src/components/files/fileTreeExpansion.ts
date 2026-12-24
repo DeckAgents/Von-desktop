@@ -1,4 +1,4 @@
-import type { ProjectEntry } from "@deckcode/contracts";
+import type { ProjectEntry } from "@von/contracts";
 import * as Schema from "effect/Schema";
 
 import { getLocalStorageItem, setLocalStorageItem } from "~/hooks/useLocalStorage";

@@ -1,10 +1,10 @@
-import { EnvironmentId } from "@deckcode/contracts";
-import { mediaMimeType } from "@deckcode/shared/mediaPreview";
+import { EnvironmentId } from "@von/contracts";
+import { mediaMimeType } from "@von/shared/mediaPreview";
 import {
   getProjectFaviconCacheKey,
   getProjectFaviconResourceKey,
   isProjectFaviconFallbackUrl,
-} from "@deckcode/shared/projectFavicon";
+} from "@von/shared/projectFavicon";
 import * as Base64 from "effect/encoding/Base64";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

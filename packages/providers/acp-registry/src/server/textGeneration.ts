@@ -1,5 +1,5 @@
-import { TextGenerationError } from "@deckcode/contracts";
-import { readCustomModelEntries } from "@deckcode/shared/model";
+import { TextGenerationError } from "@von/contracts";
+import { readCustomModelEntries } from "@von/shared/model";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as FileSystem from "effect/FileSystem";
 import * as Effect from "effect/Effect";
@@ -7,10 +7,10 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import type { ProviderTextGeneration } from "@deckcode/provider-core/server/textGeneration";
-import * as TextGenerationOperations from "@deckcode/provider-core/server/textGenerationOperations";
-import { findModelConfigOption } from "@deckcode/provider-acp/server/runtimeModel";
-import { flattenSelectChoices } from "@deckcode/provider-acp/server/sessionConfig";
+import type { ProviderTextGeneration } from "@von/provider-core/server/textGeneration";
+import * as TextGenerationOperations from "@von/provider-core/server/textGenerationOperations";
+import { findModelConfigOption } from "@von/provider-acp/server/runtimeModel";
+import { flattenSelectChoices } from "@von/provider-acp/server/sessionConfig";
 
 import * as AcpRegistrySupport from "./AcpRegistrySupport.ts";
 import {

@@ -5,17 +5,17 @@ import {
   type ScopedThreadRef,
   type ThreadId,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   wasBootstrapThreadDeleted,
   wasBootstrapThreadNotCreated,
-} from "@deckcode/client-runtime/errors";
+} from "@von/client-runtime/errors";
 import { Atom } from "effect/reactivity";
 import { msg } from "gt-react";
 import {
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import { m } from "../../../i18n/messages";
 import { readLocalApi } from "../../../localApi";
 import {
@@ -34,8 +34,8 @@ import {
   useComposerDraftStore,
   DraftId,
 } from "../../../stores/composerDraftStore";
-import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@deckcode/shared/composerContextReferences";
-import { createModelSelection } from "@deckcode/shared/model";
+import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@von/shared/composerContextReferences";
+import { createModelSelection } from "@von/shared/model";
 import type { ProviderInstanceEntry } from "../../../models/providerInstances";
 import { getComposerPromptInjectionState, getComposerProviderState } from "./composerProviderState";
 import {

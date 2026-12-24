@@ -1,6 +1,6 @@
-import { toServerClock } from "@deckcode/client-runtime/clock";
-import type { EnvironmentId } from "@deckcode/contracts";
-import { formatDuration } from "@deckcode/shared/orchestrationTimingCopy";
+import { toServerClock } from "@von/client-runtime/clock";
+import type { EnvironmentId } from "@von/contracts";
+import { formatDuration } from "@von/shared/orchestrationTimingCopy";
 import { msg } from "gt-react";
 import { m } from "~/i18n/messages";
 

@@ -1,12 +1,12 @@
-import { isLocalEditorFileUrl } from "@deckcode/contracts";
-import { fileBasename, isAbsolutePath, workspaceRelativeFilePath } from "@deckcode/shared/path";
+import { isLocalEditorFileUrl } from "@von/contracts";
+import { fileBasename, isAbsolutePath, workspaceRelativeFilePath } from "@von/shared/path";
 import {
   inlineCodeFilePathCandidate,
   isRelativeFilePath,
   normalizeMarkdownLinkDestination,
   resolveMarkdownFileLink,
-} from "@deckcode/shared/markdownLinks";
-import { parseFileUrlHref, splitFilePathPosition } from "@deckcode/shared/fileLinks";
+} from "@von/shared/markdownLinks";
+import { parseFileUrlHref, splitFilePathPosition } from "@von/shared/fileLinks";
 
 import { formatWorkspaceRelativePath } from "./filePathDisplay";
 import { isTerminalLinkActivation } from "./terminal-links";

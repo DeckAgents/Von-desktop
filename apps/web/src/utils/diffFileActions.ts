@@ -1,13 +1,13 @@
-import type { ScopedThreadRef } from "@deckcode/contracts";
+import type { ScopedThreadRef } from "@von/contracts";
 import {
   isAbsolutePath,
   isWindowsAbsolutePath,
   normalizeProjectPathForComparison,
   workspaceRelativeFilePath,
-} from "@deckcode/shared/path";
+} from "@von/shared/path";
 
 import { useRightPanelStore } from "../stores/rightPanelStore";
-import { resolvePathLinkTarget } from "@deckcode/shared/fileLinks";
+import { resolvePathLinkTarget } from "@von/shared/fileLinks";
 
 interface OpenDiffFilePrimaryActionInput {
   readonly threadRef: ScopedThreadRef | null;

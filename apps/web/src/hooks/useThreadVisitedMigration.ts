@@ -1,6 +1,6 @@
-import { scopeThreadRef, scopedThreadKey } from "@deckcode/client-runtime/environment";
-import type { EnvironmentThreadShell } from "@deckcode/client-runtime/state/shell";
-import { runAtomCommand } from "@deckcode/client-runtime/state/runtime";
+import { scopeThreadRef, scopedThreadKey } from "@von/client-runtime/environment";
+import type { EnvironmentThreadShell } from "@von/client-runtime/state/shell";
+import { runAtomCommand } from "@von/client-runtime/state/runtime";
 import type { AtomRegistry } from "effect/reactivity";
 
 import { environmentThreadShells, threadEnvironment } from "../state/threads";

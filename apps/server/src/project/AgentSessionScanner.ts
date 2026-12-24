@@ -14,7 +14,7 @@ import {
   type AgentSessionProjectGit,
   type AgentSessionScanResult,
   type ProviderInstanceConfig,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -29,20 +29,20 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
-import { splitsSurrogatePair } from "@deckcode/shared/assistantCitations";
-import { isBareGitConfig, parseOriginUrlFromGitConfig } from "@deckcode/shared/git";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { normalizeProjectPathForComparison } from "@deckcode/shared/path";
-import { repositoryPathFromRemoteUrl } from "@deckcode/source-control-core/server/SourceControlProvider";
+import { splitsSurrogatePair } from "@von/shared/assistantCitations";
+import { isBareGitConfig, parseOriginUrlFromGitConfig } from "@von/shared/git";
+import * as HostProcess from "@von/shared/HostProcess";
+import { normalizeProjectPathForComparison } from "@von/shared/path";
+import { repositoryPathFromRemoteUrl } from "@von/source-control-core/server/SourceControlProvider";
 
 import * as ServerConfig from "../config.ts";
 import * as ProcessRunner from "../runtime/processRunner.ts";
 import * as ProjectStore from "../orchestration-v2/ProjectStore.ts";
 import * as ProviderSessionRuntime from "../persistence/ProviderSessionRuntime.ts";
 import { resolveCodexHomeLayout } from "../provider/Drivers/CodexHomeLayout.ts";
-import { mergeProviderInstanceEnvironment } from "@deckcode/provider-core/server/instanceEnvironment";
-import { expandHomePath } from "@deckcode/provider-core/server/pathExpansion";
-import { piHome, resolvePiSessionsDir } from "@deckcode/provider-pi/server/usage";
+import { mergeProviderInstanceEnvironment } from "@von/provider-core/server/instanceEnvironment";
+import { expandHomePath } from "@von/provider-core/server/pathExpansion";
+import { piHome, resolvePiSessionsDir } from "@von/provider-pi/server/usage";
 import * as ServerSettings from "../runtime/serverSettings.ts";
 import { sourceControlDefinitions } from "../sourceControl/sourceControlDefinitions.ts";
 import {
@@ -251,7 +251,7 @@ export class AgentSessionScanner extends Context.Service<
       completedSources?: ReadonlyArray<AgentSessionImportSource>,
     ) => Stream.Stream<AgentSessionRecentThread, AgentSessionScanError>;
   }
->()("deck/project/AgentSessionScanner") {}
+>()("von/project/AgentSessionScanner") {}
 
 type AgentSessionSource = AgentSessionProjectCandidate["sources"][number];
 

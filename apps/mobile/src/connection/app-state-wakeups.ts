@@ -1,4 +1,4 @@
-import type { Wakeups } from "@deckcode/client-runtime/connection";
+import type { Wakeups } from "@von/client-runtime/connection";
 
 const MOBILE_LONG_BACKGROUND_AFTER_MS = 10_000;
 

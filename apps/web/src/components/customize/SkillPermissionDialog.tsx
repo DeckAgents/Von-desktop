@@ -1,4 +1,4 @@
-import type { EnvironmentId, SkillScanPreviewResult } from "@deckcode/contracts";
+import type { EnvironmentId, SkillScanPreviewResult } from "@von/contracts";
 import { AlertTriangleIcon, ShieldCheckIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { T, useGT } from "gt-react";

@@ -2,9 +2,9 @@ import {
   ServerNpmReleaseError,
   ServerNpmReleaseInput,
   type ServerNpmRelease,
-} from "@deckcode/contracts";
-import { npmReleaseDatabaseMigration } from "@deckcode/shared/cliRelease";
-import { resolveCommandPath } from "@deckcode/shared/shell";
+} from "@von/contracts";
+import { npmReleaseDatabaseMigration } from "@von/shared/cliRelease";
+import { resolveCommandPath } from "@von/shared/shell";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -35,7 +35,7 @@ export class NpmRelease extends Context.Service<
       input: ServerNpmReleaseInput,
     ) => Effect.Effect<ServerNpmRelease | null, ServerNpmReleaseError>;
   }
->()("deck/cloud/npmRelease") {}
+>()("von/cloud/npmRelease") {}
 
 function toRelease(spec: string, json: string) {
   const decoded = Option.getOrUndefined(decodeManifest(json));

@@ -2,17 +2,17 @@ import type {
   BrowserNavigationTarget,
   EnvironmentId,
   PreviewUrlResolution,
-} from "@deckcode/contracts";
-import { isLoopbackHost, normalizePreviewUrl } from "@deckcode/shared/preview";
-import { isLocalLoopbackHost, isPrivateNetworkHost } from "@deckcode/shared/hostClassification";
+} from "@von/contracts";
+import { isLoopbackHost, normalizePreviewUrl } from "@von/shared/preview";
+import { isLocalLoopbackHost, isPrivateNetworkHost } from "@von/shared/hostClassification";
 
-import type { ConnectionTarget } from "@deckcode/client-runtime/connection";
+import type { ConnectionTarget } from "@von/client-runtime/connection";
 
 import { isDesktopLocalConnectionTarget } from "~/connection/desktopLocal";
 import { isElectron } from "~/env";
 import { readPreparedConnection } from "~/state/session";
 
-export { normalizeHostname, isLocalLoopbackHost } from "@deckcode/shared/hostClassification";
+export { normalizeHostname, isLocalLoopbackHost } from "@von/shared/hostClassification";
 
 const readEnvironmentUrl = (environmentId: EnvironmentId): URL => {
   const connection = readPreparedConnection(environmentId);

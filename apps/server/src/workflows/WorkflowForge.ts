@@ -17,7 +17,7 @@ import {
   ProjectId,
   TrimmedNonEmptyString,
   WorkflowReferenceKind,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -319,7 +319,7 @@ export class WorkflowForge extends Context.Service<
       ) => Effect.Effect<void, WorkflowForgeError>;
     };
   }
->()("deck/workflows/WorkflowForge") {}
+>()("von/workflows/WorkflowForge") {}
 
 const failed =
   (what: string) =>

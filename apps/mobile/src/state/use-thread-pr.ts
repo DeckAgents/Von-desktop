@@ -1,10 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentThreadShell } from "@deckcode/client-runtime/state/shell";
+import type { EnvironmentThreadShell } from "@von/client-runtime/state/shell";
 import {
   createLinkedPullRequestSummaryAtomFamily,
   pullRequestDetailToVcsStatus,
-} from "@deckcode/client-runtime/state/pull-requests";
-import type { EnvironmentId, PullRequestSummary } from "@deckcode/contracts";
+} from "@von/client-runtime/state/pull-requests";
+import type { EnvironmentId, PullRequestSummary } from "@von/contracts";
 import * as Effect from "effect/Effect";
 import { Atom } from "effect/reactivity";
 import { useMessages } from "gt-react-native";

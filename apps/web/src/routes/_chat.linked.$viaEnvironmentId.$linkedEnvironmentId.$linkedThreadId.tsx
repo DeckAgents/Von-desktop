@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId } from "@deckcode/contracts";
+import { EnvironmentId, ThreadId } from "@von/contracts";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { LinkedThreadPage } from "../components/chat/workspace/LinkedThreadPage";

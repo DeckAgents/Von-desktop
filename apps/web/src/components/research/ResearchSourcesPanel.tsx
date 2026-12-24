@@ -1,4 +1,4 @@
-import type { ResearchSource } from "@deckcode/contracts";
+import type { ResearchSource } from "@von/contracts";
 import { AlertTriangleIcon, CopyIcon, ExternalLinkIcon, FileTextIcon } from "lucide-react";
 import { useState } from "react";
 import { T, useGT } from "gt-react";

@@ -1,9 +1,9 @@
 import { m } from "../../i18n/messages";
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { msg, T, useGT, useMessages } from "gt-react";
-import { resolvePathLinkTarget } from "@deckcode/shared/fileLinks";
+import { resolvePathLinkTarget } from "@von/shared/fileLinks";
 import { clientHostEnvironmentAtom } from "../../state/clientHostEnvironment";
-import { buildFileLinkParentSuffixByPath, fileLinkLabel } from "@deckcode/shared/fileLinks";
+import { buildFileLinkParentSuffixByPath, fileLinkLabel } from "@von/shared/fileLinks";
 import {
   isMarkdownFileLinkLabel,
   isWindowsDrivePathHref,
@@ -13,21 +13,21 @@ import {
   extractMarkdownLinkHrefs,
   inlineCodeFilePathCandidate,
   parseMarkdownSandboxFileLink,
-} from "@deckcode/shared/markdownLinks";
-import { taskListMarkerOffset } from "@deckcode/shared/markdownTaskEdits";
-import { isHostPath, resolveWorkspaceFilePath } from "@deckcode/shared/path";
+} from "@von/shared/markdownLinks";
+import { taskListMarkerOffset } from "@von/shared/markdownTaskEdits";
+import { isHostPath, resolveWorkspaceFilePath } from "@von/shared/path";
 import { usePullRequestLinking } from "~/hooks/usePullRequestLinking";
 import {
   AuthFilesystemReadScope,
   AuthOrchestrationOperateScope,
   SOURCE_CONTROL_MEDIA_ASSET,
-} from "@deckcode/contracts";
-import { chatMarkdownImageSource } from "@deckcode/shared/markdownHast";
+} from "@von/contracts";
+import { chatMarkdownImageSource } from "@von/shared/markdownHast";
 import { useAtomValue } from "@effect/atom-react";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextClipboardHtml,
-} from "@deckcode/shared/composerContextClipboard";
+} from "@von/shared/composerContextClipboard";
 import {
   FileSpreadsheetIcon,
   FileTextIcon,
@@ -53,23 +53,23 @@ import {
   type ScopedThreadRef,
   type ServerProviderSkill,
   type ThreadPullRequestKey,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
-import { scopedThreadKey } from "@deckcode/client-runtime/environment";
+} from "@von/client-runtime/state/runtime";
+import { scopedThreadKey } from "@von/client-runtime/environment";
 import type {
   CodexArtifactTemplate,
   CodexArtifactTemplateKind,
-} from "@deckcode/shared/codexArtifactTemplates";
-import { codexArtifactTemplatePresentationLabel } from "@deckcode/shared/codexArtifactTemplatesCopy";
+} from "@von/shared/codexArtifactTemplates";
+import { codexArtifactTemplatePresentationLabel } from "@von/shared/codexArtifactTemplatesCopy";
 import {
   classifyMarkdownImageSource,
   markdownImageSourceFragment,
-} from "@deckcode/client-runtime/markdown-images";
-import { mediaUrlReference } from "@deckcode/client-runtime/media-reference";
-import { mediaKindFromPath, mediaMimeTypeFromExtension } from "@deckcode/shared/mediaPreview";
+} from "@von/client-runtime/markdown-images";
+import { mediaUrlReference } from "@von/client-runtime/media-reference";
+import { mediaKindFromPath, mediaMimeTypeFromExtension } from "@von/shared/mediaPreview";
 import { InlineAudioPreview } from "../files/InlineAudioPreview";
 import { HostImageUrlContext } from "../chat/media/hostImageUrl";
 import * as Cause from "effect/Cause";
@@ -88,12 +88,12 @@ import React, {
   useState,
   type ReactNode,
 } from "react";
-import { parseAssistantCitationHref } from "@deckcode/shared/assistantCitations";
-import { parseComposerContextHref } from "@deckcode/shared/composerContextReferences";
-import { parseThreadLinkHref } from "@deckcode/shared/threadLinks";
+import { parseAssistantCitationHref } from "@von/shared/assistantCitations";
+import { parseComposerContextHref } from "@von/shared/composerContextReferences";
+import { parseThreadLinkHref } from "@von/shared/threadLinks";
 import { AssistantCitationEmbed } from "../chat/media/AssistantCitationChip";
 import { MarkdownThreadLink } from "../chat/markdown/MarkdownThreadLink";
-import { artifactTemplateFromHastProperties } from "@deckcode/shared/codexArtifactTemplates";
+import { artifactTemplateFromHastProperties } from "@von/shared/codexArtifactTemplates";
 import {
   decodeMarkdownLinkEscapes,
   renderCodexInlineDirectivesAsMarkdown,
@@ -175,13 +175,13 @@ import {
   pickWorkspaceLinkMatch,
   WORKSPACE_BASENAME_LOOKUP_LIMIT,
   workspaceLinkLookupQuery,
-} from "@deckcode/client-runtime/workspace-basename-lookup";
-import { resolvePullRequestPreviewTarget } from "@deckcode/client-runtime/change-request-links";
+} from "@von/client-runtime/workspace-basename-lookup";
+import { resolvePullRequestPreviewTarget } from "@von/client-runtime/change-request-links";
 import {
   mayContainStandaloneIssueLink,
   resolveIssueLinkTarget,
-} from "@deckcode/client-runtime/issue-links";
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
+} from "@von/client-runtime/issue-links";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
 import { useOpenChangeRequestLink } from "~/lib/openPullRequestLink";
 import { textDirection } from "~/utils/textDirection";
 import { useOpenLink } from "../../browser/useOpenLink";
@@ -206,8 +206,8 @@ import {
   withProperties,
 } from "../chat/markdown/markdownIslands";
 import type { Element as HastElement } from "hast";
-import { matchInlineSkills } from "@deckcode/shared/inlineSkills";
-import { collectComposerModelMentions } from "@deckcode/client-runtime/composer-model-mentions";
+import { matchInlineSkills } from "@von/shared/inlineSkills";
+import { collectComposerModelMentions } from "@von/client-runtime/composer-model-mentions";
 import { splitMarkdownBlocks } from "../chat/markdown/markdownStreamBlocks";
 import { MarkdownMermaidCodeBlock } from "../chat/markdown/MarkdownMermaidCodeBlock";
 import { MarkdownMarkdownCodeBlock } from "../chat/markdown/MarkdownMarkdownCodeBlock";

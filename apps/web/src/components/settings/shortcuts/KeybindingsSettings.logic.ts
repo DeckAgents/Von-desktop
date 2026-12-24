@@ -6,13 +6,13 @@ import {
   type KeybindingWhenNode,
   type ResolvedKeybindingRule,
   type ResolvedKeybindingsConfig,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   DEFAULT_RESOLVED_KEYBINDINGS,
   parseKeybindingShortcut,
   parseKeybindingWhenExpression,
   US_SHIFTED_TO_UNSHIFTED_KEYS,
-} from "@deckcode/shared/keybindings";
+} from "@von/shared/keybindings";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "../../../i18n/messages";

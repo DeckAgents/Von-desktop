@@ -1,5 +1,5 @@
 // @effect-diagnostics nodeBuiltinImport:off -- Test fixture creates a temporary workspace directory on disk.
-import { ProjectId } from "@deckcode/contracts";
+import { ProjectId } from "@von/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as NodeFSP from "node:fs/promises";
 import * as NodeOS from "node:os";

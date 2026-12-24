@@ -1,4 +1,4 @@
-import type { EnvironmentId, VcsRef as ContractVcsRef } from "@deckcode/contracts";
+import type { EnvironmentId, VcsRef as ContractVcsRef } from "@von/contracts";
 
 export interface VcsRefTarget {
   readonly environmentId: EnvironmentId | null;

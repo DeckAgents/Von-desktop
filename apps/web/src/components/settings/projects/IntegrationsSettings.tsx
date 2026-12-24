@@ -1,4 +1,4 @@
-import { managedCapabilityDenial } from "@deckcode/client-runtime/contract-labels";
+import { managedCapabilityDenial } from "@von/client-runtime/contract-labels";
 import { DeviceHostUpdates } from "../../device/DeviceHostUpdates";
 import { DeviceToolVersions } from "../../device/DeviceToolVersions";
 import { useScopedSettings, useUpdateScopedSettings } from "../layout/useScopedSettings";
@@ -35,10 +35,10 @@ import {
   type BrowserImportSource,
   type PreviewAppearancePreference,
   type PreviewViewportSetting,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { usePrimaryManagedPolicy } from "~/state/managedPolicy";
-import { isValidSearchUrlTemplate } from "@deckcode/shared/preview";
-import { PREVIEW_VIEWPORT_PRESETS } from "@deckcode/shared/previewViewport";
+import { isValidSearchUrlTemplate } from "@von/shared/preview";
+import { PREVIEW_VIEWPORT_PRESETS } from "@von/shared/previewViewport";
 import { MoreVertical, Plus as PlusIcon } from "lucide-react";
 import * as Schema from "effect/Schema";
 import { useRef, useState } from "react";
@@ -56,7 +56,7 @@ import { useAtomCommand } from "~/state/use-atom-command";
 import { formatEnvironmentQueryError } from "~/state/query";
 import { previewEnvironment } from "~/state/preview";
 import { useServerConfigs } from "~/state/entities";
-import { squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
+import { squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
 import {
   AgentDeviceSetupStatus,
   DeviceHubSetupStatus,

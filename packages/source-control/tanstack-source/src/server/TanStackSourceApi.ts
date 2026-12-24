@@ -70,7 +70,7 @@ export class TanStackSourceApi extends Context.Service<
       input: TanStackSourceApiRequest,
     ) => Effect.Effect<TanStackSourceApiResponse, TanStackSourceApiError>;
   }
->()("@deckcode/source-control-tanstack-source/server/TanStackSourceApi") {}
+>()("@von/source-control-tanstack-source/server/TanStackSourceApi") {}
 
 const decodeProblem = Schema.decodeUnknownOption(
   Schema.fromJsonString(

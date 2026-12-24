@@ -1,5 +1,5 @@
-import * as ProviderHost from "@deckcode/provider-core/server/ProviderHost";
-import { ProviderCredentialError } from "@deckcode/provider-core/server/errors";
+import * as ProviderHost from "@von/provider-core/server/ProviderHost";
+import { ProviderCredentialError } from "@von/provider-core/server/errors";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

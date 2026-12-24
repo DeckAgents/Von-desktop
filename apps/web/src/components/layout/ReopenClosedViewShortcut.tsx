@@ -1,12 +1,12 @@
 import { m } from "../../i18n/messages";
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
 import {
   scopeProjectRef,
   scopedThreadKey,
   scopeThreadRef,
-} from "@deckcode/client-runtime/environment";
-import type { ScopedThreadRef } from "@deckcode/contracts";
+} from "@von/client-runtime/environment";
+import type { ScopedThreadRef } from "@von/contracts";
 import { linkOptions, useNavigate, useParams, useRouter } from "@tanstack/react-router";
 import { useGT } from "gt-react";
 import { useEffect, useEffectEvent, useRef } from "react";

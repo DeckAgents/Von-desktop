@@ -1,4 +1,4 @@
-import { ProviderDriverKind } from "@deckcode/contracts";
+import { ProviderDriverKind } from "@von/contracts";
 import {
   makeCachedProviderMaintenanceResolution,
   makePackageManagedProviderMaintenanceResolver,
@@ -6,9 +6,9 @@ import {
   resolveProviderMaintenanceCapabilitiesEffect,
   type ProviderMaintenanceCapabilities,
   type ProviderMaintenanceResolverServices,
-} from "@deckcode/provider-core/server/maintenanceResolver";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { fromLenientJson } from "@deckcode/shared/schemaJson";
+} from "@von/provider-core/server/maintenanceResolver";
+import * as HostProcess from "@von/shared/HostProcess";
+import { fromLenientJson } from "@von/shared/schemaJson";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";

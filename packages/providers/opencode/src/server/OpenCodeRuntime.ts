@@ -1,7 +1,7 @@
-import { resolveProviderProbeTimeoutMs } from "@deckcode/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@von/provider-core/server/snapshotProbe";
 import * as NodeURL from "node:url";
 
-import type { ChatAttachment, ModelSelection, ProviderApprovalDecision } from "@deckcode/contracts";
+import type { ChatAttachment, ModelSelection, ProviderApprovalDecision } from "@von/contracts";
 import {
   createOpencodeClient,
   type Agent,
@@ -32,19 +32,19 @@ import * as Base64Url from "effect/encoding/Base64Url";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { signalProcessGroup } from "@deckcode/provider-core/server/processGroup";
-import { isWindowsCommandNotFound } from "@deckcode/provider-core/server/snapshotProbe";
+import { signalProcessGroup } from "@von/provider-core/server/processGroup";
+import { isWindowsCommandNotFound } from "@von/provider-core/server/snapshotProbe";
 import * as OpenCodeServerLedger from "./OpenCodeServerLedger.ts";
-import { collectStreamAsString } from "@deckcode/provider-core/server/snapshotProbe";
-import * as NetService from "@deckcode/shared/Net";
-import { AgentScope } from "@deckcode/shared/AgentScope";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import { collectStreamAsString } from "@von/provider-core/server/snapshotProbe";
+import * as NetService from "@von/shared/Net";
+import { AgentScope } from "@von/shared/AgentScope";
+import * as HostProcess from "@von/shared/HostProcess";
 import {
   DEFAULT_VARIANT_CHOICE_ID,
   getModelSelectionStringOptionValue,
-} from "@deckcode/shared/model";
-import { parseSemver } from "@deckcode/shared/semver";
-import { resolveSpawnCommand } from "@deckcode/shared/shell";
+} from "@von/shared/model";
+import { parseSemver } from "@von/shared/semver";
+import { resolveSpawnCommand } from "@von/shared/shell";
 const encodeUnknownJsonStringExit = Schema.encodeUnknownExit(Schema.fromJsonString(Schema.Unknown));
 const OPENCODE_EMPTY_CONFIG_CONTENT = "{}";
 
@@ -369,7 +369,7 @@ export class OpenCodeRuntime extends Context.Service<
       client: OpencodeClient,
     ) => Effect.Effect<ReadonlyArray<OpenCodeSkill>, OpenCodeRuntimeError>;
   }
->()("@deckcode/provider-opencode/server/OpenCodeRuntime") {}
+>()("@von/provider-opencode/server/OpenCodeRuntime") {}
 
 export function parseServerUrlFromOutput(output: string): string | null {
   // The last element is an unfinished line; a chunk can end mid-URL.

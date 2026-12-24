@@ -39,7 +39,7 @@ import {
 } from "./WorkflowForge.ts";
 import { subjectSet } from "./runReferences.ts";
 import * as WorkflowStore from "./WorkflowStore.ts";
-import { withoutRoutineSpans } from "@deckcode/shared/observability";
+import { withoutRoutineSpans } from "@von/shared/observability";
 
 /** A step that could not be completed. Its run is paused until someone resumes it. */
 export class StepFailed extends Schema.TaggedError<StepFailed>()("StepFailed", {
@@ -83,7 +83,7 @@ export class RunContext extends Context.Service<
     /** Hands out the places a pause gave back. */
     readonly placesFreed: Effect.Effect<void>;
   }
->()("deck/workflows/workflow/RunContext") {}
+>()("von/workflows/workflow/RunContext") {}
 
 /** What a workflow body may require: the run it is in, the engine, and somewhere to run agents. */
 export type InRun =
@@ -681,7 +681,7 @@ export const wait = <A, I>(
 
 /** The pools the code running here holds a place in, and what took each. */
 const PoolsHeld = Context.Reference<ReadonlyMap<string, "within" | "concurrency">>(
-  "deck/workflows/workflow/PoolsHeld",
+  "von/workflows/workflow/PoolsHeld",
   { defaultValue: () => new Map() },
 );
 

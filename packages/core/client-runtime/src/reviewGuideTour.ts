@@ -2,8 +2,8 @@ import type { FileDiffMetadata } from "@pierre/diffs";
 import type {
   PullRequestReviewGuideExcerpt,
   PullRequestReviewGuideStop,
-} from "@deckcode/contracts";
-import { quoteGitPatchPath } from "@deckcode/shared/gitPatchPath";
+} from "@von/contracts";
+import { quoteGitPatchPath } from "@von/shared/gitPatchPath";
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";
 

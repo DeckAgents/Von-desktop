@@ -27,13 +27,13 @@ export interface RelayClientTracingResource {
 }
 
 export class RelayClientTracer extends Context.Reference(
-  "@deckcode/shared/relayTracing/RelayClientTracer",
+  "@von/shared/relayTracing/RelayClientTracer",
   {
     defaultValue: () => Option.none<Tracer.Tracer>(),
   },
 ) {}
 
-class LocalTracer extends Context.Reference("@deckcode/shared/relayTracing/LocalTracer", {
+class LocalTracer extends Context.Reference("@von/shared/relayTracing/LocalTracer", {
   defaultValue: () => Option.none<Tracer.Tracer>(),
 }) {}
 

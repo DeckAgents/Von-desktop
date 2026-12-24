@@ -1,21 +1,21 @@
 import { useComposerAttachmentActions } from "./use-composer-attachment-actions";
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
 import * as Effect from "effect/Effect";
 import * as Dialog from "../components/ui/Dialog";
-import { AuthOrchestrationOperateScope } from "@deckcode/contracts";
+import { AuthOrchestrationOperateScope } from "@von/contracts";
 import { readEnvironmentScope } from "./session";
 import { useAtomValue } from "@effect/atom-react";
-import { compactBeforeSendTokens } from "@deckcode/client-runtime/state/context-window";
-import { threadRuntimeIsActive } from "@deckcode/client-runtime/state/shell";
+import { compactBeforeSendTokens } from "@von/client-runtime/state/context-window";
+import { threadRuntimeIsActive } from "@von/client-runtime/state/shell";
 import {
   runStopRequested,
   threadSteersDuringCompaction,
-} from "@deckcode/client-runtime/state/thread-workflows";
-import { resolvePendingHandoff } from "@deckcode/client-runtime/handoff";
+} from "@von/client-runtime/state/thread-workflows";
+import { resolvePendingHandoff } from "@von/client-runtime/handoff";
 import {
   announcedRun,
   isDetailBehindShell,
-} from "@deckcode/client-runtime/state/thread-activity-announcement";
+} from "@von/client-runtime/state/thread-activity-announcement";
 import {
   canResumeThread,
   deriveProviderSubagentStatus,
@@ -26,7 +26,7 @@ import {
   deriveThreadActivityRun,
   deriveThreadRuntime,
   threadRuntimeHasInterruptibleRun,
-} from "@deckcode/client-runtime/state/thread-execution";
+} from "@von/client-runtime/state/thread-execution";
 import { useEffect, useRef, useState } from "react";
 
 import {
@@ -39,17 +39,17 @@ import {
   type RuntimeMode,
   type ScopedThreadRef,
   type ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 import {
   parseCodexFeedbackCommand,
   submitCodexFeedback,
   type CodexFeedbackSubmission,
-} from "@deckcode/client-runtime/state/threads";
-import { resolveThreadWorkingStartedAt } from "@deckcode/client-runtime/state/models";
-import { deriveThreadTitleSeed } from "@deckcode/client-runtime/operations";
-import { upgradeLegacyContextMessage } from "@deckcode/shared/composerContextLegacy";
-import { restoreAttachmentOnlyBootstrapPrompt } from "@deckcode/shared/composerContextReferences";
+} from "@von/client-runtime/state/threads";
+import { resolveThreadWorkingStartedAt } from "@von/client-runtime/state/models";
+import { deriveThreadTitleSeed } from "@von/client-runtime/operations";
+import { upgradeLegacyContextMessage } from "@von/shared/composerContextLegacy";
+import { restoreAttachmentOnlyBootstrapPrompt } from "@von/shared/composerContextReferences";
 import {
   composerContextSendBlockReason,
   reidentifyComposerContext,
@@ -105,16 +105,16 @@ import {
   useComposerDraft,
   useComposerDraftSettings,
 } from "./use-composer-drafts";
-import { isClearComposerCommand, parseSideChatCommand } from "@deckcode/shared/composerTrigger";
-import { orchestrationV2WorktreePending } from "@deckcode/shared/orchestrationV2ThreadError";
+import { isClearComposerCommand, parseSideChatCommand } from "@von/shared/composerTrigger";
+import { orchestrationV2WorktreePending } from "@von/shared/orchestrationV2ThreadError";
 import {
   compactionBlocksSteering,
   resolveComposerDispatchMode,
   type ActiveTurnComposerAction,
-} from "@deckcode/client-runtime/state/composer-dispatch";
+} from "@von/client-runtime/state/composer-dispatch";
 import { Atom } from "effect/reactivity";
 import { AsyncResult } from "effect/reactivity";
-import { settlePromise, squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
+import { settlePromise, squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
 import { prepareTurnAttachments } from "../lib/attachmentUpload";
 import { DEFAULT_FOLLOW_UP_BEHAVIOR } from "../lib/followUpBehavior";
 import { mobilePreferencesAtom } from "./preferences";

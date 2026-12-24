@@ -1,4 +1,4 @@
-import type { AuthConnectDevice } from "@deckcode/contracts";
+import type { AuthConnectDevice } from "@von/contracts";
 
 /**
  * Von Connect device keys first seen on a host after `seenThrough`, a host-clock watermark each

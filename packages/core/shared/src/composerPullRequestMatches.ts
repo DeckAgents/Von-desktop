@@ -1,4 +1,4 @@
-import type { ThreadPullRequestKey, ThreadPullRequestLink } from "@deckcode/contracts";
+import type { ThreadPullRequestKey, ThreadPullRequestLink } from "@von/contracts";
 
 import { visibleThreadPullRequests } from "./threadPullRequests.ts";
 

@@ -1,8 +1,8 @@
-import { type EnvironmentId, type ReviewInboxItem, WS_METHODS } from "@deckcode/contracts";
+import { type EnvironmentId, type ReviewInboxItem, WS_METHODS } from "@von/contracts";
 import {
   createEnvironmentRpcCommand,
   createEnvironmentRpcQueryAtomFamily,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import { useState } from "react";
 import { Pressable, TextInput, View } from "react-native";
 import { T, useGT } from "gt-react-native";

@@ -1,6 +1,6 @@
-import type { EnvironmentId, UsageLimitsReport } from "@deckcode/contracts";
-import type { TimestampFormat } from "@deckcode/contracts/settings";
-import { limitsNotice } from "@deckcode/shared/usageLimitsCopy";
+import type { EnvironmentId, UsageLimitsReport } from "@von/contracts";
+import type { TimestampFormat } from "@von/contracts/settings";
+import { limitsNotice } from "@von/shared/usageLimitsCopy";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { GaugeIcon } from "lucide-react";
 

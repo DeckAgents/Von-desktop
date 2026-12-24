@@ -1,4 +1,4 @@
-import { MCP_APP_DOCUMENT_MESSAGE } from "@deckcode/shared/mcpApp";
+import { MCP_APP_DOCUMENT_MESSAGE } from "@von/shared/mcpApp";
 
 const MAX_UNCONFIRMED_MESSAGES = 256;
 

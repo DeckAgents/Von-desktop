@@ -1,5 +1,5 @@
-import type { ProjectEntry } from "@deckcode/contracts";
-import { isWindowsAbsolutePath, isHostPath } from "@deckcode/shared/path";
+import type { ProjectEntry } from "@von/contracts";
+import { isWindowsAbsolutePath, isHostPath } from "@von/shared/path";
 
 export interface FileBreadcrumb {
   label: string;

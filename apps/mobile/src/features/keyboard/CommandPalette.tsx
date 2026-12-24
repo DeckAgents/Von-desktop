@@ -8,9 +8,9 @@ import {
   threadSearchSubject,
   type EnvironmentThreadSearchMatch,
   type ShownOrder,
-} from "@deckcode/client-runtime/state/thread-search";
-import { isShownUnderParent } from "@deckcode/client-runtime/state/threads";
-import { THREAD_JUMP_KEYBINDING_COMMANDS } from "@deckcode/contracts";
+} from "@von/client-runtime/state/thread-search";
+import { isShownUnderParent } from "@von/client-runtime/state/threads";
+import { THREAD_JUMP_KEYBINDING_COMMANDS } from "@von/contracts";
 import {
   foldSearchQuery,
   PALETTE_MESSAGE_LIMIT,
@@ -18,8 +18,8 @@ import {
   splitSearchText,
   pickedQuery,
   threadRecentUse,
-} from "@deckcode/shared/paletteSearch";
-import { searchMatchHintLabel } from "@deckcode/shared/paletteSearchCopy";
+} from "@von/shared/paletteSearch";
+import { searchMatchHintLabel } from "@von/shared/paletteSearchCopy";
 import { T, useGT, useMessages } from "gt-react-native";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {

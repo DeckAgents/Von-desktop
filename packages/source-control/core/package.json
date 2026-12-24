@@ -1,5 +1,5 @@
 {
-  "name": "@deckcode/source-control-core",
+  "name": "@von/source-control-core",
   "private": true,
   "type": "module",
   "exports": {
@@ -65,8 +65,8 @@
     "test": "vp test run --config ../../../vite.config.ts --dir ."
   },
   "dependencies": {
-    "@deckcode/contracts": "workspace:*",
-    "@deckcode/shared": "workspace:*",
+    "@von/contracts": "workspace:*",
+    "@von/shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

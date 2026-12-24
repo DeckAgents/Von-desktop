@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@deckcode/contracts";
+import type { ScopedThreadRef } from "@von/contracts";
 import { useEffect } from "react";
 
 import { restoreFocusOnThreadEnter } from "../../../lib/terminalFocus";

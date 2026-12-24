@@ -35,15 +35,15 @@ import {
   type OrchestrationV2TurnItem,
   type TerminalMetadataStreamEvent,
   type ResolvedKeybindingsConfig,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import type {
   ConnectionAttemptError,
   ConnectionCatalogEntry,
   EnvironmentConnectionLease,
   RouteCheck,
-} from "@deckcode/client-runtime/connection";
-import type { WsRpcProtocolClient } from "@deckcode/client-runtime/rpc";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@deckcode/shared/keybindings";
+} from "@von/client-runtime/connection";
+import type { WsRpcProtocolClient } from "@von/client-runtime/rpc";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@von/shared/keybindings";
 import { APP_VERSION } from "~/theme/branding";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";

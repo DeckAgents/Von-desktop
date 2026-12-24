@@ -1,4 +1,4 @@
-import { ProjectId, ThreadId } from "@deckcode/contracts";
+import { ProjectId, ThreadId } from "@von/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

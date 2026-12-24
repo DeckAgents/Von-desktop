@@ -1,6 +1,6 @@
-import { scopeThreadRef } from "@deckcode/client-runtime/environment";
-import { workflowReferenceLabel } from "@deckcode/client-runtime/workflows";
-import { EnvironmentId, ThreadId, type WorkflowRunReference } from "@deckcode/contracts";
+import { scopeThreadRef } from "@von/client-runtime/environment";
+import { workflowReferenceLabel } from "@von/client-runtime/workflows";
+import { EnvironmentId, ThreadId, type WorkflowRunReference } from "@von/contracts";
 import { useGT } from "gt-react";
 import { BotIcon, Maximize2Icon, XIcon } from "lucide-react";
 

@@ -1,4 +1,4 @@
-import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
+import type { EnvironmentProject } from "@von/client-runtime/state/shell";
 import {
   foldSearchQuery,
   PALETTE_SECONDARY_LIMIT,
@@ -10,7 +10,7 @@ import {
   type SearchRange,
   type SearchTermsMatch,
   type ThreadSearchSubject,
-} from "@deckcode/shared/paletteSearch";
+} from "@von/shared/paletteSearch";
 
 export interface CommandPaletteItem {
   readonly key: string;

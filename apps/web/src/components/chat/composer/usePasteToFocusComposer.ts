@@ -1,11 +1,11 @@
 import { pasteTextToFocusComposer, shouldRedirectInputToComposer } from "./composerFocusRedirect";
-import { isPasteAsTextShortcut } from "@deckcode/client-runtime/text-paste";
+import { isPasteAsTextShortcut } from "@von/client-runtime/text-paste";
 import { useEffect, useRef } from "react";
 import { isMacPlatform } from "../../../lib/utils";
 import { isCommandPaletteOpen } from "../../../stores/commandPaletteBus";
 import { getTerminalFocusOwner } from "../../../lib/terminalFocus";
 import { isInSideChatPane } from "../../../lib/sideChatPane";
-import type { ThreadId } from "@deckcode/contracts";
+import type { ThreadId } from "@von/contracts";
 import type { ComposerHandleRef } from "../../../composer/composerHandleContext";
 /**
  * Paste-to-focus: the resting composer blurs on a click into the timeline, so a paste that

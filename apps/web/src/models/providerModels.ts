@@ -7,8 +7,8 @@ import {
   type ProviderInstanceId,
   type ServerProvider,
   type ServerProviderModel,
-} from "@deckcode/contracts";
-import { createModelCapabilities, resolveSelectableModel } from "@deckcode/shared/model";
+} from "@von/contracts";
+import { createModelCapabilities, resolveSelectableModel } from "@von/shared/model";
 
 const EMPTY_CAPABILITIES: ModelCapabilities = createModelCapabilities({
   optionDescriptors: [],

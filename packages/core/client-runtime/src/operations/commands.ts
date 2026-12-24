@@ -1,6 +1,6 @@
 import { msg } from "gt-i18n";
 import { translatableMessage } from "../errors/translatable.ts";
-import { remapComposerContextAttachments } from "@deckcode/shared/composerContextReferences";
+import { remapComposerContextAttachments } from "@von/shared/composerContextReferences";
 import {
   type ThreadLinkedPullRequest,
   CommandId,
@@ -31,9 +31,9 @@ import {
   type ThreadEnvMode,
   type UploadChatAttachment,
   type GuestMessageId,
-} from "@deckcode/contracts";
-import { derivePendingBackgroundWork } from "@deckcode/shared/orchestrationV2PendingBackgroundWork";
-import { visibleThreadPullRequests } from "@deckcode/shared/threadPullRequests";
+} from "@von/contracts";
+import { derivePendingBackgroundWork } from "@von/shared/orchestrationV2PendingBackgroundWork";
+import { visibleThreadPullRequests } from "@von/shared/threadPullRequests";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
@@ -152,7 +152,7 @@ export interface VisitThreadInput extends ThreadCommandInput {
 export type MarkThreadUnreadInput = ThreadCommandInput;
 
 export interface UpdateThreadMetadataInput extends ThreadCommandInput {
-  readonly limitRecovery?: import("@deckcode/contracts").OrchestrationV2LimitRecoveryUpdate | null;
+  readonly limitRecovery?: import("@von/contracts").OrchestrationV2LimitRecoveryUpdate | null;
   readonly title?: string;
   readonly modelSelection?: ModelSelection;
   readonly branch?: string | null;
@@ -201,8 +201,8 @@ export interface StartThreadTurnInput extends ThreadCommandInput {
     readonly role: "user";
     readonly text: string;
     readonly attachments: ReadonlyArray<ChatAttachment | UploadChatAttachment>;
-    readonly context?: import("@deckcode/contracts").OrchestrationMessageContext;
-    readonly idleCompaction?: import("@deckcode/contracts").OrchestrationV2IdleCompaction;
+    readonly context?: import("@von/contracts").OrchestrationMessageContext;
+    readonly idleCompaction?: import("@von/contracts").OrchestrationV2IdleCompaction;
   };
   readonly modelSelection?: ModelSelection;
   readonly titleSeed?: string;
@@ -232,7 +232,7 @@ export interface RespondToThreadApprovalInput extends ThreadCommandInput {
 export interface RespondToThreadUserInputInput extends ThreadCommandInput {
   readonly requestId: RuntimeRequestId;
   readonly answers: ProviderUserInputAnswers;
-  readonly attachmentsByQuestionId?: import("@deckcode/contracts").UserInputAttachments;
+  readonly attachmentsByQuestionId?: import("@von/contracts").UserInputAttachments;
 }
 
 export interface DismissThreadUserInputInput extends ThreadCommandInput {
@@ -295,7 +295,7 @@ export interface EditQueuedRunInput extends ThreadCommandInput {
   readonly edit?: {
     readonly messageId: MessageId;
     readonly attachments: ReadonlyArray<ChatAttachment | UploadChatAttachment>;
-    readonly context?: import("@deckcode/contracts").OrchestrationMessageContext;
+    readonly context?: import("@von/contracts").OrchestrationMessageContext;
   };
 }
 

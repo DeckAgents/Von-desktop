@@ -1,4 +1,4 @@
-import { OrchestrationV2ThreadShellJson } from "@deckcode/contracts";
+import { OrchestrationV2ThreadShellJson } from "@von/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

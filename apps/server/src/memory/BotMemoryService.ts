@@ -1,5 +1,5 @@
 import * as NodeCrypto from "node:crypto";
-import { BotId, type BotMemoryFact, IsoDateTime } from "@deckcode/contracts";
+import { BotId, type BotMemoryFact, IsoDateTime } from "@von/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -37,7 +37,7 @@ export interface BotMemoryServiceShape {
 }
 
 export class BotMemoryService extends Context.Service<BotMemoryService, BotMemoryServiceShape>()(
-  "deck/memory/BotMemoryService",
+  "von/memory/BotMemoryService",
 ) {}
 
 const decodeBotId = Schema.decodeSync(BotId);

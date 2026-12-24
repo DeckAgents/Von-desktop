@@ -3,8 +3,8 @@ import {
   parseScopedThreadKey,
   scopeThreadRef,
   scopedThreadKey,
-} from "@deckcode/client-runtime/environment";
-import { type EnvironmentId, type ScopedThreadRef, ThreadId } from "@deckcode/contracts";
+} from "@von/client-runtime/environment";
+import { type EnvironmentId, type ScopedThreadRef, ThreadId } from "@von/contracts";
 import * as Schema from "effect/Schema";
 import { AsyncResult, Atom } from "effect/reactivity";
 

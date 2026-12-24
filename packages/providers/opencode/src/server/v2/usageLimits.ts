@@ -1,9 +1,9 @@
-import type { ServerProviderUsageWindow } from "@deckcode/contracts";
+import type { ServerProviderUsageWindow } from "@von/contracts";
 import {
   clampPercent,
   makeUnavailableUsageLimits,
   makeUsageLimits,
-} from "@deckcode/provider-core/server/usageLimits";
+} from "@von/provider-core/server/usageLimits";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";

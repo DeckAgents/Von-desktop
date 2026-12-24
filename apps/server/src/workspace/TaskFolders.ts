@@ -19,16 +19,16 @@ import {
   type WorkspaceLayoutCommandsResult,
   type WorktreeLayoutCommandKind,
   DECK_PROJECT_FILE_NAME,
-} from "@deckcode/contracts";
-import { resolveProjectSettings } from "@deckcode/shared/projectSettings";
+} from "@von/contracts";
+import { resolveProjectSettings } from "@von/shared/projectSettings";
 import {
   flattenTemporaryWorktreeBranchName,
   isTemporaryWorktreeBranch,
-} from "@deckcode/shared/git";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { windowsSystem32Path } from "@deckcode/shared/windowsSystem";
-import * as KeyedLock from "@deckcode/shared/KeyedLock";
-import { parseT3ProjectFile } from "@deckcode/shared/deckProjectFile";
+} from "@von/shared/git";
+import * as HostProcess from "@von/shared/HostProcess";
+import { windowsSystem32Path } from "@von/shared/windowsSystem";
+import * as KeyedLock from "@von/shared/KeyedLock";
+import { parseT3ProjectFile } from "@von/shared/deckProjectFile";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
@@ -211,7 +211,7 @@ export class TaskFolders extends Context.Service<
       projectId: ProjectId,
     ) => Effect.Effect<WorkspaceLayoutCommandsResult, TaskFolderError>;
   }
->()("deck/workspace/TaskFolders") {}
+>()("von/workspace/TaskFolders") {}
 
 const isTaskFolderError = Schema.is(TaskFolderError);
 
@@ -260,7 +260,7 @@ export const projectCommandsForAgent = (
 };
 
 /** Only `layoutCommand` makes one, so nothing runs that was not checked there. */
-const cleared: unique symbol = Symbol("deck/workspace/TaskFolders/cleared");
+const cleared: unique symbol = Symbol("von/workspace/TaskFolders/cleared");
 interface ClearedLayoutCommand {
   readonly [cleared]: true;
   readonly text: string;

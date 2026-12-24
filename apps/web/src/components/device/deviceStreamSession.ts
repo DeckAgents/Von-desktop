@@ -1,13 +1,13 @@
-import { createCanvasFrameSink } from "@deckcode/client-runtime/device/frame";
-import type { DuoControlState } from "@deckcode/client-runtime/device/duo-control";
+import { createCanvasFrameSink } from "@von/client-runtime/device/frame";
+import type { DuoControlState } from "@von/client-runtime/device/duo-control";
 import {
   createDeviceStreamClient,
   type DeviceScreenSize,
   type DeviceStreamClient,
   type DeviceStreamStatus,
-} from "@deckcode/client-runtime/device/stream";
-import type { DeviceHubAccess } from "@deckcode/client-runtime/state/deviceHubAccess";
-import type { DevicePlatform, EnvironmentId } from "@deckcode/contracts";
+} from "@von/client-runtime/device/stream";
+import type { DeviceHubAccess } from "@von/client-runtime/state/deviceHubAccess";
+import type { DevicePlatform, EnvironmentId } from "@von/contracts";
 import { Atom } from "effect/reactivity";
 
 import { m } from "~/i18n/messages";

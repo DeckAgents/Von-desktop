@@ -1,10 +1,10 @@
-import type { ManagedPolicyDocument } from "@deckcode/contracts";
+import type { ManagedPolicyDocument } from "@von/contracts";
 import {
   WINDOWS_POLICY_KEY,
   WINDOWS_POLICY_GROUPS,
   WINDOWS_POLICY_LISTS,
   WINDOWS_POLICY_VALUES,
-} from "@deckcode/shared/managedPolicyFile";
+} from "@von/shared/managedPolicyFile";
 
 import { knownDriverLabels } from "./managedProviders.ts";
 

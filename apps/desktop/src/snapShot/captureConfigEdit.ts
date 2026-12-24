@@ -1,4 +1,4 @@
-import { parseKeybindingShortcut } from "@deckcode/shared/keybindings";
+import { parseKeybindingShortcut } from "@von/shared/keybindings";
 import { readKdlNodes, type KdlNode } from "./captureConfigKdl.ts";
 import { niriCaptureBinding } from "./linuxCaptureSession.ts";
 

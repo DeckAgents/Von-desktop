@@ -1,9 +1,9 @@
 import { discardComposerDraft } from "../../lib/discardComposerDraft";
-import type { ContextMenuSource } from "@deckcode/contracts";
+import type { ContextMenuSource } from "@von/contracts";
 import { contextMenuSourceOf } from "../../utils/contextMenuSource";
-import { assistantCitationsToPlainText } from "@deckcode/shared/assistantCitations";
-import { replaceComposerContextReferences } from "@deckcode/shared/composerContextReferences";
-import { composerFileLinksToPlainText } from "@deckcode/shared/composerInlineTokens";
+import { assistantCitationsToPlainText } from "@von/shared/assistantCitations";
+import { replaceComposerContextReferences } from "@von/shared/composerContextReferences";
+import { composerFileLinksToPlainText } from "@von/shared/composerInlineTokens";
 import { T, useGT, useMessages } from "gt-react";
 import { SquarePenIcon, XIcon } from "lucide-react";
 import {
@@ -12,8 +12,8 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent,
 } from "react";
-import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
-import type { EnvironmentId } from "@deckcode/contracts";
+import type { EnvironmentProject } from "@von/client-runtime/state/shell";
+import type { EnvironmentId } from "@von/contracts";
 import { useShallow } from "zustand/react/shallow";
 import { terminalContextDisplayLabels } from "~/lib/terminalContext";
 import { cn } from "~/lib/utils";

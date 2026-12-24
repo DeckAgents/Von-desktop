@@ -1,4 +1,4 @@
-import type { ExecutionEnvironmentPlatformOs } from "@deckcode/contracts";
+import type { ExecutionEnvironmentPlatformOs } from "@von/contracts";
 
 export type PendingModifier = "ctrl" | "meta";
 export type HostPlatform = "mac" | "linux" | "windows" | "unknown";

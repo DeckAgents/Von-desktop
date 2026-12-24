@@ -1,5 +1,5 @@
-import { parseGoalCommand } from "@deckcode/contracts";
-import { splitsSurrogatePair } from "@deckcode/shared/assistantCitations";
+import { parseGoalCommand } from "@von/contracts";
+import { splitsSurrogatePair } from "@von/shared/assistantCitations";
 import * as Effect from "effect/Effect";
 import * as JsonSchema from "effect/JsonSchema";
 import * as Result from "effect/Result";

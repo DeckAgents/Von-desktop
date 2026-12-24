@@ -1,13 +1,13 @@
-import { enabledEnvironmentIds } from "@deckcode/client-runtime/state/connections";
+import { enabledEnvironmentIds } from "@von/client-runtime/state/connections";
 import {
   createEnvironmentShellAtoms,
   createEnvironmentShellSummaryAtom,
   createEnvironmentSnapshotAtom,
   EMPTY_SHELL_STATE,
   type EnvironmentShellState,
-} from "@deckcode/client-runtime/state/shell";
+} from "@von/client-runtime/state/shell";
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@deckcode/contracts";
+import type { EnvironmentId } from "@von/contracts";
 import * as Option from "effect/Option";
 import { Atom } from "effect/reactivity";
 

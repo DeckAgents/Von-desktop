@@ -1,5 +1,5 @@
-import { type EnvironmentId, SourceControlProviderKind } from "@deckcode/contracts";
-import { runAtomCommand } from "@deckcode/client-runtime/state/runtime";
+import { type EnvironmentId, SourceControlProviderKind } from "@von/contracts";
+import { runAtomCommand } from "@von/client-runtime/state/runtime";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
 import { StarIcon } from "lucide-react";

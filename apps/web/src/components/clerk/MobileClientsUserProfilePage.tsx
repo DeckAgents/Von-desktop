@@ -1,4 +1,4 @@
-import type { RelayClientDeviceRecord } from "@deckcode/contracts/relay";
+import type { RelayClientDeviceRecord } from "@von/contracts/relay";
 import { T, useGT, useMessages } from "gt-react";
 import { SmartphoneIcon } from "lucide-react";
 

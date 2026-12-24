@@ -7,9 +7,9 @@ import {
   agentScopeCommand,
   type AgentScopeShape,
   type AgentSystemdScope,
-} from "@deckcode/shared/AgentScope";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { resolveCommandPath } from "@deckcode/shared/shell";
+} from "@von/shared/AgentScope";
+import * as HostProcess from "@von/shared/HostProcess";
+import { resolveCommandPath } from "@von/shared/shell";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";

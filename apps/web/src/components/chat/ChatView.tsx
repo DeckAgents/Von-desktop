@@ -1,6 +1,6 @@
 import { m } from "../../i18n/messages";
 import * as DateTime from "effect/DateTime";
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { T, useGT, useMessages } from "gt-react";
 import { ChildThreadApprovals } from "./cards/ChildThreadApprovals";
 import {
@@ -8,9 +8,9 @@ import {
   draftSupportedRuntimeModes,
 } from "./composer/runtimeModeConfig";
 import { workspaceAreaProps } from "../../lib/workspaceFocus";
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
-import { resolveNewThreadModelSelection } from "@deckcode/shared/usageLimits";
-import { queuedRunEditBlockedReason } from "@deckcode/client-runtime/queued-run-edit";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
+import { resolveNewThreadModelSelection } from "@von/shared/usageLimits";
+import { queuedRunEditBlockedReason } from "@von/client-runtime/queued-run-edit";
 import { ScrollToEndButton, WorkspaceFileDropOverlay } from "./timeline/TimelineOverlays";
 import { useEnvironmentQuery } from "../../state/query";
 import { reviewInboxList } from "../review/reviewInboxState";
@@ -20,7 +20,7 @@ import { configuredHostedAppUrl } from "../../utils/hostedPairing";
 import {
   announcedRun,
   isDetailBehindShell,
-} from "@deckcode/client-runtime/state/thread-activity-announcement";
+} from "@von/client-runtime/state/thread-activity-announcement";
 import {
   deriveAvailableRevertTurnCounts,
   deriveThreadPendingBackgroundTasks,
@@ -59,10 +59,10 @@ import { useLogicalProjectEnvironments } from "../../hooks/useLogicalProjectEnvi
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { RightPanelSurfaceContent } from "./workspace/RightPanelSurfaceContent";
 import { usePendingThreadRequests } from "./composer/usePendingThreadRequests";
-import { isScratchProject } from "@deckcode/client-runtime/state/projects";
-import { resolveWorktreeRepositorySelection } from "@deckcode/client-runtime/state/thread-repositories";
-import { visibleThreadPullRequests } from "@deckcode/shared/threadPullRequests";
-import type { UsageLimitSourceSnapshots } from "@deckcode/contracts";
+import { isScratchProject } from "@von/client-runtime/state/projects";
+import { resolveWorktreeRepositorySelection } from "@von/client-runtime/state/thread-repositories";
+import { visibleThreadPullRequests } from "@von/shared/threadPullRequests";
+import type { UsageLimitSourceSnapshots } from "@von/contracts";
 import { feedbackBannerItem } from "./composer/ComposerFeedback";
 import { freshSessionBannerItem } from "./composer/ComposerFreshSession";
 import { heldComposerSendBannerItem } from "./composer/ComposerHeldSendBanner";
@@ -93,7 +93,7 @@ import {
   ProviderInteractionMode,
   resolveIdleCompaction,
   RuntimeMode,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   canResumeThread,
   deriveProviderSubagentStatus,
@@ -107,17 +107,17 @@ import {
   presentProviderStarting,
   deriveThreadStructureRuntime,
   limitRecoveryOwnsSnooze,
-} from "@deckcode/client-runtime/state/thread-execution";
+} from "@von/client-runtime/state/thread-execution";
 import {
   resolveWorkflowOpening,
   workflowOpeningParentThreadId,
-} from "@deckcode/client-runtime/state/subagentRuntime";
+} from "@von/client-runtime/state/subagentRuntime";
 import {
   getUserQueuedThreadRuns,
   threadCanSteer,
   threadSupportsProviderHandoff,
-} from "@deckcode/client-runtime/state/thread-workflows";
-import { resolvePendingHandoff } from "@deckcode/client-runtime/handoff";
+} from "@von/client-runtime/state/thread-workflows";
+import { resolvePendingHandoff } from "@von/client-runtime/handoff";
 import {
   resolveConversationChromePolicy,
   useConversationCapabilities,
@@ -131,19 +131,19 @@ import {
   isCompleteTurnItemRow,
   shouldShowLoadEarlierControl,
   type CodexFeedbackSubmission,
-} from "@deckcode/client-runtime/state/threads";
+} from "@von/client-runtime/state/threads";
 import {
   parseScopedThreadKey,
   scopedThreadKey,
   scopeProjectRef,
   scopeThreadRef,
-} from "@deckcode/client-runtime/environment";
-import { formatModelSlugName, resolveSelectableModel } from "@deckcode/shared/model";
-import { projectScriptCwd, resolveProjectScripts } from "@deckcode/shared/projectScripts";
-import { resolveProjectSettings } from "@deckcode/shared/projectSettings";
-import { orchestrationV2WorktreePending } from "@deckcode/shared/orchestrationV2ThreadError";
-import { resolveThreadReferenceCopyTarget } from "@deckcode/client-runtime/thread-reference";
-import { resolveTerminalSessionLabel } from "@deckcode/shared/terminalLabelsCopy";
+} from "@von/client-runtime/environment";
+import { formatModelSlugName, resolveSelectableModel } from "@von/shared/model";
+import { projectScriptCwd, resolveProjectScripts } from "@von/shared/projectScripts";
+import { resolveProjectSettings } from "@von/shared/projectSettings";
+import { orchestrationV2WorktreePending } from "@von/shared/orchestrationV2ThreadError";
+import { resolveThreadReferenceCopyTarget } from "@von/client-runtime/thread-reference";
+import { resolveTerminalSessionLabel } from "@von/shared/terminalLabelsCopy";
 import { useAtomValue } from "@effect/atom-react";
 import {
   type CSSProperties,
@@ -171,7 +171,7 @@ import {
   mapAtomCommandResult,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import { AsyncResult } from "effect/reactivity";
 import { isElectron } from "../../env";
 import { useActiveThreadRef } from "../../hooks/useActiveThreadRef";
@@ -228,7 +228,7 @@ import { BranchToolbar, type BranchToolbarHandle } from "../branch/BranchToolbar
 import { ComposerContextPermissions } from "../composer/ComposerContextPermissions";
 import { makeWorkspaceFileDropHandlers } from "./workspace/workspaceFileDrop";
 import { isEditableFocused } from "../../lib/editableFocus";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@deckcode/shared/keybindings";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@von/shared/keybindings";
 import { shortcutLabelForCommand } from "../../utils/keybindings";
 import { cn } from "~/lib/utils";
 import { COLLAPSED_SIDEBAR_TITLEBAR_INSET_CLASS } from "~/theme/workspaceTitlebar";
@@ -263,7 +263,7 @@ import { draftModelSelectionApplies, threadHasStarted } from "../../lib/chatThre
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@deckcode/client-runtime/state/project-grouping";
+} from "@von/client-runtime/state/project-grouping";
 import {
   isSameSidebarThreadRef,
   useSidebarPendingFileDropStore,
@@ -290,7 +290,7 @@ import { threadEnvironment } from "../../state/threads";
 import {
   resolveProviderSkillsForCwd,
   resolveProvidersForCwd,
-} from "@deckcode/client-runtime/providerSkills";
+} from "@von/client-runtime/providerSkills";
 import { chatGitStatusAtom, NO_CHAT_GIT_STATUS_ATOM, vcsEnvironment } from "../../state/vcs";
 import {
   type EnvironmentPresentation,
@@ -334,7 +334,7 @@ import { getTriggerDisplayModelName } from "./model-picker/providerIconUtils";
 import { resolveScrollToEndClearance } from "../composer/composerFooterLayout";
 import { ChatHeader } from "./workspace/ChatHeader";
 import { useSideChat } from "./workspace/useSideChat";
-import { sideThreadComposer, sideThreadKindOf } from "@deckcode/client-runtime/side-thread";
+import { sideThreadComposer, sideThreadKindOf } from "@von/client-runtime/side-thread";
 import { useOpenSurfaceInMainView } from "../../hooks/useOpenSurfaceInMainView";
 import { useRemoteOpenState } from "~/utils/remoteOpen";
 import { shouldShowOpenInPicker } from "./workspace/OpenInPicker.logic";
@@ -383,7 +383,7 @@ import {
   hasDismissedResumeCompaction,
   latestProviderTurnTokenUsage,
   shouldOfferResumeCompaction,
-} from "@deckcode/client-runtime/state/context-window";
+} from "@von/client-runtime/state/context-window";
 import {
   MOBILE_COMPOSER_VIEW_TRANSITION_NAME,
   MOBILE_DRAFT_HEADLINE_VIEW_TRANSITION_NAME,
@@ -406,7 +406,7 @@ import {
 } from "./ChatView.logic";
 import { useLocalStorage } from "~/hooks/useLocalStorage";
 import { useComposerHandleContext } from "../../composer/composerHandleContext";
-import { clampFileAttachmentUploadBytes } from "@deckcode/client-runtime/state/attachments";
+import { clampFileAttachmentUploadBytes } from "@von/client-runtime/state/attachments";
 import { appAtomRegistry } from "../../rpc/atomRegistry";
 import { assetEnvironment } from "../../state/assets";
 import { readEnvironmentScope, readPreparedConnection } from "../../state/session";
@@ -422,7 +422,7 @@ import type { RightPanelTabsHandle } from "../layout/RightPanelTabs";
 import { useDraftEnvironmentRouting } from "./draft/useDraftEnvironmentRouting";
 import { branchMismatchBannerItem, extensionStatusBannerItem } from "./details/ThreadActivityBanners";
 import { ThreadNow } from "./timeline/ThreadNow";
-import { threadRuntimeIsActive, type ThreadStructure } from "@deckcode/client-runtime/state/shell";
+import { threadRuntimeIsActive, type ThreadStructure } from "@von/client-runtime/state/shell";
 import { useDelayedStatus } from "../../hooks/useDelayedStatus";
 import { useTimelineFollow } from "./timeline/useTimelineFollow";
 import {
@@ -448,7 +448,7 @@ const ACTIVE_RUN_STATUSES: ReadonlySet<string> = new Set([
 ]);
 const EMPTY_PROVIDER_MODELS: ServerProvider["models"] = [];
 const EMPTY_USAGE_LIMIT_SOURCES: UsageLimitSourceSnapshots = [];
-import type { CodexArtifactTemplate } from "@deckcode/shared/codexArtifactTemplates";
+import type { CodexArtifactTemplate } from "@von/shared/codexArtifactTemplates";
 
 const EMPTY_FEEDBACK_SUBMISSIONS: ReadonlyArray<CodexFeedbackSubmission> = [];
 const EMPTY_PROVIDER_SKILLS: ServerProvider["skills"] = [];

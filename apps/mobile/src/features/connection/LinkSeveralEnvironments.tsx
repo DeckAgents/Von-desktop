@@ -7,14 +7,14 @@ import {
   linkBatchSummary,
   linkListState,
   runLinkBatch,
-} from "@deckcode/client-runtime/link-batch";
-import { offersLinkedEnvironments } from "@deckcode/client-runtime/link-request";
-import { squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/link-batch";
+import { offersLinkedEnvironments } from "@von/client-runtime/link-request";
+import { squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
 import {
   AuthAccessWriteScope,
   type AuthMcpClientAccess,
   type EnvironmentId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Result from "effect/Result";
 import { T, useGT, useMessages } from "gt-react-native";
 import { useMemo, useRef, useState } from "react";

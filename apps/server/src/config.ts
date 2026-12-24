@@ -8,7 +8,7 @@ import * as Path from "effect/Path";
 import type * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 
-import type { OtlpEndpointSource } from "@deckcode/contracts";
+import type { OtlpEndpointSource } from "@von/contracts";
 import { sweepStalePendingAttachments } from "./storage/attachmentStore.ts";
 import { markNoCopyOnWrite } from "./storage/noCopyOnWrite.ts";
 import {
@@ -16,9 +16,9 @@ import {
   nodeProcessRuntimeAttributes,
   processServiceInstanceId,
   type SignalExport,
-} from "@deckcode/shared/observability";
-import * as OtelEnvironment from "@deckcode/shared/otelEnvironment";
-import { type ReleaseChannel, releaseResourceAttributes } from "@deckcode/shared/releaseResource";
+} from "@von/shared/observability";
+import * as OtelEnvironment from "@von/shared/otelEnvironment";
+import { type ReleaseChannel, releaseResourceAttributes } from "@von/shared/releaseResource";
 import packageJson from "../package.json" with { type: "json" };
 
 // Official release workflows set this telemetry channel; other builds report dev.
@@ -113,7 +113,7 @@ export class ServerConfig extends Context.Service<
     readonly tailscaleServeEnabled: boolean;
     readonly tailscaleServePort: number;
   }
->()("deck/config/ServerConfig") {
+>()("von/config/ServerConfig") {
   static readonly layerTest = (
     cwd: string,
     baseDirOrPrefix: string | { readonly prefix: string },

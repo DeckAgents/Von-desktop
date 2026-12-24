@@ -13,7 +13,7 @@ import {
   type DevicePlatformAvailability,
   type SettingsSecretValue,
   type SimlockDeviceHostConfig,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";
@@ -26,11 +26,11 @@ import * as Random from "effect/Random";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import { HttpClient, HttpClientError, HttpClientRequest, HttpClientResponse } from "effect/http";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { truncate } from "@deckcode/shared/String";
-import type { NodeRuntimeUnavailableError } from "@deckcode/shared/nodeRuntime";
+import * as HostProcess from "@von/shared/HostProcess";
+import { truncate } from "@von/shared/String";
+import type { NodeRuntimeUnavailableError } from "@von/shared/nodeRuntime";
 
-import * as SecretResolver from "@deckcode/secret-provider-core/server/SecretResolver";
+import * as SecretResolver from "@von/secret-provider-core/server/SecretResolver";
 import * as ServerConfig from "../config.ts";
 import * as ProcessRunner from "../runtime/processRunner.ts";
 import { requireSettingsSecret } from "../secrets/settingsSecretValue.ts";

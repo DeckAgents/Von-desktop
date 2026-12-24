@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId } from "@deckcode/contracts";
+import type { EnvironmentId, ProjectId } from "@von/contracts";
 import { useRef, useState } from "react";
 
 import { useStableCallback } from "~/hooks/useStableCallback";

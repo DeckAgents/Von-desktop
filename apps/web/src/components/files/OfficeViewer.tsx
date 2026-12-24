@@ -1,8 +1,8 @@
 import { FilePasswordPrompt } from "./FilePasswordPrompt";
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 /* oxlint-disable react/no-array-index-key -- Spreadsheet rows and columns retain their source positions. */
-import { formatAttachmentSize } from "@deckcode/client-runtime/state/attachments";
-import type { OfficePreviewKind } from "@deckcode/shared/filePreview";
+import { formatAttachmentSize } from "@von/client-runtime/state/attachments";
+import type { OfficePreviewKind } from "@von/shared/filePreview";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";

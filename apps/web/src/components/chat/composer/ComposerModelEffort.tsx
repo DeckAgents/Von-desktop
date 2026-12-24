@@ -3,10 +3,10 @@ import {
   getDescriptorStringValue,
   isReasoningControl,
   selectableProviderOptionChoices,
-} from "@deckcode/client-runtime/model-traits";
-import type { ProviderOptionDescriptor, RuntimeMode } from "@deckcode/contracts";
-import type { EffortDisplay } from "@deckcode/contracts/settings";
-import { getProviderOptionCurrentLabel } from "@deckcode/shared/model";
+} from "@von/client-runtime/model-traits";
+import type { ProviderOptionDescriptor, RuntimeMode } from "@von/contracts";
+import type { EffortDisplay } from "@von/contracts/settings";
+import { getProviderOptionCurrentLabel } from "@von/shared/model";
 import { msg, useGT, useMessages } from "gt-react";
 import { ChevronUpIcon, WorkflowIcon } from "lucide-react";
 import { type ReactNode, useRef } from "react";

@@ -1,5 +1,5 @@
-import { githubEmojiAliases } from "@deckcode/client-runtime/pull-request-markdown";
-import type { ReferenceAutolink } from "@deckcode/client-runtime/source-control-clients";
+import { githubEmojiAliases } from "@von/client-runtime/pull-request-markdown";
+import type { ReferenceAutolink } from "@von/client-runtime/source-control-clients";
 import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import { unified } from "unified";

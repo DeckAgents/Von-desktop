@@ -1,12 +1,12 @@
-import { collectComposerModelMentions } from "@deckcode/client-runtime/composer-model-mentions";
-import type { AssistantCitation } from "@deckcode/contracts";
-import { collectAssistantCitations } from "@deckcode/shared/assistantCitations";
-import { collectComposerContextReferences } from "@deckcode/shared/composerContextReferences";
+import { collectComposerModelMentions } from "@von/client-runtime/composer-model-mentions";
+import type { AssistantCitation } from "@von/contracts";
+import { collectAssistantCitations } from "@von/shared/assistantCitations";
+import { collectComposerContextReferences } from "@von/shared/composerContextReferences";
 import {
   collectComposerInlineTokens,
   composerMathRanges,
   type ComposerInlineToken,
-} from "@deckcode/shared/composerInlineTokens";
+} from "@von/shared/composerInlineTokens";
 import { markdownMathRanges } from "~/markdown/wordsHast";
 
 export type ComposerPromptSegment =

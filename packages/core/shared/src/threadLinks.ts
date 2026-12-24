@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId, type ScopedThreadRef } from "@deckcode/contracts";
+import { EnvironmentId, ThreadId, type ScopedThreadRef } from "@von/contracts";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

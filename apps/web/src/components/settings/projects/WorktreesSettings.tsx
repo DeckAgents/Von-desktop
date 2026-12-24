@@ -1,4 +1,4 @@
-import { DEFAULT_UNIFIED_SETTINGS } from "@deckcode/contracts/settings";
+import { DEFAULT_UNIFIED_SETTINGS } from "@von/contracts/settings";
 import { useGT } from "gt-react";
 
 import { AdvancedSettings } from "../diagnostics/AdvancedSettings";

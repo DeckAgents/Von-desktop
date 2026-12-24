@@ -1,4 +1,4 @@
-import { resolveEventKeys } from "@deckcode/shared/keybindingMatching";
+import { resolveEventKeys } from "@von/shared/keybindingMatching";
 import { isMacPlatform } from "../../lib/utils";
 import { SELECTION_MULTI_CLICK_INTERVAL_MS } from "../../lib/selectionActions";
 import { collectWrappedTerminalLinkLine, extractTerminalLinks } from "../../utils/terminal-links";

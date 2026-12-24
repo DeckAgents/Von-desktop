@@ -1,4 +1,4 @@
-import { type EnvironmentContextRecord, resolveEnvironmentMachineKind } from "@deckcode/contracts";
+import { type EnvironmentContextRecord, resolveEnvironmentMachineKind } from "@von/contracts";
 
 import { useGT } from "gt-react";
 

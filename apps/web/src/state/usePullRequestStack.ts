@@ -3,7 +3,7 @@ import {
   ThreadPullRequestLink,
   type EnvironmentId,
   type PullRequestRef,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { useMessages } from "gt-react";
 import { Atom } from "effect/reactivity";
 import * as Schema from "effect/Schema";

@@ -1,4 +1,4 @@
-import { createPhoneInteraction } from "@deckcode/client-runtime/device/phone-interaction";
+import { createPhoneInteraction } from "@von/client-runtime/device/phone-interaction";
 import { observeResize } from "../../lib/observeResize";
 import { bindPhoneTrackpad } from "./phoneTrackpad";
 

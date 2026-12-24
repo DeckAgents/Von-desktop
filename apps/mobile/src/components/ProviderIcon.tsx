@@ -5,13 +5,13 @@ import {
   normalizeProviderAccentColor,
   providerAccentForegroundColor,
   providerInstanceInitials,
-} from "@deckcode/client-runtime/state/provider-instance-display";
+} from "@von/client-runtime/state/provider-instance-display";
 import { useId, useState } from "react";
-import { resolveOfficialAcpRegistryIconUrl } from "@deckcode/contracts";
+import { resolveOfficialAcpRegistryIconUrl } from "@von/contracts";
 import { useAppearancePreferences } from "../features/settings/appearance/AppearancePreferencesProvider";
 import { AppText as Text } from "./ui/AppText";
 import { cn } from "../lib/cn";
-import { getProviderClient, openRouterIcon } from "@deckcode/client-runtime/provider-clients";
+import { getProviderClient, openRouterIcon } from "@von/client-runtime/provider-clients";
 
 type ProviderIconProps = {
   readonly provider: string | null | undefined;

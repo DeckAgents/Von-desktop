@@ -1,4 +1,4 @@
-import type { EnvironmentId, ThreadId } from "@deckcode/contracts";
+import type { EnvironmentId, ThreadId } from "@von/contracts";
 import { T, useGT } from "gt-react-native";
 import { Platform, Pressable, ScrollView, View } from "react-native";
 

@@ -10,7 +10,7 @@ import type {
   EnvironmentId,
   EnvironmentSpeechModel,
   EnvironmentSpeechStatus,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { useNavigate } from "@tanstack/react-router";
 import { CircleAlertIcon, MicIcon, RefreshCwIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -23,8 +23,8 @@ import {
   preferredMicrophoneId,
 } from "../../../speech/microphoneOrder";
 import { useEnvironment } from "../../../state/environments";
-import { AuthSettingsWriteScope } from "@deckcode/contracts";
-import { speechModelDownloadPercent } from "@deckcode/shared/speech";
+import { AuthSettingsWriteScope } from "@von/contracts";
+import { speechModelDownloadPercent } from "@von/shared/speech";
 import { useEnvironmentScope } from "../../../state/session";
 import { languageLabel } from "../../settings/voice/SpeechLanguageSelect";
 import { Button } from "../../ui/button";

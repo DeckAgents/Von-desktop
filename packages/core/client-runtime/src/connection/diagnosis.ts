@@ -1,8 +1,8 @@
 import {
   deckConnectTroubleshootingUrl,
   type DeckConnectTroubleshootingSection,
-} from "@deckcode/contracts";
-import type { RelayEnvironmentStatusResponse } from "@deckcode/contracts/relay";
+} from "@von/contracts";
+import type { RelayEnvironmentStatusResponse } from "@von/contracts/relay";
 import * as DateTime from "effect/DateTime";
 
 import type {

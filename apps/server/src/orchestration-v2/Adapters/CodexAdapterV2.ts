@@ -2,7 +2,7 @@ import { pipe } from "effect/Function";
 import * as DocumentText from "../../provider/DocumentText.ts";
 import { brokenRuntimeError } from "../../provider/providerCompatibility.ts";
 import { revertCodexThread } from "../../provider/CodexThreadRevert.ts";
-import { historyResponseItems } from "@deckcode/provider-core/server/handoffBudget";
+import { historyResponseItems } from "@von/provider-core/server/handoffBudget";
 import { makeProviderTextDeltaCoalescer } from "./ProviderTextDeltaCoalescer.ts";
 import {
   mcpToolPresentation,
@@ -15,7 +15,7 @@ import {
   completeCodexTurnTokenUsage,
   type CodexTurnTokenUsageState,
 } from "../../provider/CodexTurnTokenUsage.ts";
-import type { ManagedServerProvider } from "@deckcode/provider-core/server/snapshot";
+import type { ManagedServerProvider } from "@von/provider-core/server/snapshot";
 import type { CodexEffectiveRuntime } from "../../provider/CodexManagedRuntime.ts";
 import { classifyCodexManagedError } from "../../provider/CodexManagedErrors.ts";
 import {
@@ -48,21 +48,21 @@ import {
   isDelegatedAppThread,
   ThreadId,
   type TurnItemId,
-} from "@deckcode/contracts";
-import { SKILL_MENTION_PATTERN } from "@deckcode/shared/composerInlineTokens";
-import { AgentScope } from "@deckcode/shared/AgentScope";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+} from "@von/contracts";
+import { SKILL_MENTION_PATTERN } from "@von/shared/composerInlineTokens";
+import { AgentScope } from "@von/shared/AgentScope";
+import * as HostProcess from "@von/shared/HostProcess";
 import {
   COMPUTER_USE_TOOL_SOURCE,
   dynamicToolSurface,
   dynamicToolTitle,
-} from "@deckcode/shared/toolActivity";
-import { getModelSelectionStringOptionValue, modelSelectionsEqual } from "@deckcode/shared/model";
-import { appendGeneratedImageEmbeds } from "@deckcode/shared/generatedImageMarkdown";
-import { parseSemver } from "@deckcode/shared/semver";
-import { resolveSpawnCommand } from "@deckcode/shared/shell";
-import { mcpToolResultOutput } from "@deckcode/shared/toolOutput";
-import { oauthCallbackUrl } from "@deckcode/shared/oauthCallback";
+} from "@von/shared/toolActivity";
+import { getModelSelectionStringOptionValue, modelSelectionsEqual } from "@von/shared/model";
+import { appendGeneratedImageEmbeds } from "@von/shared/generatedImageMarkdown";
+import { parseSemver } from "@von/shared/semver";
+import { resolveSpawnCommand } from "@von/shared/shell";
+import { mcpToolResultOutput } from "@von/shared/toolOutput";
+import { oauthCallbackUrl } from "@von/shared/oauthCallback";
 import type {
   ChatAttachment,
   OrchestrationV2AppThread,
@@ -89,7 +89,7 @@ import type {
   ProviderTurnId,
   ProviderInstanceId,
   RuntimeMode,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as CodexClient from "effect-codex-app-server/client";
 import * as CodexErrors from "effect-codex-app-server/errors";
 import * as CodexSchema from "effect-codex-app-server/schema";
@@ -119,7 +119,7 @@ import { resolveAttachmentPath, resolveAttachmentPathById } from "../../storage/
 import * as PortScanner from "../../preview/PortScanner.ts";
 import { getCodexServiceTierOptionValue } from "../../provider/codexModelOptions.ts";
 import { ServerConfig } from "../../config.ts";
-import { expandHomePath } from "@deckcode/provider-core/server/pathExpansion";
+import { expandHomePath } from "@von/provider-core/server/pathExpansion";
 import { buildCodexAdditionalContext } from "../../provider/CodexDeveloperInstructions.ts";
 import {
   describeMcpElicitation,
@@ -134,12 +134,12 @@ import {
   boundProviderEventForLogging,
   shouldPersistProviderEvent,
 } from "../../provider/EventNdjsonLogger.ts";
-import * as ProviderEventLoggers from "@deckcode/provider-core/server/ProviderEventLoggers";
+import * as ProviderEventLoggers from "@von/provider-core/server/ProviderEventLoggers";
 import { resolveCodexLaunchArgs } from "../../provider/codexLaunchArgs.ts";
-import { mergeProviderInstanceEnvironment } from "@deckcode/provider-core/server/instanceEnvironment";
-import * as McpProviderSession from "@deckcode/provider-core/server/mcpSession";
-import * as McpProviderSessions from "@deckcode/provider-core/server/McpProviderSessions";
-import type { NotebookKind } from "@deckcode/contracts";
+import { mergeProviderInstanceEnvironment } from "@von/provider-core/server/instanceEnvironment";
+import * as McpProviderSession from "@von/provider-core/server/mcpSession";
+import * as McpProviderSessions from "@von/provider-core/server/McpProviderSessions";
+import type { NotebookKind } from "@von/contracts";
 import { isChatMcpSession } from "../../mcp/chatToolPolicy.ts";
 import { CHAT_PERSONA_PREAMBLE, isChatProjectKind } from "../chatPersona.ts";
 import {
@@ -147,33 +147,33 @@ import {
   MCP_APP_MIME_TYPE,
   MCP_APP_OUTPUT_KEY,
   MCP_APP_RESOURCE_SCHEME,
-} from "@deckcode/shared/mcpApp";
+} from "@von/shared/mcpApp";
 import { snapshotMcpApp } from "../../mcpApps/McpAppSnapshot.ts";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriverCreateInput,
-} from "@deckcode/provider-core/server/adapterDriver";
-import * as ProviderContinuationRequests from "@deckcode/provider-core/server/ProviderContinuationRequests";
-import { backgroundWorkNotification } from "@deckcode/provider-core/server/notification";
+} from "@von/provider-core/server/adapterDriver";
+import * as ProviderContinuationRequests from "@von/provider-core/server/ProviderContinuationRequests";
+import { backgroundWorkNotification } from "@von/provider-core/server/notification";
 import {
   makeProviderFailure,
   makeProviderFailureTurnItem,
   makeProviderRetryTurnItem,
   PROVIDER_RETRY_BUDGET_MS,
-} from "@deckcode/provider-core/server/failure";
-import { turnScopedSelectionTransition } from "@deckcode/provider-core/server/selectionTransition";
+} from "@von/provider-core/server/failure";
+import { turnScopedSelectionTransition } from "@von/provider-core/server/selectionTransition";
 import {
   isProviderNativeImageAttachment,
   providerMessageTextWithAttachmentPaths,
-} from "@deckcode/provider-core/server/attachmentPrompt";
+} from "@von/provider-core/server/attachmentPrompt";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@deckcode/provider-core/server/subagentProjection";
-import * as IdAllocator from "@deckcode/provider-core/server/IdAllocator";
-import * as ProviderAdapter from "@deckcode/provider-core/server/ProviderAdapter";
-import { buildWorkspaceInstructions } from "@deckcode/provider-core/server/runtimeInstructions";
+} from "@von/provider-core/server/subagentProjection";
+import * as IdAllocator from "@von/provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@von/provider-core/server/ProviderAdapter";
+import { buildWorkspaceInstructions } from "@von/provider-core/server/runtimeInstructions";
 
 const CODEX_PROVIDER = ProviderDriverKind.make("codex");
 const CODEX_CAPACITY_MAX_RETRIES = 5;
@@ -1683,7 +1683,7 @@ export interface CodexAppServerClientFactoryShape {
 export class CodexAppServerClientFactory extends Context.Service<
   CodexAppServerClientFactory,
   CodexAppServerClientFactoryShape
->()("deck/orchestration-v2/Adapters/CodexAdapterV2/CodexAppServerClientFactory") {}
+>()("von/orchestration-v2/Adapters/CodexAdapterV2/CodexAppServerClientFactory") {}
 
 /** MCP startup grace in milliseconds; the 1 s default excludes cold npx/uvx servers from the first model request. */
 export const CODEX_THREAD_CONFIG = {

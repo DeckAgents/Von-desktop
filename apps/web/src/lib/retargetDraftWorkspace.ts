@@ -2,8 +2,8 @@ import {
   DEFAULT_SERVER_SETTINGS,
   type ScopedProjectRef,
   type DeckProjectFile,
-} from "@deckcode/contracts";
-import { resolveNewThreadEnvMode, resolveProjectSettings } from "@deckcode/shared/projectSettings";
+} from "@von/contracts";
+import { resolveNewThreadEnvMode, resolveProjectSettings } from "@von/shared/projectSettings";
 
 import type { DraftSessionState } from "../stores/composerDraftStore";
 import { readProject, readThreadShells } from "../state/entities";

@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@deckcode/contracts";
+import type { EnvironmentId } from "@von/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { ArrowLeftIcon, LogOutIcon, RefreshCwIcon, SettingsIcon } from "lucide-react";
 import { T, useGT, useMessages } from "gt-react";

@@ -6,7 +6,7 @@ import {
   OrchestrationV2AppThreadJson,
   OrchestrationV2ProviderSessionJson,
   StorageCleanupReportEntry,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Base64Url from "effect/encoding/Base64Url";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
@@ -19,11 +19,11 @@ import type {
   WorktreeCleanupRules,
   StorageCleanupReport,
   ThreadId,
-} from "@deckcode/contracts";
-import { writeFileStringAtomically } from "@deckcode/shared/atomicWrite";
-import { resolveWorktreeCleanup } from "@deckcode/shared/projectSettings";
-import { resolveWorktreeDeckHome } from "@deckcode/shared/devHome";
-import { makeDrainableWorker } from "@deckcode/shared/DrainableWorker";
+} from "@von/contracts";
+import { writeFileStringAtomically } from "@von/shared/atomicWrite";
+import { resolveWorktreeCleanup } from "@von/shared/projectSettings";
+import { resolveWorktreeDeckHome } from "@von/shared/devHome";
+import { makeDrainableWorker } from "@von/shared/DrainableWorker";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Layer from "effect/Layer";
@@ -64,9 +64,9 @@ import { isNonRepositoryGitStderr } from "../vcs/GitVcsDriverCore.ts";
 import { isLinkedWorktree, removeLinkedWorktree } from "../vcs/worktreeRemoval.ts";
 import * as TaskFolders from "../workspace/TaskFolders.ts";
 import { withWorkspaceLease } from "../workspace/workspaceLease.ts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import * as NodeSqliteClient from "@deckcode/shared/nodeSqliteClient";
-import { isNetworkPath } from "@deckcode/shared/path";
+import * as HostProcess from "@von/shared/HostProcess";
+import * as NodeSqliteClient from "@von/shared/nodeSqliteClient";
+import { isNetworkPath } from "@von/shared/path";
 
 const decodeCleanupThread = Schema.decodeUnknownEffect(
   Schema.fromJsonString(OrchestrationV2AppThreadJson),
@@ -323,7 +323,7 @@ export class StorageCleanup extends Context.Service<
     readonly reports: Stream.Stream<StorageCleanupReport | null>;
     readonly drain: Effect.Effect<void>;
   }
->()("deck/storage/storageCleanup") {}
+>()("von/storage/storageCleanup") {}
 
 const make = Effect.gen(function* () {
   const config = yield* ServerConfig.ServerConfig;

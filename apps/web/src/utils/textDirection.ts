@@ -1,1 +1,1 @@
-export * from "@deckcode/shared/textDirection";
+export * from "@von/shared/textDirection";

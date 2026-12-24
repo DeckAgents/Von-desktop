@@ -27,11 +27,11 @@ import type {
   VcsStatusResult,
   VcsStatusStreamEvent,
   VcsStatusSubscriptionInput,
-} from "@deckcode/contracts";
-import { DEFAULT_AUTOMATIC_GIT_FETCH_INTERVAL } from "@deckcode/contracts";
-import { mergeGitStatusParts } from "@deckcode/shared/git";
-import * as KeyedLock from "@deckcode/shared/KeyedLock";
-import { resolveProjectSettings } from "@deckcode/shared/projectSettings";
+} from "@von/contracts";
+import { DEFAULT_AUTOMATIC_GIT_FETCH_INTERVAL } from "@von/contracts";
+import { mergeGitStatusParts } from "@von/shared/git";
+import * as KeyedLock from "@von/shared/KeyedLock";
+import { resolveProjectSettings } from "@von/shared/projectSettings";
 
 import * as BackgroundPolicy from "../background/BackgroundPolicy.ts";
 import * as GitWorkflowService from "../git/GitWorkflowService.ts";
@@ -172,7 +172,7 @@ interface ActiveRemotePoller {
 
 export class VcsAutoPullPolicy extends Context.Reference<{
   readonly isEnabled: (cwd: string) => Effect.Effect<boolean, never>;
-}>("deck/vcs/VcsAutoPullPolicy", {
+}>("von/vcs/VcsAutoPullPolicy", {
   defaultValue: () => ({ isEnabled: () => Effect.succeed(false) }),
 }) {}
 
@@ -244,7 +244,7 @@ export class VcsStatusBroadcaster extends Context.Service<
       input: VcsStatusSubscriptionInput,
     ) => Stream.Stream<VcsStatusStreamEvent, GitManagerServiceError>;
   }
->()("deck/vcs/VcsStatusBroadcaster") {}
+>()("von/vcs/VcsStatusBroadcaster") {}
 
 function fingerprintStatusPart(status: unknown): string {
   return JSON.stringify(status);

@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@deckcode/contracts";
+import type { ScopedThreadRef } from "@von/contracts";
 import { createStore } from "zustand";
 import type { ThreadPanelPresentation } from "../../../utils/rightPanelLayout";
 import type { DetailsCardMeasurement } from "./ChatCanvasContext";

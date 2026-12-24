@@ -1,4 +1,4 @@
-import type { EditorId } from "@deckcode/contracts";
+import type { EditorId } from "@von/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { Atom } from "effect/reactivity";
 import { flushSync } from "react-dom";

@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@deckcode/contracts";
+import type { EnvironmentId } from "@von/contracts";
 
 import { useEnvironments, usePrimaryEnvironmentId } from "../../../state/environments";
 import { resolveAccessEnvironmentId } from "./ConnectionsSettings.logic";

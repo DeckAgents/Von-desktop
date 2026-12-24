@@ -1,13 +1,13 @@
-import { parseScopedThreadKey } from "@deckcode/client-runtime/environment";
+import { parseScopedThreadKey } from "@von/client-runtime/environment";
 import {
   AuthPreviewOperateScope,
   type DesktopPreviewBridge,
   type DesktopPreviewOpenLinkEvent,
   type EnvironmentId,
   FILL_PREVIEW_VIEWPORT,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { useAtomValue } from "@effect/atom-react";
-import { runAtomCommand } from "@deckcode/client-runtime/state/runtime";
+import { runAtomCommand } from "@von/client-runtime/state/runtime";
 import { type ComponentProps, useState } from "react";
 
 import { primaryEnvironmentIdAtom } from "~/state/primaryEnvironment";

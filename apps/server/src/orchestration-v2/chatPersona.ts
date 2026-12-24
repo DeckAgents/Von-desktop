@@ -1,5 +1,5 @@
-import type { NotebookKind } from "@deckcode/contracts";
-import { CHAT_MODE_SYSTEM_PROMPT } from "@deckcode/provider-core/server/orchestrationInstructions";
+import type { NotebookKind } from "@von/contracts";
+import { CHAT_MODE_SYSTEM_PROMPT } from "@von/provider-core/server/orchestrationInstructions";
 
 /**
  * Mode-aware persona instructions for Chat ("chat" projects / notebooks) vs Code ("code" projects).

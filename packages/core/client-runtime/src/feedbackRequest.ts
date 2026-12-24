@@ -1,6 +1,6 @@
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";
-import type { AgentFeedbackPreview, OrchestrationV2TurnItem } from "@deckcode/contracts";
+import type { AgentFeedbackPreview, OrchestrationV2TurnItem } from "@von/contracts";
 
 export type FeedbackRequestItem = Extract<
   OrchestrationV2TurnItem,

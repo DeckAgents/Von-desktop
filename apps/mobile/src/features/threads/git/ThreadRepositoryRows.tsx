@@ -1,9 +1,9 @@
-import { formatDiffCount } from "@deckcode/client-runtime/diff-count";
+import { formatDiffCount } from "@von/client-runtime/diff-count";
 import { useAtomValue } from "@effect/atom-react";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import {
   addableTaskFolderRepositories,
   pinnableThreadRepositories,
@@ -15,14 +15,14 @@ import {
   type RepositorySectionSummary,
   type ThreadRepositorySection,
   type ThreadRepositorySections,
-} from "@deckcode/client-runtime/state/thread-repositories";
+} from "@von/client-runtime/state/thread-repositories";
 import {
   AuthFilesystemReadScope,
   type EnvironmentId,
   type ProjectId,
   type ScopedThreadRef,
   type TaskFolder,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { msg, T, useGT, useMessages } from "gt-react-native";
 import { memo, useState } from "react";
 

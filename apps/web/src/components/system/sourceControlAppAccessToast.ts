@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@deckcode/contracts";
-import { appSignInTargetForRemote } from "@deckcode/client-runtime/source-control-clients";
-import { runAtomCommand } from "@deckcode/client-runtime/state/runtime";
+import type { EnvironmentId } from "@von/contracts";
+import { appSignInTargetForRemote } from "@von/client-runtime/source-control-clients";
+import { runAtomCommand } from "@von/client-runtime/state/runtime";
 import { msg } from "gt-react";
 
 import { m } from "../../i18n/messages";

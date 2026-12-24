@@ -1,6 +1,6 @@
-import type { PullRequestAction } from "@deckcode/contracts";
+import type { PullRequestAction } from "@von/contracts";
 import { contextMenuSourceOf } from "../../utils/contextMenuSource";
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
 import { T } from "gt-react";
 import { SearchIcon } from "lucide-react";
 import { PullRequestChangeBreakdownStat } from "./PullRequestChangeBreakdownStat";

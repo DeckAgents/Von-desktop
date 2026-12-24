@@ -1,4 +1,4 @@
-import type { DesktopUpdateRemoteOutcome, DesktopUpdateState } from "@deckcode/contracts";
+import type { DesktopUpdateRemoteOutcome, DesktopUpdateState } from "@von/contracts";
 
 export type RemoteDesktopUpdateStep =
   | { readonly action: "check" }

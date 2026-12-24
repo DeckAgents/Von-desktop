@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId } from "@deckcode/contracts";
+import type { EnvironmentId, ProjectId } from "@von/contracts";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 

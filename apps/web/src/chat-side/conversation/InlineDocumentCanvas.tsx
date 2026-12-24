@@ -1,4 +1,4 @@
-import type { EnvironmentId, GeneratedDocument, ScopedThreadRef } from "@deckcode/contracts";
+import type { EnvironmentId, GeneratedDocument, ScopedThreadRef } from "@von/contracts";
 import {
   ChevronDownIcon,
   ChevronUpIcon,

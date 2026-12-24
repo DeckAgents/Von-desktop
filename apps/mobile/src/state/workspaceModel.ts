@@ -2,18 +2,18 @@ import {
   EMPTY_SHELL_STATE,
   type EnvironmentShellState,
   type EnvironmentShellSummary,
-} from "@deckcode/client-runtime/state/shell";
-import type { MarkedText } from "@deckcode/client-runtime/errors";
-import type { EnvironmentId, ServerConfig } from "@deckcode/contracts";
+} from "@von/client-runtime/state/shell";
+import type { MarkedText } from "@von/client-runtime/errors";
+import type { EnvironmentId, ServerConfig } from "@von/contracts";
 
 import {
   type EnvironmentConnectionPhase,
   type NetworkStatus,
-} from "@deckcode/client-runtime/connection";
+} from "@von/client-runtime/connection";
 
-import type { EnvironmentConnectionSummary as WorkspaceEnvironment } from "@deckcode/client-runtime/state/presentation";
+import type { EnvironmentConnectionSummary as WorkspaceEnvironment } from "@von/client-runtime/state/presentation";
 
-export type { EnvironmentConnectionSummary as WorkspaceEnvironment } from "@deckcode/client-runtime/state/presentation";
+export type { EnvironmentConnectionSummary as WorkspaceEnvironment } from "@von/client-runtime/state/presentation";
 
 export interface WorkspaceConnectionState {
   readonly isLoadingConnections: boolean;

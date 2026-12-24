@@ -1,7 +1,7 @@
 import { CodeXmlIcon } from "lucide-react";
 import { useRef } from "react";
 import { useGT } from "gt-react";
-import type { ChatSideMode } from "@deckcode/contracts";
+import type { ChatSideMode } from "@von/contracts";
 
 import { SharedTooltipTrigger } from "../../components/ui/shared-tooltip";
 import { cn } from "../../lib/utils";

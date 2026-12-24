@@ -1,7 +1,7 @@
 import { ActiveNewTaskContext } from "../../state/active-new-task";
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
 import { msg, useMessages } from "gt-react-native";
-import { resolveNewThreadModelSelection } from "@deckcode/shared/usageLimits";
+import { resolveNewThreadModelSelection } from "@von/shared/usageLimits";
 import { useNowMinuteMs } from "../../lib/clock";
 import { m, type MessageResolver } from "../../i18n/messages";
 import * as Dialog from "../../components/ui/Dialog";
@@ -13,16 +13,16 @@ import type {
   ProviderOptionSelection,
   RuntimeMode,
   ServerProvider,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   CommandId,
   DEFAULT_PROVIDER_INTERACTION_MODE,
   MessageId,
   repositoryGroupingKeyOf,
   ThreadId,
-} from "@deckcode/contracts";
-import { threadContextsOutsideEnvironment } from "@deckcode/shared/composerContextReferences";
-import { isTriagePrompt, replaceTriagePlaybookLink } from "@deckcode/shared/triagePrompt";
+} from "@von/contracts";
+import { threadContextsOutsideEnvironment } from "@von/shared/composerContextReferences";
+import { isTriagePrompt, replaceTriagePlaybookLink } from "@von/shared/triagePrompt";
 import * as Arr from "effect/Array";
 import { pipe } from "effect/Function";
 
@@ -74,13 +74,13 @@ import {
   useRemoteConnectionStatus,
   useSavedRemoteConnections,
 } from "../../state/use-remote-environment-registry";
-import { availableScratchWorkspaceRoot } from "@deckcode/client-runtime/operations/projects";
+import { availableScratchWorkspaceRoot } from "@von/client-runtime/operations/projects";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
-import { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
-import { type VcsRef } from "@deckcode/client-runtime/state/vcs";
+} from "@von/client-runtime/state/runtime";
+import { EnvironmentProject } from "@von/client-runtime/state/shell";
+import { type VcsRef } from "@von/client-runtime/state/vcs";
 import {
   buildHomeProjectScopes,
   sortHomeProjectScopes,
@@ -117,7 +117,7 @@ import {
   resolveWorktreeRepositorySelection,
   type WorktreeRepositoryChoice,
   type WorktreeRepositorySelection,
-} from "@deckcode/client-runtime/state/thread-repositories";
+} from "@von/client-runtime/state/thread-repositories";
 import { useConnectionsReady, useWorkspaceEnvironments } from "../../state/workspace";
 
 type WorkspaceMode = "local" | "worktree";

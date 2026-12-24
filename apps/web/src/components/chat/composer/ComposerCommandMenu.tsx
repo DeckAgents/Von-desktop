@@ -1,9 +1,9 @@
-import { formatProviderSkillDisplayName } from "@deckcode/shared/inlineSkills";
-import type { ComposerPathSearchTarget } from "@deckcode/client-runtime/state/threads";
+import { formatProviderSkillDisplayName } from "@von/shared/inlineSkills";
+import type { ComposerPathSearchTarget } from "@von/client-runtime/state/threads";
 import {
   resolveProviderSkillSourceKind,
   type ProviderSkillSourceKind,
-} from "@deckcode/client-runtime/providerSkills";
+} from "@von/client-runtime/providerSkills";
 import {
   type ConnectorCatalogItem,
   type EnvironmentId,
@@ -15,7 +15,7 @@ import {
   type ScopedThreadRef,
   type ServerProviderSkill,
   type ServerProviderSlashCommand,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   BlocksIcon,
   FolderIcon,

@@ -1,5 +1,5 @@
-import { mediaReferenceFileName } from "@deckcode/client-runtime/media-reference";
-import type { PullRequestBodySegment } from "@deckcode/client-runtime/pull-request-markdown";
+import { mediaReferenceFileName } from "@von/client-runtime/media-reference";
+import type { PullRequestBodySegment } from "@von/client-runtime/pull-request-markdown";
 import { msg } from "gt-react-native";
 import type { MarkdownNode } from "../../lib/markdownDocument";
 import { m, type MessageResolver } from "../../i18n/messages";

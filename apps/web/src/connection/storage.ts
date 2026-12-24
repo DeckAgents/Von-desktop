@@ -18,8 +18,8 @@ import {
   makeStoredShellSnapshotEncoder,
   makeStoredThreadSnapshotEncoder,
   makeThreadCacheWriteOrder,
-} from "@deckcode/client-runtime/platform";
-import { TokenStore } from "@deckcode/client-runtime/authorization";
+} from "@von/client-runtime/platform";
+import { TokenStore } from "@von/client-runtime/authorization";
 import { msg } from "gt-react";
 import {
   ConnectionTransientError,
@@ -30,9 +30,9 @@ import {
   StoredPullRequestRoutingPermission,
   pullRequestRoutingConnectionKey,
   pullRequestRoutingPermissionFor,
-} from "@deckcode/client-runtime/connection";
-import { EnvironmentQueryStore } from "@deckcode/client-runtime/state/query-persistence";
-import { EnvironmentId, ServerConfig, ThreadId, VcsListRefsResult } from "@deckcode/contracts";
+} from "@von/client-runtime/connection";
+import { EnvironmentQueryStore } from "@von/client-runtime/state/query-persistence";
+import { EnvironmentId, ServerConfig, ThreadId, VcsListRefsResult } from "@von/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

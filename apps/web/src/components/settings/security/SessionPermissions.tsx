@@ -1,8 +1,8 @@
-import { type EnvironmentId, sessionGrantsScope } from "@deckcode/contracts";
+import { type EnvironmentId, sessionGrantsScope } from "@von/contracts";
 import {
   AUTH_SCOPE_OPTIONS,
   sessionPermissionsUnavailableMessage,
-} from "@deckcode/shared/authScopeOptions";
+} from "@von/shared/authScopeOptions";
 import { T, useGT, useMessages } from "gt-react";
 import { useEnvironmentSessionState } from "~/state/session";
 

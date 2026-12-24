@@ -1,5 +1,5 @@
-import { ProviderDriverKind } from "@deckcode/contracts";
-import { defineProviderClient } from "@deckcode/provider-core/client";
+import { ProviderDriverKind } from "@von/contracts";
+import { defineProviderClient } from "@von/provider-core/client";
 
 import { PiSettings } from "./settings.ts";
 

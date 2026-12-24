@@ -1,7 +1,7 @@
 import { useAtomMount } from "@effect/atom-react";
-import { scopedThreadKey } from "@deckcode/client-runtime/environment";
-import { createThreadVisitTracker } from "@deckcode/client-runtime/state/thread-visits";
-import { type ScopedThreadRef } from "@deckcode/contracts";
+import { scopedThreadKey } from "@von/client-runtime/environment";
+import { createThreadVisitTracker } from "@von/client-runtime/state/thread-visits";
+import { type ScopedThreadRef } from "@von/contracts";
 import { Atom } from "effect/reactivity";
 
 import { environmentCatalog } from "../../../connection/catalog";

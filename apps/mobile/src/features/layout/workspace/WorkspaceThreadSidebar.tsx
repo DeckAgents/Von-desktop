@@ -1,8 +1,8 @@
 import type {
   EnvironmentProject,
   EnvironmentThreadShell,
-} from "@deckcode/client-runtime/state/shell";
-import { EnvironmentId, ThreadId } from "@deckcode/contracts";
+} from "@von/client-runtime/state/shell";
+import { EnvironmentId, ThreadId } from "@von/contracts";
 import { useNavigation, useNavigationState } from "@react-navigation/native";
 
 import { scopedThreadKey } from "../../../lib/scopedEntities";

@@ -16,10 +16,10 @@ import {
   type DirectoryRecord,
 } from "@electron/asar";
 
-import { fromYaml } from "@deckcode/shared/schemaYaml";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { clerkFrontendApiHostnameFromPublishableKey } from "@deckcode/shared/relayAuth";
-import { resolveSpawnCommand } from "@deckcode/shared/shell";
+import { fromYaml } from "@von/shared/schemaYaml";
+import * as HostProcess from "@von/shared/HostProcess";
+import { clerkFrontendApiHostnameFromPublishableKey } from "@von/shared/relayAuth";
+import { resolveSpawnCommand } from "@von/shared/shell";
 import rootPackageJson from "../package.json" with { type: "json" };
 import desktopPackageJson from "../apps/desktop/package.json" with { type: "json" };
 import gnomeCaptureBundle from "../apps/desktop/gnome-extension/bundle.json" with { type: "json" };
@@ -4401,7 +4401,7 @@ const buildDesktopArtifactUnlocked = Effect.fn("buildDesktopArtifactUnlocked")(f
   const builderArgs = [
     "exec",
     "--filter",
-    "@deckcode/desktop",
+    "@von/desktop",
     "--",
     "electron-builder",
     "--projectDir",
@@ -4419,7 +4419,7 @@ const buildDesktopArtifactUnlocked = Effect.fn("buildDesktopArtifactUnlocked")(f
       shell: builderCommand.shell,
     }),
     {
-      label: `vp exec --filter @deckcode/desktop -- electron-builder --projectDir ${stageAppDir} ${platformConfig.cliFlag} --${options.arch} --publish never`,
+      label: `vp exec --filter @von/desktop -- electron-builder --projectDir ${stageAppDir} ${platformConfig.cliFlag} --${options.arch} --publish never`,
       verbose: options.verbose,
     },
   );

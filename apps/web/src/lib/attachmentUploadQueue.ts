@@ -5,20 +5,20 @@ import {
   PROVIDER_SEND_TURN_SUPPORTED_IMAGE_MIME_TYPES,
   type ChatAttachment,
   type EnvironmentId,
-} from "@deckcode/contracts";
-import { parseScopedThreadKey } from "@deckcode/client-runtime/environment";
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
-import { resolveAssetUrl } from "@deckcode/client-runtime/state/assets";
+} from "@von/contracts";
+import { parseScopedThreadKey } from "@von/client-runtime/environment";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
+import { resolveAssetUrl } from "@von/client-runtime/state/assets";
 import {
   attachmentUploadError,
   createAttachmentUploadRegistry,
-} from "@deckcode/client-runtime/state/attachment-uploads";
+} from "@von/client-runtime/state/attachment-uploads";
 import {
   deletePendingAttachmentUpload,
   runAttachmentUploadCycle,
   verifyPersistedAttachmentUpload,
   type PersistedAttachmentVerification,
-} from "@deckcode/client-runtime/state/attachments";
+} from "@von/client-runtime/state/attachments";
 import { create } from "zustand";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";

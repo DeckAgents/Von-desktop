@@ -3,9 +3,9 @@ import type { MarkdownExtensions } from "~/markdown/wordsHast";
 import {
   resolveWorkEntryToolPresentation,
   toolGroupAction,
-} from "@deckcode/client-runtime/work-log/presentation";
-import { splitsSurrogatePair } from "@deckcode/shared/assistantCitations";
-import { isJavaScriptReplTool } from "@deckcode/shared/toolActivity";
+} from "@von/client-runtime/work-log/presentation";
+import { splitsSurrogatePair } from "@von/shared/assistantCitations";
+import { isJavaScriptReplTool } from "@von/shared/toolActivity";
 import { formatWorkspaceRelativePath } from "../../../utils/filePathDisplay";
 import { m, type MessageResolver } from "../../../i18n/messages";
 import { type TimelineWorkEntry, type TimelineRow } from "./timelineRowContext";

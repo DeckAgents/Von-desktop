@@ -3,8 +3,8 @@ import {
   AuthRelayReadScope,
   type EnvironmentCloudLinkStateResult,
   type EnvironmentId,
-} from "@deckcode/contracts";
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+} from "@von/contracts";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import * as Cause from "effect/Cause";
 import { useGT, useMessages } from "gt-react";
 import { AsyncResult, Atom } from "effect/reactivity";

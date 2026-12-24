@@ -1,11 +1,11 @@
-import { changeRequestReferenceAutolinker } from "@deckcode/client-runtime/pull-request-references";
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
+import { changeRequestReferenceAutolinker } from "@von/client-runtime/pull-request-references";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
 import type { Nodes } from "hast";
 
 import {
   splitPullRequestBody as splitBody,
   type PullRequestBodySegment,
-} from "@deckcode/client-runtime/pull-request-markdown";
+} from "@von/client-runtime/pull-request-markdown";
 import {
   markdownReferenceDefinitions,
   wordsHast,

@@ -13,7 +13,7 @@ import {
   type DeckProjectFile,
   type ThreadEnvMode,
   type WorktreeCleanupRules,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { readCustomModelEntries } from "./model.ts";
 import { normalizeProjectPathForComparison } from "./path.ts";
 import { fallbackTextGenerationModelSelection } from "./serverSettings.ts";

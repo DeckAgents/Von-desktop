@@ -1,6 +1,6 @@
-import type { CommandOutputView } from "@deckcode/client-runtime/state/command-output";
-import type { EnvironmentId, ThreadId, TurnItemId } from "@deckcode/contracts";
-import { TERMINAL_PALETTES, terminalOutputSpans } from "@deckcode/shared/terminalOutput";
+import type { CommandOutputView } from "@von/client-runtime/state/command-output";
+import type { EnvironmentId, ThreadId, TurnItemId } from "@von/contracts";
+import { TERMINAL_PALETTES, terminalOutputSpans } from "@von/shared/terminalOutput";
 import { T, Var } from "gt-react";
 import { useLayoutEffect, useRef } from "react";
 

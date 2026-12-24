@@ -10,14 +10,14 @@ import {
   type OrchestrationV2RunAttempt,
   type OrchestrationV2Subagent,
   type OrchestrationV2TurnItem,
-} from "@deckcode/contracts";
-import { subagentHoldsCompletion } from "@deckcode/provider-core/server/subagentProjection";
-import { backgroundWorkHoldsCompletion } from "@deckcode/shared/orchestrationV2PendingBackgroundWork";
+} from "@von/contracts";
+import { subagentHoldsCompletion } from "@von/provider-core/server/subagentProjection";
+import { backgroundWorkHoldsCompletion } from "@von/shared/orchestrationV2PendingBackgroundWork";
 import * as DateTime from "effect/DateTime";
 import {
   latestRootProviderFailure,
   runRanAfter,
-} from "@deckcode/shared/orchestrationV2ThreadError";
+} from "@von/shared/orchestrationV2ThreadError";
 
 type Work = OrchestrationV2RestartCancelledBackgroundWork;
 type Attempt = Pick<OrchestrationV2RunAttempt, "id" | "runId">;

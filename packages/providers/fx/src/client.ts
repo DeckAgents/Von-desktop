@@ -4,8 +4,8 @@
  *
  * @module provider-fx/client
  */
-import { ProviderDriverKind } from "@deckcode/contracts";
-import { defineProviderClient } from "@deckcode/provider-core/client";
+import { ProviderDriverKind } from "@von/contracts";
+import { defineProviderClient } from "@von/provider-core/client";
 
 import { FxSettings } from "./settings.ts";
 

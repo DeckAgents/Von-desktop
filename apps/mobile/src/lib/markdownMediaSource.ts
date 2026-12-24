@@ -1,8 +1,8 @@
-import { classifyMarkdownImageSource } from "@deckcode/client-runtime/markdown-images";
+import { classifyMarkdownImageSource } from "@von/client-runtime/markdown-images";
 import {
   resolveMediaSource,
   type ResolveMediaSourceInput,
-} from "@deckcode/client-runtime/media-source";
+} from "@von/client-runtime/media-source";
 
 export function resolveMobileMarkdownMediaSource(href: string, input: ResolveMediaSourceInput) {
   const media = resolveMediaSource(href, input);

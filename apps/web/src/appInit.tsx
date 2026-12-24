@@ -2,9 +2,9 @@ import {
   scopedThreadKey,
   scopeProjectRef,
   scopeThreadRef,
-} from "@deckcode/client-runtime/environment";
-import type { ScopedThreadRef } from "@deckcode/contracts";
-import type { ClientSettings } from "@deckcode/contracts/settings";
+} from "@von/client-runtime/environment";
+import type { ScopedThreadRef } from "@von/contracts";
+import type { ClientSettings } from "@von/contracts/settings";
 import { createBrowserHistory, createHashHistory } from "@tanstack/react-router";
 import * as Schema from "effect/Schema";
 

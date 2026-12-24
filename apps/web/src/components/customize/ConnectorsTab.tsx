@@ -4,7 +4,7 @@ import type {
   ConnectorCategory,
   ConnectorPermissionMode,
   EnvironmentId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { T, useGT } from "gt-react";
 import {
   CheckIcon,

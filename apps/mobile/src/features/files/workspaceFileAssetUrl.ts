@@ -1,4 +1,4 @@
-import type { AssetResource, EnvironmentId, ThreadId } from "@deckcode/contracts";
+import type { AssetResource, EnvironmentId, ThreadId } from "@von/contracts";
 import { useMemo } from "react";
 
 import { useAssetUrlState, useRefreshAssetUrl } from "../../state/assets";

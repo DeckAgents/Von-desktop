@@ -6,18 +6,18 @@ import {
   getSpeechModelDownloadOutcome,
   selectEnvironmentSpeechModel,
   voiceInputBlocksSubmission,
-} from "@deckcode/client-runtime/voice-input";
-import type { PreparedConnection } from "@deckcode/client-runtime/connection";
-import { AuthOrchestrationOperateScope, CLOUD_SPEECH_LABELS } from "@deckcode/contracts";
+} from "@von/client-runtime/voice-input";
+import type { PreparedConnection } from "@von/client-runtime/connection";
+import { AuthOrchestrationOperateScope, CLOUD_SPEECH_LABELS } from "@von/contracts";
 import type {
   EnvironmentId,
   EnvironmentSpeechModel,
   EnvironmentSpeechStatus,
   ProjectId,
   SpeechBenchmarkTier,
-} from "@deckcode/contracts";
-import { resolveProjectSettings } from "@deckcode/shared/projectSettings";
-import { chooseSetupSpeechModel } from "@deckcode/shared/speech";
+} from "@von/contracts";
+import { resolveProjectSettings } from "@von/shared/projectSettings";
+import { chooseSetupSpeechModel } from "@von/shared/speech";
 import { useNavigate } from "@tanstack/react-router";
 import * as Option from "effect/Option";
 import { msg, useGT } from "gt-react";

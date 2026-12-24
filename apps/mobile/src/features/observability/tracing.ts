@@ -1,6 +1,6 @@
 import Constants from "expo-constants";
-import { type ReleaseChannel, releaseResourceAttributes } from "@deckcode/shared/releaseResource";
-import * as RelayTracing from "@deckcode/shared/relayTracing";
+import { type ReleaseChannel, releaseResourceAttributes } from "@von/shared/releaseResource";
+import * as RelayTracing from "@von/shared/relayTracing";
 
 import { hasTracingPublicConfig, resolveCloudPublicConfig } from "../cloud/publicConfig";
 import { connectionTracesEnabled } from "./diagnosticsSetting";

@@ -6,13 +6,13 @@ import {
   ProviderDriverKind,
   settingsSecretLiteral,
   TextGenerationError,
-} from "@deckcode/contracts";
-import { brokenVersionDetail } from "@deckcode/provider-core/server/compatibility";
+} from "@von/contracts";
+import { brokenVersionDetail } from "@von/provider-core/server/compatibility";
 import type { OpenCodeSettings } from "../settings.ts";
-import { getModelSelectionStringOptionValue } from "@deckcode/shared/model";
+import { getModelSelectionStringOptionValue } from "@von/shared/model";
 
-import * as ProviderHost from "@deckcode/provider-core/server/ProviderHost";
-import * as TextGenerationOperations from "@deckcode/provider-core/server/textGenerationOperations";
+import * as ProviderHost from "@von/provider-core/server/ProviderHost";
+import * as TextGenerationOperations from "@von/provider-core/server/textGenerationOperations";
 import * as OpenCodeRuntime from "./OpenCodeRuntime.ts";
 import * as OpenCodeServerOwner from "./OpenCodeServerOwner.ts";
 

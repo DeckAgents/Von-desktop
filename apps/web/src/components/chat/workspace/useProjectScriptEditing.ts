@@ -1,22 +1,22 @@
 import { msg } from "gt-react";
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import type {
   KeybindingCommand,
   ProjectId,
   ProjectScript,
   EnvironmentId,
-} from "@deckcode/contracts";
-import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@deckcode/contracts";
-import type { UnifiedSettings } from "@deckcode/contracts/settings";
+} from "@von/contracts";
+import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@von/contracts";
+import type { UnifiedSettings } from "@von/contracts/settings";
 import {
   isAtomCommandInterrupted,
   mapAtomCommandResult,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@deckcode/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
-import { resolveProjectScripts } from "@deckcode/shared/projectScripts";
+} from "@von/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@von/client-runtime/state/shell";
+import { resolveProjectScripts } from "@von/shared/projectScripts";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import { useStableCallback } from "../../../hooks/useStableCallback";

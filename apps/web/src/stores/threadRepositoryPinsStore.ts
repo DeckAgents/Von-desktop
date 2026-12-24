@@ -2,8 +2,8 @@ import {
   pinThreadRepository,
   unpinThreadRepository,
   type PinnedThreadRepository,
-} from "@deckcode/client-runtime/state/thread-repositories";
-import type { ScopedThreadRef } from "@deckcode/contracts";
+} from "@von/client-runtime/state/thread-repositories";
+import type { ScopedThreadRef } from "@von/contracts";
 import { create } from "zustand";
 
 const NO_PINS: ReadonlyArray<PinnedThreadRepository> = Object.freeze([]);

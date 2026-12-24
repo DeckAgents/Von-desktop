@@ -1,7 +1,7 @@
 import { PullRequestGlyph } from "../../pullRequest/pullRequestIcons";
-import { type ToolActivityIcon } from "@deckcode/contracts";
-import { toolActivityFaviconUrl } from "@deckcode/shared/favicon";
-import { getProjectFaviconCacheKey } from "@deckcode/shared/projectFavicon";
+import { type ToolActivityIcon } from "@von/contracts";
+import { toolActivityFaviconUrl } from "@von/shared/favicon";
+import { getProjectFaviconCacheKey } from "@von/shared/projectFavicon";
 import { use, useState } from "react";
 import { DeckWordmark } from "../../common/DeckWordmark";
 import {

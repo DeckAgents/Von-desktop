@@ -1,9 +1,9 @@
 // @effect-diagnostics-next-line nodeBuiltinImport:off - Effect's symlink has no type argument, and Windows needs a junction to link without elevation.
 import * as NodeFSP from "node:fs/promises";
 
-import type { AntigravityAuthMethod, ProviderInstanceId } from "@deckcode/contracts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { resolveNodeExecutable, nodeRuntimeUnavailableMessage } from "@deckcode/shared/nodeRuntime";
+import type { AntigravityAuthMethod, ProviderInstanceId } from "@von/contracts";
+import * as HostProcess from "@von/shared/HostProcess";
+import { resolveNodeExecutable, nodeRuntimeUnavailableMessage } from "@von/shared/nodeRuntime";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
 import * as Hex from "effect/encoding/Hex";
@@ -17,8 +17,8 @@ import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as AcpErrors from "effect-acp/errors";
 
-import { collectUint8StreamText } from "@deckcode/provider-core/server/collectStreamText";
-import type * as AcpSessionRuntime from "@deckcode/provider-acp/server/AcpSessionRuntime";
+import { collectUint8StreamText } from "@von/provider-core/server/collectStreamText";
+import type * as AcpSessionRuntime from "@von/provider-acp/server/AcpSessionRuntime";
 import {
   antigravityUserSkillDirectories,
   resolveAntigravityUserHome,

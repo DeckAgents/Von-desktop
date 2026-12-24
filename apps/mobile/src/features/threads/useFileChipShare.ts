@@ -1,7 +1,7 @@
 import * as Dialog from "../../components/ui/Dialog";
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
-import { resolveAssetUrl } from "@deckcode/client-runtime/state/assets";
-import type { EnvironmentId, ThreadId } from "@deckcode/contracts";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
+import { resolveAssetUrl } from "@von/client-runtime/state/assets";
+import type { EnvironmentId, ThreadId } from "@von/contracts";
 import * as Option from "effect/Option";
 import { useGT } from "gt-react-native";
 import { m } from "../../i18n/messages";

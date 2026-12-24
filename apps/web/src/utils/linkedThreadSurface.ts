@@ -1,5 +1,5 @@
-import type { LinkedThreadTarget } from "@deckcode/client-runtime/linked-thread";
-import { EnvironmentId, ThreadId } from "@deckcode/contracts";
+import type { LinkedThreadTarget } from "@von/client-runtime/linked-thread";
+import { EnvironmentId, ThreadId } from "@von/contracts";
 
 /** A linked environment's thread as a right panel tab, read through `viaEnvironmentId`. */
 export type LinkedThreadSurface = {

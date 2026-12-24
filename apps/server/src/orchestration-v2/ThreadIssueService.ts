@@ -15,8 +15,8 @@ import {
   type ThreadId,
   type ThreadIssueKey,
   type ThreadIssueLinkSource,
-} from "@deckcode/contracts";
-import { parseBranchIssueRefs } from "@deckcode/shared/branchLinkParser";
+} from "@von/contracts";
+import { parseBranchIssueRefs } from "@von/shared/branchLinkParser";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -62,7 +62,7 @@ export class ThreadIssueService extends Context.Service<
       readonly branch: string;
     }) => Effect.Effect<void>;
   }
->()("deck/orchestration-v2/ThreadIssueService") {}
+>()("von/orchestration-v2/ThreadIssueService") {}
 
 const make = Effect.gen(function* () {
   const orchestrator = yield* Orchestrator.OrchestratorV2;

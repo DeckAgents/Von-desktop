@@ -1,5 +1,5 @@
-import type { EnvironmentId, ThreadId } from "@deckcode/contracts";
-import type { ClientSettings } from "@deckcode/contracts/settings";
+import type { EnvironmentId, ThreadId } from "@von/contracts";
+import type { ClientSettings } from "@von/contracts/settings";
 import { msg } from "gt-react";
 
 import completionUrl from "../assets/notification-completion.mp3";

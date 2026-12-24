@@ -1,5 +1,5 @@
 /** The free tier refuses deny-all sessions. */
-import type { ProviderReplayEntry } from "@deckcode/contracts";
+import type { ProviderReplayEntry } from "@von/contracts";
 
 export const OPENCODE2_TITLE_GENERATION: ReadonlyArray<ProviderReplayEntry> = [
   { type: "expect_outbound", label: "event.subscribe", frame: { type: "event.subscribe" } },

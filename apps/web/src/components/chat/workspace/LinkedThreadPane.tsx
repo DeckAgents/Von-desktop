@@ -1,5 +1,5 @@
-import { isLinkedThreadWorking, linkedThreadFailure } from "@deckcode/client-runtime/linked-thread";
-import type { ScopedThreadRef } from "@deckcode/contracts";
+import { isLinkedThreadWorking, linkedThreadFailure } from "@von/client-runtime/linked-thread";
+import type { ScopedThreadRef } from "@von/contracts";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { EyeIcon, PlugIcon } from "lucide-react";
 import { useState, type ReactNode } from "react";

@@ -1,4 +1,4 @@
-import type { GeneratedDocument } from "@deckcode/contracts";
+import type { GeneratedDocument } from "@von/contracts";
 import { create } from "zustand";
 
 import {

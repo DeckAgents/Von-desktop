@@ -1,4 +1,4 @@
-import type { PreviewAnnotationPayload } from "@deckcode/contracts";
+import type { PreviewAnnotationPayload } from "@von/contracts";
 
 import { dataUrlToFile } from "./imageCompression";
 

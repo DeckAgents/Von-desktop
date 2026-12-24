@@ -1,4 +1,4 @@
-import type { DesktopTrayCommand, DesktopTrayRecentItem } from "@deckcode/contracts";
+import type { DesktopTrayCommand, DesktopTrayRecentItem } from "@von/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { buildTrayMenuTemplate } from "./trayMenu.ts";

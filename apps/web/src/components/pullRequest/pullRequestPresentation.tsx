@@ -9,8 +9,8 @@ import type {
   PullRequestReviewDecision,
   PullRequestState,
   ScopedThreadRef,
-} from "@deckcode/contracts";
-import { formatDiffCount } from "@deckcode/client-runtime/diff-count";
+} from "@von/contracts";
+import { formatDiffCount } from "@von/client-runtime/diff-count";
 import {
   CircleCheckIcon,
   CircleDashedIcon,

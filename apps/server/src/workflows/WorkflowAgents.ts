@@ -3,8 +3,8 @@ import type {
   OrchestrationV2ThreadLaunchWorkspaceStrategy,
   ProviderInteractionMode,
   RuntimeMode,
-} from "@deckcode/contracts";
-import { isWindowsDrivePath } from "@deckcode/shared/path";
+} from "@von/contracts";
+import { isWindowsDrivePath } from "@von/shared/path";
 import * as Context from "effect/Context";
 import type * as Duration from "effect/Duration";
 import type * as Effect from "effect/Effect";
@@ -116,4 +116,4 @@ export class WorkflowAgents extends Context.Service<
       readonly turnId?: string | undefined;
     }) => Effect.Effect<"stopped" | "ended", WorkflowAgentError>;
   }
->()("deck/workflows/WorkflowAgents") {}
+>()("von/workflows/WorkflowAgents") {}

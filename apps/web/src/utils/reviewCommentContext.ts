@@ -1,5 +1,5 @@
 import type { FileDiffMetadata, SelectedLineRange, SelectionSide } from "@pierre/diffs";
-import { PullRequestContextMetadata, type PullRequestReviewPosition } from "@deckcode/contracts";
+import { PullRequestContextMetadata, type PullRequestReviewPosition } from "@von/contracts";
 import * as Schema from "effect/Schema";
 
 import { isLineInFileDiff } from "../components/pullRequest/pullRequestDiff.logic";

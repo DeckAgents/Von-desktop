@@ -1,13 +1,13 @@
 import * as NodeOS from "node:os";
 
-import { parsePersistedServerObservabilitySettings } from "@deckcode/shared/serverSettings";
-import { currentDesktopBootstrapToken } from "@deckcode/shared/desktopBootstrapToken";
+import { parsePersistedServerObservabilitySettings } from "@von/shared/serverSettings";
+import { currentDesktopBootstrapToken } from "@von/shared/desktopBootstrapToken";
 import {
   DESKTOP_READINESS_CHALLENGE_PARAM,
   DESKTOP_READINESS_PROOF_PATH,
   isValidDesktopReadinessProof,
-} from "@deckcode/shared/desktopReadinessProof";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+} from "@von/shared/desktopReadinessProof";
+import * as HostProcess from "@von/shared/HostProcess";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -62,7 +62,7 @@ export class DesktopBackendConfiguration extends Context.Service<
     readonly resolvePrimaryLabel: Effect.Effect<string>;
     readonly currentBootstrapToken: Effect.Effect<string, PlatformError.PlatformError>;
   }
->()("@deckcode/desktop/backend/DesktopBackendConfiguration") {}
+>()("@von/desktop/backend/DesktopBackendConfiguration") {}
 
 interface BackendObservabilitySettings {
   readonly otlpTracesUrl: Option.Option<string>;

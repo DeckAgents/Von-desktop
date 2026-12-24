@@ -1,6 +1,6 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
-import { runAtomCommand, squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
-import type { PreviewViewportSetting, ScopedThreadRef } from "@deckcode/contracts";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
+import { runAtomCommand, squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
+import type { PreviewViewportSetting, ScopedThreadRef } from "@von/contracts";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
 

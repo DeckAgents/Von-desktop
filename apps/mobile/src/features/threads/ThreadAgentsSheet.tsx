@@ -2,16 +2,16 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   deriveWorkflowGroups,
   projectedSubagentsToRuntime,
-} from "@deckcode/client-runtime/state/subagentRuntime";
-import type { ThreadTurnSubagents } from "@deckcode/client-runtime/state/thread-subagents";
+} from "@von/client-runtime/state/subagentRuntime";
+import type { ThreadTurnSubagents } from "@von/client-runtime/state/thread-subagents";
 import {
   isOrchestrationV2WorkActive,
   type EnvironmentId,
   type OrchestrationV2Subagent,
   type ThreadId,
-} from "@deckcode/contracts";
-import { deriveSubagentElapsedMs } from "@deckcode/shared/orchestrationTiming";
-import { formatDuration } from "@deckcode/shared/orchestrationTimingCopy";
+} from "@von/contracts";
+import { deriveSubagentElapsedMs } from "@von/shared/orchestrationTiming";
+import { formatDuration } from "@von/shared/orchestrationTimingCopy";
 import { StackActions, useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import * as DateTime from "effect/DateTime";
 import { Atom } from "effect/reactivity";

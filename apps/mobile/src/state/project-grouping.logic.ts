@@ -1,5 +1,5 @@
-import type { ProjectGroupingSettings } from "@deckcode/client-runtime/state/project-grouping";
-import type { SidebarProjectGroupingMode } from "@deckcode/contracts";
+import type { ProjectGroupingSettings } from "@von/client-runtime/state/project-grouping";
+import type { SidebarProjectGroupingMode } from "@von/contracts";
 
 import type { Preferences } from "../persistence/mobile-preferences";
 

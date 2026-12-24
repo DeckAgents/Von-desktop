@@ -1,4 +1,4 @@
-import type { OrchestrationV2ThreadProjection } from "@deckcode/contracts";
+import type { OrchestrationV2ThreadProjection } from "@von/contracts";
 import * as Option from "effect/Option";
 
 import { EMPTY_THREAD_HISTORY_META, type ThreadHistoryMeta } from "./threadHistoryMerge.ts";

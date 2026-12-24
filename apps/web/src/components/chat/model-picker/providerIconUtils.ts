@@ -1,5 +1,5 @@
-import type { ProviderDriverKind } from "@deckcode/contracts";
-import { resolveModelShortName } from "@deckcode/client-runtime/provider-clients";
+import type { ProviderDriverKind } from "@von/contracts";
+import { resolveModelShortName } from "@von/client-runtime/provider-clients";
 
 export type ModelEsque = {
   slug: string;

@@ -1,6 +1,6 @@
-import type { EnvironmentThreadShell } from "@deckcode/client-runtime/state/shell";
-import { threadSupportsProviderHandoff } from "@deckcode/client-runtime/state/thread-workflows";
-import type { ThreadStructure } from "@deckcode/client-runtime/state/models";
+import type { EnvironmentThreadShell } from "@von/client-runtime/state/shell";
+import { threadSupportsProviderHandoff } from "@von/client-runtime/state/thread-workflows";
+import type { ThreadStructure } from "@von/client-runtime/state/models";
 
 type ThreadStartMarkers = Pick<
   EnvironmentThreadShell,

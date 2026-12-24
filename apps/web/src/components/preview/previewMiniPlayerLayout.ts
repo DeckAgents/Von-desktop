@@ -1,4 +1,4 @@
-import type { DevicePlatform, PreviewViewportSetting } from "@deckcode/contracts";
+import type { DevicePlatform, PreviewViewportSetting } from "@von/contracts";
 
 import type { BrowserSurfaceContentPresentation } from "~/browser/browserSurfaceStore";
 import {
@@ -7,7 +7,7 @@ import {
 } from "~/browser/browserViewportLayout";
 import type { PreviewMiniPlayerPosition, PreviewMiniPlayerSize } from "~/stores/previewMiniPlayerStore";
 
-import type { DeviceScreenSize } from "@deckcode/client-runtime/device/stream";
+import type { DeviceScreenSize } from "@von/client-runtime/device/stream";
 
 export const PREVIEW_MINI_PLAYER_EDGE_GAP = 12;
 export const PREVIEW_MINI_PLAYER_CORNER_RADIUS = 12;

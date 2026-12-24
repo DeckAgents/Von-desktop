@@ -1,4 +1,4 @@
-import { filePreviewKind } from "@deckcode/shared/filePreview";
+import { filePreviewKind } from "@von/shared/filePreview";
 
 export function inlineFilePreviewKind(file: { readonly name: string; readonly mimeType?: string }) {
   return filePreviewKind(file) === "audio" ? "audio" : null;

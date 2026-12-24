@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId, ServerSettings } from "@deckcode/contracts";
+import type { EnvironmentId, ProjectId, ServerSettings } from "@von/contracts";
 
 export type AutoSettleSettings = Pick<
   ServerSettings,

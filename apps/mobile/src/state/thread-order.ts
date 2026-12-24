@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { deadlineStore, minuteTick } from "@deckcode/client-runtime/clock";
+import { deadlineStore, minuteTick } from "@von/client-runtime/clock";
 import { Atom } from "effect/reactivity";
 
 import {

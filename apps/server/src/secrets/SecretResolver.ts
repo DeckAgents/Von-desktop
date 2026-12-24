@@ -1,5 +1,5 @@
-import * as SecretResolverCore from "@deckcode/secret-provider-core/server/SecretResolver";
-import type { ServerSettings } from "@deckcode/contracts";
+import * as SecretResolverCore from "@von/secret-provider-core/server/SecretResolver";
+import type { ServerSettings } from "@von/contracts";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 

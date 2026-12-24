@@ -1,18 +1,18 @@
-import type { AssetResource, ThreadId } from "@deckcode/contracts";
+import type { AssetResource, ThreadId } from "@von/contracts";
 import {
   audioMimeTypeFromExtension,
   mediaMimeType,
   mediaMimeTypeFromExtension,
-} from "@deckcode/shared/mediaPreview";
+} from "@von/shared/mediaPreview";
 
 import {
   classifyMarkdownImageSource,
   markdownImageSourceFragment,
   type MarkdownImageSource,
 } from "./markdownImages.ts";
-import { fileBasename } from "@deckcode/shared/path";
-import { splitFilePathPosition } from "@deckcode/shared/fileLinks";
-import { splitMarkdownLinkSearchAndHash } from "@deckcode/shared/markdownLinks";
+import { fileBasename } from "@von/shared/path";
+import { splitFilePathPosition } from "@von/shared/fileLinks";
+import { splitMarkdownLinkSearchAndHash } from "@von/shared/markdownLinks";
 import {
   mediaFileReference,
   mediaReferenceFileName,

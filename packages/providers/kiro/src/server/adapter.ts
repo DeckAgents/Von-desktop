@@ -1,12 +1,12 @@
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { resolveSelfInvocation, type SelfInvocation } from "@deckcode/shared/nodeRuntime";
+import * as HostProcess from "@von/shared/HostProcess";
+import { resolveSelfInvocation, type SelfInvocation } from "@von/shared/nodeRuntime";
 import {
   type ModelSelection,
   ProviderDriverKind,
   type OrchestrationV2ProviderCapabilities,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { KiroSettings } from "../settings.ts";
-import { getModelSelectionStringOptionValue } from "@deckcode/shared/model";
+import { getModelSelectionStringOptionValue } from "@von/shared/model";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import type * as FileSystem from "effect/FileSystem";
@@ -19,27 +19,27 @@ import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import type * as EffectAcpSchema from "effect-acp/compat";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import type * as AcpSessionRuntime from "@deckcode/provider-acp/server/AcpSessionRuntime";
+import type * as AcpSessionRuntime from "@von/provider-acp/server/AcpSessionRuntime";
 import {
   AcpProviderCapabilitiesV2,
   makeAcpAdapterV2,
   type AcpAdapterV2Flavor,
   type AcpAdapterV2RuntimeInput,
   type AcpAdapterV2SubagentUpdate,
-} from "@deckcode/provider-acp/server/adapter";
-import type { AcpToolCallState } from "@deckcode/provider-acp/server/runtimeModel";
-import { makeAcpNativeLoggerFactory } from "@deckcode/provider-acp/server/nativeLogging";
+} from "@von/provider-acp/server/adapter";
+import type { AcpToolCallState } from "@von/provider-acp/server/runtimeModel";
+import { makeAcpNativeLoggerFactory } from "@von/provider-acp/server/nativeLogging";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@deckcode/provider-core/server/adapterDriver";
-import { makeProviderFailure } from "@deckcode/provider-core/server/failure";
-import type * as IdAllocator from "@deckcode/provider-core/server/IdAllocator";
-import { mergeProviderInstanceEnvironment } from "@deckcode/provider-core/server/instanceEnvironment";
-import type * as McpProviderSessions from "@deckcode/provider-core/server/McpProviderSessions";
-import * as ProviderEventLoggers from "@deckcode/provider-core/server/ProviderEventLoggers";
-import type * as ProviderHost from "@deckcode/provider-core/server/ProviderHost";
+} from "@von/provider-core/server/adapterDriver";
+import { makeProviderFailure } from "@von/provider-core/server/failure";
+import type * as IdAllocator from "@von/provider-core/server/IdAllocator";
+import { mergeProviderInstanceEnvironment } from "@von/provider-core/server/instanceEnvironment";
+import type * as McpProviderSessions from "@von/provider-core/server/McpProviderSessions";
+import * as ProviderEventLoggers from "@von/provider-core/server/ProviderEventLoggers";
+import type * as ProviderHost from "@von/provider-core/server/ProviderHost";
 import {
   KIRO_AGENT_CONFIG_ID,
   KIRO_AUTOPILOT_CONFIG_ID,

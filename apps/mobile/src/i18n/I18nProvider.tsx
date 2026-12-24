@@ -1,4 +1,4 @@
-import { resolveLocaleSelection } from "@deckcode/client-runtime/locales";
+import { resolveLocaleSelection } from "@von/client-runtime/locales";
 import { useAtomValue } from "@effect/atom-react";
 import { AsyncResult } from "effect/reactivity";
 import { GTProvider, initializeGT, useLocale } from "gt-react-native";

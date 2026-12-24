@@ -1,6 +1,6 @@
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";
-import type { DeckMcpToolSummaryAction } from "@deckcode/shared/deckMcpToolPresentation";
+import type { DeckMcpToolSummaryAction } from "@von/shared/deckMcpToolPresentation";
 
 export interface DeckToolSummaryCall {
   readonly input: unknown;

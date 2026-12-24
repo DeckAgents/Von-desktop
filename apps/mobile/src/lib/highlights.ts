@@ -2,8 +2,8 @@ import {
   embeddedScripts,
   withEmbeddedScripts,
   type SyntaxToken,
-} from "@deckcode/client-runtime/work-log/embedded-scripts";
-import type { DeckHighlights } from "@deckcode/mobile-highlights-native";
+} from "@von/client-runtime/work-log/embedded-scripts";
+import type { DeckHighlights } from "@von/mobile-highlights-native";
 import { NitroModules } from "react-native-nitro-modules";
 
 import { highlightLanguageId } from "./highlightLanguage";

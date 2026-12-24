@@ -1,4 +1,4 @@
-import type { ModelSelection } from "@deckcode/contracts";
+import type { ModelSelection } from "@von/contracts";
 import { msg } from "gt-react";
 
 import { m } from "~/i18n/messages";

@@ -1,5 +1,5 @@
-import { ProviderDriverKind, ProviderInstanceId, type ServerProvider } from "@deckcode/contracts";
-import { createModelCapabilities } from "@deckcode/shared/model";
+import { ProviderDriverKind, ProviderInstanceId, type ServerProvider } from "@von/contracts";
+import { createModelCapabilities } from "@von/shared/model";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

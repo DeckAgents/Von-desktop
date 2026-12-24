@@ -1,4 +1,4 @@
-import type { RuntimeMode } from "@deckcode/contracts";
+import type { RuntimeMode } from "@von/contracts";
 import { useGT } from "gt-react";
 import { memo, useRef } from "react";
 import { EllipsisIcon } from "lucide-react";

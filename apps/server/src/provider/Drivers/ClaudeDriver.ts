@@ -1,4 +1,4 @@
-import { ClaudeSettings, ProviderDriverKind } from "@deckcode/contracts";
+import { ClaudeSettings, ProviderDriverKind } from "@von/contracts";
 import * as Cache from "effect/Cache";
 import type * as Cause from "effect/Cause";
 import * as Duration from "effect/Duration";
@@ -15,11 +15,11 @@ import { HttpClient } from "effect/http";
 import { ChildProcessSpawner } from "effect/process";
 
 import { makeClaudeTextGeneration } from "../../textGeneration/ClaudeTextGeneration.ts";
-import * as ProviderLatestVersions from "@deckcode/provider-core/server/ProviderLatestVersions";
-import * as ProviderHost from "@deckcode/provider-core/server/ProviderHost";
+import * as ProviderLatestVersions from "@von/provider-core/server/ProviderLatestVersions";
+import * as ProviderHost from "@von/provider-core/server/ProviderHost";
 import * as ServerConfig from "../../config.ts";
-import { expandHomePath } from "@deckcode/provider-core/server/pathExpansion";
-import * as ProviderEventLoggers from "@deckcode/provider-core/server/ProviderEventLoggers";
+import { expandHomePath } from "@von/provider-core/server/pathExpansion";
+import * as ProviderEventLoggers from "@von/provider-core/server/ProviderEventLoggers";
 import {
   createClaudeAdapterV2,
   resolveClaudeModeAvailability,
@@ -37,8 +37,8 @@ import {
   probeClaudeWorkspaceSnapshot,
   type ClaudeCapabilitiesProbe,
 } from "../ClaudeProvider.ts";
-import { makeManagedServerProvider } from "@deckcode/provider-core/server/managedProvider";
-import * as ModelCatalog from "@deckcode/provider-core/server/ModelCatalog";
+import { makeManagedServerProvider } from "@von/provider-core/server/managedProvider";
+import * as ModelCatalog from "@von/provider-core/server/ModelCatalog";
 import {
   resolveClaudeModelCatalog,
   scopeClaudeUpgradeMessageToChannel,
@@ -51,21 +51,21 @@ import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@deckcode/provider-core/server/driver";
-import { withInstanceIdentity } from "@deckcode/provider-core/server/instanceIdentity";
-import { enrichProviderSnapshotWithVersionAdvisory } from "@deckcode/provider-core/server/maintenanceResolver";
+} from "@von/provider-core/server/driver";
+import { withInstanceIdentity } from "@von/provider-core/server/instanceIdentity";
+import { enrichProviderSnapshotWithVersionAdvisory } from "@von/provider-core/server/maintenanceResolver";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@deckcode/provider-core/server/snapshotSettings";
+} from "@von/provider-core/server/snapshotSettings";
 import {
   makeClaudeCapabilitiesCacheKey,
   makeClaudeContinuationGroupKey,
   mergeClaudeProcessEnvironment,
   resolveClaudeHomePath,
 } from "./ClaudeHome.ts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import * as HostProcess from "@von/shared/HostProcess";
 import { makeClaudeMaintenanceResolution } from "./ClaudeMaintenance.ts";
 const decodeClaudeSettings = Schema.decodeSync(ClaudeSettings);
 

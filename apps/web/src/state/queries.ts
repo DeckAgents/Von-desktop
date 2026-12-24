@@ -1,10 +1,10 @@
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
 import { msg } from "gt-react";
 import {
   type CheckpointDiffTarget,
   type ComposerPathSearchTarget,
-} from "@deckcode/client-runtime/state/threads";
+} from "@von/client-runtime/state/threads";
 import {
   createThreadSearchResultsAtomFamily,
   makeThreadSearchKey,
@@ -13,14 +13,14 @@ import {
   type SettledThreadSearch,
   type ThreadSearchResultsState,
   type ThreadSearchScope,
-} from "@deckcode/client-runtime/state/thread-search";
+} from "@von/client-runtime/state/thread-search";
 import {
   ProjectSearchContentsError,
   PROJECT_SEARCH_CONTENTS_QUERY_MAX_LENGTH,
   THREAD_SEARCH_QUERY_MAX_LENGTH,
-} from "@deckcode/contracts";
-import { messageSearchTokens } from "@deckcode/shared/paletteSearch";
-import { type VcsRefTarget } from "@deckcode/client-runtime/state/vcs";
+} from "@von/contracts";
+import { messageSearchTokens } from "@von/shared/paletteSearch";
+import { type VcsRefTarget } from "@von/client-runtime/state/vcs";
 import type {
   EnvironmentId,
   OrchestrationV2GetTurnItemResult,
@@ -31,7 +31,7 @@ import type {
   TurnItemId,
   VcsListRefsResult,
   VcsRef,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import { AsyncResult, Atom } from "effect/reactivity";

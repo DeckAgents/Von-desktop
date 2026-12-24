@@ -1,4 +1,4 @@
-import type { GeneratedDocument, ModelSelection, RuntimeMode } from "@deckcode/contracts";
+import type { GeneratedDocument, ModelSelection, RuntimeMode } from "@von/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

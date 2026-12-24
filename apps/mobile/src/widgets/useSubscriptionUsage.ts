@@ -1,5 +1,5 @@
-import { runAtomCommand } from "@deckcode/client-runtime/state/runtime";
-import type { EnvironmentId } from "@deckcode/contracts";
+import { runAtomCommand } from "@von/client-runtime/state/runtime";
+import type { EnvironmentId } from "@von/contracts";
 import * as Option from "effect/Option";
 import { Atom } from "effect/reactivity";
 

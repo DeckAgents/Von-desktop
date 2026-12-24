@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { contextMenuSourceOf } from "../../utils/contextMenuSource";
 import {
   ClipboardApiUnavailableError,
@@ -6,12 +6,12 @@ import {
   writeTextToClipboard,
 } from "../../hooks/useCopyToClipboard";
 import * as Schema from "effect/Schema";
-import { formatFilePathForClipboard } from "@deckcode/client-runtime/media-actions";
+import { formatFilePathForClipboard } from "@von/client-runtime/media-actions";
 import { readLocalApi } from "../../localApi";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import { ComposerContextLabel } from "../composer/ComposerContextLabel";
-import { scopeProjectRef, scopeThreadRef } from "@deckcode/client-runtime/environment";
-import type { EnvironmentId, ProjectId, ThreadId } from "@deckcode/contracts";
+import { scopeProjectRef, scopeThreadRef } from "@von/client-runtime/environment";
+import type { EnvironmentId, ProjectId, ThreadId } from "@von/contracts";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { m as resolveMessage } from "../../i18n/messages";
 import { FolderGit2Icon, FolderGitIcon, FolderIcon, PlusIcon, ScaleIcon } from "lucide-react";

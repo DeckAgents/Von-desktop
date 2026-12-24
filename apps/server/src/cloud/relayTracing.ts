@@ -1,11 +1,11 @@
-import type { ManagedPolicySummary } from "@deckcode/contracts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import type { ManagedPolicySummary } from "@von/contracts";
+import * as HostProcess from "@von/shared/HostProcess";
 import {
   nodeProcessRuntimeAttributes,
   processServiceInstanceId,
-} from "@deckcode/shared/observability";
-import { isRelayTracingEnabled } from "@deckcode/shared/otelEnvironment";
-import * as RelayTracing from "@deckcode/shared/relayTracing";
+} from "@von/shared/observability";
+import { isRelayTracingEnabled } from "@von/shared/otelEnvironment";
+import * as RelayTracing from "@von/shared/relayTracing";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 

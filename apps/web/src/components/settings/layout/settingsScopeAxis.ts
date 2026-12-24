@@ -1,4 +1,4 @@
-import { fileDisplayName } from "@deckcode/shared/path";
+import { fileDisplayName } from "@von/shared/path";
 import type { SidebarProjectSnapshot } from "../../../utils/sidebarProjectGrouping";
 import type { EnvironmentPresentation } from "../../../state/environments";
 import type { ResolvedSettingsScope, SettingsScopeSearch } from "./settingsScope";

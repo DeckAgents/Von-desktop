@@ -1,5 +1,5 @@
-import type { PreviewSessionSnapshot } from "@deckcode/contracts";
-import { isLoopbackHost } from "@deckcode/shared/preview";
+import type { PreviewSessionSnapshot } from "@von/contracts";
+import { isLoopbackHost } from "@von/shared/preview";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";

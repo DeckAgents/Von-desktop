@@ -1,12 +1,12 @@
-import type { EnvironmentId } from "@deckcode/contracts";
-import type { TimestampFormat } from "@deckcode/contracts/settings";
+import type { EnvironmentId } from "@von/contracts";
+import type { TimestampFormat } from "@von/contracts/settings";
 import { msg } from "gt-react";
 import {
   pickSnoozePreset as pickSharedSnoozePreset,
   resolveSnoozePresets as resolveSharedSnoozePresets,
   snoozeWakeLabel,
   type SnoozePreset,
-} from "@deckcode/client-runtime/state/thread-settled";
+} from "@von/client-runtime/state/thread-settled";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 import { getFormattingLocale } from "../../i18n/runtime";

@@ -3,7 +3,7 @@ import {
   AuthPreviewOperateScope,
   type PreviewAnnotationPayload,
   type ScopedThreadRef,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 import type { ComposerImageAttachment } from "~/stores/composerDraftStore";
 import { usePreviewAvailable } from "~/browser/previewRuntime";

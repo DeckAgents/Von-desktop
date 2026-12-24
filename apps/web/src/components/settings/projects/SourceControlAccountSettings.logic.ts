@@ -1,5 +1,5 @@
-import type { SourceControlProviderAuth } from "@deckcode/contracts";
-import type { HostCredentialSettings } from "@deckcode/client-runtime/source-control-clients";
+import type { SourceControlProviderAuth } from "@von/contracts";
+import type { HostCredentialSettings } from "@von/client-runtime/source-control-clients";
 
 export type DiscoveredAccount = NonNullable<SourceControlProviderAuth["accounts"]>[number];
 

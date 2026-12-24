@@ -1,4 +1,4 @@
-import type { ProjectScript } from "@deckcode/contracts";
+import type { ProjectScript } from "@von/contracts";
 
 export function getConfiguredPreviewUrls(
   scripts: ReadonlyArray<ProjectScript> | undefined,

@@ -1,5 +1,5 @@
-import { parseScopedThreadKey, scopedThreadKey } from "@deckcode/client-runtime/environment";
-import { type ScopedThreadRef } from "@deckcode/contracts";
+import { parseScopedThreadKey, scopedThreadKey } from "@von/client-runtime/environment";
+import { type ScopedThreadRef } from "@von/contracts";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { resolveStorage } from "../lib/storage";

@@ -1,4 +1,4 @@
-import type { ProjectIconOverride } from "@deckcode/contracts";
+import type { ProjectIconOverride } from "@von/contracts";
 
 import type {
   SidebarProjectGroupMember,

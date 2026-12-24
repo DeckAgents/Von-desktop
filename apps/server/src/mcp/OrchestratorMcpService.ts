@@ -66,14 +66,14 @@ import {
   latestProviderTurnForAttempt,
   resolveProjectProviderInstanceEnabled,
   SECRET_REQUEST_UNSAVED_NOTE,
-} from "@deckcode/contracts";
-import { getProviderOptionCurrentValue, withLegacyUltracodeEffort } from "@deckcode/shared/model";
-import { backgroundWorkHoldsCompletion } from "@deckcode/shared/orchestrationV2PendingBackgroundWork";
-import { runRanAfter } from "@deckcode/shared/orchestrationV2ThreadError";
-import { resolveProjectSettings } from "@deckcode/shared/projectSettings";
+} from "@von/contracts";
+import { getProviderOptionCurrentValue, withLegacyUltracodeEffort } from "@von/shared/model";
+import { backgroundWorkHoldsCompletion } from "@von/shared/orchestrationV2PendingBackgroundWork";
+import { runRanAfter } from "@von/shared/orchestrationV2ThreadError";
+import { resolveProjectSettings } from "@von/shared/projectSettings";
 import { resolveEffectiveProjectDefaultModelSelection } from "../orchestration-v2/modeModelRouting.ts";
-import { formatThreadLink } from "@deckcode/shared/threadLinks";
-import { threadPullRequestUpdatedAtMs } from "@deckcode/shared/threadPullRequests";
+import { formatThreadLink } from "@von/shared/threadLinks";
+import { threadPullRequestUpdatedAtMs } from "@von/shared/threadPullRequests";
 import {
   normalizeThreadPullRequestKey,
   visibleThreadPullRequests,
@@ -99,7 +99,7 @@ import {
   delegatedTaskProgress,
   delegatedTaskReportRuns,
   monitorUpdateRunIds,
-} from "@deckcode/provider-core/server/subagentProjection";
+} from "@von/provider-core/server/subagentProjection";
 import {
   DispatchModeLimit,
   type DispatchModeRefusal,
@@ -246,7 +246,7 @@ export interface OrchestratorMcpServiceShape {
 export class OrchestratorMcpService extends Context.Service<
   OrchestratorMcpService,
   OrchestratorMcpServiceShape
->()("deck/mcp/OrchestratorMcpService") {}
+>()("von/mcp/OrchestratorMcpService") {}
 
 export const isThreadManagementError = Schema.is(ThreadManagementService.ThreadManagementError);
 

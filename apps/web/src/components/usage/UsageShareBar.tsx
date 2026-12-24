@@ -1,4 +1,4 @@
-import { formatPercent } from "@deckcode/shared/usageFormat";
+import { formatPercent } from "@von/shared/usageFormat";
 import { useMessages } from "gt-react";
 import type { ReactNode } from "react";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";

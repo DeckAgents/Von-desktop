@@ -1,5 +1,5 @@
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
-import type { EnvironmentId } from "@deckcode/contracts";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
+import type { EnvironmentId } from "@von/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

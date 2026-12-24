@@ -1,5 +1,5 @@
-import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@deckcode/contracts";
-import { recommendSpeechModels } from "@deckcode/shared/speech";
+import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@von/contracts";
+import { recommendSpeechModels } from "@von/shared/speech";
 
 export type SpeechModelSort = "recommended" | "size" | "accuracy" | "speed";
 

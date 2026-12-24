@@ -1,11 +1,11 @@
 import * as Dialog from "../components/ui/Dialog";
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
 import { msg } from "gt-react-native";
 import { useRef } from "react";
 import { m } from "../i18n/messages";
-import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS, type ServerConfig } from "@deckcode/contracts";
-import { clampFileAttachmentUploadBytes } from "@deckcode/client-runtime/state/attachments";
-import { nextPastedTextFileName } from "@deckcode/client-runtime/text-paste";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS, type ServerConfig } from "@von/contracts";
+import { clampFileAttachmentUploadBytes } from "@von/client-runtime/state/attachments";
+import { nextPastedTextFileName } from "@von/client-runtime/text-paste";
 import type { ComposerTextPaste } from "../components/ComposerEditor";
 import {
   convertPastedImagesToAttachments,

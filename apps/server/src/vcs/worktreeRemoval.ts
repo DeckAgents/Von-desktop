@@ -1,5 +1,5 @@
-import { GitCommandError } from "@deckcode/contracts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+import { GitCommandError } from "@von/contracts";
+import * as HostProcess from "@von/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";

@@ -18,7 +18,7 @@ import {
   type SkillsListResult,
   type SkillsMarketplaceListInput,
   type SkillsMarketplaceListResult,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -230,7 +230,7 @@ export interface SkillRegistryServiceShape {
 export class SkillRegistryService extends Context.Service<
   SkillRegistryService,
   SkillRegistryServiceShape
->()("deck/skills/SkillRegistryService") {}
+>()("von/skills/SkillRegistryService") {}
 
 const make = Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;

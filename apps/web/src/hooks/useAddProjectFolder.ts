@@ -1,31 +1,31 @@
 import { useRef, useState } from "react";
 import { useGT } from "gt-react";
 import { useNavigate } from "@tanstack/react-router";
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
-import { scopeProjectRef, scopeThreadRef } from "@deckcode/client-runtime/environment";
-import type { EnvironmentProject } from "@deckcode/client-runtime/state/shell";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
+import { scopeProjectRef, scopeThreadRef } from "@von/client-runtime/environment";
+import type { EnvironmentProject } from "@von/client-runtime/state/shell";
 import {
   canCreateProjectInEnvironment,
   getAddProjectInitialQuery,
-} from "@deckcode/client-runtime/operations/projects";
+} from "@von/client-runtime/operations/projects";
 import {
   findProjectByPath,
   inferProjectTitleFromPath,
   isUnsupportedWindowsProjectPath,
   resolveProjectPathForDispatch,
-} from "@deckcode/client-runtime/state/projects";
+} from "@von/client-runtime/state/projects";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
-import { getLatestThreadForProject } from "@deckcode/client-runtime/state/thread-sort";
+} from "@von/client-runtime/state/runtime";
+import { getLatestThreadForProject } from "@von/client-runtime/state/thread-sort";
 import {
   AuthOrchestrationOperateScope,
   PRIMARY_LOCAL_ENVIRONMENT_ID,
   type DesktopWslState,
   type EnvironmentId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 import { openCommandPalette } from "../stores/commandPaletteBus";
 import { isDesktopLocalConnectionTarget, desktopLocalBackendId } from "../connection/desktopLocal";

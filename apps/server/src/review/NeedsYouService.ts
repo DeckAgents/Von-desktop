@@ -9,8 +9,8 @@ import {
   ReviewRiskLabel,
   ReviewTestsStatus,
   ThreadId,
-} from "@deckcode/contracts";
-import * as NodeSqliteClient from "@deckcode/shared/nodeSqliteClient";
+} from "@von/contracts";
+import * as NodeSqliteClient from "@von/shared/nodeSqliteClient";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -120,7 +120,7 @@ export class NeedsYouService extends Context.Service<
       ReviewInboxError
     >;
   }
->()("deck/review/NeedsYouService") {}
+>()("von/review/NeedsYouService") {}
 
 export const make = Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;

@@ -9,7 +9,7 @@ import {
 } from "./canvasStore";
 import { selectThreadPanelOpen, useRightPanelStore } from "../../../stores/rightPanelStore";
 import { observeResize } from "../../../lib/observeResize";
-import type { ScopedThreadRef } from "@deckcode/contracts";
+import type { ScopedThreadRef } from "@von/contracts";
 
 function panelWidthTransitions(element: HTMLElement) {
   const panels = element

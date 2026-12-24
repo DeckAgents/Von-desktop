@@ -3,7 +3,7 @@ import type {
   DesktopUpdateChannel,
   DesktopUpdateReleaseNote,
   DesktopUpdateState,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
 function nextStatusAfterDownloadFailure(
   currentState: DesktopUpdateState,

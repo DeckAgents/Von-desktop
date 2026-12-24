@@ -1,18 +1,18 @@
-import { scopedThreadKey, scopeThreadRef } from "@deckcode/client-runtime/environment";
+import { scopedThreadKey, scopeThreadRef } from "@von/client-runtime/environment";
 import { findForMessageMatch, openThreadFindOnQuery } from "../chat/details/threadFindStore";
 import {
   claimThreadOpen,
   nextShownOrder,
   type EnvironmentThreadSearchMatch,
   type ShownOrder,
-} from "@deckcode/client-runtime/state/thread-search";
+} from "@von/client-runtime/state/thread-search";
 import {
   foldSearchQuery,
   PALETTE_MESSAGE_LIMIT,
   pickedQuery,
   rankMessageMatches,
-} from "@deckcode/shared/paletteSearch";
-import type { EnvironmentId, ThreadId } from "@deckcode/contracts";
+} from "@von/shared/paletteSearch";
+import type { EnvironmentId, ThreadId } from "@von/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigate } from "@tanstack/react-router";
 import { MessageSquareIcon } from "lucide-react";

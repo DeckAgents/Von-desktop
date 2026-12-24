@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import {
   STANDARD_THEME_PREVIEW_COLORS as SHARED_STANDARD_THEME_PREVIEW_COLORS,
   THEME_PREVIEW_RENDER_SPECS,
-} from "@deckcode/shared/themePreview";
+} from "@von/shared/themePreview";
 import { cn } from "../../../lib/utils";
 import {
   getThemeColorsForMode,

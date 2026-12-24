@@ -1,4 +1,4 @@
-import { createRelayEnvironmentDiscoveryAtoms } from "@deckcode/client-runtime/state/relay";
+import { createRelayEnvironmentDiscoveryAtoms } from "@von/client-runtime/state/relay";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

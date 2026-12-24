@@ -3,9 +3,9 @@ import type {
   ServerConfig,
   ServerInstallation,
   ServerSelfUpdateCapability,
-} from "@deckcode/contracts";
-import type { ServerUpdateState } from "@deckcode/client-runtime/state/server";
-import { compareSemverVersions, parseSemver } from "@deckcode/shared/semver";
+} from "@von/contracts";
+import type { ServerUpdateState } from "@von/client-runtime/state/server";
+import { compareSemverVersions, parseSemver } from "@von/shared/semver";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
 

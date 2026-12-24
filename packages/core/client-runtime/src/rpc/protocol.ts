@@ -1,4 +1,4 @@
-import { WsRpcGroup } from "@deckcode/contracts";
+import { WsRpcGroup } from "@von/contracts";
 import * as Effect from "effect/Effect";
 import { RpcClient } from "effect/rpc";
 

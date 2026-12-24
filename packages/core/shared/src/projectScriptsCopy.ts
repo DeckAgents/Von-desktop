@@ -1,4 +1,4 @@
-import type { ProjectScript } from "@deckcode/contracts";
+import type { ProjectScript } from "@von/contracts";
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";
 

@@ -1,9 +1,9 @@
 import { parsePatchFiles } from "@pierre/diffs/utils/parsePatchFiles";
 import type { ChangeTypes, FileDiffMetadata } from "@pierre/diffs/types";
-import type { ThreadCheckpointSummary } from "@deckcode/client-runtime/state/thread-checkpoints";
-import { turnChanges, turnHasChanges } from "@deckcode/client-runtime/state/thread-repositories";
-import type { ReviewDiffPreviewSource } from "@deckcode/contracts";
-import { quoteGitPatchPath } from "@deckcode/shared/gitPatchPath";
+import type { ThreadCheckpointSummary } from "@von/client-runtime/state/thread-checkpoints";
+import { turnChanges, turnHasChanges } from "@von/client-runtime/state/thread-repositories";
+import type { ReviewDiffPreviewSource } from "@von/contracts";
+import { quoteGitPatchPath } from "@von/shared/gitPatchPath";
 import * as Arr from "effect/Array";
 import { pipe } from "effect/Function";
 import * as Order from "effect/Order";

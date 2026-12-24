@@ -1,4 +1,4 @@
-import { normalizeSearchQuery, scoreQueryMatch } from "@deckcode/shared/searchRanking";
+import { normalizeSearchQuery, scoreQueryMatch } from "@von/shared/searchRanking";
 
 export type ModelPickerSearchableModel = {
   driverKind: string;

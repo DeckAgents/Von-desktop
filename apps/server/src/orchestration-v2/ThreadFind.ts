@@ -6,17 +6,17 @@ import {
   type OrchestrationV2TurnItem,
   ThreadId,
   TurnItemId,
-} from "@deckcode/contracts";
-import { searchableMessageSegments, searchablePlanSegments } from "@deckcode/shared/threadFindText";
-import { countThreadSearchOccurrences } from "@deckcode/shared/threadSearch";
-import { htmlRenderFromToolItem, mcpAppFromToolItem } from "@deckcode/shared/toolOutput";
+} from "@von/contracts";
+import { searchableMessageSegments, searchablePlanSegments } from "@von/shared/threadFindText";
+import { countThreadSearchOccurrences } from "@von/shared/threadSearch";
+import { htmlRenderFromToolItem, mcpAppFromToolItem } from "@von/shared/toolOutput";
 import * as Cache from "effect/Cache";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as RcRef from "effect/RcRef";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
-import * as NodeSqliteClient from "@deckcode/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@von/shared/nodeSqliteClient";
 import * as SqlClient from "effect/sql/SqlClient";
 import {
   ProjectionStoreReadError,

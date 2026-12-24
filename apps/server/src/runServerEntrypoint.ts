@@ -1,7 +1,7 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as NetService from "@deckcode/shared/Net";
+import * as NetService from "@von/shared/Net";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 

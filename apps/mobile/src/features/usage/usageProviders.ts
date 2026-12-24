@@ -1,4 +1,4 @@
-import type { UsageProviderKind } from "@deckcode/contracts";
+import type { UsageProviderKind } from "@von/contracts";
 import { useAppearancePreferences } from "../settings/appearance/AppearancePreferencesProvider";
 import { providerColors } from "./providerColors";
 

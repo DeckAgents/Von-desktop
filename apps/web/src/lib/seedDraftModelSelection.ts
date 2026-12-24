@@ -1,6 +1,6 @@
-import type { ScopedProjectRef } from "@deckcode/contracts";
-import { resolveProjectSettings } from "@deckcode/shared/projectSettings";
-import { resolveNewThreadModelSelection } from "@deckcode/shared/usageLimits";
+import type { ScopedProjectRef } from "@von/contracts";
+import { resolveProjectSettings } from "@von/shared/projectSettings";
+import { resolveNewThreadModelSelection } from "@von/shared/usageLimits";
 
 import { type DraftId, useComposerDraftStore } from "../stores/composerDraftStore";
 import { resolveProjectDefaultProviderModelSelection } from "../models/providerInstances";

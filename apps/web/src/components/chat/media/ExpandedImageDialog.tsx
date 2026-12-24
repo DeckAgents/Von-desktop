@@ -24,8 +24,8 @@ import { Atom } from "effect/reactivity";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { expandedImageKey } from "./ExpandedImagePreview";
 import { registerThreadOverlay } from "../details/threadOverlayRetention";
-import { mediaReferenceFileName } from "@deckcode/client-runtime/media-reference";
-import { mediaMimeType, mediaMimeTypeFromExtension } from "@deckcode/shared/mediaPreview";
+import { mediaReferenceFileName } from "@von/client-runtime/media-reference";
+import { mediaMimeType, mediaMimeTypeFromExtension } from "@von/shared/mediaPreview";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
 
 interface ExpandedImageDialogProps {

@@ -1,4 +1,4 @@
-import { hostFreezeNotice } from "@deckcode/client-runtime/connection";
+import { hostFreezeNotice } from "@von/client-runtime/connection";
 import { m } from "../../i18n/messages";
 
 import { appAtomRegistry } from "../../rpc/atomRegistry";

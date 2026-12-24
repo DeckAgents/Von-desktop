@@ -1,4 +1,4 @@
-import type { AssetResource, EnvironmentId, ThreadId } from "@deckcode/contracts";
+import type { AssetResource, EnvironmentId, ThreadId } from "@von/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import * as Effect from "effect/Effect";
 import { FetchHttpClient, HttpClient, HttpClientResponse } from "effect/http";

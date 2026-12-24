@@ -1,5 +1,5 @@
-import type { ComposerContextRecord, EnvironmentId } from "@deckcode/contracts";
-import { imageMimeType } from "@deckcode/shared/image";
+import type { ComposerContextRecord, EnvironmentId } from "@von/contracts";
+import { imageMimeType } from "@von/shared/image";
 import type { FilePreviewItem } from "../components/ui/FilePreviewModal.types";
 import { composerImageGallery } from "./composerImageGallery";
 import type { DraftComposerAttachment } from "./composerImages";

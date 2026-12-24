@@ -1,10 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentPresentation } from "@deckcode/client-runtime/connection";
+import type { EnvironmentPresentation } from "@von/client-runtime/connection";
 import {
   createEnvironmentPresentationAtoms,
   createEnvironmentSummaryAtoms,
-} from "@deckcode/client-runtime/state/presentation";
-import type { EnvironmentId } from "@deckcode/contracts";
+} from "@von/client-runtime/state/presentation";
+import type { EnvironmentId } from "@von/contracts";
 import { Atom } from "effect/reactivity";
 
 import { environmentCatalog } from "../connection/catalog";

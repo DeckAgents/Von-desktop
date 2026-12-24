@@ -1,6 +1,6 @@
 import Constants from "expo-constants";
-import { relayClerkTokenOptions } from "@deckcode/shared/relayAuth";
-import { normalizeSecureRelayUrl } from "@deckcode/shared/relayUrl";
+import { relayClerkTokenOptions } from "@von/shared/relayAuth";
+import { normalizeSecureRelayUrl } from "@von/shared/relayUrl";
 import * as Schema from "effect/Schema";
 
 export class CloudPublicConfigMissingError extends Schema.TaggedError<CloudPublicConfigMissingError>()(

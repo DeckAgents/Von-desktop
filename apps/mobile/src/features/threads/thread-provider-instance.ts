@@ -1,12 +1,12 @@
 import { useMemo } from "react";
 
-import type { EnvironmentThreadShell } from "@deckcode/client-runtime/state/shell";
+import type { EnvironmentThreadShell } from "@von/client-runtime/state/shell";
 import {
   normalizeProviderAccentColor,
   resolveProviderInstanceDisplayName,
   shouldShowInstanceBadge,
-} from "@deckcode/client-runtime/state/provider-instance-display";
-import type { EnvironmentId, ProviderDriverKind } from "@deckcode/contracts";
+} from "@von/client-runtime/state/provider-instance-display";
+import type { EnvironmentId, ProviderDriverKind } from "@von/contracts";
 
 import type { ThreadListProvider } from "../../state/thread-list-environments";
 export interface ThreadRowProviderInstance {

@@ -1,11 +1,11 @@
-import { isScratchProject } from "@deckcode/client-runtime/state/projects";
+import { isScratchProject } from "@von/client-runtime/state/projects";
 import { useMessages } from "gt-react";
 
 import { orderItemsByPreferredIds, sortSidebarV2ProjectGroups } from "../components/sidebar/Sidebar.logic";
 import {
   getProjectOrderKey,
   selectProjectGroupingSettings,
-} from "@deckcode/client-runtime/state/project-grouping";
+} from "@von/client-runtime/state/project-grouping";
 import { buildSidebarProjectSnapshots } from "../utils/sidebarProjectGrouping";
 import { useEnvironmentIdentities, usePrimaryEnvironmentId } from "../state/environments";
 import { useDelegatedUnderParent, useProjects, useQuietThreadShells } from "../state/entities";

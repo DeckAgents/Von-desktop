@@ -19,21 +19,21 @@ import type { ThreadMoveDestination } from "./threadOrder";
 import type {
   EnvironmentProject,
   EnvironmentThreadShell,
-} from "@deckcode/client-runtime/state/shell";
-import type { EnvironmentThreadSearchMatch } from "@deckcode/client-runtime/state/thread-search";
+} from "@von/client-runtime/state/shell";
+import type { EnvironmentThreadSearchMatch } from "@von/client-runtime/state/thread-search";
 import {
   formatWorkingDurationLabel,
   resolveThreadWorkingStartedAt,
-} from "@deckcode/client-runtime/state/models";
+} from "@von/client-runtime/state/models";
 import {
   AuthOrchestrationOperateScope,
   type EnvironmentId,
   type EnvironmentMachineKind,
-} from "@deckcode/contracts";
-import { toServerClock } from "@deckcode/client-runtime/clock";
-import type { SnoozePresetSetting } from "@deckcode/contracts/settings";
-import { canSnooze } from "@deckcode/client-runtime/state/thread-settled";
-import { threadChipCopyTarget } from "@deckcode/client-runtime/thread-reference";
+} from "@von/contracts";
+import { toServerClock } from "@von/client-runtime/clock";
+import type { SnoozePresetSetting } from "@von/contracts/settings";
+import { canSnooze } from "@von/client-runtime/state/thread-settled";
+import { threadChipCopyTarget } from "@von/client-runtime/thread-reference";
 import type { MenuAction } from "@react-native-menu/menu";
 import { useNavigation } from "@react-navigation/native";
 import { msg, T, useGT, useMessages } from "gt-react-native";

@@ -1,5 +1,5 @@
-import type { EnvironmentThreadShell } from "@deckcode/client-runtime/state/shell";
-import type { UnifiedSettings } from "@deckcode/contracts";
+import type { EnvironmentThreadShell } from "@von/client-runtime/state/shell";
+import type { UnifiedSettings } from "@von/contracts";
 import { useMessages } from "gt-react";
 import type { Dispatch } from "react";
 import type { ComposerThreadTarget, DraftSessionState } from "../../../stores/composerDraftStore";
@@ -13,8 +13,8 @@ import {
   type ServerProvider,
   type ThreadId,
   RuntimeMode,
-} from "@deckcode/contracts";
-import type { deriveThreadStructureRuntime } from "@deckcode/client-runtime/state/thread-execution";
+} from "@von/contracts";
+import type { deriveThreadStructureRuntime } from "@von/client-runtime/state/thread-execution";
 import { type SetStateAction } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { toastManager } from "../../ui/toast";

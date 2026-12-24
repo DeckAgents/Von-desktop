@@ -1,4 +1,4 @@
-import { createIssueTrackerEnvironmentAtoms } from "@deckcode/client-runtime/state/issue-trackers";
+import { createIssueTrackerEnvironmentAtoms } from "@von/client-runtime/state/issue-trackers";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

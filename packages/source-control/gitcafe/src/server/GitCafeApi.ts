@@ -51,7 +51,7 @@ export class GitCafeApi extends Context.Service<
   {
     readonly request: (input: GitCafeApiRequest) => Effect.Effect<string, GitCafeApiError>;
   }
->()("@deckcode/source-control-gitcafe/server/GitCafeApi") {}
+>()("@von/source-control-gitcafe/server/GitCafeApi") {}
 
 const decodeProblem = Schema.decodeUnknownOption(
   Schema.fromJsonString(

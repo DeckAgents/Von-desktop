@@ -1,6 +1,6 @@
 // Occurrence indices are fetch-local; replace entire refetched ranges to prevent key collisions.
 import { cursorRateModel } from "./accountUsage.ts";
-import type { UsageRecord } from "@deckcode/provider-core/server/usage";
+import type { UsageRecord } from "@von/provider-core/server/usage";
 
 export type CursorCredentialSource = { readonly kind: "apiKey"; readonly apiKey: string };
 

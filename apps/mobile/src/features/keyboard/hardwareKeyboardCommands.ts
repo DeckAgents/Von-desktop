@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId, type ThreadJumpKeybindingCommand } from "@deckcode/contracts";
+import { EnvironmentId, ThreadId, type ThreadJumpKeybindingCommand } from "@von/contracts";
 import { useEffect } from "react";
 
 export type HardwareKeyboardCommand =

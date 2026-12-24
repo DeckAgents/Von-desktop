@@ -1,4 +1,4 @@
-import { OtlpHeadersFromString, OtlpProtocol } from "@deckcode/shared/observability";
+import { OtlpHeadersFromString, OtlpProtocol } from "@von/shared/observability";
 import * as Config from "effect/Config";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Option from "effect/Option";

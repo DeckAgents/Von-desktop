@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId } from "@deckcode/contracts";
+import type { EnvironmentId, ProjectId } from "@von/contracts";
 
 import type { OpenPreviewMutation } from "../browser/openFileInPreview";
 import type { ClosedView, ClosedViewEntry } from "../stores/closedViewStore";

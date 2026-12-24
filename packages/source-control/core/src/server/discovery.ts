@@ -7,9 +7,9 @@ import {
   type SourceControlProviderDiscoveryItem,
   type SourceControlProviderInfo,
   type SourceControlProviderKind,
-} from "@deckcode/contracts";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { SpawnExecutableResolution } from "@deckcode/shared/shell";
+} from "@von/contracts";
+import * as HostProcess from "@von/shared/HostProcess";
+import { SpawnExecutableResolution } from "@von/shared/shell";
 import type * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

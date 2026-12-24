@@ -1,4 +1,4 @@
-import { hostPreviewMimeTypeFromExtension } from "@deckcode/shared/filePreview";
+import { hostPreviewMimeTypeFromExtension } from "@von/shared/filePreview";
 import * as Base64 from "effect/encoding/Base64";
 
 /**

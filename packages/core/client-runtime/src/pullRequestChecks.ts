@@ -1,4 +1,4 @@
-import type { PullRequestCheck, PullRequestChecks, PullRequestDetail } from "@deckcode/contracts";
+import type { PullRequestCheck, PullRequestChecks, PullRequestDetail } from "@von/contracts";
 
 export function resolvePullRequestDetailChecks(
   detail: PullRequestDetail | null,

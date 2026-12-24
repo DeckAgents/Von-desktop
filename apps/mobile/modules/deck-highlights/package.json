@@ -1,5 +1,5 @@
 {
-  "name": "@deckcode/mobile-highlights-native",
+  "name": "@von/mobile-highlights-native",
   "version": "0.0.0",
   "private": true,
   "types": "./src/DeckHighlights.nitro.ts",

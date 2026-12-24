@@ -1,7 +1,7 @@
 import { T, useGT, Var } from "gt-react-native";
 import { Pressable } from "react-native";
-import type { EnvironmentMachineKind } from "@deckcode/contracts";
-import type { EnvironmentConnectionPhase } from "@deckcode/client-runtime/connection";
+import type { EnvironmentMachineKind } from "@von/contracts";
+import type { EnvironmentConnectionPhase } from "@von/client-runtime/connection";
 import { EnvironmentMachineSymbol } from "../../components/EnvironmentMachineSymbol";
 import { AppText as Text } from "../../components/ui/AppText";
 import { SymbolView } from "../../components/ui/AppSymbol";

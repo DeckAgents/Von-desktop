@@ -1,16 +1,16 @@
-import { ProjectId, ThreadId } from "@deckcode/contracts";
+import { ProjectId, ThreadId } from "@von/contracts";
 // @effect-diagnostics-next-line nodeBuiltinImport:off -- A fresh id for a memory that has no other identity.
 import * as NodeCrypto from "node:crypto";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import * as NodeSqliteClient from "@deckcode/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@von/shared/nodeSqliteClient";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as SqlSchema from "effect/sql/SqlSchema";
 
-import { estimateTextTokens } from "@deckcode/provider-core/server/handoffBudget";
+import { estimateTextTokens } from "@von/provider-core/server/handoffBudget";
 
 export class ProjectMemoryStoreError extends Schema.TaggedError<ProjectMemoryStoreError>()(
   "ProjectMemoryStoreError",
@@ -168,7 +168,7 @@ export class ProjectMemoryStore extends Context.Service<
       readonly keep: number;
     }) => Effect.Effect<void, ProjectMemoryStoreError>;
   }
->()("deck/orchestration-v2/ProjectMemoryStore") {}
+>()("von/orchestration-v2/ProjectMemoryStore") {}
 
 export const make = Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;

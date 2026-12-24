@@ -6,8 +6,8 @@ import type {
   OrchestrationV2Subagent,
   OrchestrationV2SubagentWorkflow,
   OrchestrationV2TurnItem,
-} from "@deckcode/contracts";
-import { isOrchestrationV2WorkActive, isProviderNativeSubagentThread } from "@deckcode/contracts";
+} from "@von/contracts";
+import { isOrchestrationV2WorkActive, isProviderNativeSubagentThread } from "@von/contracts";
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";
 

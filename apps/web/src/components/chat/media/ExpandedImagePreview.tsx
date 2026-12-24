@@ -1,4 +1,4 @@
-import type { SnapShotSource } from "@deckcode/contracts";
+import type { SnapShotSource } from "@von/contracts";
 
 import type { ComposerFileAttachment } from "../../../stores/composerDraftStore";
 import { type ChatFileAttachment, type ChatImageAttachment, isVideoAttachment } from "../../../types";
@@ -7,16 +7,16 @@ import type {
   AssetResource,
   EnvironmentId,
   ScopedThreadRef,
-} from "@deckcode/contracts";
-import { videoMimeType } from "@deckcode/shared/video";
+} from "@von/contracts";
+import { videoMimeType } from "@von/shared/video";
 import { msg } from "gt-react";
 import { m } from "~/i18n/messages";
-import { resolveMediaSource } from "@deckcode/client-runtime/media-source";
-import { resolveAssetUrl } from "@deckcode/client-runtime/state/assets";
+import { resolveMediaSource } from "@von/client-runtime/media-source";
+import { resolveAssetUrl } from "@von/client-runtime/state/assets";
 import {
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import { resolveExternalWebLinkHost } from "../workspace/externalLinkContextMenu";
 import type { MediaActionSource } from "../../media/MediaActions";
 import { resolveProtocolRelativeMediaUrl } from "../../media/mediaContent";

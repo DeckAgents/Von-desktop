@@ -1,4 +1,4 @@
-import { AuthProvidersManageScope } from "@deckcode/contracts";
+import { AuthProvidersManageScope } from "@von/contracts";
 import { readEnvironmentScope, useEnvironmentScope } from "../../../state/session";
 import { useAtomValue } from "@effect/atom-react";
 import {
@@ -6,10 +6,10 @@ import {
   ProviderInstanceId,
   type EnvironmentId,
   type ServerProvider,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { T, useGT } from "gt-react";
 import { useState, type ReactNode } from "react";
-import { usesChatGptSharing } from "@deckcode/shared/usageLimits";
+import { usesChatGptSharing } from "@von/shared/usageLimits";
 
 import { useEnvironmentSettings } from "../../../hooks/useSettings";
 import { randomUUID } from "../../../lib/utils";

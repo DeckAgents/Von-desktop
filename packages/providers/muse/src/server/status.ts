@@ -1,7 +1,7 @@
-import { resolveProviderProbeTimeoutMs } from "@deckcode/provider-core/server/snapshotProbe";
-import { ServerProviderModel } from "@deckcode/contracts";
+import { resolveProviderProbeTimeoutMs } from "@von/provider-core/server/snapshotProbe";
+import { ServerProviderModel } from "@von/contracts";
 import { MuseSettings } from "../settings.ts";
-import { resolveSpawnCommand } from "@deckcode/shared/shell";
+import { resolveSpawnCommand } from "@von/shared/shell";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -25,7 +25,7 @@ import {
   providerProbeEnvironment,
   spawnAndCollect,
   type ProviderProbeResult,
-} from "@deckcode/provider-core/server/snapshotProbe";
+} from "@von/provider-core/server/snapshotProbe";
 
 const MUSE_PRESENTATION = {
   displayName: "Muse Code",

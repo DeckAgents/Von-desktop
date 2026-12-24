@@ -1,4 +1,4 @@
-import type { PullRequestChangeBreakdown } from "@deckcode/contracts";
+import type { PullRequestChangeBreakdown } from "@von/contracts";
 
 export type ChangedFileKind = keyof NonNullable<PullRequestChangeBreakdown>;
 

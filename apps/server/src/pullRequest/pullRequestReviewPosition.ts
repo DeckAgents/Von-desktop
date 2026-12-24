@@ -1,4 +1,4 @@
-import type { PullRequestReviewPosition } from "@deckcode/contracts";
+import type { PullRequestReviewPosition } from "@von/contracts";
 
 import { HUNK_HEADER, headerPath } from "./pullRequestReviewGuideNormalize.ts";
 

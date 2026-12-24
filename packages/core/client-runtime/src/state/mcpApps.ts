@@ -1,4 +1,4 @@
-import { WS_METHODS } from "@deckcode/contracts";
+import { WS_METHODS } from "@von/contracts";
 import type { Atom } from "effect/reactivity";
 
 import type { EnvironmentRegistry } from "../connection/registry.ts";

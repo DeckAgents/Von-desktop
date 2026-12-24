@@ -7,9 +7,9 @@ import {
   type AuthEnvironmentScope,
   type AuthWebSocketTicketResult,
   type AuthWebSocketTicketUse,
-} from "@deckcode/contracts";
-import { encodeOAuthScope } from "@deckcode/shared/oauthScope";
-import { hashTelemetryId } from "@deckcode/shared/telemetryId";
+} from "@von/contracts";
+import { encodeOAuthScope } from "@von/shared/oauthScope";
+import { hashTelemetryId } from "@von/shared/telemetryId";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";

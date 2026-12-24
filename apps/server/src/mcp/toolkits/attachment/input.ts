@@ -1,4 +1,4 @@
-import { ChatFileAttachment, ChatImageAttachment } from "@deckcode/contracts";
+import { ChatFileAttachment, ChatImageAttachment } from "@von/contracts";
 import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
 

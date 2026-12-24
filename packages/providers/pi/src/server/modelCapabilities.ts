@@ -2,8 +2,8 @@ import {
   type ModelCapabilities,
   type ProviderOptionChoice,
   type ProviderOptionDescriptor,
-} from "@deckcode/contracts";
-import { createModelCapabilities } from "@deckcode/shared/model";
+} from "@von/contracts";
+import { createModelCapabilities } from "@von/shared/model";
 import * as Predicate from "effect/Predicate";
 
 // xhigh/max require per-model thinkingLevelMap opt-in; global advertising makes set_thinking_level fail.

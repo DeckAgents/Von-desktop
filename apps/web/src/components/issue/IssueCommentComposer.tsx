@@ -1,5 +1,5 @@
-import { squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
-import type { EnvironmentId, IssueRef } from "@deckcode/contracts";
+import { squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
+import type { EnvironmentId, IssueRef } from "@von/contracts";
 import { msg, useGT } from "gt-react";
 import { ArrowUpIcon } from "lucide-react";
 import { useRef, useState } from "react";

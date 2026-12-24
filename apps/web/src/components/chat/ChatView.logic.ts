@@ -1,26 +1,26 @@
-import { toServerClock } from "@deckcode/client-runtime/clock";
-import { deriveThreadTitleSeed } from "@deckcode/client-runtime/operations";
-import { replaceComposerContextReferences } from "@deckcode/shared/composerContextReferences";
+import { toServerClock } from "@von/client-runtime/clock";
+import { deriveThreadTitleSeed } from "@von/client-runtime/operations";
+import { replaceComposerContextReferences } from "@von/shared/composerContextReferences";
 import { msg } from "gt-react";
 import { m, type MessageResolver } from "../../i18n/messages";
-import { type OrchestrationV2ProviderTurn, type RunAttemptId } from "@deckcode/contracts";
+import { type OrchestrationV2ProviderTurn, type RunAttemptId } from "@von/contracts";
 import {
   deriveLatestThreadRun,
   deriveThreadRuntime,
-} from "@deckcode/client-runtime/state/thread-execution";
-import { turnChanges } from "@deckcode/client-runtime/state/thread-repositories";
-import { COMPACT_COMMAND_PATTERN } from "@deckcode/client-runtime/state/context-window";
-import { derivePendingBackgroundWork } from "@deckcode/shared/orchestrationV2PendingBackgroundWork";
+} from "@von/client-runtime/state/thread-execution";
+import { turnChanges } from "@von/client-runtime/state/thread-repositories";
+import { COMPACT_COMMAND_PATTERN } from "@von/client-runtime/state/context-window";
+import { derivePendingBackgroundWork } from "@von/shared/orchestrationV2PendingBackgroundWork";
 import {
   latestUnheldRun,
   usageLimitRunPresentedAsLatest,
-} from "@deckcode/shared/orchestrationV2ThreadError";
+} from "@von/shared/orchestrationV2ThreadError";
 import * as Option from "effect/Option";
 import type { SetStateAction } from "react";
-import { applyClaudePromptEffortPrefix, resolvePromptInjectedEffort } from "@deckcode/shared/model";
+import { applyClaudePromptEffortPrefix, resolvePromptInjectedEffort } from "@von/shared/model";
 import { getProviderModelCapabilities } from "../../models/providerModels";
-import { sanitizeThreadErrorMessage, thrownErrorMessage } from "@deckcode/client-runtime/errors";
-import type { EnvironmentThread, ThreadStructure } from "@deckcode/client-runtime/state/shell";
+import { sanitizeThreadErrorMessage, thrownErrorMessage } from "@von/client-runtime/errors";
+import type { EnvironmentThread, ThreadStructure } from "@von/client-runtime/state/shell";
 import {
   ANTIGRAVITY_DEFAULT_MODEL,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
@@ -48,22 +48,22 @@ import {
   type ThreadLinkedPullRequest,
   type RunId,
   type WorktreeSetupSnapshot,
-} from "@deckcode/contracts";
-import { worktreeSetupAgentStarted } from "@deckcode/client-runtime/worktree-setup";
+} from "@von/contracts";
+import { worktreeSetupAgentStarted } from "@von/client-runtime/worktree-setup";
 import * as DateTime from "effect/DateTime";
-import { resolveAssetUrl } from "@deckcode/client-runtime/state/assets";
+import { resolveAssetUrl } from "@von/client-runtime/state/assets";
 import {
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import { readComposerImageBytes } from "./composer/composerAttachmentFiles";
-import { videoMimeType } from "@deckcode/shared/video";
+import { videoMimeType } from "@von/shared/video";
 import {
   appendCodexArtifactTemplateUsePrompt,
   codexArtifactTemplateUsePrompt,
   type CodexArtifactTemplate,
-} from "@deckcode/shared/codexArtifactTemplates";
-import { presentThreadShell } from "@deckcode/client-runtime/state/shell";
+} from "@von/shared/codexArtifactTemplates";
+import { presentThreadShell } from "@von/client-runtime/state/shell";
 import {
   type ChatMessage,
   isImageAttachment,
@@ -96,7 +96,7 @@ import {
   reviewCommentContextLabel,
   terminalContextReference,
 } from "../../lib/composerContextRecords";
-import type { ComposerDispatchMode } from "@deckcode/client-runtime/state/composer-dispatch";
+import type { ComposerDispatchMode } from "@von/client-runtime/state/composer-dispatch";
 import type { DraftThreadEnvMode } from "../../stores/composerDraftStore";
 import { type ComposerSubmissionIntent } from "../../composer/composer-logic";
 import type { ReviewCommentContext } from "../../utils/reviewCommentContext";
@@ -305,7 +305,7 @@ export function shouldReleaseTimelineAnchorForToolActivity(input: {
   });
 }
 
-export { resolveVisibleWorktreeSetup } from "@deckcode/client-runtime/worktree-setup";
+export { resolveVisibleWorktreeSetup } from "@von/client-runtime/worktree-setup";
 
 export function resolveWorktreeSetupProgress(input: {
   threadId: ThreadId;
@@ -715,7 +715,7 @@ export function collectUserMessageBlobPreviewUrls(message: ChatMessage): string[
 
 export { readFileAsDataUrl } from "../../lib/imageCompression";
 
-export { resolveSendEnvMode } from "@deckcode/shared/projectSettings";
+export { resolveSendEnvMode } from "@von/shared/projectSettings";
 
 export function resolveBackgroundDraftWorkspaceOptions(input: {
   envMode: DraftThreadEnvMode;
@@ -1218,7 +1218,7 @@ export function mergeDirectPreviewAnnotation(input: {
   return { images, previewAnnotations };
 }
 
-export { isThreadWokeUnseen } from "@deckcode/client-runtime/state/thread-settled";
+export { isThreadWokeUnseen } from "@von/client-runtime/state/thread-settled";
 
 export function formatOutgoingPrompt(params: {
   provider: ProviderDriverKind;

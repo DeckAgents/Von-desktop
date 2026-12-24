@@ -1,6 +1,6 @@
 import { layer } from "@effect/vitest";
-import { DocumentId, ProjectId, ThreadId } from "@deckcode/contracts";
-import * as NodeSqliteClient from "@deckcode/shared/nodeSqliteClient";
+import { DocumentId, ProjectId, ThreadId } from "@von/contracts";
+import * as NodeSqliteClient from "@von/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";

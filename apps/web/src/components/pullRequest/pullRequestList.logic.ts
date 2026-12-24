@@ -1,7 +1,7 @@
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
 import { msg } from "gt-react";
 
-import { resolvePullRequestAuthorFilter } from "@deckcode/contracts";
+import { resolvePullRequestAuthorFilter } from "@von/contracts";
 import type {
   EnvironmentId,
   PullRequestListEntry,
@@ -19,10 +19,10 @@ import type {
   PullRequestListState,
   PullRequestState,
   PullRequestSummary,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 
-import { isStalePullRequestReply } from "@deckcode/client-runtime/pull-request-reply";
-import { toSortableTimestamp } from "@deckcode/client-runtime/state/thread-sort";
+import { isStalePullRequestReply } from "@von/client-runtime/pull-request-reply";
+import { toSortableTimestamp } from "@von/client-runtime/state/thread-sort";
 import type { PullRequestListSort } from "./pullRequestListPreferences";
 
 export interface EnvironmentPullRequestEntry extends PullRequestListEntry {

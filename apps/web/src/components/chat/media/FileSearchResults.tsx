@@ -1,6 +1,6 @@
-import type { OrchestrationV2FileSearchResult } from "@deckcode/contracts";
-import { groupFileSearchResults } from "@deckcode/client-runtime/work-log/item-detail";
-import { splitSearchText, type SearchRange } from "@deckcode/shared/paletteSearch";
+import type { OrchestrationV2FileSearchResult } from "@von/contracts";
+import { groupFileSearchResults } from "@von/client-runtime/work-log/item-detail";
+import { splitSearchText, type SearchRange } from "@von/shared/paletteSearch";
 import { useGT } from "gt-react";
 
 import { formatWorkspaceRelativePath } from "../../../utils/filePathDisplay";

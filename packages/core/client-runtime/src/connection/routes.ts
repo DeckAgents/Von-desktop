@@ -3,8 +3,8 @@ import {
   isPrivateNetworkHost,
   isSharedAddressSpaceHost,
   isTailnetHost,
-} from "@deckcode/shared/hostClassification";
-import type { DesktopSshEnvironmentTarget } from "@deckcode/contracts";
+} from "@von/shared/hostClassification";
+import type { DesktopSshEnvironmentTarget } from "@von/contracts";
 import * as Option from "effect/Option";
 
 import {

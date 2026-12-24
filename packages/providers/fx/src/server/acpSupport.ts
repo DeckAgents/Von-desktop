@@ -4,9 +4,9 @@ import {
   type ProviderOptionDescriptor,
   ProviderDriverKind,
   type RuntimeMode,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import type { FxSettings } from "../settings.ts";
-import { getModelSelectionStringOptionValue } from "@deckcode/shared/model";
+import { getModelSelectionStringOptionValue } from "@von/shared/model";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -16,13 +16,13 @@ import type * as Scope from "effect/Scope";
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import * as AcpSessionRuntime from "@deckcode/provider-acp/server/AcpSessionRuntime";
-import { collectSessionConfigOptionValues } from "@deckcode/provider-acp/server/runtimeModel";
+import * as AcpSessionRuntime from "@von/provider-acp/server/AcpSessionRuntime";
+import { collectSessionConfigOptionValues } from "@von/provider-acp/server/runtimeModel";
 import {
   acpPermissionDisposition,
   type AcpPermissionDisposition,
-} from "@deckcode/provider-acp/server/clientPolicy";
-import type * as ProviderAdapter from "@deckcode/provider-core/server/ProviderAdapter";
+} from "@von/provider-acp/server/clientPolicy";
+import type * as ProviderAdapter from "@von/provider-core/server/ProviderAdapter";
 
 export const FX_DRIVER_KIND = ProviderDriverKind.make("fx");
 /** Deck's slug for "Default": the model `fx status` reports, never an fx model id. */

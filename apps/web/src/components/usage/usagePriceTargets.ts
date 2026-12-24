@@ -2,7 +2,7 @@ import type {
   EnvironmentId,
   ServerSettingsPatch,
   UsageModelPriceOverride,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { msg } from "gt-react";
 
 import { m } from "~/i18n/messages";

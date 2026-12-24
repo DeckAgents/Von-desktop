@@ -1,4 +1,4 @@
-import { CommandId, DEFAULT_CHAT_CONTAINER_TITLE, EventId, ProjectId } from "@deckcode/contracts";
+import { CommandId, DEFAULT_CHAT_CONTAINER_TITLE, EventId, ProjectId } from "@von/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Result from "effect/Result";
 import { describe, expect, it } from "vite-plus/test";

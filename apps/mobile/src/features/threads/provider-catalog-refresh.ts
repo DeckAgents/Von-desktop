@@ -1,10 +1,10 @@
-import type { EnvironmentId } from "@deckcode/contracts";
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
-import type { AtomCommandResult } from "@deckcode/client-runtime/state/runtime";
+import type { EnvironmentId } from "@von/contracts";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
+import type { AtomCommandResult } from "@von/client-runtime/state/runtime";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import { msg } from "gt-react-native";
 
 import { m } from "../../i18n/messages";

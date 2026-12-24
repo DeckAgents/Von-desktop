@@ -36,15 +36,15 @@ import {
   type ReviewDiffPreviewSource,
   trimAsciiWhitespace,
   type VcsRef,
-} from "@deckcode/contracts";
-import { splitsSurrogatePair } from "@deckcode/shared/assistantCitations";
-import { dedupeRemoteBranchesWithLocalMatches } from "@deckcode/shared/git";
-import * as HostProcess from "@deckcode/shared/HostProcess";
-import { compactTraceAttributes } from "@deckcode/shared/observability";
-import { decodeJsonResult } from "@deckcode/shared/schemaJson";
-import { resolveSpawnCommand, runsGitWithoutConsole } from "@deckcode/shared/shell";
-import { parseT3ProjectFile } from "@deckcode/shared/deckProjectFile";
-import { resolveProjectFileBackedSetting } from "@deckcode/shared/projectSettings";
+} from "@von/contracts";
+import { splitsSurrogatePair } from "@von/shared/assistantCitations";
+import { dedupeRemoteBranchesWithLocalMatches } from "@von/shared/git";
+import * as HostProcess from "@von/shared/HostProcess";
+import { compactTraceAttributes } from "@von/shared/observability";
+import { decodeJsonResult } from "@von/shared/schemaJson";
+import { resolveSpawnCommand, runsGitWithoutConsole } from "@von/shared/shell";
+import { parseT3ProjectFile } from "@von/shared/deckProjectFile";
+import { resolveProjectFileBackedSetting } from "@von/shared/projectSettings";
 import { gitCommandDuration, gitCommandsTotal, withMetrics } from "../observability/Metrics.ts";
 import * as GitVcsDriver from "./GitVcsDriver.ts";
 import { removeEmptyDirectory, type RemoveEmptyDirectoryError } from "./removeEmptyDirectory.ts";

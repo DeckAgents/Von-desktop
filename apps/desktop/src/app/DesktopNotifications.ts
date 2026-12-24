@@ -1,4 +1,4 @@
-import type { DesktopNotificationEvent, DesktopNotificationRequest } from "@deckcode/contracts";
+import type { DesktopNotificationEvent, DesktopNotificationRequest } from "@von/contracts";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -27,7 +27,7 @@ export class DesktopNotifications extends Context.Service<
     readonly close: (tag: string) => Effect.Effect<void>;
     readonly clearAll: () => Effect.Effect<void>;
   }
->()("@deckcode/desktop/app/DesktopNotifications") {}
+>()("@von/desktop/app/DesktopNotifications") {}
 
 const { logWarning } = makeComponentLogger("desktop-notifications");
 

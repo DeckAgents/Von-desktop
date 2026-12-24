@@ -1,4 +1,4 @@
-import { OrchestratorMcpFailure } from "@deckcode/contracts";
+import { OrchestratorMcpFailure } from "@von/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 

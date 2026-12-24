@@ -1,4 +1,4 @@
-import type { EnvironmentMachineKind } from "@deckcode/contracts";
+import type { EnvironmentMachineKind } from "@von/contracts";
 import { msg, useMessages } from "gt-react-native";
 
 import { SymbolView, type AppSymbolName } from "./ui/AppSymbol";

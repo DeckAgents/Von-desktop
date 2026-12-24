@@ -1,8 +1,8 @@
-import { errorDisplayMessage } from "@deckcode/client-runtime/errors";
+import { errorDisplayMessage } from "@von/client-runtime/errors";
 import { usePullRequestConnected } from "./usePullRequestConnected";
 import { RegistryContext, useAtomRefresh, useAtomValue } from "@effect/atom-react";
-import { squashAtomCommandFailure } from "@deckcode/client-runtime/state/runtime";
-import type { PullRequestDetail } from "@deckcode/contracts";
+import { squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
+import type { PullRequestDetail } from "@von/contracts";
 import { msg } from "gt-react-native";
 import { use, useState } from "react";
 import {

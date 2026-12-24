@@ -1,5 +1,5 @@
-import { scopedThreadKey } from "@deckcode/client-runtime/environment";
-import type { ScopedThreadRef } from "@deckcode/contracts";
+import { scopedThreadKey } from "@von/client-runtime/environment";
+import type { ScopedThreadRef } from "@von/contracts";
 
 // Lifecycle commands run in order, so a queued close ends whichever shell holds its ID by then.
 const closingIdsByThread = new Map<string, Map<string, number>>();

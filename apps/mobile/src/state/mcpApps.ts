@@ -1,4 +1,4 @@
-import { createMcpAppEnvironmentAtoms } from "@deckcode/client-runtime/state/mcp-apps";
+import { createMcpAppEnvironmentAtoms } from "@von/client-runtime/state/mcp-apps";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

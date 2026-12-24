@@ -4,9 +4,9 @@ import {
   resolveV2ItemSupport,
   v2ItemSupportEqual,
   type V2ItemSupport,
-} from "@deckcode/client-runtime/state/item-support";
-import type { EnvironmentId, ThreadId, TurnItemId } from "@deckcode/contracts";
-import { scopeThreadRef } from "@deckcode/client-runtime/environment";
+} from "@von/client-runtime/state/item-support";
+import type { EnvironmentId, ThreadId, TurnItemId } from "@von/contracts";
+import { scopeThreadRef } from "@von/client-runtime/environment";
 import { Atom } from "effect/reactivity";
 
 import { environmentThreadDetails } from "./threads";

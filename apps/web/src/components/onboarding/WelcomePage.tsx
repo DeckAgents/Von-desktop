@@ -7,13 +7,13 @@ import type {
   ScopedProjectRef,
   ServerConfig,
   ServerProvider,
-} from "@deckcode/contracts";
-import { scopeProjectRef, scopeThreadRef } from "@deckcode/client-runtime/environment";
-import { resolveProviderInstanceDisplayName as agentName } from "@deckcode/client-runtime/state/provider-instance-display";
+} from "@von/contracts";
+import { scopeProjectRef, scopeThreadRef } from "@von/client-runtime/environment";
+import { resolveProviderInstanceDisplayName as agentName } from "@von/client-runtime/state/provider-instance-display";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import {
   AgentSessionSource,
   AuthProvidersManageScope,
@@ -23,7 +23,7 @@ import {
   isManagedDriverAllowed,
   ProviderDriverKind,
   ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import { Link, useBlocker } from "@tanstack/react-router";
 import * as Schema from "effect/Schema";
 import { CheckIcon, ChevronDownIcon, ChevronRightIcon, PlusIcon, TerminalIcon } from "lucide-react";

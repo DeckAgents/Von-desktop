@@ -1,11 +1,11 @@
-import { managedRuntimeModeDenial } from "@deckcode/client-runtime/contract-labels";
+import { managedRuntimeModeDenial } from "@von/client-runtime/contract-labels";
 import {
   DEFAULT_SERVER_SETTINGS,
   type ModelSelection,
   type WorktreeSubmodules,
-} from "@deckcode/contracts";
-import { createModelSelection, pickModelSelection } from "@deckcode/shared/model";
-import { resolveProjectSettings } from "@deckcode/shared/projectSettings";
+} from "@von/contracts";
+import { createModelSelection, pickModelSelection } from "@von/shared/model";
+import { resolveProjectSettings } from "@von/shared/projectSettings";
 import { useNavigate } from "@tanstack/react-router";
 import { T, useGT, useMessages } from "gt-react";
 

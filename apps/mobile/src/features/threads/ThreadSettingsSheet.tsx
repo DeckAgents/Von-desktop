@@ -1,16 +1,16 @@
 import {
   getPromptControlledTraits,
   getTraitSelectChange,
-} from "@deckcode/client-runtime/model-traits";
+} from "@von/client-runtime/model-traits";
 import { T, useGT, useLocale, useMessages } from "gt-react-native";
 import * as Dialog from "../../components/ui/Dialog";
 import { createV5StackNavigator as createNativeStackNavigator } from "../../native/createV5StackNavigator";
 import { useSheetStackOptions } from "../layout/nested-stacks";
-import { DEFAULT_SERVER_SETTINGS, ProviderInstanceId } from "@deckcode/contracts";
+import { DEFAULT_SERVER_SETTINGS, ProviderInstanceId } from "@von/contracts";
 import {
   modelPreferencesMigrationPatch,
   resolveModelPreferences,
-} from "@deckcode/shared/serverSettings";
+} from "@von/shared/serverSettings";
 import type {
   EnvironmentId,
   ModelSelection,
@@ -20,14 +20,14 @@ import type {
   RuntimeMode,
   ServerSettings,
   ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import type { LegendListRenderItemProps } from "@legendapp/list/react-native";
 import { RegistryContext, useAtomMount, useAtomValue } from "@effect/atom-react";
 import { AnimatedLegendList } from "@legendapp/list/reanimated";
 import {
   getProviderOptionCurrentLabel,
   getProviderOptionCurrentValue,
-} from "@deckcode/shared/model";
+} from "@von/shared/model";
 import {
   useNavigation,
   useRoute,
@@ -72,7 +72,7 @@ import {
   type ProviderGroup,
   withStoredThreadModelOptions,
 } from "../../lib/modelOptions";
-import { groupModelsBySubProvider } from "@deckcode/client-runtime/providerSubProviders";
+import { groupModelsBySubProvider } from "@von/client-runtime/providerSubProviders";
 import { applyProviderOptionSelection } from "../../lib/providerOptions";
 import { resolveProviderOptionDescriptors } from "../../lib/providerOptions";
 import {
@@ -124,7 +124,7 @@ import {
   providerSectionIsCollapsed,
   visibleCatalogModels,
 } from "./thread-settings-sheet-state";
-import { formatProviderUpdateRequiredNotice } from "@deckcode/client-runtime/providerUpdateRequiredModels";
+import { formatProviderUpdateRequiredNotice } from "@von/client-runtime/providerUpdateRequiredModels";
 import type { MessageResolver } from "../../i18n/messages";
 
 const PRIMARY_PROVIDER_DRIVERS: ReadonlySet<string> = new Set([

@@ -1,4 +1,4 @@
-import { createAttachmentEnvironmentAtoms } from "@deckcode/client-runtime/state/attachments";
+import { createAttachmentEnvironmentAtoms } from "@von/client-runtime/state/attachments";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

@@ -1,5 +1,5 @@
 import { thrownErrorMessage } from "../errors/translatable.ts";
-import { MessageId, type ProviderUploadFeedbackResult } from "@deckcode/contracts";
+import { MessageId, type ProviderUploadFeedbackResult } from "@von/contracts";
 
 import {
   isAtomCommandInterrupted,

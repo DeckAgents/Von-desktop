@@ -1,4 +1,4 @@
-import { readHtmlRenderContentHeight } from "@deckcode/shared/htmlRender";
+import { readHtmlRenderContentHeight } from "@von/shared/htmlRender";
 
 import { isInSideChatPane } from "../../../lib/sideChatPane";
 import { registerCommands } from "../../../shortcuts/dispatcher";

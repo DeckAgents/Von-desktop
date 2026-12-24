@@ -1,5 +1,5 @@
-import type { EnvironmentRpcSubscriptionObservation } from "@deckcode/client-runtime/rpc";
-import { type BackgroundScope, type EnvironmentId, WS_METHODS } from "@deckcode/contracts";
+import type { EnvironmentRpcSubscriptionObservation } from "@von/client-runtime/rpc";
+import { type BackgroundScope, type EnvironmentId, WS_METHODS } from "@von/contracts";
 import * as Effect from "effect/Effect";
 
 interface RetainedScope {

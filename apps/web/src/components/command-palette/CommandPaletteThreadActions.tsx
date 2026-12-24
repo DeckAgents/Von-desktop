@@ -1,4 +1,4 @@
-import type { ContextMenuItem, KeybindingCommand, ScopedThreadRef } from "@deckcode/contracts";
+import type { ContextMenuItem, KeybindingCommand, ScopedThreadRef } from "@von/contracts";
 import {
   ArchiveIcon,
   CircleCheckIcon,

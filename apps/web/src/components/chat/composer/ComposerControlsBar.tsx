@@ -18,8 +18,8 @@ import {
   type ProviderInstanceId,
   type RuntimeMode,
   type ServerProvider,
-} from "@deckcode/contracts";
-import type { EffortDisplay } from "@deckcode/contracts/settings";
+} from "@von/contracts";
+import type { EffortDisplay } from "@von/contracts/settings";
 import { cn } from "~/lib/utils";
 import { resolveComposerTraitsInput } from "./composerProviderState";
 import { useApplyThreadModelPick } from "../model-picker/useApplyThreadModelPick";

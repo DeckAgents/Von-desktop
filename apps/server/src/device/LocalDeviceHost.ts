@@ -1,5 +1,5 @@
 import { pruneLocalDeviceTools } from "./deviceToolMaintenance.ts";
-import { deviceToolInstallMessage } from "@deckcode/contracts";
+import { deviceToolInstallMessage } from "@von/contracts";
 // The hub runs at origin root; Deck strips its prefix and the Device panel derives stream URLs from it.
 import {
   type DeviceHostSummary,
@@ -7,15 +7,15 @@ import {
   type DevicePlatformAvailability,
   LOCAL_DEVICE_HOST_ID,
   LOCAL_DEVICE_HOST_LABEL,
-} from "@deckcode/contracts";
-import { waitForHttpReady } from "@deckcode/shared/httpReadiness";
-import * as HostProcess from "@deckcode/shared/HostProcess";
+} from "@von/contracts";
+import { waitForHttpReady } from "@von/shared/httpReadiness";
+import * as HostProcess from "@von/shared/HostProcess";
 import {
   resolveNodeExecutable,
   type NodeRuntimeUnavailableError,
-} from "@deckcode/shared/nodeRuntime";
-import * as NetService from "@deckcode/shared/Net";
-import { isCommandAvailable } from "@deckcode/shared/shell";
+} from "@von/shared/nodeRuntime";
+import * as NetService from "@von/shared/Net";
+import { isCommandAvailable } from "@von/shared/shell";
 import * as Clock from "effect/Clock";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
@@ -34,7 +34,7 @@ import { HttpClient } from "effect/http";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { writeFileStringAtomically } from "@deckcode/shared/atomicWrite";
+import { writeFileStringAtomically } from "@von/shared/atomicWrite";
 import * as ServerConfig from "../config.ts";
 import * as ProcessRunner from "../runtime/processRunner.ts";
 import { releaseAgentDeviceSession } from "./AgentDeviceTarget.ts";

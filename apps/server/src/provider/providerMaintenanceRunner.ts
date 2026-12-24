@@ -6,8 +6,8 @@ import {
   type ServerProvider,
   type ServerProviderUpdatedPayload,
   type ServerProviderUpdateState,
-} from "@deckcode/contracts";
-import { resolveSpawnCommand } from "@deckcode/shared/shell";
+} from "@von/contracts";
+import { resolveSpawnCommand } from "@von/shared/shell";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -34,10 +34,10 @@ import {
   resolveLatestProviderUpdateAction,
   resolveLatestProviderVersion,
   type ProviderMaintenanceCommandAction,
-} from "@deckcode/provider-core/server/maintenanceResolver";
-import * as ProviderLatestVersions from "@deckcode/provider-core/server/ProviderLatestVersions";
-import type { ProviderMaintenanceCapabilities } from "@deckcode/provider-core/server/maintenanceResolver";
-import { collectUint8StreamText } from "@deckcode/provider-core/server/collectStreamText";
+} from "@von/provider-core/server/maintenanceResolver";
+import * as ProviderLatestVersions from "@von/provider-core/server/ProviderLatestVersions";
+import type { ProviderMaintenanceCapabilities } from "@von/provider-core/server/maintenanceResolver";
+import { collectUint8StreamText } from "@von/provider-core/server/collectStreamText";
 const isServerProviderUpdateError = Schema.is(ServerProviderUpdateError);
 
 const UPDATE_OUTPUT_MAX_BYTES = 10_000;
@@ -70,7 +70,7 @@ export interface ProviderMaintenanceRunnerShape {
 export class ProviderMaintenanceRunner extends Context.Service<
   ProviderMaintenanceRunner,
   ProviderMaintenanceRunnerShape
->()("deck/provider/providerMaintenanceRunner") {}
+>()("von/provider/providerMaintenanceRunner") {}
 
 class ProviderMaintenanceCommandError extends Schema.TaggedError<ProviderMaintenanceCommandError>()(
   "ProviderMaintenanceCommandError",

@@ -1,6 +1,6 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
-import { parsePullRequestAnchor } from "@deckcode/shared/pullRequestAnchor";
-import type { EnvironmentId, ScopedThreadRef } from "@deckcode/contracts";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
+import { parsePullRequestAnchor } from "@von/shared/pullRequestAnchor";
+import type { EnvironmentId, ScopedThreadRef } from "@von/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigate } from "@tanstack/react-router";
 import { type MouseEvent } from "react";
@@ -9,9 +9,9 @@ import { msg } from "gt-react";
 import {
   resolveChangeRequestLinkTarget,
   resolvePullRequestPreviewTarget,
-} from "@deckcode/client-runtime/change-request-links";
+} from "@von/client-runtime/change-request-links";
 
-import { sourceControlClients } from "@deckcode/client-runtime/source-control-clients";
+import { sourceControlClients } from "@von/client-runtime/source-control-clients";
 
 import { canOpenLinksInApp } from "../browser/browserLinkTarget";
 import { useOpenLink } from "../browser/useOpenLink";

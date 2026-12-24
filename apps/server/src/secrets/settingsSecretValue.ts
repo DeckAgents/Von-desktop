@@ -4,8 +4,8 @@ import {
   SettingsSecretUnresolvedError,
   type SettingsSecretValue,
   withSettingsSecrets,
-} from "@deckcode/contracts";
-import type * as SecretResolver from "@deckcode/secret-provider-core/server/SecretResolver";
+} from "@von/contracts";
+import type * as SecretResolver from "@von/secret-provider-core/server/SecretResolver";
 import * as Effect from "effect/Effect";
 import type * as Schema from "effect/Schema";
 

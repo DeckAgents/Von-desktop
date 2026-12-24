@@ -1,10 +1,10 @@
-import { thrownErrorMessage } from "@deckcode/client-runtime/errors";
-import type { ThreadTitleRegenerationOutcome } from "@deckcode/contracts";
+import { thrownErrorMessage } from "@von/client-runtime/errors";
+import type { ThreadTitleRegenerationOutcome } from "@von/contracts";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import { msg } from "gt-react";
 
 import { m } from "../../i18n/messages";

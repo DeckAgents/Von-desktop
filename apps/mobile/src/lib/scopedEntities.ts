@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId, ThreadId } from "@deckcode/contracts";
+import { EnvironmentId, ProjectId, ThreadId } from "@von/contracts";
 
 export function scopedProjectKey(environmentId: EnvironmentId, projectId: ProjectId): string {
   return `${environmentId}:${projectId}`;

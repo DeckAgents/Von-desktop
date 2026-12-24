@@ -1,8 +1,8 @@
 import { classifyCodexManagedError } from "../provider/CodexManagedErrors.ts";
-import { assembleCacheFriendlyPromptContext } from "@deckcode/provider-core/server/promptContextOrder";
-import { modelSelectionsEqual } from "@deckcode/shared/model";
-import { projectComposerContextForProvider } from "@deckcode/shared/composerContextReferences";
-import { expandAssistantCitationsForProvider } from "@deckcode/shared/assistantCitations";
+import { assembleCacheFriendlyPromptContext } from "@von/provider-core/server/promptContextOrder";
+import { modelSelectionsEqual } from "@von/shared/model";
+import { projectComposerContextForProvider } from "@von/shared/composerContextReferences";
+import { expandAssistantCitationsForProvider } from "@von/shared/assistantCitations";
 import {
   CommandId,
   PROVIDER_SEND_TURN_MAX_INPUT_CHARS,
@@ -24,7 +24,7 @@ import {
   RunAttemptId,
   NodeId,
   ThreadId,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -68,26 +68,26 @@ import {
   contextUsageForHandoff,
   historicalMessage,
   latestNativeContextUsage,
-} from "@deckcode/provider-core/server/handoffBudget";
+} from "@von/provider-core/server/handoffBudget";
 import {
   deliverContextHandoffs,
   isSlashCommandMessage,
   withInlineContext,
 } from "./ContextHandoffDelivery.ts";
 import { isProviderCommand, outputInstructions } from "./runOutput.ts";
-import * as ProviderAdapter from "@deckcode/provider-core/server/ProviderAdapter";
-import * as IdAllocator from "@deckcode/provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@von/provider-core/server/ProviderAdapter";
+import * as IdAllocator from "@von/provider-core/server/IdAllocator";
 import * as ProjectionStore from "./ProjectionStore.ts";
 import * as ProjectMemoryStore from "./ProjectMemoryStore.ts";
 import * as ChatMemoryStore from "../memory/ChatMemoryStore.ts";
 import { buildTurnPromptPreamble, normalizeProjectKind } from "./chatPersona.ts";
-import { unsentManualContinuationSource } from "@deckcode/shared/orchestrationV2ManualContinuation";
+import { unsentManualContinuationSource } from "@von/shared/orchestrationV2ManualContinuation";
 import * as ProviderSessionManager from "./ProviderSessionManager.ts";
 import {
   ContextHandoffBackgroundWorkError,
   knownProviderFailureMessage,
   makeProviderFailure,
-} from "@deckcode/provider-core/server/failure";
+} from "@von/provider-core/server/failure";
 import * as RunExecutionService from "./RunExecutionService.ts";
 import * as RuntimePolicy from "./RuntimePolicy.ts";
 import * as TurnItemPositionStore from "./TurnItemPositionStore.ts";
@@ -377,7 +377,7 @@ export interface ProviderTurnStartServiceV2Shape {
 export class ProviderTurnStartServiceV2 extends Context.Service<
   ProviderTurnStartServiceV2,
   ProviderTurnStartServiceV2Shape
->()("deck/orchestration-v2/ProviderTurnStartService/ProviderTurnStartServiceV2") {}
+>()("von/orchestration-v2/ProviderTurnStartService/ProviderTurnStartServiceV2") {}
 
 export const layer: Layer.Layer<
   ProviderTurnStartServiceV2,

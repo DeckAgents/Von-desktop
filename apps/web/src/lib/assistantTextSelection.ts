@@ -1,18 +1,18 @@
-import { type AssistantCitation } from "@deckcode/contracts";
+import { type AssistantCitation } from "@von/contracts";
 
 import { mathWrapperOf } from "../utils/markdown-clipboard";
 
 export {
   createAssistantTextSelector,
   findAssistantCitationText,
-} from "@deckcode/shared/assistantCitations";
+} from "@von/shared/assistantCitations";
 import {
   createAssistantTextSelector,
   findAssistantCitationText,
   splitsSurrogatePair,
   type AssistantTextSelector,
-} from "@deckcode/shared/assistantCitations";
-export type { AssistantTextSelector } from "@deckcode/shared/assistantCitations";
+} from "@von/shared/assistantCitations";
+export type { AssistantTextSelector } from "@von/shared/assistantCitations";
 
 export type AssistantCitationSourceAnchor = {
   source: HTMLElement;

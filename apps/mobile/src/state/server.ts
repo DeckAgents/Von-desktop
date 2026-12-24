@@ -1,9 +1,9 @@
-import { createServerEnvironmentAtoms } from "@deckcode/client-runtime/state/server";
+import { createServerEnvironmentAtoms } from "@von/client-runtime/state/server";
 import {
   createOutdatedServerDescriptionCommand,
   createOutdatedServerUpdateCommand,
-} from "@deckcode/client-runtime/state/outdatedServerUpdate";
-import { createEnvironmentServerConfigsAtom } from "@deckcode/client-runtime/state/shell";
+} from "@von/client-runtime/state/outdatedServerUpdate";
+import { createEnvironmentServerConfigsAtom } from "@von/client-runtime/state/shell";
 
 import { environmentCatalog } from "../connection/catalog";
 import { connectionAtomRuntime } from "../connection/runtime";

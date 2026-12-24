@@ -1,5 +1,5 @@
-import type { ContextMenuItem } from "@deckcode/contracts";
-import type { SnoozePreset } from "@deckcode/client-runtime/state/thread-settled";
+import type { ContextMenuItem } from "@von/contracts";
+import type { SnoozePreset } from "@von/client-runtime/state/thread-settled";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "../../i18n/messages";

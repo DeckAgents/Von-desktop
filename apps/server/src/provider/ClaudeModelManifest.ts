@@ -1,5 +1,5 @@
-import { TrimmedNonEmptyString } from "@deckcode/contracts";
-import { compareSemverVersions, parseSemver } from "@deckcode/shared/semver";
+import { TrimmedNonEmptyString } from "@von/contracts";
+import { compareSemverVersions, parseSemver } from "@von/shared/semver";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

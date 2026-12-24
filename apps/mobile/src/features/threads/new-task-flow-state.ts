@@ -1,6 +1,6 @@
-import type { EnvironmentConnectionPhase } from "@deckcode/client-runtime/connection";
-import type { EnvironmentShellStatus } from "@deckcode/client-runtime/state/shell";
-import type { EnvironmentId, ProjectId } from "@deckcode/contracts";
+import type { EnvironmentConnectionPhase } from "@von/client-runtime/connection";
+import type { EnvironmentShellStatus } from "@von/client-runtime/state/shell";
+import type { EnvironmentId, ProjectId } from "@von/contracts";
 import { Atom } from "effect/reactivity";
 
 import { scopedProjectKey } from "../../lib/scopedEntities";

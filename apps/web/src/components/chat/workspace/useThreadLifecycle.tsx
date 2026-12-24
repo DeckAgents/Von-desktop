@@ -1,8 +1,8 @@
 import { msg, useGT, useMessages } from "gt-react";
-import { errorDisplayMessage, thrownErrorMessage } from "@deckcode/client-runtime/errors";
+import { errorDisplayMessage, thrownErrorMessage } from "@von/client-runtime/errors";
 import { m } from "~/i18n/messages";
-import type { EnvironmentServerConfig } from "@deckcode/client-runtime/connection";
-import type { EnvironmentThreadShell } from "@deckcode/client-runtime/state/shell";
+import type { EnvironmentServerConfig } from "@von/client-runtime/connection";
+import type { EnvironmentThreadShell } from "@von/client-runtime/state/shell";
 import type { Dispatch } from "react";
 import type { ComposerThreadTarget } from "../../../stores/composerDraftStore";
 import type { ComposerHandleRef } from "../../../composer/composerHandleContext";
@@ -25,29 +25,29 @@ import {
   type ThreadId,
   ProviderInteractionMode,
   RuntimeMode,
-} from "@deckcode/contracts";
+} from "@von/contracts";
 import {
   effectiveSnoozed,
   snoozeWakeLabel,
   threadWokeAt,
-} from "@deckcode/client-runtime/state/thread-settled";
+} from "@von/client-runtime/state/thread-settled";
 import {
   BACKGROUND_WORK_STOP_RETRY_AFTER_MS,
   type BackgroundWorkStopRequest,
   isBackgroundWorkStopPending,
-} from "@deckcode/client-runtime/state/thread-execution";
+} from "@von/client-runtime/state/thread-execution";
 import { useAcknowledgeThreadWoke, useThreadActions } from "../../../hooks/useThreadActions";
 import { settleAndAdvance } from "../../../utils/settleAndAdvance";
 import type { ChatShortcutCommands } from "./useChatShortcuts";
 import { resolveThreadLastVisitedAt } from "../../sidebar/Sidebar.logic";
-import { scopedThreadKey, scopeThreadRef } from "@deckcode/client-runtime/environment";
+import { scopedThreadKey, scopeThreadRef } from "@von/client-runtime/environment";
 import { type SetStateAction, useRef, useState } from "react";
 import { useNavigate, useRouter } from "@tanstack/react-router";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@deckcode/client-runtime/state/runtime";
+} from "@von/client-runtime/state/runtime";
 import { useUiStateStore } from "../../../stores/uiStateStore";
 import { type ChatMessage, DEFAULT_INTERACTION_MODE } from "../../../types";
 import { AlarmClockIcon, CheckCircle2Icon } from "lucide-react";
@@ -79,10 +79,10 @@ import {
 } from "../details/ThreadActivityBanners";
 import { useForceStopThread } from "./useForceStopThread";
 import { useAtomValue } from "@effect/atom-react";
-import type { RunStopPresentation } from "@deckcode/client-runtime/state/thread-execution";
+import type { RunStopPresentation } from "@von/client-runtime/state/thread-execution";
 import { Atom } from "effect/reactivity";
 import { environmentThreadDetails } from "../../../state/threads";
-import { type SideThreadOpenIntent, sideThreadKindOf } from "@deckcode/client-runtime/side-thread";
+import { type SideThreadOpenIntent, sideThreadKindOf } from "@von/client-runtime/side-thread";
 import { openSideThread, resolveThreadOpenRoute } from "../../../lib/sideChatPane";
 import type { useLocalDispatchState } from "../composer/useLocalDispatchState";
 const RELATED_THREAD_SHELL_WAIT_MS = 1_000;

@@ -1,6 +1,6 @@
-import type { RunId, ScreenReaderAnnouncements } from "@deckcode/contracts";
+import type { RunId, ScreenReaderAnnouncements } from "@von/contracts";
 import * as DateTime from "effect/DateTime";
-import { searchToolLabelParts } from "@deckcode/shared/toolActivity";
+import { searchToolLabelParts } from "@von/shared/toolActivity";
 import { msg } from "gt-react";
 
 import { m } from "../../../i18n/messages";

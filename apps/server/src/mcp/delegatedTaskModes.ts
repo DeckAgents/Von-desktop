@@ -8,8 +8,8 @@ import {
   type ProviderOptionDescriptor,
   type ProviderOptionSelection,
   type RuntimeMode,
-} from "@deckcode/contracts";
-import { ACP_SESSION_MODE_OPTION_ID } from "@deckcode/provider-acp/server/sessionConfig";
+} from "@von/contracts";
+import { ACP_SESSION_MODE_OPTION_ID } from "@von/provider-acp/server/sessionConfig";
 import * as Effect from "effect/Effect";
 
 /** How much a runtime mode allows, narrowest first. */

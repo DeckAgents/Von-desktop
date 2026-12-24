@@ -1,6 +1,6 @@
-import type { ChatAttachment } from "@deckcode/contracts";
-import { assistantCitationsToPlainText } from "@deckcode/shared/assistantCitations";
-import { isAttachmentOnlyBootstrapPrompt } from "@deckcode/shared/composerContextReferences";
+import type { ChatAttachment } from "@von/contracts";
+import { assistantCitationsToPlainText } from "@von/shared/assistantCitations";
+import { isAttachmentOnlyBootstrapPrompt } from "@von/shared/composerContextReferences";
 
 export type ThreadTitleMessage = {
   readonly role: "user" | "assistant" | "system" | "reasoning";

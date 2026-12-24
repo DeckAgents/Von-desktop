@@ -1,4 +1,4 @@
-import type { EnvironmentId, UnifiedSettings } from "@deckcode/contracts";
+import type { EnvironmentId, UnifiedSettings } from "@von/contracts";
 import { T, useGT, Var } from "gt-react";
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";

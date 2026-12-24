@@ -1,4 +1,4 @@
-import type { RelayAgentActivityAggregateState } from "@deckcode/contracts/relay";
+import type { RelayAgentActivityAggregateState } from "@von/contracts/relay";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../i18n/messages";

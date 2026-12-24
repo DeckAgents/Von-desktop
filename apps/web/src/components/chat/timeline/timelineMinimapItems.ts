@@ -1,12 +1,12 @@
 import {
   assistantCitationsToPlainText,
   splitsSurrogatePair,
-} from "@deckcode/shared/assistantCitations";
-import { parseThreadLinkHref } from "@deckcode/shared/threadLinks";
+} from "@von/shared/assistantCitations";
+import { parseThreadLinkHref } from "@von/shared/threadLinks";
 import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
-} from "@deckcode/shared/composerContextReferences";
+} from "@von/shared/composerContextReferences";
 import type { Nodes } from "hast";
 
 import { markdownTree } from "~/markdown/wordsHast";
