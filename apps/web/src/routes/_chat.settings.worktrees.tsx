@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { WorktreesSettingsPanel } from "../components/settings/WorktreesSettings";
+import { WorktreesSettingsPanel } from "../components/settings/projects/WorktreesSettings";
 
 export const Route = createFileRoute("/_chat/settings/worktrees")({
   component: WorktreesSettingsPanel,

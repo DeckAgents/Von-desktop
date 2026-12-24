@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { SnapShotSettings } from "../components/settings/SnapShotSettings";
+import { SnapShotSettings } from "../components/settings/shortcuts/SnapShotSettings";
 
 function SettingsSnapShotRoute() {
   return <SnapShotSettings />;

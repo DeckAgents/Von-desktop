@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { EnvironmentId, ProviderInstanceId } from "@deckcode/contracts";
 import { useGT } from "gt-react";
 
-import { ProviderSettingsPanel } from "../components/settings/ProviderSettingsPanel";
-import { useSettingsScope } from "../components/settings/SettingsScopeContext";
+import { ProviderSettingsPanel } from "../components/settings/providers/ProviderSettingsPanel";
+import { useSettingsScope } from "../components/settings/layout/SettingsScopeContext";
 
 function SettingsProvidersRoute() {
   const target = Route.useSearch();

@@ -4,7 +4,7 @@ import { Atom } from "effect/reactivity";
 import { T, useGT } from "gt-react";
 
 import { appAtomRegistry } from "~/rpc/atomRegistry";
-import { useAccessEnvironment } from "../settings/useAccessEnvironment";
+import { useAccessEnvironment } from "../settings/environments/useAccessEnvironment";
 import { Button } from "../ui/button";
 import { Dialog } from "../ui/dialog";
 import { WizardFooter, WizardHeader, WizardPanel, WizardPopup } from "../ui/wizard";

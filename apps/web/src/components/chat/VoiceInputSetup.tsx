@@ -26,7 +26,7 @@ import { useEnvironment } from "../../state/environments";
 import { AuthSettingsWriteScope } from "@deckcode/contracts";
 import { speechModelDownloadPercent } from "@deckcode/shared/speech";
 import { useEnvironmentScope } from "../../state/session";
-import { languageLabel } from "../settings/SpeechLanguageSelect";
+import { languageLabel } from "../settings/voice/SpeechLanguageSelect";
 import { Button } from "../ui/button";
 import { Dialog } from "../ui/dialog";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";

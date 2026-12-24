@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { validateScheduledTasksSearch } from "../components/settings/scheduledTasksSettings.logic";
+import { validateScheduledTasksSearch } from "../components/settings/projects/scheduledTasksSettings.logic";
 
-import { ScheduledTasksSettings } from "../components/settings/ScheduledTasksSettings";
+import { ScheduledTasksSettings } from "../components/settings/projects/ScheduledTasksSettings";
 
 function SettingsScheduledTasksRoute() {
   const target = Route.useSearch();

@@ -35,7 +35,7 @@ import { DesktopWebLinkCoordinator } from "../components/desktop/DesktopWebLinkC
 import { RunningThreadKeepAlive } from "../components/desktop/RunningThreadKeepAlive";
 import { ReopenClosedViewShortcut } from "../components/layout/ReopenClosedViewShortcut";
 import { ProjectCloneToastCoordinator } from "../components/system/ProjectCloneToastCoordinator";
-import { ChatGptWelcomeCoordinator } from "../components/settings/ChatGptWelcomeCoordinator";
+import { ChatGptWelcomeCoordinator } from "../components/settings/providers/ChatGptWelcomeCoordinator";
 import { ReleaseNotesCoordinator } from "../components/dialogs/ReleaseNotesDialog";
 import { useCopyToClipboard } from "../hooks/useCopyToClipboard";
 import { Button } from "../components/ui/button";

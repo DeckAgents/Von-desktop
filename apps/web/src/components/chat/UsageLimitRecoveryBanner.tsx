@@ -17,7 +17,7 @@ import { GaugeIcon } from "lucide-react";
 import { useState } from "react";
 import { useDeadlinePassed } from "../../hooks/useDeadline";
 import { OpenAI } from "../common/Icons";
-import { ChatGptUsageButton } from "../settings/ChatGptUsageButton";
+import { ChatGptUsageButton } from "../settings/providers/ChatGptUsageButton";
 import { Button, InlineButton } from "../ui/button";
 import { formatUpcomingTimestamp } from "../../utils/timestampFormat";
 import { toastManager } from "../ui/toast";

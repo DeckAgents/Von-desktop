@@ -40,7 +40,7 @@ import {
   SettingsPageContainer,
   SettingsRow,
   SettingsSection,
-} from "../../components/settings/settingsLayout";
+} from "../../components/settings/layout/settingsLayout";
 import { usePrimaryEnvironment } from "../../state/environments";
 import { useEnvironmentQuery } from "../../state/query";
 import { useAtomCommand } from "../../state/use-atom-command";

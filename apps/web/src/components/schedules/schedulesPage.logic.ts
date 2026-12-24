@@ -22,7 +22,7 @@ import {
   scheduleDraftErrors,
   toDateTimeLocalValue,
   type DraftState,
-} from "../settings/scheduledTasksSettings.logic";
+} from "../settings/projects/scheduledTasksSettings.logic";
 
 export type SchedulesTab = "active" | "paused";
 export type ScheduleFrequency = "daily" | "weekdays" | "weekly" | "monthly" | "custom";

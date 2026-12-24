@@ -1,4 +1,4 @@
-import { ChatGptUsageButton } from "../settings/ChatGptUsageButton";
+import { ChatGptUsageButton } from "../settings/providers/ChatGptUsageButton";
 import { usesChatGptSharing } from "@deckcode/shared/usageLimits";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import { useAtomValue } from "@effect/atom-react";

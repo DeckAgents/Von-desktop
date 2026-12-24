@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { GeneralSettingsPanel } from "../components/settings/SettingsPanels";
+import { GeneralSettingsPanel } from "../components/settings/layout/SettingsPanels";
 
 function SettingsGeneralRoute() {
   return <GeneralSettingsPanel />;

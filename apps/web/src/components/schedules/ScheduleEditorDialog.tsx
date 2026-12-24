@@ -31,7 +31,7 @@ import {
   defaultScheduledTaskProjectId,
   scheduledTaskDefaultModel,
   weekdayShortLabel,
-} from "../settings/scheduledTasksSettings.logic";
+} from "../settings/projects/scheduledTasksSettings.logic";
 import { Button } from "../ui/button";
 import {
   Dialog,

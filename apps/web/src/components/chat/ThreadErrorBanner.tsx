@@ -13,8 +13,8 @@ import { Button } from "../ui/button";
 import { toastManager } from "../ui/toast";
 import { CircleAlertIcon, XIcon } from "lucide-react";
 import { OpenAI } from "../common/Icons";
-import { ChatGptUsageButton } from "../settings/ChatGptUsageButton";
-import { ExpandableText } from "../settings/ExpandableText";
+import { ChatGptUsageButton } from "../settings/providers/ChatGptUsageButton";
+import { ExpandableText } from "../settings/layout/ExpandableText";
 import { isProviderLimitOrAuthFailure, type FallbackModelOption } from "./threadRecovery.logic";
 
 export function copyAdminRequest() {

@@ -38,7 +38,7 @@ import { useRelayEnvironmentDiscovery, useRetainedRelayEnvironments } from "~/st
 import { useAtomCommand } from "~/state/use-atom-command";
 import { ConnectionStatusDot } from "../project/ConnectionStatusDot";
 import { EnvironmentMachineIcon } from "../project/EnvironmentMachineIcon";
-import { ITEM_ROW_CLASSNAME, ITEM_ROW_INNER_CLASSNAME } from "../settings/itemRows";
+import { ITEM_ROW_CLASSNAME, ITEM_ROW_INNER_CLASSNAME } from "../settings/layout/itemRows";
 import { Checkbox } from "../ui/checkbox";
 import { Button } from "../ui/button";
 import { Skeleton } from "../ui/skeleton";

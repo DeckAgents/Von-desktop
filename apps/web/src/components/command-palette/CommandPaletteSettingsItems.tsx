@@ -7,8 +7,8 @@ import {
   settingsForThisPlatform,
   SETTINGS_NAV_LABELS,
   SETTINGS_SECTION_LABELS,
-} from "../settings/settingsSearch";
-import { useAvailableSettingsSearchItems } from "../settings/useAvailableSettingsSearchItems";
+} from "../settings/layout/settingsSearch";
+import { useAvailableSettingsSearchItems } from "../settings/layout/useAvailableSettingsSearchItems";
 
 const NO_SETTINGS_ITEMS: ReadonlyArray<CommandPaletteActionItem> = [];
 
