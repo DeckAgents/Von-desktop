@@ -77,11 +77,11 @@ function shouldPreserveOriginHeader(policy: MainWindowRequestHeaderPolicy, url: 
   ) {
     return true;
   }
-  if (!policy.isDevelopment) return false;
-  if (policy.devServerOrigin !== undefined && toHttpOrigin(url) === policy.devServerOrigin) {
+  if (isLoopbackHostname(hostname)) {
     return true;
   }
-  return isLoopbackHostname(hostname);
+  if (!policy.isDevelopment) return false;
+  return policy.devServerOrigin !== undefined && toHttpOrigin(url) === policy.devServerOrigin;
 }
 
 /**
