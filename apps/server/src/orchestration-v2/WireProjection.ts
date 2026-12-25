@@ -1,3 +1,4 @@
+import { FILE_HEADERS_ONLY, formatPatch, structuredPatch } from "diff";
 import type {
   CheckpointId,
   MessageId,
@@ -51,10 +52,42 @@ function truncateDetail(
   return `${prefix}${TRUNCATION_MARKER}`;
 }
 
+const EARLIER_OUTPUT_TRUNCATED_PREFIX = "[Earlier output truncated]";
+
 /** Bound stored diffs to the client wire limit to avoid retaining invisible data in SQLite and heap. */
 export function boundFileChangeForStorage(item: OrchestrationV2TurnItem): OrchestrationV2TurnItem {
   if (item.type !== "file_change") return item;
   const { diffStr, oldStr, newStr } = item;
+  // When a large file edit (> MAX_DETAIL_STRING_BYTES) arrives without a patch, prefix-truncating
+  // both oldStr and newStr drops edits past the cap and leaves two identical prefixes. Synthesize a
+  // compact unified patch first (skipping already-truncated tails) so the real change survives.
+  const canSynthesizePatch =
+    !diffStr?.trim() &&
+    oldStr !== undefined &&
+    newStr !== undefined &&
+    oldStr !== newStr &&
+    !oldStr.startsWith(EARLIER_OUTPUT_TRUNCATED_PREFIX) &&
+    !newStr.startsWith(EARLIER_OUTPUT_TRUNCATED_PREFIX) &&
+    (oldStr.length > MAX_DETAIL_STRING_BYTES ||
+      newStr.length > MAX_DETAIL_STRING_BYTES ||
+      Buffer.byteLength(oldStr, "utf8") > MAX_DETAIL_STRING_BYTES ||
+      Buffer.byteLength(newStr, "utf8") > MAX_DETAIL_STRING_BYTES);
+  if (canSynthesizePatch) {
+    const targetPath = item.fileName || "file";
+    const oldNorm = oldStr.replaceAll("\r\n", "\n");
+    const newNorm = newStr.replaceAll("\r\n", "\n");
+    const patch = structuredPatch(targetPath, targetPath, oldNorm, newNorm, undefined, undefined, {
+      context: 3,
+      maxEditLength: 5_000,
+    });
+    if (patch && patch.hunks.length > 0) {
+      const synthesized = truncateDetail(formatPatch(patch, FILE_HEADERS_ONLY));
+      if (synthesized !== undefined) {
+        const { oldStr: _old, newStr: _new, ...rest } = item;
+        return { ...rest, diffStr: synthesized };
+      }
+    }
+  }
   const bounded = {
     ...item,
     ...(diffStr === undefined ? {} : { diffStr: truncateDetail(diffStr) }),

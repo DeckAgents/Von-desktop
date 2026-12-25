@@ -1,19 +1,20 @@
 import {
   createContext,
   use,
-  useEffect,
   useId,
   useLayoutEffect,
   useRef,
-  useState,
   type ComponentProps,
   type ReactNode,
 } from "react";
+import { observeResize } from "~/lib/observeResize";
 import { cn } from "../../../lib/utils";
+import { OcFold } from "../opencode/OcFold";
+import { OcNestedRail } from "../opencode/OcNestedRail";
 
 const GroupedRows = createContext(false);
 
-/** Groups may span virtualized timeline items. Each part owns its trailing space. */
+/** Groups may span virtualized timeline items. Matches OpenCode S=16/M=20 rhythm (28px triggers). */
 export function WorkLogBlock({
   layout = "standalone",
   continues = false,
@@ -27,9 +28,9 @@ export function WorkLogBlock({
     <div
       className={
         continues || layout === "group-header"
-          ? "pb-0"
+          ? "pb-1"
           : layout === "group-content"
-            ? "pb-1"
+            ? "pb-2"
             : "pb-2"
       }
     >
@@ -63,23 +64,22 @@ function WorkLogLine({ icon, label, trailing, wrapLabel, ...lineProps }: RowCont
     <div
       {...lineProps}
       className={cn(
-        "flex min-h-6 min-w-0 gap-1.5 text-sm leading-relaxed select-none [&_*]:select-none",
-        wrapLabel ? "items-start" : "items-center",
+        "oc-trigger oc-ui-text flex min-h-7 min-w-0 gap-2 select-none [&_*]:select-none",
+        wrapLabel ? "h-auto items-start py-1" : "items-center",
+        !lineProps.role && "oc-trigger-static",
         lineProps.role === "button" && focusRingClassName,
       )}
     >
-      <div className="flex min-w-0 flex-1 items-baseline gap-1.5">
+      <div className={cn("flex min-w-0 flex-1 gap-2", wrapLabel ? "items-start" : "items-center")}>
         {icon ? (
-          <span className="relative w-6 shrink-0 leading-0">
-            <span className="inline-block size-6 overflow-hidden align-[calc(0.5cap_-_0.75rem)]">
-              <span className="flex size-full items-center justify-center">{icon}</span>
-            </span>
+          <span className={cn("flex shrink-0 items-center justify-center", wrapLabel && "mt-0.5")}>
+            {icon}
           </span>
         ) : null}
         <div
           className={cn(
-            "min-w-0 flex-1 text-secondary-label",
-            !wrapLabel && "truncate [&_*]:whitespace-nowrap",
+            "oc-text-muted min-w-0 flex-1",
+            !wrapLabel && "oc-truncate-fade [&_*]:whitespace-nowrap",
           )}
         >
           {label}
@@ -93,8 +93,8 @@ function WorkLogLine({ icon, label, trailing, wrapLabel, ...lineProps }: RowCont
 function useRowClassName(interactive: boolean, focusable = interactive) {
   const grouped = use(GroupedRows);
   return cn(
-    "group/timeline-row relative w-full min-w-0 rounded-md px-0.5 text-left transition-colors",
-    grouped ? "py-0" : "py-0.5",
+    "oc-row-group group/timeline-row relative w-full min-w-0 rounded-sm px-0 text-left transition-colors",
+    grouped ? "py-0.5" : "py-0",
     interactive && "cursor-pointer",
     focusable && focusRingClassName,
   );
@@ -115,7 +115,7 @@ export function WorkLogButton({
   );
 }
 
-type RowProps = Omit<ComponentProps<"div">, "className" | "style"> & {
+type RowProps = Omit<ComponentProps<"div">, "style"> & {
   toggle?: LineProps | undefined;
 };
 
@@ -130,12 +130,13 @@ export function WorkLogRow({
   wrapLabel = false,
   toggle,
   children,
+  className,
   ...rowProps
 }: RowContent & RowProps) {
-  const className = useRowClassName(rowProps.onClick !== undefined, false);
+  const baseClassName = useRowClassName(rowProps.onClick !== undefined, false);
   const detailsId = useId();
   return (
-    <div {...rowProps} className={className}>
+    <div {...rowProps} className={cn(baseClassName, className)}>
       <WorkLogLine
         aria-controls={toggle ? detailsId : undefined}
         {...toggle}
@@ -149,46 +150,26 @@ export function WorkLogRow({
   );
 }
 
-const LIVE_EDGE_PX = 4;
-export const WORK_LOG_CLOSE_ANIMATION_MS = 210;
+const LIVE_EDGE_PX = 24;
+export const WORK_LOG_CLOSE_ANIMATION_MS = 200;
 
 /**
- * Keeps its children mounted briefly while collapsing so the CSS grid-row
- * close animation finishes cleanly before unmount.
+ * OpenCode disclosure fold: critically damped 0.20s height spring + 24px moving feather edge
+ * + 1000px pinned-end sweep cap. Stays mounted under clip while shutting.
  */
-export function SmoothDisclosure({ open, children }: { open: boolean; children: ReactNode }) {
-  const [rendered, setRendered] = useState(open);
-  if (open && !rendered) setRendered(true);
-
-  // oxlint-disable-next-line deckcode/no-unreasoned-state-sync -- unmounts children only after the CSS collapse transition completes
-  useEffect(() => {
-    if (open) return undefined;
-    if (!rendered) return undefined;
-    const timer = window.setTimeout(() => {
-      setRendered(false);
-    }, WORK_LOG_CLOSE_ANIMATION_MS);
-    return () => {
-      window.clearTimeout(timer);
-    };
-  }, [open, rendered]);
-
-  if (!rendered) return null;
+export function SmoothDisclosure({
+  open,
+  children,
+  onSettled,
+}: {
+  open: boolean;
+  children: ReactNode;
+  onSettled?: (open: boolean) => void;
+}) {
   return (
-    <div
-      className="work-log-unfold"
-      data-state={open ? "open" : "closed"}
-      onTransitionEnd={(event) => {
-        if (
-          !open &&
-          event.target === event.currentTarget &&
-          event.propertyName === "grid-template-rows"
-        ) {
-          setRendered(false);
-        }
-      }}
-    >
-      <div>{children}</div>
-    </div>
+    <OcFold open={open} onSettled={onSettled}>
+      {children}
+    </OcFold>
   );
 }
 
@@ -198,22 +179,29 @@ export function WorkLogDetails({
   followLive = false,
   closing = false,
   animate = true,
+  onCollapse,
 }: {
   children: ReactNode;
   kind?: "text" | "panel" | "media";
   followLive?: boolean;
   closing?: boolean;
   animate?: boolean;
+  onCollapse?: () => void;
 }) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const atLiveEdgeRef = useRef(true);
-  // oxlint-disable-next-line deckcode/no-unreasoned-state-sync -- pins the scroller's scrollTop to the bottom after each commit while following live output
+  // oxlint-disable-next-line deckcode/no-unreasoned-state-sync -- pins the scroller's scrollTop to the bottom on resize while following live output
   useLayoutEffect(() => {
     const scroller = scrollerRef.current;
-    if (followLive && atLiveEdgeRef.current && scroller) {
-      scroller.scrollTop = scroller.scrollHeight;
-    }
-  });
+    if (!followLive || closing || !scroller) return;
+    const pin = () => {
+      if (atLiveEdgeRef.current) {
+        scroller.scrollTop = scroller.scrollHeight;
+      }
+    };
+    pin();
+    return observeResize([scroller, ...Array.from(scroller.children)], pin);
+  }, [followLive, closing]);
   const body = (
     <div
       ref={scrollerRef}
@@ -222,11 +210,11 @@ export function WorkLogDetails({
         atLiveEdgeRef.current = scrollHeight - scrollTop - clientHeight <= LIVE_EDGE_PX;
       }}
       className={cn(
-        "cursor-auto",
+        "cursor-auto select-text",
         kind === "text"
-          ? "ms-7 flex max-h-96 flex-col gap-3 overflow-auto px-0.5 py-1 select-text"
+          ? "oc-thought-prose oc-thought-scroll oc-thought-body-enter flex flex-col gap-3 overflow-auto pb-1.5"
           : kind === "panel"
-            ? "mt-0.5 mb-1.5 pb-2"
+            ? "mt-0.5 mb-1.5 pb-1"
             : "mt-1",
       )}
       onClick={(event) => event.stopPropagation()}
@@ -235,10 +223,18 @@ export function WorkLogDetails({
       {children}
     </div>
   );
-  if (!animate) return body;
+  const withRail =
+    kind === "text" ? (
+      <OcNestedRail topGap={8} {...(onCollapse ? { onCollapse } : {})}>
+        {body}
+      </OcNestedRail>
+    ) : (
+      body
+    );
+  if (!animate) return withRail;
   return (
-    <div className="work-log-unfold" data-state={closing ? "closed" : "open"}>
-      <div>{body}</div>
-    </div>
+    <OcFold open={!closing} feather={!followLive}>
+      {withRail}
+    </OcFold>
   );
 }

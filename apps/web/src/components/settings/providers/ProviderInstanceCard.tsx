@@ -11,6 +11,8 @@ import {
   LayersIcon,
   PlusIcon,
   Trash2Icon,
+  UnplugIcon,
+  UserPlusIcon,
   XIcon,
   LockIcon,
   LockOpenIcon,
@@ -602,6 +604,9 @@ interface ProviderInstanceCardProps {
   readonly canWriteSettings?: boolean;
   readonly onUpdate: (nextInstance: ProviderInstanceConfig) => Promise<boolean>;
   readonly onDelete?: (() => void) | undefined;
+  readonly onAddAccount?: (() => void) | undefined;
+  readonly onDisconnect?: (() => void) | undefined;
+  readonly isDisconnecting?: boolean | undefined;
   readonly setup?: ReactNode;
   readonly runtime?: ReactNode;
   readonly hiddenModels: ReadonlyArray<string>;
@@ -674,6 +679,9 @@ export function ProviderInstanceCard({
   canWriteSettings = true,
   onUpdate,
   onDelete,
+  onAddAccount,
+  onDisconnect,
+  isDisconnecting = false,
   hiddenModels,
   favoriteModels,
   modelOrder,
@@ -1049,7 +1057,7 @@ export function ProviderInstanceCard({
         // Empty, it would still add a flex gap and pull the advisory off the column edge.
         className={cn("inline-flex items-center gap-1 empty:hidden", readOnly && "opacity-50")}
       >
-        {onDelete ? (
+        {onDelete && !onDisconnect ? (
           <Button
             type="button"
             size="icon-xs"
@@ -1188,6 +1196,38 @@ export function ProviderInstanceCard({
         </div>
         <div className={cn("shrink-0", statusContent && "mt-0.5")}>{editorHeaderAction}</div>
       </div>
+
+      {!readOnly && (onAddAccount || onDisconnect) ? (
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 bg-muted/20 px-5 py-3 sm:px-6">
+          <div className="min-w-0 text-xs text-muted-foreground">
+            {liveProvider?.auth.email?.trim() ? (
+              <span className="truncate">{liveProvider.auth.email.trim()}</span>
+            ) : (
+              <span>{summary.headline}</span>
+            )}
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {onAddAccount ? (
+              <Button type="button" size="sm" variant="outline" onClick={onAddAccount}>
+                <UserPlusIcon aria-hidden />
+                <T>Add another account</T>
+              </Button>
+            ) : null}
+            {onDisconnect ? (
+              <Button
+                type="button"
+                size="sm"
+                variant="destructive-outline"
+                disabled={isDisconnecting}
+                onClick={onDisconnect}
+              >
+                {isDisconnecting ? <Spinner size="sm" /> : <UnplugIcon aria-hidden />}
+                <T>Disconnect</T>
+              </Button>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
 
       {driverOption !== undefined ? (
         <section className="px-5 py-5 sm:px-6">

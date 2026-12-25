@@ -30,6 +30,7 @@ export function CommandOutputPanel(props: {
   readonly threadId: ThreadId;
   readonly itemId: TurnItemId;
   readonly source?: TurnItemSource["commandOutput"] | undefined;
+  readonly embedded?: boolean | undefined;
 }) {
   const input = { threadId: props.threadId, itemId: props.itemId };
   const { data, error } = useEnvironmentQuery<CommandOutputView, unknown>(
@@ -45,6 +46,7 @@ export function CommandOutputPanel(props: {
 
   // oxlint-disable-next-line deckcode/no-unreasoned-state-sync -- pins the output scroller's scrollTop to the bottom after each commit while the user follows
   useLayoutEffect(() => {
+    if (props.embedded) return;
     const element = scrollRef.current;
     if (element && followRef.current) element.scrollTop = element.scrollHeight;
   });
@@ -74,16 +76,8 @@ export function CommandOutputPanel(props: {
   }
   // Parse after all hooks to preserve the text/theme compiler cache.
   const spans = terminalOutputSpans(text, TERMINAL_PALETTES[resolvedTheme]);
-  return (
-    <div
-      ref={scrollRef}
-      onScroll={(event) => {
-        const element = event.currentTarget;
-        followRef.current =
-          element.scrollHeight - element.scrollTop - element.clientHeight <= FOLLOW_SLACK_PX;
-      }}
-      className="max-h-80 overflow-auto text-muted-foreground"
-    >
+  const content = (
+    <>
       {data?.output.truncated ? (
         <div className="italic">
           <T>Earlier output not shown</T>
@@ -100,6 +94,22 @@ export function CommandOutputPanel(props: {
           </span>
         ),
       )}
+    </>
+  );
+  if (props.embedded) {
+    return <div className="text-muted-foreground">{content}</div>;
+  }
+  return (
+    <div
+      ref={scrollRef}
+      onScroll={(event) => {
+        const element = event.currentTarget;
+        followRef.current =
+          element.scrollHeight - element.scrollTop - element.clientHeight <= FOLLOW_SLACK_PX;
+      }}
+      className="max-h-80 overflow-auto text-muted-foreground"
+    >
+      {content}
     </div>
   );
 }

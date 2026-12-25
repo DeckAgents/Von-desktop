@@ -935,21 +935,21 @@ export const make = Effect.gen(function* () {
       yield* write(
         runId,
         sql.withTransaction(
-          Effect.andThen(
-            sql`
+          Effect.gen(function* () {
+            yield* sql`
               UPDATE workflow_steps
               SET status = ${status}, detail = ${detail === null ? null : detailCut(detail)}, ended_at = ${at}
               WHERE run_id = ${runId} AND name = ${name}
-            `,
+            `;
             // A step that finished is progress: the next pause is the first in a row again.
-            status === "completed"
-              ? // Not while paused: a step beside the one that failed is no progress past it.
-                sql`
-                  UPDATE workflow_runs SET pauses = 0
-                  WHERE run_id = ${runId} AND ended_at IS NULL AND status != 'paused'
-                `
-              : Effect.void,
-          ),
+            if (status === "completed") {
+              // Not while paused: a step beside the one that failed is no progress past it.
+              yield* sql`
+                UPDATE workflow_runs SET pauses = 0
+                WHERE run_id = ${runId} AND ended_at IS NULL AND status != 'paused'
+              `;
+            }
+          }),
         ),
       );
     }),

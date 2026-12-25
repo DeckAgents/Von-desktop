@@ -40,13 +40,8 @@ import { workGroupImageGallery } from "../markdown/markdownImageGallery";
 import { McpSignInAction } from "../cards/McpSignInAction";
 import { ConnectorAuthAction, parseConnectorAuthPayload } from "../cards/ConnectorAuthAction";
 import * as DateTime from "effect/DateTime";
-import {
-  ChevronRightIcon,
-  CircleAlertIcon,
-  ExternalLinkIcon,
-  XIcon,
-  RotateCcwIcon,
-} from "lucide-react";
+import { CircleAlertIcon, ExternalLinkIcon, XIcon, RotateCcwIcon } from "lucide-react";
+import { OcIconTile, OcShimmer, OcTriangle, OC_TIMING } from "../opencode";
 import { Button, InlineButton } from "../../ui/button";
 import { useAssetUrls } from "../../../assets/assetUrls";
 import { observeResize } from "../../../lib/observeResize";
@@ -225,11 +220,11 @@ export function ReasoningTraceContent({
     isWorking && entry.runId === latestRunId && entry.toolLifecycleStatus === "inProgress";
   return (
     <WorkLogDetails followLive={entries.some(isStreaming)} animate={animate}>
-      <div className="flex flex-col gap-3 border-s border-border/80 ps-3 italic text-muted-foreground">
+      <div className="oc-thought-prose oc-thought-body-enter flex flex-col gap-3">
         {entries.map((entry) => (
           <ChatMarkdown
             key={entry.id}
-            className="text-muted-foreground italic"
+            className="oc-ui-body oc-text-muted not-italic"
             text={entry.detail ?? ""}
             cwd={ctx.markdownCwd}
             threadRef={ctx.threadRef ?? undefined}
@@ -336,9 +331,34 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
         }
       : null;
   const groupView = use(WorkGroupViewCtx);
-  const [expanded, setExpanded] = useState(
-    () => groupView?.state.expandedEntries.has(workEntry.id) ?? false,
-  );
+  const isEntryReasoning = workEntry.itemType === "reasoning";
+  const isEntryThinking = isEntryReasoning && workEntry.toolLifecycleStatus === "inProgress";
+  const collapsedKey = `collapsed:${workEntry.id}`;
+  const resolveDefaultExpanded = () =>
+    isEntryReasoning
+      ? isEntryThinking
+        ? !(groupView?.state.expandedEntries.has(collapsedKey) ?? false)
+        : (groupView?.state.expandedEntries.has(workEntry.id) ?? false)
+      : (groupView?.state.expandedEntries.has(workEntry.id) ?? false);
+  const [expanded, setExpanded] = useState(resolveDefaultExpanded);
+  const [reasoningTrack, setReasoningTrack] = useState({
+    id: workEntry.id,
+    thinking: isEntryThinking,
+  });
+  if (reasoningTrack.id !== workEntry.id) {
+    setReasoningTrack({ id: workEntry.id, thinking: isEntryThinking });
+    const nextExpanded = resolveDefaultExpanded();
+    if (nextExpanded !== expanded) setExpanded(nextExpanded);
+  } else if (isEntryReasoning && reasoningTrack.thinking !== isEntryThinking) {
+    setReasoningTrack({ id: workEntry.id, thinking: isEntryThinking });
+    if (isEntryThinking) {
+      if (!(groupView?.state.expandedEntries.has(collapsedKey) ?? false) && !expanded) {
+        setExpanded(true);
+      }
+    } else if (!(groupView?.state.expandedEntries.has(workEntry.id) ?? false) && expanded) {
+      setExpanded(false);
+    }
+  }
   const noticeMessage =
     workEntry.structuredPayload?.type === "system_notice"
       ? workEntry.structuredPayload.message
@@ -361,8 +381,18 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
     const next = !expanded;
     if (groupView) {
       groupView.onToggleEntry(!next, workEntry.id);
-      if (next) groupView.state.expandedEntries.add(workEntry.id);
-      else groupView.state.expandedEntries.delete(workEntry.id);
+      if (isEntryReasoning) {
+        if (isEntryThinking) {
+          if (next) groupView.state.expandedEntries.delete(collapsedKey);
+          else groupView.state.expandedEntries.add(collapsedKey);
+        } else {
+          if (next) groupView.state.expandedEntries.add(workEntry.id);
+          else groupView.state.expandedEntries.delete(workEntry.id);
+        }
+      } else {
+        if (next) groupView.state.expandedEntries.add(workEntry.id);
+        else groupView.state.expandedEntries.delete(workEntry.id);
+      }
     } else {
       props.onToggleEntry?.(!next);
     }
@@ -625,33 +655,51 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
 
   return (
     <WorkLogRow
+      className={groupView?.live ? "oc-work-entry-enter" : undefined}
       data-work-entry-id={workEntry.id}
       data-v2-item-type={workEntry.projectedItem?.item.type}
       data-v2-item-visibility={workEntry.projectedItem?.visibility}
       onClick={canExpandProjectedItem ? toggleExpanded : undefined}
       toggle={rowToggleProps}
       icon={
-        <span
-          className={iconWrapperClass}
-          role={showFailedIndicator ? "img" : undefined}
-          aria-label={showFailedIndicator ? gt("Tool call failed") : undefined}
+        <OcIconTile
+          state={
+            showWarningIndicator
+              ? "warning"
+              : showDestructiveRowStyle || showFailedIndicator
+                ? "failed"
+                : workEntry.toolLifecycleStatus === "inProgress"
+                  ? "running"
+                  : "idle"
+          }
+          active={workEntry.toolLifecycleStatus === "inProgress"}
         >
-          <ToolActivityIconView
-            icon={entryToolIcon}
-            fallbackName={entryIconName}
-            className="block size-4 shrink-0 stroke-2"
-            muted
-          />
-        </span>
+          <span
+            className={cn("flex size-3.5 items-center justify-center", iconWrapperClass)}
+            role={showFailedIndicator ? "img" : undefined}
+            aria-label={showFailedIndicator ? gt("Tool call failed") : undefined}
+          >
+            <ToolActivityIconView
+              icon={entryToolIcon}
+              fallbackName={entryIconName}
+              className="block size-3.5 shrink-0"
+              muted={
+                workEntry.toolLifecycleStatus !== "inProgress" &&
+                !showFailedIndicator &&
+                !showWarningIndicator
+              }
+            />
+          </span>
+        </OcIconTile>
       }
       label={
         <div className="min-w-0 flex-1 overflow-hidden">
-          <p className="flex min-w-0 w-full items-baseline gap-1.5 text-sm leading-relaxed">
+          <p className="oc-ui-text flex min-w-0 w-full items-center gap-1.5">
             <span
               ref={labelRef}
               className={cn(
                 answerPreview || mcpSignIn ? "min-w-0" : "min-w-0 flex-1",
-                "truncate",
+                "oc-truncate-fade",
                 headingClass,
               )}
             >
@@ -673,6 +721,8 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
                   environmentId={ctx.activeThreadEnvironmentId}
                   linked
                 />
+              ) : workEntry.toolLifecycleStatus === "inProgress" ? (
+                <OcShimmer text={previewText} speedPxS={OC_TIMING.SHIMMER_SPEED_PX_S} />
               ) : (
                 previewText
               )}
@@ -684,8 +734,8 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
                   !expanded &&
                     workEntry.questionAnswer &&
                     hasQuestionAnswer(workEntry.questionAnswer)
-                    ? "text-foreground"
-                    : "text-muted-foreground",
+                    ? "oc-text-ink"
+                    : "oc-text-muted",
                 )}
               >
                 {answerPreview}
@@ -755,16 +805,7 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
           !toolIconAcceptsTint(entryToolIcon) ? (
             <XIcon aria-hidden className={cn("size-3 shrink-0", failedToolIconClassName)} />
           ) : null}
-          {canExpandProjectedItem ? (
-            <span className="flex size-4 shrink-0 items-center justify-center" aria-hidden>
-              <ChevronRightIcon
-                className={cn(
-                  "size-3 shrink-0 text-icon-muted opacity-70 transition-transform duration-200",
-                  expanded && "rotate-90",
-                )}
-              />
-            </span>
-          ) : null}
+          {canExpandProjectedItem ? <OcTriangle open={expanded} className="ms-0.5" /> : null}
         </>
       }
     >
@@ -789,7 +830,29 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
         ) : null}
       </SmoothDisclosure>
       <SmoothDisclosure open={expanded && isReasoning}>
-        {isReasoning ? <ReasoningTraceContent entries={[workEntry]} animate={false} /> : null}
+        {isReasoning ? (
+          <WorkLogDetails
+            followLive={workEntry.toolLifecycleStatus === "inProgress"}
+            animate={false}
+            onCollapse={toggleExpanded}
+          >
+            <div className="oc-thought-prose oc-thought-body-enter flex flex-col gap-3">
+              <ChatMarkdown
+                className="oc-ui-body oc-text-muted not-italic"
+                text={workEntry.detail ?? ""}
+                cwd={ctx.markdownCwd}
+                threadRef={ctx.threadRef ?? undefined}
+                skills={ctx.skills}
+                isStreaming={workEntry.toolLifecycleStatus === "inProgress"}
+                streamingId={workEntry.id}
+                headingLevelOffset={MESSAGE_HEADING_LEVEL}
+                onUseArtifactTemplate={ctx.onUseArtifactTemplate}
+                onImageExpand={ctx.onImageExpand}
+                lineBreaks
+              />
+            </div>
+          </WorkLogDetails>
+        ) : null}
       </SmoothDisclosure>
       <SmoothDisclosure
         open={

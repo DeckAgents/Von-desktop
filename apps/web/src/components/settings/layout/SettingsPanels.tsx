@@ -129,13 +129,15 @@ import { awaitsTrackSwitch, channelSwitchLabel } from "../../sidebar/updateEvery
 import { isHostedByThisApp } from "../../sidebar/useUpdateEverything";
 
 const RESPONSE_STREAMING_MODE_LABELS: Record<ResponseStreamingMode, string> = {
-  turn: msg("Wait for the full response"),
+  token: msg("Live (token by token)"),
   paragraph: msg("Show finished paragraphs"),
+  turn: msg("Wait for the full response"),
 };
 
 const RESPONSE_STREAMING_MODE_DESCRIPTIONS: Record<ResponseStreamingMode, string> = {
-  turn: msg("Text appears once the agent finishes its turn."),
+  token: msg("Streams text immediately as it arrives using smooth adaptive drip."),
   paragraph: msg("Each paragraph or code block appears as soon as it is complete."),
+  turn: msg("Text appears once the agent finishes its turn."),
 };
 
 const SIDEBAR_PROJECT_SORT_ORDER_LABELS: Record<SidebarProjectSortOrder, string> = {
@@ -2267,7 +2269,7 @@ export function ThreadsSettingsPanel() {
               <Select
                 value={mixedResponseStreamingMode ? null : settings.responseStreamingMode}
                 onValueChange={(value) => {
-                  if (value === "turn" || value === "paragraph") {
+                  if (value === "token" || value === "paragraph" || value === "turn") {
                     updateSettings({ responseStreamingMode: value });
                   }
                 }}
@@ -2284,11 +2286,14 @@ export function ThreadsSettingsPanel() {
                   </SelectValue>
                 </SelectTrigger>
                 <SelectPopup align="end" alignItemWithTrigger={false}>
-                  <SelectItem hideIndicator value="turn">
-                    {messages(RESPONSE_STREAMING_MODE_LABELS.turn)}
+                  <SelectItem hideIndicator value="token">
+                    {messages(RESPONSE_STREAMING_MODE_LABELS.token)}
                   </SelectItem>
                   <SelectItem hideIndicator value="paragraph">
                     {messages(RESPONSE_STREAMING_MODE_LABELS.paragraph)}
+                  </SelectItem>
+                  <SelectItem hideIndicator value="turn">
+                    {messages(RESPONSE_STREAMING_MODE_LABELS.turn)}
                   </SelectItem>
                 </SelectPopup>
               </Select>

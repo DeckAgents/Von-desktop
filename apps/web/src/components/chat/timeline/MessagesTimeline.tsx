@@ -10,6 +10,7 @@ import { ThreadFindTimelineContext } from "../details/ThreadFindProvider";
 import { MarkdownFindContext } from "../markdown/markdownFindContext";
 import { useChatCanvas } from "../workspace/ChatCanvasContext";
 import { WorkLogBlock } from "./WorkLog";
+import { OcFold } from "../opencode/OcFold";
 import { TimelinePendingApprovalRow } from "./TimelinePendingApprovalRow";
 import type { WorktreeSetupSnapshot } from "@von/contracts";
 import { deriveTimelineMinimapItems } from "./timelineMinimapItems";
@@ -202,7 +203,7 @@ function TimelineListFooter({
     <div>
       <div ref={contentRef}>{children}</div>
       <div aria-hidden style={{ height: composerInset }} />
-      <div aria-hidden className="h-3 sm:h-4" />
+      <div aria-hidden className="h-5" />
     </div>
   );
 }
@@ -219,10 +220,6 @@ const TIMELINE_MAINTAIN_SCROLL_AT_END = {
 } as const satisfies MaintainScrollAtEndOptions;
 const EMPTY_RUN_IDS: ReadonlySet<RunId> = new Set();
 const EMPTY_TIMELINE_ENTRIES: ReadonlyArray<TimelineEntry> = [];
-const TIMELINE_MAINTAIN_SCROLL_AT_END_SMOOTH = {
-  ...TIMELINE_MAINTAIN_SCROLL_AT_END,
-  animated: true,
-} as const satisfies MaintainScrollAtEndOptions;
 
 const CITED_HISTORY_LOADING: CitedHistory = { _tag: "loading" };
 
@@ -373,7 +370,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
   onCiteAssistantText,
   onReplyToResponse,
   isWorking,
-  syncing = false,
+  syncing: _syncing = false,
   runlessWorkActive = false,
   activeTurnStartedAt = null,
   providerStartingLabel = null,
@@ -461,6 +458,9 @@ const ConversationTimeline = memo(function ConversationTimeline({
   const [expandedWorkGroupIds, setExpandedWorkGroupIds] = useState<ReadonlySet<string>>(
     () => listState.rememberedPosition?.disclosures?.workGroups ?? new Set(),
   );
+  const [collapsedWorkGroupIds, setCollapsedWorkGroupIds] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  );
   const [expandedAttemptIds, setExpandedAttemptIds] = useState<ReadonlySet<RunAttemptId>>(
     () => listState.rememberedPosition?.disclosures?.attempts ?? new Set(),
   );
@@ -471,11 +471,17 @@ const ConversationTimeline = memo(function ConversationTimeline({
   );
   const restoringThreadPosition = positionedThreadKey !== listIdentityKey;
   const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
-  const [settlingListIdentity, setSettlingListIdentity] = useState<string | null>(listIdentityKey);
+  const [, setSettlingListIdentity] = useState<string | null>(listIdentityKey);
   const [playingAudioRows, setPlayingAudioRows] = useState<ReadonlyMap<HTMLAudioElement, string>>(
     () => new Map(),
   );
   const [fullscreenAppRowId, setFullscreenAppRowId] = useState<string | null>(null);
+  const [lastLiveDetails, setLastLiveDetails] = useState<
+    ReadonlyMap<string, Extract<MessagesTimelineRow, { kind: "work" }>>
+  >(() => new Map());
+  const [autoClosingLiveDetails, setAutoClosingLiveDetails] = useState<
+    ReadonlyMap<string, Extract<MessagesTimelineRow, { kind: "work" }>>
+  >(() => new Map());
   let paintedExpandedRunIds = expandedRunIds;
   let paintedExpandedWorkGroupIds = expandedWorkGroupIds;
   let paintedExpandedAttemptIds = expandedAttemptIds;
@@ -496,6 +502,8 @@ const ConversationTimeline = memo(function ConversationTimeline({
     // A viewer pinned in another thread must not keep live follow off here,
     // nor when that thread comes back.
     setFullscreenAppRowId(null);
+    setLastLiveDetails(new Map());
+    setAutoClosingLiveDetails(new Map());
     paintedExpandedRunIds = rememberedPosition?.disclosures?.runs ?? new Set();
     paintedExpandedWorkGroupIds = rememberedPosition?.disclosures?.workGroups ?? new Set();
     paintedExpandedAttemptIds = rememberedPosition?.disclosures?.attempts ?? new Set();
@@ -582,18 +590,87 @@ const ConversationTimeline = memo(function ConversationTimeline({
     list.anchorVisibleContent({ key: anchorKey });
   };
 
+  const [closingRunIds, setClosingRunIds] = useState<ReadonlySet<RunId>>(() => new Set());
+  const [openingRunIds, setOpeningRunIds] = useState<ReadonlySet<RunId>>(() => new Set());
+  const closeRunTimersRef = useRef<Map<RunId, number>>(new Map());
+  const openRunTimersRef = useRef<Map<RunId, number>>(new Map());
+  // oxlint-disable-next-line deckcode/no-unreasoned-state-sync -- clears pending turn-fold animation timers on unmount
+  useEffect(
+    () => () => {
+      for (const timer of closeRunTimersRef.current.values()) {
+        window.clearTimeout(timer);
+      }
+      closeRunTimersRef.current.clear();
+      for (const timer of openRunTimersRef.current.values()) {
+        window.clearTimeout(timer);
+      }
+      openRunTimersRef.current.clear();
+    },
+    [],
+  );
+
   // Turn and attempt folds reveal later rows rather than growing their own row.
   const onToggleTurnFold = (runId: RunId) => {
+    const isCurrentlyOpen = expandedRunIds.has(runId);
+    const isCurrentlyClosing = closingRunIds.has(runId);
+    const existingClose = closeRunTimersRef.current.get(runId);
+    if (existingClose !== undefined) {
+      window.clearTimeout(existingClose);
+      closeRunTimersRef.current.delete(runId);
+    }
+    const existingOpen = openRunTimersRef.current.get(runId);
+    if (existingOpen !== undefined) {
+      window.clearTimeout(existingOpen);
+      openRunTimersRef.current.delete(runId);
+    }
     preserveDisclosurePosition(`turn-fold:${runId}`);
-    setExpandedRunIds((existing) => {
-      const next = new Set(existing);
-      if (next.has(runId)) {
+    if (isCurrentlyOpen && !isCurrentlyClosing) {
+      setOpeningRunIds((existing) => {
+        if (!existing.has(runId)) return existing;
+        const next = new Set(existing);
         next.delete(runId);
-      } else {
-        next.add(runId);
-      }
-      return next;
-    });
+        return next;
+      });
+      setClosingRunIds((existing) => new Set(existing).add(runId));
+      const timer = window.setTimeout(() => {
+        closeRunTimersRef.current.delete(runId);
+        setClosingRunIds((existing) => {
+          if (!existing.has(runId)) return existing;
+          const next = new Set(existing);
+          next.delete(runId);
+          return next;
+        });
+        setExpandedRunIds((existing) => {
+          if (!existing.has(runId)) return existing;
+          const next = new Set(existing);
+          next.delete(runId);
+          return next;
+        });
+      }, 210);
+      closeRunTimersRef.current.set(runId, timer);
+      return;
+    }
+    if (isCurrentlyClosing) {
+      setClosingRunIds((existing) => {
+        if (!existing.has(runId)) return existing;
+        const next = new Set(existing);
+        next.delete(runId);
+        return next;
+      });
+      return;
+    }
+    setOpeningRunIds((existing) => new Set(existing).add(runId));
+    const timer = window.setTimeout(() => {
+      openRunTimersRef.current.delete(runId);
+      setOpeningRunIds((existing) => {
+        if (!existing.has(runId)) return existing;
+        const next = new Set(existing);
+        next.delete(runId);
+        return next;
+      });
+    }, 220);
+    openRunTimersRef.current.set(runId, timer);
+    setExpandedRunIds((existing) => new Set(existing).add(runId));
   };
   const [closingWorkGroupIds, setClosingWorkGroupIds] = useState<ReadonlySet<string>>(
     () => new Set(),
@@ -609,8 +686,8 @@ const ConversationTimeline = memo(function ConversationTimeline({
     },
     [],
   );
-  const onToggleWorkGroup = (groupId: string, anchorKey: string) => {
-    const isCurrentlyOpen = expandedWorkGroupIds.has(groupId);
+  const onToggleWorkGroup = (groupId: string, anchorKey: string, currentExpanded?: boolean) => {
+    const isCurrentlyOpen = currentExpanded ?? expandedWorkGroupIds.has(groupId);
     const isCurrentlyClosing = closingWorkGroupIds.has(groupId);
     const existingTimer = closeGroupTimersRef.current.get(groupId);
     if (existingTimer !== undefined) {
@@ -628,6 +705,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
           next.delete(groupId);
           return next;
         });
+        setCollapsedWorkGroupIds((existing) => new Set(existing).add(groupId));
         setExpandedWorkGroupIds((existing) => {
           if (!existing.has(groupId)) return existing;
           const next = new Set(existing);
@@ -648,6 +726,12 @@ const ConversationTimeline = memo(function ConversationTimeline({
       return;
     }
     preserveDisclosurePosition(anchorKey, { contentKey: `${groupId}:details` });
+    setCollapsedWorkGroupIds((existing) => {
+      if (!existing.has(groupId)) return existing;
+      const next = new Set(existing);
+      next.delete(groupId);
+      return next;
+    });
     setExpandedWorkGroupIds((existing) => new Set(existing).add(groupId));
   };
   const onToggleAttemptFold = (attemptId: RunAttemptId) => {
@@ -807,6 +891,17 @@ const ConversationTimeline = memo(function ConversationTimeline({
   const pendingApprovalRequestIds = new Set(
     pendingApprovals.filter(isVisiblePendingApproval).map((approval) => approval.requestId),
   );
+  const autoCloseTimersRef = useRef<Map<string, number>>(new Map());
+  // oxlint-disable-next-line deckcode/no-unreasoned-state-sync -- clears pending live-group auto-collapse timers on unmount
+  useEffect(
+    () => () => {
+      for (const timer of autoCloseTimersRef.current.values()) {
+        window.clearTimeout(timer);
+      }
+      autoCloseTimersRef.current.clear();
+    },
+    [],
+  );
   const rawRows = useIncrementalTimelineRows(`${listIdentityKey}\0${workspaceRoot ?? ""}`, {
     timelineEntries,
     pendingApprovalRequestIds,
@@ -816,6 +911,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
     expandedRunIds: visibleExpandedRunIds,
     expandedAttemptIds: visibleExpandedAttemptIds,
     expandedWorkGroupIds,
+    collapsedWorkGroupIds,
     isWorking,
     plainDocumentRows,
     runlessWorkActive,
@@ -828,7 +924,107 @@ const ConversationTimeline = memo(function ConversationTimeline({
     toolCallVisibility,
     revealedMessageId,
   });
-  const rows = useStableRows(rawRows, listIdentityKey);
+  const stableRows = useStableRows(rawRows, listIdentityKey);
+  const nextLiveDetails = new Map<string, Extract<MessagesTimelineRow, { kind: "work" }>>();
+  const settledCollapsedGroupIds = new Set<string>();
+  for (const row of stableRows) {
+    if (row.kind === "work" && row.isExpandedToolGroup && row.live === true) {
+      const groupId = row.id.endsWith(":details") ? row.id.slice(0, -":details".length) : row.id;
+      nextLiveDetails.set(groupId, row);
+    } else if (row.kind === "work-toggle" && !row.expanded) {
+      settledCollapsedGroupIds.add(row.groupId);
+    }
+  }
+  let liveDetailsChanged = nextLiveDetails.size !== lastLiveDetails.size;
+  if (!liveDetailsChanged) {
+    for (const [groupId, detailRow] of nextLiveDetails) {
+      if (lastLiveDetails.get(groupId) !== detailRow) {
+        liveDetailsChanged = true;
+        break;
+      }
+    }
+  }
+  if (liveDetailsChanged) {
+    setLastLiveDetails(nextLiveDetails);
+  }
+  let nextAutoClosing: Map<string, Extract<MessagesTimelineRow, { kind: "work" }>> | null = null;
+  for (const [groupId, detailRow] of lastLiveDetails) {
+    if (
+      settledCollapsedGroupIds.has(groupId) &&
+      !nextLiveDetails.has(groupId) &&
+      !autoClosingLiveDetails.has(groupId)
+    ) {
+      nextAutoClosing ??= new Map(autoClosingLiveDetails);
+      nextAutoClosing.set(groupId, { ...detailRow, live: false });
+    }
+  }
+  for (const groupId of autoClosingLiveDetails.keys()) {
+    if (!settledCollapsedGroupIds.has(groupId)) {
+      nextAutoClosing ??= new Map(autoClosingLiveDetails);
+      nextAutoClosing.delete(groupId);
+    }
+  }
+  if (nextAutoClosing !== null) {
+    setAutoClosingLiveDetails(nextAutoClosing);
+  }
+  // oxlint-disable-next-line deckcode/no-unreasoned-state-sync -- unmounts auto-closing live work groups after the 200ms OcFold collapse completes
+  useEffect(() => {
+    for (const groupId of autoClosingLiveDetails.keys()) {
+      if (autoCloseTimersRef.current.has(groupId)) continue;
+      const timer = window.setTimeout(() => {
+        autoCloseTimersRef.current.delete(groupId);
+        setAutoClosingLiveDetails((existing) => {
+          if (!existing.has(groupId)) return existing;
+          const next = new Map(existing);
+          next.delete(groupId);
+          return next;
+        });
+      }, 210);
+      autoCloseTimersRef.current.set(groupId, timer);
+    }
+  }, [autoClosingLiveDetails]);
+  const rows =
+    autoClosingLiveDetails.size === 0
+      ? stableRows
+      : stableRows.flatMap((row) => {
+          if (row.kind === "work-toggle" && !row.expanded) {
+            const closing = autoClosingLiveDetails.get(row.groupId);
+            if (closing) return [row, closing];
+          }
+          return [row];
+        });
+  const effectiveClosingWorkGroupIds =
+    autoClosingLiveDetails.size === 0
+      ? closingWorkGroupIds
+      : new Set([...closingWorkGroupIds, ...autoClosingLiveDetails.keys()]);
+  const turnFoldChildRunIdByRowId = new Map<string, RunId>();
+  let activeExpandedTurnFoldRunId: RunId | null = null;
+  for (const row of rows) {
+    if (row.kind === "turn-fold") {
+      activeExpandedTurnFoldRunId = row.expanded ? row.runId : null;
+      continue;
+    }
+    if (activeExpandedTurnFoldRunId !== null) {
+      if (
+        row.kind === "work" ||
+        row.kind === "work-live" ||
+        row.kind === "work-toggle" ||
+        row.kind === "thinking" ||
+        row.kind === "viewed-images" ||
+        row.kind === "attempt-fold" ||
+        row.kind === "context-compaction"
+      ) {
+        turnFoldChildRunIdByRowId.set(row.id, activeExpandedTurnFoldRunId);
+      } else if (
+        row.kind === "message" ||
+        row.kind === "working" ||
+        row.kind === "proposed-plan" ||
+        row.kind === "html-render"
+      ) {
+        activeExpandedTurnFoldRunId = null;
+      }
+    }
+  }
   const matchedApprovalRequestIds = new Set<string>();
   for (const row of pendingApprovalRequestIds.size > 0 ? rows : []) {
     const entries =
@@ -986,13 +1182,16 @@ const ConversationTimeline = memo(function ConversationTimeline({
     data: true,
     size: true,
   };
-  // A streamed reply reveals characters every frame, so the animated end-follow
-  // would restart on each growth and never settle, which reads as a stuck
-  // scroll. The instant follow clamps the scroll during the same layout pass.
-  const replyTextStreaming = timelineEntries.some(
-    (entry) =>
-      entry.kind === "message" && entry.message.role === "assistant" && entry.message.streaming,
-  );
+  // Always clamp instantaneously while following live output (streamed replies, uncollapsed
+  // thinking blocks, and fold height transitions grow every frame and stall animated follows).
+  const maintainScrollAtEnd =
+    citationPositioning ||
+    (restoringThreadPosition && rememberedPosition?.atEnd === false) ||
+    anchoredEndSpace ||
+    !liveFollowEnabled ||
+    fullscreenAppRowId !== null
+      ? false
+      : TIMELINE_MAINTAIN_SCROLL_AT_END;
 
   const refreshMinimap = useStableCallback(() => {
     const state = listRef.current?.getState?.();
@@ -1224,7 +1423,10 @@ const ConversationTimeline = memo(function ConversationTimeline({
     onToggleTurnFold,
     onToggleAttemptFold,
     onToggleWorkGroup,
-    closingWorkGroupIds,
+    closingWorkGroupIds: effectiveClosingWorkGroupIds,
+    closingRunIds,
+    openingRunIds,
+    turnFoldChildRunIdByRowId,
     onToggleWorkEntry: (anchorKey, collapsed, entryId) =>
       preserveDisclosurePosition(anchorKey, collapsed ? undefined : { entryId }),
     onWorkEntryContentReady: (anchorKey, entryId) => {
@@ -1571,21 +1773,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
               onLoad={handleListLoad}
               {...(anchoredEndSpace ? { anchoredEndSpace } : {})}
               contentInsetEndAdjustment={anchoredEndSpace ? contentInsetEndAdjustment : 0}
-              maintainScrollAtEnd={
-                citationPositioning ||
-                (restoringThreadPosition && rememberedPosition?.atEnd === false) ||
-                anchoredEndSpace ||
-                !liveFollowEnabled ||
-                fullscreenAppRowId !== null
-                  ? false
-                  : isWorking &&
-                      !syncing &&
-                      !prefersReducedMotion &&
-                      settlingListIdentity === null &&
-                      !replyTextStreaming
-                    ? TIMELINE_MAINTAIN_SCROLL_AT_END_SMOOTH
-                    : TIMELINE_MAINTAIN_SCROLL_AT_END
-              }
+              maintainScrollAtEnd={maintainScrollAtEnd}
               // A restore owns the scroll position until it lands. Anchoring would
               // move it for the previous thread's header as the list swaps threads.
               maintainVisibleContentPosition={
@@ -1730,6 +1918,7 @@ function getItemType(item: MessagesTimelineRow) {
 }
 
 const TimelineRowContent = memo(function TimelineRowContent({ row }: { row: TimelineRow }) {
+  const ctx = use(TimelineRowCtx);
   const isExpandedToolGroup = row.kind === "work" && row.isExpandedToolGroup;
   const isSubagentGroup = row.kind === "event" && row.projectedItem.item.type === "subagent";
   const isWorkLogRow =
@@ -1740,14 +1929,20 @@ const TimelineRowContent = memo(function TimelineRowContent({ row }: { row: Time
   const isExpandedToolGroupHeader =
     (row.kind === "work-toggle" || row.kind === "work-live" || row.kind === "thinking") &&
     row.expanded === true;
+  const turnFoldRunId = ctx.turnFoldChildRunIdByRowId?.get(row.id);
+  const isTurnFoldClosing =
+    turnFoldRunId !== undefined && ctx.closingRunIds?.has(turnFoldRunId) === true;
+  const isTurnFoldOpening =
+    turnFoldRunId !== undefined && ctx.openingRunIds?.has(turnFoldRunId) === true;
 
-  return (
+  const content = (
     <div
       className={cn(
+        isTurnFoldOpening && "oc-turn-fold-enter",
         isWorkLogRow || isSubagentGroup
           ? undefined
           : row.kind === "turn-fold" || row.kind === "working"
-            ? "pb-1.5"
+            ? "pb-2"
             : row.kind === "message" && row.groupedWithNext
               ? "pb-1"
               : (row.kind === "message" &&
@@ -1760,8 +1955,8 @@ const TimelineRowContent = memo(function TimelineRowContent({ row }: { row: Time
                   row.kind === "sent-message" ||
                   row.kind === "mcp-app" ||
                   row.kind === "viewed-images"
-                ? "pb-2"
-                : "pb-4",
+                ? "pb-3"
+                : "pb-5",
         (row.kind === "message" && row.message.role === "assistant") ||
           row.kind === "assistant-meta"
           ? "group/assistant"
@@ -1790,6 +1985,7 @@ const TimelineRowContent = memo(function TimelineRowContent({ row }: { row: Time
               anchorKey={row.id}
               groupedEntries={row.groupedEntries}
               isExpandedToolGroup={row.isExpandedToolGroup}
+              live={row.live === true}
               displayLabel={row.displayLabel}
             />
           ) : null}
@@ -1816,6 +2012,11 @@ const TimelineRowContent = memo(function TimelineRowContent({ row }: { row: Time
       {row.kind === "event" ? <V2EventTimelineRow row={row} /> : null}
     </div>
   );
+
+  if (turnFoldRunId !== undefined) {
+    return <OcFold open={!isTurnFoldClosing}>{content}</OcFold>;
+  }
+  return content;
 });
 
 function WorktreeSetupTimelineRow({
@@ -1968,13 +2169,14 @@ function TurnFoldTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "turn-
   const { loading, error, toggle } = useDeferredWorkLoading(row, () =>
     ctx.onToggleTurnFold(row.runId),
   );
+  const isOpen = row.expanded && ctx.closingRunIds?.has(row.runId) !== true;
 
   return (
     <div className="group/timeline-row border-b border-border/60 pb-2 pe-0.5 pt-1">
       <div className="relative flex items-center gap-1">
         <button
           type="button"
-          aria-expanded={row.expanded}
+          aria-expanded={isOpen}
           data-scroll-anchor-ignore
           onClick={toggle}
           aria-busy={loading}
@@ -1984,11 +2186,12 @@ function TurnFoldTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "turn-
             {row.label}
             {error ? ` · ${error}` : ""}
           </span>
-          {row.expanded ? (
-            <ChevronDownIcon className="size-3.5" />
-          ) : (
-            <ChevronRightIcon className="size-3.5" />
-          )}
+          <ChevronDownIcon
+            className={cn(
+              "size-3.5 transition-transform duration-150 ease-out",
+              isOpen ? "rotate-0" : "-rotate-90",
+            )}
+          />
         </button>
         <TimelineRowTimestamp
           createdAt={row.createdAt}

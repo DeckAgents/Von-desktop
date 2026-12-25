@@ -9,6 +9,7 @@ import {
   MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH,
   MAX_TOOL_OUTPUT_IMAGES,
 } from "@von/shared/toolOutput";
+import { FILE_HEADERS_ONLY, formatPatch, structuredPatch } from "diff";
 import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
@@ -34,6 +35,10 @@ import {
 } from "./AntigravityEditLocation.ts";
 
 const TOOL_TEXT_LIMIT = 8_000;
+const EDIT_PATCH_LIMIT = 30_000;
+const EDIT_DIFF_CONTEXT = 3;
+const EDIT_DIFF_MAX_EDITS = 5_000;
+const DECK_PATCH_META_KEY = "deckPatch";
 const TOOL_TEXT_TRUNCATED = "[Earlier output truncated]\n\n";
 const COMMAND_LINE_TRUNCATED = "\n\n[Command truncated]";
 const QUESTION_LABEL_LIMIT = 512;
@@ -537,6 +542,93 @@ function withSentRawInputPaths(sent: unknown, bounded: unknown): unknown {
   return { ...bounded, ...paths };
 }
 
+interface PreservedDeckPatch {
+  readonly text: string;
+  readonly format: "unified" | "snippet";
+}
+
+function readDeckPatch(meta: unknown): PreservedDeckPatch | undefined {
+  if (!Predicate.isObject(meta)) return undefined;
+  const raw = meta[DECK_PATCH_META_KEY];
+  if (!Predicate.isObject(raw) || typeof raw.text !== "string" || !raw.text) return undefined;
+  if (raw.text.length > EDIT_PATCH_LIMIT) return undefined;
+  const format = raw.format === "snippet" ? "snippet" : "unified";
+  return { text: raw.text, format };
+}
+
+function stripDeckPatchMeta(entry: Record<string, unknown>): Record<string, unknown> {
+  if (!Predicate.isObject(entry._meta) || !(DECK_PATCH_META_KEY in entry._meta)) return entry;
+  const { [DECK_PATCH_META_KEY]: _removed, ...restMeta } = entry._meta;
+  if (Object.keys(restMeta).length === 0) {
+    const { _meta: _emptyMeta, ...restEntry } = entry;
+    return restEntry;
+  }
+  return { ...entry, _meta: restMeta };
+}
+
+function computeAntigravityDiffPatch(
+  entry: unknown,
+  update: {
+    readonly rawInput?: unknown;
+    readonly locations?: unknown;
+    readonly status?: string | null | undefined;
+  },
+): PreservedDeckPatch | undefined {
+  if (!Predicate.isObject(entry) || entry.type !== "diff" || typeof entry.path !== "string") {
+    return undefined;
+  }
+  const path = entry.path;
+  const rawOld = typeof entry.oldText === "string" ? entry.oldText : undefined;
+  const rawNew = typeof entry.newText === "string" ? entry.newText : undefined;
+  const hasFullOld = rawOld !== undefined && !rawOld.startsWith(TOOL_TEXT_TRUNCATED);
+  const hasFullNew = rawNew !== undefined && !rawNew.startsWith(TOOL_TEXT_TRUNCATED);
+
+  if (hasFullOld && hasFullNew) {
+    const oldNorm = rawOld.replaceAll("\r\n", "\n");
+    const newNorm = rawNew.replaceAll("\r\n", "\n");
+    if (oldNorm === newNorm) return undefined;
+    const patch = structuredPatch(path, path, oldNorm, newNorm, undefined, undefined, {
+      context: EDIT_DIFF_CONTEXT,
+      maxEditLength: EDIT_DIFF_MAX_EDITS,
+    });
+    if (patch !== undefined && patch.hunks.length > 0) {
+      const text = formatPatch(patch, FILE_HEADERS_ONLY);
+      if (text.length <= EDIT_PATCH_LIMIT) {
+        return { text, format: "unified" };
+      }
+    }
+  } else if (entry.oldText == null && hasFullNew && rawNew.length > 0) {
+    const newNorm = rawNew.replaceAll("\r\n", "\n");
+    const patch = structuredPatch("/dev/null", path, "", newNorm, undefined, undefined, {
+      context: EDIT_DIFF_CONTEXT,
+      maxEditLength: Number.POSITIVE_INFINITY,
+    });
+    if (patch !== undefined && patch.hunks.length > 0) {
+      const text = formatPatch(patch, FILE_HEADERS_ONLY);
+      if (text.length <= EDIT_PATCH_LIMIT) {
+        return { text, format: "unified" };
+      }
+    }
+  }
+
+  if (update.rawInput !== undefined && !hasTruncatedText(update.rawInput)) {
+    const text = antigravityEditPatch({
+      path,
+      rawInput: update.rawInput,
+      locations: update.locations,
+      readPreEditFile: update.status === "pending" ? readAntigravityPreEditFile : undefined,
+    });
+    if (
+      text !== undefined &&
+      text !== ANTIGRAVITY_EDIT_DIFF_OMITTED &&
+      text.length <= EDIT_PATCH_LIMIT
+    ) {
+      return { text, format: isAntigravitySnippetPatch(text) ? "snippet" : "unified" };
+    }
+  }
+  return undefined;
+}
+
 export function normalizeAntigravitySessionUpdate(
   notification: EffectAcpSchema.SessionNotification,
 ): EffectAcpSchema.SessionNotification {
@@ -546,10 +638,29 @@ export function normalizeAntigravitySessionUpdate(
   }
   const contentBudget = { nodes: 512, text: 32_000, images: MAX_TOOL_OUTPUT_IMAGES };
   const content = update.content?.flatMap((entry) => {
+    // Compute compact unified diff BEFORE sanitizeToolValue tail-truncates oldText/newText to 8KB.
+    const computedPatch = computeAntigravityDiffPatch(entry, {
+      rawInput: update.rawInput,
+      locations: update.locations,
+      status: update.status,
+    });
     const decoded = Option.getOrUndefined(
       decodeToolCallContent(sanitizeToolValue(entry, contentBudget, 0)),
     );
-    const kept = decoded === undefined ? [] : [decoded];
+    const attached =
+      decoded !== undefined && computedPatch !== undefined && decoded.type === "diff"
+        ? {
+            ...decoded,
+            _meta: {
+              ...(Predicate.isObject(decoded._meta) ? decoded._meta : {}),
+              [DECK_PATCH_META_KEY]: {
+                text: computedPatch.text,
+                format: computedPatch.format,
+              } as const,
+            },
+          }
+        : decoded;
+    const kept = attached === undefined ? [] : [attached];
     // The size limits may drop an entry or cut its path; what is left is not the whole change.
     return namesSamePaths({ content: [entry] }, { content: kept })
       ? kept
@@ -658,15 +769,48 @@ function hasTruncatedText(value: unknown): boolean {
   return Predicate.isObject(value) && Object.values(value).some(hasTruncatedText);
 }
 
+function extractDeckPatches(content: unknown): ReadonlyMap<string, Array<PreservedDeckPatch>> {
+  const patches = new Map<string, Array<PreservedDeckPatch>>();
+  if (!Array.isArray(content)) return patches;
+  for (const entry of content) {
+    if (!Predicate.isObject(entry) || entry.type !== "diff" || typeof entry.path !== "string") {
+      continue;
+    }
+    const patch = readDeckPatch(entry._meta);
+    if (patch === undefined) continue;
+    const queue = patches.get(entry.path);
+    if (queue === undefined) patches.set(entry.path, [patch]);
+    else queue.push(patch);
+  }
+  return patches;
+}
+
 /** The ACP adapter renders a diff's `patch.text` ahead of its bare old/new snippets. */
 function withAntigravityEditPatches(
   content: ReadonlyArray<unknown>,
   data: Record<string, unknown>,
   readPreEditFile: ((path: string) => string | undefined) | undefined,
+  preservedPatches: ReadonlyMap<string, Array<PreservedDeckPatch>>,
 ) {
-  return content.map((entry) => {
-    if (!Predicate.isObject(entry) || entry.type !== "diff" || typeof entry.path !== "string")
-      return entry;
+  return content.map((rawEntry) => {
+    if (
+      !Predicate.isObject(rawEntry) ||
+      rawEntry.type !== "diff" ||
+      typeof rawEntry.path !== "string"
+    ) {
+      return rawEntry;
+    }
+    const entry = stripDeckPatchMeta(rawEntry);
+    const preserved = preservedPatches.get(rawEntry.path)?.shift();
+    if (preserved !== undefined) {
+      return {
+        ...entry,
+        patch:
+          preserved.format === "snippet"
+            ? { format: "snippet", text: preserved.text }
+            : { text: preserved.text },
+      };
+    }
     // Keep the first patch: once the edit runs, the file no longer holds the old text. A later
     // update's shared text budget can cut or drop it, and a cut patch would misplace the hunk.
     if (entry.patch !== undefined) {
@@ -682,7 +826,7 @@ function withAntigravityEditPatches(
     if ([data.rawInput, entry.oldText, entry.newText].some(hasTruncatedText))
       return { ...entry, patch: { format: "omitted" } };
     const text = antigravityEditPatch({
-      path: entry.path,
+      path: rawEntry.path,
       rawInput: data.rawInput,
       locations: data.locations,
       readPreEditFile,
@@ -690,7 +834,7 @@ function withAntigravityEditPatches(
     // A truncated patch would no longer parse, and bare snippets would render at line 1.
     if (
       text === ANTIGRAVITY_EDIT_DIFF_OMITTED ||
-      (text !== undefined && text.length > TOOL_TEXT_LIMIT)
+      (text !== undefined && text.length > EDIT_PATCH_LIMIT)
     )
       return { ...entry, patch: { format: "omitted" } };
     if (text === undefined) return entry;
@@ -729,6 +873,8 @@ export function normalizeAntigravityToolCall(
   const aggregatedOutput = nativeOutput === undefined ? undefined : boundCommandText(nativeOutput);
   const exitCode = output?.exitCode ?? output?.exit_code;
   const imagePath = localImagePath(output?.imagePath);
+  // Preserve computed unified patches before sanitizeAntigravityToolPayload can cap them at 8KB.
+  const preservedPatches = extractDeckPatches(toolCall.data.content);
   const sanitizedData = sanitizeAntigravityToolPayload(toolCall.data);
   const data: Record<string, unknown> = Predicate.isObject(sanitizedData) ? sanitizedData : {};
   const kind = toolCall.kind ?? (command !== undefined ? "execute" : undefined);
@@ -744,6 +890,7 @@ export function normalizeAntigravityToolCall(
           content,
           data,
           toolCall.status === "pending" ? readPreEditFile : undefined,
+          preservedPatches,
         )
       : [...content, { type: "diff", patch: { format: "omitted" } }];
   }

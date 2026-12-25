@@ -188,6 +188,7 @@ export function makeAssistantStreamingFilter(
         return event;
       }
       if (mode === "turn") return null;
+      if (mode === "token") return event;
       const previous = tracks.get(key);
       const delivered = previous?.text ?? "";
       const hold = (scan = previous?.scan ?? EMPTY_SCAN) => {

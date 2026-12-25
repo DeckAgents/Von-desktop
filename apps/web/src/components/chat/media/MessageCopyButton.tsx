@@ -1,6 +1,7 @@
 import { useGT } from "gt-react";
 import { memo, useRef } from "react";
-import { CheckIcon, CopyIcon, type LucideIcon } from "lucide-react";
+import { CopyIcon, type LucideIcon } from "lucide-react";
+import { OcCopyTick } from "../opencode/OcCopyTick";
 import { Button } from "../../ui/button";
 import { useCopyToClipboard } from "~/hooks/useCopyToClipboard";
 import {
@@ -55,7 +56,11 @@ export const MessageCopyButton = memo(function MessageCopyButton({
         </>
       }
     >
-      {isCopied ? <CheckIcon className="size-3 text-primary" /> : <Icon className="size-3" />}
+      {isCopied ? (
+        <OcCopyTick copied size={12} className="text-primary" />
+      ) : (
+        <Icon className="size-3" />
+      )}
     </SharedTooltipTrigger>
   );
 });

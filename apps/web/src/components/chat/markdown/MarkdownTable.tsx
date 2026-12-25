@@ -1,5 +1,5 @@
 import { T, useGT } from "gt-react";
-import { CheckIcon, CopyIcon } from "lucide-react";
+import { OcCopyTick } from "../opencode/OcCopyTick";
 import { useRef, type ComponentProps } from "react";
 
 import { useCopyToClipboard } from "../../../hooks/useCopyToClipboard";
@@ -85,7 +85,7 @@ export function MarkdownTable({ children, ...props }: ComponentProps<"table">) {
             }
             label={copyLabel}
           >
-            {copied ? <CheckIcon className="size-3" /> : <CopyIcon className="size-3" />}
+            <OcCopyTick copied={copied} size={12} />
           </SharedTooltipTrigger>
           <MenuPopup align="end">
             <MenuItem onClick={() => handleCopy("markdown")}>

@@ -1,22 +1,19 @@
-## What's New in v1.0.2
+## What's New in v1.0.3
 
-### Model Selector Redesign
+### Tool Call & AI Answer UI Redesign
 
-- **Unified single-column list:** Removed the provider sidebar/switcher and merged all connected providers into one clean list separated by fading dividers showing each provider's logo and name.
-- **Solid opaque surface:** Removed the transparent glass blur effect from the model selector and its footer dropdowns for cleaner readability.
-- **Minimal rows:** Removed inline favorite stars, redundant provider text labels, visible `Ctrl+1..9` shortcut pills (shortcuts still work), and the permissions button from the selector footer.
-- **Smooth gliding hover & native feel:** Added a smooth gliding hover/keyboard highlight pill behind rows, switched row and effort-selector cursors to the default cursor, hid visible scrollbars while preserving smooth scrolling, and removed the border under the search bar.
-- **Geometric effort indicator:** Added a 2×2 colored compute-grid SVG next to the effort selector trigger and each dropdown option that fills progressively by reasoning level.
-- **Dynamic height:** Popover now hugs the visible models instead of leaving empty vertical space.
+- **OpenCode-inspired timeline and motion:** Rebuilt tool rows, work groups, assistant responses, shell cards, error cards, and file accordions with crisp transitions, shimmer/radar activity indicators, animated word-by-word adaptive streaming, and smooth critically damped height folds (`apps/web/src/components/chat/opencode/`).
+- **Live token-by-token streaming by default:** Re-enabled the `token` response streaming mode with smooth adaptive drip (`paragraph` and `turn` remain selectable in Threads settings).
+- **Improved markdown and code presentation:** Updated markdown tables, command output panels, message copy buttons, and live streaming prose rendering to match the new motion system.
 
-### Manage Providers Dialog
+### Inline Diff Pipeline Fix
 
-- **Quick management from the selector:** Added a **Manage** button opposite the effort selector that opens a clean, borderless dialog with no extra clutter.
-- **Drag-to-reorder & visibility toggles:** Drag providers and individual models to reorder them (with opaque drag surfaces and vertical guide lines descending from each provider logo) and toggle model visibility with monochrome switches.
-- **Polished search:** Added an elevated search bar with a `⌘ + /` / `Ctrl + /` shortcut and one-click clear.
+- **Full diffs for large edits:** Fixed Antigravity edits on files larger than 8 KB losing their change when `oldText`/`newText` were tail-truncated before diffing. Compact unified patches (up to 30 KB, CRLF-normalized, 3-line context) are now computed from full content before truncation.
+- **No fake or corrupted diffs:** Stopped the ACP adapter and `WireProjection` from synthesizing diffs out of `[Earlier output truncated]` tails, removed HTML entity unescaping that corrupted literal `&lt;`/`&gt;`/`&amp;` in HTML files, and enabled checkpoint diff recovery even when older saved items contain identical truncated snippets.
+- **Cleaner split diff rendering:** Rewrote inline file diffs around `@pierre/diffs` split view with full-width red/green highlights, word-level emphasis, a compact file header with `+N -M` counts, and automatic line wrapping (`overflow: "wrap"`) so long lines never clip horizontally.
 
-### Voice Dictation & Streamlining
+### Provider Management & Reliability
 
-- **Faster, smaller bundled model:** Switched the bundled local speech model to `whisper-tiny.en` (`~46 MB`, down from `~218 MB`).
-- **Cleaner transcripts:** Expanded filler-word removal and automatic transcript formatting, plus a new live voice preview in the composer.
-- **Simpler settings:** Removed the cluttered standalone Voice tab and streamlined inline provider connection with `ProviderConnectPanel`.
+- **Account management actions:** Added inline **Add another account** and **Disconnect** actions to connected provider cards with confirmation and clean error reporting.
+- **Web search detection in ACP:** Broadened ACP web search detection so native and natural-language web search calls classify correctly.
+- **Typecheck fixes:** Resolved strict `exactOptionalPropertyTypes` and Effect error-channel issues in `WorkflowStore`, `TanStackSourcePullRequestProvider`, `tanStackSourceJson`, `OcFold`, and `opencode` test imports (`vite-plus/test`).

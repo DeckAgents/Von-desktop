@@ -418,11 +418,80 @@ export function workEntryHiddenByToolCallVisibility(
   return entry.toolLifecycleStatus === "completed" && !workEntryDisplayIndicatesToolFailure(entry);
 }
 
+const WEB_SEARCH_NAME_RE =
+  /\b(?:web[_\s-]?search|search[_\s-]?web|google[_\s-]?search|internet[_\s-]?search|xsearch)\b|^\s*search(?:ed|ing)?\s+(?:the\s+)?web(?:\b|$)/iu;
+
+const LOCAL_CODE_SEARCH_NAME_RE = /\b(?:grep|rg|ripgrep|glob)\b/iu;
+
 function workLogEntryIsLocalCodeSearch(entry: WorkLogPresentationEntry): boolean {
   return (
     entry.itemType === "file_search" ||
     (entry.itemType === "web_search" &&
       /\bgrep\b/i.test(normalizeCompactToolLabel(entry.toolTitle ?? entry.label)))
+  );
+}
+
+function recordIndicatesWebSearch(record: Record<string, unknown> | null | undefined): boolean {
+  if (!record) return false;
+  const hasLocalField =
+    typeof record.path === "string" ||
+    typeof record.glob === "string" ||
+    typeof record.pattern === "string" ||
+    typeof record.regex === "string";
+  if (hasLocalField) return false;
+  return (
+    typeof record.search_query === "string" ||
+    (typeof record.query === "string" && typeof record.domain === "string")
+  );
+}
+
+function looksLikePersistedWebSearchTitle(titleText: string): boolean {
+  const match = /^Searched\s+(.+)$/iu.exec(titleText);
+  if (!match) return false;
+  const query = match[1]!.trim();
+  if (/^(?:files|code|in)\b/iu.test(query)) return false;
+  if (/\s+in\s+(?:\.|\/|~|[A-Za-z]:\\|\S+[./\\]\S+)/u.test(query)) return false;
+  if (/[\\/]/u.test(query)) return false;
+  return query.split(/\s+/u).length >= 3;
+}
+
+function recordHasWebResultUrls(data: Record<string, unknown>): boolean {
+  const results = data.results;
+  if (!Array.isArray(results)) return false;
+  return results.some((item) => {
+    const rec = asRecord(item);
+    if (!rec) return false;
+    if (typeof rec.url === "string" && /^https?:\/\//iu.test(rec.url)) return true;
+    return (
+      typeof rec.preview === "string" &&
+      /https?:\/\//iu.test(rec.preview) &&
+      typeof rec.fileName !== "string"
+    );
+  });
+}
+
+function workLogEntryIsWebSearch(
+  entry: WorkLogPresentationEntry,
+  data: Record<string, unknown>,
+  toolName: string | null | undefined,
+): boolean {
+  const titleText = normalizeCompactToolLabel(entry.toolTitle ?? entry.label);
+  if (LOCAL_CODE_SEARCH_NAME_RE.test(titleText)) return false;
+  if (entry.itemType === "web_search") return true;
+  if (
+    (toolName !== null && toolName !== undefined && WEB_SEARCH_NAME_RE.test(toolName)) ||
+    WEB_SEARCH_NAME_RE.test(titleText)
+  ) {
+    return true;
+  }
+  const inputRecord = asRecord(data.input);
+  const rawInputRecord = asRecord(data.rawInput);
+  return (
+    recordIndicatesWebSearch(data) ||
+    recordIndicatesWebSearch(inputRecord) ||
+    recordIndicatesWebSearch(rawInputRecord) ||
+    (entry.itemType === "file_search" &&
+      (looksLikePersistedWebSearchTitle(titleText) || recordHasWebResultUrls(data)))
   );
 }
 
@@ -468,12 +537,10 @@ function computeToolGroupAction(entry: WorkLogPresentationEntry): ToolGroupActio
     return "command";
   }
   if (classified === "search") {
-    return entry.itemType === "web_search" && !workLogEntryIsLocalCodeSearch(entry)
-      ? "search"
-      : "code-search";
+    return workLogEntryIsWebSearch(entry, data, toolName) ? "search" : "code-search";
   }
+  if (workLogEntryIsWebSearch(entry, data, toolName)) return "search";
   if (workLogEntryIsLocalCodeSearch(entry)) return "code-search";
-  if (entry.itemType === "web_search") return "search";
   if ((entry.changedFiles?.length ?? 0) > 0) return "edit";
   return workLogEntryIsToolLike(entry) ? "other" : "update";
 }

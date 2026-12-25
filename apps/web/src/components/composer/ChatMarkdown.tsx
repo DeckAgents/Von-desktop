@@ -241,6 +241,14 @@ import {
   nodeToPlainText,
 } from "../chat/markdown/MarkdownCodeBlock.logic";
 import { reportMarkdownActionFailure } from "../chat/markdown/markdownActionFailure";
+import { useAdaptiveDrip } from "../chat/opencode/useAdaptiveDrip";
+import { useSmoothStreamReveal } from "../chat/opencode/useSmoothStreamReveal";
+import { OC_TIMING } from "../chat/opencode/spring";
+import {
+  countProseChars,
+  OC_STREAM_WORD_DATA_PROP,
+  wrapStreamingWords,
+} from "../chat/opencode/streamingWords";
 
 const isAssetNotFoundError = Schema.is(AssetWorkspaceAssetNotFoundError);
 
@@ -2054,6 +2062,8 @@ function markdownIslandOptions(state: ChatMarkdownComponentState): MarkdownIslan
         case "p":
         case "li":
           return hastTextHasChip(node, skills);
+        case "span":
+          return node.properties[OC_STREAM_WORD_DATA_PROP] !== undefined;
         default:
           return false;
       }
@@ -2099,6 +2109,8 @@ const MarkdownSource = memo(function MarkdownSource({
   markdown,
   cache,
   formatFences = true,
+  animateWords = false,
+  skipInitialFade = false,
 }: {
   text: string;
   markdown: WordsHastOptions;
@@ -2106,14 +2118,22 @@ const MarkdownSource = memo(function MarkdownSource({
   cache: boolean;
   /** A formatted `markdown` fence renders its own fences as code, so nesting stops at one level. */
   formatFences?: boolean;
+  /** Applies OpenCode's 180ms per-word ink fade (`experiments.rs:17`). */
+  animateWords?: boolean;
+  /** Marks words present on mount as already settled so remounted blocks never flash. */
+  skipInitialFade?: boolean;
 }) {
   const render = markdownRenderer(markdown);
   const entry = render.parse(text);
+  const [skipBefore] = useState(() =>
+    animateWords && skipInitialFade ? countProseChars(entry.tree) : 0,
+  );
   // oxlint-disable-next-line deckcode/no-unreasoned-state-sync -- Caching during render would make React Compiler rebuild the element when `cache` flips.
   useEffect(() => {
     if (cache) render.remember(text, entry);
   }, [render, text, entry, cache]);
   const islandState = use(ChatMarkdownRendererContext);
+  const renderTree = animateWords ? wrapStreamingWords(entry.tree, skipBefore) : entry.tree;
   const formattedRenderer = formatFences
     ? (source: string, cache: boolean) => (
         <MarkdownSource text={source} markdown={markdown} cache={cache} formatFences={false} />
@@ -2123,7 +2143,7 @@ const MarkdownSource = memo(function MarkdownSource({
     <ChatMarkdownFormattedMarkdownContext value={formattedRenderer}>
       <ChatMarkdownTextContext value={text}>
         {islandState
-          ? renderHastWithIslands(entry.tree, markdownIslandOptions(islandState))
+          ? renderHastWithIslands(renderTree, markdownIslandOptions(islandState))
           : render.element(entry)}
       </ChatMarkdownTextContext>
     </ChatMarkdownFormattedMarkdownContext>
@@ -2141,22 +2161,46 @@ function ChatMarkdown({
   ...props
 }: ChatMarkdownProps) {
   const { isStreaming, streamingId } = props;
-  const [textAtMount] = useState(text);
+  const canDrip =
+    Boolean(isStreaming) && !inline && extensions === NO_EXTENSIONS && !props.onTaskListChange;
+  const { visibleText, isDraining } = useAdaptiveDrip(text, canDrip, streamingId);
+  const dripActive =
+    !inline &&
+    extensions === NO_EXTENSIONS &&
+    !props.onTaskListChange &&
+    (Boolean(isStreaming) || isDraining);
+  const renderedText = dripActive ? visibleText : text;
+  const [textAtMount] = useState(renderedText);
   const [remounted] = useState(
     () => streamingId !== undefined && shownStreamingIds.has(streamingId),
   );
+  const [skipMountBlockIndex] = useState(() => {
+    if (!remounted && textAtMount.length <= OC_TIMING.DRIP_SEED_MAX_LEN) return -1;
+    return (splitMarkdownBlocks(textAtMount) ?? [textAtMount]).length - 1;
+  });
   // oxlint-disable-next-line deckcode/no-unreasoned-state-sync -- Records the reply outside React so the next mount after a thread switch or virtualized scroll knows it was shown.
   useEffect(() => {
     if (isStreaming && streamingId !== undefined) shownStreamingIds.add(streamingId);
   }, [isStreaming, streamingId]);
+  const { outerRef: revealOuterRef, innerRef: revealInnerRef } = useSmoothStreamReveal(
+    dripActive,
+    remounted,
+  );
   // Streaming re-renders only the last block; offsets for task edits, and extensions that read
   // the whole message, need the whole text.
-  const streamingBlocks =
-    props.isStreaming === true && !inline && extensions === NO_EXTENSIONS && !props.onTaskListChange
-      ? (splitMarkdownBlocks(text) ?? [text])
-      : null;
+  const streamingBlocks = dripActive ? (splitMarkdownBlocks(renderedText) ?? [renderedText]) : null;
+  // Document::Joined guard (drip.rs:107): if a late delimiter merges split blocks back into one,
+  // keep already-rendered prose opaque instead of re-fading the whole message.
+  const [splitHistory, setSplitHistory] = useState({ wasSplit: false, joined: false });
+  const isSplitNow = streamingBlocks !== null && streamingBlocks.length > 1;
+  if (isSplitNow && (!splitHistory.wasSplit || splitHistory.joined)) {
+    setSplitHistory({ wasSplit: true, joined: false });
+  } else if (splitHistory.wasSplit && !isSplitNow && !splitHistory.joined) {
+    setSplitHistory({ wasSplit: true, joined: true });
+  }
+  const joinedReParse = dripActive && splitHistory.joined && (streamingBlocks?.length ?? 1) === 1;
   const { componentState, handleCopy, markdownRef, localMediaPreview, closeLocalMediaPreview } =
-    useChatMarkdownState({ text, inline, ...props }, streamingBlocks);
+    useChatMarkdownState({ text: renderedText, inline, ...props }, streamingBlocks);
   const Root = inline ? "span" : "div";
   const bindMarkdownRef = (node: HTMLElement | null) => {
     markdownRef.current = node;
@@ -2168,9 +2212,25 @@ function ChatMarkdown({
     math: true,
     breaks: lineBreaks,
     escapeHtml: !parseRawHtml,
-    insights: renderInsights && text.includes("★ Insight"),
+    insights: renderInsights && renderedText.includes("★ Insight"),
   });
-  const blocks = streamingBlocks ?? [text];
+  const blocks = streamingBlocks ?? [renderedText];
+  const renderedBlocks = (
+    <ChatMarkdownRendererContext value={componentState}>
+      {blocks.map((source, index) => (
+        <MarkdownSource
+          // oxlint-disable-next-line react/no-array-index-key -- streamed blocks only change at the end
+          key={index}
+          text={source}
+          markdown={markdown}
+          // Every block before the last is finished, so its parse can be reused.
+          cache={!dripActive || index < blocks.length - 1}
+          animateWords={dripActive && index === blocks.length - 1 && !joinedReParse}
+          skipInitialFade={index === skipMountBlockIndex}
+        />
+      ))}
+    </ChatMarkdownRendererContext>
+  );
 
   return (
     <Root
@@ -2182,22 +2242,19 @@ function ChatMarkdown({
         className,
       )}
       data-streaming={
-        componentState.isStreaming && (!remounted || text !== textAtMount) ? "" : undefined
+        (componentState.isStreaming || isDraining) && (!remounted || renderedText !== textAtMount)
+          ? ""
+          : undefined
       }
       onCopy={handleCopy}
     >
-      <ChatMarkdownRendererContext value={componentState}>
-        {blocks.map((source, index) => (
-          <MarkdownSource
-            // oxlint-disable-next-line react/no-array-index-key -- streamed blocks only change at the end
-            key={index}
-            text={source}
-            markdown={markdown}
-            // Every block before the last is finished, so its parse can be reused.
-            cache={!props.isStreaming || index < blocks.length - 1}
-          />
-        ))}
-      </ChatMarkdownRendererContext>
+      {!inline && !props.onTaskListChange ? (
+        <div ref={revealOuterRef} className="oc-stream-reveal">
+          <div ref={revealInnerRef}>{renderedBlocks}</div>
+        </div>
+      ) : (
+        renderedBlocks
+      )}
       {localMediaPreview ? (
         <ExpandedImageDialog preview={localMediaPreview} onClose={closeLocalMediaPreview} />
       ) : null}

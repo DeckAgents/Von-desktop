@@ -28,7 +28,14 @@ import {
 import { DEFAULT_UNIFIED_SETTINGS, type UnifiedSettings } from "@von/contracts/settings";
 import * as Arr from "effect/Array";
 import * as Result from "effect/Result";
-import { ArrowLeftIcon, ChevronRightIcon, PlusIcon, SearchIcon, XIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  ChevronRightIcon,
+  SearchIcon,
+  UnplugIcon,
+  UserPlusIcon,
+  XIcon,
+} from "lucide-react";
 import {
   useDeferredValue,
   useEffect,
@@ -512,6 +519,9 @@ export function EnvironmentProviderSettings({
   const acceptAcpRegistryUrlAuth = useAtomCommand(serverEnvironment.acceptAcpRegistryUrlAuth, {
     reportFailure: false,
   });
+  const logoutProviderAuth = useAtomCommand(serverEnvironment.logoutProviderAuth, {
+    reportFailure: false,
+  });
   const detectLocalProviders = useAtomCommand(serverEnvironment.detectLocalProviders, {
     reportFailure: false,
   });
@@ -624,6 +634,10 @@ export function EnvironmentProviderSettings({
     ReadonlySet<ProviderInstanceId>
   >(() => new Set());
   const updatingInstanceIdsRef = useRef<Set<ProviderInstanceId>>(new Set());
+  const [disconnectingInstanceIds, setDisconnectingInstanceIds] = useState<
+    ReadonlySet<ProviderInstanceId>
+  >(() => new Set());
+  const disconnectingInstanceIdsRef = useRef<Set<ProviderInstanceId>>(new Set());
 
   const acpRegistryDriverKind = ProviderDriverKind.make("acpRegistry");
   const acpRegistryAllowed =
@@ -759,7 +773,9 @@ export function EnvironmentProviderSettings({
     const liveProvider = serverProviders.find(
       (candidate) => candidate.instanceId === defaultInstanceId,
     );
+    const defaultEnabled = resolveProviderInstanceEnabled(explicitInstance ?? { driver });
     const isConnected =
+      defaultEnabled &&
       liveProvider !== undefined &&
       liveProvider.status === "ready" &&
       liveProvider.installed &&
@@ -767,10 +783,9 @@ export function EnvironmentProviderSettings({
     if (
       hasDefaultSlot &&
       (isConnected ||
-        (driver !== "codex" &&
-          driver !== "claudeAgent" &&
-          (isDirty || resolveProviderInstanceEnabled(explicitInstance ?? { driver }))) ||
-        defaultInstanceId === targetInstanceId)
+        (driver !== "codex" && driver !== "claudeAgent" && defaultEnabled) ||
+        defaultInstanceId === targetInstanceId ||
+        defaultInstanceId === selectedInstanceId)
     ) {
       rows.push({
         instanceId: defaultInstanceId,
@@ -957,12 +972,209 @@ export function EnvironmentProviderSettings({
 
   const stableUpdateModelPreferences = useStableCallback(updateModelPreferences);
   const stableToggleModelFavorite = useStableCallback(toggleModelFavorite);
+  const addAccount = useStableCallback((driverKind?: ProviderDriverKind) => {
+    setNavDirection("forward");
+    setSelectedInstanceId(null);
+    setConnectState(driverKind ? { initialDriver: driverKind } : {});
+  });
+
+  const disconnectInstance = useStableCallback(
+    async (
+      instanceId: ProviderInstanceId,
+      instance: ProviderInstanceConfig,
+      isDefault: boolean,
+      explicitInstance: ProviderInstanceConfig | undefined,
+      liveProvider: ServerProvider | undefined,
+    ) => {
+      if (readOnly || disconnectingInstanceIdsRef.current.has(instanceId)) return;
+      const providerName = providerInstanceName(instance);
+
+      const canLogout =
+        liveProvider?.auth.status === "authenticated" &&
+        (liveProvider.auth.canLogout ?? liveProvider.setup?.canAuthenticate) === true;
+
+      let confirmed = false;
+      if (!isDefault) {
+        confirmed = await confirmProviderInstanceRemoval(
+          gt("Disconnect {provider}?", { provider: providerName }),
+          ` ${gt("Thread history is kept.")}`,
+        );
+      } else if (canLogout) {
+        const result = await settlePromise(() =>
+          ensureLocalApi().dialogs.confirm(
+            gt(
+              "Disconnect {provider} on {environment}? This stops running threads that share this sign-in. Thread history is kept.",
+              { provider: providerName, environment: environmentLabel },
+            ),
+            { variant: "destructive" },
+          ),
+        );
+        confirmed = result._tag === "Success" && result.value;
+      } else if (explicitInstance !== undefined) {
+        confirmed = await confirmProviderInstanceRemoval(
+          gt("Disconnect {provider} on {environment}?", {
+            provider: providerName,
+            environment: environmentLabel,
+          }),
+          ` ${gt("Thread history is kept.")}`,
+        );
+      } else {
+        const result = await settlePromise(() =>
+          ensureLocalApi().dialogs.confirm(
+            gt("Disconnect {provider} on {environment}? It will be turned off.", {
+              provider: providerName,
+              environment: environmentLabel,
+            }),
+            { variant: "destructive" },
+          ),
+        );
+        confirmed = result._tag === "Success" && result.value;
+      }
+      if (!confirmed) return;
+
+      disconnectingInstanceIdsRef.current.add(instanceId);
+      setDisconnectingInstanceIds((previous) => new Set(previous).add(instanceId));
+
+      try {
+        if (!isDefault) {
+          const updateResult = await persistProviderInstance({
+            operation: "remove",
+            instanceId,
+          });
+          if (updateResult._tag === "Failure") {
+            const error = squashAtomCommandFailure(updateResult);
+            toastManager.add({
+              type: "error",
+              title: gt("Could not disconnect provider"),
+              description:
+                error instanceof Error
+                  ? (thrownErrorMessage(error, resolveNow) ?? error.message)
+                  : gt("The settings update failed."),
+            });
+            return;
+          }
+          if (selectedInstanceId === instanceId) {
+            backToProviderList();
+          }
+          if (
+            instance.driver === ProviderDriverKind.make("acpRegistry") &&
+            providerConfigString(instance.config, "source") !== "local"
+          ) {
+            const agentId = providerConfigString(instance.config, "agentId");
+            if (agentId !== null) {
+              const uninstallResult = await uninstallAcpRegistryManagedBinary({
+                environmentId,
+                input: { agentId },
+              });
+              if (
+                uninstallResult._tag === "Failure" &&
+                !isAtomCommandInterrupted(uninstallResult)
+              ) {
+                const error = squashAtomCommandFailure(uninstallResult);
+                toastManager.add({
+                  type: "warning",
+                  title: gt("Provider disconnected, but managed files remain"),
+                  description:
+                    error instanceof Error
+                      ? (thrownErrorMessage(error, resolveNow) ?? error.message)
+                      : gt("Managed binary cleanup failed."),
+                });
+              }
+            }
+          }
+          return;
+        }
+
+        if (canLogout) {
+          const logoutResult = await logoutProviderAuth({
+            environmentId,
+            input: { instanceId },
+          });
+          if (logoutResult._tag === "Failure" && !isAtomCommandInterrupted(logoutResult)) {
+            const error = squashAtomCommandFailure(logoutResult);
+            toastManager.add({
+              type: "error",
+              title: gt("Could not disconnect provider"),
+              description:
+                error instanceof Error
+                  ? (thrownErrorMessage(error, resolveNow) ?? error.message)
+                  : gt("Sign-out failed."),
+            });
+            return;
+          }
+          if (
+            instance.driver !== "codex" &&
+            instance.driver !== "claudeAgent" &&
+            explicitInstance !== undefined
+          ) {
+            await persistProviderInstance({ operation: "remove", instanceId });
+          }
+          if (selectedInstanceId === instanceId) {
+            backToProviderList();
+          }
+          return;
+        }
+
+        if (explicitInstance !== undefined) {
+          const removeResult = await persistProviderInstance({ operation: "remove", instanceId });
+          if (removeResult._tag === "Failure" && !isAtomCommandInterrupted(removeResult)) {
+            const error = squashAtomCommandFailure(removeResult);
+            toastManager.add({
+              type: "error",
+              title: gt("Could not disconnect provider"),
+              description:
+                error instanceof Error
+                  ? (thrownErrorMessage(error, resolveNow) ?? error.message)
+                  : gt("The settings update failed."),
+            });
+            return;
+          }
+          if (selectedInstanceId === instanceId) {
+            backToProviderList();
+          }
+          return;
+        }
+
+        const disableResult = await persistProviderInstance({
+          operation: "upsert",
+          instanceId,
+          instance: { driver: instance.driver, enabled: false },
+        });
+        if (disableResult._tag === "Failure" && !isAtomCommandInterrupted(disableResult)) {
+          const error = squashAtomCommandFailure(disableResult);
+          toastManager.add({
+            type: "error",
+            title: gt("Could not disconnect provider"),
+            description:
+              error instanceof Error
+                ? (thrownErrorMessage(error, resolveNow) ?? error.message)
+                : gt("The settings update failed."),
+          });
+          return;
+        }
+        if (selectedInstanceId === instanceId) {
+          backToProviderList();
+        }
+      } finally {
+        disconnectingInstanceIdsRef.current.delete(instanceId);
+        setDisconnectingInstanceIds((previous) => {
+          if (!previous.has(instanceId)) return previous;
+          const next = new Set(previous);
+          next.delete(instanceId);
+          return next;
+        });
+      }
+    },
+  );
+
   const actions: ProviderInstanceRowActions = {
     acceptUrlAuthentication,
     runProviderUpdate,
     updateInstance,
     enableInstance,
     deleteInstance,
+    disconnectInstance,
+    addAccount,
     resetDefaultInstance,
     writeProjectOverride,
     updateModelPreferences: stableUpdateModelPreferences,
@@ -992,6 +1204,8 @@ export function EnvironmentProviderSettings({
         canWriteSettings={canWriteSettings}
         liveProvider={serverProviders.find((candidate) => candidate.instanceId === row.instanceId)}
         isUpdateDispatching={updatingProviderInstanceIds.has(row.instanceId)}
+        isDisconnecting={disconnectingInstanceIds.has(row.instanceId)}
+        canAddProvider={canAddProvider}
         showProjectOverride={showProjectOverride}
         projectOverrideValue={
           showProjectOverride
@@ -1062,18 +1276,13 @@ export function EnvironmentProviderSettings({
     acpRegistryAllowed &&
     registryAgents.length === 0 &&
     matchesQuery("ACP Registry", "registry", "custom", "services", "more");
-  const showAddAccountEntry =
-    canAddProvider &&
-    rows.length > 0 &&
-    matchesQuery("Add another account", "account", "add", "instance");
   const hasAnyListMatch =
     connectedRows.length > 0 ||
     popularDrivers.length > 0 ||
     serviceDrivers.length > 0 ||
     registryAgents.length > 0 ||
     showSuggestedLocal ||
-    showAcpRegistryEntry ||
-    showAddAccountEntry;
+    showAcpRegistryEntry;
 
   const handlePrepareRegistryAgent = (agent: AcpRegistrySearchAgent) => {
     void registry.prepare(agent, (prepared) => {
@@ -1264,9 +1473,22 @@ export function EnvironmentProviderSettings({
                     <div className="space-y-3">
                       {connectedRows.length > 0 ? (
                         <section aria-label={gt("Connected")}>
-                          <h3 className="relative z-10 px-2.5 pb-1.5 text-xs font-medium text-muted-foreground">
-                            <T>Connected</T>
-                          </h3>
+                          <div className="relative z-10 flex items-center justify-between gap-2 px-2.5 pb-1.5">
+                            <h3 className="text-xs font-medium text-muted-foreground">
+                              <T>Connected</T>
+                            </h3>
+                            {canAddProvider ? (
+                              <Button
+                                type="button"
+                                size="xs"
+                                variant="outline"
+                                onClick={() => addAccount()}
+                              >
+                                <UserPlusIcon aria-hidden />
+                                <T>Add another account</T>
+                              </Button>
+                            ) : null}
+                          </div>
                           <div className="space-y-0.5">
                             {connectedRows.map((row) => {
                               const instance = row.explicitInstance ?? { driver: row.driver };
@@ -1296,40 +1518,74 @@ export function EnvironmentProviderSettings({
                                     : liveProvider?.auth.status === "unauthenticated"
                                       ? gt("Sign in")
                                       : null);
+                              const isDisconnecting = disconnectingInstanceIds.has(row.instanceId);
                               const rowIndex = registerIndex(() =>
                                 selectProviderInstance(row.instanceId),
                               );
                               return (
-                                <button
+                                <div
                                   key={row.instanceId}
-                                  type="button"
                                   data-provider-row
                                   data-row-index={rowIndex}
                                   data-highlighted={clampedActiveIndex === rowIndex || undefined}
-                                  onClick={() => selectProviderInstance(row.instanceId)}
                                   className={cn(
-                                    "relative z-10 flex w-full cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm transition-opacity outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+                                    "relative z-10 flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm transition-opacity",
                                     !effectiveEnabled && "opacity-65",
                                   )}
                                 >
-                                  <ProviderInstanceIcon
-                                    driverKind={row.driver}
-                                    displayName={displayName}
-                                    iconClassName="size-4 shrink-0"
-                                  />
-                                  <span className="min-w-0 truncate font-medium text-foreground">
-                                    {displayName}
-                                  </span>
-                                  {authBadge ? (
-                                    <span className="max-w-[16rem] truncate rounded border border-border/60 bg-muted/60 px-1.5 py-0.5 text-2xs font-medium text-muted-foreground">
-                                      {authBadge}
+                                  <button
+                                    type="button"
+                                    onClick={() => selectProviderInstance(row.instanceId)}
+                                    className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-md py-0.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                                  >
+                                    <ProviderInstanceIcon
+                                      driverKind={row.driver}
+                                      displayName={displayName}
+                                      iconClassName="size-4 shrink-0"
+                                    />
+                                    <span className="min-w-0 truncate font-medium text-foreground">
+                                      {displayName}
                                     </span>
+                                    {authBadge ? (
+                                      <span className="max-w-[16rem] truncate rounded border border-border/60 bg-muted/60 px-1.5 py-0.5 text-2xs font-medium text-muted-foreground">
+                                        {authBadge}
+                                      </span>
+                                    ) : null}
+                                  </button>
+                                  {!readOnly ? (
+                                    <Button
+                                      type="button"
+                                      size="xs"
+                                      variant="ghost-destructive"
+                                      disabled={isDisconnecting}
+                                      onClick={() =>
+                                        void disconnectInstance(
+                                          row.instanceId,
+                                          instance,
+                                          row.isDefault,
+                                          row.explicitInstance,
+                                          liveProvider,
+                                        )
+                                      }
+                                    >
+                                      {isDisconnecting ? (
+                                        <Spinner size="sm" />
+                                      ) : (
+                                        <UnplugIcon aria-hidden />
+                                      )}
+                                      <T>Disconnect</T>
+                                    </Button>
                                   ) : null}
-                                  <ChevronRightIcon
-                                    className="ms-auto size-3.5 shrink-0 text-muted-foreground/60"
+                                  <button
+                                    type="button"
+                                    tabIndex={-1}
                                     aria-hidden
-                                  />
-                                </button>
+                                    onClick={() => selectProviderInstance(row.instanceId)}
+                                    className="shrink-0 cursor-pointer text-muted-foreground/60"
+                                  >
+                                    <ChevronRightIcon className="size-3.5" />
+                                  </button>
+                                </div>
                               );
                             })}
                           </div>
@@ -1376,8 +1632,7 @@ export function EnvironmentProviderSettings({
                       {showSuggestedLocal ||
                       serviceDrivers.length > 0 ||
                       registryAgents.length > 0 ||
-                      showAcpRegistryEntry ||
-                      showAddAccountEntry ? (
+                      showAcpRegistryEntry ? (
                         <section aria-label={gt("Services")}>
                           <h3 className="relative z-10 px-2.5 pb-1.5 text-xs font-medium text-muted-foreground">
                             <T>Services</T>
@@ -1514,32 +1769,6 @@ export function EnvironmentProviderSettings({
                                   );
                                 })()
                               : null}
-                            {showAddAccountEntry
-                              ? (() => {
-                                  const openAdd = () => {
-                                    setNavDirection("forward");
-                                    setConnectState({});
-                                  };
-                                  const rowIndex = registerIndex(openAdd);
-                                  return (
-                                    <button
-                                      type="button"
-                                      data-provider-row
-                                      data-row-index={rowIndex}
-                                      data-highlighted={
-                                        clampedActiveIndex === rowIndex || undefined
-                                      }
-                                      onClick={openAdd}
-                                      className="relative z-10 flex w-full cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-                                    >
-                                      <PlusIcon className="size-4 shrink-0" aria-hidden />
-                                      <span className="min-w-0 truncate font-medium">
-                                        <T>Add another account…</T>
-                                      </span>
-                                    </button>
-                                  );
-                                })()
-                              : null}
                           </div>
                         </section>
                       ) : null}
@@ -1586,6 +1815,14 @@ interface ProviderInstanceRowActions {
     instanceId: ProviderInstanceId,
     instance: ProviderInstanceConfig,
   ) => Promise<void>;
+  readonly disconnectInstance: (
+    instanceId: ProviderInstanceId,
+    instance: ProviderInstanceConfig,
+    isDefault: boolean,
+    explicitInstance: ProviderInstanceConfig | undefined,
+    liveProvider: ServerProvider | undefined,
+  ) => Promise<void>;
+  readonly addAccount: (driverKind?: ProviderDriverKind) => void;
   readonly resetDefaultInstance: (driverKind: ProviderDriverKind) => Promise<void>;
   readonly writeProjectOverride: (
     instanceId: ProviderInstanceId,
@@ -1613,6 +1850,8 @@ function ProviderInstanceRow({
   canWriteSettings,
   liveProvider,
   isUpdateDispatching,
+  isDisconnecting,
+  canAddProvider,
   showProjectOverride,
   projectOverrideValue,
   projectOverrideEffectiveEnabled,
@@ -1633,6 +1872,8 @@ function ProviderInstanceRow({
   readonly canWriteSettings: boolean;
   readonly liveProvider: ServerProvider | undefined;
   readonly isUpdateDispatching: boolean;
+  readonly isDisconnecting: boolean;
+  readonly canAddProvider: boolean;
   readonly showProjectOverride: boolean;
   readonly projectOverrideValue: boolean | undefined;
   readonly projectOverrideEffectiveEnabled: boolean;
@@ -1773,6 +2014,22 @@ function ProviderInstanceRow({
           ? () => actions.deleteInstance(instanceId, instance)
           : undefined
       }
+      onAddAccount={
+        mode === "editor" && canAddProvider ? () => actions.addAccount(driver) : undefined
+      }
+      onDisconnect={
+        mode === "editor" && !readOnly
+          ? () =>
+              void actions.disconnectInstance(
+                instanceId,
+                instance,
+                isDefault,
+                explicitInstance,
+                liveProvider,
+              )
+          : undefined
+      }
+      isDisconnecting={isDisconnecting}
       hiddenModels={hiddenModels}
       favoriteModels={favoriteModels}
       modelOrder={modelOrder}

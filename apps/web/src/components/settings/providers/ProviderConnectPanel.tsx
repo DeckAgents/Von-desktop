@@ -124,6 +124,7 @@ export function ProviderConnectPanel({
   const existingIds = new Set([
     "codex",
     "claudeAgent",
+    ...providers.map((provider) => String(provider.instanceId)),
     ...Object.keys(settings.providerInstances ?? {}),
   ]);
 

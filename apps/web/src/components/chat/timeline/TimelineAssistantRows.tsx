@@ -42,7 +42,7 @@ export function AssistantTimelineRow({ row }: { row: Extract<TimelineRow, { kind
 
   return (
     <>
-      <div className="relative min-w-0 px-1 py-0.5">
+      <div className="oc-reply-md oc-thought-body-enter relative min-w-0 px-1 py-0.5">
         <MessageAuthorHeading>Von</MessageAuthorHeading>
         <div data-thread-find-text="true">
           <AssistantCitationSource
@@ -64,7 +64,9 @@ export function AssistantTimelineRow({ row }: { row: Extract<TimelineRow, { kind
               threadRef={ctx.threadRef ?? undefined}
               isStreaming={Boolean(row.message.streaming)}
               streamingId={row.message.id}
-              lineBreaks={shouldPreserveAssistantLineBreaks(messageText)}
+              lineBreaks={
+                row.message.streaming ? true : shouldPreserveAssistantLineBreaks(messageText)
+              }
               skills={ctx.skills}
               headingLevelOffset={MESSAGE_HEADING_LEVEL}
               onUseArtifactTemplate={ctx.onUseArtifactTemplate}
@@ -74,13 +76,13 @@ export function AssistantTimelineRow({ row }: { row: Extract<TimelineRow, { kind
           </AssistantCitationSource>
         </div>
         {!row.showAssistantMeta && row.projectedItem?.item.status === "interrupted" ? (
-          <div className="mt-1.5 flex">
+          <div className="mt-2 flex h-5 items-center">
             <AssistantStatusBadge status="interrupted" />
           </div>
         ) : null}
         {row.showAssistantMeta ? (
           <AssistantMessageMeta
-            className="mt-1.5"
+            className="mt-2"
             projectedItem={row.projectedItem}
             message={row.message}
             showCopyButton={row.showAssistantCopyButton}
@@ -214,37 +216,56 @@ function AssistantMessageMeta({
   const ctx = use(TimelineRowCtx);
   const m = useMessages();
 
+  const hasActions =
+    (showCopyButton && !copyStreaming && Boolean(message.text?.trim())) ||
+    projectedItem?.item.type === "assistant_message" ||
+    (!message.streaming && Boolean(projectedItem));
+
   return (
     <div
+      data-visible={alwaysVisible ? "true" : message.streaming ? "false" : undefined}
+      data-delay={alwaysVisible && !message.streaming ? "true" : undefined}
       className={cn(
-        "flex items-center gap-2 text-xs tabular-nums transition-opacity duration-200",
-        alwaysVisible
-          ? "opacity-100"
-          : "opacity-0 pointer-coarse:opacity-100 focus-within:opacity-100 group-hover/assistant:opacity-100",
+        "oc-handoff-footer flex h-5 items-center gap-1 text-xs tabular-nums",
         className,
       )}
     >
       {projectedItem && projectedItem.item.status !== "completed" ? (
         <AssistantStatusBadge status={projectedItem.item.status} />
       ) : null}
-      <AssistantCopyButton
-        message={message}
-        showCopyButton={showCopyButton}
-        streaming={copyStreaming}
-      />
-      {projectedItem?.item.type === "assistant_message" ? (
-        <AssistantForkButton projectedItem={projectedItem} />
-      ) : null}
-      {!message.streaming && projectedItem ? (
-        <AssistantReplyButton message={message} itemId={projectedItem.sourceItemId} />
-      ) : null}
+      <div className="-ms-0.5 flex h-5 items-center gap-1">
+        <AssistantCopyButton
+          message={message}
+          showCopyButton={showCopyButton}
+          streaming={copyStreaming}
+        />
+        {projectedItem?.item.type === "assistant_message" ? (
+          <AssistantForkButton projectedItem={projectedItem} />
+        ) : null}
+        {!message.streaming && projectedItem ? (
+          <AssistantReplyButton message={message} itemId={projectedItem.sourceItemId} />
+        ) : null}
+      </div>
       {!message.streaming && (
-        <SharedTooltipTrigger
-          render={<p className="text-muted-foreground text-xs tabular-nums" />}
-          label={formatChatTimestampTooltip(message.updatedAt, ctx.timestampFormat, m)}
-        >
-          {formatDayAwareTimestamp(message.updatedAt, ctx.timestampFormat, undefined, undefined, m)}
-        </SharedTooltipTrigger>
+        <>
+          {hasActions ? (
+            <span aria-hidden className="oc-text-faint">
+              ·
+            </span>
+          ) : null}
+          <SharedTooltipTrigger
+            render={<p className="oc-meta-text tabular-nums" />}
+            label={formatChatTimestampTooltip(message.updatedAt, ctx.timestampFormat, m)}
+          >
+            {formatDayAwareTimestamp(
+              message.updatedAt,
+              ctx.timestampFormat,
+              undefined,
+              undefined,
+              m,
+            )}
+          </SharedTooltipTrigger>
+        </>
       )}
     </div>
   );
@@ -300,11 +321,7 @@ function AssistantReplyButton({ message, itemId }: { message: ChatMessage; itemI
 }
 
 function AssistantStatusBadge({ status }: { status: string }) {
-  return (
-    <span className="rounded-full border border-border/70 px-1.5 py-0.5 font-mono text-3xs text-muted-foreground">
-      {status}
-    </span>
-  );
+  return <span className="oc-meta-text inline-flex h-5 items-center capitalize">{status}</span>;
 }
 
 function AssistantCopyButton({

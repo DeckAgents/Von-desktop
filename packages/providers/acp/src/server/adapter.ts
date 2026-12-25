@@ -1502,7 +1502,150 @@ function structuredFileChanges(toolCall: AcpToolCallState) {
 }
 
 // Bound diff search to protect the event loop; empty-sided diffs need no search.
-const ACP_V1_DIFF_MAX_EDITS = 1_000;
+const ACP_V1_DIFF_MAX_EDITS = 5_000;
+const ACP_V1_DIFF_CONTEXT = 3;
+const ACP_TRUNCATED_TEXT_PREFIX = "[Earlier output truncated]";
+
+function isTruncatedAcpText(value: string): boolean {
+  return value.startsWith(ACP_TRUNCATED_TEXT_PREFIX);
+}
+
+function buildUnifiedPatch(
+  oldFileName: string,
+  newFileName: string,
+  oldText: string,
+  newText: string,
+  maxEditLength = ACP_V1_DIFF_MAX_EDITS,
+): string | undefined {
+  const oldNorm = oldText.replaceAll("\r\n", "\n");
+  const newNorm = newText.replaceAll("\r\n", "\n");
+  if (oldNorm === newNorm) return undefined;
+  const patch = structuredPatch(oldFileName, newFileName, oldNorm, newNorm, undefined, undefined, {
+    context: ACP_V1_DIFF_CONTEXT,
+    maxEditLength,
+  });
+  return patch !== undefined && patch.hunks.length > 0
+    ? formatPatch(patch, FILE_HEADERS_ONLY)
+    : undefined;
+}
+
+/**
+ * Extracts a real unified patch (or non-truncated `{ oldStr, newStr }` fallback) from ACP `diff`
+ * content or raw edit/write tool inputs so file edits record viewable diffs outside Git repos.
+ */
+function acpToolCallDiffFields(input: {
+  readonly content: unknown;
+  readonly path: string | undefined;
+  readonly rawInputRecord: Record<string, unknown> | undefined;
+  readonly fallbackDiffText: string | undefined;
+}):
+  | { readonly diffStr: string }
+  | { readonly oldStr?: string; readonly newStr?: string }
+  | Record<string, never> {
+  const patchFromContent = acpToolCallDiffPatch(input.content);
+  if (patchFromContent !== undefined) return { diffStr: patchFromContent };
+
+  const snippet = acpToolCallSnippetEdit(input.content);
+  if (snippet !== undefined) return snippet;
+
+  const targetPath = input.path ?? "file";
+
+  // Synthesize a unified patch from raw `diff` content only when the text was not tail-truncated;
+  // truncated tails drop edits outside the last 8KB and yield fake or identical snippets.
+  if (Array.isArray(input.content)) {
+    for (const entry of input.content) {
+      const diff = unknownRecord(entry);
+      if (diff?.type !== "diff") continue;
+      const diffPath = typeof diff.path === "string" && diff.path ? diff.path : targetPath;
+      const oldText =
+        typeof diff.oldText === "string" && !isTruncatedAcpText(diff.oldText)
+          ? diff.oldText
+          : undefined;
+      const newText =
+        typeof diff.newText === "string" && !isTruncatedAcpText(diff.newText)
+          ? diff.newText
+          : undefined;
+      if (oldText !== undefined && newText !== undefined) {
+        const patch = buildUnifiedPatch(diffPath, diffPath, oldText, newText);
+        if (patch !== undefined) return { diffStr: patch };
+      } else if (diff.oldText == null && newText !== undefined && newText.length > 0) {
+        const patch = buildUnifiedPatch(
+          "/dev/null",
+          diffPath,
+          "",
+          newText,
+          Number.POSITIVE_INFINITY,
+        );
+        if (patch !== undefined) return { diffStr: patch };
+      }
+    }
+  }
+
+  const raw = input.rawInputRecord;
+  if (raw !== undefined) {
+    // Handle multi-edit arrays (e.g. Antigravity `Edits: [{ Target, Replacement }]`).
+    const edits = Array.isArray(raw.Edits)
+      ? raw.Edits
+      : Array.isArray(raw.edits)
+        ? raw.edits
+        : undefined;
+    if (edits && edits.length > 0) {
+      const hunks: string[] = [];
+      for (const entry of edits) {
+        const edit = unknownRecord(entry);
+        const oldText = [edit?.Target, edit?.old_string, edit?.oldText].find(
+          (value): value is string => typeof value === "string" && !isTruncatedAcpText(value),
+        );
+        const newText = [edit?.Replacement, edit?.new_string, edit?.newText].find(
+          (value): value is string => typeof value === "string" && !isTruncatedAcpText(value),
+        );
+        if (oldText !== undefined && newText !== undefined) {
+          const patch = buildUnifiedPatch(targetPath, targetPath, oldText, newText);
+          if (patch !== undefined) hunks.push(patch);
+        }
+      }
+      if (hunks.length > 0) return { diffStr: hunks.join("\n") };
+    }
+
+    const oldText = [raw.Target, raw.old_string, raw.oldString, raw.oldText, raw.old_str].find(
+      (value): value is string => typeof value === "string" && !isTruncatedAcpText(value),
+    );
+    const newText = [raw.Replacement, raw.new_string, raw.newString, raw.newText, raw.new_str].find(
+      (value): value is string => typeof value === "string" && !isTruncatedAcpText(value),
+    );
+    if (oldText !== undefined && newText !== undefined) {
+      const patch = buildUnifiedPatch(targetPath, targetPath, oldText, newText);
+      if (patch !== undefined) return { diffStr: patch };
+      if (oldText !== newText) return { oldStr: oldText, newStr: newText };
+    }
+
+    const writtenContent = [raw.Content, raw.content, raw.new_content, raw.file_text].find(
+      (value): value is string =>
+        typeof value === "string" && value.length > 0 && !isTruncatedAcpText(value),
+    );
+    if (writtenContent !== undefined) {
+      const patch = buildUnifiedPatch(
+        "/dev/null",
+        targetPath,
+        "",
+        writtenContent,
+        Number.POSITIVE_INFINITY,
+      );
+      if (patch !== undefined) return { diffStr: patch };
+      return { newStr: writtenContent };
+    }
+  }
+
+  const unpreviewable = acpToolCallDiffUnpreviewable(input.content);
+  if (
+    !unpreviewable &&
+    input.fallbackDiffText !== undefined &&
+    !isTruncatedAcpText(input.fallbackDiffText)
+  ) {
+    return { diffStr: input.fallbackDiffText };
+  }
+  return {};
+}
 
 /**
  * A `snippet` patch has no known location. Keep its recorded text, so no view numbers it
@@ -1630,6 +1773,21 @@ function pathFromToolCall(toolCall: AcpToolCallState): string | undefined {
   return resolvedPathInfo(toolCall)?.path;
 }
 
+const ACP_WEB_SEARCH_TITLE_RE =
+  /^\s*(?:(?:run(?:ning)?\s+)?(?:web[_\s-]?search|search[_\s-]?web|google[_\s-]?search|internet[_\s-]?search)|(?:search(?:ed|ing)?\s+(?:the\s+)?web))(?:\s*[:—?-]|\s+for\b|\s*$)/iu;
+
+const ACP_WEB_SEARCH_NAMES = new Set([
+  "xsearch",
+  "websearch",
+  "web_search",
+  "search_web",
+  "web-search",
+  "googlesearch",
+  "google_search",
+  "internetsearch",
+  "internet_search",
+]);
+
 function acpBackendWebSearch(
   rawInput: Record<string, unknown> | undefined,
   rawOutput: unknown,
@@ -1640,18 +1798,39 @@ function acpBackendWebSearch(
   const variant = typeof rawInput?.variant === "string" ? rawInput.variant.toLowerCase() : "";
   const rawOutputRecord = unknownRecord(rawOutput);
   const action = unknownRecord(rawOutputRecord?.action);
-  const isWebSearchTitle =
-    /^\s*(?:web search|search the web|(?:run(?:ning)?\s+)?(?:web_search|search_web)\s*$)/iu.test(
-      title ?? "",
-    );
-  const isWebSearchVariant = [
-    "xsearch",
-    "websearch",
-    "web_search",
-    "search_web",
-    "web-search",
-  ].includes(variant);
-  if (!isWebSearchVariant && action?.type !== "search" && !isWebSearchTitle) {
+  const namedTool = [
+    rawInput?.toolName,
+    rawInput?.name,
+    rawOutputRecord?.toolName,
+    rawOutputRecord?.name,
+  ]
+    .find((value): value is string => typeof value === "string")
+    ?.trim()
+    .toLowerCase();
+  const isWebSearchTitle = ACP_WEB_SEARCH_TITLE_RE.test(title ?? "");
+  const isWebSearchVariant =
+    ACP_WEB_SEARCH_NAMES.has(variant) ||
+    (namedTool !== undefined && ACP_WEB_SEARCH_NAMES.has(namedTool));
+  const hasLocalSearchField =
+    typeof rawInput?.path === "string" ||
+    typeof rawInput?.file_path === "string" ||
+    typeof rawInput?.filePath === "string" ||
+    typeof rawInput?.dir === "string" ||
+    typeof rawInput?.directory === "string" ||
+    typeof rawInput?.searchPath === "string" ||
+    typeof rawInput?.SearchPath === "string" ||
+    typeof rawInput?.glob === "string" ||
+    typeof rawInput?.pattern === "string" ||
+    typeof rawInput?.regex === "string";
+  const rawQuery = typeof rawInput?.query === "string" ? rawInput.query.trim() : "";
+  const looksLikeNaturalWebQuery =
+    rawQuery.length > 0 && !/[\\/]/u.test(rawQuery) && rawQuery.split(/\s+/u).length >= 3;
+  const hasWebSearchInput =
+    !hasLocalSearchField &&
+    (typeof rawInput?.search_query === "string" ||
+      (rawQuery.length > 0 && typeof rawInput?.domain === "string") ||
+      looksLikeNaturalWebQuery);
+  if (!isWebSearchVariant && !hasWebSearchInput && action?.type !== "search" && !isWebSearchTitle) {
     return undefined;
   }
   let args: Record<string, unknown> | undefined;
@@ -2191,12 +2370,18 @@ function buildAcpStandardToolTurnItem(input: {
     inputVariant,
   } = input;
   if (changes.length > 0) {
+    const diffFields = acpToolCallDiffFields({
+      content: toolCall.data.content,
+      path: changes[0]!.path,
+      rawInputRecord,
+      fallbackDiffText: diffText,
+    });
     return {
       ...base,
       type: "file_change",
       fileName: changes[0]!.path,
       changes,
-      ...(diffText === undefined ? {} : { diffStr: diffText }),
+      ...diffFields,
     };
   }
   switch (toolCall.kind) {
@@ -2282,13 +2467,17 @@ function buildAcpStandardToolTurnItem(input: {
     case "edit":
     case "delete":
     case "move": {
-      const snippet = acpToolCallSnippetEdit(toolCall.data.content);
-      const unpreviewable = acpToolCallDiffUnpreviewable(toolCall.data.content);
+      const diffFields = acpToolCallDiffFields({
+        content: toolCall.data.content,
+        path: path ?? toolCall.title ?? undefined,
+        rawInputRecord,
+        fallbackDiffText: diffText,
+      });
       return {
         ...base,
         type: "file_change",
         fileName: path ?? toolCall.title ?? "File change",
-        ...(snippet ?? (unpreviewable || diffText === undefined ? {} : { diffStr: diffText })),
+        ...diffFields,
       };
     }
     case "fetch": {
