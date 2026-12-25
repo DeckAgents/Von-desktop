@@ -44,14 +44,15 @@ function parseActivityCars(label: string): ParsedCar[] {
         const count = Number.parseInt(countMatch[1]!, 10);
         const noun = countMatch[2]!;
         return {
-          id: `${verb ?? "item"}-${noun.replace(/s$/, "").toLowerCase()}-${partIdx}`,
+          // Key by slot position so count/noun updates animate smoothly through OcOdometer & OcInlineSwap.
+          id: `clause-${segIdx}-${partIdx}`,
           count: Number.isFinite(count) ? count : null,
           noun,
           raw: part,
         };
       }
       return {
-        id: `${verb ?? "item"}-raw-${segIdx}-${partIdx}`,
+        id: `raw-${segIdx}-${partIdx}`,
         count: null,
         noun: part,
         raw: part,
@@ -59,7 +60,8 @@ function parseActivityCars(label: string): ParsedCar[] {
     });
 
     return {
-      id: verb ? `car-${verb.toLowerCase()}` : `car-${segIdx}`,
+      // Key by segment index so verb changes (e.g. Searching -> Running) animate smoothly in place.
+      id: `car-${segIdx}`,
       verb,
       clauses,
     };
@@ -141,6 +143,12 @@ export function OcActivityLabel({
                     <span>{clause.noun}</span>
                   )}
                 </>
+              ) : animate ? (
+                <OcInlineSwap
+                  slotKey={`${slotKey}:${car.id}:raw-${clauseIdx}`}
+                  text={clause.raw}
+                  extend={false}
+                />
               ) : (
                 <span>{clause.raw}</span>
               )}

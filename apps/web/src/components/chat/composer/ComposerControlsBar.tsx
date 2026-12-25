@@ -26,7 +26,6 @@ import { cn } from "~/lib/utils";
 import { resolveComposerTraitsInput } from "./composerProviderState";
 import { useApplyThreadModelPick } from "../model-picker/useApplyThreadModelPick";
 import { useStableCallback } from "../../../hooks/useStableCallback";
-import { ComposerContextCircle } from "./ComposerContextCircle";
 import type { ContextEstimate } from "./composerContextEstimate.logic";
 import {
   ComposerPickerFooter,
@@ -284,15 +283,6 @@ export function ComposerControlsBar(props: {
   ) : (
     <>
       {composerModelPicker}
-      <ComposerContextCircle
-        estimate={props.contextEstimate}
-        {...(props.onClearAttachedFiles
-          ? { onClearAttachedFiles: props.onClearAttachedFiles }
-          : {})}
-        {...(props.onClearMentionedFiles
-          ? { onClearMentionedFiles: props.onClearMentionedFiles }
-          : {})}
-      />
 
       <>
         {restingBlockDefs.map((def, index) => {

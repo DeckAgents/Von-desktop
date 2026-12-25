@@ -37,6 +37,7 @@ const DevicePanel = lazy(() =>
   import("../../device/DevicePanel").then((module) => ({ default: module.DevicePanel })),
 );
 const FilePreviewPanel = lazy(() => import("../../files/FilePreviewPanel"));
+const ContextUsagePanel = lazy(() => import("../context/ContextUsagePanel"));
 
 type RightPanelTerminalProps = Omit<
   PersistentThreadTerminalPanelProps,
@@ -122,6 +123,16 @@ export function RightPanelSurfaceContent(props: {
             composerDraftTarget={props.composerDraftTarget}
             workspaceMutationId={props.workspaceRevision}
             visible={visible}
+          />
+        </Suspense>
+      );
+    case "context":
+      return (
+        <Suspense fallback={null}>
+          <ContextUsagePanel
+            key={scopedThreadKey(threadRef)}
+            threadRef={threadRef}
+            hasProject={props.files.projectId !== undefined}
           />
         </Suspense>
       );

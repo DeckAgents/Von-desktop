@@ -65,6 +65,7 @@ import {
   pastedPathQueryLength,
 } from "~/composer/composer-logic";
 import { useStableCallback } from "~/hooks/useStableCallback";
+import { useSmoothEditorHeight } from "./useSmoothEditorHeight";
 import { preserveReadingPosition } from "~/lib/preserveReadingPosition";
 import {
   caretLineDirection,
@@ -1283,7 +1284,7 @@ function ComposerPromptEditorTiptapInner(
 
   const editorAttributes = {
     class: cn(
-      "composer-tiptap -m-1 block max-h-52 min-h-[calc(2lh+--spacing(2))] overflow-y-auto p-1 whitespace-pre-wrap wrap-break-word bg-transparent leading-relaxed text-foreground focus:outline-none",
+      "composer-tiptap -m-1 block max-h-45 min-h-[calc(1lh+--spacing(2))] overflow-y-hidden p-1 whitespace-pre-wrap wrap-break-word bg-transparent leading-relaxed text-foreground focus:outline-none",
       className,
     ),
     "data-testid": "composer-editor",
@@ -2218,11 +2219,14 @@ function ComposerPromptEditorTiptapInner(
     }
   };
 
+  const smoothEditorHeightRef = useSmoothEditorHeight();
+
   return (
     <RichComposerSkillsContext value={skills}>
       <ComposerContextRecordsContext value={contextRecords}>
         <ComposerCitationCommentContext value={citationCommentActions}>
           <div
+            ref={smoothEditorHeightRef}
             className={cn(
               "relative grid grid-cols-[minmax(0,1fr)] font-(family-name:--font-composer,var(--font-sans)) text-(length:--font-size-prompt,var(--text-sm)) max-sm:pointer-coarse:text-(length:--font-size-prompt-touch)",
               containerClassName,

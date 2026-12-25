@@ -57,6 +57,7 @@ import {
   Files,
   Globe2,
   MessagesSquare,
+  PieChart,
   Plus,
   TerminalSquare,
   Volume2Icon,
@@ -622,6 +623,8 @@ function surfaceTitle(
   switch (surface.kind) {
     case "diff":
       return resolve(msg("Diff"));
+    case "context":
+      return resolve(msg("Context"));
     case "files":
       return resolve(msg("Files"));
     case "file":
@@ -715,6 +718,8 @@ function SurfaceIcon({
       return <PreviewFavicon capturedUrl={previewCapturedUrl} url={previewUrl} />;
     case "diff":
       return <FileDiff className="size-3 shrink-0" />;
+    case "context":
+      return <PieChart className="size-3 shrink-0" />;
     case "files":
       return <Files className="size-3 shrink-0" />;
     case "file":

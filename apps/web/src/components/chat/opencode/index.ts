@@ -4,6 +4,7 @@ export {
   OC_SPRINGS,
   OC_TIMING,
   OC_EASING,
+  ocGlowIntensity,
   prefersReducedMotion,
 } from "./spring";
 export type { SpringSpec } from "./spring";

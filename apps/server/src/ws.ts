@@ -307,6 +307,8 @@ import * as SqlClient from "effect/sql/SqlClient";
 import * as PullRequestSyncReactor from "./orchestration-v2/PullRequestSyncReactor.ts";
 import * as SourceControlDiscovery from "./sourceControl/SourceControlDiscovery.ts";
 import * as OtlpEndpointCheck from "./observability/OtlpEndpointCheck.ts";
+import { resolveProjectSettings } from "@von/shared/projectSettings";
+import * as TextGeneration from "./textGeneration/TextGeneration.ts";
 import * as TextGenerators from "./textGeneration/TextGenerators.ts";
 import * as SourceControlRepositoryService from "./sourceControl/SourceControlRepositoryService.ts";
 import * as SourceControlSignIn from "./sourceControl/SourceControlSignIn.ts";
@@ -1732,6 +1734,7 @@ export const layerWsRpc = (
       const sourceControlDiscovery = yield* SourceControlDiscovery.SourceControlDiscovery;
       const secretCheck = yield* SecretCheck.SecretCheck;
       const otlpEndpointCheck = yield* OtlpEndpointCheck.OtlpEndpointCheck;
+      const textGeneration = yield* TextGeneration.TextGeneration;
       const textGenerators = yield* TextGenerators.TextGenerators;
       const sourceControlRepositories =
         yield* SourceControlRepositoryService.SourceControlRepositoryService;
@@ -3373,6 +3376,35 @@ export const layerWsRpc = (
         [WS_METHODS.serverRetryResourceTelemetry]: (_input) => resourceTelemetry.retry,
         [WS_METHODS.serverCheckOtlpEndpoint]: (input) => otlpEndpointCheck.check(input),
         [WS_METHODS.serverListTextGeneratorModels]: (input) => textGenerators.listModels(input),
+        [WS_METHODS.serverSummarizeWorkGroup]: Effect.fn("ws.serverSummarizeWorkGroup")(
+          function* (input) {
+            const context = input.summaryContext.trim().slice(0, 1200);
+            if (!context) return { title: "" };
+            const rawSettings = yield* serverSettings.getSettings;
+            const resolved = input.projectId
+              ? resolveProjectSettings(rawSettings, input.projectId).settings
+              : rawSettings;
+            const result = yield* textGeneration
+              .generateThreadTitle({
+                cwd: input.cwd?.trim() || process.cwd(),
+                message: context,
+                instructions:
+                  "Write a very short 2 to 4 word action title summarizing what the AI is doing or just did. Examples: 'searching sports news', 'fixing the auth', 'updating composer layout', 'running web build'. Output ONLY the 2-4 words with no quotes, punctuation, or extra text.",
+                modelSelection: resolved.textGenerationModelSelection,
+                projectId: input.projectId ?? null,
+              })
+              .pipe(Effect.orElseSucceed(() => ({ title: "" })));
+            const cleaned = result.title
+              .replace(/[`"'.,:;!?()[\]{}]+/g, " ")
+              .replace(/\s+/g, " ")
+              .trim()
+              .split(" ")
+              .slice(0, 4)
+              .join(" ");
+            return { title: cleaned };
+          },
+          Effect.orElseSucceed(() => ({ title: "" })),
+        ),
         [WS_METHODS.serverPrepareTriage]: (input) => triage.prepare(input),
         [WS_METHODS.serverSignalProcess]: (input) => processDiagnostics.signal(input),
         [WS_METHODS.serverReportClientActivity]: (input, metadata) =>

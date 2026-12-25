@@ -66,7 +66,15 @@ export interface TimelineRowSharedState {
   skills: ReadonlyArray<ServerProviderSkill>;
   runs: ReadonlyArray<HandoffTimelineRun>;
   activeThreadEnvironmentId: EnvironmentId;
-  onRevertToTurnCount: (targetTurnCount: number, messageId: MessageId) => void;
+  onRevertToTurnCount: (
+    targetTurnCount: number,
+    messageId: MessageId,
+    options?: { readonly restoreFiles?: boolean; readonly isLatestUser?: boolean },
+  ) => void;
+  /** Message IDs currently animating out during an optimistic revert. */
+  exitingMessageIds?: ReadonlySet<MessageId>;
+  /** Optional ID of the newest visible user message (shows Undo vs Revert to here). */
+  latestUserMessageId?: MessageId | null;
   onUseArtifactTemplate: (template: CodexArtifactTemplate) => void;
   onSendAppMessage: ((text: string) => Promise<void>) | undefined;
   onAppFullscreenChange: (rowId: string, fullscreen: boolean) => void;

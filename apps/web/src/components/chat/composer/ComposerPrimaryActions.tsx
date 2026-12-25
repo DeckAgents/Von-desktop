@@ -8,9 +8,9 @@ import {
 } from "react";
 import { msg, useGT, useMessages } from "gt-react";
 import {
+  ArrowUpIcon,
   CheckIcon,
   ChevronLeftIcon,
-  CornerDownLeftIcon,
   Minimize2Icon,
   PlayIcon,
   CornerUpRightIcon,
@@ -161,8 +161,8 @@ function StopGenerationButton({
         <button
           type="button"
           className={cn(
-            "flex shrink-0 cursor-pointer items-center justify-center rounded-full bg-transparent text-foreground transition-colors duration-150 hover:bg-accent/60 disabled:cursor-default disabled:opacity-50 [&_svg]:pointer-events-none",
-            insidePendingAction ? "size-8 sm:size-7" : "size-8 sm:h-8 sm:w-8",
+            "oc-submit-btn flex shrink-0 cursor-pointer items-center justify-center bg-foreground text-background hover:opacity-90 disabled:cursor-not-allowed [&_svg]:pointer-events-none",
+            insidePendingAction ? "size-7" : "size-7",
           )}
           onPointerDown={preserveComposerFocusOnPointerDown ? preventPointerFocus : undefined}
           disabled={!canOperateThread || isStopDisabled}
@@ -437,8 +437,8 @@ export const ComposerPrimaryActions = memo(function ComposerPrimaryActions({
     <button
       type={showResume ? "button" : "submit"}
       className={cn(
-        "relative isolate flex h-9 w-9 items-center justify-center overflow-hidden rounded-full transition-colors duration-150 enabled:cursor-pointer disabled:pointer-events-none sm:h-8 sm:w-8 [&_svg]:pointer-events-none",
-        "bg-transparent text-foreground hover:bg-accent/60 disabled:text-muted-foreground/55",
+        "oc-submit-btn relative isolate flex shrink-0 items-center justify-center overflow-hidden enabled:cursor-pointer disabled:pointer-events-none [&_svg]:pointer-events-none",
+        "bg-foreground text-background hover:opacity-90 disabled:opacity-30",
       )}
       {...pointerFocusProps}
       onClick={(event) => {
@@ -469,7 +469,7 @@ export const ComposerPrimaryActions = memo(function ComposerPrimaryActions({
       ) : isRunning ? (
         <CornerUpRightIcon className="size-4" aria-hidden="true" />
       ) : (
-        <CornerDownLeftIcon className="size-4" strokeWidth={1.85} aria-hidden="true" />
+        <ArrowUpIcon className="size-4" strokeWidth={2} aria-hidden="true" />
       )}
     </button>
   );

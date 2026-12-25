@@ -225,16 +225,20 @@
 
 .oc-hover-actions {
   opacity: 0;
-  transition: opacity 150ms ease;
+  transition: opacity 120ms var(--oc-ease-out);
+  will-change: opacity;
 }
 
 .oc-row-group:hover .oc-hover-actions,
 .oc-row-group:focus-within .oc-hover-actions,
+.group:hover .oc-hover-actions,
+.group:focus-within .oc-hover-actions,
+.oc-hover-actions:focus-within,
 .oc-hover-actions[data-open="true"] {
   opacity: 1;
 }
 
-@media (hover: none) {
+@media (hover: none), (pointer: coarse) {
   .oc-hover-actions {
     opacity: 1;
   }
@@ -682,8 +686,37 @@
   }
 }
 
+/* GPU-composited arrival lift wash (knobs.rs:331-342, 0.9s total, opacity-only). */
+@keyframes oc-arrival-glow-kf {
+  0% {
+    opacity: 0;
+  }
+  7.8% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 0.54;
+  }
+  44% {
+    opacity: 0.16;
+  }
+  78% {
+    opacity: 0.04;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 .oc-arrival-glow {
-  animation: oc-arrival-glow 900ms linear both;
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: color-mix(in srgb, var(--oc-text) 10%, transparent);
+  opacity: 0;
+  animation: oc-arrival-glow-kf 900ms linear both;
+  will-change: opacity;
 }
 
 /* ── Console Card & Shell CommandFold (console.rs:297-335) ───────── */
@@ -1024,6 +1057,262 @@
   z-index: 0;
 }
 
+/* ── User Bubble, Hover Footer & Arrival Glow (parts_ui.rs) ──────── */
+.oc-user-bubble {
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 440;
+}
+
+.oc-user-bubble[data-grouped-prev="true"] {
+  border-start-end-radius: 4px;
+}
+
+.oc-user-bubble[data-grouped-next="true"] {
+  border-end-end-radius: 4px;
+}
+
+.oc-user-bubble .chat-markdown {
+  font-size: 14px;
+  line-height: 21px;
+  color: inherit;
+}
+
+.oc-user-bubble .chat-markdown p {
+  margin: 0;
+}
+
+.oc-user-bubble .chat-markdown p + p {
+  margin-top: 0.45rem;
+}
+
+.oc-user-bubble .user-message-markdown h1 {
+  font-size: 15px;
+  font-weight: 670;
+  line-height: 21px;
+}
+
+.oc-user-bubble .user-message-markdown h2 {
+  font-size: 14px;
+  font-weight: 670;
+  line-height: 21px;
+}
+
+.oc-user-bubble .user-message-markdown h3 {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+}
+
+.oc-user-bubble .user-message-markdown h4,
+.oc-user-bubble .user-message-markdown h5,
+.oc-user-bubble .user-message-markdown h6 {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 21px;
+}
+
+/* OpenCode prompt-send launch entrance (composer/mod.rs: smooth rise & settle, zero bounce). */
+@keyframes oc-user-send-enter-kf {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.oc-user-send-enter {
+  transform-origin: bottom right;
+  animation: oc-user-send-enter-kf 320ms var(--oc-ease-out) both;
+  will-change: opacity, transform;
+}
+
+/* ── OpenCode Glass-Composer Hairline & Elevation (palette.rs) ───── */
+.oc-composer-radius,
+.oc-composer-shell::before,
+.oc-composer-host-glass::before {
+  border-radius: 10px;
+}
+
+/* Guarantee Shell/Host never paint a dark box/border behind an attached drawer. */
+.oc-composer-shell:has([data-composer-banner-surface="attached"])::before,
+.oc-composer-shell:has([data-composer-banner-surface="attached"])
+  [data-slot="composer-host"]::after {
+  display: none;
+}
+
+.oc-composer-shell:has([data-composer-banner-surface="attached"]) [data-slot="composer-host"] {
+  box-shadow: none;
+}
+
+/* Match attached banner top radius to the 10px composer with zero black halo. */
+.oc-banner-surface-attached::before {
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  border-bottom: 0;
+  box-shadow: none;
+  background-image: none;
+}
+
+.oc-banner-surface-detached::before {
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+/* Single subtle hairline ring (no double border stack) + soft dark top-lit bevel. */
+.oc-composer-outline::after {
+  box-shadow: 0 0 0 1px var(--chat-composer-outline, rgb(0 0 0 / 8%));
+}
+
+.dark .oc-composer-outline::after {
+  box-shadow:
+    0 0 0 1px var(--chat-composer-outline, rgb(255 255 255 / 9%)),
+    inset 0 1px 0 0 var(--chat-composer-highlight, rgb(255 255 255 / 5%));
+}
+
+/* Pure ambient drop shadows only — border lives strictly on .oc-composer-outline::after. */
+.oc-composer-raised {
+  box-shadow:
+    0 6px 20px -12px rgb(0 0 0 / 16%),
+    0 2px 6px -2px rgb(0 0 0 / 8%);
+}
+
+.dark .oc-composer-raised {
+  box-shadow:
+    0 10px 28px -14px rgb(0 0 0 / 55%),
+    0 2px 8px -2px rgb(0 0 0 / 32%);
+}
+
+/* Clean 28×28 rounded-square Submit / Stop / Resume button (widgets.rs:217-259). */
+.oc-submit-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 18%);
+  transition:
+    background-color 100ms ease,
+    opacity 100ms ease,
+    transform 80ms ease;
+}
+
+.oc-submit-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.dark .oc-submit-btn {
+  box-shadow:
+    0 1px 3px rgb(0 0 0 / 42%),
+    inset 0 0.5px 0 rgb(255 255 255 / 18%);
+}
+
+.oc-submit-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Conditional scroll feathers for multiline composer editor (view.rs:161-175). */
+.oc-composer-wrap-animating {
+  overflow: clip !important;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 10px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 10px), transparent 100%);
+  will-change: height;
+}
+
+.oc-composer-editor-fade-top {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16px, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 16px, #000 100%);
+}
+
+.oc-composer-editor-fade-bottom {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 8px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 8px), transparent 100%);
+}
+
+.oc-composer-editor-fade-both {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 16px,
+    #000 calc(100% - 8px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 16px,
+    #000 calc(100% - 8px),
+    transparent 100%
+  );
+}
+
+/* ── Jump-to-latest enter/exit (knobs.rs:362-368) ────────────────── */
+.oc-jump-btn {
+  transition:
+    opacity 150ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.oc-jump-btn[data-state="hidden"] {
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition:
+    opacity 110ms cubic-bezier(0.4, 0, 1, 1),
+    transform 110ms cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* ── Smooth revert / redact exit (grid-row collapse + fade, zero jump) ── */
+@keyframes oc-revert-exit-kf {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    grid-template-rows: 1fr;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.985);
+    grid-template-rows: 0fr;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}
+
+.oc-revert-exit {
+  display: grid;
+  grid-template-rows: 1fr;
+  pointer-events: none;
+  animation: oc-revert-exit-kf 240ms var(--oc-ease-out) both;
+  will-change: opacity, transform, grid-template-rows;
+}
+
+.oc-revert-exit > div {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ── OpenCode Toast Enter/Exit (toast/view.rs:29-31) ─────────────── */
+@keyframes oc-toast-in-kf {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.oc-toast-enter {
+  animation: oc-toast-in-kf 300ms var(--oc-ease-crit) both;
+}
+
 /* ── Reduced motion global safety ────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .oc-drum,
@@ -1032,6 +1321,7 @@
   .oc-triangle-wrap,
   .oc-triangle-glyph,
   .oc-hover-actions,
+  .oc-jump-btn,
   .oc-handoff-working,
   .oc-handoff-footer,
   .oc-console-cmd-band {
@@ -1049,11 +1339,18 @@
   .oc-inline-word-out,
   .oc-copy-tick,
   .oc-arrival-glow,
+  .oc-user-send-enter,
+  .oc-revert-exit,
+  .oc-toast-enter,
   .oc-stream-word {
     animation: none !important;
   }
 
   .oc-shimmer::after {
+    display: none !important;
+  }
+
+  .oc-revert-exit {
     display: none !important;
   }
 }

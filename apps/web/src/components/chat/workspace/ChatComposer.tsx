@@ -85,7 +85,7 @@ import {
   useState,
 } from "react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
-import { createPortal, flushSync } from "react-dom";
+import { flushSync } from "react-dom";
 import {
   clampCollapsedComposerCursor,
   type ComposerTrigger,
@@ -435,6 +435,7 @@ export interface ChatComposerProps {
   projectSelectionRequired: boolean;
   belowBarLeading?: ReactNode;
   belowBarPortalTarget?: HTMLElement | null | undefined;
+  queuedPrompts?: ReactNode;
 
   phase: SessionPhase;
   canInterrupt: boolean;
@@ -3861,13 +3862,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
     />
   ) : null;
   const isFreshNewChat = props.isDraftHeroState === true;
-  const isExpandedComposerLayout =
-    isFreshNewChat ||
-    (prompt.length > 0 && (hasWrappedPrompt || prompt.includes("\n"))) ||
-    composerAttachmentMediaRow !== null ||
-    composerAttachmentFileList !== null ||
-    (activeEditingQueuedAttachments !== null && activeEditingQueuedAttachments.length > 0) ||
-    showMobilePendingAnswerActions;
+  const isExpandedComposerLayout = true;
   return (
     <form
       ref={composerFormRef}
@@ -3928,13 +3923,14 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
         if (isInsideRestingComposerControlScope(event.target)) return;
         composerMentionDragHandlers.onDrop(event);
       }}
-      className="mx-auto w-full min-w-0 max-w-(--chat-content-max-width)"
+      className="mx-auto w-full min-w-0 max-w-(--chat-composer-max-width)"
       data-chat-composer-form="true"
       {...threadContextDropTargetProps()}
     >
       <ComposerBanner.Dock>
         <ComposerBanner.Column>
           <ComposerBannerStack items={shelfItems} />
+          {props.queuedPrompts}
           {activeTodoList && !showComposerTopDrawer ? (
             <ComposerTasksMenu
               steps={activeTodoList.steps}
@@ -3996,7 +3992,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
               !isExpandedComposerLayout && !isComposerCollapsedMobile ? "true" : undefined
             }
             className={cn(
-              "rounded-2xl transition-[background-color,border-radius] duration-200 ease-out",
+              "oc-composer-radius transition-[background-color,border-radius] duration-200 ease-out",
               "in-data-[thread-context-over]:bg-accent/45 in-data-[thread-context-over]:ring-1 in-data-[thread-context-over]:ring-inset in-data-[thread-context-over]:ring-primary/70",
               isDragOverComposer ? "bg-accent/45 ring-1 ring-inset ring-primary/70" : null,
               projectSelectionRequired ? "opacity-75" : null,
@@ -4042,7 +4038,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                   <button
                     type="button"
                     data-chat-composer-transition-actions="true"
-                    className="flex size-8 shrink-0 items-center justify-center rounded-full bg-message-action text-message-action-foreground hover:bg-message-action-hover disabled:opacity-64"
+                    className="oc-submit-btn flex shrink-0 items-center justify-center bg-foreground text-background hover:opacity-90 disabled:opacity-30"
                     disabled={collapsedComposerPrimaryActionDisabled}
                     aria-label={collapsedComposerPrimaryActionLabel}
                     aria-busy={composerSendHeld || isSendBusy || undefined}
@@ -4071,10 +4067,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
               className={cn(
                 isComposerCollapsedMobile && "hidden",
                 !isComposerCollapsedMobile && "grid grid-cols-[auto_minmax(0,1fr)_auto]",
-                !isComposerCollapsedMobile &&
-                  (isExpandedComposerLayout
-                    ? "items-end gap-x-2 px-2.5 pt-3 pb-2"
-                    : "items-center gap-x-0.5 px-2 py-1.5"),
+                !isComposerCollapsedMobile && "items-center gap-x-2 px-2 pb-2 pt-3",
               )}
             >
               <div
@@ -4087,12 +4080,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                   };
                 }}
                 data-chat-composer-body="true"
-                className={cn(
-                  "relative min-w-0",
-                  isExpandedComposerLayout
-                    ? "col-span-3 row-start-1 px-1.5 pb-2.5"
-                    : "col-start-2 row-start-1 pl-0 pr-1 py-0.5",
-                )}
+                className="relative col-span-3 row-start-1 min-w-0 px-2 pb-2"
               >
                 {isStashMenuOpen && !composerMenuOpen && (
                   <ComposerCommandMenuLayer anchor={composerMenuAnchor} canOverflowTop>
@@ -4297,14 +4285,52 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                 </div>
               </div>
 
-              {composerAttachButton ? (
+              {composerAttachButton || speechInput.available ? (
                 <div
-                  className={cn(
-                    "col-start-1",
-                    isExpandedComposerLayout ? "row-start-2 self-end" : "row-start-1",
-                  )}
+                  data-chat-composer-attach="true"
+                  className="col-start-1 row-start-2 flex min-w-0 items-center gap-1 self-end"
                 >
                   {composerAttachButton}
+                  {speechInput.available ? (
+                    <>
+                      {speechInput.state.phase === "error" ? (
+                        <VoiceInputErrorPill
+                          error={speechInput.state.error}
+                          errorAction={speechInput.state.errorAction}
+                          errorCode={speechInput.state.errorCode}
+                          disabled={dictationDisabled}
+                          cancelShortcutLabel="Esc"
+                          onRetry={() => void speechInput.start()}
+                          onDismiss={() => speechInput.cancel()}
+                        />
+                      ) : null}
+                      <ComposerSpeechButton
+                        state={speechInput.state}
+                        shortcutLabel={dictationShortcutLabel}
+                        disabled={dictationDisabled}
+                        onStart={() => void speechInput.start()}
+                        onStop={() => void speechInput.stop()}
+                      />
+                      <span role="status" className="sr-only">
+                        {resolveSpeechPresentation(speechInput.state, null).status}
+                      </span>
+                    </>
+                  ) : null}
+                  <VoiceInputSetup
+                    environmentId={speechInput.transcriptionEnvironmentId}
+                    open={speechInput.setup.open}
+                    step={speechInput.setup.step}
+                    status={speechInput.status}
+                    model={speechInput.setup.model}
+                    language={speechInput.setup.language}
+                    downloading={speechInput.setup.downloading}
+                    error={speechInput.setup.error}
+                    onOpenChange={speechInput.setup.setOpen}
+                    onRetryCatalog={speechInput.setup.retryCatalog}
+                    onDownload={() => void speechInput.setup.download()}
+                    onCancelDownload={() => void speechInput.setup.cancelDownload()}
+                    onStartRecording={() => void speechInput.setup.startRecording()}
+                  />
                 </div>
               ) : null}
 
@@ -4312,23 +4338,13 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                 <div
                   data-chat-composer-footer="true"
                   className={cn(
-                    "col-start-3 flex min-w-0 flex-nowrap items-center justify-end gap-1.5 overflow-visible",
+                    "col-start-2 col-span-2 flex min-w-0 flex-nowrap items-center justify-end gap-1.5 overflow-visible",
                     isExpandedComposerLayout ? "row-start-2 self-end" : "row-start-1",
                     showMobilePendingAnswerActions &&
                       speechInput.state.phase === "idle" &&
                       "hidden sm:flex",
                   )}
                 >
-                  {isFreshNewChat ? (
-                    <div
-                      ref={attachExpandedComposerControls}
-                      data-chat-composer-controls="footer"
-                      data-chat-composer-footer-controls="true"
-                      className="flex min-w-0 shrink-0 items-center justify-end gap-1"
-                    >
-                      {composerControls}
-                    </div>
-                  ) : null}
                   <div
                     data-chat-composer-actions="right"
                     data-chat-composer-transition-actions="true"
@@ -4384,46 +4400,16 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                       keepFullHistory={props.keepFullHistory}
                       onToggleKeepFullHistory={props.onToggleKeepFullHistory}
                     >
-                      {speechInput.available ? (
-                        <>
-                          {speechInput.state.phase === "error" ? (
-                            <VoiceInputErrorPill
-                              error={speechInput.state.error}
-                              errorAction={speechInput.state.errorAction}
-                              errorCode={speechInput.state.errorCode}
-                              disabled={dictationDisabled}
-                              cancelShortcutLabel="Esc"
-                              onRetry={() => void speechInput.start()}
-                              onDismiss={() => speechInput.cancel()}
-                            />
-                          ) : null}
-                          <ComposerSpeechButton
-                            state={speechInput.state}
-                            shortcutLabel={dictationShortcutLabel}
-                            disabled={dictationDisabled}
-                            onStart={() => void speechInput.start()}
-                            onStop={() => void speechInput.stop()}
-                          />
-                          <span role="status" className="sr-only">
-                            {resolveSpeechPresentation(speechInput.state, null).status}
-                          </span>
-                        </>
+                      {!isComposerCollapsedMobile ? (
+                        <div
+                          ref={attachExpandedComposerControls}
+                          data-chat-composer-controls="footer"
+                          data-chat-composer-footer-controls="true"
+                          className="flex min-w-0 items-center gap-1"
+                        >
+                          {composerControls}
+                        </div>
                       ) : null}
-                      <VoiceInputSetup
-                        environmentId={speechInput.transcriptionEnvironmentId}
-                        open={speechInput.setup.open}
-                        step={speechInput.setup.step}
-                        status={speechInput.status}
-                        model={speechInput.setup.model}
-                        language={speechInput.setup.language}
-                        downloading={speechInput.setup.downloading}
-                        error={speechInput.setup.error}
-                        onOpenChange={speechInput.setup.setOpen}
-                        onRetryCatalog={speechInput.setup.retryCatalog}
-                        onDownload={() => void speechInput.setup.download()}
-                        onCancelDownload={() => void speechInput.setup.cancelDownload()}
-                        onStartRecording={() => void speechInput.setup.startRecording()}
-                      />
                     </ComposerFooterPrimaryActions>
                   </div>
                 </div>
@@ -4457,33 +4443,6 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
             ) : null}
           </div>
         </ComposerSurface.Main>
-        {!isComposerCollapsedMobile
-          ? (() => {
-              const belowBar = (
-                <div
-                  data-chat-composer-below-bar="true"
-                  className="flex items-center justify-between gap-2 px-3 pt-1.5 text-xs text-muted-foreground/75"
-                >
-                  <div className="flex min-w-0 flex-1 items-center gap-1">
-                    {props.belowBarLeading}
-                  </div>
-                  {!isFreshNewChat ? (
-                    <div
-                      ref={attachExpandedComposerControls}
-                      data-chat-composer-controls="footer"
-                      data-chat-composer-footer-controls="true"
-                      className="ms-auto flex min-w-0 shrink-0 items-center justify-end gap-1"
-                    >
-                      {composerControls}
-                    </div>
-                  ) : null}
-                </div>
-              );
-              return props.belowBarPortalTarget
-                ? createPortal(belowBar, props.belowBarPortalTarget)
-                : belowBar;
-            })()
-          : null}
       </div>
     </form>
   );

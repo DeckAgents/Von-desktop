@@ -38,7 +38,8 @@ import {
   type LucideIcon,
   MessagesSquareIcon,
   Redo2Icon,
-  PencilIcon,
+  RotateCcwIcon,
+  Undo2Icon,
   LinkIcon,
 } from "lucide-react";
 import { Button, InlineButton } from "../../ui/button";
@@ -326,7 +327,7 @@ function AutomationMessageRow({ row }: { row: Extract<TimelineRow, { kind: "mess
       ) : null}
       <div
         className={cn(
-          "min-w-0 max-w-[80%] rounded-2xl bg-message text-message-foreground",
+          "oc-user-bubble min-w-0 max-w-[min(82%,570.5px)] bg-message text-message-foreground",
           BUBBLE_CHIP_CLASS_NAME,
           expanded && "w-full",
         )}
@@ -355,7 +356,7 @@ function AutomationMessageRow({ row }: { row: Extract<TimelineRow, { kind: "mess
       </div>
       <UserMessageProjectedStatus row={row} />
       {expanded ? (
-        <div className="flex w-full max-w-[80%] items-center justify-end pe-1 text-xs tabular-nums opacity-0 transition-opacity duration-200 pointer-coarse:opacity-100 focus-within:opacity-100 group-hover:opacity-100">
+        <div className="oc-hover-actions flex h-5 w-full max-w-[min(82%,570.5px)] items-center justify-end gap-1 pe-1 text-xs tabular-nums">
           <div className="flex shrink-0 items-center gap-2">
             <TimelineRowTimestamp
               createdAt={row.message.createdAt}
@@ -833,6 +834,7 @@ function UserTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "message" 
       </div>
     ) : null;
 
+  const isLatestUser = ctx.latestUserMessageId === row.message.id;
   // Touch shows actions all the time, and narrow lanes have no room beside the
   // bubble, so both keep the actions on their own line.
   const floatActions = row.groupedWithNext === true && !coarsePointer;
@@ -865,7 +867,11 @@ function UserTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "message" 
       </SharedTooltipTrigger>
       <div className={cn("flex items-center gap-0.5", floatActions && "flex-wrap justify-end")}>
         {typeof revertTurnCount === "number" && (
-          <RevertUserMessageButton turnCount={revertTurnCount} messageId={row.message.id} />
+          <RevertUserMessageButton
+            turnCount={revertTurnCount}
+            messageId={row.message.id}
+            isLatestUser={isLatestUser}
+          />
         )}
         {copyText && (
           <MessageCopyButton
@@ -891,9 +897,17 @@ function UserTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "message" 
       </div>
     </div>
   );
-  return (
+  const isExiting = ctx.exitingMessageIds?.has(row.message.id) === true;
+  const [freshArrival] = useState(
+    () => !folded && claimFreshUserArrival(row.message.id, row.message.createdAt),
+  );
+  const shouldAnimateArrival = freshArrival && !isExiting;
+  const content = (
     <div
-      className="group @container flex flex-col items-end gap-1"
+      className={cn(
+        "group @container flex flex-col items-end gap-1",
+        shouldAnimateArrival && "oc-user-send-enter",
+      )}
       data-user-message-attribution={folded ? "agent" : undefined}
     >
       {userMessage.attribution === "deckcode" ? (
@@ -929,18 +943,19 @@ function UserTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "message" 
       ) : null}
       <div
         className={cn(
-          "relative min-w-0 max-w-[80%] rounded-2xl text-message-foreground",
-          (mediaAboveText || row.groupedWithPrevious) && "rounded-tr-md",
-          row.groupedWithNext && "rounded-br-md",
+          "oc-user-bubble relative min-w-0 max-w-[min(82%,570.5px)] text-message-foreground",
           BUBBLE_CHIP_CLASS_NAME,
           userMessage.attribution === "guest"
             ? guestBubbleClassName(false)
             : !mediaOnly && !fileCardsOnly && !audioOnly && "bg-message",
-          !folded && !mediaOnly && !fileCardsOnly && !audioOnly && "p-3",
+          !folded && !mediaOnly && !fileCardsOnly && !audioOnly && "px-3 py-2",
           folded && expanded && "w-full",
         )}
+        data-grouped-prev={mediaAboveText || row.groupedWithPrevious ? "true" : undefined}
+        data-grouped-next={row.groupedWithNext ? "true" : undefined}
         data-user-message-bubble=""
       >
+        {shouldAnimateArrival ? <span aria-hidden className="oc-arrival-glow" /> : null}
         {/* Outside the fold so a collapsed message still has a heading to navigate to. */}
         {mediaAboveText ? null : (
           <MessageAuthorHeading>
@@ -1114,7 +1129,7 @@ function UserTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "message" 
       {!folded || expanded ? (
         <div
           className={cn(
-            "flex w-full max-w-[80%] justify-end pe-1",
+            "flex w-full max-w-[min(82%,570.5px)] justify-end pe-1",
             floatActions && "@min-[37rem]:hidden",
             ACTIONS_REVEAL_CLASS_NAME,
           )}
@@ -1124,10 +1139,35 @@ function UserTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "message" 
       ) : null}
     </div>
   );
+
+  if (isExiting) {
+    return (
+      <div aria-hidden="true" className="oc-revert-exit">
+        <div>{content}</div>
+      </div>
+    );
+  }
+  return content;
 }
 
-const ACTIONS_REVEAL_CLASS_NAME =
-  "items-center text-xs tabular-nums opacity-0 transition-opacity duration-200 pointer-coarse:opacity-100 focus-within:opacity-100 group-hover:opacity-100";
+const ACTIONS_REVEAL_CLASS_NAME = "oc-hover-actions items-center gap-1 h-5 text-xs tabular-nums";
+
+const animatedArrivalIds = new Set<string>();
+
+function claimFreshUserArrival(id: string, createdAt: string): boolean {
+  if (animatedArrivalIds.has(id)) return false;
+  const createdMs = Date.parse(createdAt);
+  if (!Number.isFinite(createdMs)) return false;
+  const ageMs = Date.now() - createdMs;
+  // Allow modest server/client clock skew so freshly sent prompts never skip their entrance.
+  if (ageMs < -5_000 || ageMs >= 4_000) return false;
+  animatedArrivalIds.add(id);
+  if (animatedArrivalIds.size > 256) {
+    const oldest = animatedArrivalIds.values().next().value;
+    if (oldest !== undefined) animatedArrivalIds.delete(oldest);
+  }
+  return true;
+}
 
 function UserMessageIntentMarker({
   intent,
@@ -1166,33 +1206,34 @@ function UserMessageIntentMarker({
 function RevertUserMessageButton({
   turnCount,
   messageId,
+  isLatestUser = false,
 }: {
   turnCount: number;
   messageId: MessageId;
+  isLatestUser?: boolean;
 }) {
   const ctx = use(TimelineRowCtx);
   const activity = use(TimelineRowActivityCtx);
   const gt = useGT();
+  const label = isLatestUser ? gt("Undo") : gt("Revert to here");
 
   return (
     <SharedTooltipTrigger
       render={
         <Button
           type="button"
-          size="xs"
+          size="icon-xs"
           variant="ghost"
           disabled={activity.isRevertingCheckpoint || activity.isWorking}
-          onClick={() => ctx.onRevertToTurnCount(turnCount, messageId)}
-          aria-label={gt("Edit from here")}
+          onClick={() =>
+            ctx.onRevertToTurnCount(turnCount, messageId, { restoreFiles: false, isLatestUser })
+          }
+          aria-label={label}
         />
       }
-      label={
-        <>
-          <T>Edit from here</T>
-        </>
-      }
+      label={label}
     >
-      <PencilIcon className="size-3" />
+      {isLatestUser ? <Undo2Icon className="size-3.5" /> : <RotateCcwIcon className="size-3.5" />}
     </SharedTooltipTrigger>
   );
 }

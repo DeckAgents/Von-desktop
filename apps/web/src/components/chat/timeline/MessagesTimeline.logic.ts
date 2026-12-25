@@ -13,6 +13,8 @@ import { IDLE_COMPACTING_LABELS, IDLE_COMPACTION_TITLES } from "@von/client-runt
 import type { HandoffTimelineRun } from "@von/client-runtime/handoff";
 import { renderCodexDirectivesForCopy } from "~/markdown/markdownText";
 import { commandDisplayText, commandProgramName } from "@von/client-runtime/work-log/command-label";
+import { buildWorkGroupSummaryContext } from "./useAiWorkGroupTitle";
+import { deriveSmartWorkTitle } from "./workGroupTitle";
 import {
   commandlessCommandLabel,
   genericCommandStatusLabel,
@@ -591,6 +593,7 @@ type MessagesTimelineRowContent =
       hiddenCount: number;
       expanded: boolean;
       summary: string;
+      summaryContext?: string;
       summaryKind: ToolGroupSummaryKind;
       toolSurface?: WorkLogEntry["toolSurface"];
       toolIcon?: WorkLogEntry["toolIcon"];
@@ -1700,15 +1703,13 @@ export function deriveMessagesTimelineRows(
     );
   };
   const unsettledRunId = deriveUnsettledRunId(input.latestRun ?? null, input.runningRunId ?? null);
-  const revertTurnCountByUserMessageId = input.supportsConversationRollback
-    ? deriveRevertTurnCountByUserMessageId({
-        timelineEntries: input.timelineEntries,
-        checkpoints: input.turnDiffSummaries,
-        threadStartCheckpointAvailable: input.threadStartCheckpointAvailable === true,
-        unsettledRunId,
-        availableRevertTurnCounts: input.availableRevertTurnCounts,
-      })
-    : new Map<MessageId, number>();
+  const revertTurnCountByUserMessageId = deriveRevertTurnCountByUserMessageId({
+    timelineEntries: input.timelineEntries,
+    checkpoints: input.turnDiffSummaries,
+    threadStartCheckpointAvailable: input.threadStartCheckpointAvailable === true,
+    unsettledRunId,
+    availableRevertTurnCounts: input.availableRevertTurnCounts,
+  });
   const nextRows: MessagesTimelineRow[] = [];
   const terminalAssistantMessageIds = deriveTerminalAssistantMessageIds(timelineEntries);
   const failedRunIds = failedTimelineRunIds(timelineEntries, input.latestRun ?? null);
@@ -1848,8 +1849,8 @@ export function deriveMessagesTimelineRows(
     activeWorkAnchor && latestVisibleToolEntry && !latestToolFailed
       ? (() => {
           const groupId = workGroupId(activeWorkAnchor.id);
-          // Active live work groups stay expanded unless the user explicitly collapsed them.
-          const expanded = !(input.collapsedWorkGroupIds?.has(groupId) ?? false);
+          // Default live work groups collapsed unless the user explicitly opens them.
+          const expanded = input.expandedWorkGroupIds?.has(groupId) ?? false;
           return {
             kind: "work-live" as const,
             id: latestToolKeepsActivityLive
@@ -2170,7 +2171,7 @@ export function deriveMessagesTimelineRows(
         const activeInProgressToolEntries = visibleGroupedEntries.filter(workEntryIsInActiveRun);
         if (activeInProgressToolEntries.length > 0) {
           const groupId = workGroupId(timelineEntry.id);
-          const expanded = !(input.collapsedWorkGroupIds?.has(groupId) ?? false);
+          const expanded = input.expandedWorkGroupIds?.has(groupId) ?? false;
           const latestActiveToolEntry = activeInProgressToolEntries.at(-1)!;
           nextRows.push({
             kind: "work-live",
@@ -2237,9 +2238,11 @@ export function deriveMessagesTimelineRows(
             hiddenCount: visibleGroupedEntries.length,
             expanded,
             summary:
-              singleEntry !== null && !workLogEntryIsToolLike(singleEntry)
+              deriveSmartWorkTitle(visibleGroupedEntries, "done") ??
+              (singleEntry !== null && !workLogEntryIsToolLike(singleEntry)
                 ? singleEntry.label
-                : summarizeToolGroup(visibleGroupedEntries, resolve).summary,
+                : summarizeToolGroup(visibleGroupedEntries, resolve).summary),
+            summaryContext: buildWorkGroupSummaryContext(visibleGroupedEntries),
             summaryKind,
             ...(groupToolSurface ? { toolSurface: groupToolSurface } : {}),
             ...(groupToolIcon ? { toolIcon: groupToolIcon } : {}),

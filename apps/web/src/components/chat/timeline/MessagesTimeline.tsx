@@ -309,7 +309,13 @@ interface MessagesTimelineProps {
   supportsConversationRollback: boolean;
   threadStartCheckpointAvailable?: boolean;
   availableRevertTurnCounts?: ReadonlySet<number> | undefined;
-  onRevertToTurnCount: (targetTurnCount: number, messageId: MessageId) => void;
+  onRevertToTurnCount: (
+    targetTurnCount: number,
+    messageId: MessageId,
+    options?: { readonly restoreFiles?: boolean; readonly isLatestUser?: boolean },
+  ) => void;
+  exitingMessageIds?: ReadonlySet<MessageId>;
+  latestUserMessageId?: MessageId | null;
   onUseArtifactTemplate?: (template: CodexArtifactTemplate) => void;
   onSendAppMessage?: (text: string) => Promise<void>;
   onRunShellCommand?: (command: string) => void;
@@ -413,6 +419,8 @@ const ConversationTimeline = memo(function ConversationTimeline({
   threadStartCheckpointAvailable = false,
   availableRevertTurnCounts,
   onRevertToTurnCount,
+  exitingMessageIds,
+  latestUserMessageId = null,
   onUseArtifactTemplate = NOOP_USE_ARTIFACT_TEMPLATE,
   onSendAppMessage,
   onRunShellCommand,
@@ -1405,6 +1413,8 @@ const ConversationTimeline = memo(function ConversationTimeline({
     runs,
     activeThreadEnvironmentId,
     onRevertToTurnCount,
+    ...(exitingMessageIds !== undefined ? { exitingMessageIds } : {}),
+    latestUserMessageId,
     onRunShellCommand,
     findActive,
     onImageExpand,

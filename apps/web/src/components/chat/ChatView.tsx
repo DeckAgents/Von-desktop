@@ -61,6 +61,7 @@ import { recallCheckoutIsRepo, rememberCheckoutIsRepo } from "./ChatView.logic";
 import { useLogicalProjectEnvironments } from "../../hooks/useLogicalProjectEnvironments";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { RightPanelSurfaceContent } from "./workspace/RightPanelSurfaceContent";
+import { ContextHeaderButton } from "./context/ContextHeaderButton";
 import { usePendingThreadRequests } from "./composer/usePendingThreadRequests";
 import { isScratchProject } from "@von/client-runtime/state/projects";
 import { resolveWorktreeRepositorySelection } from "@von/client-runtime/state/thread-repositories";
@@ -3125,26 +3126,31 @@ export default function ChatView(props: ChatViewProps) {
   const openSideChatStable = useStableCallback(() => void sideChat.open());
   const openSurfaceInMainView = useOpenSurfaceInMainView(activeThreadRef);
   const sendSideChatStable = useStableCallback(sideChat.open);
-  const { onConfirmRevertStable, onForkFromRunStable, onRevertTimelineTurnStable } =
-    useTimelineRewind({
-      environmentId,
-      routeThreadRef,
-      routeThreadKey,
-      currentRouteThreadKeyRef,
-      serverProjection,
-      activeThread,
-      timelineMessages,
-      phase,
-      isSendBusy,
-      isRevertingCheckpoint,
-      supportsConversationRollback,
-      activeEnvironmentUnavailable,
-      activeEnvironmentUnavailableLabel,
-      promptRef,
-      composerRef,
-      composerDraftTarget,
-      setThreadError,
-    });
+  const {
+    exitingMessageIds,
+    latestUserMessageId,
+    onConfirmRevertStable,
+    onForkFromRunStable,
+    onRevertTimelineTurnStable,
+  } = useTimelineRewind({
+    environmentId,
+    routeThreadRef,
+    routeThreadKey,
+    currentRouteThreadKeyRef,
+    serverProjection,
+    activeThread,
+    timelineMessages,
+    phase,
+    isSendBusy,
+    isRevertingCheckpoint,
+    supportsConversationRollback,
+    activeEnvironmentUnavailable,
+    activeEnvironmentUnavailableLabel,
+    promptRef,
+    composerRef,
+    composerDraftTarget,
+    setThreadError,
+  });
   const onCompactContext = () => {
     if (compactDisabled) return;
     void sendStandaloneCommand("/compact", gt("Failed to compact context."));
@@ -3513,7 +3519,6 @@ export default function ChatView(props: ChatViewProps) {
             onFileOpen={openFileAttachmentStable}
           />
         ) : null}
-        {hasQueuedTurns ? queuedRunsControl : null}
       </>
     );
 
@@ -3641,7 +3646,20 @@ export default function ChatView(props: ChatViewProps) {
     onToggleRightPanel: toggleRightPanelStable,
   } satisfies PanelLayoutControlsProps;
   const panelToggleControls = (
-    <PanelLayoutControls {...panelToggleControlProps} showThreadPanelControl={false} />
+    <PanelLayoutControls
+      {...panelToggleControlProps}
+      showThreadPanelControl={false}
+      leadingControl={
+        activeThreadRef && workPanelEnabled ? (
+          <ContextHeaderButton
+            usedTokens={activeContextWindow?.usedTokens ?? null}
+            maxTokens={activeContextWindow?.maxTokens ?? null}
+            open={rightPanelOpen && activeRightPanelKind === "context"}
+            onToggle={() => useRightPanelStore.getState().toggle(activeThreadRef, "context")}
+          />
+        ) : null
+      }
+    />
   );
   const panelLayoutControls = (
     <WorkspaceTitlebarControls
@@ -3944,6 +3962,8 @@ export default function ChatView(props: ChatViewProps) {
                   threadStartCheckpointAvailable={threadStartCheckpointAvailable}
                   availableRevertTurnCounts={availableRevertTurnCounts}
                   onRevertToTurnCount={onRevertTimelineTurnStable}
+                  exitingMessageIds={exitingMessageIds}
+                  latestUserMessageId={latestUserMessageId}
                   onUseArtifactTemplate={insertArtifactTemplateStable}
                   onSendAppMessage={sendAppMessageStable}
                   isRevertingCheckpoint={isRevertingCheckpoint}
@@ -4002,7 +4022,7 @@ export default function ChatView(props: ChatViewProps) {
               <div ref={draftHeroTransitionGroupRef} className="chat-composer-lane w-full">
                 <div
                   data-chat-composer-stack="true"
-                  className="group/composer-stack pointer-events-auto relative z-10 mx-auto w-full max-w-(--chat-content-max-width)"
+                  className="group/composer-stack pointer-events-auto relative z-10 mx-auto w-full max-w-(--chat-composer-max-width)"
                 >
                   {isDraftHeroState ? (
                     <div className="absolute inset-x-0 bottom-full z-20">
@@ -4066,6 +4086,7 @@ export default function ChatView(props: ChatViewProps) {
                             {!composerMounted ? null : (
                               <ChatComposer
                                 canOperateThread={canOperateThread}
+                                queuedPrompts={hasQueuedTurns ? queuedRunsControl : null}
                                 reportedModelSelection={reportedModelSelection}
                                 contextWindow={
                                   activeContextWindow
@@ -4376,7 +4397,7 @@ export default function ChatView(props: ChatViewProps) {
                     <div className={cn(!isDraftHeroState && "bg-background")}>
                       <div
                         ref={setComposerBelowBarHost}
-                        className="@container/composer-surface mx-auto w-full max-w-(--chat-content-max-width)"
+                        className="@container/composer-surface mx-auto w-full max-w-(--chat-composer-max-width)"
                       />
                       <div
                         aria-hidden

@@ -21,6 +21,11 @@ export const OC_SPRINGS = {
   FOLD: { duration: 0.2, bounce: 0.0 } as SpringSpec,
   /** Row growth spring for streaming messages and blocks (`knobs.rs:62`). */
   ROW_GROWTH: { duration: 0.32, bounce: 0.0 } as SpringSpec,
+  /** Turn tail handoff spring (`knobs.rs:64`). */
+  ACTIONS_TAIL: { duration: 0.34, bounce: 0.0 } as SpringSpec,
+  /** Toast card enter/exit springs (`opencode-ui/src/toast/view.rs:29-31`). */
+  TOAST_IN: { duration: 0.3, bounce: 0.0 } as SpringSpec,
+  TOAST_OUT: { duration: 0.25, bounce: 0.0 } as SpringSpec,
   /** Expanding thought body opacity fade-in. */
   THOUGHT_FADE: { duration: 0.12, bounce: 0.0 } as SpringSpec,
   /** Copy checkmark scale pop (0.7 -> 1.0). */
@@ -80,11 +85,40 @@ export const OC_TIMING = {
   DRIP_SEED_MAX_LEN: 256,
   /** Incomplete table row byte threshold before releasing early (`snap.rs:32`). */
   DRIP_TABLE_LONG_ROW_BYTES: 280,
-  /** Message arrival glow (seconds). */
+  /** Message arrival glow curve constants (`knobs.rs:56-60`). */
+  GLOW_RISE_S: 0.07,
+  GLOW_DECAY_S: 0.11,
+  GLOW_TAIL_S: 0.2,
+  GLOW_FADE_S: 0.7,
   GLOW_LENGTH_S: 0.9,
+  /** Session revert timeout & doubt window (`opencode-runtime/src/machines/rewind.rs`). */
+  REVERT_TIMEOUT_MS: 30_000,
+  REVERT_DOUBT_MS: 60_000,
+  /** Von's subtle hover-actions fade duration (ms). */
+  HOVER_ACTIONS_FADE_MS: 120,
   /** Soft Radar spinner loop duration (seconds). */
   RADAR_LOOP_S: 1.8,
 } as const;
+
+/** Exact port of OpenCode's arrival glow envelope (`session-view/src/knobs.rs:331-342`). */
+export function ocGlowIntensity(t: number): number {
+  const rise = OC_TIMING.GLOW_RISE_S;
+  const fade = OC_TIMING.GLOW_FADE_S;
+  const end = OC_TIMING.GLOW_LENGTH_S;
+  if (t <= 0 || t >= end) return 0;
+  let g: number;
+  if (t < rise) {
+    const rem = 1 - Math.max(0, t) / rise;
+    g = 1 - rem * rem * rem;
+  } else {
+    const d = t - rise;
+    g =
+      0.78 * Math.pow(0.5, d / OC_TIMING.GLOW_DECAY_S) +
+      0.22 * Math.pow(0.5, d / OC_TIMING.GLOW_TAIL_S);
+  }
+  const out = Math.min(1, Math.max(0, (t - fade) / Math.max(end - fade, 1e-3)));
+  return g * (1 - out * out * (3 - 2 * out));
+}
 
 /** Exact CSS cubic-bezier curves matching OpenCode's easing grammar. */
 export const OC_EASING = {

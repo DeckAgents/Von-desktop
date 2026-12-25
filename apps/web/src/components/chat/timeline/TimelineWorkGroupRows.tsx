@@ -16,7 +16,6 @@ import { T, useGT, useMessages } from "gt-react";
 import { memo, use, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { LegendList, type LegendListRef } from "@legendapp/list/react";
 import { workEntryDisplayIndicatesToolFailure } from "../../../utils/session-logic";
-import ChatMarkdown from "../../composer/ChatMarkdown";
 import { assetMediaActionsSource } from "../markdown/ChatMarkdownMedia";
 import { Minimize2Icon, XIcon } from "lucide-react";
 import { Button } from "../../ui/button";
@@ -31,6 +30,8 @@ import {
 import { Popover, PopoverPopup, PopoverTrigger } from "../../ui/popover";
 import { Spinner } from "../../ui/spinner";
 import { WorktreeSetupCard } from "../cards/WorktreeSetupCard";
+import { buildWorkGroupSummaryContext, useAiWorkGroupTitle } from "./useAiWorkGroupTitle";
+import { deriveSmartWorkTitle } from "./workGroupTitle";
 import { cn } from "~/lib/utils";
 import { type TimestampFormat } from "@von/contracts/settings";
 import {
@@ -70,7 +71,6 @@ import {
 } from "./TimelineWorkEntryRow";
 import {
   sliceThoughtPreviewSource,
-  thoughtPreviewMarkdown,
   toolGroupSummaryIconName,
   workEntryIconName,
 } from "./TimelineWorkEntryRow.logic";
@@ -624,7 +624,6 @@ export function ThinkingTimelineRow({ row }: { row: Extract<TimelineRow, { kind:
     liveAnswerPreview ??
     "";
   const primaryWord = live ? gt("Thinking") : gt("Thought");
-  const showSecondary = Boolean(headingText && headingText.trim() !== primaryWord && !row.expanded);
   const content = (
     <span className="inline-flex min-w-0 items-center gap-2">
       <OcIconTile state={live ? "running" : "idle"} active={live}>
@@ -646,7 +645,7 @@ export function ThinkingTimelineRow({ row }: { row: Extract<TimelineRow, { kind:
       <span className="inline-flex min-w-0 items-center">
         <OcDrum
           slotKey={`thought-word:${row.id}`}
-          text={primaryWord}
+          text={headingText && providerStartingLabel !== null ? headingText : primaryWord}
           lineHeight={16}
           padY={OC_TIMING.TRIGGER_PAD_Y}
           edgeX={OC_TIMING.CHEVRON_EDGE_X}
@@ -658,19 +657,6 @@ export function ThinkingTimelineRow({ row }: { row: Extract<TimelineRow, { kind:
             )
           }
         />
-        {showSecondary ? (
-          <OcDrum
-            slotKey={`thought-heading:${row.id}`}
-            text={headingText}
-            lineHeight={16}
-            padY={OC_TIMING.TRIGGER_PAD_Y}
-            edgeX={OC_TIMING.CHEVRON_EDGE_X}
-            lead={6}
-            delayMs={OC_TIMING.HEADING_STAGGER_MS}
-            shrink
-            className="oc-text-muted"
-          />
-        ) : null}
       </span>
     </span>
   );
@@ -724,20 +710,39 @@ function LiveActivityRow({
           {iconNode ? (
             iconNode
           ) : (
-            <ToolActivityIconView
-              icon={toolIcon}
-              fallbackName={iconName}
-              className="size-3.5 shrink-0"
-              muted={!animated && !failed}
-            />
+            <span key={iconName} className="oc-inline-suffix-in inline-flex">
+              <ToolActivityIconView
+                icon={toolIcon}
+                fallbackName={iconName}
+                className="size-3.5 shrink-0"
+                muted={!animated && !failed}
+              />
+            </span>
           )}
         </OcIconTile>
       ) : null}
       <span className="oc-truncate-fade oc-text-muted min-w-0">
-        {showShimmer ? (
+        {typeof label === "string" && slotKey ? (
+          showShimmer ? (
+            <OcDrum
+              slotKey={slotKey}
+              text={label}
+              lineHeight={16}
+              padY={OC_TIMING.TRIGGER_PAD_Y}
+              edgeX={OC_TIMING.CHEVRON_EDGE_X}
+              renderFace={(word, isCurrent) =>
+                isCurrent ? (
+                  <OcShimmer text={word} speedPxS={OC_TIMING.SHIMMER_SPEED_PX_S} />
+                ) : (
+                  <span className="oc-text-muted">{word}</span>
+                )
+              }
+            />
+          ) : (
+            <OcActivityLabel slotKey={slotKey} label={label} animate />
+          )
+        ) : showShimmer ? (
           <OcShimmer text={label} speedPxS={OC_TIMING.SHIMMER_SPEED_PX_S} />
-        ) : typeof label === "string" && slotKey ? (
-          <OcActivityLabel slotKey={slotKey} label={label} animate={animated} />
         ) : (
           label
         )}
@@ -764,6 +769,16 @@ export function LiveWorkEntryTimelineRow({
   const item = row.entry.projectedItem?.item;
   const pendingApproval =
     item?.type === "approval_request" ? ctx.pendingApprovals.get(item.requestId) : undefined;
+  const isExpanded = row.expanded && ctx.closingWorkGroupIds?.has(row.groupId) !== true;
+  const summaryContext =
+    !pendingApproval && !isExpanded ? buildWorkGroupSummaryContext(row.groupedEntries) : "";
+  const aiTitle = useAiWorkGroupTitle({
+    enabled: !pendingApproval && !isExpanded && summaryContext.length > 0,
+    environmentId: ctx.activeThreadEnvironmentId,
+    cwd: ctx.workspaceRoot,
+    summaryContext,
+    mode: row.active ? "live" : "done",
+  });
   if (pendingApproval) return <TimelinePendingApprovalRow approval={pendingApproval} />;
 
   const failed = workEntryDisplayIndicatesToolFailure(row.entry);
@@ -773,71 +788,36 @@ export function LiveWorkEntryTimelineRow({
       : "";
   const thoughtIsStatus = thoughtLine !== "" && row.entry === row.thought;
 
-  const isExpanded = row.expanded && ctx.closingWorkGroupIds?.has(row.groupId) !== true;
+  const isReasoning = row.entry.itemType === "reasoning";
+  const smartTitle =
+    aiTitle ??
+    (!isExpanded ? deriveSmartWorkTitle(row.groupedEntries, row.active ? "live" : "done") : null);
   return (
     <button
       type="button"
-      className={cn(
-        "oc-trigger oc-row-group group/live-work gap-1.5",
-        thoughtLine ? "h-auto flex-col items-start py-0.5" : "min-h-7 items-center",
-      )}
+      className="oc-trigger oc-row-group group/live-work min-h-7 items-center justify-start gap-1.5 text-left"
       aria-label={
         failed
           ? gt("{label}, tool call failed", {
-              label: `${thoughtLine ? `${thoughtLine} ` : ""}${threadLabel?.text ?? label}`,
+              label: smartTitle ?? threadLabel?.text ?? label,
             })
           : undefined
       }
       aria-expanded={isExpanded}
       onClick={() => ctx.onToggleWorkGroup(row.groupId, row.id, isExpanded)}
     >
-      {thoughtLine ? (
-        <WorkLogRow
-          icon={
-            <OcIconTile state="idle">
-              <ToolActivityIconView
-                icon={undefined}
-                fallbackName="brain"
-                className="block size-3.5 shrink-0"
-                muted
-              />
-            </OcIconTile>
-          }
-          label={
-            <span className="oc-truncate-fade oc-ui-text oc-text-muted block">
-              <ChatMarkdown
-                inline
-                text={thoughtLine}
-                cwd={ctx.markdownCwd}
-                parseRawHtml={false}
-                extensions={thoughtPreviewMarkdown(gt("Thought"))}
-              />
-            </span>
-          }
-        />
-      ) : null}
       <span className="inline-flex min-w-0 max-w-full items-center gap-1.5">
         <LiveActivityRow
           slotKey={`live:${row.id}`}
           label={
-            thoughtIsStatus || (row.entry.itemType === "reasoning" && isExpanded) ? (
+            smartTitle ? (
+              smartTitle
+            ) : thoughtIsStatus || isReasoning ? (
               row.active ? (
                 gt("Thinking")
               ) : (
                 gt("Thought")
               )
-            ) : row.entry.itemType === "reasoning" ? (
-              <ChatMarkdown
-                inline
-                text={sliceThoughtPreviewSource(row.entry.detail ?? label)}
-                cwd={ctx.markdownCwd}
-                parseRawHtml={false}
-                extensions={
-                  row.active
-                    ? thoughtPreviewMarkdown(gt("Thinking"))
-                    : thoughtPreviewMarkdown(gt("Thought"))
-                }
-              />
             ) : threadLabel ? (
               <ThreadReadLabel
                 label={threadLabel}
@@ -852,7 +832,10 @@ export function LiveWorkEntryTimelineRow({
           toolIcon={row.entry.toolIcon ?? row.entry.toolSource?.icon}
           failed={failed}
           active={row.active}
-          shimmer={row.active && (thoughtIsStatus || row.entry.itemType === "reasoning")}
+          shimmer={
+            row.active &&
+            (smartTitle !== null || thoughtIsStatus || row.entry.itemType === "reasoning")
+          }
         />
         <OcTriangle open={isExpanded} className="ms-0.5" />
       </span>
@@ -866,13 +849,21 @@ export function WorkGroupToggleTimelineRow({
   row: Extract<TimelineRow, { kind: "work-toggle" }>;
 }) {
   const ctx = use(TimelineRowCtx);
+  const isExpanded = row.expanded && ctx.closingWorkGroupIds?.has(row.groupId) !== true;
+  const aiTitle = useAiWorkGroupTitle({
+    enabled: !isExpanded && Boolean(row.summaryContext),
+    environmentId: ctx.activeThreadEnvironmentId,
+    cwd: ctx.workspaceRoot,
+    summaryContext: row.summaryContext ?? "",
+    mode: "done",
+  });
   return (
     <WorkGroupHeader
-      label={row.summary}
+      label={aiTitle ?? row.summary}
       iconName={row.toolSurface ?? toolGroupSummaryIconName(row.summaryKind)}
       toolIcon={row.toolIcon}
       failed={row.hasFailure}
-      expanded={row.expanded && ctx.closingWorkGroupIds?.has(row.groupId) !== true}
+      expanded={isExpanded}
       createdAt={row.createdAt}
       timestampFormat={ctx.timestampFormat}
       onToggle={() => ctx.onToggleWorkGroup(row.groupId, row.id, row.expanded)}
@@ -902,18 +893,17 @@ function WorkGroupHeader(props: {
       onClick={props.onToggle}
     >
       <OcIconTile state={props.failed ? "failed" : "idle"}>
-        <ToolActivityIconView
-          icon={props.toolIcon}
-          fallbackName={props.iconName}
-          className="size-3.5 shrink-0"
-          muted={!props.failed}
-        />
+        <span key={props.iconName} className="oc-inline-suffix-in inline-flex">
+          <ToolActivityIconView
+            icon={props.toolIcon}
+            fallbackName={props.iconName}
+            className="size-3.5 shrink-0"
+            muted={!props.failed}
+          />
+        </span>
       </OcIconTile>
       <span className="inline-flex min-w-0 shrink items-center gap-1">
-        <OcActivityLabel
-          slotKey={`group:${props.createdAt}:${props.iconName}`}
-          label={props.label}
-        />
+        <OcActivityLabel slotKey={`group:${props.createdAt}`} label={props.label} animate />
         <OcTriangle open={props.expanded} className="ms-0.5" />
       </span>
       <span className="ms-auto flex shrink-0 items-center">

@@ -1,9 +1,11 @@
 import { Link } from "@tanstack/react-router";
+import type { ScopedThreadRef } from "@von/contracts";
 import { T, useGT } from "gt-react";
 import { useState } from "react";
 
 import { formatContextWindowTokens } from "~/lib/contextWindow";
 import { cn } from "~/lib/utils";
+import { selectActiveRightPanel, useRightPanelStore } from "../../../stores/rightPanelStore";
 import { Button } from "../../ui/button";
 import { Popover, PopoverPopup, PopoverTrigger } from "../../ui/popover";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
@@ -14,15 +16,20 @@ const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
 export function ComposerContextCircle({
   estimate,
+  threadRef = null,
   onClearAttachedFiles,
   onClearMentionedFiles,
 }: {
   readonly estimate: ContextEstimate;
+  readonly threadRef?: ScopedThreadRef | null;
   readonly onClearAttachedFiles?: () => void;
   readonly onClearMentionedFiles?: () => void;
 }) {
   const gt = useGT();
   const [open, setOpen] = useState(false);
+  const contextPanelOpen = useRightPanelStore((state) =>
+    threadRef ? selectActiveRightPanel(state.byThreadKey, threadRef) === "context" : false,
+  );
 
   const usedFormatted = formatContextWindowTokens(estimate.totalTokens);
   const maxFormatted =
@@ -53,6 +60,56 @@ export function ComposerContextCircle({
       : estimate.tone === "warning"
         ? "stroke-warning"
         : "stroke-muted-foreground";
+
+  const ringSvg = (
+    <svg className="size-4 -rotate-90" viewBox="0 0 18 18" aria-hidden="true">
+      <circle
+        cx="9"
+        cy="9"
+        r={RING_RADIUS}
+        fill="none"
+        strokeWidth="2"
+        className="stroke-border/80"
+      />
+      {estimate.percent !== null ? (
+        <circle
+          cx="9"
+          cy="9"
+          r={RING_RADIUS}
+          fill="none"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeDasharray={RING_CIRCUMFERENCE}
+          strokeDashoffset={strokeDashoffset}
+          className={cn("transition-[stroke-dashoffset] duration-150", strokeColorClass)}
+        />
+      ) : null}
+    </svg>
+  );
+
+  if (threadRef !== null) {
+    return (
+      <SharedTooltipTrigger
+        render={
+          <button
+            type="button"
+            aria-label={ariaLabel}
+            aria-pressed={contextPanelOpen}
+            data-composer-context-circle="true"
+            onPointerDown={(event) => event.preventDefault()}
+            onClick={() => useRightPanelStore.getState().toggle(threadRef, "context")}
+            className={cn(
+              "inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+              contextPanelOpen && "bg-accent text-foreground",
+            )}
+          />
+        }
+        label={tooltipText}
+      >
+        {ringSvg}
+      </SharedTooltipTrigger>
+    );
+  }
 
   const categoryLabel = (id: ContextCategoryBreakdown["id"]): string => {
     switch (id) {
@@ -99,29 +156,7 @@ export function ComposerContextCircle({
         }
         label={tooltipText}
       >
-        <svg className="size-4 -rotate-90" viewBox="0 0 18 18" aria-hidden="true">
-          <circle
-            cx="9"
-            cy="9"
-            r={RING_RADIUS}
-            fill="none"
-            strokeWidth="2"
-            className="stroke-border/80"
-          />
-          {estimate.percent !== null ? (
-            <circle
-              cx="9"
-              cy="9"
-              r={RING_RADIUS}
-              fill="none"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeDasharray={RING_CIRCUMFERENCE}
-              strokeDashoffset={strokeDashoffset}
-              className={cn("transition-[stroke-dashoffset] duration-150", strokeColorClass)}
-            />
-          ) : null}
-        </svg>
+        {ringSvg}
       </SharedTooltipTrigger>
 
       <PopoverPopup side="top" align="start" sideOffset={8} className="w-72">

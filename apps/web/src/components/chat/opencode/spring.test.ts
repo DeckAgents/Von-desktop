@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { OC_SPRINGS, OC_TIMING, OcSlotStore, OcSpring } from "./spring";
+import { OC_SPRINGS, OC_TIMING, OcSlotStore, OcSpring, ocGlowIntensity } from "./spring";
 
 describe("OcSpring", () => {
   it("converges monotonically with zero overshoot when critically damped", () => {
@@ -38,5 +38,16 @@ describe("OcSpring", () => {
     expect(store.get("a")).toBe(1);
     expect(store.get("b")).toBeUndefined();
     expect(store.get("e")).toBe(5);
+  });
+
+  it("evaluates ocGlowIntensity curve matching knobs.rs", () => {
+    expect(ocGlowIntensity(0)).toBe(0);
+    expect(ocGlowIntensity(0.07)).toBeCloseTo(1, 3);
+    expect(ocGlowIntensity(0.18)).toBeGreaterThan(0.45);
+    expect(ocGlowIntensity(0.18)).toBeLessThan(0.65);
+    expect(ocGlowIntensity(0.7)).toBeGreaterThan(0);
+    expect(ocGlowIntensity(0.7)).toBeLessThan(0.1);
+    expect(ocGlowIntensity(0.9)).toBe(0);
+    expect(ocGlowIntensity(1.2)).toBe(0);
   });
 });

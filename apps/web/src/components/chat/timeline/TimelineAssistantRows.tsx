@@ -40,58 +40,67 @@ export function AssistantTimelineRow({ row }: { row: Extract<TimelineRow, { kind
   const messageText =
     text || (row.message.streaming || row.suppressEmptyResponse ? "" : gt("(empty response)"));
 
-  return (
-    <>
-      <div className="oc-reply-md oc-thought-body-enter relative min-w-0 px-1 py-0.5">
-        <MessageAuthorHeading>Von</MessageAuthorHeading>
-        <div data-thread-find-text="true">
-          <AssistantCitationSource
-            messageId={row.message.id}
-            {...(ctx.threadRef ? { threadRef: ctx.threadRef } : {})}
-            itemKey={row.id}
-            request={ctx.citationRequest}
-            listRef={ctx.listRef}
-          >
-            <ChatMarkdown
-              text={messageText}
-              renderInsights
-              cwd={ctx.markdownCwd}
-              agentDirectories={() =>
-                ctx.threadRef && row.projectedItem
-                  ? agentWorkingDirectories(readThreadTurnItems(ctx.threadRef), row.projectedItem)
-                  : []
-              }
-              threadRef={ctx.threadRef ?? undefined}
-              isStreaming={Boolean(row.message.streaming)}
-              streamingId={row.message.id}
-              lineBreaks={
-                row.message.streaming ? true : shouldPreserveAssistantLineBreaks(messageText)
-              }
-              skills={ctx.skills}
-              headingLevelOffset={MESSAGE_HEADING_LEVEL}
-              onUseArtifactTemplate={ctx.onUseArtifactTemplate}
-              onRunShellCommand={ctx.onRunShellCommand}
-              onImageExpand={ctx.onImageExpand}
-            />
-          </AssistantCitationSource>
-        </div>
-        {!row.showAssistantMeta && row.projectedItem?.item.status === "interrupted" ? (
-          <div className="mt-2 flex h-5 items-center">
-            <AssistantStatusBadge status="interrupted" />
-          </div>
-        ) : null}
-        {row.showAssistantMeta ? (
-          <AssistantMessageMeta
-            className="mt-2"
-            projectedItem={row.projectedItem}
-            message={row.message}
-            showCopyButton={row.showAssistantCopyButton}
-            copyStreaming={row.assistantCopyStreaming}
+  const isExiting = ctx.exitingMessageIds?.has(row.message.id) === true;
+
+  const content = (
+    <div className="oc-reply-md oc-thought-body-enter relative min-w-0 px-1 py-0.5">
+      <MessageAuthorHeading>Von</MessageAuthorHeading>
+      <div data-thread-find-text="true">
+        <AssistantCitationSource
+          messageId={row.message.id}
+          {...(ctx.threadRef ? { threadRef: ctx.threadRef } : {})}
+          itemKey={row.id}
+          request={ctx.citationRequest}
+          listRef={ctx.listRef}
+        >
+          <ChatMarkdown
+            text={messageText}
+            renderInsights
+            cwd={ctx.markdownCwd}
+            agentDirectories={() =>
+              ctx.threadRef && row.projectedItem
+                ? agentWorkingDirectories(readThreadTurnItems(ctx.threadRef), row.projectedItem)
+                : []
+            }
+            threadRef={ctx.threadRef ?? undefined}
+            isStreaming={Boolean(row.message.streaming)}
+            streamingId={row.message.id}
+            lineBreaks={
+              row.message.streaming ? true : shouldPreserveAssistantLineBreaks(messageText)
+            }
+            skills={ctx.skills}
+            headingLevelOffset={MESSAGE_HEADING_LEVEL}
+            onUseArtifactTemplate={ctx.onUseArtifactTemplate}
+            onRunShellCommand={ctx.onRunShellCommand}
+            onImageExpand={ctx.onImageExpand}
           />
-        ) : null}
+        </AssistantCitationSource>
       </div>
-    </>
+      {!row.showAssistantMeta && row.projectedItem?.item.status === "interrupted" ? (
+        <div className="mt-2 flex h-5 items-center">
+          <AssistantStatusBadge status="interrupted" />
+        </div>
+      ) : null}
+      {row.showAssistantMeta ? (
+        <AssistantMessageMeta
+          className="mt-2"
+          projectedItem={row.projectedItem}
+          message={row.message}
+          showCopyButton={row.showAssistantCopyButton}
+          copyStreaming={row.assistantCopyStreaming}
+        />
+      ) : null}
+    </div>
   );
+
+  if (isExiting) {
+    return (
+      <div aria-hidden="true" className="oc-revert-exit">
+        <div>{content}</div>
+      </div>
+    );
+  }
+  return content;
 }
 
 /** Text an agent sent with `send_to_user`, shown as its own words. */

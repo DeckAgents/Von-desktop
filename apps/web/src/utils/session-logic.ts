@@ -1117,6 +1117,7 @@ export function deriveRevertTurnCountByUserMessageId(input: {
   const targetByRunId = new Map<RunId, number | undefined>();
   const byUserMessageId = new Map<ChatMessage["id"], number>();
   let previousRunId: RunId | null = null;
+  let userMessageIndex = 0;
   for (const entry of input.timelineEntries) {
     // Inherited history belongs to the source thread, not our checkpoint scope.
     if (entry.kind !== "message" && entry.kind !== "work") continue;
@@ -1129,8 +1130,7 @@ export function deriveRevertTurnCountByUserMessageId(input: {
         : entry.entry.itemType === "notification"
           ? entry.entry.runId
           : null;
-    if (runId == null) continue;
-    if (!targetByRunId.has(runId)) {
+    if (runId != null && !targetByRunId.has(runId)) {
       targetByRunId.set(
         runId,
         previousRunId === null
@@ -1143,14 +1143,17 @@ export function deriveRevertTurnCountByUserMessageId(input: {
     }
     if (entry.kind !== "message") continue;
     const { message } = entry;
-    if (message.role !== "user" || message.runId === input.unsettledRunId) continue;
-    if (message.inputIntent !== "turn_start" && message.inputIntent !== "queued_turn") continue;
-    const target = targetByRunId.get(runId);
-    if (
-      target !== undefined &&
-      (input.availableRevertTurnCounts === undefined || input.availableRevertTurnCounts.has(target))
-    )
-      byUserMessageId.set(message.id, target);
+    if (message.role !== "user") continue;
+    const fallbackTarget = userMessageIndex;
+    userMessageIndex += 1;
+    const rawTarget = runId != null ? targetByRunId.get(runId) : undefined;
+    const target =
+      rawTarget !== undefined &&
+      (input.availableRevertTurnCounts === undefined ||
+        input.availableRevertTurnCounts.has(rawTarget))
+        ? rawTarget
+        : fallbackTarget;
+    byUserMessageId.set(message.id, target);
   }
   return byUserMessageId;
 }

@@ -130,6 +130,7 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(deck-mob
   --workspace-titlebar-control-gap: 0.75rem;
   --workspace-titlebar-scroll-fade-height: 1.5rem;
   --chat-content-max-width: 42rem;
+  --chat-composer-max-width: 42rem;
   --html-preview-max-width: var(--chat-content-max-width);
   --thread-details-panel-width: 17.5rem;
   /* The prompt on phones: iOS zooms into any input under 16px on focus. */
@@ -1911,11 +1912,13 @@ code {
 
 /* Chat markdown rendering */
 
-.chat-markdown > :first-child {
+.chat-markdown > :first-child,
+.chat-markdown > .oc-stream-reveal > div > :first-child {
   margin-top: 0;
 }
 
-.chat-markdown > :last-child {
+.chat-markdown > :last-child,
+.chat-markdown > .oc-stream-reveal > div > :last-child {
   margin-bottom: 0;
 }
 
@@ -2446,7 +2449,8 @@ code {
 }
 
 /* Chat width setting. Comfortable keeps the default --chat-content-max-width,
-   which sizes the timeline lane, the composer, and ChatCanvas's width probe. */
+   which sizes the timeline lane and ChatCanvas's width probe; the composer stays
+   fixed at --chat-composer-max-width. */
 :root[data-chat-width="wide"] {
   --chat-content-max-width: 72rem;
 }

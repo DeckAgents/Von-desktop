@@ -72,6 +72,49 @@ export function resolveReleaseChangelogUrl(version: string): string {
 
 function getCuratedReleases(): Record<string, Omit<ReleaseNotesEntry, "changelogUrl">> {
   return {
+    "1.0.4": {
+      version: "1.0.4",
+      dateLabel: m(msg("December 2026")),
+      summary: m(
+        msg(
+          "Redesigned OpenCode composer and queued prompts, OpenCode Context Usage sidepanel, universal instant revert with smooth animations, collapsed AI working groups by default, and short AI-generated activity titles.",
+        ),
+      ),
+      items: [
+        {
+          title: m(msg("OpenCode composer & layout")),
+          description: m(
+            msg(
+              "Cleaned up the two-row glass composer with a hairline ring, fixed comfortable width in wide/full modes, voice on the left beside +, model selector on the right beside send/stop, and flush stacked queued prompts.",
+            ),
+          ),
+        },
+        {
+          title: m(msg("Context usage sidepanel")),
+          description: m(
+            msg(
+              "Moved the context ring to the top bar left of the terminal button and added OpenCode's Context panel with treemap, needle rail, Added/Total/Cache history chart, Session and Setup & rules ledgers, and raw JSON view.",
+            ),
+          ),
+        },
+        {
+          title: m(msg("Universal instant revert & smooth animations")),
+          description: m(
+            msg(
+              "Revert/Undo now appears on every user message in all chats, restores the prompt immediately in 0ms without touching files, and smoothly animates sent and reverted messages.",
+            ),
+          ),
+        },
+        {
+          title: m(msg("Collapsed AI work titles")),
+          description: m(
+            msg(
+              "Live and finished AI working groups stay collapsed by default with smooth label transitions and concise 2–4 word AI-generated action titles.",
+            ),
+          ),
+        },
+      ],
+    },
     "1.0.0": {
       version: "1.0.0",
       dateLabel: m(msg("December 2026")),

@@ -5,55 +5,43 @@ import {
 } from "@von/client-runtime/state/runtime";
 import { deriveThreadQueueWorkflowState } from "@von/client-runtime/state/thread-workflows";
 import { assistantCitationsToPlainText } from "@von/shared/assistantCitations";
-import { isSlashCommand } from "@von/shared/composerTrigger";
 import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
 } from "@von/shared/composerContextReferences";
 import { composerFileLinksToPlainText } from "@von/shared/composerInlineTokens";
-import {
-  parseGoalCommand,
-  type ChatAttachment as ContractChatAttachment,
-  type EnvironmentId,
-  type MessageId,
-  type RunId,
-  type ThreadId,
+import type {
+  ChatAttachment as ContractChatAttachment,
+  EnvironmentId,
+  MessageId,
+  RunId,
+  ThreadId,
 } from "@von/contracts";
-import { resolveUserMessagePresentation } from "@von/client-runtime/user-message";
 import {
   ArrowUpIcon,
-  CalendarClockIcon,
-  ChevronDownIcon,
   Clock3Icon,
-  MessagesSquareIcon,
+  CornerDownRightIcon,
+  ListEndIcon,
   PencilIcon,
   XIcon,
 } from "lucide-react";
-import * as DateTime from "effect/DateTime";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { thrownErrorMessage } from "@von/client-runtime/errors";
-import { useId, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from "react";
+import { useId, useImperativeHandle, useRef, useState, type Ref } from "react";
 
-import { useAssetUrls } from "../../../assets/assetUrls";
 import { threadEnvironment } from "../../../state/threads";
-import { useQuietThreadProjection, useQuietThreadShell } from "../../../state/entities";
-import { useEnvironment } from "../../../state/environments";
+import { useQuietThreadProjection } from "../../../state/entities";
 import { useAtomCommand } from "../../../state/use-atom-command";
-import { isImageAttachment, type ChatImageAttachment, type ChatMessage } from "../../../types";
+import type { ChatMessage } from "../../../types";
 import { cn } from "~/lib/utils";
-import { Button, InlineButton } from "../../ui/button";
+import { Button } from "../../ui/button";
 import { toastManager } from "../../ui/toast";
 import { m } from "../../../i18n/messages";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../../ui/tooltip";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
 import type { TimestampFormat } from "@von/contracts/settings";
-import { GuestMessageName } from "../media/guestMessageStyle";
-import { TimelineRowTimestamp } from "../timeline/TimelineRowParts";
-import { FoldedMessageHeader, useScheduledTaskTitle } from "../timeline/TimelineUserMessageRow";
-import {
-  buildExpandedImagePreview,
-  type ExpandedImagePreview,
-} from "../media/ExpandedImagePreview";
+import type { ExpandedImagePreview } from "../media/ExpandedImagePreview";
+import { ComposerBanner } from "./ComposerBanner";
 
 export interface EditQueuedRunRequest {
   readonly runId: RunId;
@@ -62,25 +50,20 @@ export interface EditQueuedRunRequest {
   readonly attachments: ReadonlyArray<ContractChatAttachment>;
 }
 
-// A longer queue shows its first messages and a button that shows the rest.
-const QUEUE_VISIBLE_ROWS = 3;
-
 export interface QueuedRunsControlHandle {
   steerNext: (repeat: boolean) => boolean;
   editLatest: (repeat: boolean) => boolean;
 }
 
-type ThreadQueueProjection = Parameters<typeof deriveThreadQueueWorkflowState>[0];
-
-function queuedImageResources(projection: ThreadQueueProjection | undefined) {
-  if (!projection) return [];
-  return deriveThreadQueueWorkflowState(projection).queuedRuns.flatMap(({ attachments }) =>
-    attachments.flatMap((attachment) =>
-      isImageAttachment(attachment)
-        ? [{ _tag: "attachment" as const, attachmentId: attachment.id }]
-        : [],
+function formatQueuedPreview(text: string): string {
+  if (isAttachmentOnlyBootstrapPrompt(text)) return "";
+  return assistantCitationsToPlainText(
+    composerFileLinksToPlainText(
+      replaceComposerContextReferences(text, (reference) => reference.label),
     ),
-  );
+  )
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 export function QueuedRunsControl({
@@ -96,7 +79,6 @@ export function QueuedRunsControl({
     Pick<ChatMessage, "id" | "inputIntent" | "text" | "attachments">
   >;
   readonly editingRunId: RunId | null;
-  /** Set while something else holds the composer, such as an open question. */
   readonly editBlockedReason: string | null;
   readonly onEditQueuedRun: (request: EditQueuedRunRequest) => void;
   readonly onCancelEdit: () => void;
@@ -112,59 +94,39 @@ export function QueuedRunsControl({
   const promote = useAtomCommand(threadEnvironment.promoteQueuedRun);
   const resume = useAtomCommand(threadEnvironment.resumeThreadQueue);
   const cancel = useAtomCommand(threadEnvironment.cancelQueuedRun);
-  const [showAll, setShowAll] = useState(false);
+  const [minimized, setMinimized] = useState(false);
   const queueListId = useId();
   const [busyRunId, setBusyRunId] = useState<RunId | null>(null);
   const steerInFlightRef = useRef(false);
-  // Run-only acknowledgements can resurrect pending rows after cancellation or startup.
+
   const acknowledgedMessageIds = new Set((projection?.messages ?? []).map((message) => message.id));
-  const queuedImageAttachmentResources = queuedImageResources(projection);
-  const queuedImageAttachmentUrls = useAssetUrls(
-    props.environmentId,
-    queuedImageAttachmentResources,
-  );
   const workflow = projection ? deriveThreadQueueWorkflowState(projection, messages) : null;
   const queued = workflow?.queuedRuns ?? [];
   const activeRun = workflow?.activeRun ?? null;
-  // A fresh message starts its own turn: it may skip compaction, but not steer into a turn.
   const canSendRun = (freshContext: boolean) =>
     workflow?.canSendNow === true ||
     (workflow?.canPromoteToSteer === true &&
       (!freshContext || workflow.promoteSkipsCompaction === true));
-  const queuedImageUrlById = new Map(
-    queuedImageAttachmentUrls.flatMap((url, index) => {
-      const resource = queuedImageAttachmentResources[index];
-      return url && resource ? [[resource.attachmentId, url] as const] : [];
-    }),
-  );
+
   const optimisticQueued = props.optimisticMessages.filter(
     (message) => message.inputIntent === "queued_turn" && !acknowledgedMessageIds.has(message.id),
   );
+
   const items = [
-    ...queued.map(({ run, text, attachments, context, message }, serverIndex) => ({
+    ...queued.map(({ run, text, attachments, context }, serverIndex) => ({
       key: run.id,
-      message,
       runId: run.id,
       messageId: run.userMessageId,
       freshContext: run.freshContext === true,
       serverIndex,
       text,
-      // A guest's message keeps the guest's words; the owner can cancel it, not rewrite it.
       editable: context?.guest === undefined,
       attachments,
-      thumbnails: attachments.filter(isImageAttachment).map<ChatImageAttachment>((attachment) => {
-        const previewUrl = queuedImageUrlById.get(attachment.id);
-        return {
-          ...attachment,
-          type: "image",
-          ...(previewUrl ? { previewUrl } : {}),
-        };
-      }),
+      attachmentCount: attachments.length,
       pending: false,
     })),
     ...optimisticQueued.map((message) => ({
       key: message.id,
-      message: undefined,
       runId: null,
       messageId: null,
       freshContext: false,
@@ -172,7 +134,7 @@ export function QueuedRunsControl({
       text: message.text,
       editable: true,
       attachments: [] as ReadonlyArray<ContractChatAttachment>,
-      thumbnails: (message.attachments ?? []).filter(isImageAttachment),
+      attachmentCount: message.attachments?.length ?? 0,
       pending: true,
     })),
   ];
@@ -217,7 +179,6 @@ export function QueuedRunsControl({
       if (!repeat && busyRunId === null) void sendQueuedMessage(next.run.id);
       return true;
     },
-    // Leave the key to caret navigation while editing.
     editLatest(repeat) {
       const latest = queued.at(-1);
       if (
@@ -230,7 +191,7 @@ export function QueuedRunsControl({
         return false;
       }
       if (!repeat) {
-        setShowAll(true);
+        setMinimized(false);
         props.onEditQueuedRun({
           runId: latest.run.id,
           messageId: latest.run.userMessageId,
@@ -253,368 +214,175 @@ export function QueuedRunsControl({
     setBusyRunId(null);
   };
 
-  const collapsible = items.length > QUEUE_VISIBLE_ROWS;
-  const visibleItems = collapsible && !showAll ? items.slice(0, QUEUE_VISIBLE_ROWS - 1) : items;
+  const firstPreview = formatQueuedPreview(items[0]?.text ?? "");
 
   return (
-    <section
+    <ComposerBanner.Attachment
       aria-label={gt(
         "{count, plural, one {{count} queued message} other {{count} queued messages}}",
         { count: items.length },
       )}
       data-thread-queue="true"
-      // Anchors the sr-only live region; unanchored, it escapes the timeline scroller and makes the chat column scroll.
-      className="relative mx-auto flex w-full max-w-(--chat-content-max-width) flex-col gap-2 pb-4"
     >
       <span className="sr-only" aria-live="polite">
         {gt("{count, plural, one {{count} queued} other {{count} queued}}", {
           count: items.length,
         })}
       </span>
-      <ol className="flex flex-col items-end gap-3" id={queueListId}>
-        {visibleItems.map((item, position) => {
-          const previewText = isAttachmentOnlyBootstrapPrompt(item.text)
-            ? ""
-            : assistantCitationsToPlainText(
-                composerFileLinksToPlainText(
-                  replaceComposerContextReferences(item.text, (reference) => reference.label),
-                ),
-              ).trim();
-          const isEditing = item.runId !== null && item.runId === props.editingRunId;
-          // The server decides on the agent's text, and a goal command can stop the turn.
-          const sentText = { text: item.message?.text ?? item.text, attachments: item.attachments };
-          const movesCommandFirst = isSlashCommand(sentText) && parseGoalCommand(sentText) === null;
-          return (
-            <li
-              key={item.key}
-              aria-label={gt("Queued message {position} of {total}, not sent", {
-                position: position + 1,
-                total: items.length,
-              })}
-              aria-posinset={position + 1}
-              aria-setsize={items.length}
-              aria-current={isEditing ? "true" : undefined}
-              className="group/queued flex w-full flex-col items-end gap-1"
+      <ComposerBanner.Root className="flex min-h-0 flex-col after:shrink-0">
+        <ComposerBanner.Row
+          render={<button type="button" />}
+          aria-label={minimized ? gt("Expand queued prompts") : gt("Minimize queued prompts")}
+          aria-expanded={!minimized}
+          aria-controls={queueListId}
+          onPointerDown={(event) => event.preventDefault()}
+          onClick={() => setMinimized((value) => !value)}
+        >
+          <ComposerBanner.Icon>
+            <ListEndIcon />
+          </ComposerBanner.Icon>
+          <ComposerBanner.Content className="text-foreground/90">
+            {minimized && firstPreview
+              ? gt("Queued · {preview}", { preview: firstPreview })
+              : gt("Queued", { $context: "noun, queued prompt stack header" })}
+          </ComposerBanner.Content>
+          <ComposerBanner.Actions>
+            <ComposerBanner.Count>{items.length}</ComposerBanner.Count>
+            <ComposerBanner.ToggleIcon expanded={!minimized} />
+          </ComposerBanner.Actions>
+        </ComposerBanner.Row>
+        {!minimized ? (
+          <ComposerBanner.Scroll className="flex flex-col">
+            <ComposerBanner.Children
+              render={<ol role="list" id={queueListId} />}
+              aria-label={gt("Queued prompts")}
             >
-              <QueuedMessage
-                environmentId={props.environmentId}
-                message={item.message}
-                previewText={previewText}
-                thumbnails={item.thumbnails}
-                isEditing={isEditing}
-                timestampFormat={props.timestampFormat}
-                onOpenThread={props.onOpenThread}
-                onImageExpand={props.onImageExpand}
-              >
-                {canSendRun(item.freshContext) && !isEditing ? (
-                  <>
-                    <SharedTooltipTrigger
-                      render={<span className="flex shrink-0" />}
-                      label={
-                        item.serverIndex === 0 && props.steerShortcutLabel
-                          ? workflow?.canSendNow
-                            ? gt("Start a turn with this message ({shortcut})", {
-                                shortcut: props.steerShortcutLabel,
-                              })
-                            : workflow?.promoteSkipsCompaction
-                              ? gt("Skip compaction and send this message ({shortcut})", {
-                                  shortcut: props.steerShortcutLabel,
-                                })
-                              : movesCommandFirst
-                                ? gt("Move this command to the front of the queue ({shortcut})", {
-                                    shortcut: props.steerShortcutLabel,
-                                  })
-                                : gt("Send into the current turn ({shortcut})", {
-                                    shortcut: props.steerShortcutLabel,
-                                  })
-                          : workflow?.canSendNow
-                            ? gt("Start a turn with this message")
-                            : workflow?.promoteSkipsCompaction
-                              ? gt("Skip compaction and send this message")
-                              : movesCommandFirst
-                                ? gt("Move this command to the front of the queue")
-                                : gt("Send into the current turn")
-                      }
-                    >
-                      <Button
-                        size="xs"
-                        variant="ghost-muted"
-                        disabled={item.runId === null || busyRunId !== null}
-                        onClick={() => {
-                          if (item.runId !== null) {
-                            void sendQueuedMessage(item.runId);
-                          }
-                        }}
-                      >
-                        <ArrowUpIcon />
-                        <T>Send now</T>
-                      </Button>
-                    </SharedTooltipTrigger>
-                  </>
-                ) : null}
-                {item.pending ? (
-                  <span className="flex items-center gap-1 px-1">
-                    <Clock3Icon aria-hidden className="size-3" />
-                    <T>Saving</T>
-                  </span>
-                ) : null}
-                {isEditing ? (
-                  <>
-                    <span className="px-1 text-foreground">
-                      <T>Editing in the composer</T>
-                    </span>
-                    <Button
-                      size="xs"
-                      variant="ghost"
-                      aria-label={gt("Cancel editing queued message")}
-                      onClick={props.onCancelEdit}
-                    >
-                      <T>Cancel</T>
-                    </Button>
-                  </>
-                ) : (
-                  <>
-                    <Tooltip>
-                      {/* The span keeps the tooltip, and its reason, on a disabled button. */}
-                      <TooltipTrigger render={<span className="flex shrink-0" />}>
-                        <Button
-                          size="icon-xs"
-                          variant="ghost-muted"
-                          aria-label={gt("Edit queued message")}
-                          disabled={
-                            item.runId === null ||
-                            !item.editable ||
-                            busyRunId !== null ||
-                            props.editBlockedReason !== null
-                          }
-                          onClick={() => {
-                            if (item.runId !== null && item.messageId !== null) {
-                              props.onEditQueuedRun({
-                                runId: item.runId,
-                                messageId: item.messageId,
-                                text: item.text,
-                                attachments: item.attachments,
-                              });
-                            }
-                          }}
-                        >
-                          <PencilIcon />
-                        </Button>
-                      </TooltipTrigger>
-                      <TooltipPopup>
-                        {props.editBlockedReason ??
-                          (item.serverIndex === queued.length - 1 && props.editShortcutLabel
-                            ? gt("Edit in the composer ({shortcut})", {
-                                shortcut: props.editShortcutLabel,
-                              })
-                            : gt("Edit in the composer"))}
-                      </TooltipPopup>
-                    </Tooltip>
-                    <SharedTooltipTrigger
-                      render={
-                        <Button
-                          size="icon-xs"
-                          variant="ghost-muted"
-                          aria-label={gt("Remove queued message")}
-                          disabled={item.runId === null || busyRunId !== null}
-                          onClick={() => {
-                            if (item.runId !== null) void remove(item.runId);
-                          }}
-                        />
-                      }
-                      label={
-                        <>
-                          <T>Remove from queue</T>
-                        </>
-                      }
-                    >
-                      <XIcon />
-                    </SharedTooltipTrigger>
-                  </>
-                )}
-              </QueuedMessage>
-            </li>
-          );
-        })}
-      </ol>
-      {collapsible ? (
-        <div className="self-end pe-1 text-xs pointer-coarse:[&_[data-slot=inline-button]]:relative pointer-coarse:[&_[data-slot=inline-button]]:after:absolute pointer-coarse:[&_[data-slot=inline-button]]:after:-inset-x-1.5 pointer-coarse:[&_[data-slot=inline-button]]:after:-inset-y-3.5">
-          <InlineButton
-            tone="muted"
-            aria-expanded={showAll}
-            aria-controls={queueListId}
-            // Keep the composer focused; keyboard activation still works.
-            onPointerDown={(event) => event.preventDefault()}
-            onClick={() => setShowAll((value) => !value)}
-          >
-            {showAll
-              ? gt("Show fewer")
-              : gt(
-                  "{count, plural, one {Show all {count} queued} other {Show all {count} queued}}",
-                  { count: items.length },
-                )}
-            <ChevronDownIcon
-              aria-hidden
-              className={cn(
-                "size-3.5 transition-transform duration-150 motion-reduce:transition-none",
-                showAll && "rotate-180",
-              )}
-            />
-          </InlineButton>
-        </div>
-      ) : null}
-    </section>
-  );
-}
-
-type QueuedRunMessage = NonNullable<ThreadQueueProjection["messages"][number]>;
-
-/** A queued turn wears its sent form's attribution; only the dashed edge and controls differ. */
-function QueuedMessage(props: {
-  readonly environmentId: EnvironmentId;
-  readonly message: QueuedRunMessage | undefined;
-  readonly previewText: string;
-  readonly thumbnails: ReadonlyArray<ChatImageAttachment>;
-  readonly isEditing: boolean;
-  readonly timestampFormat: TimestampFormat;
-  readonly onOpenThread: (threadId: ThreadId, environmentId?: EnvironmentId) => void;
-  readonly children: ReactNode;
-  readonly onImageExpand: (preview: ExpandedImagePreview) => void;
-}) {
-  const gt = useGT();
-  const presentation = props.message ? resolveUserMessagePresentation(props.message) : null;
-  const attribution = presentation?.attribution ?? null;
-  const scheduledTaskId = presentation?.scheduledTaskId;
-  const senderThreadId = props.message?.senderThreadId;
-  // A linked environment's agent sent it from a thread there.
-  const senderRef =
-    props.message?.linkedSender ??
-    (senderThreadId === undefined ? null : scopeThreadRef(props.environmentId, senderThreadId));
-  const [expanded, setExpanded] = useState(false);
-  const taskTitle = useScheduledTaskTitle(props.environmentId, scheduledTaskId);
-  const senderShell = useQuietThreadShell(attribution === "agent" ? senderRef : null);
-  const linkedSenderEnvironment = useEnvironment(
-    props.message?.linkedSender?.environmentId ?? null,
-  );
-  const senderTitle = senderShell?.title.trim() || props.message?.linkedSender?.title.trim();
-  const fold =
-    attribution === "automation"
-      ? {
-          icon: CalendarClockIcon,
-          label: gt("Automation"),
-          fitLabel: true,
-          summary: taskTitle ?? props.previewText.split(/\r?\n/, 1)[0] ?? "",
-        }
-      : attribution === "agent"
-        ? {
-            icon: MessagesSquareIcon,
-            label:
-              senderTitle ||
-              gt("Agent", { $context: "fallback name of the agent that sent a message" }),
-            fitLabel: !senderTitle,
-            summary: props.previewText.split(/\r?\n/).find((line) => line.trim()) ?? "",
-          }
-        : null;
-  const bodyVisible = fold === null || expanded;
-
-  return (
-    <>
-      {attribution === "deckcode" ? (
-        <p className="me-1 text-2xs text-muted-foreground/70">
-          <T>Sent by Von</T>
-        </p>
-      ) : null}
-      {presentation?.guestName === undefined ? null : (
-        <GuestMessageName name={presentation.guestName} />
-      )}
-      {/* Dashed and unfilled: a turn that has not been sent yet. */}
-      <div
-        className={cn(
-          "flex min-w-0 max-w-[80%] flex-col rounded-2xl border border-dashed text-sm",
-          props.isEditing
-            ? "border-primary/60 text-foreground"
-            : attribution === "guest"
-              ? "border-guest/50 text-muted-foreground"
-              : "border-muted-foreground/40 text-muted-foreground",
-          fold === null && "px-3 py-2",
-          fold !== null && expanded && "w-full",
-        )}
-      >
-        {fold ? (
-          <FoldedMessageHeader
-            icon={fold.icon}
-            label={fold.label}
-            fitLabel={fold.fitLabel}
-            summary={fold.summary}
-            expanded={expanded}
-            onToggle={() => setExpanded((value) => !value)}
-          />
-        ) : null}
-        {bodyVisible ? (
-          <div
-            className={cn(
-              "flex flex-col gap-2",
-              fold !== null && "max-h-96 overflow-auto px-3 pb-2",
-            )}
-          >
-            {props.thumbnails.length > 0 ? (
-              <span className="flex flex-wrap items-center gap-1">
-                {props.thumbnails.map((thumbnail) => (
-                  <button
-                    key={thumbnail.id}
-                    type="button"
-                    aria-label={gt("Preview {name}", { name: thumbnail.name })}
-                    disabled={!thumbnail.previewUrl}
-                    className="size-8 overflow-hidden rounded-md border border-border/70 bg-background enabled:cursor-zoom-in"
-                    onPointerDown={(event) => event.preventDefault()}
-                    onClick={() => {
-                      const preview = buildExpandedImagePreview(props.thumbnails, thumbnail.id);
-                      if (preview) props.onImageExpand(preview);
-                    }}
+              {items.map((item, position) => {
+                const previewText = formatQueuedPreview(item.text);
+                const isEditing = item.runId !== null && item.runId === props.editingRunId;
+                return (
+                  <ComposerBanner.Row
+                    render={<li />}
+                    key={item.key}
+                    aria-posinset={position + 1}
+                    aria-setsize={items.length}
+                    aria-current={isEditing ? "true" : undefined}
+                    className="group/queued oc-row-group"
                   >
-                    {thumbnail.previewUrl ? (
-                      <img
-                        src={thumbnail.previewUrl}
-                        alt={thumbnail.name}
-                        className="size-full object-cover"
-                      />
-                    ) : (
-                      <span aria-label={thumbnail.name} className="block size-full bg-muted/60" />
-                    )}
-                  </button>
-                ))}
-              </span>
-            ) : null}
-            {/* In full, like a sent turn: a queued message is read before it is sent. */}
-            {props.previewText ? (
-              <p className="whitespace-pre-wrap wrap-anywhere">{props.previewText}</p>
-            ) : null}
-          </div>
+                    <ComposerBanner.Icon>
+                      {item.pending ? (
+                        <Clock3Icon className="text-muted-foreground/70" />
+                      ) : isEditing ? (
+                        <PencilIcon className="text-primary" />
+                      ) : (
+                        <CornerDownRightIcon className="text-muted-foreground/60" />
+                      )}
+                    </ComposerBanner.Icon>
+                    <ComposerBanner.Content
+                      className={cn(
+                        "truncate",
+                        isEditing ? "font-medium text-foreground" : "text-foreground/85",
+                      )}
+                    >
+                      {previewText || gt("Attachment")}
+                      {item.attachmentCount > 0 && previewText ? (
+                        <span className="ms-1.5 text-muted-foreground tabular-nums">
+                          +{item.attachmentCount}
+                        </span>
+                      ) : null}
+                    </ComposerBanner.Content>
+                    <ComposerBanner.Actions
+                      className={cn("gap-0.5", !isEditing && "oc-hover-actions")}
+                    >
+                      {isEditing ? (
+                        <Button
+                          size="xs"
+                          variant="ghost"
+                          aria-label={gt("Cancel editing queued message")}
+                          onClick={props.onCancelEdit}
+                        >
+                          <T>Cancel</T>
+                        </Button>
+                      ) : (
+                        <>
+                          {canSendRun(item.freshContext) ? (
+                            <SharedTooltipTrigger
+                              render={
+                                <Button
+                                  size="icon-xs"
+                                  variant="ghost-muted"
+                                  aria-label={gt("Send now")}
+                                  disabled={item.runId === null || busyRunId !== null}
+                                  onClick={() => {
+                                    if (item.runId !== null) void sendQueuedMessage(item.runId);
+                                  }}
+                                />
+                              }
+                              label={
+                                item.serverIndex === 0 && props.steerShortcutLabel
+                                  ? gt("Send now ({shortcut})", {
+                                      shortcut: props.steerShortcutLabel,
+                                    })
+                                  : gt("Send now")
+                              }
+                            >
+                              <ArrowUpIcon />
+                            </SharedTooltipTrigger>
+                          ) : null}
+                          <Tooltip>
+                            <TooltipTrigger render={<span className="flex shrink-0" />}>
+                              <Button
+                                size="icon-xs"
+                                variant="ghost-muted"
+                                aria-label={gt("Edit queued message")}
+                                disabled={
+                                  item.runId === null ||
+                                  !item.editable ||
+                                  busyRunId !== null ||
+                                  props.editBlockedReason !== null
+                                }
+                                onClick={() => {
+                                  if (item.runId !== null && item.messageId !== null) {
+                                    props.onEditQueuedRun({
+                                      runId: item.runId,
+                                      messageId: item.messageId,
+                                      text: item.text,
+                                      attachments: item.attachments,
+                                    });
+                                  }
+                                }}
+                              >
+                                <PencilIcon />
+                              </Button>
+                            </TooltipTrigger>
+                            <TooltipPopup>{props.editBlockedReason ?? gt("Edit")}</TooltipPopup>
+                          </Tooltip>
+                          <SharedTooltipTrigger
+                            render={
+                              <Button
+                                size="icon-xs"
+                                variant="ghost-muted"
+                                aria-label={gt("Remove queued message")}
+                                disabled={item.runId === null || busyRunId !== null}
+                                onClick={() => {
+                                  if (item.runId !== null) void remove(item.runId);
+                                }}
+                              />
+                            }
+                            label={gt("Remove")}
+                          >
+                            <XIcon />
+                          </SharedTooltipTrigger>
+                        </>
+                      )}
+                    </ComposerBanner.Actions>
+                  </ComposerBanner.Row>
+                );
+              })}
+            </ComposerBanner.Children>
+          </ComposerBanner.Scroll>
         ) : null}
-      </div>
-      <div className="flex items-center gap-0.5 pe-1 text-xs text-muted-foreground">
-        {props.message ? (
-          <span className="me-1 flex items-center gap-2 px-1 opacity-0 transition-opacity duration-200 pointer-coarse:opacity-100 focus-within:opacity-100 group-hover/queued:opacity-100">
-            {attribution === "agent" &&
-            senderRef &&
-            // Only an environment this client is connected to can open the sender's thread there.
-            (props.message?.linkedSender === undefined || linkedSenderEnvironment !== null) ? (
-              <InlineButton
-                tone="muted"
-                onClick={() => props.onOpenThread(senderRef.threadId, senderRef.environmentId)}
-              >
-                <T>Open thread</T>
-              </InlineButton>
-            ) : null}
-            <TimelineRowTimestamp
-              createdAt={DateTime.formatIso(props.message.createdAt)}
-              timestampFormat={props.timestampFormat}
-              alwaysVisible
-            />
-          </span>
-        ) : null}
-        {props.children}
-      </div>
-    </>
+      </ComposerBanner.Root>
+    </ComposerBanner.Attachment>
   );
 }
