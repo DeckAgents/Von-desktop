@@ -865,6 +865,15 @@
         "licenseId": "ISC",
         "copyrights": ["Copyright (c) Louis-Dominique Dubeau"]
       }
+    },
+    {
+      "name": "@nodable/entities",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/nodable/val-parsers",
+      "generatedNotice": {
+        "licenseId": "MIT",
+        "copyrights": ["Copyright (c) Amit Gupta"]
+      }
     }
   ]
 }

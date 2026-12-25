@@ -73,15 +73,8 @@ export const DEFAULT_DECK_HOME = Effect.map(Effect.service(Path.Path), (path) =>
 );
 
 const MODE_ARGS = {
-  dev: [
-    "run",
-    "--filter=@von/contracts",
-    "--filter=@von/web",
-    "--filter=deck",
-    "--parallel",
-    "dev",
-  ],
-  "dev:server": ["run", "--filter=deck", "dev"],
+  dev: ["run", "--filter=@von/contracts", "--filter=@von/web", "--filter=von", "--parallel", "dev"],
+  "dev:server": ["run", "--filter=von", "dev"],
   "dev:web": ["run", "--filter=@von/web", "dev"],
   "dev:desktop": ["run", "--filter=@von/desktop", "--filter=@von/web", "dev"],
 } as const satisfies Record<string, ReadonlyArray<string>>;
@@ -91,7 +84,7 @@ const MODE_ARGS = {
 const BUILT_DEV_ARGS = [
   "run",
   "--filter=@von/web",
-  "--filter=deck",
+  "--filter=von",
   "--parallel",
   "dev:built",
 ] as const;
