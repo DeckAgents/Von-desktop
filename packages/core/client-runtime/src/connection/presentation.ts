@@ -1,4 +1,4 @@
-import type { ServerConfig } from "@von/contracts";
+import type { EnvironmentId, ServerConfig } from "@von/contracts";
 import * as Option from "effect/Option";
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";
@@ -6,7 +6,7 @@ import type { MFunctionType } from "gt-i18n/types";
 import { type MarkedText, resolveMarkedText } from "../errors/translatable.ts";
 import type { ConnectionCatalogEntry } from "./catalog.ts";
 import type { ConnectionTarget, SupervisorConnectionState } from "./model.ts";
-import { connectionRouteId, connectionRoutes, routeHttpBaseUrl } from "./routes.ts";
+import { connectionRouteId, connectionRoutes, hasRelayRoute, routeHttpBaseUrl } from "./routes.ts";
 
 export type EnvironmentConnectionPhase =
   | "available"
@@ -43,6 +43,27 @@ export interface EnvironmentPresentation {
   readonly serverConfig: EnvironmentServerConfig | null;
   /** See `SupervisorConnectionState.refusedRouteIds`. */
   readonly refusedRouteIds: ReadonlyArray<string>;
+}
+
+/** An environment presentation paired with the identity derived for lists and labels. */
+export interface ProjectedEnvironmentPresentation extends EnvironmentPresentation {
+  readonly environmentId: EnvironmentId;
+  readonly label: string;
+  readonly displayUrl: string | null;
+  readonly relayManaged: boolean;
+}
+
+export function projectEnvironmentPresentation(
+  environmentId: EnvironmentId,
+  presentation: EnvironmentPresentation,
+): ProjectedEnvironmentPresentation {
+  return {
+    ...presentation,
+    environmentId,
+    label: presentation.entry.target.label,
+    displayUrl: connectionCatalogDisplayUrl(presentation.entry),
+    relayManaged: hasRelayRoute(presentation.entry),
+  };
 }
 
 function failureError(

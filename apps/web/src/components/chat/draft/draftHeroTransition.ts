@@ -32,7 +32,9 @@ export async function waitForDraftHeroTransition(): Promise<void> {
     ...activeTransitions.map(async (animation) => {
       try {
         await animation.finished;
-      } catch {}
+      } catch {
+        // Cancelled animations finish without blocking.
+      }
     }),
   ]);
 }
@@ -76,7 +78,9 @@ export function runMobileComposerTransition(
 function runInlineUpdate(update: () => void) {
   try {
     update();
-  } catch {}
+  } catch {
+    // Optional inline view transitions are best-effort.
+  }
 }
 
 async function runViewTransition(

@@ -31,6 +31,16 @@ jobs:
             target: AppImage
             arch: x64
             rustTargets: x86_64-unknown-linux-gnu
+          - os: macos-15
+            platform: mac
+            target: dmg
+            arch: arm64
+            rustTargets: aarch64-apple-darwin
+          - os: macos-15-intel
+            platform: mac
+            target: dmg
+            arch: x64
+            rustTargets: x86_64-apple-darwin
     steps:
       - uses: actions/checkout@v4
 
@@ -94,9 +104,12 @@ jobs:
             release/*.exe
             release/*.AppImage
             release/*.deb
+            release/*.dmg
+            release/*.zip
             release/*.blockmap
             release/latest.yml
             release/latest-linux.yml
+            release/latest-mac.yml
           if-no-files-found: error
           retention-days: 7
 
@@ -120,9 +133,21 @@ jobs:
       - name: Download installers
         uses: actions/download-artifact@v4
         with:
-          path: dist
+          path: dist-raw
           pattern: release-*
-          merge-multiple: true
+
+      - name: Assemble release assets and merge macOS manifest
+        run: |
+          mkdir -p dist
+          find dist-raw -type f ! -name 'latest-mac.yml' -exec cp -v {} dist/ \;
+          ruby -ryaml -e '
+            paths = Dir.glob("dist-raw/release-mac-*/latest-mac.yml").sort
+            abort("No latest-mac.yml found") if paths.empty?
+            docs = paths.map { |p| YAML.load_file(p) }
+            merged = docs.first.dup
+            merged["files"] = docs.flat_map { |d| d["files"] || [] }
+            File.write("dist/latest-mac.yml", YAML.dump(merged).sub(/\A---\n/, ""))
+          '
 
       - name: List release assets
         run: ls -lh dist
@@ -139,6 +164,9 @@ jobs:
             dist/*.exe
             dist/*.AppImage
             dist/*.deb
+            dist/*.dmg
+            dist/*.zip
             dist/*.blockmap
             dist/latest.yml
             dist/latest-linux.yml
+            dist/latest-mac.yml

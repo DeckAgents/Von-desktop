@@ -156,7 +156,9 @@ parentPort.on("message", (request) => {
     case "kill":
       try {
         child.kill(request.signal);
-      } catch {}
+      } catch {
+        // Child may already have exited.
+      }
       return;
   }
 });
@@ -491,7 +493,9 @@ class SpawnWorkerPool {
     const killPid = () => {
       try {
         process.kill(pid, "SIGKILL");
-      } catch {}
+      } catch {
+        // Process may already have exited.
+      }
     };
     if (this.platform !== "win32") {
       killPid();

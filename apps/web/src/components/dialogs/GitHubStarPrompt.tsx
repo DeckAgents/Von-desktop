@@ -25,7 +25,9 @@ let shownThisSession = false;
 function dismiss() {
   try {
     setLocalStorageItem(DISMISSED_KEY, true, Schema.Boolean);
-  } catch {}
+  } catch {
+    // Dismissal storage is best-effort.
+  }
 }
 
 // Every close path, including both buttons, runs `onClose`, which saves the dismissal.

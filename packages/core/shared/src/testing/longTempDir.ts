@@ -9,5 +9,7 @@ if (HostProcess.Platform.defaultValue() === "win32") {
     const longForm = NodeFS.realpathSync.native(NodeOS.tmpdir());
     process.env.TEMP = longForm;
     process.env.TMP = longForm;
-  } catch {}
+  } catch {
+    // Keep default temp paths on resolution failure.
+  }
 }

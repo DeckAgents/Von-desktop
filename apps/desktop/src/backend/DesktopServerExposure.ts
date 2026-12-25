@@ -203,7 +203,9 @@ const resolveDesktopCoreAdvertisedEndpoints = (
             : "User-configured endpoint for this desktop backend.",
         }),
       );
-    } catch {}
+    } catch {
+      // Skip malformed custom endpoint URLs.
+    }
   }
 
   return endpoints;

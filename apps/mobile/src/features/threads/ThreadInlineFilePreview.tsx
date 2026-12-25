@@ -145,7 +145,9 @@ function InlineAudio(
       () => {
         try {
           pauseAudioPlayer(player);
-        } catch {}
+        } catch {
+          // Player may already be disposed.
+        }
       },
     );
     if (!isAudioSessionOwner(token)) return;

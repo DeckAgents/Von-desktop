@@ -32,7 +32,9 @@ if (hostPlatform === "linux") {
           NodeFS.statSync(source).mtimeMs,
           NodeFS.statSync(NodeURL.fileURLToPath(import.meta.url)).mtimeMs,
         ) && matchesArchitecture(output);
-  } catch {}
+  } catch {
+    // Stat fails until the output exists; rebuild.
+  }
   if (!current) {
     let flags;
     try {

@@ -368,7 +368,9 @@ export function boundProviderEventForLogging(event: unknown): unknown {
   };
   try {
     if (fits(event, 0)) return event;
-  } catch {}
+  } catch {
+    // Fall back to summarized event on fit failure.
+  }
   return summarizeProviderEvent(event);
 }
 

@@ -35,7 +35,9 @@ if (hostPlatform !== "darwin") {
         ...sources.map((source) => NodeFS.statSync(source).mtimeMs),
         NodeFS.statSync(NodeURL.fileURLToPath(import.meta.url)).mtimeMs,
       );
-  } catch {}
+  } catch {
+    // Stat fails until the output exists; rebuild.
+  }
   if (!current) {
     NodeFS.mkdirSync(NodePath.dirname(output), { recursive: true });
     const temporary = `${output}.${process.pid}.tmp`;

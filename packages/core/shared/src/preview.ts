@@ -176,7 +176,9 @@ export function resolveAddressBarInput(
     if (hasPort || ADDRESS_HOST_PATTERN.test(host) || /^[^.]+(?:\.[^.]+)+\.?$/.test(host)) {
       try {
         return normalizePreviewUrl(trimmed);
-      } catch {}
+      } catch {
+        // Invalid preview URL falls back to search.
+      }
     }
   }
   return fillSearchUrlTemplate(searchUrlTemplate, trimmed);

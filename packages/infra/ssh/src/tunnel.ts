@@ -833,7 +833,9 @@ try {
       startedAt <= now && expiresAt > now && expiresAt > startedAt) {
     process.stdout.write(String(Math.min(expiresAt - now, @@DECK_UPDATE_TTL_MS@@)));
   }
-} catch {}
+} catch {
+  // Malformed expiry state is ignored.
+}
 NODE
 }
 REMOTE_PID="$(cat "$PID_FILE" 2>/dev/null || true)"

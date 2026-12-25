@@ -84,7 +84,9 @@ export function textGeneratorBrand(config: Pick<TextGeneratorConfig, "kind" | "b
   let url: URL | null = null;
   try {
     url = new URL(config.baseUrl);
-  } catch {}
+  } catch {
+    // Malformed base URL has no known host.
+  }
   const host = url?.hostname ?? "";
   if (host === "openrouter.ai" || host.endsWith(".openrouter.ai")) {
     return ProviderDriverKind.make("openrouter");

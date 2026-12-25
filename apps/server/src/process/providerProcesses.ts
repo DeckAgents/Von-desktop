@@ -63,7 +63,9 @@ const make = Effect.gen(function* () {
   const kill = (survivor: typeof ProcessIdentity.Type) => {
     try {
       controller.signalProcess(survivor.pid, "SIGKILL");
-    } catch {}
+    } catch {
+      // Survivor may already have exited.
+    }
   };
   const owner = identity(process.pid);
   if (owner === undefined) return yield* Effect.die(new Error("Cannot identify provider owner"));

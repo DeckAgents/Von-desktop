@@ -431,7 +431,9 @@ export function endpointDefaultPreferenceKey(endpoint: AdvertisedEndpoint): stri
   let scheme = "unknown";
   try {
     scheme = new URL(endpoint.httpBaseUrl).protocol.replace(/:$/u, "");
-  } catch {}
+  } catch {
+    // Malformed endpoint URLs use unknown scheme.
+  }
 
   return `${endpoint.provider.id}:${endpoint.reachability}:${scheme}:${endpoint.label}`;
 }

@@ -74,7 +74,9 @@ const stopHub = hub => {
   if (!hub || hub.owner !== owner) return;
   const command = run('ps', ['-p', String(hub.pid), '-o', 'command=']).stdout || '';
   if (command.includes(hub.entryPath) && command.includes(String(hub.port))) {
-    try { process.kill(hub.pid, 'SIGTERM'); } catch {}
+    try { process.kill(hub.pid, 'SIGTERM'); } catch {
+      // Hub process may already have exited.
+    }
   }
 };
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));

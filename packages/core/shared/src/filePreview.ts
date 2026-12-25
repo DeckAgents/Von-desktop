@@ -200,7 +200,9 @@ function decodeBoundedText(bounded: Uint8Array, truncated: boolean) {
     try {
       // `stream` drops a multi-byte character the byte cap cut in half instead of failing on it.
       return new TextDecoder(encoding, { fatal: true }).decode(bounded, { stream: truncated });
-    } catch {}
+    } catch {
+      // Try the next encoding when decoding fails.
+    }
   }
   return null;
 }

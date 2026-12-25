@@ -49,7 +49,9 @@ export function startGlobalShiftShortcutProcess(
       if (message !== "trigger" || !settled || stopped) return;
       try {
         onTrigger();
-      } catch {}
+      } catch {
+        // Trigger callbacks cannot break the listener.
+      }
     });
     worker.once("error", (error) => {
       fail(error);

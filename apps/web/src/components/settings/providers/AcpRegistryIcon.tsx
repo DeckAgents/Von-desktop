@@ -48,7 +48,9 @@ export function loadCachedAcpRegistryIcon(iconUrl: string): Promise<Blob> {
       try {
         const cached = await cache.match(iconUrl);
         if (cached) return await checkedIconBlob(cached);
-      } catch {}
+      } catch {
+        // Icon cache misses fall through to fetch.
+      }
     }
 
     const response = await fetch(iconUrl, {

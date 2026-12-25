@@ -337,9 +337,7 @@ export function SnapShotCoordinator() {
   const playCaptureSound = (id: string) => {
     if (!captureSound || soundedCaptureIdsRef.current.has(id)) return;
     soundedCaptureIdsRef.current.add(id);
-    try {
-      playSnapShotSound(captureSound);
-    } catch {}
+    playSnapShotSound(captureSound);
   };
 
   const reportOnce = (

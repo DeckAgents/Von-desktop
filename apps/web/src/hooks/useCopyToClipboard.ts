@@ -202,7 +202,9 @@ export async function writeTextToClipboard(
               }),
             ]);
             return true;
-          } catch {}
+          } catch {
+            // Fall through to the text-only clipboard path.
+          }
         }
       }
     }

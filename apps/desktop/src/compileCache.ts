@@ -21,4 +21,6 @@ try {
       NodeModule.enableCompileCache(directory);
     }
   }
-} catch {}
+} catch {
+  // Compile cache is optional; keep startup working.
+}

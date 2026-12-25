@@ -19,7 +19,9 @@ function notify(): void {
   for (const listener of listeners) {
     try {
       listener();
-    } catch {}
+    } catch {
+      // Listeners cannot break notification.
+    }
   }
 }
 

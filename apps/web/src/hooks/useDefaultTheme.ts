@@ -57,7 +57,9 @@ function readAppliedGeneration(storageKey: string): string | null {
 function writeAppliedGeneration(storageKey: string, generation: string): void {
   try {
     window.localStorage.setItem(storageKey, generation);
-  } catch {}
+  } catch {
+    // Applied-generation storage is best-effort.
+  }
 }
 
 function adoptDefaultTheme(): void {

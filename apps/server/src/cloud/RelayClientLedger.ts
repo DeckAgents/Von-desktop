@@ -63,7 +63,9 @@ const processExists = (pid: number) => {
 const signal = (pid: number, name: NodeJS.Signals) => {
   try {
     process.kill(pid, name);
-  } catch {}
+  } catch {
+    // Process may already have exited.
+  }
 };
 
 export const make = Effect.fn("RelayClientLedger.make")(function* (input: {

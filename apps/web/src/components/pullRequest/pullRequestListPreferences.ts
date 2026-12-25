@@ -116,5 +116,7 @@ export function writePullRequestListPreferences(
       PULL_REQUEST_LIST_PREFERENCES_STORAGE_KEY,
       JSON.stringify(preferences),
     );
-  } catch {}
+  } catch {
+    // Preference storage is best-effort.
+  }
 }

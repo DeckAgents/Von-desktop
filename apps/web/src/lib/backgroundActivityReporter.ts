@@ -44,7 +44,9 @@ function notifyRetainedScopesChanged(): void {
   for (const listener of retainedScopeListeners) {
     try {
       listener();
-    } catch {}
+    } catch {
+      // Listeners cannot break notification.
+    }
   }
 }
 

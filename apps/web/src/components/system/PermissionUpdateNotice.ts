@@ -37,7 +37,9 @@ function showPermissionNotice({ environmentId, label }: LegacyPermissionEnvironm
     if (withdrawn) return;
     try {
       setLocalStorageItem(key, true, Schema.Boolean);
-    } catch {}
+    } catch {
+      // Dismissal storage is best-effort.
+    }
   };
   const dismiss = () => {
     persistDismissal();
@@ -77,7 +79,9 @@ export function startPermissionUpdateNotices(_router: AnyRouter): () => void {
         try {
           if (getLocalStorageItem(dismissalKey(environment.environmentId), Schema.Boolean))
             continue;
-        } catch {}
+        } catch {
+          // Unreadable dismissal defaults to showing.
+        }
         shown.set(environment.environmentId, showPermissionNotice(environment));
       }
     },

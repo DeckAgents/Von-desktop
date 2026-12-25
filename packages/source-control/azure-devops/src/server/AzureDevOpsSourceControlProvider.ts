@@ -67,7 +67,9 @@ function repositoryNameFromRemote(remoteUrl: string): string | null {
   let name = encoded;
   try {
     name = decodeURIComponent(encoded);
-  } catch {}
+  } catch {
+    // Malformed path encoding uses raw value.
+  }
   // `az` replaces any argument value starting with `@` by the contents of that local file.
   return name.startsWith("@") ? null : name;
 }

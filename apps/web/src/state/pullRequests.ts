@@ -298,7 +298,9 @@ function readListScope(storage: ListAnswerStorage | undefined, key: string) {
   let raw: string | null = null;
   try {
     raw = storage?.getItem(key) ?? null;
-  } catch {}
+  } catch {
+    // Unreadable list storage falls back to empty.
+  }
   return Option.getOrElse(decodeListScope(raw), (): Record<string, PullRequestListResult> => ({}));
 }
 
@@ -361,7 +363,9 @@ export function rememberPullRequestListAnswer(
     for (const evicted of kept.slice(LIST_SCOPE_MAX_KEPT)) storage.removeItem(evicted);
     storage.setItem(key, encoded.value);
     storage.setItem(LIST_SCOPE_INDEX_KEY, JSON.stringify(kept.slice(0, LIST_SCOPE_MAX_KEPT)));
-  } catch {}
+  } catch {
+    // List scope storage is best-effort.
+  }
 }
 
 /**

@@ -215,7 +215,9 @@ export function injectMcpAppThemeBootstrap(html: string): string {
       meta.content = initial;
       document.head.append(meta);
     }
-  } catch {}
+  } catch {
+    // Theme bootstrap is best-effort.
+  }
   window.addEventListener("message", (event) => {
     if (event.source !== window.parent) return;
     const message = event.data;

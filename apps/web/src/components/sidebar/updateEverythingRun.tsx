@@ -264,13 +264,17 @@ export function saveUpdateEverythingResult(result: UpdateEverythingResult): void
         ...(run?.trackSwitch ? { trackSwitch: true } : {}),
       } satisfies typeof SavedResult.Type),
     );
-  } catch {}
+  } catch {
+    // Saved update result storage is best-effort.
+  }
 }
 
 export function clearSavedUpdateEverythingResult(): void {
   try {
     window.localStorage.removeItem(SAVED_RESULT_KEY);
-  } catch {}
+  } catch {
+    // Saved update result cleanup is best-effort.
+  }
 }
 
 function takeSavedUpdateEverythingResult(): typeof SavedResult.Type | null {

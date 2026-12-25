@@ -130,6 +130,7 @@ export class MacPermissionHelper {
       try {
         if ((await isGranted()) && !window.isDestroyed()) finish();
       } catch {
+        // Permission polling retries on the next tick.
       } finally {
         checking = false;
       }

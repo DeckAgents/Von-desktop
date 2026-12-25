@@ -77,6 +77,8 @@ export function deviceStreamMessage(data: string) {
           "detail" in message && typeof message.detail === "string" ? message.detail : undefined,
       } as const;
     }
-  } catch {}
+  } catch {
+    // Malformed stream documents return null.
+  }
   return null;
 }

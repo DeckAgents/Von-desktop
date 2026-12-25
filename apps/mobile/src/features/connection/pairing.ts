@@ -89,7 +89,9 @@ export function extractPairingUrlFromQrPayload(payload: string): string {
         return pairingUrl;
       }
     }
-  } catch {}
+  } catch {
+    // Malformed URLs fall back to the raw value.
+  }
 
   return trimmed;
 }

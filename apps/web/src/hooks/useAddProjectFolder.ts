@@ -335,7 +335,9 @@ export function useAddProjectFolder() {
             .getLocalEnvironmentBootstraps()
             .find((bootstrap) => bootstrap.id === PRIMARY_LOCAL_ENVIRONMENT_ID)?.runningDistro ??
           null;
-      } catch {}
+      } catch {
+        // Environment lookup falls back to no distro.
+      }
       const selection = resolveWslProjectSelection(
         pickedPath,
         applyWslEnvironmentConfiguration(

@@ -851,9 +851,7 @@ export function PreviewView({
         previouslyFocused.isConnected &&
         typeof previouslyFocused.focus === "function"
       ) {
-        try {
-          previouslyFocused.focus({ preventScroll: true });
-        } catch {}
+        previouslyFocused.focus({ preventScroll: true });
       }
     };
     const bridge = previewBridge;

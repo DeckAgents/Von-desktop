@@ -8,25 +8,35 @@ import {
   withLinkedComposerPullRequestsFirst,
 } from "@von/shared/composerPullRequestMatches";
 import { resolveFilesystemReadAccess } from "@von/client-runtime/state/filesystem";
+import {
+  buildCheckpointDiffTargets,
+  normalizeComposerPathSearchQuery,
+  type CheckpointDiffTarget,
+  type ComposerPathSearchTarget,
+} from "@von/client-runtime/state/threads";
 import { environmentSession } from "./session";
 import { useEnvironmentPresentation } from "./presentation";
-import type { VcsRefTarget } from "@von/client-runtime/state/vcs";
+import {
+  appendPaginatedBranchCursor,
+  INITIAL_PAGINATED_BRANCH_CURSORS as INITIAL_BRANCH_CURSORS,
+  isPaginatedBranchesNextPagePending,
+  mergePaginatedBranchPages,
+  type VcsRefTarget,
+} from "@von/client-runtime/state/vcs";
 import type {
   EnvironmentId,
   OrchestrationV2ProjectedTurnItem,
   ProjectId,
   ThreadPullRequestLink,
   VcsListRefsInput,
-  VcsListRefsResult,
   VcsRef,
 } from "@von/contracts";
 import {
-  createThreadSearchResultsAtomFamily,
+  createEnvironmentThreadSearchAtoms,
   makeThreadSearchKey,
   visibleThreadSearch,
   type EnvironmentThreadSearchMatch,
   type SettledThreadSearch,
-  type ThreadSearchResultsState,
   type ThreadSearchScope,
 } from "@von/client-runtime/state/thread-search";
 import { THREAD_SEARCH_QUERY_MAX_LENGTH } from "@von/contracts";
@@ -34,7 +44,6 @@ import { messageSearchTokens } from "@von/shared/paletteSearch";
 import { useAtomValue } from "@effect/atom-react";
 import * as Cause from "effect/Cause";
 import { turnItemDetailRevision } from "@von/client-runtime/work-log/item-detail";
-import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { useEffect, useMemo, useState } from "react";
 
@@ -46,53 +55,26 @@ import { useEnvironmentQuery } from "./query";
 import { msg, useMessages } from "gt-react-native";
 import { vcsEnvironment } from "./vcs";
 import { composerPullRequests } from "./pull-requests";
-import {
-  buildCheckpointDiffTargets,
-  normalizeComposerPathSearchQuery,
-  type CheckpointDiffTarget,
-} from "./queryTargets";
+
+export type { ComposerPathSearchTarget };
 
 const COMPOSER_PATH_SEARCH_DEBOUNCE_MS = 200;
 const COMPOSER_PATH_SEARCH_LIMIT = 20;
 const THREAD_SEARCH_DEBOUNCE_MS = 120;
 const VCS_REF_LIST_LIMIT = 100;
 const EMPTY_REFS: ReadonlyArray<VcsRef> = [];
-const INITIAL_BRANCH_CURSORS = [undefined] as const;
-const EMPTY_THREAD_SEARCH_MATCHES: ReadonlyArray<EnvironmentThreadSearchMatch> = Object.freeze([]);
-const EMPTY_THREAD_SEARCH_ATOM = Atom.make<ThreadSearchResultsState>({
-  matches: EMPTY_THREAD_SEARCH_MATCHES,
-  isLoading: false,
-  failed: false,
-  rows: [],
-}).pipe(Atom.withLabel("mobile:thread-search:empty"));
 
-const olderSettledBeforeAtom = Atom.family((environmentId: EnvironmentId) =>
-  Atom.make((get) => get(olderSettledThreads.olderSettledAtom(environmentId))?.before ?? null).pipe(
-    Atom.withLabel(`mobile:older-settled-before:${environmentId}`),
-  ),
-);
-// Whether any of these environments leaves older settled threads out, so short queries matter.
-const anyOlderSettledAtom = Atom.family((environmentIdsKey: string) =>
-  Atom.make((get) =>
-    (JSON.parse(environmentIdsKey) as ReadonlyArray<EnvironmentId>).some(
-      (environmentId) => get(olderSettledBeforeAtom(environmentId)) !== null,
-    ),
-  ).pipe(Atom.withLabel(`mobile:any-older-settled:${environmentIdsKey}`)),
-);
-const threadSearch = createThreadSearchResultsAtomFamily({
+const {
+  anyOlderSettledAtom,
+  emptyAtom: EMPTY_THREAD_SEARCH_ATOM,
+  emptyMatches: EMPTY_THREAD_SEARCH_MATCHES,
+  threadSearch,
+} = createEnvironmentThreadSearchAtoms({
+  olderSettledThreads,
   getSearchAtom: (environmentId, input) =>
-    input.olderSettledBefore === undefined
-      ? orchestrationEnvironment.threadSearch({ environmentId, input })
-      : olderSettledThreads.searchAtom(environmentId, input),
-  olderSettledBefore: olderSettledBeforeAtom,
-  labelPrefix: "mobile:thread-search",
+    orchestrationEnvironment.threadSearch({ environmentId, input }),
+  labelPrefix: "mobile",
 });
-
-export interface ComposerPathSearchTarget {
-  readonly environmentId: EnvironmentId | null;
-  readonly cwd: string | null;
-  readonly query: string | null;
-}
 
 export function useDebouncedValue<A>(value: A, delayMs: number): A {
   const [debounced, setDebounced] = useState(value);
@@ -354,29 +336,8 @@ export function usePaginatedBranches(
     const value = AsyncResult.getOrElse(result, () => null);
     return value === null ? [] : [value];
   });
-  const refs = new Map<string, VcsRef>();
-  for (const value of values) {
-    for (const ref of value.refs) {
-      refs.set(ref.name, ref);
-    }
-  }
-  const first = values[0] ?? null;
-  const last = values.at(-1) ?? null;
-  const data: VcsListRefsResult | null =
-    first === null || last === null
-      ? null
-      : {
-          refs: [...refs.values()],
-          isRepo: first.isRepo,
-          hasPrimaryRemote: first.hasPrimaryRemote,
-          nextCursor: last.nextCursor,
-          totalCount: Math.max(...values.map((value) => value.totalCount)),
-        };
-  const lastResult = results.at(-1);
-  const isFetchingNextPage =
-    results.length > 1 &&
-    lastResult?.waiting === true &&
-    Option.isNone(AsyncResult.value(lastResult));
+  const data = mergePaginatedBranchPages(values);
+  const isFetchingNextPage = isPaginatedBranchesNextPagePending(results);
   const failed = results.find((result) => result._tag === "Failure");
   const error =
     failed?._tag === "Failure"
@@ -401,9 +362,10 @@ export function usePaginatedBranches(
     setPagination((current) => {
       const currentCursors =
         current.targetKey === targetKey ? current.cursors : INITIAL_BRANCH_CURSORS;
-      return currentCursors.includes(data.nextCursor!)
-        ? { targetKey, cursors: currentCursors }
-        : { targetKey, cursors: [...currentCursors, data.nextCursor!] };
+      return {
+        targetKey,
+        cursors: appendPaginatedBranchCursor(currentCursors, data.nextCursor!),
+      };
     });
   };
 

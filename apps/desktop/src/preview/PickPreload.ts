@@ -493,7 +493,9 @@ async function captureElement(element: Element): Promise<PickedElementPayload> {
         styles: pageString(context, "styles") ?? "",
       };
     }
-  } catch {}
+  } catch {
+    // Unreadable element metadata falls back to markup.
+  }
   const html = element.outerHTML;
   const before = html.charCodeAt(HTML_PREVIEW_MAX_CHARS - 1);
   const after = html.charCodeAt(HTML_PREVIEW_MAX_CHARS);

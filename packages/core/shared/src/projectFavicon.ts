@@ -27,7 +27,9 @@ export function getProjectFaviconCacheKey(
   try {
     const pathname = new URL(url, "https://deck.invalid").pathname;
     revision = pathname.slice(pathname.lastIndexOf("/") + 1);
-  } catch {}
+  } catch {
+    // Malformed favicon URL uses raw revision.
+  }
 
   return JSON.stringify([environmentId, workspaceRoot, revision]);
 }

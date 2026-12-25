@@ -41,7 +41,9 @@ try {
       void ipcRenderer.invoke(IpcChannels.COMPLETE_LEGACY_LOCAL_STORAGE_CHANNEL);
     }
   }
-} catch {}
+} catch {
+  // Legacy storage migration is best-effort.
+}
 
 // oxlint-disable-next-line deckcode/no-global-process-runtime -- Electron exposes the client platform in its sandboxed preload process.
 const clientPlatform = process.platform;
@@ -74,7 +76,9 @@ let primaryPasteEnabled = true;
 try {
   primaryPasteEnabled =
     ipcRenderer.sendSync(IpcChannels.GET_PRIMARY_PASTE_ENABLED_CHANNEL) !== false;
-} catch {}
+} catch {
+  // Fall back to primary-paste disabled on IPC failure.
+}
 
 if (!primaryPasteEnabled) {
   // Blink pastes the PRIMARY selection on a middle-click mouseup unless it is default-prevented.

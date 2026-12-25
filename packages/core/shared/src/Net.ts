@@ -44,7 +44,9 @@ const isErrnoExceptionWithCode = (
 const closeServer = (server: NodeNet.Server) => {
   try {
     server.close();
-  } catch {}
+  } catch {
+    // Server may already be closed.
+  }
 };
 
 export interface NetServiceShape {

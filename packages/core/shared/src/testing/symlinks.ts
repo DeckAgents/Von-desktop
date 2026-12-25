@@ -16,6 +16,8 @@ export const symlinksSupported: boolean = (() => {
     // Cleanup EPERM/EBUSY must not fail module initialization or decide symlink support.
     try {
       if (directory !== undefined) NodeFS.rmSync(directory, { recursive: true, force: true });
-    } catch {}
+    } catch {
+      // Cleanup failures must not affect detection.
+    }
   }
 })();

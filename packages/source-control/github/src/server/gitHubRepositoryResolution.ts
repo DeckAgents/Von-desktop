@@ -149,7 +149,9 @@ export function parsePullRequestReference(
           number: Number(match[3]),
         };
       }
-    } catch {}
+    } catch {
+      // Malformed PR URLs fall back to branch refs.
+    }
   }
   return { kind: "branch", headSelector: trimmed };
 }

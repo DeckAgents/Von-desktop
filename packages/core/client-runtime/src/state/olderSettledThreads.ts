@@ -63,6 +63,11 @@ export interface OlderSettledShelfEnvironment {
   readonly pages: OlderSettledPages;
 }
 
+export interface OlderSettledShelfScope {
+  readonly scope: OlderSettledScope;
+  readonly pages: number;
+}
+
 /**
  * Scopes in one order, so a shelf keyed on them keeps its pages when the caller's project order
  * changes. Loading a page can reorder the sidebar's projects, which would otherwise drop the page.
@@ -216,6 +221,61 @@ export function wantedOlderSettledPages(input: {
     next.set(environmentId, (input.requested.get(environmentId) ?? 0) + 1);
   }
   return next ?? input.requested;
+}
+
+/** Pairs each sorted scope with the number of pages requested for it. */
+export function olderSettledShelfScopes(
+  scopes: ReadonlyArray<OlderSettledScope>,
+  pages: ReadonlyMap<EnvironmentId, number>,
+): ReadonlyArray<OlderSettledShelfScope> {
+  return scopes.map((scope) => ({ scope, pages: pages.get(scope.environmentId) ?? 0 }));
+}
+
+/** The shelf's frontier, its loaded scopes, and whether any loaded page is pending or failed. */
+export function readOlderSettledShelf(
+  shelfScopes: ReadonlyArray<OlderSettledShelfScope>,
+  environments: ReadonlyMap<EnvironmentId, OlderSettledShelfEnvironment>,
+) {
+  const frontier = settledShelfFrontier([...environments.values()]);
+  const loaded = shelfScopes.filter(({ pages }) => pages > 0);
+  return {
+    frontier,
+    loaded,
+    loading: loaded.some(
+      ({ scope }) => environments.get(scope.environmentId)?.pages.status === "pending",
+    ),
+    failed: loaded.some(
+      ({ scope }) => environments.get(scope.environmentId)?.pages.status === "failed",
+    ),
+  };
+}
+
+/** Unloaded older settled threads for project members outside the shelf, such as removal confirms. */
+export function unloadedOlderSettledCountForMembers(input: {
+  readonly olderSettled: (environmentId: EnvironmentId) => OlderSettled | null;
+  readonly members: ReadonlyArray<{
+    readonly environmentId: EnvironmentId;
+    readonly id: ProjectId;
+  }>;
+  readonly threads: Parameters<typeof unloadedOlderSettledCount>[0]["threads"];
+}): number {
+  return unloadedOlderSettledCount({
+    olderSettled: input.olderSettled,
+    scopes: [...new Set(input.members.map((member) => member.environmentId))].map(
+      (environmentId) => ({
+        environmentId,
+        projectIds: input.members.flatMap((member) =>
+          member.environmentId === environmentId ? [member.id] : [],
+        ),
+      }),
+    ),
+    threads: input.threads.filter((thread) =>
+      input.members.some(
+        (member) =>
+          member.environmentId === thread.environmentId && member.id === thread.source.projectId,
+      ),
+    ),
+  });
 }
 
 /**

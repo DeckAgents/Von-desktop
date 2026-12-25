@@ -889,6 +889,7 @@ export function createDeviceStreamClient(
       if (response.status === 401 || response.status === 403) return handleUnauthorized();
       await response.body?.getReader().read();
     } catch {
+      // Stream read failures end this session.
     } finally {
       clearTimeout(timeout);
       controller.abort();

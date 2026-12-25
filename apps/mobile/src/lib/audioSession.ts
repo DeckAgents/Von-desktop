@@ -115,7 +115,9 @@ export function createAudioPlaybackSession(
     try {
       if (nativePlayback) player.pause();
       else pauseAudioPlayer(player);
-    } catch {}
+    } catch {
+      // Native player may already be disposed.
+    }
   };
   const pause = () => {
     const previous = token;

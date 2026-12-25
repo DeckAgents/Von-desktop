@@ -12,7 +12,9 @@ export function sourceIdFromUrl(
   let host = url;
   try {
     host = new URL(url).host;
-  } catch {}
+  } catch {
+    // Malformed URL falls back to raw host.
+  }
   const slug = host
     .toLowerCase()
     .replace(/[^a-z0-9.-]+/g, "-")

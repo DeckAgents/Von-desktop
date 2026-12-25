@@ -40,7 +40,9 @@ async function withToolMaintenance(root, operation) {
         if (files.length === 1) {
           const previousFile = maintenancePath.join(lock, files[0]);
           let previous;
-          try { previous = JSON.parse(maintenanceFs.readFileSync(previousFile, 'utf8')); } catch {}
+          try { previous = JSON.parse(maintenanceFs.readFileSync(previousFile, 'utf8')); } catch {
+            // Corrupt owner metadata is ignored.
+          }
           if (Number.isSafeInteger(previous?.pid) && previous.pid > 0 && !maintenanceAlive(previous.pid)) {
             // The unique filename belongs only to that owner. Never unlink a replacement owner's file.
             try { maintenanceFs.unlinkSync(previousFile); } catch (error) { if (error.code !== 'ENOENT') throw error; }
@@ -81,7 +83,9 @@ function pruneTools(root, specs, flat) {
           if (!maintenanceFs.lstatSync(directory).isDirectory()) continue;
           if (maintenanceFs.readFileSync(maintenancePath.join(directory, '.install-complete'), 'utf8').trim() !== version) continue;
           completed.push({ version, directory, modified: maintenanceFs.statSync(maintenancePath.join(directory, '.install-complete')).mtimeMs });
-        } catch {}
+        } catch {
+          // Incomplete install directories are skipped.
+        }
       }
       // Never prune until the required install has completed. Retain the last other successful install.
       if (!completed.some(value => value.version === required)) continue;

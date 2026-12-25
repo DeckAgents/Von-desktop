@@ -96,7 +96,9 @@ export function mediaMimeType(path: string): string | null {
   }
   try {
     sourcePath = decodeURIComponent(sourcePath);
-  } catch {}
+  } catch {
+    // Malformed media URI uses raw path.
+  }
   const basename = sourcePath.split(/[\\/]/).at(-1) ?? "";
   const extensionIndex = basename.lastIndexOf(".");
   return extensionIndex < 0

@@ -148,7 +148,9 @@ export class PortalCaptureShortcut {
     try {
       if (this.pending) this.closeObject(this.pending.path, REQUEST);
       if (this.session) this.closeObject(this.session, SESSION);
-    } catch {}
+    } catch {
+      // Portal handles may already be closed.
+    }
     this.bus.removeListener("message", this.message);
     this.responses.clear();
     this.bus.disconnect();

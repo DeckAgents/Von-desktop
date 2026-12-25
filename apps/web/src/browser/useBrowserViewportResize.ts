@@ -182,7 +182,9 @@ export function useBrowserViewportResize(options: {
     });
     try {
       target.setPointerCapture(pointerId);
-    } catch {}
+    } catch {
+      // Pointer capture is optional for dragging.
+    }
 
     const sourceChanged = () => !isCurrentSource(sourceViewportKey);
     const move = (moveEvent: PointerEvent) => {

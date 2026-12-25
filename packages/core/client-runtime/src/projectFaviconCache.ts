@@ -164,7 +164,9 @@ export function createProjectFaviconCache(input: {
           if (Option.isSome(entry)) entries.set(keyFor(entry.value), entry.value);
         }
         trim();
-      } catch {}
+      } catch {
+        // Favicon storage load is best-effort.
+      }
     })());
 
   const peek = (target: ProjectFaviconTarget) => entries.get(keyFor(target))?.dataUrl ?? null;
@@ -213,7 +215,9 @@ export function createProjectFaviconCache(input: {
         trim();
         return dataUrl;
       }
-    } catch {}
+    } catch {
+      // Favicon storage write is best-effort.
+    }
     return peek(target) ?? url;
   };
 

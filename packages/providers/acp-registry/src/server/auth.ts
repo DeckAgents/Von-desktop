@@ -238,7 +238,9 @@ export const makeAcpRegistryAuth = Effect.fn("makeAcpRegistryAuth")(function* (o
         detachExit();
         try {
           process.kill();
-        } catch {}
+        } catch {
+          // Process may already have exited.
+        }
       }),
     );
     let transcript = "";

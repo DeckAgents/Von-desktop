@@ -64,7 +64,9 @@ function collectMentionTokens(text: string): ComposerInlineToken[] {
     let path = encodedPath;
     try {
       path = decodeURIComponent(encodedPath);
-    } catch {}
+    } catch {
+      // Malformed path encoding uses raw value.
+    }
     const hasExternalScheme = URI_SCHEME_REGEX.test(path) && !WINDOWS_DRIVE_PATH_REGEX.test(path);
     path = composerFileLinkPath(encodedPath, path);
     const separatorIndex = Math.max(path.lastIndexOf("/"), path.lastIndexOf("\\"));

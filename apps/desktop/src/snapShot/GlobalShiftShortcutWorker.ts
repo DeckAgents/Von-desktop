@@ -130,7 +130,9 @@ async function poll() {
     if (pressed && !active && !typed) {
       try {
         process.send?.("trigger");
-      } catch {}
+      } catch {
+        // IPC channel may already be closed.
+      }
     }
     active = pressed;
     if (!leftDown && !rightDown) typed = false;

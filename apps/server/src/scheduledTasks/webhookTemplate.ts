@@ -38,7 +38,9 @@ export function redactQuery(query: string): string {
       let decoded = name;
       try {
         decoded = decodeURIComponent(name.replaceAll("+", " "));
-      } catch {}
+      } catch {
+        // Malformed percent encoding uses raw value.
+      }
       return CREDENTIAL_NAME.test(decoded) ? `${name}=${REDACTED}` : part;
     })
     .join("&");

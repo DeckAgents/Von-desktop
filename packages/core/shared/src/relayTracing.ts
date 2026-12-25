@@ -126,7 +126,9 @@ export function nonInterferingTracer(delegate: Tracer.Tracer): Tracer.Tracer {
       span.end = (endTime, exit) => {
         try {
           end(endTime, traceSafeExit(exit));
-        } catch {}
+        } catch {
+          // Tracing must never break requests.
+        }
       };
       span.attribute = (key, value) => {
         if (!REQUEST_ADDRESS_ATTRIBUTES.has(key)) attribute(key, value);

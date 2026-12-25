@@ -539,7 +539,9 @@ const makeOpenCodeRuntime = Effect.gen(function* () {
           : Effect.sync(() => {
               try {
                 signalProcessGroup(Number(child.pid), "SIGKILL");
-              } catch {}
+              } catch {
+                // Process group may already have exited.
+              }
             });
       yield* Effect.addFinalizer(() => terminateCommandGroup.pipe(Effect.ignore));
       const [stdout, stderr, code] = yield* Effect.all(

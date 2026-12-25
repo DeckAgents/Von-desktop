@@ -516,7 +516,9 @@ const decodeHostSetup = (reason: string): PreviewStreamHostSetup => {
     ) {
       return { need: value.need, command: value.command };
     }
-  } catch {}
+  } catch {
+    // Malformed stream config uses defaults.
+  }
   return { need: "sandbox", command: "" };
 };
 

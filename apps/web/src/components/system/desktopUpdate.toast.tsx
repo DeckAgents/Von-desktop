@@ -17,7 +17,9 @@ export async function openDesktopUpdateReleaseNotes(
 ): Promise<void> {
   try {
     if (shell && (await shell.openExternal(releaseUrl))) return;
-  } catch {}
+  } catch {
+    // Open failure falls back to the error toast.
+  }
   toastManager.add({ type: "error", title: m(msg("Unable to open release notes")) });
 }
 

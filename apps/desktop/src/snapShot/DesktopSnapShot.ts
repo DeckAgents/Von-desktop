@@ -380,11 +380,15 @@ async function requestMacScreenCapturePermission(): Promise<string | null> {
           types: ["screen"],
           thumbnailSize: { width: 1, height: 1 },
         });
-      } catch {}
+      } catch {
+        // Permission prompt failure leaves status unknown.
+      }
       status = Electron.systemPreferences.getMediaAccessStatus("screen");
       if (status === "granted") return null;
     }
-  } catch {}
+  } catch {
+    // Permission APIs can fail; show settings hint.
+  }
   await Electron.shell.openExternal(MAC_SCREEN_CAPTURE_SETTINGS_URL).catch(() => undefined);
   return MAC_SCREEN_CAPTURE_PERMISSION_MESSAGE;
 }

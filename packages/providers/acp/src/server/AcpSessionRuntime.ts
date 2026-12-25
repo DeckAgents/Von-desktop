@@ -434,7 +434,9 @@ function tryCreateLinuxCgroupLease(
   } catch {
     try {
       NodeFS.rmdirSync(childPath);
-    } catch {}
+    } catch {
+      // Temporary path may already be removed.
+    }
     return undefined;
   }
   return {

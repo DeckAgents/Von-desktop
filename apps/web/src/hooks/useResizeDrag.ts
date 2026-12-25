@@ -56,7 +56,9 @@ function createResizeDrag<T extends HTMLElement>() {
       if (active.target.hasPointerCapture(active.pointerId)) {
         active.target.releasePointerCapture(active.pointerId);
       }
-    } catch {}
+    } catch {
+      // Pointer may already have been released.
+    }
     document.body.style.removeProperty("cursor");
     document.body.style.removeProperty("user-select");
     active.session.cleanup?.(commit);

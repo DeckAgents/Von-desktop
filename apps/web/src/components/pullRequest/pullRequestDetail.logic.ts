@@ -1737,7 +1737,9 @@ export function writePullRequestDetailSnapshot(
     }
     storage.setItem(PULL_REQUEST_DETAIL_SNAPSHOT_INDEX_KEY, JSON.stringify(recent));
     storage.setItem(key, JSON.stringify(detail));
-  } catch {}
+  } catch {
+    // Detail snapshot storage is best-effort.
+  }
 }
 
 export function resolveDisplayedPullRequestDetail(input: {

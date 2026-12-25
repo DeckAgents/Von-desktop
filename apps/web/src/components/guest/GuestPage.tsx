@@ -95,7 +95,9 @@ function readAwaitingRowIds(): ReadonlySet<GuestMessageId> {
 function writeAwaitingRowIds(ids: ReadonlySet<GuestMessageId>) {
   try {
     sessionStorage.setItem(AWAITING_ROWS_KEY, JSON.stringify([...ids].slice(-AWAITING_ROWS_LIMIT)));
-  } catch {}
+  } catch {
+    // Awaiting row storage is best-effort.
+  }
 }
 
 /**
@@ -109,7 +111,9 @@ function takeGuestEntry(): GuestEntry {
     let credential = "";
     try {
       credential = decodeURIComponent(window.location.hash.slice(1)).trim();
-    } catch {}
+    } catch {
+      // Malformed credential fragment is ignored.
+    }
     const shareId =
       credential !== ""
         ? inviteShareId(credential)

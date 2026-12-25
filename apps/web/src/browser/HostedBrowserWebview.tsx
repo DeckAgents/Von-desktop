@@ -177,7 +177,9 @@ export function HostedBrowserWebview(props: {
             registeredWebContentsId = webContentsId;
             withDesktopTab(runtimeTabId, () => bridge.setShown(runtimeTabId, reportedShown()));
           }
-        } catch {}
+        } catch {
+          // Registration retries on the next webview event.
+        }
       })();
     };
     const recoverGuest = () => {

@@ -57,7 +57,9 @@ export function seedPreparedCache(prepared: string, active: string, runtime: str
         // Node replaces cache files atomically. A directory link would instead allow writes into signed resources.
         if (process.platform === "win32") NodeFS.linkSync(source, destination);
         else NodeFS.symlinkSync(source, destination);
-      } catch {}
+      } catch {
+        // Existing destination is checked after link failure.
+      }
       if (!NodeFS.existsSync(destination)) return false;
     }
     return true;
@@ -124,7 +126,9 @@ export function enablePreparedServerCache(entry: string, cacheRoot: string): boo
       process.once("exit", () => {
         try {
           NodeFS.rmSync(directory, { recursive: true, force: true });
-        } catch {}
+        } catch {
+          // Temporary cache cleanup is best-effort.
+        }
       });
     }
     const result = NodeModule.enableCompileCache({

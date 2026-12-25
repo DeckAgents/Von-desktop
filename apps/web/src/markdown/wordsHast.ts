@@ -106,7 +106,9 @@ const encoder = new TextEncoder();
 // Browsers can disable WebAssembly (JIT off by policy, CSP); renderToHtml then falls back below.
 try {
   initWords(new WebAssembly.Module(wordsWasm));
-} catch {}
+} catch {
+  // WebAssembly may be disabled; use fallback.
+}
 
 function renderToHtml(markdown: string, options: RenderOptions): Uint8Array {
   try {

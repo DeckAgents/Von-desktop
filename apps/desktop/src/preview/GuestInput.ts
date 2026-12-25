@@ -128,7 +128,9 @@ const sendPointerPress = async (
     let pressed = false;
     try {
       pressed = active?.tagName === "WEBVIEW" && state.presses.includes(active.getWebContentsId());
-    } catch {}
+    } catch {
+      // Guest may not expose a webContents id.
+    }
     if (!pressed) {
       state.saved = active && active !== document.body && active.tagName !== "WEBVIEW" ? active : null;
     }
@@ -149,7 +151,9 @@ const sendPointerPress = async (
         try {
           if (state.saved?.isConnected && current?.tagName === "WEBVIEW" &&
               current.getWebContentsId() === ${webContents.id}) state.saved.focus({ preventScroll: true });
-        } catch {}
+        } catch {
+          // Previous focus target may be detached.
+        }
       })()`);
     }
   }

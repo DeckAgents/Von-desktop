@@ -2,16 +2,17 @@ import { errorDisplayMessage } from "@von/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
 import { msg } from "gt-react";
 import {
+  buildCheckpointDiffTargets,
+  normalizeComposerPathSearchQuery,
   type CheckpointDiffTarget,
   type ComposerPathSearchTarget,
 } from "@von/client-runtime/state/threads";
 import {
-  createThreadSearchResultsAtomFamily,
+  createEnvironmentThreadSearchAtoms,
   makeThreadSearchKey,
   visibleThreadSearch,
   type EnvironmentThreadSearchMatch,
   type SettledThreadSearch,
-  type ThreadSearchResultsState,
   type ThreadSearchScope,
 } from "@von/client-runtime/state/thread-search";
 import {
@@ -20,7 +21,13 @@ import {
   THREAD_SEARCH_QUERY_MAX_LENGTH,
 } from "@von/contracts";
 import { messageSearchTokens } from "@von/shared/paletteSearch";
-import { type VcsRefTarget } from "@von/client-runtime/state/vcs";
+import {
+  appendPaginatedBranchCursor,
+  INITIAL_PAGINATED_BRANCH_CURSORS,
+  isPaginatedBranchesNextPagePending,
+  mergePaginatedBranchPages,
+  type VcsRefTarget,
+} from "@von/client-runtime/state/vcs";
 import type {
   EnvironmentId,
   OrchestrationV2GetTurnItemResult,
@@ -29,7 +36,6 @@ import type {
   ProjectEntryKind,
   ThreadId,
   TurnItemId,
-  VcsListRefsResult,
   VcsRef,
 } from "@von/contracts";
 import * as Cause from "effect/Cause";
@@ -42,7 +48,6 @@ import { appAtomRegistry } from "../rpc/atomRegistry";
 import { useFilesystemReadAccess } from "./filesystem";
 import { orchestrationEnvironment } from "./orchestration";
 import { olderSettledThreads, threadFamilies } from "./threads";
-import { isPaginatedBranchesNextPagePending } from "./paginatedBranches";
 import { projectContentSearch, projectEnvironment } from "./projects";
 import { useEnvironmentQuery } from "./query";
 import { vcsEnvironment } from "./vcs";
@@ -58,35 +63,16 @@ const VCS_REF_LIST_LIMIT = 100;
 const EMPTY_REFS: ReadonlyArray<VcsRef> = [];
 const EMPTY_PROJECT_ENTRIES: ReadonlyArray<ProjectEntry> = [];
 const EMPTY_CONTENT_MATCHES: ReadonlyArray<ProjectContentMatch> = [];
-const INITIAL_BRANCH_CURSORS = [undefined] as const;
-const EMPTY_THREAD_SEARCH_MATCHES: ReadonlyArray<EnvironmentThreadSearchMatch> = Object.freeze([]);
-const EMPTY_THREAD_SEARCH_ATOM = Atom.make<ThreadSearchResultsState>({
-  matches: EMPTY_THREAD_SEARCH_MATCHES,
-  isLoading: false,
-  failed: false,
-  rows: [],
-}).pipe(Atom.withLabel("web:thread-search:empty"));
-
-const olderSettledBeforeAtom = Atom.family((environmentId: EnvironmentId) =>
-  Atom.make((get) => get(olderSettledThreads.olderSettledAtom(environmentId))?.before ?? null).pipe(
-    Atom.withLabel(`web:older-settled-before:${environmentId}`),
-  ),
-);
-// Whether any of these environments leaves older settled threads out, so short queries matter.
-const anyOlderSettledAtom = Atom.family((environmentIdsKey: string) =>
-  Atom.make((get) =>
-    (JSON.parse(environmentIdsKey) as ReadonlyArray<EnvironmentId>).some(
-      (environmentId) => get(olderSettledBeforeAtom(environmentId)) !== null,
-    ),
-  ).pipe(Atom.withLabel(`web:any-older-settled:${environmentIdsKey}`)),
-);
-const threadSearch = createThreadSearchResultsAtomFamily({
+const {
+  anyOlderSettledAtom,
+  emptyAtom: EMPTY_THREAD_SEARCH_ATOM,
+  emptyMatches: EMPTY_THREAD_SEARCH_MATCHES,
+  threadSearch,
+} = createEnvironmentThreadSearchAtoms({
+  olderSettledThreads,
   getSearchAtom: (environmentId, input) =>
-    input.olderSettledBefore === undefined
-      ? orchestrationEnvironment.threadSearch({ environmentId, input })
-      : olderSettledThreads.searchAtom(environmentId, input),
-  olderSettledBefore: olderSettledBeforeAtom,
-  labelPrefix: "web:thread-search",
+    orchestrationEnvironment.threadSearch({ environmentId, input }),
+  labelPrefix: "web",
 });
 
 export function useDebouncedValue<A>(value: A, delayMs: number): A {
@@ -210,13 +196,14 @@ export function usePaginatedBranches(target: VcsRefTarget, resolve: MessageResol
     readonly cursors: ReadonlyArray<number | undefined>;
   }>({
     targetKey: null,
-    cursors: INITIAL_BRANCH_CURSORS,
+    cursors: INITIAL_PAGINATED_BRANCH_CURSORS,
   });
   const { environmentId, cwd } = target;
   const query = target.query?.trim() ?? "";
   const targetKey =
     environmentId !== null && cwd !== null ? JSON.stringify([environmentId, cwd, query]) : null;
-  const cursors = pagination.targetKey === targetKey ? pagination.cursors : INITIAL_BRANCH_CURSORS;
+  const cursors =
+    pagination.targetKey === targetKey ? pagination.cursors : INITIAL_PAGINATED_BRANCH_CURSORS;
   const pagesKey = targetKey === null ? null : JSON.stringify([targetKey, cursors]);
   const results = useAtomValue(
     pagesKey === null ? EMPTY_VCS_REF_PAGES_ATOM : vcsRefPagesAtom(pagesKey),
@@ -225,24 +212,7 @@ export function usePaginatedBranches(target: VcsRefTarget, resolve: MessageResol
     const value = AsyncResult.getOrElse(result, () => null);
     return value === null ? [] : [value];
   });
-  const refs = new Map<string, VcsRef>();
-  for (const value of values) {
-    for (const ref of value.refs) {
-      refs.set(ref.name, ref);
-    }
-  }
-  const first = values[0] ?? null;
-  const last = values.at(-1) ?? null;
-  const data: VcsListRefsResult | null =
-    first === null || last === null
-      ? null
-      : {
-          refs: [...refs.values()],
-          isRepo: first.isRepo,
-          hasPrimaryRemote: first.hasPrimaryRemote,
-          nextCursor: last.nextCursor,
-          totalCount: Math.max(...values.map((value) => value.totalCount)),
-        };
+  const data = mergePaginatedBranchPages(values);
   const failed = results.find((result) => result._tag === "Failure");
   const isFetchingNextPage = isPaginatedBranchesNextPagePending(results);
   const error =
@@ -256,7 +226,7 @@ export function usePaginatedBranches(target: VcsRefTarget, resolve: MessageResol
         })()
       : null;
   const refresh = () => {
-    setPagination({ targetKey, cursors: INITIAL_BRANCH_CURSORS });
+    setPagination({ targetKey, cursors: INITIAL_PAGINATED_BRANCH_CURSORS });
     if (targetKey !== null) {
       appAtomRegistry.refresh(vcsRefPageAtom(targetKey, undefined));
     }
@@ -268,10 +238,8 @@ export function usePaginatedBranches(target: VcsRefTarget, resolve: MessageResol
     }
     setPagination((current) => {
       const currentCursors =
-        current.targetKey === targetKey ? current.cursors : INITIAL_BRANCH_CURSORS;
-      return currentCursors.includes(nextCursor)
-        ? { targetKey, cursors: currentCursors }
-        : { targetKey, cursors: [...currentCursors, nextCursor] };
+        current.targetKey === targetKey ? current.cursors : INITIAL_PAGINATED_BRANCH_CURSORS;
+      return { targetKey, cursors: appendPaginatedBranchCursor(currentCursors, nextCursor) };
     });
   };
 
@@ -314,7 +282,7 @@ export function useProjectPathSearch(
   const normalizedTarget = {
     environmentId: target.environmentId,
     cwd: target.cwd,
-    query: target.query == null ? null : target.query.trim(),
+    query: normalizeComposerPathSearchQuery(target.query),
     kind: target.kind,
     imageOnly: target.imageOnly,
   };
@@ -463,42 +431,16 @@ export function useCheckpointDiff(
   target: CheckpointDiffTarget,
   options?: { readonly enabled?: boolean },
 ) {
-  const enabled =
-    options?.enabled !== false &&
-    target.environmentId !== null &&
-    target.threadId !== null &&
-    target.fromTurnCount !== null &&
-    target.toTurnCount !== null;
-  const fullThreadTarget =
-    enabled && target.fromTurnCount === 0
-      ? {
-          environmentId: target.environmentId!,
-          input: {
-            threadId: target.threadId!,
-            toTurnCount: target.toTurnCount!,
-            ignoreWhitespace: target.ignoreWhitespace,
-          },
-        }
-      : null;
-  const turnTarget =
-    enabled && target.fromTurnCount !== 0
-      ? {
-          environmentId: target.environmentId!,
-          input: {
-            threadId: target.threadId!,
-            fromTurnCount: target.fromTurnCount!,
-            toTurnCount: target.toTurnCount!,
-            ignoreWhitespace: target.ignoreWhitespace,
-          },
-        }
-      : null;
+  const targets = buildCheckpointDiffTargets(target, { enabled: options?.enabled !== false });
   const fullThread = useEnvironmentQuery(
-    fullThreadTarget === null ? null : orchestrationEnvironment.fullThreadDiff(fullThreadTarget),
+    targets.fullThread === null
+      ? null
+      : orchestrationEnvironment.fullThreadDiff(targets.fullThread),
   );
   const turn = useEnvironmentQuery(
-    turnTarget === null ? null : orchestrationEnvironment.turnDiff(turnTarget),
+    targets.turn === null ? null : orchestrationEnvironment.turnDiff(targets.turn),
   );
-  return fullThreadTarget === null ? turn : fullThread;
+  return targets.fullThread === null ? turn : fullThread;
 }
 
 /** Reads one item's detail from somewhere other than the environment, as the guest page does. */

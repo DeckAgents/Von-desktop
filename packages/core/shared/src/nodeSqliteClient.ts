@@ -243,7 +243,9 @@ parentPort.on("message", (request) => {
     // Closing lets SQLite checkpoint and remove the WAL, which terminating would skip.
     try {
       if (db !== undefined) db.close();
-    } catch {}
+    } catch {
+      // Close failures still release the worker.
+    }
     parentPort.close();
     return;
   }
@@ -295,7 +297,9 @@ parentPort.on("message", (request) => {
     // A step that throws leaves its statement active; an active write blocks every later COMMIT.
     try {
       iterator?.return();
-    } catch {}
+    } catch {
+      // Statement cleanup cannot hide the query error.
+    }
     // A failed iterator can report its previous SQLite error when the statement is reused.
     statements.delete(sql);
     parentPort.postMessage({ id, error: { operation, ...describe(error) } });

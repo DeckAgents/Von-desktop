@@ -82,7 +82,9 @@ const runsServe = (observed: ObservedProcess, args: ReadonlyArray<string>) =>
 const signalGroup = (pgid: number, signal: NodeJS.Signals) => {
   try {
     signalProcessGroup(pgid, signal);
-  } catch {}
+  } catch {
+    // Process group may already have exited.
+  }
 };
 
 const groupExists = (pgid: number) => {

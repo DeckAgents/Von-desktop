@@ -53,7 +53,9 @@ export function rememberEnabledProjectGroupingMode(mode: SidebarProjectGroupingM
   if (mode === "separate") return;
   try {
     localStorage.setItem(LAST_ENABLED_PROJECT_GROUPING_MODE_KEY, mode);
-  } catch {}
+  } catch {
+    // Grouping preference storage is best-effort.
+  }
 }
 
 export function hasChangedBackgroundActivitySettings(

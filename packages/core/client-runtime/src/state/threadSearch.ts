@@ -202,6 +202,57 @@ export function createThreadSearchResultsAtomFamily<E>(options: {
   };
 }
 
+/**
+ * Web and mobile share the search families that read older settled rows through the app's
+ * environment atoms, differing only in their atom labels.
+ */
+export function createEnvironmentThreadSearchAtoms<E>(options: {
+  readonly olderSettledThreads: {
+    readonly olderSettledAtom: (
+      environmentId: EnvironmentId,
+    ) => Atom.Atom<{ readonly before: string } | null>;
+    readonly searchAtom: (
+      environmentId: EnvironmentId,
+      input: OrchestrationV2SearchThreadsInput,
+    ) => Atom.Atom<AsyncResult.AsyncResult<OrchestrationV2SearchThreadsResult, E>>;
+  };
+  readonly getSearchAtom: (
+    environmentId: EnvironmentId,
+    input: OrchestrationV2SearchThreadsInput,
+  ) => Atom.Atom<AsyncResult.AsyncResult<OrchestrationV2SearchThreadsResult, E>>;
+  readonly labelPrefix: string;
+}) {
+  const olderSettledBeforeAtom = Atom.family((environmentId: EnvironmentId) =>
+    Atom.make(
+      (get) => get(options.olderSettledThreads.olderSettledAtom(environmentId))?.before ?? null,
+    ).pipe(Atom.withLabel(`${options.labelPrefix}:older-settled-before:${environmentId}`)),
+  );
+  // Whether any of these environments leaves older settled threads out, so short queries matter.
+  const anyOlderSettledAtom = Atom.family((environmentIdsKey: string) =>
+    Atom.make((get) =>
+      (JSON.parse(environmentIdsKey) as ReadonlyArray<EnvironmentId>).some(
+        (environmentId) => get(olderSettledBeforeAtom(environmentId)) !== null,
+      ),
+    ).pipe(Atom.withLabel(`${options.labelPrefix}:any-older-settled:${environmentIdsKey}`)),
+  );
+  const emptyMatches: ReadonlyArray<EnvironmentThreadSearchMatch> = Object.freeze([]);
+  const emptyAtom = Atom.make<ThreadSearchResultsState>({
+    matches: emptyMatches,
+    isLoading: false,
+    failed: false,
+    rows: [],
+  }).pipe(Atom.withLabel(`${options.labelPrefix}:thread-search:empty`));
+  const threadSearch = createThreadSearchResultsAtomFamily<E>({
+    getSearchAtom: (environmentId, input) =>
+      input.olderSettledBefore === undefined
+        ? options.getSearchAtom(environmentId, input)
+        : options.olderSettledThreads.searchAtom(environmentId, input),
+    olderSettledBefore: olderSettledBeforeAtom,
+    labelPrefix: `${options.labelPrefix}:thread-search`,
+  });
+  return { olderSettledBeforeAtom, anyOlderSettledAtom, emptyAtom, emptyMatches, threadSearch };
+}
+
 export type ThreadSearchShell = Pick<
   EnvironmentThreadShell,
   | "environmentId"

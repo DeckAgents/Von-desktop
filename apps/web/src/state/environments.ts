@@ -1,8 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
 import {
-  connectionCatalogDisplayUrl,
-  hasRelayRoute,
-  type EnvironmentPresentation as BaseEnvironmentPresentation,
+  projectEnvironmentPresentation,
+  type ProjectedEnvironmentPresentation,
 } from "@von/client-runtime/connection";
 import { Discovery } from "@von/client-runtime/relay";
 import type { EnvironmentId } from "@von/contracts";
@@ -20,25 +19,7 @@ import { primaryEnvironmentIdAtom } from "./primaryEnvironment";
 import { relayEnvironmentDiscovery } from "./relay";
 import { usePreparedConnection } from "./session";
 
-export interface EnvironmentPresentation extends BaseEnvironmentPresentation {
-  readonly environmentId: EnvironmentId;
-  readonly label: string;
-  readonly displayUrl: string | null;
-  readonly relayManaged: boolean;
-}
-
-function projectEnvironmentPresentation(
-  environmentId: EnvironmentId,
-  presentation: BaseEnvironmentPresentation,
-): EnvironmentPresentation {
-  return {
-    ...presentation,
-    environmentId,
-    label: presentation.entry.target.label,
-    displayUrl: connectionCatalogDisplayUrl(presentation.entry),
-    relayManaged: hasRelayRoute(presentation.entry),
-  };
-}
+export type EnvironmentPresentation = ProjectedEnvironmentPresentation;
 
 export function useEnvironments() {
   const catalog = useAtomValue(environmentCatalog.catalogValueAtom);

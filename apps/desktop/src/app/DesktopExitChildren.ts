@@ -48,7 +48,9 @@ const signal = (pids: ReadonlyArray<number>, name: NodeJS.Signals) => {
   for (const pid of pids) {
     try {
       process.kill(pid, name);
-    } catch {}
+    } catch {
+      // Process may already have exited.
+    }
   }
 };
 

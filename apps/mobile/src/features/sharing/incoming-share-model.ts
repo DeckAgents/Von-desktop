@@ -244,7 +244,9 @@ async function releaseOwnedFiles(
   for (const uri of new Set(uris.filter((candidate): candidate is string => Boolean(candidate)))) {
     try {
       await fileReader.removeOwnedFile(uri);
-    } catch {}
+    } catch {
+      // File may already be removed.
+    }
   }
 }
 
@@ -254,7 +256,9 @@ function fallbackName(uri: string, index: number, mimeType: string): string {
     if (pathName) {
       return decodeURIComponent(pathName);
     }
-  } catch {}
+  } catch {
+    // Malformed URI falls back to MIME hints.
+  }
   const family = mimeType.split("/")[0]?.toLowerCase();
   const kind = family === "image" || family === "audio" || family === "video" ? family : "file";
   const extension =

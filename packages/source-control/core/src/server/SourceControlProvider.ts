@@ -71,7 +71,9 @@ export function transportSafeSourceControlErrorValue(value: string): string {
     url.search = "";
     url.hash = "";
     safe = url.toString();
-  } catch {}
+  } catch {
+    // Malformed URLs are redacted as raw text.
+  }
 
   return safe.slice(0, MAX_ERROR_TRANSPORT_VALUE_LENGTH);
 }

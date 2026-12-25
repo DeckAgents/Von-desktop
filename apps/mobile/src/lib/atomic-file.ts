@@ -14,7 +14,9 @@ export async function writeFileAtomically(file: File, contents: string): Promise
   } catch (error) {
     try {
       if (temp.exists) temp.delete();
-    } catch {}
+    } catch {
+      // Temporary cleanup must not hide the write error.
+    }
     throw error;
   }
 }

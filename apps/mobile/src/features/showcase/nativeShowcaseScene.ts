@@ -48,7 +48,9 @@ export function getNativeShowcasePairingUrls(): ReadonlyArray<string> {
             typeof candidate === "string" && candidate.trim().length > 0,
         );
       }
-    } catch {}
+    } catch {
+      // Malformed persisted scene uses raw value.
+    }
     return [raw];
   } catch {
     return [];
@@ -76,7 +78,9 @@ export function getNativeShowcaseTheme(): MobileThemeId | null {
 export function prepareNativeShowcaseCapture(): void {
   try {
     nativeShowcaseControls()?.prepareShowcaseCapture?.();
-  } catch {}
+  } catch {
+    // Native controls are absent off-device.
+  }
 }
 
 export function getNativeShowcaseOrientation(): ShowcaseOrientation | null {
@@ -109,5 +113,7 @@ export async function applyNativeShowcaseOrientation(
 export function markNativeShowcaseReady(scene: ShowcaseScene): void {
   try {
     nativeShowcaseControls()?.markShowcaseReady?.(scene);
-  } catch {}
+  } catch {
+    // Native controls are absent off-device.
+  }
 }

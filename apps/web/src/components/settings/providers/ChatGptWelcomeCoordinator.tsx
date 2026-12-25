@@ -53,7 +53,9 @@ export function ChatGptWelcomeCoordinator() {
     setAcknowledged(updated);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-    } catch {}
+    } catch {
+      // Acknowledgement storage is best-effort.
+    }
   };
   return (
     <Dialog

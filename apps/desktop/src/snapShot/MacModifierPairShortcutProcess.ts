@@ -85,7 +85,9 @@ export function startMacModifierPairShortcutProcess(
         if (message !== "trigger" || !settled || stopped) continue;
         try {
           onTrigger();
-        } catch {}
+        } catch {
+          // Trigger callbacks cannot break the poller.
+        }
       }
     });
     poller.once("error", (error) => {

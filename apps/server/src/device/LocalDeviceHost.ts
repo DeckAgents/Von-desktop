@@ -365,7 +365,9 @@ export const make = Effect.fn("LocalDeviceHost.make")(function* () {
         yield* Effect.sync(() => {
           try {
             process.kill(previous.value.pid, "SIGTERM");
-          } catch {}
+          } catch {
+            // Previous host may already have exited.
+          }
         });
       }
     }

@@ -308,7 +308,9 @@ export function resolveMarkdownLinkPresentation(href: string): MarkdownLinkPrese
         host: parsed.hostname,
       };
     }
-  } catch {}
+  } catch {
+    // Malformed URLs fall back to file links.
+  }
 
   const target = parseMarkdownFileLink(normalized);
   if (target) {

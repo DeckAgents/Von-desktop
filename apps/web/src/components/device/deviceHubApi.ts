@@ -166,7 +166,9 @@ const openEventSource = (
   source.addEventListener("message", (event) => {
     try {
       onMessage(JSON.parse(String(event.data)));
-    } catch {}
+    } catch {
+      // Ignore malformed stream messages.
+    }
   });
   return () => source.close();
 };

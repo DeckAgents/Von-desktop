@@ -568,7 +568,9 @@ export function createVcsActionManager<R, E>(
                 if (input.onProgress !== undefined) {
                   try {
                     input.onProgress(event);
-                  } catch {}
+                  } catch {
+                    // Progress callbacks cannot break action state.
+                  }
                 }
               }),
           },

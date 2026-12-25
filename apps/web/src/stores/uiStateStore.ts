@@ -199,7 +199,9 @@ export function persistState(state: UiState): void {
         window.localStorage.removeItem(legacyKey);
       }
     }
-  } catch {}
+  } catch {
+    // UI state persistence is best-effort.
+  }
 }
 
 const debouncedPersistState = new Debouncer(persistState, { wait: 500 });

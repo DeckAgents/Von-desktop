@@ -333,6 +333,8 @@ function diffFilesByPath(patchText: string): Map<string, FileDiffMetadata> {
         if (file.prevName) files.set(file.prevName, file);
       }
     }
-  } catch {}
+  } catch {
+    // Malformed patch data is skipped.
+  }
   return files;
 }

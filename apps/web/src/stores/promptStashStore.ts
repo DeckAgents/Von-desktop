@@ -79,7 +79,9 @@ function resolveBaseStorage(): { storage: StateStorage; durable: boolean } {
     if (typeof localStorage !== "undefined") {
       return { storage: localStorage, durable: true };
     }
-  } catch {}
+  } catch {
+    // Unavailable localStorage uses memory storage.
+  }
   return { storage: createMemoryStorage(), durable: false };
 }
 
@@ -224,7 +226,9 @@ export const usePromptStashStore = create<PromptStashStoreState>()((set, get) =>
 {
   try {
     baseStashStorage.removeItem(LEGACY_PROMPT_STASH_STORAGE_KEY);
-  } catch {}
+  } catch {
+    // Legacy key cleanup is best-effort.
+  }
   const persisted = readPersistedEntries();
   if (persisted) {
     usePromptStashStore.setState({ entries: persisted });
