@@ -24,37 +24,37 @@ export interface TelemetryOwner {
   readonly ownerId: string;
 }
 
-class TelemetryIdentityReadError extends Schema.TaggedError<TelemetryIdentityReadError>()(
-  "TelemetryIdentityReadError",
-  {
-    filePath: Schema.String,
-    cause: Schema.Defect(),
-  },
-) {
+class TelemetryIdentityReadError extends Schema.TaggedError<
+  TelemetryIdentityReadError,
+  { readonly brand: unique symbol }
+>()("TelemetryIdentityReadError", {
+  filePath: Schema.String,
+  cause: Schema.Defect(),
+}) {
   override get message(): string {
     return `Failed to read anonymous telemetry identity at '${this.filePath}'.`;
   }
 }
 
-export class TelemetryAnonymousIdGenerationError extends Schema.TaggedError<TelemetryAnonymousIdGenerationError>()(
-  "TelemetryAnonymousIdGenerationError",
-  {
-    filePath: Schema.String,
-    cause: Schema.Defect(),
-  },
-) {
+export class TelemetryAnonymousIdGenerationError extends Schema.TaggedError<
+  TelemetryAnonymousIdGenerationError,
+  { readonly brand: unique symbol }
+>()("TelemetryAnonymousIdGenerationError", {
+  filePath: Schema.String,
+  cause: Schema.Defect(),
+}) {
   override get message(): string {
     return `Failed to generate anonymous telemetry identity for '${this.filePath}'.`;
   }
 }
 
-export class TelemetryAnonymousIdPersistenceError extends Schema.TaggedError<TelemetryAnonymousIdPersistenceError>()(
-  "TelemetryAnonymousIdPersistenceError",
-  {
-    filePath: Schema.String,
-    cause: Schema.Defect(),
-  },
-) {
+export class TelemetryAnonymousIdPersistenceError extends Schema.TaggedError<
+  TelemetryAnonymousIdPersistenceError,
+  { readonly brand: unique symbol }
+>()("TelemetryAnonymousIdPersistenceError", {
+  filePath: Schema.String,
+  cause: Schema.Defect(),
+}) {
   override get message(): string {
     return `Failed to persist anonymous telemetry identity at '${this.filePath}'.`;
   }

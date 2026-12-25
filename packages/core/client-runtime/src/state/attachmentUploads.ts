@@ -11,10 +11,14 @@ import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
 import * as Semaphore from "effect/Semaphore";
 
-export class AttachmentUploadError extends Schema.TaggedError<AttachmentUploadError>()(
-  "AttachmentUploadError",
-  { message: Schema.String, i18nMessage: Schema.optionalKey(MarkedText), cause: Schema.Defect() },
-) {}
+export class AttachmentUploadError extends Schema.TaggedError<
+  AttachmentUploadError,
+  { readonly brand: unique symbol }
+>()("AttachmentUploadError", {
+  message: Schema.String,
+  i18nMessage: Schema.optionalKey(MarkedText),
+  cause: Schema.Defect(),
+}) {}
 
 const isAttachmentUploadError = Schema.is(AttachmentUploadError);
 

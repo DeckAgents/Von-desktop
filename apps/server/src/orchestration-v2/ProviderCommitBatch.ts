@@ -66,7 +66,10 @@ export interface StreamPriority {
   readonly delegated: boolean;
 }
 
-export class CommitBatchError extends Schema.TaggedError<CommitBatchError>()("CommitBatchError", {
+export class CommitBatchError extends Schema.TaggedError<
+  CommitBatchError,
+  { readonly brand: unique symbol }
+>()("CommitBatchError", {
   cause: Schema.Defect(),
 }) {}
 export const isCommitBatchError = Schema.is(CommitBatchError);

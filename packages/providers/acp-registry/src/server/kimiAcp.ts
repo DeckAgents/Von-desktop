@@ -29,7 +29,10 @@ const KimiTurnEnded = Schema.fromJsonString(
 const decodeTurnEnded = Schema.decodeUnknownOption(KimiTurnEnded);
 type KimiTurnEnded = typeof KimiTurnEnded.Type;
 
-class KimiTurnNotEnded extends Schema.TaggedError<KimiTurnNotEnded>()("KimiTurnNotEnded", {}) {}
+class KimiTurnNotEnded extends Schema.TaggedError<
+  KimiTurnNotEnded,
+  { readonly brand: unique symbol }
+>()("KimiTurnNotEnded", {}) {}
 
 const noOutcome = (_result: EffectAcpSchema.PromptResponse) =>
   Effect.succeed<OrchestrationV2ProviderFailure | undefined>(undefined);

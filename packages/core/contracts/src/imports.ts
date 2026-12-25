@@ -192,28 +192,28 @@ export const ImportResult = Schema.Struct({
 });
 export type ImportResult = typeof ImportResult.Type;
 
-export class ImportSourceUnavailableError extends Schema.TaggedError<ImportSourceUnavailableError>()(
-  "ImportSourceUnavailableError",
-  { source: ImportSourceId, reason: Schema.String },
-) {
+export class ImportSourceUnavailableError extends Schema.TaggedError<
+  ImportSourceUnavailableError,
+  { readonly brand: unique symbol }
+>()("ImportSourceUnavailableError", { source: ImportSourceId, reason: Schema.String }) {
   override get message(): string {
     return `Import source '${this.source}' is not available: ${this.reason}`;
   }
 }
 
-export class ImportPathNotAllowedError extends Schema.TaggedError<ImportPathNotAllowedError>()(
-  "ImportPathNotAllowedError",
-  { path: Schema.String, reason: Schema.String },
-) {
+export class ImportPathNotAllowedError extends Schema.TaggedError<
+  ImportPathNotAllowedError,
+  { readonly brand: unique symbol }
+>()("ImportPathNotAllowedError", { path: Schema.String, reason: Schema.String }) {
   override get message(): string {
     return `Path '${this.path}' is not allowed: ${this.reason}`;
   }
 }
 
-export class ImportArchiveInvalidError extends Schema.TaggedError<ImportArchiveInvalidError>()(
-  "ImportArchiveInvalidError",
-  { path: Schema.String, reason: Schema.String },
-) {
+export class ImportArchiveInvalidError extends Schema.TaggedError<
+  ImportArchiveInvalidError,
+  { readonly brand: unique symbol }
+>()("ImportArchiveInvalidError", { path: Schema.String, reason: Schema.String }) {
   override get message(): string {
     return `Archive '${this.path}' could not be read: ${this.reason}`;
   }

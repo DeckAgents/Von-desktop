@@ -18,7 +18,10 @@ export const RELAY_MANAGED_TUNNEL_RECOVERY_TYP = "deck-env-managed-tunnel-recove
 export const RELAY_HOOK_DELIVERY_TYP = "deck-relay-hook-delivery+jwt";
 export const RELAY_HOOK_DELIVERY_HEADER = "x-deck-relay-delivery";
 
-export class RelayJwtError extends Schema.TaggedError<RelayJwtError>()("RelayJwtError", {
+export class RelayJwtError extends Schema.TaggedError<
+  RelayJwtError,
+  { readonly brand: unique symbol }
+>()("RelayJwtError", {
   operation: Schema.Literals(["sign", "verify", "decode"]),
   typ: Schema.optional(Schema.String),
   issuer: Schema.optional(Schema.String),

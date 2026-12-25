@@ -16,10 +16,7 @@ import { threadEnvironment } from "../../state/threads";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { useVisibleSecondClock } from "./use-visible-second-clock";
 import type { ThreadMoveDestination } from "./threadOrder";
-import type {
-  EnvironmentProject,
-  EnvironmentThreadShell,
-} from "@von/client-runtime/state/shell";
+import type { EnvironmentProject, EnvironmentThreadShell } from "@von/client-runtime/state/shell";
 import type { EnvironmentThreadSearchMatch } from "@von/client-runtime/state/thread-search";
 import {
   formatWorkingDurationLabel,
@@ -74,7 +71,7 @@ import { useSwipeRowDormant } from "../home/swipe-row-activation";
 import { ThreadSwipeable } from "../home/thread-swipe-actions";
 import { buildThreadTitleRegenerationMenuItems } from "./thread-title-regeneration-menu";
 import { canTurnThreadIntoProject, turnThreadIntoProject } from "./turnThreadIntoProject";
-import { threadCanArchive } from "../home/threadArchive";
+import { threadRuntimeCanArchive } from "@von/client-runtime/state/models";
 import { useCanShareWithGuest } from "./useCanShareWithGuest";
 import {
   threadListV2ShowMoreAccessibilityLabel,
@@ -1079,7 +1076,7 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
         },
         m,
       ),
-      ...(thread.latestRun?.completedAt != null && threadCanArchive(thread.runtime)
+      ...(thread.latestRun?.completedAt != null && threadRuntimeCanArchive(thread.runtime)
         ? [{ id: "mark-unread", title: gt("Mark unread"), image: "envelope.badge" }]
         : []),
       ...(canTurnIntoProject
@@ -1088,7 +1085,7 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
               id: "turn-into-project",
               title: gt("Turn into project"),
               image: "folder.badge.plus",
-              attributes: { disabled: !threadCanArchive(thread.runtime) },
+              attributes: { disabled: !threadRuntimeCanArchive(thread.runtime) },
             } satisfies MenuAction,
           ]
         : []),

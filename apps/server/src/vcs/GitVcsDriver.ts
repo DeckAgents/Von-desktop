@@ -80,14 +80,14 @@ export interface ExecuteGitResult {
   readonly stderrTruncated: boolean;
 }
 
-export class GitNothingToCommitError extends Schema.TaggedError<GitNothingToCommitError>()(
-  "GitNothingToCommitError",
-  {
-    operation: Schema.String,
-    cwd: Schema.String,
-    detail: Schema.String,
-  },
-) {
+export class GitNothingToCommitError extends Schema.TaggedError<
+  GitNothingToCommitError,
+  { readonly brand: unique symbol }
+>()("GitNothingToCommitError", {
+  operation: Schema.String,
+  cwd: Schema.String,
+  detail: Schema.String,
+}) {
   override get message(): string {
     return `Nothing to commit in ${this.operation} (${this.cwd}): ${this.detail}`;
   }
@@ -373,14 +373,14 @@ export interface PushHooks {
 }
 
 /** A push was about to run hooks other than the ones approved; `hooks` is what would run now. */
-export class PushHooksUnapprovedError extends Schema.TaggedError<PushHooksUnapprovedError>()(
-  "PushHooksUnapprovedError",
-  {
-    files: Schema.Array(Schema.String),
-    commands: Schema.Array(Schema.Struct({ name: Schema.String, command: Schema.String })),
-    digest: Schema.String,
-  },
-) {
+export class PushHooksUnapprovedError extends Schema.TaggedError<
+  PushHooksUnapprovedError,
+  { readonly brand: unique symbol }
+>()("PushHooksUnapprovedError", {
+  files: Schema.Array(Schema.String),
+  commands: Schema.Array(Schema.Struct({ name: Schema.String, command: Schema.String })),
+  digest: Schema.String,
+}) {
   override get message(): string {
     return "The repository's push hooks are not the ones that were approved.";
   }
@@ -397,12 +397,9 @@ export type RepositoryHooksPolicy =
   | { readonly _tag: "none" }
   | { readonly _tag: "approved-push"; readonly digest: string | null };
 
-export const RepositoryHooks = Context.Reference<RepositoryHooksPolicy>(
-  "von/vcs/RepositoryHooks",
-  {
-    defaultValue: () => ({ _tag: "all" }),
-  },
-);
+export const RepositoryHooks = Context.Reference<RepositoryHooksPolicy>("von/vcs/RepositoryHooks", {
+  defaultValue: () => ({ _tag: "all" }),
+});
 
 /** Set by background discovery so its Git commands run in their own small lane, not the user's. */
 export const BackgroundGitWork = Context.Reference<boolean>("von/vcs/BackgroundGitWork", {

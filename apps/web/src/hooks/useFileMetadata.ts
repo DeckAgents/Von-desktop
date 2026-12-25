@@ -1,18 +1,10 @@
-import {
-  AuthFilesystemReadScope,
-  type EnvironmentId,
-  type ScopedThreadRef,
-} from "@von/contracts";
+import { AuthFilesystemReadScope, type EnvironmentId, type ScopedThreadRef } from "@von/contracts";
 import {
   parseFileUrlHref,
   resolvePathLinkTarget,
   splitFilePathPosition,
 } from "@von/shared/fileLinks";
-import {
-  isAbsolutePath,
-  isNetworkPath,
-  normalizeProjectPathForComparison,
-} from "@von/shared/path";
+import { isAbsolutePath, isNetworkPath, normalizeProjectPathForComparison } from "@von/shared/path";
 import { safeDecodeURIComponent } from "@von/shared/markdownLinks";
 import { useContext } from "react";
 

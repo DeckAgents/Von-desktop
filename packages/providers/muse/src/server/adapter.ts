@@ -92,10 +92,7 @@ import {
   type BackgroundWorkReport,
 } from "@von/provider-core/server/notification";
 import type * as ProviderContinuationRequests from "@von/provider-core/server/ProviderContinuationRequests";
-import {
-  makeProviderFailure,
-  makeProviderRetryTurnItem,
-} from "@von/provider-core/server/failure";
+import { makeProviderFailure, makeProviderRetryTurnItem } from "@von/provider-core/server/failure";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,

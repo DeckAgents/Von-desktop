@@ -97,11 +97,13 @@ import { type PullRequestRowTarget } from "./PullRequestRow";
 import { PullRequestsUnavailableState } from "./PullRequestsUnavailableState";
 import { RightPanelTabs, type RightPanelTabsHandle } from "../layout/RightPanelTabs";
 import { isCommandPaletteOpen } from "~/stores/commandPaletteBus";
-import { isElectron } from "~/env";
 import { resolveShortcutCommand, shortcutLabelForCommand } from "~/utils/keybindings";
 import { registerCommands } from "~/shortcuts/dispatcher";
-import { isTerminalFocused } from "~/lib/terminalFocus";
-import { PanelLayoutControls, RightPanelMaximizeControl } from "../chat/workspace/PanelLayoutControls";
+import { getPageShortcutContext as getShortcutContext } from "~/lib/terminalFocus";
+import {
+  PanelLayoutControls,
+  RightPanelMaximizeControl,
+} from "../chat/workspace/PanelLayoutControls";
 import { Button } from "../ui/button";
 import { SidebarInset, useMobileSidebarSheetMounted } from "../ui/sidebar";
 import { useLiveRefresh } from "~/hooks/useLiveRefresh";
@@ -140,18 +142,6 @@ import {
 } from "./pullRequestProjectAssignment.logic";
 
 import { changeRequestTermKind } from "./changeRequestTerm";
-
-function getShortcutContext() {
-  return {
-    terminalFocus: isTerminalFocused(),
-    terminalOpen: false,
-    previewFocus: false,
-    previewOpen: false,
-    modelPickerOpen: false,
-    isWeb: !isElectron,
-    isDesktop: isElectron,
-  };
-}
 
 /**
  * One whole page from the host and no more: every provider asks for one row beyond the page as

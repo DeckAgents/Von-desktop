@@ -5,26 +5,22 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-export class V2DatabaseImportError extends Schema.TaggedError<V2DatabaseImportError>()(
-  "V2DatabaseImportError",
-  { sourcePath: Schema.String, destinationPath: Schema.String, cause: Schema.Defect() },
-) {
+import { isProcessAlive } from "../runtime/serverRuntimeState.ts";
+
+export class V2DatabaseImportError extends Schema.TaggedError<
+  V2DatabaseImportError,
+  { readonly brand: unique symbol }
+>()("V2DatabaseImportError", {
+  sourcePath: Schema.String,
+  destinationPath: Schema.String,
+  cause: Schema.Defect(),
+}) {
   override get message() {
     return `Could not copy the V1 database at ${this.sourcePath} to ${this.destinationPath}. The V1 database has not been migrated.`;
   }
 }
 
 const isV2DatabaseImportError = Schema.is(V2DatabaseImportError);
-
-const isProcessAlive = (pid: number): boolean => {
-  if (!Number.isInteger(pid) || pid <= 0) return false;
-  try {
-    process.kill(pid, 0);
-    return true;
-  } catch (error) {
-    return error instanceof Error && "code" in error && error.code === "EPERM";
-  }
-};
 
 // V1 files predate auto_vacuum, and a page backup would keep that. VACUUM INTO compacts the copy and
 // enables incremental mode, so the server can return freed pages; the worker keeps it off the event loop.

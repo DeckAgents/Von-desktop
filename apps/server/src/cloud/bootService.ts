@@ -135,7 +135,7 @@ export function renderBootServiceUnit(plan: BootServicePlan): string {
     // protection of user.slice and user@.service, which only root can grant.
     "MemoryLow=1536M",
     // A user manager's own score, the lowest it may set: below its other services (200) and agents (800).
-    // `deck service protect` lowers it further through a drop-in.
+    // Protection drop-ins lower it further.
     "OOMScoreAdjust=100",
     // systemd-oomd ignores this preference when the watched cgroup is root-owned, as user-1000.slice usually is.
     "ManagedOOMPreference=avoid",
@@ -626,25 +626,25 @@ export const bootServiceUnitPath = Effect.fn("cloud.boot_service.unit_path")(fun
   return path.join(unitDir, BOOT_SERVICE_UNIT_FILE);
 });
 
-export class BootServiceUnsupportedError extends Schema.TaggedError<BootServiceUnsupportedError>()(
-  "BootServiceUnsupportedError",
-  { platform: Schema.String },
-) {
+export class BootServiceUnsupportedError extends Schema.TaggedError<
+  BootServiceUnsupportedError,
+  { readonly brand: unique symbol }
+>()("BootServiceUnsupportedError", { platform: Schema.String }) {
   override get message(): string {
     return `Background setup supports Linux with systemd, macOS with launchd, and Windows with Task Scheduler; this machine reports '${this.platform}'.`;
   }
 }
 
-export class BootServiceCommandError extends Schema.TaggedError<BootServiceCommandError>()(
-  "BootServiceCommandError",
-  {
-    step: Schema.String,
-    exitCode: Schema.optional(Schema.Number),
-    stdoutLength: Schema.optional(Schema.Number),
-    stderrLength: Schema.optional(Schema.Number),
-    cause: Schema.optional(Schema.Defect()),
-  },
-) {
+export class BootServiceCommandError extends Schema.TaggedError<
+  BootServiceCommandError,
+  { readonly brand: unique symbol }
+>()("BootServiceCommandError", {
+  step: Schema.String,
+  exitCode: Schema.optional(Schema.Number),
+  stdoutLength: Schema.optional(Schema.Number),
+  stderrLength: Schema.optional(Schema.Number),
+  cause: Schema.optional(Schema.Defect()),
+}) {
   override get message(): string {
     return this.exitCode === undefined
       ? `Background setup failed while ${this.step}.`
@@ -652,10 +652,10 @@ export class BootServiceCommandError extends Schema.TaggedError<BootServiceComma
   }
 }
 
-export class BootServiceInstallError extends Schema.TaggedError<BootServiceInstallError>()(
-  "BootServiceInstallError",
-  { cause: Schema.Defect() },
-) {
+export class BootServiceInstallError extends Schema.TaggedError<
+  BootServiceInstallError,
+  { readonly brand: unique symbol }
+>()("BootServiceInstallError", { cause: Schema.Defect() }) {
   override get message(): string {
     return "Could not set up the Von background service.";
   }
@@ -673,10 +673,7 @@ type BootServiceProblem = typeof BootServiceProblem.Type;
 
 export function formatBootServiceProblem(
   problem: BootServiceProblem,
-  commands: { readonly install: string; readonly restart: string } = {
-    install: "deck service install",
-    restart: "deck service restart",
-  },
+  commands?: { readonly install: string; readonly restart: string },
 ): string {
   switch (problem) {
     case "user-manager-unavailable":
@@ -686,27 +683,36 @@ export function formatBootServiceProblem(
     case "linger-disabled":
       return 'Lingering is disabled. Von will stop when your last login session ends and will not start at boot. Run `sudo loginctl enable-linger "$(id -un)"` on this machine, then retry the service command as your normal user.';
     case "service-disabled":
-      return `The service is not enabled to start automatically. Run \`${commands.install}\` to repair it.`;
+      return commands
+        ? `The service is not enabled to start automatically. Run \`${commands.install}\` to repair it.`
+        : "The service is not enabled to start automatically. Reinstall or re-enable it to repair it.";
     case "service-stopped":
-      return `The service is not running. Check the service log (on Linux, also \`systemctl --user status deckcode.service\`), then run \`${commands.install}\`.`;
+      return commands
+        ? `The service is not running. Check the service log (on Linux, also \`systemctl --user status deckcode.service\`), then run \`${commands.install}\`.`
+        : "The service is not running. Check the service log (on Linux, also `systemctl --user status deckcode.service`) and restart it.";
     case "restart-pending":
-      return `A newer version is installed but the service is still running the previous one. Run \`${commands.restart}\` to switch.`;
+      return commands
+        ? `A newer version is installed but the service is still running the previous one. Run \`${commands.restart}\` to switch.`
+        : "A newer version is installed but the service is still running the previous one. Restart the service to switch.";
   }
 }
 
-export class BootServicePrerequisiteError extends Schema.TaggedError<BootServicePrerequisiteError>()(
-  "BootServicePrerequisiteError",
-  { problem: BootServiceProblem, cause: Schema.optional(Schema.Defect()) },
-) {
+export class BootServicePrerequisiteError extends Schema.TaggedError<
+  BootServicePrerequisiteError,
+  { readonly brand: unique symbol }
+>()("BootServicePrerequisiteError", {
+  problem: BootServiceProblem,
+  cause: Schema.optional(Schema.Defect()),
+}) {
   override get message(): string {
     return `[${this.problem}] ${formatBootServiceProblem(this.problem)}`;
   }
 }
 
-export class BootServiceUpdatePendingError extends Schema.TaggedError<BootServiceUpdatePendingError>()(
-  "BootServiceUpdatePendingError",
-  { recoveryCommand: Schema.optional(Schema.String) },
-) {
+export class BootServiceUpdatePendingError extends Schema.TaggedError<
+  BootServiceUpdatePendingError,
+  { readonly brand: unique symbol }
+>()("BootServiceUpdatePendingError", { recoveryCommand: Schema.optional(Schema.String) }) {
   override get message(): string {
     if (this.recoveryCommand !== undefined) {
       return `A remote server update is still pending, but its service definition is missing. With the service stopped, run this on the server machine: ${this.recoveryCommand}\nWait for the update to finish or roll back, stop the foreground launcher with Ctrl-C, then retry the install.`;
@@ -715,13 +721,13 @@ export class BootServiceUpdatePendingError extends Schema.TaggedError<BootServic
   }
 }
 
-export class BootServiceDowngradeRefusedError extends Schema.TaggedError<BootServiceDowngradeRefusedError>()(
-  "BootServiceDowngradeRefusedError",
-  {
-    installedVersion: Schema.String,
-    targetVersion: Schema.String,
-  },
-) {
+export class BootServiceDowngradeRefusedError extends Schema.TaggedError<
+  BootServiceDowngradeRefusedError,
+  { readonly brand: unique symbol }
+>()("BootServiceDowngradeRefusedError", {
+  installedVersion: Schema.String,
+  targetVersion: Schema.String,
+}) {
   override get message(): string {
     return `Refusing to replace deck@${this.installedVersion} with older deck@${this.targetVersion}. Run the command again with --allow-downgrade to continue.`;
   }
@@ -730,15 +736,15 @@ export class BootServiceDowngradeRefusedError extends Schema.TaggedError<BootSer
 export const formatBootServiceBaseDirOption = (baseDir: string) =>
   `--base-dir '${baseDir.replaceAll("'", `'"'"'`)}'`;
 
-export class BootServiceOtherBaseDirError extends Schema.TaggedError<BootServiceOtherBaseDirError>()(
-  "BootServiceOtherBaseDirError",
-  {
-    installedBaseDir: Schema.String,
-    baseDir: Schema.String,
-  },
-) {
+export class BootServiceOtherBaseDirError extends Schema.TaggedError<
+  BootServiceOtherBaseDirError,
+  { readonly brand: unique symbol }
+>()("BootServiceOtherBaseDirError", {
+  installedBaseDir: Schema.String,
+  baseDir: Schema.String,
+}) {
   override get message(): string {
-    return `The Von service on this machine serves ${this.installedBaseDir}, not ${this.baseDir}. Pass ${formatBootServiceBaseDirOption(this.installedBaseDir)} to manage it, or run \`deck service uninstall ${formatBootServiceBaseDirOption(this.installedBaseDir)}\` first to move it; both data directories are kept.`;
+    return `The Von service on this machine serves ${this.installedBaseDir}, not ${this.baseDir}. Use ${this.installedBaseDir} to manage it, or uninstall that service first to move it; both data directories are kept.`;
   }
 
   // A refusal the user fixes by rerunning, so the CLI prints the message, not a stack trace.
@@ -747,10 +753,10 @@ export class BootServiceOtherBaseDirError extends Schema.TaggedError<BootService
   }
 }
 
-export class BootServiceBaseDirUnsupportedError extends Schema.TaggedError<BootServiceBaseDirUnsupportedError>()(
-  "BootServiceBaseDirUnsupportedError",
-  { baseDir: Schema.String },
-) {
+export class BootServiceBaseDirUnsupportedError extends Schema.TaggedError<
+  BootServiceBaseDirUnsupportedError,
+  { readonly brand: unique symbol }
+>()("BootServiceBaseDirUnsupportedError", { baseDir: Schema.String }) {
   override get message(): string {
     return `systemd cannot run Von from ${JSON.stringify(this.baseDir)}: the path contains a quote, backslash or control character. Choose another Deck home with --base-dir.`;
   }

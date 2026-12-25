@@ -828,10 +828,6 @@ function canExposeTaskRunResult(run: OrchestrationV2Run | undefined): run is Orc
   );
 }
 
-function stablePart(value: string): string {
-  return encodeURIComponent(value);
-}
-
 function stableCommandId(input: {
   readonly scope: McpInvocationScope;
   readonly requestKey: string;
@@ -842,9 +838,9 @@ function stableCommandId(input: {
     [
       "command",
       "mcp",
-      stablePart(input.scope.requestNamespace),
-      stablePart(input.operation),
-      stablePart(input.requestKey),
+      encodeURIComponent(input.scope.requestNamespace),
+      encodeURIComponent(input.operation),
+      encodeURIComponent(input.requestKey),
       ...(input.index === undefined ? [] : [String(input.index)]),
     ].join(":"),
   );
@@ -859,8 +855,8 @@ function stableThreadId(input: {
     [
       "thread",
       "mcp",
-      stablePart(input.scope.requestNamespace),
-      stablePart(input.requestKey),
+      encodeURIComponent(input.scope.requestNamespace),
+      encodeURIComponent(input.requestKey),
       String(input.index),
     ].join(":"),
   );
@@ -875,8 +871,8 @@ function stableMessageId(input: {
     [
       "message",
       "mcp",
-      stablePart(input.scope.requestNamespace),
-      stablePart(input.requestKey),
+      encodeURIComponent(input.scope.requestNamespace),
+      encodeURIComponent(input.requestKey),
       String(input.index),
     ].join(":"),
   );
@@ -891,9 +887,9 @@ function stableOperationMessageId(input: {
     [
       "message",
       "mcp",
-      stablePart(input.scope.requestNamespace),
-      stablePart(input.operation),
-      stablePart(input.requestKey),
+      encodeURIComponent(input.scope.requestNamespace),
+      encodeURIComponent(input.operation),
+      encodeURIComponent(input.requestKey),
     ].join(":"),
   );
 }
@@ -2696,7 +2692,7 @@ const make = Effect.gen(function* () {
       const nodeId = run.rootNodeId;
       const key = `${runId}:${yield* requestKey(input.clientRequestId)}`;
       const turnItemId = TurnItemId.make(
-        `turn-item:secret-request:${stablePart(threadId)}:${stablePart(key)}`,
+        `turn-item:secret-request:${encodeURIComponent(threadId)}:${encodeURIComponent(key)}`,
       );
       const record = (secretStatus: "pending" | "cancelled") =>
         threadManagement

@@ -2,10 +2,7 @@ import {
   classifyMarkdownImageSource,
   markdownImageSourceFragment,
 } from "@von/client-runtime/markdown-images";
-import {
-  audioMimeTypeFromExtension,
-  mediaMimeTypeFromExtension,
-} from "@von/shared/mediaPreview";
+import { audioMimeTypeFromExtension, mediaMimeTypeFromExtension } from "@von/shared/mediaPreview";
 import { splitFilePathPosition } from "@von/shared/fileLinks";
 import { parseMarkdownFileLink } from "@von/shared/markdownLinks";
 import {

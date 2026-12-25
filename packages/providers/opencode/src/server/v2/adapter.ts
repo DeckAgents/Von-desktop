@@ -94,10 +94,7 @@ import {
   type BackgroundWorkReport,
 } from "@von/provider-core/server/notification";
 import * as ProviderContinuationRequests from "@von/provider-core/server/ProviderContinuationRequests";
-import {
-  makeProviderFailure,
-  makeProviderRetryTurnItem,
-} from "@von/provider-core/server/failure";
+import { makeProviderFailure, makeProviderRetryTurnItem } from "@von/provider-core/server/failure";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
@@ -707,10 +704,10 @@ const whileAlive = <A, E, R>(
           processExit.pipe(Effect.andThen(Effect.fail(new OpenCode2ServerExitedError()))),
         ),
       );
-class OpenCode2ServerExitedError extends Schema.TaggedError<OpenCode2ServerExitedError>()(
-  "OpenCode2ServerExitedError",
-  {},
-) {}
+class OpenCode2ServerExitedError extends Schema.TaggedError<
+  OpenCode2ServerExitedError,
+  { readonly brand: unique symbol }
+>()("OpenCode2ServerExitedError", {}) {}
 const LOST_BACKGROUND =
   "Von lost its connection to OpenCode while this subagent ran, so its result is not shown.";
 const INVENTORY_TIMEOUT = "5 seconds";

@@ -22,10 +22,7 @@ import {
 } from "@von/client-runtime/connection";
 import { bootstrapRemoteBearerSession } from "@von/client-runtime/authorization";
 import { fetchRemoteEnvironmentDescriptor } from "@von/client-runtime/environment";
-import {
-  managedRelayAccountChanges,
-  managedRelaySessionAtom,
-} from "@von/client-runtime/relay";
+import { managedRelayAccountChanges, managedRelaySessionAtom } from "@von/client-runtime/relay";
 import { EnvironmentRpcRequestObserver } from "@von/client-runtime/rpc";
 import {
   AuthStandardClientScopes,

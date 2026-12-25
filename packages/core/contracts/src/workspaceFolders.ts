@@ -137,7 +137,10 @@ export const WorkspaceApproveLayoutCommandsInput = Schema.Struct({
 });
 export type WorkspaceApproveLayoutCommandsInput = typeof WorkspaceApproveLayoutCommandsInput.Type;
 
-export class TaskFolderError extends Schema.TaggedError<TaskFolderError>()("TaskFolderError", {
+export class TaskFolderError extends Schema.TaggedError<
+  TaskFolderError,
+  { readonly brand: unique symbol }
+>()("TaskFolderError", {
   operation: Schema.Literals(["plan", "create", "add-repository", "remove", "read", "approve"]),
   detail: Schema.String,
   cause: Schema.optional(Schema.Defect()),
@@ -147,13 +150,13 @@ export class TaskFolderError extends Schema.TaggedError<TaskFolderError>()("Task
   }
 }
 
-export class WorkspaceFoldersError extends Schema.TaggedError<WorkspaceFoldersError>()(
-  "WorkspaceFoldersError",
-  {
-    operation: Schema.Literals(["list", "scan"]),
-    detail: Schema.String,
-  },
-) {
+export class WorkspaceFoldersError extends Schema.TaggedError<
+  WorkspaceFoldersError,
+  { readonly brand: unique symbol }
+>()("WorkspaceFoldersError", {
+  operation: Schema.Literals(["list", "scan"]),
+  detail: Schema.String,
+}) {
   override get message(): string {
     return this.detail;
   }

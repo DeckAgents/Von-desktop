@@ -132,7 +132,9 @@ export default defineConfig({
       NodeURL.fileURLToPath(
         new URL("./packages/core/shared/src/testing/providerEnv.ts", import.meta.url),
       ),
-      NodeURL.fileURLToPath(new URL("./packages/core/shared/src/testing/gitEnv.ts", import.meta.url)),
+      NodeURL.fileURLToPath(
+        new URL("./packages/core/shared/src/testing/gitEnv.ts", import.meta.url),
+      ),
     ],
     ...(isRepoRootTestRun
       ? {
@@ -303,7 +305,7 @@ export default defineConfig({
       {
         files: ["apps/web/src/**", "apps/mobile/src/**", "apps/desktop/src/**"],
         // Users still pick their own project icon from the full Lucide set.
-        excludeFiles: ["apps/web/src/projectIconOptions.ts"],
+        excludeFiles: ["apps/web/src/utils/projectIconOptions.ts"],
         rules: { "deckcode/no-sparkles-icon": "error" },
       },
       {
@@ -508,7 +510,10 @@ export default defineConfig({
       },
       {
         // Third-party marks must retain their exact colors.
-        files: ["apps/web/src/components/Icons.tsx", "apps/web/src/components/JetBrainsIcons.tsx"],
+        files: [
+          "apps/web/src/components/common/Icons.tsx",
+          "apps/web/src/components/common/JetBrainsIcons.tsx",
+        ],
         rules: { "shadcn/no-raw-colors": "off" },
       },
       {

@@ -681,10 +681,9 @@ export const makePathDirectoryListings = Cache.makeWith(listPathDirectory, {
 });
 
 /** Windows PATH directory listings for the process; each use rechecks the directory's mtime. */
-export const PathDirectoryListings = Context.Reference(
-  "@von/shared/shell/PathDirectoryListings",
-  { defaultValue: () => Effect.runSync(makePathDirectoryListings) },
-);
+export const PathDirectoryListings = Context.Reference("@von/shared/shell/PathDirectoryListings", {
+  defaultValue: () => Effect.runSync(makePathDirectoryListings),
+});
 
 const resolverPathDirectoryListings = new Map<
   string,

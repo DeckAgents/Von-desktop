@@ -18,7 +18,10 @@ import { MessageCopyButton } from "../media/MessageCopyButton";
 import { AssistantCitationSource } from "../media/AssistantCitationSource";
 import { resolveAssistantMessageCopyState } from "./MessagesTimeline.logic";
 import { cn } from "~/lib/utils";
-import { formatChatTimestampTooltip, formatDayAwareTimestamp } from "../../../utils/timestampFormat";
+import {
+  formatChatTimestampTooltip,
+  formatDayAwareTimestamp,
+} from "../../../utils/timestampFormat";
 import { readThreadTurnItems } from "../../../state/entities";
 import { useV2ItemSupport } from "../../../state/v2ItemSupport";
 import { TimelineRowCtx, TimelineRowActivityCtx, type TimelineRow } from "./timelineRowContext";

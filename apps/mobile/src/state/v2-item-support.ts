@@ -17,10 +17,6 @@ interface ItemSupportTarget {
   readonly itemId: TurnItemId;
 }
 
-function supportKey(target: ItemSupportTarget): string {
-  return JSON.stringify(target);
-}
-
 function parseSupportKey(key: string): ItemSupportTarget {
   return JSON.parse(key) as ItemSupportTarget;
 }
@@ -46,7 +42,7 @@ export function useV2ItemSupport(target: {
 }): V2ItemSupport {
   return useAtomValue(
     itemSupportAtomFamily(
-      supportKey({
+      JSON.stringify({
         environmentId: target.environmentId,
         threadId: target.sourceThreadId,
         itemId: target.sourceItemId,

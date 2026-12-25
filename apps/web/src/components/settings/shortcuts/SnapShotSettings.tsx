@@ -52,7 +52,14 @@ import {
 } from "../layout/settingsLayout";
 import { useSearchableSetting } from "../layout/settingsSearch";
 import { Button } from "../../ui/button";
-import { Menu, MenuItem, MenuPopup, MenuRadioGroup, MenuRadioItem, MenuTrigger } from "../../ui/menu";
+import {
+  Menu,
+  MenuItem,
+  MenuPopup,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuTrigger,
+} from "../../ui/menu";
 import { SelectButton } from "../../ui/select";
 import { Switch } from "../../ui/switch";
 import { SnapShotSetupDialog } from "./SnapShotSetupDialog";

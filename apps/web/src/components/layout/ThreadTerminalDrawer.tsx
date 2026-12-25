@@ -1,3 +1,4 @@
+import { normalizeTerminalIds } from "~/stores/terminalUiStateStore";
 import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { contextMenuSourceOf } from "../../utils/contextMenuSource";
 import { workspaceAreaProps } from "../../lib/workspaceFocus";
@@ -1618,17 +1619,7 @@ export default function ThreadTerminalDrawer({
     drawer: HTMLElement | null;
   } | null>(null);
 
-  const normalizedTerminalIds = (() => {
-    const normalizedIds: string[] = [];
-    const seen = new Set<string>();
-    for (const id of terminalIds) {
-      const trimmedId = id.trim();
-      if (trimmedId.length === 0 || seen.has(trimmedId)) continue;
-      seen.add(trimmedId);
-      normalizedIds.push(trimmedId);
-    }
-    return normalizedIds;
-  })();
+  const normalizedTerminalIds = normalizeTerminalIds(terminalIds);
   const resolvedTerminalGroups = (() => {
     if (normalizedTerminalIds.length === 0) {
       return [];

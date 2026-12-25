@@ -4,11 +4,7 @@ import { usePrimaryEnvironmentId, usePrimaryEnvironment } from "../../../state/e
 import { useEnvironmentScope, useEnvironmentsWithScope } from "../../../state/session";
 import { useServerConfigs } from "../../../state/entities";
 import { InfoIcon, Undo2Icon } from "lucide-react";
-import {
-  DEFAULT_SERVER_SETTINGS,
-  isManagedSettingPath,
-  type ServerSettings,
-} from "@von/contracts";
+import { DEFAULT_SERVER_SETTINGS, isManagedSettingPath, type ServerSettings } from "@von/contracts";
 import * as Equal from "effect/Equal";
 import { useGT } from "gt-react";
 import { useLocation, useNavigate } from "@tanstack/react-router";
@@ -19,7 +15,10 @@ import {
   usePrimarySettingsAvailable,
 } from "../../../hooks/useSettings";
 import { cn } from "../../../lib/utils";
-import { WorkspacePageContainer, type WorkspacePageWidth } from "../../layout/WorkspacePageContainer";
+import {
+  WorkspacePageContainer,
+  type WorkspacePageWidth,
+} from "../../layout/WorkspacePageContainer";
 import { Button } from "../../ui/button";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../../ui/tooltip";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";

@@ -21,7 +21,7 @@ import {
 
 import { FileSurfaceAction, FileSurfaceLoading, FileSurfaceNotice } from "./fileSurfaceChrome";
 import { OFFICE_PREVIEW_MAX_BYTES, type OfficeWorkerResult } from "./officePreviewProtocol";
-import { previewFailureText } from "./previewFailureMessages";
+import { previewFailureText, readOfficeFile } from "./previewFailureMessages";
 
 const EpubViewer = lazy(() => import("./EpubViewer"));
 const DocumentPages = lazy(() => import("./DocumentPages"));
@@ -30,31 +30,6 @@ const NotebookPreview = lazy(() => import("./NotebookPreview"));
 type Workbook = Extract<OfficeWorkerResult, { type: "ods" }>;
 
 const OpenXmlOfficeViewer = lazy(() => import("./OpenXmlOfficeViewer"));
-
-async function readOfficeFile(src: string, signal: AbortSignal) {
-  const response = await fetch(src, { signal });
-  if (!response.ok)
-    throw new Error(m(msg("The file could not be loaded. Close it and try again.")));
-  if (Number(response.headers.get("content-length")) > OFFICE_PREVIEW_MAX_BYTES)
-    throw new Error(m(msg("Preview limited to files under 50 MB.")));
-  const reader = response.body?.getReader();
-  if (!reader) throw new Error(m(msg("The file is unavailable.")));
-  const chunks: Uint8Array<ArrayBuffer>[] = [];
-  let size = 0;
-  try {
-    while (true) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      size += value.length;
-      if (size > OFFICE_PREVIEW_MAX_BYTES)
-        throw new Error(m(msg("Preview limited to files under 50 MB.")));
-      chunks.push(value);
-    }
-  } finally {
-    await reader.cancel();
-  }
-  return new Blob(chunks).arrayBuffer();
-}
 
 export default function OfficeViewer(props: {
   readonly src: string;
@@ -168,7 +143,7 @@ function ExtendedOfficeViewer(props: {
         });
       }
     });
-    void readOfficeFile(props.src, controller.signal)
+    void readOfficeFile(props.src, controller.signal, OFFICE_PREVIEW_MAX_BYTES)
       .then((bytes) => {
         if (!controller.signal.aborted) {
           setFileSize(bytes.byteLength);

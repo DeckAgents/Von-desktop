@@ -2,10 +2,7 @@ import {
   DESKTOP_UPDATE_IN_PROGRESS_MARKER_FILE,
   DESKTOP_UPDATE_IN_PROGRESS_TTL_MS,
 } from "@von/contracts";
-import type {
-  DesktopSshEnvironmentBootstrap,
-  DesktopSshEnvironmentTarget,
-} from "@von/contracts";
+import type { DesktopSshEnvironmentBootstrap, DesktopSshEnvironmentTarget } from "@von/contracts";
 import { waitForHttpReady as waitForHttpReadyShared } from "@von/shared/httpReadiness";
 import { cliReleaseDownloadBaseUrl } from "@von/shared/cliRelease";
 import * as KeyedLock from "@von/shared/KeyedLock";
@@ -492,7 +489,7 @@ if [ -n "$DECK_SYSTEM_EXECUTABLE" ] && DECK_SYSTEM_VERSION="$("$DECK_SYSTEM_EXEC
   exec "$DECK_SYSTEM_EXECUTABLE" "$@"
 fi
 # Self-contained release archive: no Node, npm, or compiler on the remote.
-# Unpacked into the pinned-runtime layout so \`deck service install\` reuses it.
+# Unpacked into the pinned-runtime layout so the background service reuses it.
 DECK_RELEASE_BASE_URL=@@DECK_RELEASE_BASE_URL@@
 DECK_RUNTIME_DIR="$HOME/.deckcode/runtime/versions/$DECK_ARCHIVE_VERSION"
 deck_runtime_ready() {
@@ -549,7 +546,7 @@ if ! deck_runtime_ready; then
     elif command -v wget >/dev/null 2>&1; then wget -q --timeout=30 --tries=1 "$1" -O "$2"
     else printf 'Remote host needs curl or wget to download %s.\\n' "$DECK_ARCHIVE" >&2; exit 1
     fi || {
-      printf 'Could not download deck %s from %s. If this host cannot reach it, install deck %s on it with https://deckcode.app/install.sh (DECKCODE_VERSION=%s; DECKCODE_RELEASE_BASE_URL selects a mirror).\\n' "$DECK_ARCHIVE_VERSION" "$1" "$DECK_ARCHIVE_VERSION" "$DECK_ARCHIVE_VERSION" >&2
+      printf 'Could not download deck %s from %s. If this host cannot reach it, set DECKCODE_RELEASE_BASE_URL to a reachable mirror.\\n' "$DECK_ARCHIVE_VERSION" "$1" >&2
       exit 1
     }
   }
@@ -1129,10 +1126,10 @@ if [ -f "$LOG_FILE" ]; then
 fi
 `;
 
-export class SshInvalidArchiveVersionError extends Schema.TaggedError<SshInvalidArchiveVersionError>()(
-  "SshInvalidArchiveVersionError",
-  { archiveVersion: Schema.String },
-) {
+export class SshInvalidArchiveVersionError extends Schema.TaggedError<
+  SshInvalidArchiveVersionError,
+  { readonly brand: unique symbol }
+>()("SshInvalidArchiveVersionError", { archiveVersion: Schema.String }) {
   override get message(): string {
     return `'${this.archiveVersion}' is not an exact deck version and cannot name a runtime directory.`;
   }
@@ -1144,10 +1141,10 @@ export class SshInvalidArchiveVersionError extends Schema.TaggedError<SshInvalid
 const EXACT_ARCHIVE_VERSION =
   /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/u;
 
-export class SshMissingRunnerError extends Schema.TaggedError<SshMissingRunnerError>()(
-  "SshMissingRunnerError",
-  {},
-) {
+export class SshMissingRunnerError extends Schema.TaggedError<
+  SshMissingRunnerError,
+  { readonly brand: unique symbol }
+>()("SshMissingRunnerError", {}) {
   override get message(): string {
     return "A remote deck runner needs an archive version or a node script path.";
   }

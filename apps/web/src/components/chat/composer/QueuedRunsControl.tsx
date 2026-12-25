@@ -50,7 +50,10 @@ import type { TimestampFormat } from "@von/contracts/settings";
 import { GuestMessageName } from "../media/guestMessageStyle";
 import { TimelineRowTimestamp } from "../timeline/TimelineRowParts";
 import { FoldedMessageHeader, useScheduledTaskTitle } from "../timeline/TimelineUserMessageRow";
-import { buildExpandedImagePreview, type ExpandedImagePreview } from "../media/ExpandedImagePreview";
+import {
+  buildExpandedImagePreview,
+  type ExpandedImagePreview,
+} from "../media/ExpandedImagePreview";
 
 export interface EditQueuedRunRequest {
   readonly runId: RunId;

@@ -43,54 +43,54 @@ function clipboardTargetFields(
   };
 }
 
-export class ClipboardApiUnavailableError extends Schema.TaggedError<ClipboardApiUnavailableError>()(
-  "ClipboardApiUnavailableError",
-  {
-    target: Schema.String,
-    displayMessage: Schema.optional(Schema.String),
-  },
-) {
+export class ClipboardApiUnavailableError extends Schema.TaggedError<
+  ClipboardApiUnavailableError,
+  { readonly brand: unique symbol }
+>()("ClipboardApiUnavailableError", {
+  target: Schema.String,
+  displayMessage: Schema.optional(Schema.String),
+}) {
   override get message(): string {
     if (this.displayMessage !== undefined) return m(this.displayMessage);
     return m(msg("Clipboard API is unavailable while copying text."));
   }
 }
 
-export class ClipboardWriteError extends Schema.TaggedError<ClipboardWriteError>()(
-  "ClipboardWriteError",
-  {
-    target: Schema.String,
-    displayMessage: Schema.optional(Schema.String),
-    cause: Schema.Defect(),
-  },
-) {
+export class ClipboardWriteError extends Schema.TaggedError<
+  ClipboardWriteError,
+  { readonly brand: unique symbol }
+>()("ClipboardWriteError", {
+  target: Schema.String,
+  displayMessage: Schema.optional(Schema.String),
+  cause: Schema.Defect(),
+}) {
   override get message(): string {
     if (this.displayMessage !== undefined) return m(this.displayMessage);
     return m(msg("Failed to copy text to the clipboard."));
   }
 }
 
-export class ClipboardReadUnavailableError extends Schema.TaggedError<ClipboardReadUnavailableError>()(
-  "ClipboardReadUnavailableError",
-  {
-    target: Schema.String,
-    displayMessage: Schema.optional(Schema.String),
-  },
-) {
+export class ClipboardReadUnavailableError extends Schema.TaggedError<
+  ClipboardReadUnavailableError,
+  { readonly brand: unique symbol }
+>()("ClipboardReadUnavailableError", {
+  target: Schema.String,
+  displayMessage: Schema.optional(Schema.String),
+}) {
   override get message(): string {
     if (this.displayMessage !== undefined) return m(this.displayMessage);
     return m(msg("Clipboard API is unavailable while reading text."));
   }
 }
 
-export class ClipboardReadError extends Schema.TaggedError<ClipboardReadError>()(
-  "ClipboardReadError",
-  {
-    target: Schema.String,
-    displayMessage: Schema.optional(Schema.String),
-    cause: Schema.Defect(),
-  },
-) {
+export class ClipboardReadError extends Schema.TaggedError<
+  ClipboardReadError,
+  { readonly brand: unique symbol }
+>()("ClipboardReadError", {
+  target: Schema.String,
+  displayMessage: Schema.optional(Schema.String),
+  cause: Schema.Defect(),
+}) {
   override get message(): string {
     if (this.displayMessage !== undefined) return m(this.displayMessage);
     return m(msg("Failed to read text from the clipboard."));

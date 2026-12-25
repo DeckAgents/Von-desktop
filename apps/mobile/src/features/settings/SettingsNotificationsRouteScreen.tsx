@@ -2,11 +2,7 @@ import { errorDisplayMessage } from "@von/client-runtime/errors";
 import { msg, useGT, useMessages } from "gt-react-native";
 import * as Dialog from "../../components/ui/Dialog";
 import { managedCapabilityDenial } from "@von/client-runtime/contract-labels";
-import {
-  AuthRelayConfigureScope,
-  AuthRelayWriteScope,
-  type EnvironmentId,
-} from "@von/contracts";
+import { AuthRelayConfigureScope, AuthRelayWriteScope, type EnvironmentId } from "@von/contracts";
 import { readEnvironmentScope } from "../../state/session";
 import { appAtomRegistry } from "../../state/atom-registry";
 import { serverEnvironment } from "../../state/server";

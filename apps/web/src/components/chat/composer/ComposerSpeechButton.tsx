@@ -163,13 +163,9 @@ export function ComposerSpeechButton(props: {
           if (phase === "recording") props.onStop();
           else if (idle) props.onStart();
         }}
-        className={cn(
-          "shrink-0",
-          active && "text-primary hover:text-primary",
-          isError && "text-destructive hover:text-destructive",
-        )}
+        className="shrink-0"
       >
-        <MicIcon />
+        <MicIcon className={cn(active && "text-primary", isError && "text-destructive")} />
       </Button>
     </ShortcutTooltip>
   );

@@ -166,20 +166,6 @@ const imageProps = {
           </a>
         </div>
       </section>
-
-      <section class="platform-section platform-section--cli" data-rise style="--d:420ms">
-        <div class="platform-header">
-          <svg class="platform-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7l5 5-5 5M12 17h7"/></svg>
-          <h2 class="platform-name">{t.terminal}</h2>
-        </div>
-        <code class="cli-line cli-line--stable">curl -fsSL https://deckcode.app/install.sh | sh</code>
-        <code class="cli-line cli-line--stable">irm https://deckcode.app/install.ps1 | iex</code>
-        <code class="cli-line cli-line--nightly">curl -fsSL https://deckcode.app/install.sh | DECKCODE_CHANNEL=nightly sh</code>
-        <code class="cli-line cli-line--nightly">$env:DECKCODE_CHANNEL="nightly"; irm https://deckcode.app/install.ps1 | iex</code>
-        <p class="cli-note">{t.tryOnce}</p>
-        <code class="cli-line cli-line--stable">npx deck@latest</code>
-        <code class="cli-line cli-line--nightly">npx deck@nightly</code>
-      </section>
     </div>
 
     <p class="releases-link" data-rise style="--d:480ms">
@@ -449,15 +435,6 @@ const imageProps = {
     display: none;
   }
 
-  .cli-line--nightly,
-  .download-page[data-channel="nightly"] .cli-line--stable {
-    display: none;
-  }
-
-  .download-page[data-channel="nightly"] .cli-line--nightly {
-    display: block;
-  }
-
   .platform-header {
     display: flex;
     align-items: center;
@@ -478,24 +455,6 @@ const imageProps = {
     font-size: 1.1rem;
     letter-spacing: -0.01em;
   }
-
-  .cli-note {
-    color: var(--fg-muted);
-    font-size: 0.85rem;
-    margin-top: 0.5rem;
-  }
-
-  .cli-line {
-    align-self: flex-start;
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    padding: 0.6rem 0.9rem;
-    border-radius: 10px;
-    border: 1px solid rgba(105, 111, 234, 0.35);
-    background: rgba(21, 20, 67, 0.3);
-    color: var(--fg);
-  }
-
 
   .download-cards {
     display: grid;

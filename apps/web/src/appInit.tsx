@@ -1,15 +1,14 @@
-import {
-  scopedThreadKey,
-  scopeProjectRef,
-  scopeThreadRef,
-} from "@von/client-runtime/environment";
+import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@von/client-runtime/environment";
 import type { ScopedThreadRef } from "@von/contracts";
 import type { ClientSettings } from "@von/contracts/settings";
 import { createBrowserHistory, createHashHistory } from "@tanstack/react-router";
 import * as Schema from "effect/Schema";
 
 import { applyAppearanceContrast } from "./theme/appearanceContrast";
-import { applyAppearanceFontVariables, TYPOGRAPHY_ADVANCED_STORAGE_KEY } from "./theme/appearanceFonts";
+import {
+  applyAppearanceFontVariables,
+  TYPOGRAPHY_ADVANCED_STORAGE_KEY,
+} from "./theme/appearanceFonts";
 import { startElectronBrowserHost } from "./browser/ElectronBrowserHost";
 import { startBrowserProfileReporting } from "./browser/BrowserProfileReporter";
 import { startPreviewTitleRecording } from "./stores/browserHistoryStore";

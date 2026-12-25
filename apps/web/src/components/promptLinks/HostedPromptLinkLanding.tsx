@@ -1,8 +1,4 @@
-import {
-  type LinkedPrompt,
-  promptLinkAppPath,
-  promptLinkDeepLink,
-} from "@von/shared/promptLinks";
+import { type LinkedPrompt, promptLinkAppPath, promptLinkDeepLink } from "@von/shared/promptLinks";
 import { parseNewThreadLink, parseThreadLinkPrompt } from "@von/shared/promptLinksCopy";
 import { useLocation } from "@tanstack/react-router";
 import * as Schema from "effect/Schema";

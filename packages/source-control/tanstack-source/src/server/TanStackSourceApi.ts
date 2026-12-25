@@ -26,18 +26,18 @@ export const TanStackSourceApiFailure = Schema.Literals([
   "failed",
 ]);
 
-export class TanStackSourceApiError extends Schema.TaggedError<TanStackSourceApiError>()(
-  "TanStackSourceApiError",
-  {
-    host: Schema.String,
-    operation: Schema.String,
-    status: Schema.NullOr(Schema.Int),
-    reason: TanStackSourceApiFailure,
-    detail: Schema.String,
-    retryAt: Schema.optional(Schema.Number),
-    cause: Schema.optional(Schema.Defect()),
-  },
-) {
+export class TanStackSourceApiError extends Schema.TaggedError<
+  TanStackSourceApiError,
+  { readonly brand: unique symbol }
+>()("TanStackSourceApiError", {
+  host: Schema.String,
+  operation: Schema.String,
+  status: Schema.NullOr(Schema.Int),
+  reason: TanStackSourceApiFailure,
+  detail: Schema.String,
+  retryAt: Schema.optional(Schema.Number),
+  cause: Schema.optional(Schema.Defect()),
+}) {
   override get message(): string {
     return `TanStack Source ${this.operation} failed on ${this.host}: ${this.detail}`;
   }

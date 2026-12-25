@@ -10,12 +10,7 @@ import {
 } from "@von/client-runtime/workflows";
 import { scopeThreadRef } from "@von/client-runtime/environment";
 import { resolveLinkedThreadOpen } from "@von/client-runtime/linked-thread";
-import {
-  EnvironmentId,
-  ThreadId,
-  type ScopedThreadRef,
-  type WorkflowStep,
-} from "@von/contracts";
+import { EnvironmentId, ThreadId, type ScopedThreadRef, type WorkflowStep } from "@von/contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,

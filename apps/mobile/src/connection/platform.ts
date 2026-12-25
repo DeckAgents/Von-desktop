@@ -5,10 +5,7 @@ import {
   Connectivity,
   Wakeups,
 } from "@von/client-runtime/connection";
-import {
-  managedRelayAccountChanges,
-  managedRelaySessionAtom,
-} from "@von/client-runtime/relay";
+import { managedRelayAccountChanges, managedRelaySessionAtom } from "@von/client-runtime/relay";
 import * as Clock from "effect/Clock";
 import { msg } from "gt-react-native";
 import { m } from "../i18n/messages";

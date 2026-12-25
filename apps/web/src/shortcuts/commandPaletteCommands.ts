@@ -12,7 +12,10 @@ import { getThemeSnapshot, setAppearanceMode } from "../hooks/useTheme";
 import { m } from "../i18n/messages";
 import { selectActiveRightPanel, useRightPanelStore } from "../stores/rightPanelStore";
 import { type CommandHandler, type CommandScopeOptions, registerCommands } from "./dispatcher";
-import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../stores/terminalUiStateStore";
+import {
+  selectThreadTerminalUiState,
+  useTerminalUiStateStore,
+} from "../stores/terminalUiStateStore";
 import { resolveThreadRouteTarget } from "../utils/threadRoutes";
 
 function consume(event: KeyboardEvent): void {

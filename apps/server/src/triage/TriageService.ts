@@ -27,7 +27,7 @@ const GIT_ENV = {
   LANGUAGE: "C",
 } satisfies NodeJS.ProcessEnv;
 
-/** Starts in-app triage sessions: the same files `deck triage` writes, plus a source clone. */
+/** Starts in-app triage sessions: writes session files and clones the matching source. */
 export class TriageService extends Context.Service<
   TriageService,
   {

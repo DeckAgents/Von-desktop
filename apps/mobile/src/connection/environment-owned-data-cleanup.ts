@@ -10,10 +10,10 @@ import { clearThreadOutboxEnvironment } from "../state/thread-outbox-removal";
 import { clearComposerDraftsEnvironment } from "../state/use-composer-drafts";
 import { mobileThreadTriageOutboxStore } from "../state/thread-triage-outbox-storage";
 
-class EnvironmentOwnedDataClearError extends Schema.TaggedError<EnvironmentOwnedDataClearError>()(
-  "EnvironmentOwnedDataClearError",
-  { cause: Schema.Defect() },
-) {}
+class EnvironmentOwnedDataClearError extends Schema.TaggedError<
+  EnvironmentOwnedDataClearError,
+  { readonly brand: unique symbol }
+>()("EnvironmentOwnedDataClearError", { cause: Schema.Defect() }) {}
 
 export const layer = Layer.succeed(
   Persistence.EnvironmentOwnedDataCleanup,

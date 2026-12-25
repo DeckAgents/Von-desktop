@@ -30,7 +30,10 @@ import { isPreviewFocused } from "../../lib/previewFocus";
 import { isTerminalFocused } from "../../lib/terminalFocus";
 import { isModelPickerOpen } from "../../models/modelPickerVisibility";
 import { selectActiveRightPanel, useRightPanelStore } from "../../stores/rightPanelStore";
-import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../../stores/terminalUiStateStore";
+import {
+  selectThreadTerminalUiState,
+  useTerminalUiStateStore,
+} from "../../stores/terminalUiStateStore";
 import { cn, isMacPlatform } from "../../lib/utils";
 import { primaryServerKeybindingsAtom } from "../../state/server";
 import { useEnvironmentIdentificationMode } from "../../hooks/useSettings";

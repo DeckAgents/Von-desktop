@@ -8,7 +8,11 @@ import {
 } from "@von/contracts";
 import { parseKeybindingShortcut } from "@von/shared/keybindings";
 
-import { formatShortcutKeyLabel, formatShortcutLabel, shortcutConflictKey } from "../utils/keybindings";
+import {
+  formatShortcutKeyLabel,
+  formatShortcutLabel,
+  shortcutConflictKey,
+} from "../utils/keybindings";
 import { isMacPlatform, isWindowsPlatform } from "./utils";
 
 const DESKTOP_KEY_ALIASES: Readonly<Record<string, string>> = {

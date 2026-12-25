@@ -10,7 +10,10 @@ import {
   dismissProviderStatusBannerForSession,
   ProviderStatusBanner,
 } from "../model-picker/ProviderStatusBanner";
-import { dismissThreadErrorBannerForSession, ThreadErrorBanner } from "../details/ThreadErrorBanner";
+import {
+  dismissThreadErrorBannerForSession,
+  ThreadErrorBanner,
+} from "../details/ThreadErrorBanner";
 import type { FallbackModelOption } from "../details/threadRecovery.logic";
 
 /**

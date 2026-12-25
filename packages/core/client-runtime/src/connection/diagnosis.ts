@@ -196,12 +196,6 @@ function steps(
                 { host },
               ),
             ),
-        resolve(
-          msg("Or run `deck auth connect-device approve {code}` on {host}.", {
-            code: code ?? "<code>",
-            host,
-          }),
-        ),
       ];
     }
     case "outdated":

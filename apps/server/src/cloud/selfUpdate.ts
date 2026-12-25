@@ -198,7 +198,7 @@ export const make = Effect.fn("cloud.server_self_update.make")(function* () {
     const launcherProtocol = launcher.protocol;
     if (capability === null || launcherProtocol === undefined) {
       return yield* failWith(
-        "Remote updates require the Von background service. Run `deck service install` on the server machine.",
+        "Remote updates require the Von background service to be installed on the server machine.",
       );
     }
 

@@ -96,13 +96,13 @@ export const ResearchSaveReportResult = Schema.Struct({
 });
 export type ResearchSaveReportResult = typeof ResearchSaveReportResult.Type;
 
-export class ResearchRequestError extends Schema.TaggedError<ResearchRequestError>()(
-  "ResearchRequestError",
-  {
-    operation: Schema.String,
-    detail: Schema.String,
-  },
-) {
+export class ResearchRequestError extends Schema.TaggedError<
+  ResearchRequestError,
+  { readonly brand: unique symbol }
+>()("ResearchRequestError", {
+  operation: Schema.String,
+  detail: Schema.String,
+}) {
   override get message(): string {
     return `Research request '${this.operation}' failed: ${this.detail}`;
   }

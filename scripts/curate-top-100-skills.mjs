@@ -44,102 +44,78 @@ const EXCLUDED_NAMES = new Set([
   "a2acardlint",
 ]);
 
-function normalizeName(name) {
-  return name.toLowerCase().replace(/[^a-z0-9]+/g, "");
-}
+const normalizeName = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "");
 
 function scoreSkill(skill) {
   if (EXCLUDED_NAMES.has(normalizeName(skill.name))) return -1000;
-  let score = 0;
-  if (TIER1_REPOS.has(skill.repo)) score += 100;
-  else if (TIER2_REPOS.has(skill.repo)) score += 70;
-  else if (skill.repo === "ComposioHQ/awesome-claude-skills") score += 40;
-  else score += 10;
+  let score = TIER1_REPOS.has(skill.repo)
+    ? 100
+    : TIER2_REPOS.has(skill.repo)
+      ? 70
+      : skill.repo === "ComposioHQ/awesome-claude-skills"
+        ? 40
+        : 10;
 
   if (skill.featured) score += 15;
-  if (skill.description && skill.description.length >= 50) score += 20;
-  else if (!skill.description || skill.description.length < 20) score -= 50;
-
-  // Prefer concise, clean names over deeply nested or long slug names
+  const desc = skill.description ?? "";
+  if (desc.length >= 50) score += 20;
+  else if (desc.length < 20) score -= 50;
   if (skill.name.length <= 30) score += 5;
   if (skill.subPath && skill.subPath.split("/").length <= 3) score += 5;
-
-  // Penalize noisy/placeholder descriptions
-  const descLower = (skill.description || "").toLowerCase();
+  const descLower = desc.toLowerCase();
   if (descLower.includes("todo") || descLower.includes("placeholder")) score -= 40;
-
   return score;
 }
 
 async function main() {
-  const raw = await NodeFSP.readFile(INDEX_FILE, "utf8");
-  const all = JSON.parse(raw);
-
-  // Deduplicate by normalized name, keeping the highest-scored version
+  const all = JSON.parse(await NodeFSP.readFile(INDEX_FILE, "utf8"));
   const bestByName = new Map();
   for (const skill of all) {
     const key = normalizeName(skill.name);
     if (!key) continue;
-    const s = scoreSkill(skill);
+    const score = scoreSkill(skill);
     const existing = bestByName.get(key);
-    if (!existing || s > existing.score) {
-      bestByName.set(key, { skill, score: s });
-    }
+    if (!existing || score > existing.score) bestByName.set(key, { skill, score });
   }
 
-  const byCategory = {};
-  for (const cat of Object.keys(CATEGORY_QUOTAS)) {
-    byCategory[cat] = [];
-  }
-
-  for (const { skill, score } of bestByName.values()) {
-    if (byCategory[skill.category]) {
-      byCategory[skill.category].push({ skill, score });
-    }
+  const byCategory = new Map(Object.keys(CATEGORY_QUOTAS).map((cat) => [cat, []]));
+  for (const entry of bestByName.values()) {
+    byCategory.get(entry.skill.category)?.push(entry);
   }
 
   const selected = [];
   for (const [cat, quota] of Object.entries(CATEGORY_QUOTAS)) {
-    const pool = byCategory[cat] || [];
-    pool.sort((a, b) => b.score - a.score || a.skill.name.localeCompare(b.skill.name));
-
-    // Also cap per-repo inside each category (max 5 from same repo except tier1) so it covers all angles
+    const pool = (byCategory.get(cat) ?? []).sort(
+      (a, b) => b.score - a.score || a.skill.name.localeCompare(b.skill.name),
+    );
     const repoCount = new Map();
     const picked = [];
+    const overflow = [];
     for (const entry of pool) {
       if (picked.length >= quota) break;
-      const r = entry.skill.repo;
-      const maxPerRepo = TIER1_REPOS.has(r) ? 8 : 4;
-      const count = repoCount.get(r) || 0;
-      if (count >= maxPerRepo) continue;
-      repoCount.set(r, count + 1);
+      const maxPerRepo = TIER1_REPOS.has(entry.skill.repo) ? 8 : 4;
+      const count = repoCount.get(entry.skill.repo) ?? 0;
+      if (count >= maxPerRepo) {
+        overflow.push(entry.skill);
+        continue;
+      }
+      repoCount.set(entry.skill.repo, count + 1);
       picked.push(entry.skill);
     }
-
-    // Backfill if repo cap left us short
     if (picked.length < quota) {
-      const pickedIds = new Set(picked.map((p) => p.id));
-      for (const entry of pool) {
-        if (picked.length >= quota) break;
-        if (!pickedIds.has(entry.skill.id)) {
-          picked.push(entry.skill);
-        }
-      }
+      picked.push(...overflow.slice(0, quota - picked.length));
     }
-
     selected.push(...picked);
   }
 
-  await NodeFSP.writeFile(INDEX_FILE, JSON.stringify(selected, null, 2) + "\n", "utf8");
-
-  console.log(`Curated ${selected.length} skills into ${INDEX_FILE}\n`);
+  await NodeFSP.writeFile(INDEX_FILE, `${JSON.stringify(selected, null, 2)}\n`, "utf8");
+  console.log(`Curated ${selected.length} skills into ${INDEX_FILE}`);
   for (const cat of Object.keys(CATEGORY_QUOTAS)) {
     const items = selected.filter((s) => s.category === cat);
-    console.log(`=== ${cat.toUpperCase()} (${items.length}) ===`);
+    console.log(`\n${cat} (${items.length}):`);
     items.forEach((s, i) => {
       console.log(`  ${i + 1}. ${s.name} (${s.repo}) — ${s.description.slice(0, 85)}`);
     });
-    console.log("");
   }
 }
 

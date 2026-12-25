@@ -1,9 +1,6 @@
 import { modelChipIcon } from "../lib/contextChipIconSource";
 import { useMemo } from "react";
-import {
-  assistantCitationLabel,
-  parseAssistantCitationHref,
-} from "@von/shared/assistantCitations";
+import { assistantCitationLabel, parseAssistantCitationHref } from "@von/shared/assistantCitations";
 import { Image } from "react-native";
 import type { LinkPillContent, MarkdownStyle } from "react-native-enriched-markdown";
 import type { ComposerContextRecord } from "@von/contracts";

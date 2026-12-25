@@ -25,9 +25,9 @@ const REPOS = [
 ];
 
 const CATEGORY_RULES = [
-  {
-    category: "token_saving",
-    keywords: [
+  [
+    "token_saving",
+    [
       "token-saving",
       "token saving",
       "token efficiency",
@@ -41,10 +41,10 @@ const CATEGORY_RULES = [
       "parallel-agents",
       "vercel-optimize",
     ],
-  },
-  {
-    category: "security",
-    keywords: [
+  ],
+  [
+    "security",
+    [
       "security",
       "vulnerability",
       "pentest",
@@ -61,10 +61,10 @@ const CATEGORY_RULES = [
       "taint",
       "auditor",
     ],
-  },
-  {
-    category: "law",
-    keywords: [
+  ],
+  [
+    "law",
+    [
       "legal",
       "law",
       "contract",
@@ -79,10 +79,10 @@ const CATEGORY_RULES = [
       "patent",
       "compliance",
     ],
-  },
-  {
-    category: "design",
-    keywords: [
+  ],
+  [
+    "design",
+    [
       "design",
       "ui",
       "ux",
@@ -101,10 +101,10 @@ const CATEGORY_RULES = [
       "typography",
       "web-design",
     ],
-  },
-  {
-    category: "docs_writing",
-    keywords: [
+  ],
+  [
+    "docs_writing",
+    [
       "docx",
       "pdf",
       "pptx",
@@ -122,10 +122,10 @@ const CATEGORY_RULES = [
       "spreadsheet",
       "presentation",
     ],
-  },
-  {
-    category: "data_ai",
-    keywords: [
+  ],
+  [
+    "data_ai",
+    [
       "sql",
       "postgres",
       "supabase",
@@ -143,10 +143,10 @@ const CATEGORY_RULES = [
       "machine learning",
       "trackio",
     ],
-  },
-  {
-    category: "software",
-    keywords: [
+  ],
+  [
+    "software",
+    [
       "code",
       "git",
       "commit",
@@ -174,62 +174,44 @@ const CATEGORY_RULES = [
       "wrangler",
       "devcontainer",
     ],
-  },
-];
+  ],
+].map(([category, keywords]) => ({
+  category,
+  patterns: keywords.map(
+    (kw) =>
+      new RegExp(`(^|[^a-z0-9])${kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`, "i"),
+  ),
+}));
 
 function classifySkill(name, description, subPath) {
   const haystack = `${name} ${description} ${subPath}`.toLowerCase();
-  for (const rule of CATEGORY_RULES) {
-    for (const kw of rule.keywords) {
-      const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      const re = new RegExp(`(^|[^a-z0-9])${escaped}([^a-z0-9]|$)`, "i");
-      if (re.test(haystack)) {
-        return rule.category;
-      }
-    }
-  }
-  return "other";
+  return (
+    CATEGORY_RULES.find((rule) => rule.patterns.some((re) => re.test(haystack)))?.category ??
+    "other"
+  );
 }
 
 function parseFrontmatter(raw, fallbackName) {
   const match = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(raw);
-  if (!match) {
-    return { name: fallbackName, description: "" };
-  }
+  if (!match) return { name: fallbackName, description: "" };
   const fm = match[1];
-  const nameMatch = /^name:\s*["']?(.+?)["']?\s*$/m.exec(fm);
-  const descMatch = /^description:\s*["']?(.+?)["']?\s*$/m.exec(fm);
-  let description = descMatch ? descMatch[1].trim() : "";
+  const name = /^name:\s*["']?(.+?)["']?\s*$/m.exec(fm)?.[1].trim() || fallbackName;
+  let description = /^description:\s*["']?(.+?)["']?\s*$/m.exec(fm)?.[1].trim() ?? "";
   if (description === "|" || description === ">") {
     const blockMatch = /^description:\s*[|>]\s*\r?\n((?:\s+.+\r?\n?)+)/m.exec(fm);
-    if (blockMatch) {
-      description = blockMatch[1].replace(/\s+/g, " ").trim();
-    } else {
-      description = "";
-    }
+    description = blockMatch ? blockMatch[1].replace(/\s+/g, " ").trim() : "";
   }
-  return {
-    name: (nameMatch ? nameMatch[1].trim() : fallbackName) || fallbackName,
-    description,
-  };
+  return { name, description };
 }
 
-async function fetchJson(url) {
+async function fetchUrl(url, includeAuth = false) {
   const headers = { "User-Agent": "deck-code-skills-indexer" };
-  if (process.env.GITHUB_TOKEN) {
+  if (includeAuth && process.env.GITHUB_TOKEN) {
     headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   }
   const res = await fetch(url, { headers });
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status} for ${url}`);
-  }
-  return res.json();
-}
-
-async function fetchText(url) {
-  const res = await fetch(url, { headers: { "User-Agent": "deck-code-skills-indexer" } });
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-  return res.text();
+  return res;
 }
 
 async function crawlRepo({ owner, repo, author, featured }) {
@@ -237,21 +219,31 @@ async function crawlRepo({ owner, repo, author, featured }) {
   let branch = "main";
   let treeData;
   try {
-    const repoInfo = await fetchJson(`https://api.github.com/repos/${repoFull}`);
+    const repoInfo = await (
+      await fetchUrl(`https://api.github.com/repos/${repoFull}`, true)
+    ).json();
     branch = repoInfo.default_branch || "main";
-    treeData = await fetchJson(
-      `https://api.github.com/repos/${repoFull}/git/trees/${branch}?recursive=1`,
-    );
+    treeData = await (
+      await fetchUrl(
+        `https://api.github.com/repos/${repoFull}/git/trees/${branch}?recursive=1`,
+        true,
+      )
+    ).json();
   } catch (err) {
     console.warn(`[skip] ${repoFull}: ${err.message}`);
     return [];
   }
 
-  const allPaths = new Set((treeData.tree || []).map((item) => item.path));
-  const skillFiles = (treeData.tree || []).filter(
+  const tree = treeData.tree || [];
+  const scriptRoots = new Set();
+  for (const item of tree) {
+    const marker = item.path.indexOf("/scripts/");
+    if (item.path.startsWith("scripts/")) scriptRoots.add("scripts/");
+    else if (marker !== -1) scriptRoots.add(item.path.slice(0, marker + "/scripts/".length));
+  }
+  const skillFiles = tree.filter(
     (item) => item.type === "blob" && /(^|\/)SKILL\.md$/i.test(item.path),
   );
-
   console.log(`[found] ${repoFull} (${branch}): ${skillFiles.length} skills`);
 
   const results = [];
@@ -260,23 +252,18 @@ async function crawlRepo({ owner, repo, author, featured }) {
     if (i > 0 && i % 1200 === 0) {
       console.log(`  ... ${repoFull}: ${i}/${skillFiles.length}`);
     }
-    const batch = skillFiles.slice(i, i + BATCH_SIZE);
     const batchResults = await Promise.all(
-      batch.map(async (file) => {
+      skillFiles.slice(i, i + BATCH_SIZE).map(async (file) => {
         const subPath = file.path.replace(/(^|\/)SKILL\.md$/i, "");
         const fallbackName = subPath.split("/").filter(Boolean).pop() || repo;
         const rawSkillUrl = `https://raw.githubusercontent.com/${repoFull}/${branch}/${file.path}`;
         const sourceUrl = subPath
           ? `https://github.com/${repoFull}/tree/${branch}/${subPath}`
           : `https://github.com/${repoFull}/blob/${branch}/${file.path}`;
-
         try {
-          const raw = await fetchText(rawSkillUrl);
+          const raw = await (await fetchUrl(rawSkillUrl)).text();
           const { name, description } = parseFrontmatter(raw, fallbackName);
-          const prefix = subPath ? `${subPath}/scripts/` : "scripts/";
-          const hasScripts = Array.from(allPaths).some((p) => p.startsWith(prefix));
           const category = classifySkill(name, description, subPath);
-
           return {
             id: `${repoFull}:${subPath || "root"}`.toLowerCase(),
             name,
@@ -289,37 +276,31 @@ async function crawlRepo({ owner, repo, author, featured }) {
             rawSkillUrl,
             tags: [category, author.toLowerCase()],
             featured,
-            hasScripts,
+            hasScripts: scriptRoots.has(subPath ? `${subPath}/scripts/` : "scripts/"),
           };
         } catch {
           return null;
         }
       }),
     );
-    for (const item of batchResults) {
-      if (item) results.push(item);
-    }
+    results.push(...batchResults.filter(Boolean));
   }
   return results;
 }
 
 async function main() {
-  const allSkills = [];
   const seenIds = new Set();
-
+  const allSkills = [];
   for (const repoSpec of REPOS) {
-    const items = await crawlRepo(repoSpec);
-    for (const item of items) {
-      if (!seenIds.has(item.id)) {
-        seenIds.add(item.id);
-        allSkills.push(item);
-      }
+    for (const item of await crawlRepo(repoSpec)) {
+      if (seenIds.has(item.id)) continue;
+      seenIds.add(item.id);
+      allSkills.push(item);
     }
   }
-
   await NodeFSP.mkdir(NodePath.dirname(OUT_FILE), { recursive: true });
-  await NodeFSP.writeFile(OUT_FILE, JSON.stringify(allSkills, null, 2) + "\n", "utf8");
-  console.log(`\nWrote ${allSkills.length} skills to ${OUT_FILE}`);
+  await NodeFSP.writeFile(OUT_FILE, `${JSON.stringify(allSkills, null, 2)}\n`, "utf8");
+  console.log(`Wrote ${allSkills.length} skills to ${OUT_FILE}`);
 }
 
 main().catch((err) => {

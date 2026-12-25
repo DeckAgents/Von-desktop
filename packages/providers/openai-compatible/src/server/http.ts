@@ -17,14 +17,14 @@ export interface OpenAICompatibleConnection {
   readonly apiKey: string;
 }
 
-export class OpenAICompatibleHttpError extends Schema.TaggedError<OpenAICompatibleHttpError>()(
-  "OpenAICompatibleHttpError",
-  {
-    detail: Schema.String,
-    status: Schema.optional(Schema.Number),
-    cause: Schema.optional(Schema.Defect()),
-  },
-) {
+export class OpenAICompatibleHttpError extends Schema.TaggedError<
+  OpenAICompatibleHttpError,
+  { readonly brand: unique symbol }
+>()("OpenAICompatibleHttpError", {
+  detail: Schema.String,
+  status: Schema.optional(Schema.Number),
+  cause: Schema.optional(Schema.Defect()),
+}) {
   override get message(): string {
     return this.detail;
   }
@@ -129,22 +129,25 @@ function describeStatus(status: number, message: string | undefined): string {
   return `OpenAI-compatible endpoint ${reason}${detail ? `: ${detail}` : "."}`;
 }
 
-function executeRequest(request: HttpClientRequest.HttpClientRequest) {
-  return Effect.gen(function* () {
-    const http = yield* HttpClient.HttpClient;
-    return yield* http.execute(request).pipe(
-      Effect.provideService(FetchHttpClient.RequestInit, { redirect: "error" }),
-      Effect.provideService(HttpClient.TracerPropagationEnabled, false),
-      Effect.mapError(
-        (cause) =>
-          new OpenAICompatibleHttpError({
-            detail: "Could not reach the OpenAI-compatible endpoint. Check the Base URL.",
-            cause,
-          }),
-      ),
-    );
-  });
-}
+const decodeModelListResponse = Schema.decodeUnknownEffect(ModelListResponse);
+const decodeChatCompletionResponse = Schema.decodeUnknownEffect(ChatCompletionResponse);
+
+const executeRequest = Effect.fn("OpenAICompatible.executeRequest")(function* (
+  request: HttpClientRequest.HttpClientRequest,
+) {
+  const http = yield* HttpClient.HttpClient;
+  return yield* http.execute(request).pipe(
+    Effect.provideService(FetchHttpClient.RequestInit, { redirect: "error" }),
+    Effect.provideService(HttpClient.TracerPropagationEnabled, false),
+    Effect.mapError(
+      (cause) =>
+        new OpenAICompatibleHttpError({
+          detail: "Could not reach the OpenAI-compatible endpoint. Check the Base URL.",
+          cause,
+        }),
+    ),
+  );
+});
 
 function readErrorResponse(response: HttpClientResponse.HttpClientResponse) {
   return response.json.pipe(
@@ -187,7 +190,7 @@ export const listOpenAICompatibleModels = Effect.fn("OpenAICompatible.listModels
         }),
     ),
   );
-  const decoded = yield* Schema.decodeUnknownEffect(ModelListResponse)(body).pipe(
+  const decoded = yield* decodeModelListResponse(body).pipe(
     Effect.mapError(
       (cause) =>
         new OpenAICompatibleHttpError({
@@ -247,7 +250,7 @@ export const createChatCompletion = Effect.fn("OpenAICompatible.createChatComple
         }),
     ),
   );
-  const decoded = yield* Schema.decodeUnknownEffect(ChatCompletionResponse)(body).pipe(
+  const decoded = yield* decodeChatCompletionResponse(body).pipe(
     Effect.mapError(
       (cause) =>
         new OpenAICompatibleHttpError({
@@ -314,7 +317,7 @@ export const streamChatCompletion = Effect.fn("OpenAICompatible.streamChatComple
           }),
       ),
     );
-    const decoded = yield* Schema.decodeUnknownEffect(ChatCompletionResponse)(body).pipe(
+    const decoded = yield* decodeChatCompletionResponse(body).pipe(
       Effect.mapError(
         (cause) =>
           new OpenAICompatibleHttpError({

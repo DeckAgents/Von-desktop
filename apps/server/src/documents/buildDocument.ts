@@ -1,8 +1,4 @@
-import {
-  DocumentBuildError,
-  type CreateDocumentInput,
-  type DocumentContent,
-} from "@von/contracts";
+import { DocumentBuildError, type CreateDocumentInput, type DocumentContent } from "@von/contracts";
 import * as Schema from "effect/Schema";
 
 import { buildDocx } from "./buildDocx.ts";

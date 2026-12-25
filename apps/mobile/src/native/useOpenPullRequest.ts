@@ -1,8 +1,5 @@
 import { useNavigation, useRoute, StackActions } from "@react-navigation/native";
-import {
-  isStandaloneIssueLink,
-  resolveIssueLinkTarget,
-} from "@von/client-runtime/issue-links";
+import { isStandaloneIssueLink, resolveIssueLinkTarget } from "@von/client-runtime/issue-links";
 import {
   nativePullRequestDestination,
   pullRequestCandidateForIssueLink,

@@ -700,6 +700,7 @@ export function remarkAssistantInsights(this: Processor) {
       return output;
     });
     if (starts.size === 0) return;
+    // oxlint-disable-next-line oxc/no-this-in-exported-function -- unified/remark binds Processor to `this`.
     const parsed = this.parse(lines.join("")) as Root;
     const restorePosition = (node: RootContent | PhrasingContent) => {
       if (node.position) {

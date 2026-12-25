@@ -1,17 +1,15 @@
 import { createModelCapabilities } from "@von/shared/model";
-import { resolveProviderProbeTimeoutMs } from "@von/provider-core/server/snapshotProbe";
 import { ServerProviderModel } from "@von/contracts";
 import { OpenAICompatibleSettings } from "../settings.ts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
-import * as Schema from "effect/Schema";
 
 import {
   buildServerProvider,
   providerModelsFromSettings,
   type ProviderProbeResult,
 } from "@von/provider-core/server/snapshotProbe";
-import { listOpenAICompatibleModels, normalizeBaseUrl } from "./http.ts";
+import { listOpenAICompatibleModels } from "./http.ts";
 
 const PRESENTATION = {
   displayName: "OpenAI Compatible",

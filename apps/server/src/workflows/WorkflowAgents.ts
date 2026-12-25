@@ -12,10 +12,10 @@ import * as Schema from "effect/Schema";
 
 import type { IssueAddress } from "./WorkflowForge.ts";
 
-export class WorkflowAgentError extends Schema.TaggedError<WorkflowAgentError>()(
-  "WorkflowAgentError",
-  { reason: Schema.String },
-) {
+export class WorkflowAgentError extends Schema.TaggedError<
+  WorkflowAgentError,
+  { readonly brand: unique symbol }
+>()("WorkflowAgentError", { reason: Schema.String }) {
   override get message(): string {
     return this.reason;
   }

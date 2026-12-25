@@ -1,7 +1,4 @@
-import {
-  type SideThreadOpenIntent,
-  sideThreadOpenIntentOf,
-} from "@von/client-runtime/side-thread";
+import { type SideThreadOpenIntent, sideThreadOpenIntentOf } from "@von/client-runtime/side-thread";
 import { useGT } from "gt-react";
 import { createContext, use, type KeyboardEvent, type MouseEvent } from "react";
 

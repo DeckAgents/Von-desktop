@@ -1145,10 +1145,13 @@ function CheckoutGitActionsControl({
   const pullAction = useVcsPullAction(sourceControlScope);
   const draftChanges = useAtomCommand(gitEnvironment.draftChanges);
 
+  // oxlint-disable-next-line deckcode/no-unreasoned-state-sync -- Drafts commit/PR text from git when the dialog opens.
   useEffect(() => {
     if (!isCommitDialogOpen || activeEnvironmentId === null || gitCwd === null) return;
     let cancelled = false;
-    setIsDraftingDialog(true);
+    queueMicrotask(() => {
+      if (!cancelled) setIsDraftingDialog(true);
+    });
     void draftChanges({
       environmentId: activeEnvironmentId,
       input: {

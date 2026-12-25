@@ -11,15 +11,15 @@ import { DeckProjectFileFromJson } from "@von/shared/deckProjectFile";
 
 const decodeT3ProjectFileJson = Schema.decodeEffect(DeckProjectFileFromJson);
 
-export class DeckProjectFileLoadError extends Schema.TaggedError<DeckProjectFileLoadError>()(
-  "DeckProjectFileLoadError",
-  {
-    operation: Schema.Literals(["read", "decode"]),
-    workspaceRoot: Schema.String,
-    filePath: Schema.String,
-    cause: Schema.Defect(),
-  },
-) {
+export class DeckProjectFileLoadError extends Schema.TaggedError<
+  DeckProjectFileLoadError,
+  { readonly brand: unique symbol }
+>()("DeckProjectFileLoadError", {
+  operation: Schema.Literals(["read", "decode"]),
+  workspaceRoot: Schema.String,
+  filePath: Schema.String,
+  cause: Schema.Defect(),
+}) {
   override get message(): string {
     return `Failed to ${this.operation} ${DECK_PROJECT_FILE_NAME} at ${this.filePath}.`;
   }

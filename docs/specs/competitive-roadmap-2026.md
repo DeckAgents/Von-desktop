@@ -218,7 +218,6 @@ Ordered by impact on the daily loop. Each is scoped to be shippable without rewr
 - Built on `useMultipleModelSend`, `startFanoutThread`, worktree creation, and `usage`.
 - New `race` command in the composer and a `/_chat/race` route.
 - Store race metadata on threads; comparison view reuses `DiffPanel`.
-- Add an eval runner CLI (`deck bench`) that replays tasks and emits JSON.
 
 **Effort:** 3 weeks. **Metric:** % races where a winner is merged; cost delta vs single run; community benchmarks published.
 
@@ -355,7 +354,7 @@ Instrument these in the existing usage/telemetry pipeline; keep local-only mode 
 **Weeks 9–12 — leverage**
 
 - Cross-model review + reviewer verdict cards.
-- Race v1 + `deck bench` CLI.
+- Race v1.
 - Router v1 (auto model selection, fallback on limits).
 - Sandbox v1 (container preset with egress allowlist).
 - Publish: benchmark post, comparison page, "bring your Claude/ChatGPT history" campaign.

@@ -1,11 +1,7 @@
 import { availableScratchWorkspaceRoot } from "@von/client-runtime/operations/projects";
 import { isScratchProject } from "@von/client-runtime/state/projects";
 import type { EnvironmentProject } from "@von/client-runtime/state/shell";
-import {
-  type EnvironmentId,
-  type ProjectId,
-  resolveEnvironmentMachineKind,
-} from "@von/contracts";
+import { type EnvironmentId, type ProjectId, resolveEnvironmentMachineKind } from "@von/contracts";
 
 import type { EnvironmentOption } from "../components/branch/BranchToolbar.logic";
 import {

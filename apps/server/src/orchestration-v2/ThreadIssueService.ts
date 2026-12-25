@@ -132,8 +132,8 @@ const make = Effect.gen(function* () {
     const refs = parseBranchIssueRefs(branch);
     if (refs.allKeys.length === 0) return;
 
-    const thread = yield* orchestrator.getThreadShell(threadId).pipe(Effect.ignore);
-    const existing = thread?.issues ?? [];
+    const thread = yield* orchestrator.getThreadShell(threadId).pipe(Effect.option);
+    const existing = Option.isSome(thread) ? (thread.value?.issues ?? []) : [];
     if (existing.some((item) => item.source === "manual")) {
       // Never override a manual link.
       return;

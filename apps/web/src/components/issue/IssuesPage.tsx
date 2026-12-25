@@ -63,7 +63,10 @@ import { SavedViewsMenu } from "~/components/layout/SavedViewsMenu";
 import { PullRequestCompactFilterMenu } from "../pullRequest/PullRequestCompactFilterMenu";
 import { PullRequestsUnavailableState } from "~/components/pullRequest/PullRequestsUnavailableState";
 import { RightPanelTabs, type RightPanelTabsHandle } from "~/components/layout/RightPanelTabs";
-import { WorkspaceBreadcrumb, WorkspaceBreadcrumbItem } from "~/components/layout/WorkspaceBreadcrumb";
+import {
+  WorkspaceBreadcrumb,
+  WorkspaceBreadcrumbItem,
+} from "~/components/layout/WorkspaceBreadcrumb";
 import { WorkspacePageContainer } from "~/components/layout/WorkspacePageContainer";
 import { WorkspacePageHeader } from "~/components/layout/WorkspacePageHeader";
 import { PanelLayoutControls } from "~/components/chat/workspace/PanelLayoutControls";
@@ -82,7 +85,7 @@ import { isCommandPaletteOpen } from "~/stores/commandPaletteBus";
 import { isElectron } from "~/env";
 import { useLiveRefresh } from "~/hooks/useLiveRefresh";
 import { resolveShortcutCommand, shortcutLabelForCommand } from "~/utils/keybindings";
-import { isTerminalFocused } from "~/lib/terminalFocus";
+import { getPageShortcutContext as getShortcutContext } from "~/lib/terminalFocus";
 import { usePanelAnimationSettings, usePanelPresence } from "~/theme/panelAnimations";
 import {
   ISSUES_PANEL_REF,
@@ -137,18 +140,6 @@ const PAGE_SIZE = 50;
 const EMPTY_SET: ReadonlySet<string> = new Set();
 const EMPTY_RECORD = {} as const;
 const EMPTY_MAP = new Map<string, string>();
-
-function getShortcutContext() {
-  return {
-    terminalFocus: isTerminalFocused(),
-    terminalOpen: false,
-    previewFocus: false,
-    previewOpen: false,
-    modelPickerOpen: false,
-    isWeb: !isElectron,
-    isDesktop: isElectron,
-  };
-}
 
 function hostOptionsFor(
   trackers: ReadonlyArray<IssueTrackerSummary>,

@@ -630,19 +630,19 @@ const MCP_APP_CAPTURE_TIMEOUT = "20 seconds";
 // Session setup and turn start requests answer promptly; silence this long means a wedged app-server.
 const CODEX_APP_SERVER_REQUEST_DEADLINE = "2 minutes";
 
-class CodexAppServerUnresponsiveError extends Schema.TaggedError<CodexAppServerUnresponsiveError>()(
-  "CodexAppServerUnresponsiveError",
-  { method: Schema.String },
-) {
+class CodexAppServerUnresponsiveError extends Schema.TaggedError<
+  CodexAppServerUnresponsiveError,
+  { readonly brand: unique symbol }
+>()("CodexAppServerUnresponsiveError", { method: Schema.String }) {
   override get message() {
     return `Codex app-server did not answer ${this.method} within ${CODEX_APP_SERVER_REQUEST_DEADLINE}.`;
   }
 }
 
-class CodexAppServerRetiredError extends Schema.TaggedError<CodexAppServerRetiredError>()(
-  "CodexAppServerRetiredError",
-  {},
-) {
+class CodexAppServerRetiredError extends Schema.TaggedError<
+  CodexAppServerRetiredError,
+  { readonly brand: unique symbol }
+>()("CodexAppServerRetiredError", {}) {
   override get message() {
     return "Codex app-server was retired and accepts no new work.";
   }
@@ -1146,10 +1146,10 @@ const isTerminalProviderTurn = (turn: OrchestrationV2ProviderTurn): boolean =>
     turn.status === "failed" ||
     turn.status === "cancelled");
 
-class CodexGoalObjectiveTooLongError extends Schema.TaggedError<CodexGoalObjectiveTooLongError>()(
-  "CodexGoalObjectiveTooLongError",
-  { length: Schema.Number, limit: Schema.Number },
-) {
+class CodexGoalObjectiveTooLongError extends Schema.TaggedError<
+  CodexGoalObjectiveTooLongError,
+  { readonly brand: unique symbol }
+>()("CodexGoalObjectiveTooLongError", { length: Schema.Number, limit: Schema.Number }) {
   override get message() {
     return `The goal objective is ${this.length} characters; Codex supports at most ${this.limit}. Shorten it and send /goal again. The current goal was not changed.`;
   }

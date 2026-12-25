@@ -66,18 +66,18 @@ export function pinnedRuntimePaths(
   };
 }
 
-export class PinnedRuntimeInstallError extends Schema.TaggedError<PinnedRuntimeInstallError>()(
-  "PinnedRuntimeInstallError",
-  {
-    step: Schema.String,
-    exitCode: Schema.optional(Schema.Number),
-    stdoutLength: Schema.optional(Schema.Number),
-    stderrLength: Schema.optional(Schema.Number),
-    httpStatus: Schema.optional(Schema.Number),
-    downloadHost: Schema.optional(Schema.String),
-    cause: Schema.optional(Schema.Defect()),
-  },
-) {
+export class PinnedRuntimeInstallError extends Schema.TaggedError<
+  PinnedRuntimeInstallError,
+  { readonly brand: unique symbol }
+>()("PinnedRuntimeInstallError", {
+  step: Schema.String,
+  exitCode: Schema.optional(Schema.Number),
+  stdoutLength: Schema.optional(Schema.Number),
+  stderrLength: Schema.optional(Schema.Number),
+  httpStatus: Schema.optional(Schema.Number),
+  downloadHost: Schema.optional(Schema.String),
+  cause: Schema.optional(Schema.Defect()),
+}) {
   override get message(): string {
     return this.exitCode === undefined
       ? `Pinned runtime install failed while ${this.step}.`
@@ -85,13 +85,13 @@ export class PinnedRuntimeInstallError extends Schema.TaggedError<PinnedRuntimeI
   }
 }
 
-export class PinnedRuntimePreflightBlockedError extends Schema.TaggedError<PinnedRuntimePreflightBlockedError>()(
-  "PinnedRuntimePreflightBlockedError",
-  {
-    version: Schema.String,
-    reason: Schema.String,
-  },
-) {
+export class PinnedRuntimePreflightBlockedError extends Schema.TaggedError<
+  PinnedRuntimePreflightBlockedError,
+  { readonly brand: unique symbol }
+>()("PinnedRuntimePreflightBlockedError", {
+  version: Schema.String,
+  reason: Schema.String,
+}) {
   override get message(): string {
     return this.reason;
   }
@@ -558,7 +558,7 @@ export const resolveLauncherPath = Effect.gen(function* () {
 });
 
 /**
- * `deck update` repoints the launcher it was started through, which may be on neither PATH nor the
+ * Updating repoints the launcher it was started through, which may be on neither PATH nor the
  * default bin dir. Unrecorded, the next prune would remove the runtime it now points at.
  */
 export const recordPinnedRuntimeLauncher = Effect.fn("cloud.pinned_runtime.record_launcher")(
@@ -589,7 +589,7 @@ export function isVersionExecutable(
   return !path.isAbsolute(relative) && /^(?!\.\.)[^\\/]+[\\/]deck(?:\.exe)?$/i.test(relative);
 }
 
-/** The executable a `deck.cmd` shim written by the install script or `deck update` runs. */
+/** The executable a `deck.cmd` shim runs. */
 export const windowsShimTarget = (contents: string) => /^"([^"]+)"/m.exec(contents)?.[1];
 
 /** Like {@link windowsShimTarget}, but only for a shim exactly as written; never a user's wrapper. */
@@ -597,7 +597,7 @@ export const generatedWindowsShimTarget = (contents: string) =>
   /^@echo off\r?\n"([^"]+)" %\*\s*$/.exec(contents)?.[1];
 
 /**
- * The `deck` script the install scripts and `deck update` write on macOS and Linux. Exec by absolute
+ * The POSIX launcher script written on macOS and Linux. Exec by absolute
  * path: through a symlink, argv0 is the link, and the Cursor SDK looks for its helpers beside it.
  */
 export const posixLauncherScript = (executable: string) =>
@@ -698,7 +698,7 @@ export const writePosixLauncher = Effect.fn("cloud.pinned_runtime.write_posix_la
   Effect.scoped,
 );
 
-/** Where the `deck` launchers written by the install scripts and `deck update` point. */
+/** Where installed `deck` launchers point. */
 const shellLauncherTargets = Effect.fn("cloud.pinned_runtime.shell_launcher_targets")(function* (
   baseDir: string,
 ) {
@@ -770,7 +770,7 @@ const shellLauncherTargets = Effect.fn("cloud.pinned_runtime.shell_launcher_targ
 
 /**
  * Resolved executables rather than command lines: a server started through the `deck` symlink
- * shows up as `deck serve`, possibly from another Deck home that runs this home's runtimes. Windows
+ * may belong to another Deck home that runs this home's runtimes. Windows
  * has no symlink launcher, and its `deck.cmd` shim runs the absolute path, so command lines do there.
  */
 const runningExecutables = Effect.fn("cloud.pinned_runtime.running_executables")(function* () {

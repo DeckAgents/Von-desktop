@@ -137,22 +137,22 @@ const PERMANENT_REFRESH_ERROR_CODES = new Set([
   "user_banned",
 ]);
 
-class SupabaseAuthHttpError extends Schema.TaggedError<SupabaseAuthHttpError>()(
-  "SupabaseAuthHttpError",
-  {
-    status: Schema.Number,
-    message: Schema.String,
-    errorCode: Schema.NullOr(Schema.String),
-    errorType: Schema.NullOr(Schema.String),
-  },
-) {}
+class SupabaseAuthHttpError extends Schema.TaggedError<
+  SupabaseAuthHttpError,
+  { readonly brand: unique symbol }
+>()("SupabaseAuthHttpError", {
+  status: Schema.Number,
+  message: Schema.String,
+  errorCode: Schema.NullOr(Schema.String),
+  errorType: Schema.NullOr(Schema.String),
+}) {}
 
-class SupabaseAuthTransportError extends Schema.TaggedError<SupabaseAuthTransportError>()(
-  "SupabaseAuthTransportError",
-  {
-    message: Schema.String,
-  },
-) {}
+class SupabaseAuthTransportError extends Schema.TaggedError<
+  SupabaseAuthTransportError,
+  { readonly brand: unique symbol }
+>()("SupabaseAuthTransportError", {
+  message: Schema.String,
+}) {}
 
 const isSupabaseAuthHttpError = Schema.is(SupabaseAuthHttpError);
 

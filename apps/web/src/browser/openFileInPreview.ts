@@ -7,10 +7,7 @@ import type {
   ScopedThreadRef,
 } from "@von/contracts";
 import { mediaFileReference } from "@von/client-runtime/media-reference";
-import {
-  type AtomCommandResult,
-  mapAtomCommandResult,
-} from "@von/client-runtime/state/runtime";
+import { type AtomCommandResult, mapAtomCommandResult } from "@von/client-runtime/state/runtime";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import { AsyncResult } from "effect/reactivity";
@@ -37,15 +34,15 @@ import { m } from "~/i18n/messages";
 export const isBrowserPreviewFile = (path: string): boolean =>
   /\.(?:html?|pdf)$/i.test(path.split(/[?#]/, 1)[0] ?? "");
 
-export class BrowserPreviewUnavailableError extends Schema.TaggedError<BrowserPreviewUnavailableError>()(
-  "BrowserPreviewUnavailableError",
-  { message: Schema.String },
-) {}
+export class BrowserPreviewUnavailableError extends Schema.TaggedError<
+  BrowserPreviewUnavailableError,
+  { readonly brand: unique symbol }
+>()("BrowserPreviewUnavailableError", { message: Schema.String }) {}
 
-export class BrowserSettingsReadError extends Schema.TaggedError<BrowserSettingsReadError>()(
-  "BrowserSettingsReadError",
-  { cause: Schema.Defect() },
-) {
+export class BrowserSettingsReadError extends Schema.TaggedError<
+  BrowserSettingsReadError,
+  { readonly brand: unique symbol }
+>()("BrowserSettingsReadError", { cause: Schema.Defect() }) {
   override get message(): string {
     return m(msg("Saved browser settings could not be loaded."));
   }

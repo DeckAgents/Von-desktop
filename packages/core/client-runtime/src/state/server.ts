@@ -118,13 +118,13 @@ export const serverUpdateStateAtom = Atom.family((environmentId: EnvironmentId) 
   ),
 );
 
-export class ServerUpdateResumeTimeoutError extends Schema.TaggedError<ServerUpdateResumeTimeoutError>()(
-  "ServerUpdateResumeTimeoutError",
-  {
-    environmentId: Schema.String,
-    targetVersion: Schema.String,
-  },
-) {
+export class ServerUpdateResumeTimeoutError extends Schema.TaggedError<
+  ServerUpdateResumeTimeoutError,
+  { readonly brand: unique symbol }
+>()("ServerUpdateResumeTimeoutError", {
+  environmentId: Schema.String,
+  targetVersion: Schema.String,
+}) {
   override get message(): string {
     return markedTextEnglish(this.i18nMessage);
   }
@@ -139,12 +139,12 @@ export class ServerUpdateResumeTimeoutError extends Schema.TaggedError<ServerUpd
   }
 }
 
-export class ServerUpdateProgressIncompleteError extends Schema.TaggedError<ServerUpdateProgressIncompleteError>()(
-  "ServerUpdateProgressIncompleteError",
-  {
-    targetVersion: Schema.String,
-  },
-) {
+export class ServerUpdateProgressIncompleteError extends Schema.TaggedError<
+  ServerUpdateProgressIncompleteError,
+  { readonly brand: unique symbol }
+>()("ServerUpdateProgressIncompleteError", {
+  targetVersion: Schema.String,
+}) {
   override get message(): string {
     return markedTextEnglish(this.i18nMessage);
   }
@@ -162,14 +162,14 @@ const DESKTOP_RESUMED_WITHOUT_UPDATE = msg(
   "The desktop app resumed without installing the prepared update.",
 );
 
-export class ServerUpdateTerminalError extends Schema.TaggedError<ServerUpdateTerminalError>()(
-  "ServerUpdateTerminalError",
-  {
-    targetVersion: Schema.String,
-    status: Schema.Literals(["committed", "rolled-back", "failed"]),
-    reason: Schema.optional(Schema.String),
-  },
-) {
+export class ServerUpdateTerminalError extends Schema.TaggedError<
+  ServerUpdateTerminalError,
+  { readonly brand: unique symbol }
+>()("ServerUpdateTerminalError", {
+  targetVersion: Schema.String,
+  status: Schema.Literals(["committed", "rolled-back", "failed"]),
+  reason: Schema.optional(Schema.String),
+}) {
   override get message(): string {
     return this.reason ?? markedTextEnglish(this.statusText);
   }

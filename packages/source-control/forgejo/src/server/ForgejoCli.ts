@@ -25,7 +25,10 @@ const API_MAX_OUTPUT_BYTES = 16 * 1024 * 1024;
 const encodeApiBody = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 const isVcsProcessExitError = Schema.is(VcsProcessExitError);
 
-export class ForgejoCliError extends Schema.TaggedError<ForgejoCliError>()("ForgejoCliError", {
+export class ForgejoCliError extends Schema.TaggedError<
+  ForgejoCliError,
+  { readonly brand: unique symbol }
+>()("ForgejoCliError", {
   command: Schema.Literals(["fj", "gt"]),
   cwd: Schema.String,
   detail: Schema.String,

@@ -42,13 +42,13 @@ const encodeCategoryToggles = Schema.encodeEffect(Schema.fromJsonString(MemoryCa
 const decodeGuidedProfile = Schema.decodeEffect(Schema.fromJsonString(MemoryGuidedProfileState));
 const encodeGuidedProfile = Schema.encodeEffect(Schema.fromJsonString(MemoryGuidedProfileState));
 
-export class ChatMemoryStoreError extends Schema.TaggedError<ChatMemoryStoreError>()(
-  "ChatMemoryStoreError",
-  {
-    operation: Schema.String,
-    cause: Schema.Defect(),
-  },
-) {
+export class ChatMemoryStoreError extends Schema.TaggedError<
+  ChatMemoryStoreError,
+  { readonly brand: unique symbol }
+>()("ChatMemoryStoreError", {
+  operation: Schema.String,
+  cause: Schema.Defect(),
+}) {
   override get message(): string {
     return `Chat memory store operation '${this.operation}' failed.`;
   }

@@ -5,10 +5,7 @@ import * as Scope from "effect/Scope";
 import { HttpClient } from "effect/http";
 import { OtlpExporter, OtlpSerialization, OtlpTracer } from "effect/observability";
 
-import {
-  settleAsyncResult,
-  squashAtomCommandFailure,
-} from "@von/client-runtime/state/runtime";
+import { settleAsyncResult, squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
 import { safeErrorLogAttributes } from "@von/client-runtime/errors";
 import { resolvePrimaryEnvironmentHttpUrl } from "../environments/primary";
 import { releaseChannelOf, releaseResourceAttributes } from "@von/shared/releaseResource";

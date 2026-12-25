@@ -8,7 +8,10 @@ import { getRenderedAppearance, subscribeRenderedAppearance } from "../../hooks/
 import { resolveDiffThemeName } from "../../lib/diffRendering";
 import { PREFERRED_HIGHLIGHTER } from "../../lib/syntaxHighlighting";
 
-export class DiffWorkerError extends Schema.TaggedError<DiffWorkerError>()("DiffWorkerError", {
+export class DiffWorkerError extends Schema.TaggedError<
+  DiffWorkerError,
+  { readonly brand: unique symbol }
+>()("DiffWorkerError", {
   operation: Schema.Literals(["create-worker", "get-render-options", "set-render-options"]),
   themeName: Schema.Literals(["pierre-dark", "deck-light"]),
   cause: Schema.Defect(),

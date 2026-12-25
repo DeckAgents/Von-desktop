@@ -36,10 +36,10 @@ function claudeModelSettingsKey(settings: ClaudeSdkSettings): string {
 
 const NO_MODEL_SETTINGS_KEY = claudeModelSettingsKey({});
 
-class ClaudeModelSettingsReadError extends Schema.TaggedError<ClaudeModelSettingsReadError>()(
-  "ClaudeModelSettingsReadError",
-  { cause: Schema.Defect() },
-) {}
+class ClaudeModelSettingsReadError extends Schema.TaggedError<
+  ClaudeModelSettingsReadError,
+  { readonly brand: unique symbol }
+>()("ClaudeModelSettingsReadError", { cause: Schema.Defect() }) {}
 
 export const resolveClaudeModelSettingsKey = Effect.fn("resolveClaudeModelSettingsKey")(function* (
   settingSources: ReadonlyArray<SettingSource>,

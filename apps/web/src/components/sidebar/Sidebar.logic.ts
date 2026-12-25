@@ -17,11 +17,7 @@ import {
   threadSearchSubject,
   type ThreadSearchShell,
 } from "@von/client-runtime/state/thread-search";
-import {
-  foldSearchQuery,
-  rankSearchItems,
-  scoreThreadSearch,
-} from "@von/shared/paletteSearch";
+import { foldSearchQuery, rankSearchItems, scoreThreadSearch } from "@von/shared/paletteSearch";
 import {
   type ContextMenuItem,
   type EnvironmentId,
@@ -55,9 +51,15 @@ import { isElectron } from "../../env";
 import { shouldShowThreadJumpHintsForModifiers } from "../../utils/keybindings";
 import { isTerminalFocused, subscribeToTerminalFocusChanges } from "../../lib/terminalFocus";
 import { isPreviewFocused } from "../../lib/previewFocus";
-import { isModelPickerOpen, subscribeToModelPickerVisibility } from "../../models/modelPickerVisibility";
+import {
+  isModelPickerOpen,
+  subscribeToModelPickerVisibility,
+} from "../../models/modelPickerVisibility";
 import { shortcutModifierStore } from "../../utils/shortcutModifierState";
-import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../../stores/terminalUiStateStore";
+import {
+  selectThreadTerminalUiState,
+  useTerminalUiStateStore,
+} from "../../stores/terminalUiStateStore";
 import { selectActiveRightPanel, useRightPanelStore } from "../../stores/rightPanelStore";
 
 export function shouldNavigateAfterThreadPark(input: {

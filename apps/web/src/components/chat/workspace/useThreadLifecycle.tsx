@@ -55,7 +55,10 @@ import { stackedThreadToast, toastManager } from "../../ui/toast";
 import { titleRegenerationToast } from "../../system/threadTitleRegenerationToast";
 import { newMessageId } from "~/lib/utils";
 import { buildThreadRouteParams } from "../../../utils/threadRoutes";
-import { composerDraftHasUserContent, useComposerDraftStore } from "../../../stores/composerDraftStore";
+import {
+  composerDraftHasUserContent,
+  useComposerDraftStore,
+} from "../../../stores/composerDraftStore";
 import { useEnvironmentScope, useEnvironmentScopeDenied } from "~/state/session";
 import { threadEnvironment } from "../../../state/threads";
 import { vcsEnvironment } from "../../../state/vcs";

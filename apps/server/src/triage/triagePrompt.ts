@@ -26,10 +26,8 @@ Read the triage context file before investigating. It tells you the OS, whether
 the server process is currently running, and the exact paths for state, logs, and
 the database.
 
-Its triage CLI version (called "Installed version" in older context files) is only
-the version of the \`deck\` that ran \`deck triage\`. It is often not the build the bug
-happened on: \`npx deck triage\` runs whatever \`deck\` npm resolves, while the user may
-run the desktop app, the background service, or a nightly. The server process line
+Its version line may differ from the build the bug happened on if the user runs
+the desktop app, the background service, or a nightly. The server process line
 gives the local server's version when the server recorded one.
 
 ## 3. Check for a newer playbook
@@ -69,8 +67,8 @@ Diagnosis grounded in source beats guessing.
 First establish the shape of the install, because the same symptom points at
 different code depending on it:
 
-- How is Von running on this machine: \`npx deck serve\` in a terminal, the
-  background service, or the desktop app?
+- How is Von running on this machine: the background service, the desktop app,
+  or a local server process?
 - Which surface is the user connecting from: the website (app.deckcode.app), the
   desktop app against a local server, the desktop app against a remote server,
   or the mobile app?
@@ -166,7 +164,7 @@ user's environment and evidence instead of filing a new issue. A confirmed
 duplicate with fresh evidence is more useful than a second thread.
 `;
 
-/** Where the session started: the `deck triage` CLI, or "Triage an issue" in a client. */
+/** Where the session started. */
 export type TriageEntry =
   | { readonly kind: "cli"; readonly cliVersion: string; readonly launchedAs: string }
   | { readonly kind: "app"; readonly client: string };
@@ -187,7 +185,7 @@ export const buildTriageSeedPrompt = (input: {
   readonly contextFilePath: string;
   readonly entry: TriageEntry;
 }) => `A Von user is having a problem with their install and started this \
-session ${input.entry.kind === "cli" ? "with `deck triage`" : "from the Von app"}.
+session ${input.entry.kind === "cli" ? "from a terminal" : "from the Von app"}.
 
 Machine facts (versions, OS, paths, server liveness) are in the triage context file:
 
@@ -241,9 +239,9 @@ export interface TriageContextInput {
 const entryLines = (entry: TriageEntry) =>
   entry.kind === "cli"
     ? {
-        generatedBy: "`deck triage`",
-        before: `- Triage CLI version: ${entry.cliVersion} (the \`deck\` that ran this command; the bug may have happened on another build)`,
-        after: `- CLI launched as: ${entry.launchedAs}`,
+        generatedBy: "terminal triage",
+        before: `- Triage version: ${entry.cliVersion} (the build that started this session; the bug may have happened on another build)`,
+        after: `- Launched as: ${entry.launchedAs}`,
       }
     : {
         generatedBy: "the Von app",

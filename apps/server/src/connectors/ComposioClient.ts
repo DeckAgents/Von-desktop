@@ -13,13 +13,13 @@ export interface ComposioProxyAuth {
 
 export type ComposioAuth = string | ComposioProxyAuth;
 
-export class ComposioHttpError extends Schema.TaggedError<ComposioHttpError>()(
-  "ComposioHttpError",
-  {
-    status: Schema.Number,
-    message: Schema.String,
-  },
-) {}
+export class ComposioHttpError extends Schema.TaggedError<
+  ComposioHttpError,
+  { readonly brand: unique symbol }
+>()("ComposioHttpError", {
+  status: Schema.Number,
+  message: Schema.String,
+}) {}
 
 export interface ComposioToolkitCategory {
   readonly id?: string;

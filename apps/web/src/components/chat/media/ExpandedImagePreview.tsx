@@ -1,7 +1,11 @@
 import type { SnapShotSource } from "@von/contracts";
 
 import type { ComposerFileAttachment } from "../../../stores/composerDraftStore";
-import { type ChatFileAttachment, type ChatImageAttachment, isVideoAttachment } from "../../../types";
+import {
+  type ChatFileAttachment,
+  type ChatImageAttachment,
+  isVideoAttachment,
+} from "../../../types";
 import type {
   AssetCreateUrlResult,
   AssetResource,

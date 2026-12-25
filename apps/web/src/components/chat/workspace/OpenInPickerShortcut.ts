@@ -12,7 +12,11 @@ import { editorLabelForPlatform } from "../../../utils/editorLabels";
 import { isOpenFavoriteEditorShortcut } from "../../../utils/keybindings";
 import { m } from "../../../i18n/messages";
 import { announce } from "../../../lib/announce";
-import { openRemoteEditorUrl, useRemoteCapableEditors, useRemoteOpenState } from "../../../utils/remoteOpen";
+import {
+  openRemoteEditorUrl,
+  useRemoteCapableEditors,
+  useRemoteOpenState,
+} from "../../../utils/remoteOpen";
 import { registerCommands } from "../../../shortcuts/dispatcher";
 import { shellEnvironment } from "../../../state/shell";
 import { useAtomCommand } from "../../../state/use-atom-command";

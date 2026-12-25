@@ -5,12 +5,9 @@ import * as NodeDns from "node:dns";
 import * as NodeOS from "node:os";
 import * as NodeSea from "node:sea";
 
-export const Platform = Context.Reference<NodeJS.Platform>(
-  "@von/shared/HostProcess/Platform",
-  {
-    defaultValue: () => process.platform,
-  },
-);
+export const Platform = Context.Reference<NodeJS.Platform>("@von/shared/HostProcess/Platform", {
+  defaultValue: () => process.platform,
+});
 
 export const Architecture = Context.Reference<NodeJS.Architecture>(
   "@von/shared/HostProcess/Architecture",
@@ -19,28 +16,22 @@ export const Architecture = Context.Reference<NodeJS.Architecture>(
   },
 );
 
-export const KernelRelease = Context.Reference<string>(
-  "@von/shared/HostProcess/KernelRelease",
-  {
-    defaultValue: () => NodeOS.release(),
-  },
-);
+export const KernelRelease = Context.Reference<string>("@von/shared/HostProcess/KernelRelease", {
+  defaultValue: () => NodeOS.release(),
+});
 
-export const LinuxLibc = Context.Reference<"gnu" | "musl">(
-  "@von/shared/HostProcess/LinuxLibc",
-  {
-    defaultValue: () => {
-      try {
-        const report = process.report?.getReport() as
-          | { header?: { glibcVersionRuntime?: unknown } }
-          | undefined;
-        return typeof report?.header?.glibcVersionRuntime === "string" ? "gnu" : "musl";
-      } catch {
-        return "musl";
-      }
-    },
+export const LinuxLibc = Context.Reference<"gnu" | "musl">("@von/shared/HostProcess/LinuxLibc", {
+  defaultValue: () => {
+    try {
+      const report = process.report?.getReport() as
+        | { header?: { glibcVersionRuntime?: unknown } }
+        | undefined;
+      return typeof report?.header?.glibcVersionRuntime === "string" ? "gnu" : "musl";
+    } catch {
+      return "musl";
+    }
   },
-);
+});
 
 export const Hostname = Context.Reference<string>("@von/shared/HostProcess/Hostname", {
   defaultValue: () => NodeOS.hostname(),
@@ -56,12 +47,9 @@ export const Username = Context.Reference<string | null>("@von/shared/HostProces
   },
 });
 
-export const HomeDirectory = Context.Reference<string>(
-  "@von/shared/HostProcess/HomeDirectory",
-  {
-    defaultValue: () => NodeOS.homedir(),
-  },
-);
+export const HomeDirectory = Context.Reference<string>("@von/shared/HostProcess/HomeDirectory", {
+  defaultValue: () => NodeOS.homedir(),
+});
 
 export const Environment = Context.Reference<NodeJS.ProcessEnv>(
   "@von/shared/HostProcess/Environment",
@@ -77,12 +65,9 @@ export const WorkingDirectory = Context.Reference<string>(
   },
 );
 
-export const ExecutablePath = Context.Reference<string>(
-  "@von/shared/HostProcess/ExecutablePath",
-  {
-    defaultValue: () => process.execPath,
-  },
-);
+export const ExecutablePath = Context.Reference<string>("@von/shared/HostProcess/ExecutablePath", {
+  defaultValue: () => process.execPath,
+});
 
 export const Arguments = Context.Reference<ReadonlyArray<string>>(
   "@von/shared/HostProcess/Arguments",
@@ -96,17 +81,14 @@ export const InvokedAs = Context.Reference<string>("@von/shared/HostProcess/Invo
   defaultValue: () => process.argv0,
 });
 
-export const IsExecutable = Context.Reference<boolean>(
-  "@von/shared/HostProcess/IsExecutable",
-  {
-    defaultValue: () => NodeSea.isSea(),
-  },
-);
+export const IsExecutable = Context.Reference<boolean>("@von/shared/HostProcess/IsExecutable", {
+  defaultValue: () => NodeSea.isSea(),
+});
 
-export class HostnameLookupError extends Schema.TaggedError<HostnameLookupError>()(
-  "HostnameLookupError",
-  { hostname: Schema.String, cause: Schema.Defect() },
-) {
+export class HostnameLookupError extends Schema.TaggedError<
+  HostnameLookupError,
+  { readonly brand: unique symbol }
+>()("HostnameLookupError", { hostname: Schema.String, cause: Schema.Defect() }) {
   override get message(): string {
     return `Could not resolve ${this.hostname}.`;
   }

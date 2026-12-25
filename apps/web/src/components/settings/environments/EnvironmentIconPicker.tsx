@@ -11,7 +11,10 @@ import { msg, T, useGT, useMessages } from "gt-react";
 import { m, type MessageResolver } from "../../../i18n/messages";
 import { useUpdateEnvironmentSettings } from "../../../hooks/useSettings";
 import { useEnvironmentScope } from "../../../state/session";
-import { ENVIRONMENT_MACHINE_KIND_LABELS, EnvironmentMachineIcon } from "../../project/EnvironmentMachineIcon";
+import {
+  ENVIRONMENT_MACHINE_KIND_LABELS,
+  EnvironmentMachineIcon,
+} from "../../project/EnvironmentMachineIcon";
 import {
   MenuItem,
   MenuRadioGroup,

@@ -44,7 +44,10 @@ import { GuestMessageName, guestBubbleClassName } from "../chat/media/guestMessa
 import type { MessagesTimelineHistoryControls } from "../chat/timeline/MessagesTimeline";
 import { ReadOnlyThreadTimeline } from "../chat/timeline/ReadOnlyThreadTimeline";
 import { ProviderInstanceIcon } from "../chat/model-picker/ProviderInstanceIcon";
-import { getDisplayModelName, getTriggerDisplayModelName } from "../chat/model-picker/providerIconUtils";
+import {
+  getDisplayModelName,
+  getTriggerDisplayModelName,
+} from "../chat/model-picker/providerIconUtils";
 import type { TimelineRow } from "../chat/timeline/timelineRowContext";
 import { GuestHtmlRender } from "./GuestHtmlRender";
 import { Button } from "../ui/button";

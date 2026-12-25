@@ -191,10 +191,10 @@ interface AntigravityProviderState {
   readonly authRevision: number;
 }
 
-export class AntigravityProbeIncompatibility extends Schema.TaggedError<AntigravityProbeIncompatibility>()(
-  "AntigravityProbeIncompatibility",
-  { version: Schema.String, detail: Schema.String },
-) {}
+export class AntigravityProbeIncompatibility extends Schema.TaggedError<
+  AntigravityProbeIncompatibility,
+  { readonly brand: unique symbol }
+>()("AntigravityProbeIncompatibility", { version: Schema.String, detail: Schema.String }) {}
 
 interface AntigravityProviderOptions {
   readonly environment?: NodeJS.ProcessEnv;

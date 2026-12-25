@@ -96,7 +96,7 @@ export const homeOwnedMessage = (owner: Option.Option<HomeOwner>): string =>
     onNone: () =>
       m(
         msg(
-          "Another Von server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `deck update`. If the older launcher cannot update, run `deck service uninstall` and optionally reinstall with `deck service install` from a current CLI. Use `npx deck@latest` if `deck` is missing or outdated, and pass `--base-dir` with the service's Von home to each command. Then reopen Von. You can also set a separate DECKCODE_HOME and pair with the running server.",
+          "Another Von server, such as the background service, is using this data directory. Stop that server and reopen Von. You can also set a separate DECKCODE_HOME and pair with the running server.",
         ),
       ),
     onSome: (owner) => {
@@ -109,13 +109,13 @@ export const homeOwnedMessage = (owner: Option.Option<HomeOwner>): string =>
         return owner.serverVersion
           ? m(
               msg(
-                "The Von background service is using this Von home (PID {pid}, port {port}, version {version}). Stop it with `deck service uninstall`, passing `--base-dir` with this Von home, and reopen Von. You can also set a separate DECKCODE_HOME and pair with the running server.",
+                "The Von background service is using this Von home (PID {pid}, port {port}, version {version}). Stop that service and reopen Von. You can also set a separate DECKCODE_HOME and pair with the running server.",
               ),
               variables,
             )
           : m(
               msg(
-                "The Von background service is using this Von home (PID {pid}, port {port}). Stop it with `deck service uninstall`, passing `--base-dir` with this Von home, and reopen Von. You can also set a separate DECKCODE_HOME and pair with the running server.",
+                "The Von background service is using this Von home (PID {pid}, port {port}). Stop that service and reopen Von. You can also set a separate DECKCODE_HOME and pair with the running server.",
               ),
               variables,
             );
@@ -123,13 +123,13 @@ export const homeOwnedMessage = (owner: Option.Option<HomeOwner>): string =>
       return owner.serverVersion
         ? m(
             msg(
-              "Another Von server (for example `deck serve`, or one started over SSH) is using this Von home (PID {pid}, port {port}, version {version}). If a Von app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Von. You can also set a separate DECKCODE_HOME and pair with the running server.",
+              "Another Von server (for example one started over SSH) is using this Von home (PID {pid}, port {port}, version {version}). If a Von app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Von. You can also set a separate DECKCODE_HOME and pair with the running server.",
             ),
             variables,
           )
         : m(
             msg(
-              "Another Von server (for example `deck serve`, or one started over SSH) is using this Von home (PID {pid}, port {port}). If a Von app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Von. You can also set a separate DECKCODE_HOME and pair with the running server.",
+              "Another Von server (for example one started over SSH) is using this Von home (PID {pid}, port {port}). If a Von app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Von. You can also set a separate DECKCODE_HOME and pair with the running server.",
             ),
             variables,
           );

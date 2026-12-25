@@ -1,7 +1,4 @@
-import {
-  assistantCitationsToPlainText,
-  splitsSurrogatePair,
-} from "@von/shared/assistantCitations";
+import { assistantCitationsToPlainText, splitsSurrogatePair } from "@von/shared/assistantCitations";
 import { parseThreadLinkHref } from "@von/shared/threadLinks";
 import {
   isAttachmentOnlyBootstrapPrompt,

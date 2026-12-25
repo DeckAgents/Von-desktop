@@ -109,20 +109,26 @@ function ArtifactFileIcon({
 
       {/* Format-specific inner glyph */}
       {kind === "doc" ? (
-        <g stroke="#FFFFFF" strokeWidth="1.75" strokeLinecap="round" opacity="0.94">
+        <g
+          className="text-white"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          opacity="0.94"
+        >
           <path d="M9.5 14.5h13" />
           <path d="M9.5 18.5h13" />
           <path d="M9.5 22.5h8.5" />
         </g>
       ) : kind === "pdf" ? (
-        <g fill="#FFFFFF" opacity="0.95">
+        <g className="text-white" fill="currentColor" opacity="0.95">
           <rect
             x="8.5"
             y="15.5"
             width="15"
             height="7"
             rx="1.75"
-            fill="#FFFFFF"
+            fill="currentColor"
             fillOpacity="0.22"
           />
           <text
@@ -133,33 +139,51 @@ function ArtifactFileIcon({
             fontWeight="700"
             fontFamily="system-ui, -apple-system, sans-serif"
             letterSpacing="0.4"
-            fill="#FFFFFF"
+            fill="currentColor"
           >
             PDF
           </text>
         </g>
       ) : kind === "slides" ? (
         <g
-          stroke="#FFFFFF"
+          className="text-white"
+          stroke="currentColor"
           strokeWidth="1.6"
           strokeLinecap="round"
           strokeLinejoin="round"
           opacity="0.94"
         >
-          <rect x="9" y="14" width="14" height="9" rx="1.5" fill="#FFFFFF" fillOpacity="0.18" />
+          <rect
+            x="9"
+            y="14"
+            width="14"
+            height="9"
+            rx="1.5"
+            fill="currentColor"
+            fillOpacity="0.18"
+          />
           <path d="M12.5 18.5h7" />
           <path d="M12.5 21h4.5" />
         </g>
       ) : kind === "sheet" ? (
-        <g stroke="#FFFFFF" strokeWidth="1.4" opacity="0.94">
-          <rect x="9" y="14" width="14" height="9.5" rx="1.5" fill="#FFFFFF" fillOpacity="0.14" />
+        <g className="text-white" stroke="currentColor" strokeWidth="1.4" opacity="0.94">
+          <rect
+            x="9"
+            y="14"
+            width="14"
+            height="9.5"
+            rx="1.5"
+            fill="currentColor"
+            fillOpacity="0.14"
+          />
           <path d="M9 17.5h14" />
           <path d="M9 20.5h14" />
           <path d="M14.5 14v9.5" />
         </g>
       ) : kind === "md" ? (
         <g
-          stroke="#FFFFFF"
+          className="text-white"
+          stroke="currentColor"
           strokeWidth="1.65"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -171,7 +195,8 @@ function ArtifactFileIcon({
         </g>
       ) : kind === "html" ? (
         <g
-          stroke="#FFFFFF"
+          className="text-white"
+          stroke="currentColor"
           strokeWidth="1.7"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -182,7 +207,7 @@ function ArtifactFileIcon({
           <path d="M17.2 15.2l-2.4 7.6" />
         </g>
       ) : (
-        <g fill="#FFFFFF" opacity="0.92">
+        <g className="text-white" fill="currentColor" opacity="0.92">
           <rect x="14.2" y="12.5" width="2" height="2" rx="0.5" />
           <rect x="16.2" y="14.5" width="2" height="2" rx="0.5" />
           <rect x="14.2" y="16.5" width="2" height="2" rx="0.5" />
@@ -348,14 +373,15 @@ function ArtifactsPageBody({
   const [actionError, setActionError] = useState<string | null>(null);
   const [expandedProjects, setExpandedProjects] = useState<ReadonlySet<ProjectId>>(() => new Set());
 
-  // Refresh the artifact list when entering the page or returning focus to the window so newly
-  // generated documents from Chat or Code runs appear immediately.
+  // Refresh on mount and window focus so artifacts generated in Chat or Code appear immediately.
+  const refreshArtifacts = query.refresh;
+  // oxlint-disable-next-line deckcode/no-unreasoned-state-sync -- Subscribes to window focus to re-fetch external artifact changes.
   useEffect(() => {
-    query.refresh();
-    const handleFocus = () => query.refresh();
+    refreshArtifacts();
+    const handleFocus = () => refreshArtifacts();
     window.addEventListener("focus", handleFocus);
     return () => window.removeEventListener("focus", handleFocus);
-  }, [query.refresh]);
+  }, [refreshArtifacts]);
 
   const documents = query.data?.documents ?? [];
   const containers = query.data?.containers ?? [];
@@ -543,7 +569,7 @@ function ArtifactsPageBody({
           body={
             <T>
               Word docs, PDFs, slide decks, spreadsheets, and pages created by agents across Chat
-              and Code modes are saved here automatically — along with Markdown notes from Chat.
+              and Code modes are saved here automatically, along with Markdown notes from Chat.
             </T>
           }
           actions={

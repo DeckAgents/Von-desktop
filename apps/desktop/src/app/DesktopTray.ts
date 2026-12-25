@@ -33,10 +33,10 @@ export class DesktopTray extends Context.Service<
 
 const { logWarning: logTrayWarning } = makeComponentLogger("desktop-tray");
 
-class DesktopTrayCreateError extends Schema.TaggedError<DesktopTrayCreateError>()(
-  "DesktopTrayCreateError",
-  { cause: Schema.Defect() },
-) {}
+class DesktopTrayCreateError extends Schema.TaggedError<
+  DesktopTrayCreateError,
+  { readonly brand: unique symbol }
+>()("DesktopTrayCreateError", { cause: Schema.Defect() }) {}
 
 const resolveTrayIconImage = Effect.fn("desktop.tray.resolveIconImage")(function* (input: {
   readonly platform: NodeJS.Platform;

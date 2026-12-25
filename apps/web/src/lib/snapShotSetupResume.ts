@@ -5,20 +5,26 @@ export function readSnapShotSetupResume(): { wasEnabled: boolean } | null {
   try {
     const value = window.localStorage.getItem(STORAGE_KEY);
     if (value === "enabled" || value === "disabled") return { wasEnabled: value === "enabled" };
-  } catch {}
+  } catch {
+    // localStorage may be unavailable in restricted contexts.
+  }
   return null;
 }
 
 export function saveSnapShotSetupResume(wasEnabled: boolean): void {
   try {
     window.localStorage.setItem(STORAGE_KEY, wasEnabled ? "enabled" : "disabled");
-  } catch {}
+  } catch {
+    // localStorage may be unavailable in restricted contexts.
+  }
 }
 
 export function clearSnapShotSetupResume(): void {
   try {
     window.localStorage.removeItem(STORAGE_KEY);
-  } catch {}
+  } catch {
+    // localStorage may be unavailable in restricted contexts.
+  }
 }
 
 // Check once per startup so opening System Settings cannot redirect later navigation.

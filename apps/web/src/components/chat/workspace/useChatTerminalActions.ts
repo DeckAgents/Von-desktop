@@ -1,10 +1,7 @@
 import { msg } from "gt-react";
 import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { m } from "~/i18n/messages";
-import type {
-  EnvironmentProject,
-  EnvironmentThreadShell,
-} from "@von/client-runtime/state/shell";
+import type { EnvironmentProject, EnvironmentThreadShell } from "@von/client-runtime/state/shell";
 import type { Dispatch } from "react";
 import type { ComposerHandleRef } from "../../../composer/composerHandleContext";
 import type { selectThreadTerminalUiState } from "../../../stores/terminalUiStateStore";

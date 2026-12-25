@@ -5,11 +5,7 @@ import {
   isRepositoryRootProject,
 } from "@von/client-runtime/state/project-grouping";
 import type { EnvironmentProject } from "@von/client-runtime/state/shell";
-import {
-  repositoryGroupingKeyOf,
-  type EnvironmentId,
-  type ServerConfig,
-} from "@von/contracts";
+import { repositoryGroupingKeyOf, type EnvironmentId, type ServerConfig } from "@von/contracts";
 import { fileBasename } from "@von/shared/path";
 
 import { scopedProjectKey } from "../../lib/scopedEntities";

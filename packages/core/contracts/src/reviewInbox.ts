@@ -100,7 +100,10 @@ export const ReviewInboxActionResult = Schema.Struct({
 });
 export type ReviewInboxActionResult = typeof ReviewInboxActionResult.Type;
 
-export class ReviewInboxError extends Schema.TaggedError<ReviewInboxError>()("ReviewInboxError", {
+export class ReviewInboxError extends Schema.TaggedError<
+  ReviewInboxError,
+  { readonly brand: unique symbol }
+>()("ReviewInboxError", {
   operation: Schema.String,
   detail: Schema.String,
 }) {

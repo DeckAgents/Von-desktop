@@ -4,7 +4,13 @@ import {
   updateClientSettings,
   useClientSettings,
 } from "../../../hooks/useSettings";
-import { MenuCheckboxItem, MenuGroup, MenuGroupLabel, MenuItem, MenuSeparator } from "../../ui/menu";
+import {
+  MenuCheckboxItem,
+  MenuGroup,
+  MenuGroupLabel,
+  MenuItem,
+  MenuSeparator,
+} from "../../ui/menu";
 import {
   isDefaultThreadDetailsVisibility,
   resolveThreadDetailsVisibility,

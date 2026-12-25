@@ -9,16 +9,10 @@ import {
 import * as Equal from "effect/Equal";
 import { shallow } from "zustand/vanilla/shallow";
 import { claudeResumeCompactionAge } from "@von/shared/claudeCompaction";
-import {
-  IDLE_COMPACTING_LABELS,
-  IDLE_COMPACTION_TITLES,
-} from "@von/client-runtime/user-message";
+import { IDLE_COMPACTING_LABELS, IDLE_COMPACTION_TITLES } from "@von/client-runtime/user-message";
 import type { HandoffTimelineRun } from "@von/client-runtime/handoff";
 import { renderCodexDirectivesForCopy } from "~/markdown/markdownText";
-import {
-  commandDisplayText,
-  commandProgramName,
-} from "@von/client-runtime/work-log/command-label";
+import { commandDisplayText, commandProgramName } from "@von/client-runtime/work-log/command-label";
 import {
   commandlessCommandLabel,
   genericCommandStatusLabel,

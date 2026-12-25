@@ -185,15 +185,15 @@ export interface AcpSessionRequestLogEvent {
   readonly cause?: Cause.Cause<EffectAcpErrors.AcpError>;
 }
 
-export class AcpProcessGroupTerminationError extends Schema.TaggedError<AcpProcessGroupTerminationError>()(
-  "AcpProcessGroupTerminationError",
-  {
-    detail: Schema.String,
-    pid: Schema.optionalKey(Schema.Int),
-    exitCode: Schema.optionalKey(Schema.Number),
-    cause: Schema.optional(Schema.Defect()),
-  },
-) {
+export class AcpProcessGroupTerminationError extends Schema.TaggedError<
+  AcpProcessGroupTerminationError,
+  { readonly brand: unique symbol }
+>()("AcpProcessGroupTerminationError", {
+  detail: Schema.String,
+  pid: Schema.optionalKey(Schema.Int),
+  exitCode: Schema.optionalKey(Schema.Number),
+  cause: Schema.optional(Schema.Defect()),
+}) {
   override get message(): string {
     return this.detail;
   }
@@ -333,7 +333,9 @@ export function resolveLinuxCgroupTargetCommand(
       if (!NodeFS.statSync(candidate).isFile()) continue;
       NodeFS.accessSync(candidate, NodeFS.constants.X_OK);
       return candidate;
-    } catch {}
+    } catch {
+      // Unreadable or non-executable candidate; try next PATH entry.
+    }
   }
   return undefined;
 }
@@ -384,9 +386,13 @@ export function sweepStaleLinuxCgroupSiblings(
         if (NodePath.dirname(siblingPath) !== parentPath) continue;
         if (readPopulated(siblingPath) !== "0") continue;
         remove(siblingPath);
-      } catch {}
+      } catch {
+        // Best-effort sweep; sibling may vanish or stay busy.
+      }
     }
-  } catch {}
+  } catch {
+    // Missing or unreadable cgroup parent directory.
+  }
 }
 
 function tryCreateLinuxCgroupLease(
@@ -564,7 +570,9 @@ export function signalLinuxCgroupRootTerm(input: {
     const observed = input.controller.identity(root.pid);
     if (!samePosixProcessIdentity(root, observed) || !input.lease.contains(root.pid)) return;
     input.controller.signalProcess(root.pid, "SIGTERM");
-  } catch {}
+  } catch {
+    // Process may have exited between identity probe and signal.
+  }
 }
 
 function readLinuxProcessIdentity(pid: number): AcpPosixProcessIdentity | undefined {
@@ -627,7 +635,9 @@ function readLinuxChildPids(pid: number): ReadonlyArray<number> {
         .map(Number)) {
         childPids.add(childPid);
       }
-    } catch {}
+    } catch {
+      // Task may exit before its children file is read.
+    }
   }
   return [...childPids];
 }

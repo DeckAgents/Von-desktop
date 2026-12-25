@@ -87,7 +87,10 @@ const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 const decodeJson = Schema.decodeEffect(Schema.fromJsonString(Schema.Unknown));
 
 type Operation = keyof ProviderTextGeneration;
-class MuseTurnFailure extends Schema.TaggedError<MuseTurnFailure>()("MuseTurnFailure", {
+class MuseTurnFailure extends Schema.TaggedError<
+  MuseTurnFailure,
+  { readonly brand: unique symbol }
+>()("MuseTurnFailure", {
   turnError: TurnError,
 }) {
   override get message() {

@@ -36,7 +36,10 @@ import { useAtomCommand } from "../../../state/use-atom-command";
 import { accessConfig } from "../../auth/ConnectAgentSurface";
 import { EnvironmentMachineIcon } from "../../project/EnvironmentMachineIcon";
 import { LinkAccessPicker } from "../../settings/environments/LinkAccessPicker";
-import { LinkAddressWarning, LinkMachineBadge } from "../../settings/environments/LinkMachineSelect";
+import {
+  LinkAddressWarning,
+  LinkMachineBadge,
+} from "../../settings/environments/LinkMachineSelect";
 import { Button } from "../../ui/button";
 import { Dialog } from "../../ui/dialog";
 import { Input } from "../../ui/input";

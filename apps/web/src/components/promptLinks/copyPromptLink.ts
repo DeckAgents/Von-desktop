@@ -1,11 +1,7 @@
 import { thrownErrorMessage } from "@von/client-runtime/errors";
 import type { EnvironmentProject } from "@von/client-runtime/state/shell";
 import { isAttachmentOnlyBootstrapPrompt } from "@von/shared/composerContextReferences";
-import {
-  type ModelSelection,
-  repositoryGroupingKeyOf,
-  type ServerProvider,
-} from "@von/contracts";
+import { type ModelSelection, repositoryGroupingKeyOf, type ServerProvider } from "@von/contracts";
 import {
   buildNewThreadLink,
   parsePromptLinkRepository,

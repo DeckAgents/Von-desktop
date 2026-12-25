@@ -12,12 +12,12 @@ const KERNEL_RELEASE_PATH = "/proc/sys/kernel/osrelease";
 const WINDOWS_NETSTAT_PATH = String.raw`C:\Windows\System32\netstat.exe`;
 const FALLBACK_ATTEMPTS = 8;
 
-export class AutomaticPortSelectionError extends Schema.TaggedError<AutomaticPortSelectionError>()(
-  "AutomaticPortSelectionError",
-  {
-    message: Schema.String,
-  },
-) {}
+export class AutomaticPortSelectionError extends Schema.TaggedError<
+  AutomaticPortSelectionError,
+  { readonly brand: unique symbol }
+>()("AutomaticPortSelectionError", {
+  message: Schema.String,
+}) {}
 
 /**
  * Picks the startup port when none was configured. Under WSL's default NAT networking, Windows

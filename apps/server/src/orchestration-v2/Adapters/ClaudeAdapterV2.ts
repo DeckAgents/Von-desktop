@@ -472,10 +472,14 @@ export function spawnClaudeProcessGroup(
   child.once("exit", () => {
     try {
       signalProcessGroup(child.pid ?? 0, "SIGKILL");
-    } catch {}
+    } catch {
+      // Process group may already have exited.
+    }
     try {
       forget?.();
-    } catch {}
+    } catch {
+      // Registry cleanup is best-effort on exit.
+    }
     onExit?.();
   });
   const gate = child.stdio[4];
@@ -532,7 +536,9 @@ function killClaudeDescendant(row: ClaudeProcessRow) {
   try {
     if (row.pgid === row.pid) signalProcessGroup(row.pid, "SIGKILL");
     else process.kill(row.pid, "SIGKILL");
-  } catch {}
+  } catch {
+    // Descendant may already have exited.
+  }
 }
 
 function indexClaudeProcessTable(rows: ReadonlyArray<ClaudeProcessRow>) {
@@ -775,16 +781,7 @@ export const CLAUDE_READ_ONLY_ALLOWED_TOOLS = ["Read", "Glob", "Grep"] as const;
 function claudeAgentSdkQueryToolsForSdk(
   tools: ClaudeAgentSdkQueryTools,
 ): NonNullable<ClaudeQueryOptions["tools"]> {
-  if (isClaudeAgentSdkQueryToolList(tools)) {
-    return [...tools];
-  }
-  return { type: tools.type, preset: tools.preset };
-}
-
-function isClaudeAgentSdkQueryToolList(
-  tools: ClaudeAgentSdkQueryTools,
-): tools is ClaudeAgentSdkQueryToolList {
-  return Array.isArray(tools);
+  return "preset" in tools ? { type: tools.type, preset: tools.preset } : [...tools];
 }
 
 type ClaudeAgentSdkThreadIdentity =
@@ -871,57 +868,59 @@ export interface ClaudeAgentSdkQuerySession {
 
 type ClaudeQueryStreamExit = Exit.Exit<void, ClaudeAgentSdkQueryRunnerError>;
 
-export class ClaudeAgentSdkQueryRunnerError extends Schema.TaggedError<ClaudeAgentSdkQueryRunnerError>()(
-  "ClaudeAgentSdkQueryRunnerError",
-  {
-    method: Schema.String,
-    cause: Schema.Defect(),
-  },
-) {
+export class ClaudeAgentSdkQueryRunnerError extends Schema.TaggedError<
+  ClaudeAgentSdkQueryRunnerError,
+  { readonly brand: unique symbol }
+>()("ClaudeAgentSdkQueryRunnerError", {
+  method: Schema.String,
+  cause: Schema.Defect(),
+}) {
   override get message(): string {
     return "Claude Agent SDK query failed.";
   }
 }
 
-export class ClaudeCodeRootRefusalError extends Schema.TaggedError<ClaudeCodeRootRefusalError>()(
-  "ClaudeCodeRootRefusalError",
-  {
-    cause: Schema.Defect(),
-  },
-) {
+export class ClaudeCodeRootRefusalError extends Schema.TaggedError<
+  ClaudeCodeRootRefusalError,
+  { readonly brand: unique symbol }
+>()("ClaudeCodeRootRefusalError", {
+  cause: Schema.Defect(),
+}) {
   override get message(): string {
     return `Claude Code exited before it started: ${CLAUDE_ROOT_REFUSAL}`;
   }
 }
 
-export class ClaudeConversationNotFoundError extends Schema.TaggedError<ClaudeConversationNotFoundError>()(
-  "ClaudeConversationNotFoundError",
-  {
-    cause: Schema.Defect(),
-  },
-) {
+export class ClaudeConversationNotFoundError extends Schema.TaggedError<
+  ClaudeConversationNotFoundError,
+  { readonly brand: unique symbol }
+>()("ClaudeConversationNotFoundError", {
+  cause: Schema.Defect(),
+}) {
   override get message(): string {
     return "Claude Code could not find this conversation to resume. Send the message again to continue in a new Claude session with this thread's history.";
   }
 }
 
-export class ClaudeCodeStartupExitError extends Schema.TaggedError<ClaudeCodeStartupExitError>()(
-  "ClaudeCodeStartupExitError",
-  {
-    status: Schema.String,
-    guidance: Schema.String,
-    cause: Schema.Defect(),
-  },
-) {
+export class ClaudeCodeStartupExitError extends Schema.TaggedError<
+  ClaudeCodeStartupExitError,
+  { readonly brand: unique symbol }
+>()("ClaudeCodeStartupExitError", {
+  status: Schema.String,
+  guidance: Schema.String,
+  cause: Schema.Defect(),
+}) {
   override get message(): string {
     return `${this.status} before it started. ${this.guidance}`;
   }
 }
 
-class ClaudeMcpRegistrationTimeoutError extends Schema.TaggedError<ClaudeMcpRegistrationTimeoutError>()(
-  "ClaudeMcpRegistrationTimeoutError",
-  { phase: Schema.Literals(["initialize", "setMcpServers"]) },
-) {
+class ClaudeMcpRegistrationTimeoutError extends Schema.TaggedError<
+  ClaudeMcpRegistrationTimeoutError,
+  { readonly brand: unique symbol }
+>()("ClaudeMcpRegistrationTimeoutError", {
+  phase: Schema.Literals(["initialize", "setMcpServers"]),
+}) {
   override get message(): string {
     return this.phase === "initialize"
       ? "Claude timed out while starting up. Retry the turn; if it keeps failing, check Claude and the server logs."
@@ -929,43 +928,45 @@ class ClaudeMcpRegistrationTimeoutError extends Schema.TaggedError<ClaudeMcpRegi
   }
 }
 
-export class ClaudeBackgroundWorkBlocksQueryReplacementError extends Schema.TaggedError<ClaudeBackgroundWorkBlocksQueryReplacementError>()(
-  "ClaudeBackgroundWorkBlocksQueryReplacementError",
-  {},
-) {
+export class ClaudeBackgroundWorkBlocksQueryReplacementError extends Schema.TaggedError<
+  ClaudeBackgroundWorkBlocksQueryReplacementError,
+  { readonly brand: unique symbol }
+>()("ClaudeBackgroundWorkBlocksQueryReplacementError", {}) {
   override get message(): string {
     return "Claude is still running background agents or commands, and this model or setting change would end them. Wait for them to finish, or press Stop, then send the message again.";
   }
 }
 
-export class ClaudeAppendSystemPromptFileError extends Schema.TaggedError<ClaudeAppendSystemPromptFileError>()(
-  "ClaudeAppendSystemPromptFileError",
-  {
-    path: Schema.String,
-    cause: Schema.optional(Schema.Defect()),
-  },
-) {
+export class ClaudeAppendSystemPromptFileError extends Schema.TaggedError<
+  ClaudeAppendSystemPromptFileError,
+  { readonly brand: unique symbol }
+>()("ClaudeAppendSystemPromptFileError", {
+  path: Schema.String,
+  cause: Schema.optional(Schema.Defect()),
+}) {
   override get message(): string {
     return `Claude could not read the --append-system-prompt-file launch argument at ${this.path}. Fix the path in the Claude launch arguments, then send the message again.`;
   }
 }
 
-export class ClaudeAppendSystemPromptMissingValueError extends Schema.TaggedError<ClaudeAppendSystemPromptMissingValueError>()(
-  "ClaudeAppendSystemPromptMissingValueError",
-  { flag: Schema.Literals(["--append-system-prompt", "--append-system-prompt-file"]) },
-) {
+export class ClaudeAppendSystemPromptMissingValueError extends Schema.TaggedError<
+  ClaudeAppendSystemPromptMissingValueError,
+  { readonly brand: unique symbol }
+>()("ClaudeAppendSystemPromptMissingValueError", {
+  flag: Schema.Literals(["--append-system-prompt", "--append-system-prompt-file"]),
+}) {
   override get message(): string {
     return `The ${this.flag} launch argument has no ${this.flag === "--append-system-prompt" ? "text" : "file path"}. Add it after the flag in the Claude launch arguments, then send the message again.`;
   }
 }
 
-export class ClaudeSettingsLaunchArgError extends Schema.TaggedError<ClaudeSettingsLaunchArgError>()(
-  "ClaudeSettingsLaunchArgError",
-  {
-    path: Schema.optional(Schema.String),
-    cause: Schema.optional(Schema.Defect()),
-  },
-) {
+export class ClaudeSettingsLaunchArgError extends Schema.TaggedError<
+  ClaudeSettingsLaunchArgError,
+  { readonly brand: unique symbol }
+>()("ClaudeSettingsLaunchArgError", {
+  path: Schema.optional(Schema.String),
+  cause: Schema.optional(Schema.Defect()),
+}) {
   override get message(): string {
     return `Claude could not read the --settings launch argument${this.path === undefined ? "" : ` at ${this.path}`} as a JSON object. Fix it in the Claude launch arguments, then send the message again.`;
   }
@@ -5860,10 +5861,6 @@ interface PendingClaudeSubagentLaunch {
   readonly ownerToolUseId?: string;
 }
 
-function canonicalClaudeSubagentModel(catalog: ClaudeModelCatalog, model: string): string {
-  return resolveClaudeModelSlug(catalog, model);
-}
-
 function claudeSubagentModelSelection(
   catalog: ClaudeModelCatalog,
   instanceId: ModelSelection["instanceId"],
@@ -5910,7 +5907,7 @@ function rememberClaudeSubagentLaunch(
   const requested = firstStringInputField(input, ["model"]);
   const model =
     requested !== "inherit"
-      ? requested && canonicalClaudeSubagentModel(catalog, requested)
+      ? requested && resolveClaudeModelSlug(catalog, requested)
       : ownerToolUseId === null
         ? context.input.modelSelection.model
         : undefined;
@@ -8105,7 +8102,7 @@ export const makeClaudeAdapterV2 = Effect.fn("makeClaudeAdapterV2")(function* (
             );
           return model === null || model === "<synthetic>"
             ? undefined
-            : canonicalClaudeSubagentModel(modelCatalog, model);
+            : resolveClaudeModelSlug(modelCatalog, model);
         });
 
         // Resume frames reference the launch call, but task_started names SendMessage; recover the mapping from CLI storage.
@@ -12331,7 +12328,7 @@ export const makeClaudeAdapterV2 = Effect.fn("makeClaudeAdapterV2")(function* (
             const model =
               snapshotModel.length === 0 || snapshotModel === "<synthetic>"
                 ? undefined
-                : canonicalClaudeSubagentModel(modelCatalog, snapshotModel);
+                : resolveClaudeModelSlug(modelCatalog, snapshotModel);
             if (parentToolUseId !== null && model !== undefined) {
               const subagent = yield* resolveSubagentByToolUseId(context, parentToolUseId);
               if (subagent === undefined) {

@@ -35,11 +35,18 @@ import {
   MenuTrigger,
 } from "../../ui/menu";
 import { useComposerDraftStore, DraftId } from "../../../stores/composerDraftStore";
-import { getProviderModelCapabilities, keepsUnavailableModelOptions } from "../../../models/providerModels";
+import {
+  getProviderModelCapabilities,
+  keepsUnavailableModelOptions,
+} from "../../../models/providerModels";
 import { m, type MessageResolver } from "~/i18n/messages";
 import { cn } from "~/lib/utils";
 import { Badge } from "../../ui/badge";
-import { ComposerControl, ComposerControlIcon, type ComposerControlSize } from "../composer/ComposerControl";
+import {
+  ComposerControl,
+  ComposerControlIcon,
+  type ComposerControlSize,
+} from "../composer/ComposerControl";
 import { useComposerMenuState } from "../composer/useComposerMenuState";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
 

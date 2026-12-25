@@ -1,9 +1,8 @@
 import { ProviderDriverKind, TextGenerationError } from "@von/contracts";
 import { OpenAICompatibleSettings } from "../settings.ts";
-import * as HostProcess from "@von/shared/HostProcess";
 import * as Effect from "effect/Effect";
-import * as FileSystem from "effect/FileSystem";
-import * as Path from "effect/Path";
+import type * as FileSystem from "effect/FileSystem";
+import type * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import * as ProviderHost from "@von/provider-core/server/ProviderHost";
@@ -20,7 +19,6 @@ import {
   type ProviderInstance,
 } from "@von/provider-core/server/driver";
 import { withInstanceIdentity } from "@von/provider-core/server/instanceIdentity";
-import { mergeProviderInstanceEnvironment } from "@von/provider-core/server/instanceEnvironment";
 import { ProviderDriverError } from "@von/provider-core/server/errors";
 import { makeOpenAICompatibleAdapterV2 } from "./adapter.ts";
 import { checkOpenAICompatibleStatus, makePendingOpenAICompatibleProvider } from "./status.ts";
@@ -52,15 +50,10 @@ export const OpenAICompatibleDriver: ProviderDriver<
     instanceId,
     displayName,
     accentColor,
-    environment,
     enabled,
     config,
   }) {
     const httpClient = yield* HttpClient.HttpClient;
-    const host = yield* ProviderHost.ProviderHost;
-    const fileSystem = yield* FileSystem.FileSystem;
-    const path = yield* Path.Path;
-    const idAllocator = yield* IdAllocator.IdAllocatorV2;
     const continuationIdentity = defaultProviderContinuationIdentity({
       driverKind: DRIVER_KIND,
       instanceId,
@@ -73,10 +66,6 @@ export const OpenAICompatibleDriver: ProviderDriver<
       continuationGroupKey: continuationIdentity.continuationKey,
     });
     const effectiveConfig = { ...config, enabled } satisfies OpenAICompatibleSettings;
-    const processEnv = yield* mergeProviderInstanceEnvironment(
-      environment,
-      yield* HostProcess.Environment,
-    );
     const snapshotSettings = yield* makeProviderSnapshotSettingsSource(effectiveConfig);
     const snapshot = yield* makeManagedServerProvider<
       ProviderSnapshotSettings<OpenAICompatibleSettings>

@@ -68,10 +68,10 @@ export type FeedbackAwaitingApproval = typeof FeedbackAwaitingApproval.Type;
 export const FEEDBACK_OFF_MESSAGE =
   "Agent feedback is off. Turn it on in Von under Settings > Labs, then try again.";
 
-export class FeedbackOffError extends Schema.TaggedError<FeedbackOffError>()(
-  "FeedbackOffError",
-  {},
-) {
+export class FeedbackOffError extends Schema.TaggedError<
+  FeedbackOffError,
+  { readonly brand: unique symbol }
+>()("FeedbackOffError", {}) {
   override get message() {
     return FEEDBACK_OFF_MESSAGE;
   }
@@ -84,10 +84,10 @@ export const MAX_REPORTS_PER_TURN = 3;
 // Reports from no turn, such as `deck feedback`, have no turn to count in.
 export const MAX_REPORTS_OUTSIDE_TURNS_PER_HOUR = 10;
 
-export class FeedbackLimitError extends Schema.TaggedError<FeedbackLimitError>()(
-  "FeedbackLimitError",
-  { scope: Schema.Literals(["turn", "hour", "cards"]) },
-) {
+export class FeedbackLimitError extends Schema.TaggedError<
+  FeedbackLimitError,
+  { readonly brand: unique symbol }
+>()("FeedbackLimitError", { scope: Schema.Literals(["turn", "hour", "cards"]) }) {
   override get message() {
     switch (this.scope) {
       case "turn":
@@ -100,10 +100,10 @@ export class FeedbackLimitError extends Schema.TaggedError<FeedbackLimitError>()
   }
 }
 
-export class FeedbackNotRequestedError extends Schema.TaggedError<FeedbackNotRequestedError>()(
-  "FeedbackNotRequestedError",
-  { source: Schema.Literals(["mcp", "cli"]) },
-) {
+export class FeedbackNotRequestedError extends Schema.TaggedError<
+  FeedbackNotRequestedError,
+  { readonly brand: unique symbol }
+>()("FeedbackNotRequestedError", { source: Schema.Literals(["mcp", "cli"]) }) {
   override get message() {
     return this.source === "cli"
       ? "Agent feedback is set to When I ask: ask your agent in a thread to send it, so you can approve what is sent."
@@ -111,107 +111,22 @@ export class FeedbackNotRequestedError extends Schema.TaggedError<FeedbackNotReq
   }
 }
 
-export class FeedbackStorageError extends Schema.TaggedError<FeedbackStorageError>()(
-  "FeedbackStorageError",
-  { cause: Schema.Defect() },
-) {
+export class FeedbackStorageError extends Schema.TaggedError<
+  FeedbackStorageError,
+  { readonly brand: unique symbol }
+>()("FeedbackStorageError", { cause: Schema.Defect() }) {
   override get message() {
     return "Could not save agent feedback.";
   }
 }
 
-/** The MCP client label `deck feedback` signs in with, so its reports count as `cli`. */
+/** The MCP client label used when feedback reports count as `cli`. */
 export const FEEDBACK_CLI_CLIENT_LABEL = "deck feedback cli";
-
-/** Listed `deck` command paths a report may name. A CLI test keeps this in step with binCli. */
-export const DECK_CLI_COMMANDS: ReadonlyArray<string> = [
-  "deck",
-  "deck help",
-  "deck serve",
-  "deck app",
-  "deck pair",
-  "deck auth",
-  "deck auth connect-device",
-  "deck auth connect-device approve",
-  "deck auth connect-device list",
-  "deck auth connect-device revoke",
-  "deck auth pairing",
-  "deck auth pairing create",
-  "deck auth pairing list",
-  "deck auth pairing revoke",
-  "deck auth session",
-  "deck auth session issue",
-  "deck auth session list",
-  "deck auth session revoke",
-  "deck environment",
-  "deck environment link",
-  "deck environment list",
-  "deck environment unlink",
-  "deck browser",
-  "deck browser setup",
-  "deck project",
-  "deck project add",
-  "deck project remove",
-  "deck project rename",
-  "deck thread",
-  "deck thread list",
-  "deck thread start",
-  "deck thread send",
-  "deck thread show",
-  "deck feedback",
-  "deck feedback list",
-  "deck workflow",
-  "deck workflow start",
-  "deck workflow list",
-  "deck workflow show",
-  "deck workflow resume",
-  "deck workflow cancel",
-  "deck workflow signal",
-  "deck workflow withdraw",
-  "deck workflow questions",
-  "deck workflow hooks",
-  "deck workflow store",
-  "deck workflow store list",
-  "deck workflow store set",
-  "deck workflow store delete",
-  "deck up",
-  "deck status",
-  "deck service",
-  "deck service install",
-  "deck service restart",
-  "deck service uninstall",
-  "deck service status",
-  "deck service protect",
-  "deck update",
-  "deck install",
-  "deck uninstall",
-  "deck theme",
-  "deck theme set",
-  "deck theme clear",
-  "deck theme show",
-  "deck trace",
-  "deck trace summary",
-  "deck doctor",
-  "deck policy",
-  "deck policy show",
-  "deck policy check",
-  "deck policy templates",
-  "deck policy settings",
-  "deck triage",
-  "deck connect",
-  "deck connect link",
-  "deck connect login",
-  "deck connect logout",
-  "deck connect publish",
-  "deck connect status",
-  "deck connect unlink",
-];
 
 export type FeedbackInput = typeof FeedbackInput.Type;
 export type FeedbackReport = typeof FeedbackReport.Type;
 
-export const FEEDBACK_SUBJECT_MESSAGE =
-  "Set subject to the exact Deck tool name, the deck command, or `general`.";
+export const FEEDBACK_SUBJECT_MESSAGE = "Set subject to the exact Deck tool name or `general`.";
 
 // The shared resolver knows the presented tools; the prefix covers the rest, such as these.
 // Codex also registers `deck-code-direct` for Deck tools it keeps out of Code Mode.
@@ -228,9 +143,9 @@ export const resolveT3ToolName = (name: string, toolNames: ReadonlyArray<string>
     .toSorted((a, b) => b.length - a.length)[0];
 };
 
-/** The stored subject, or undefined when the value names no Deck tool, `deck` command, or `general`. */
+/** The stored subject, or undefined when the value names no Deck tool or `general`. */
 export const resolveFeedbackSubject = (value: string, toolNames: ReadonlyArray<string>) => {
   const subject = value.trim();
-  if (subject === "general" || DECK_CLI_COMMANDS.includes(subject)) return subject;
+  if (subject === "general") return subject;
   return resolveT3ToolName(subject, toolNames);
 };

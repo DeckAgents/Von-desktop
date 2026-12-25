@@ -1,5 +1,6 @@
 import {
   CommandId,
+  EventId,
   IDLE_COMPACTION_TEXT,
   MessageId,
   resolveIdleCompaction,
@@ -54,7 +55,7 @@ export const make = Effect.gen(function* () {
         .reduce((max, item) => Math.max(max, item.ordinal), 0);
       const completedRunsSinceSummary = initial.runs.filter((r) => r.status === "completed").length;
       const latestTurnTokens = initial.providerTurns.reduce(
-        (max, turn) => Math.max(max, turn.usage?.totalTokens ?? 0),
+        (max, turn) => Math.max(max, turn.tokenUsage?.usedTokens ?? 0),
         0,
       );
       if (
@@ -98,12 +99,7 @@ export const make = Effect.gen(function* () {
           effects: [],
           events: [
             {
-              id: yield* (
-                orchestrator.allocateEventId?.({ threadId, commandId }) ??
-                Effect.succeed(
-                  CommandId.make(`evt:idle-summary:${threadId}:${completedRunId}`) as never,
-                )
-              ),
+              id: EventId.make(`evt:idle-summary:${threadId}:${completedRunId}`),
               type: "turn-item.updated",
               threadId,
               runId: completedRunId,

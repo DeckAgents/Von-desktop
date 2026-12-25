@@ -401,13 +401,7 @@ export function collectChannelSwitchTargets(
       move.selfUpdate === "boot-service" &&
       compareSemverVersions(release.version, serverVersion) <= 0
     ) {
-      skip(
-        resolve(
-          msg("run `{command}` there", {
-            command: `deck update --channel ${release.channel === "nightly" ? "nightly" : "stable"} --allow-downgrade`,
-          }),
-        ),
-      );
+      skip(resolve(msg("update manually on that host")));
       continue;
     }
     targets.push(target(move.selfUpdate, release.version));

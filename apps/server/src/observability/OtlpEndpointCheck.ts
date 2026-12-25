@@ -1,8 +1,4 @@
-import type {
-  OtlpEndpointCheckInput,
-  OtlpEndpointCheckResult,
-  OtlpSignal,
-} from "@von/contracts";
+import type { OtlpEndpointCheckInput, OtlpEndpointCheckResult, OtlpSignal } from "@von/contracts";
 import { layerOtlpSerialization } from "@von/shared/observability";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";

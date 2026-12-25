@@ -85,91 +85,97 @@ export const PullRequestTargetInput = Schema.Struct({
 });
 export type PullRequestTargetInput = typeof PullRequestTargetInput.Type;
 
-export class PullRequestThreadRequiredError extends Schema.TaggedError<PullRequestThreadRequiredError>()(
-  "PullRequestThreadRequiredError",
-  {},
-) {
+export class PullRequestThreadRequiredError extends Schema.TaggedError<
+  PullRequestThreadRequiredError,
+  { readonly brand: unique symbol }
+>()("PullRequestThreadRequiredError", {}) {
   override get message(): string {
     return "Pass threadId: this MCP client is not running inside a Deck thread.";
   }
 }
 
-export class PullRequestLinkFailedError extends Schema.TaggedError<PullRequestLinkFailedError>()(
-  "PullRequestLinkFailedError",
-  { cause: Schema.Defect() },
-) {
+export class PullRequestLinkFailedError extends Schema.TaggedError<
+  PullRequestLinkFailedError,
+  { readonly brand: unique symbol }
+>()("PullRequestLinkFailedError", { cause: Schema.Defect() }) {
   override get message(): string {
     return "Could not link the pull request.";
   }
 }
 
-export class PullRequestUnlinkFailedError extends Schema.TaggedError<PullRequestUnlinkFailedError>()(
-  "PullRequestUnlinkFailedError",
-  { cause: Schema.Defect() },
-) {
+export class PullRequestUnlinkFailedError extends Schema.TaggedError<
+  PullRequestUnlinkFailedError,
+  { readonly brand: unique symbol }
+>()("PullRequestUnlinkFailedError", { cause: Schema.Defect() }) {
   override get message(): string {
     return "Could not unlink the pull request.";
   }
 }
 
-export class PullRequestListFailedError extends Schema.TaggedError<PullRequestListFailedError>()(
-  "PullRequestListFailedError",
-  { cause: Schema.Defect() },
-) {
+export class PullRequestListFailedError extends Schema.TaggedError<
+  PullRequestListFailedError,
+  { readonly brand: unique symbol }
+>()("PullRequestListFailedError", { cause: Schema.Defect() }) {
   override get message(): string {
     return "Could not list the pull request.";
   }
 }
 
-export class PullRequestProjectNotFoundError extends Schema.TaggedError<PullRequestProjectNotFoundError>()(
-  "PullRequestProjectNotFoundError",
-  { repository: Schema.String },
-) {
+export class PullRequestProjectNotFoundError extends Schema.TaggedError<
+  PullRequestProjectNotFoundError,
+  { readonly brand: unique symbol }
+>()("PullRequestProjectNotFoundError", { repository: Schema.String }) {
   override get message(): string {
     return `No project in this environment is a checkout of ${this.repository}, so its pull requests cannot be read here. Add one with deck_project_create.`;
   }
 }
 
-export class PullRequestGuideFailedError extends Schema.TaggedError<PullRequestGuideFailedError>()(
-  "PullRequestGuideFailedError",
-  { detail: Schema.String, cause: Schema.optional(Schema.Defect()) },
-) {
+export class PullRequestGuideFailedError extends Schema.TaggedError<
+  PullRequestGuideFailedError,
+  { readonly brand: unique symbol }
+>()("PullRequestGuideFailedError", {
+  detail: Schema.String,
+  cause: Schema.optional(Schema.Defect()),
+}) {
   override get message(): string {
     return this.detail;
   }
 }
 
-export class PullRequestForgeError extends Schema.TaggedError<PullRequestForgeError>()(
-  "PullRequestForgeError",
-  { detail: Schema.optional(Schema.String), cause: Schema.optional(Schema.Defect()) },
-) {
+export class PullRequestForgeError extends Schema.TaggedError<
+  PullRequestForgeError,
+  { readonly brand: unique symbol }
+>()("PullRequestForgeError", {
+  detail: Schema.optional(Schema.String),
+  cause: Schema.optional(Schema.Defect()),
+}) {
   override get message(): string {
     return this.detail ?? "Could not read this thread's project.";
   }
 }
 
-export class PullRequestBranchHasNoneError extends Schema.TaggedError<PullRequestBranchHasNoneError>()(
-  "PullRequestBranchHasNoneError",
-  {},
-) {
+export class PullRequestBranchHasNoneError extends Schema.TaggedError<
+  PullRequestBranchHasNoneError,
+  { readonly brand: unique symbol }
+>()("PullRequestBranchHasNoneError", {}) {
   override get message(): string {
     return "This thread's branch has no known PR. Pass number, or open one with pull_request_create.";
   }
 }
 
-export class PullRequestCursorInvalidError extends Schema.TaggedError<PullRequestCursorInvalidError>()(
-  "PullRequestCursorInvalidError",
-  {},
-) {
+export class PullRequestCursorInvalidError extends Schema.TaggedError<
+  PullRequestCursorInvalidError,
+  { readonly brand: unique symbol }
+>()("PullRequestCursorInvalidError", {}) {
   override get message(): string {
     return "This cursor is not from this tool. Pass a nextCursor from its last result.";
   }
 }
 
-export class PullRequestNothingToDoError extends Schema.TaggedError<PullRequestNothingToDoError>()(
-  "PullRequestNothingToDoError",
-  { detail: Schema.String },
-) {
+export class PullRequestNothingToDoError extends Schema.TaggedError<
+  PullRequestNothingToDoError,
+  { readonly brand: unique symbol }
+>()("PullRequestNothingToDoError", { detail: Schema.String }) {
   override get message(): string {
     return this.detail;
   }

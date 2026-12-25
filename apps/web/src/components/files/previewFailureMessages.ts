@@ -144,3 +144,30 @@ export function previewErrorText(cause: unknown, fallback: string): string {
   if (isPreviewError(cause) || isZipError(cause)) return m(PREVIEW_FAILURE_MESSAGES[cause.code]);
   return errorDisplayMessage(cause, m) ?? fallback;
 }
+
+export async function readOfficeFile(
+  src: string,
+  signal: AbortSignal,
+  maxBytes: number,
+): Promise<ArrayBuffer> {
+  const response = await fetch(src, { signal });
+  if (!response.ok) throw new Error(m(PREVIEW_FAILURE_MESSAGES["file-load-failed"]));
+  if (Number(response.headers.get("content-length")) > maxBytes)
+    throw new Error(m(msg("Preview limited to files under 50 MB.")));
+  const reader = response.body?.getReader();
+  if (!reader) throw new Error(m(PREVIEW_FAILURE_MESSAGES["file-unavailable"]));
+  const chunks: Uint8Array<ArrayBuffer>[] = [];
+  let size = 0;
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      size += value.length;
+      if (size > maxBytes) throw new Error(m(msg("Preview limited to files under 50 MB.")));
+      chunks.push(value);
+    }
+  } finally {
+    await reader.cancel();
+  }
+  return new Blob(chunks).arrayBuffer();
+}

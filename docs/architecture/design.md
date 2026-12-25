@@ -529,7 +529,7 @@ Depth is expressed with **translucency first, shadow second**. Surfaces stack: c
 ### Draft hero and empty states
 
 - **Draft hero** (`DraftHeroHeadline`): a centered serif headline row above the composer — `font-display font-normal text-2xl sm:text-3xl text-foreground tracking-display-sm sm:tracking-display-lg`, with the Von `DeckLogoMark` (`size-8 sm:size-9`) beside a rotating first-person phrase from `DRAFT_HERO_PHRASES` (e.g. “Let's noodle”, “Ready when you are”); phrases cycle while the draft is empty. A project/notebook picker sits in the same zone (shows the current project, `No notebook`/scratch, and an “Add project”/“New notebook” action), implemented as a combobox trigger inside a tooltip with keyboard navigation.
-- **Triage hero** (`TriageDraftHero`): replaces the regular heading during triage sessions; same heading-plus-one-line rhythm in `max-w-5xl`, shows the machine label, server version, and a copyable CLI command (`TRIAGE_CLI_COMMAND`) with copy state.
+- **Triage hero** (`TriageDraftHero`): replaces the regular heading during triage sessions; same heading-plus-one-line rhythm in `max-w-5xl`, shows the machine label and server version.
 - **Chat empty hero** (`ChatEmptyHero`): when no chat exists yet, a full-height `SidebarInset` with `<Empty size="hero">`: hero title in display serif 24→30px, description, primary action button (“Ready when you are.”), and a WorkspacePageHeader for Electron.
 - `<Empty>` sizes: `compact` (min-h-64, gap-4, p-6 → md:p-10, title 17px/24px, description 13px/18px); `default` (gap-6, p-6 → md:p-12); `hero` (gap-6, p-6 → md:p-12, display serif title 24→30px, centered, `text-balance`).
 

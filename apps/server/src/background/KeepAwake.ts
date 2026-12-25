@@ -127,10 +127,10 @@ const retryWithBackoff =
       Effect.retry(backoff),
     );
 
-class KeepAwakeInhibitorExited extends Schema.TaggedError<KeepAwakeInhibitorExited>()(
-  "KeepAwakeInhibitorExited",
-  { exitCode: Schema.Number, stderr: Schema.String },
-) {
+class KeepAwakeInhibitorExited extends Schema.TaggedError<
+  KeepAwakeInhibitorExited,
+  { readonly brand: unique symbol }
+>()("KeepAwakeInhibitorExited", { exitCode: Schema.Number, stderr: Schema.String }) {
   override get message(): string {
     return `sleep inhibitor exited with code ${this.exitCode}${this.stderr ? `: ${this.stderr}` : ""}`;
   }

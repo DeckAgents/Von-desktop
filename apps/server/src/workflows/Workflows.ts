@@ -28,10 +28,13 @@ const hookPart = (part: string) => encodeURIComponent(part).replaceAll(".", "%2E
 export const hookId = (workflow: string, name: string) =>
   `${HOOK_PREFIX}${hookPart(workflow)}.${hookPart(name)}`;
 
-export class WorkflowNotRegisteredError extends Schema.TaggedError<WorkflowNotRegisteredError>()(
-  "WorkflowNotRegisteredError",
-  { workflow: Schema.String, version: Schema.optional(Schema.Number) },
-) {
+export class WorkflowNotRegisteredError extends Schema.TaggedError<
+  WorkflowNotRegisteredError,
+  { readonly brand: unique symbol }
+>()("WorkflowNotRegisteredError", {
+  workflow: Schema.String,
+  version: Schema.optional(Schema.Number),
+}) {
   override get message(): string {
     return this.version === undefined
       ? `No workflow named ${this.workflow} is registered.`
@@ -39,29 +42,29 @@ export class WorkflowNotRegisteredError extends Schema.TaggedError<WorkflowNotRe
   }
 }
 
-export class WorkflowRunNotFoundError extends Schema.TaggedError<WorkflowRunNotFoundError>()(
-  "WorkflowRunNotFoundError",
-  { runId: Schema.String },
-) {
+export class WorkflowRunNotFoundError extends Schema.TaggedError<
+  WorkflowRunNotFoundError,
+  { readonly brand: unique symbol }
+>()("WorkflowRunNotFoundError", { runId: Schema.String }) {
   override get message(): string {
     return `Workflow run ${this.runId} was not found.`;
   }
 }
 
-export class WorkflowInputError extends Schema.TaggedError<WorkflowInputError>()(
-  "WorkflowInputError",
-  { problem: Schema.String },
-) {
+export class WorkflowInputError extends Schema.TaggedError<
+  WorkflowInputError,
+  { readonly brand: unique symbol }
+>()("WorkflowInputError", { problem: Schema.String }) {
   override get message(): string {
     return this.problem;
   }
 }
 
 /** A hook that has started as many runs as it may for now. */
-export class WorkflowHookBusyError extends Schema.TaggedError<WorkflowHookBusyError>()(
-  "WorkflowHookBusyError",
-  { hook: Schema.String },
-) {
+export class WorkflowHookBusyError extends Schema.TaggedError<
+  WorkflowHookBusyError,
+  { readonly brand: unique symbol }
+>()("WorkflowHookBusyError", { hook: Schema.String }) {
   override get message(): string {
     return `Hook ${this.hook} has started as many runs as it may in a minute.`;
   }

@@ -13,7 +13,10 @@ import {
 } from "./CommandPalette.logic";
 import { EnvironmentMachineIcon } from "../project/EnvironmentMachineIcon";
 import { ProjectFavicon } from "../project/ProjectFavicon";
-import { COMMAND_PALETTE_META_ICON_CLASS, CommandPaletteMetaDot } from "../threads/ThreadCommandSubtitle";
+import {
+  COMMAND_PALETTE_META_ICON_CLASS,
+  CommandPaletteMetaDot,
+} from "../threads/ThreadCommandSubtitle";
 
 export interface CommandPaletteProjectLocation {
   readonly kind: "local" | "remote";

@@ -24,9 +24,12 @@ import * as DocumentStorageModule from "./DocumentStorage.ts";
  * The layer rebuilds per test, so each test gets a fresh temp home and a fresh database.
  */
 
-class TestFsError extends Schema.TaggedError<TestFsError>()("TestFsError", {
-  cause: Schema.Defect(),
-}) {}
+class TestFsError extends Schema.TaggedError<TestFsError, { readonly brand: unique symbol }>()(
+  "TestFsError",
+  {
+    cause: Schema.Defect(),
+  },
+) {}
 
 /** Test file operations wrap their failure, so a failed assertion shows the real cause. */
 const fsTry = <A>(operation: () => Promise<A>): Effect.Effect<A, TestFsError> =>

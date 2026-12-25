@@ -32,10 +32,7 @@ import {
   type ImageDimensions,
 } from "@von/shared/imageDimensions";
 import { MCP_APP_MAX_HTML_BYTES } from "@von/shared/mcpApp";
-import {
-  isProjectFaviconPath,
-  PROJECT_FAVICON_FALLBACK_MARKER,
-} from "@von/shared/projectFavicon";
+import { isProjectFaviconPath, PROJECT_FAVICON_FALLBACK_MARKER } from "@von/shared/projectFavicon";
 import { isNetworkPath } from "@von/shared/path";
 import { MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH, toolOutputImages } from "@von/shared/toolOutput";
 import * as Clock from "effect/Clock";

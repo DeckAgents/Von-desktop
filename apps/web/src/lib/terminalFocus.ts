@@ -1,8 +1,12 @@
 import { scopedThreadKey } from "@von/client-runtime/environment";
 import type { ScopedThreadRef } from "@von/contracts";
 
+import { isElectron } from "../env";
 import { selectThreadRightPanelState, useRightPanelStore } from "../stores/rightPanelStore";
-import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../stores/terminalUiStateStore";
+import {
+  selectThreadTerminalUiState,
+  useTerminalUiStateStore,
+} from "../stores/terminalUiStateStore";
 
 export type TerminalFocusOwner = "drawer" | "right-panel";
 
@@ -17,6 +21,18 @@ export function getTerminalFocusOwner(): TerminalFocusOwner | null {
 
 export function isTerminalFocused(): boolean {
   return getTerminalFocusOwner() !== null;
+}
+
+export function getPageShortcutContext() {
+  return {
+    terminalFocus: isTerminalFocused(),
+    terminalOpen: false,
+    previewFocus: false,
+    previewOpen: false,
+    modelPickerOpen: false,
+    isWeb: !isElectron,
+    isDesktop: isElectron,
+  };
 }
 
 export function subscribeToTerminalFocusChanges(listener: () => void): () => void {

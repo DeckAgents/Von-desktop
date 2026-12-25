@@ -24,7 +24,10 @@ import { AsyncResult } from "effect/reactivity";
 import { msg } from "gt-react";
 import { useRouter } from "@tanstack/react-router";
 
-import { getFallbackThreadIdAfterDelete, pinOrderKeyBetween } from "../components/sidebar/Sidebar.logic";
+import {
+  getFallbackThreadIdAfterDelete,
+  pinOrderKeyBetween,
+} from "../components/sidebar/Sidebar.logic";
 import { useComposerDraftStore } from "../stores/composerDraftStore";
 import { environmentSession, readEnvironmentScope } from "../state/session";
 import { appAtomRegistry } from "../rpc/atomRegistry";
@@ -56,7 +59,10 @@ import { clearThreadPreviewState } from "../stores/previewStateStore";
 import { useRightPanelStore } from "../stores/rightPanelStore";
 import { useTerminalUiStateStore } from "../stores/terminalUiStateStore";
 import { buildThreadRouteParams, resolveThreadRouteRef } from "../utils/threadRoutes";
-import { formatWorktreePathForDisplay, getOrphanedWorktreePathForThread } from "../utils/worktreeCleanup";
+import {
+  formatWorktreePathForDisplay,
+  getOrphanedWorktreePathForThread,
+} from "../utils/worktreeCleanup";
 import { stackedThreadToast, toastManager } from "../components/ui/toast";
 import { useClientSettings } from "./useSettings";
 import * as ThreadUndo from "@von/client-runtime/state/thread-undo";
@@ -65,25 +71,25 @@ import { useAtomCommand } from "../state/use-atom-command";
 import { threadTriagePermitted, useOrchestrationCommand } from "../state/use-orchestration-command";
 import { useAtomQueryRunner } from "../state/use-atom-query-runner";
 
-export class ThreadArchiveBlockedError extends Schema.TaggedError<ThreadArchiveBlockedError>()(
-  "ThreadArchiveBlockedError",
-  {
-    environmentId: EnvironmentId,
-    threadId: ThreadId,
-  },
-) {
+export class ThreadArchiveBlockedError extends Schema.TaggedError<
+  ThreadArchiveBlockedError,
+  { readonly brand: unique symbol }
+>()("ThreadArchiveBlockedError", {
+  environmentId: EnvironmentId,
+  threadId: ThreadId,
+}) {
   override get message(): string {
     return m(msg("Cannot archive while the provider is active."));
   }
 }
 
-export class ThreadSettlementUnsupportedError extends Schema.TaggedError<ThreadSettlementUnsupportedError>()(
-  "ThreadSettlementUnsupportedError",
-  {
-    environmentId: EnvironmentId,
-    threadId: ThreadId,
-  },
-) {
+export class ThreadSettlementUnsupportedError extends Schema.TaggedError<
+  ThreadSettlementUnsupportedError,
+  { readonly brand: unique symbol }
+>()("ThreadSettlementUnsupportedError", {
+  environmentId: EnvironmentId,
+  threadId: ThreadId,
+}) {
   override get message(): string {
     return m(
       msg(
@@ -93,13 +99,13 @@ export class ThreadSettlementUnsupportedError extends Schema.TaggedError<ThreadS
   }
 }
 
-export class ThreadSnoozeUnsupportedError extends Schema.TaggedError<ThreadSnoozeUnsupportedError>()(
-  "ThreadSnoozeUnsupportedError",
-  {
-    environmentId: EnvironmentId,
-    threadId: ThreadId,
-  },
-) {
+export class ThreadSnoozeUnsupportedError extends Schema.TaggedError<
+  ThreadSnoozeUnsupportedError,
+  { readonly brand: unique symbol }
+>()("ThreadSnoozeUnsupportedError", {
+  environmentId: EnvironmentId,
+  threadId: ThreadId,
+}) {
   override get message(): string {
     return m(
       msg(
@@ -109,13 +115,13 @@ export class ThreadSnoozeUnsupportedError extends Schema.TaggedError<ThreadSnooz
   }
 }
 
-export class ThreadSnoozeBlockedError extends Schema.TaggedError<ThreadSnoozeBlockedError>()(
-  "ThreadSnoozeBlockedError",
-  {
-    environmentId: EnvironmentId,
-    threadId: ThreadId,
-  },
-) {
+export class ThreadSnoozeBlockedError extends Schema.TaggedError<
+  ThreadSnoozeBlockedError,
+  { readonly brand: unique symbol }
+>()("ThreadSnoozeBlockedError", {
+  environmentId: EnvironmentId,
+  threadId: ThreadId,
+}) {
   override get message(): string {
     return m(
       msg("This thread is waiting on you. Respond to the pending request before snoozing it."),
@@ -132,13 +138,13 @@ function topOfPinnedRunOrderKey(): string | undefined {
   return pinOrderKeyBetween(null, firstKey) ?? undefined;
 }
 
-export class ThreadAutoSettleOptOutUnsupportedError extends Schema.TaggedError<ThreadAutoSettleOptOutUnsupportedError>()(
-  "ThreadAutoSettleOptOutUnsupportedError",
-  {
-    environmentId: EnvironmentId,
-    threadId: ThreadId,
-  },
-) {
+export class ThreadAutoSettleOptOutUnsupportedError extends Schema.TaggedError<
+  ThreadAutoSettleOptOutUnsupportedError,
+  { readonly brand: unique symbol }
+>()("ThreadAutoSettleOptOutUnsupportedError", {
+  environmentId: EnvironmentId,
+  threadId: ThreadId,
+}) {
   override get message(): string {
     return m(
       msg(
@@ -148,13 +154,13 @@ export class ThreadAutoSettleOptOutUnsupportedError extends Schema.TaggedError<T
   }
 }
 
-export class ThreadPinningUnsupportedError extends Schema.TaggedError<ThreadPinningUnsupportedError>()(
-  "ThreadPinningUnsupportedError",
-  {
-    environmentId: EnvironmentId,
-    threadId: ThreadId,
-  },
-) {
+export class ThreadPinningUnsupportedError extends Schema.TaggedError<
+  ThreadPinningUnsupportedError,
+  { readonly brand: unique symbol }
+>()("ThreadPinningUnsupportedError", {
+  environmentId: EnvironmentId,
+  threadId: ThreadId,
+}) {
   override get message(): string {
     return m(
       msg("This environment's server does not support pinning yet. Update the server to use Pin."),
@@ -162,13 +168,13 @@ export class ThreadPinningUnsupportedError extends Schema.TaggedError<ThreadPinn
   }
 }
 
-export class ThreadPinReorderUnsupportedError extends Schema.TaggedError<ThreadPinReorderUnsupportedError>()(
-  "ThreadPinReorderUnsupportedError",
-  {
-    environmentId: EnvironmentId,
-    threadId: ThreadId,
-  },
-) {
+export class ThreadPinReorderUnsupportedError extends Schema.TaggedError<
+  ThreadPinReorderUnsupportedError,
+  { readonly brand: unique symbol }
+>()("ThreadPinReorderUnsupportedError", {
+  environmentId: EnvironmentId,
+  threadId: ThreadId,
+}) {
   override get message(): string {
     return m(
       msg(
@@ -178,13 +184,13 @@ export class ThreadPinReorderUnsupportedError extends Schema.TaggedError<ThreadP
   }
 }
 
-export class ThreadActiveReorderUnsupportedError extends Schema.TaggedError<ThreadActiveReorderUnsupportedError>()(
-  "ThreadActiveReorderUnsupportedError",
-  {
-    environmentId: EnvironmentId,
-    threadId: ThreadId,
-  },
-) {
+export class ThreadActiveReorderUnsupportedError extends Schema.TaggedError<
+  ThreadActiveReorderUnsupportedError,
+  { readonly brand: unique symbol }
+>()("ThreadActiveReorderUnsupportedError", {
+  environmentId: EnvironmentId,
+  threadId: ThreadId,
+}) {
   override get message(): string {
     return m(msg("Update this environment's server to reorder active threads."));
   }

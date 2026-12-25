@@ -6,15 +6,15 @@
     "typecheck": "effect-tsgo tsrs --noEmit"
   },
   "dependencies": {
-    "@von/contracts": "workspace:*",
-    "@von/shared": "workspace:*",
-    "@von/tailscale": "workspace:*",
     "@e2e-dev/mobile": "0.12.6",
     "@e2e-dev/web": "0.15.5",
     "@effect/platform-node": "catalog:",
     "@electron/asar": "^4.3.0",
     "@electron/osx-sign": "2.7.0",
     "@oxlint/plugins": "^1.63.0",
+    "@von/contracts": "workspace:*",
+    "@von/shared": "workspace:*",
+    "@von/tailscale": "workspace:*",
     "agent-device": "0.21.41",
     "e2e": "0.24.0",
     "effect": "catalog:",

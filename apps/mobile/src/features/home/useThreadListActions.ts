@@ -40,7 +40,7 @@ import {
   threadDropLifecycle,
 } from "../threads/threadOrder";
 import { getThreadListV2OrderedSection } from "../threads/threadListV2";
-import { threadCanArchive } from "./threadArchive";
+import { threadRuntimeCanArchive } from "@von/client-runtime/state/models";
 import { resolveThreadTitleRename } from "../threads/thread-title-rename";
 import { useStableCallback } from "../../lib/useStableCallback";
 
@@ -163,7 +163,7 @@ function useThreadActionExecutor(
         );
         return false;
       }
-      if (action === "archive" && !threadCanArchive(thread.runtime)) {
+      if (action === "archive" && !threadRuntimeCanArchive(thread.runtime)) {
         Dialog.alert(
           actionFailureTitle(action),
           m(msg("This thread is working. Interrupt it first, then try again.")),

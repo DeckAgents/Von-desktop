@@ -11,25 +11,25 @@ import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
 import { DEVELOPMENT_ICON_OVERRIDES } from "../../../scripts/lib/brand-assets.ts";
 
-class ServerBuildCommandExitError extends Schema.TaggedError<ServerBuildCommandExitError>()(
-  "ServerBuildCommandExitError",
-  {
-    command: Schema.String,
-    args: Schema.Array(Schema.String),
-    cwd: Schema.optional(Schema.String),
-    exitCode: Schema.Number,
-  },
-) {}
+class ServerBuildCommandExitError extends Schema.TaggedError<
+  ServerBuildCommandExitError,
+  { readonly brand: unique symbol }
+>()("ServerBuildCommandExitError", {
+  command: Schema.String,
+  args: Schema.Array(Schema.String),
+  cwd: Schema.optional(Schema.String),
+  exitCode: Schema.Number,
+}) {}
 
-class ServerBuildDevelopmentIconSourceMissingError extends Schema.TaggedError<ServerBuildDevelopmentIconSourceMissingError>()(
-  "ServerBuildDevelopmentIconSourceMissingError",
-  { sourcePath: Schema.String },
-) {}
+class ServerBuildDevelopmentIconSourceMissingError extends Schema.TaggedError<
+  ServerBuildDevelopmentIconSourceMissingError,
+  { readonly brand: unique symbol }
+>()("ServerBuildDevelopmentIconSourceMissingError", { sourcePath: Schema.String }) {}
 
-class ServerBuildDevelopmentIconTargetMissingError extends Schema.TaggedError<ServerBuildDevelopmentIconTargetMissingError>()(
-  "ServerBuildDevelopmentIconTargetMissingError",
-  { targetPath: Schema.String },
-) {}
+class ServerBuildDevelopmentIconTargetMissingError extends Schema.TaggedError<
+  ServerBuildDevelopmentIconTargetMissingError,
+  { readonly brand: unique symbol }
+>()("ServerBuildDevelopmentIconTargetMissingError", { targetPath: Schema.String }) {}
 
 const RepoRoot = Effect.service(Path.Path).pipe(
   Effect.flatMap((path) => path.fromFileUrl(new URL("../../..", import.meta.url))),

@@ -67,17 +67,17 @@ const AGENT_FEEDBACK_REQUEST_FAILURE_MESSAGES = {
   record_failed: "Could not record your answer.",
 } as const;
 
-export class AgentFeedbackRequestError extends Schema.TaggedError<AgentFeedbackRequestError>()(
-  "AgentFeedbackRequestError",
-  {
-    reason: Schema.Literals(
-      Object.keys(AGENT_FEEDBACK_REQUEST_FAILURE_MESSAGES) as Array<
-        keyof typeof AGENT_FEEDBACK_REQUEST_FAILURE_MESSAGES
-      >,
-    ),
-    cause: Schema.optionalKey(Schema.Defect()),
-  },
-) {
+export class AgentFeedbackRequestError extends Schema.TaggedError<
+  AgentFeedbackRequestError,
+  { readonly brand: unique symbol }
+>()("AgentFeedbackRequestError", {
+  reason: Schema.Literals(
+    Object.keys(AGENT_FEEDBACK_REQUEST_FAILURE_MESSAGES) as Array<
+      keyof typeof AGENT_FEEDBACK_REQUEST_FAILURE_MESSAGES
+    >,
+  ),
+  cause: Schema.optionalKey(Schema.Defect()),
+}) {
   override get message(): string {
     return AGENT_FEEDBACK_REQUEST_FAILURE_MESSAGES[this.reason];
   }

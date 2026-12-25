@@ -36,10 +36,10 @@ import { issueReference, noteReference, pullRequestReference } from "./runRefere
 import { isProjectPath } from "./WorkflowAgents.ts";
 import type { ReferenceInput } from "./WorkflowStore.ts";
 
-export class WorkflowForgeError extends Schema.TaggedError<WorkflowForgeError>()(
-  "WorkflowForgeError",
-  { reason: Schema.String },
-) {
+export class WorkflowForgeError extends Schema.TaggedError<
+  WorkflowForgeError,
+  { readonly brand: unique symbol }
+>()("WorkflowForgeError", { reason: Schema.String }) {
   override get message(): string {
     return this.reason;
   }

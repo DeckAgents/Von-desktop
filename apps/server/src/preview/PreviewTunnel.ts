@@ -30,28 +30,28 @@ export const PREVIEW_TUNNEL_DISABLED_HEADER = "x-deck-tunnel-disabled";
 
 const CONNECT_TIMEOUT = "5 seconds";
 
-export class PreviewTunnelPortRefusedError extends Schema.TaggedError<PreviewTunnelPortRefusedError>()(
-  "PreviewTunnelPortRefusedError",
-  { port: Schema.Number },
-) {
+export class PreviewTunnelPortRefusedError extends Schema.TaggedError<
+  PreviewTunnelPortRefusedError,
+  { readonly brand: unique symbol }
+>()("PreviewTunnelPortRefusedError", { port: Schema.Number }) {
   override get message(): string {
     return `Port ${this.port} is this Von server's own port.`;
   }
 }
 
-export class PreviewTunnelDisabledError extends Schema.TaggedError<PreviewTunnelDisabledError>()(
-  "PreviewTunnelDisabledError",
-  {},
-) {
+export class PreviewTunnelDisabledError extends Schema.TaggedError<
+  PreviewTunnelDisabledError,
+  { readonly brand: unique symbol }
+>()("PreviewTunnelDisabledError", {}) {
   override get message(): string {
     return "The preview tunnel is turned off on this Von server.";
   }
 }
 
-export class PreviewTunnelConnectError extends Schema.TaggedError<PreviewTunnelConnectError>()(
-  "PreviewTunnelConnectError",
-  { port: Schema.Number, cause: Schema.Defect() },
-) {
+export class PreviewTunnelConnectError extends Schema.TaggedError<
+  PreviewTunnelConnectError,
+  { readonly brand: unique symbol }
+>()("PreviewTunnelConnectError", { port: Schema.Number, cause: Schema.Defect() }) {
   override get message(): string {
     return `Nothing accepted a connection on loopback port ${this.port}.`;
   }

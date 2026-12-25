@@ -1,14 +1,14 @@
-import type {
-  EnvironmentId,
-  IssueTrackerConnectionList,
-  ScopedThreadRef,
-} from "@von/contracts";
+import type { EnvironmentId, IssueTrackerConnectionList, ScopedThreadRef } from "@von/contracts";
 import { resolveIssueLinkTarget } from "@von/client-runtime/issue-links";
 import { useNavigate } from "@tanstack/react-router";
 import type { MouseEvent } from "react";
 
 import { readIssueListPreferences } from "../components/issue/issueListPreferences";
-import { ISSUES_PANEL_REF, PULL_REQUESTS_PANEL_REF, useRightPanelStore } from "../stores/rightPanelStore";
+import {
+  ISSUES_PANEL_REF,
+  PULL_REQUESTS_PANEL_REF,
+  useRightPanelStore,
+} from "../stores/rightPanelStore";
 import { useProjects, useServerConfigs } from "../state/entities";
 
 /**

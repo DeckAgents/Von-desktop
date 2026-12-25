@@ -13,7 +13,11 @@ import { environmentSessionStatesAtom } from "~/state/session";
 import { useAtomCommand } from "~/state/use-atom-command";
 import { getProviderUpdateRunOutcome } from "../system/ProviderUpdateLaunchNotification.logic";
 import { useProviderUpdates } from "../system/ProviderUpdatesAction";
-import { canUpdateServer, type ServerUpdateOutcome, useServerUpdate } from "../system/ServerUpdateAction";
+import {
+  canUpdateServer,
+  type ServerUpdateOutcome,
+  useServerUpdate,
+} from "../system/ServerUpdateAction";
 import {
   type ChannelSwitchRelease,
   closeFinishedUpdateRun,

@@ -1912,12 +1912,12 @@ export const SupabaseAuthOnboardingInput = Schema.Struct({
 });
 export type SupabaseAuthOnboardingInput = typeof SupabaseAuthOnboardingInput.Type;
 
-export class SupabaseAuthRpcError extends Schema.TaggedError<SupabaseAuthRpcError>()(
-  "SupabaseAuthRpcError",
-  {
-    message: Schema.String,
-  },
-) {}
+export class SupabaseAuthRpcError extends Schema.TaggedError<
+  SupabaseAuthRpcError,
+  { readonly brand: unique symbol }
+>()("SupabaseAuthRpcError", {
+  message: Schema.String,
+}) {}
 
 const WsSupabaseAuthGetSessionRpc = Rpc.make(WS_METHODS.supabaseAuthGetSession, {
   payload: Schema.Struct({}),

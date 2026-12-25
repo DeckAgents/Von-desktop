@@ -34,9 +34,12 @@ const ENGLISH: Record<ZipErrorCode, string> = {
 };
 
 /** A ZIP the preview limits reject; `message` stays English for logs. */
-export class ZipError extends Schema.TaggedError<ZipError>()("ZipError", {
-  code: Schema.Literals(CODES),
-}) {
+export class ZipError extends Schema.TaggedError<ZipError, { readonly brand: unique symbol }>()(
+  "ZipError",
+  {
+    code: Schema.Literals(CODES),
+  },
+) {
   override get message(): string {
     return ENGLISH[this.code];
   }

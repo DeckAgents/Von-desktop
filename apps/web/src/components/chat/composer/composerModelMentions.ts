@@ -1,7 +1,10 @@
 import { rankComposerModelMentions } from "@von/client-runtime/composer-model-mentions";
 import type { ProviderInstanceId } from "@von/contracts";
 
-import { isProviderInstancePickerReady, type ProviderInstanceEntry } from "../../../models/providerInstances";
+import {
+  isProviderInstancePickerReady,
+  type ProviderInstanceEntry,
+} from "../../../models/providerInstances";
 import type { ComposerCommandItem } from "./ComposerCommandMenu";
 import { getDisplayModelName, type ModelEsque } from "../model-picker/providerIconUtils";
 

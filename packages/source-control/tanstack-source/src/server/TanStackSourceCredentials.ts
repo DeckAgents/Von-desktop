@@ -33,19 +33,22 @@ export interface TanStackSourceCredential {
   readonly source: TanStackSourceCredentialSource;
 }
 
-export class TanStackSourceCliMissingError extends Schema.TaggedError<TanStackSourceCliMissingError>()(
-  "TanStackSourceCliMissingError",
-  { host: Schema.String },
-) {
+export class TanStackSourceCliMissingError extends Schema.TaggedError<
+  TanStackSourceCliMissingError,
+  { readonly brand: unique symbol }
+>()("TanStackSourceCliMissingError", { host: Schema.String }) {
   override get message(): string {
     return `No TanStack Source credential for ${this.host}: save a token in Settings, set SRC_TOKEN, or install the src CLI and run \`src auth login --web\`.`;
   }
 }
 
-export class TanStackSourceNotSignedInError extends Schema.TaggedError<TanStackSourceNotSignedInError>()(
-  "TanStackSourceNotSignedInError",
-  { host: Schema.String, account: Schema.optional(Schema.String) },
-) {
+export class TanStackSourceNotSignedInError extends Schema.TaggedError<
+  TanStackSourceNotSignedInError,
+  { readonly brand: unique symbol }
+>()("TanStackSourceNotSignedInError", {
+  host: Schema.String,
+  account: Schema.optional(Schema.String),
+}) {
   override get message(): string {
     return this.account === undefined
       ? `No TanStack Source credential for ${this.host}: run \`src auth login --web --hostname ${this.host}\`.`
@@ -53,28 +56,32 @@ export class TanStackSourceNotSignedInError extends Schema.TaggedError<TanStackS
   }
 }
 
-export class TanStackSourceHostDisabledError extends Schema.TaggedError<TanStackSourceHostDisabledError>()(
-  "TanStackSourceHostDisabledError",
-  { host: Schema.String },
-) {
+export class TanStackSourceHostDisabledError extends Schema.TaggedError<
+  TanStackSourceHostDisabledError,
+  { readonly brand: unique symbol }
+>()("TanStackSourceHostDisabledError", { host: Schema.String }) {
   override get message(): string {
     return `TanStack Source host ${this.host} is turned off in Settings → Source control & issues.`;
   }
 }
 
-export class TanStackSourceCliFailedError extends Schema.TaggedError<TanStackSourceCliFailedError>()(
-  "TanStackSourceCliFailedError",
-  { host: Schema.String, cause: Schema.Defect() },
-) {
+export class TanStackSourceCliFailedError extends Schema.TaggedError<
+  TanStackSourceCliFailedError,
+  { readonly brand: unique symbol }
+>()("TanStackSourceCliFailedError", { host: Schema.String, cause: Schema.Defect() }) {
   override get message(): string {
     return `The src CLI could not hand over a credential for ${this.host}. Check \`src auth status\` on the server.`;
   }
 }
 
-export class TanStackSourceCliTimeoutError extends Schema.TaggedError<TanStackSourceCliTimeoutError>()(
-  "TanStackSourceCliTimeoutError",
-  { host: Schema.String, timeoutMs: Schema.Number, cause: Schema.Defect() },
-) {
+export class TanStackSourceCliTimeoutError extends Schema.TaggedError<
+  TanStackSourceCliTimeoutError,
+  { readonly brand: unique symbol }
+>()("TanStackSourceCliTimeoutError", {
+  host: Schema.String,
+  timeoutMs: Schema.Number,
+  cause: Schema.Defect(),
+}) {
   override get message(): string {
     return `The src CLI did not hand over a credential for ${this.host} within ${this.timeoutMs / 1000} seconds. The server may be overloaded; try again.`;
   }

@@ -337,18 +337,21 @@ export const makeDiscovery = Effect.gen(function* () {
   } satisfies SourceControlManagedCliDiscoverySpec;
 });
 
-class GitHubFailure extends Schema.TaggedError<GitHubFailure>()("GitHubFailure", {
-  detail: Schema.String,
-  cause: Schema.Defect(),
-}) {}
-
-class GitHubRepositoryLookupError extends Schema.TaggedError<GitHubRepositoryLookupError>()(
-  "GitHubRepositoryLookupError",
+class GitHubFailure extends Schema.TaggedError<GitHubFailure, { readonly brand: unique symbol }>()(
+  "GitHubFailure",
   {
-    userFacingDetail: Schema.String,
-    cause: Schema.optional(Schema.Defect()),
+    detail: Schema.String,
+    cause: Schema.Defect(),
   },
 ) {}
+
+class GitHubRepositoryLookupError extends Schema.TaggedError<
+  GitHubRepositoryLookupError,
+  { readonly brand: unique symbol }
+>()("GitHubRepositoryLookupError", {
+  userFacingDetail: Schema.String,
+  cause: Schema.optional(Schema.Defect()),
+}) {}
 
 const failure = (detail: string, cause?: unknown) => new GitHubFailure({ detail, cause });
 

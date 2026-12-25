@@ -1,7 +1,4 @@
-import type {
-  EnvironmentProject,
-  EnvironmentThreadShell,
-} from "@von/client-runtime/state/shell";
+import type { EnvironmentProject, EnvironmentThreadShell } from "@von/client-runtime/state/shell";
 import { EnvironmentId, ThreadId } from "@von/contracts";
 import { useNavigation, useNavigationState } from "@react-navigation/native";
 

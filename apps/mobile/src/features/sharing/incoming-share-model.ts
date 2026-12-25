@@ -50,11 +50,8 @@ export const IncomingShareDraftSchema = Schema.Struct({
   warnings: Schema.Array(Schema.String),
 });
 
-const decodeIncomingShareDraftSync = Schema.decodeUnknownSync(IncomingShareDraftSchema);
-
-export function decodeIncomingShareDraft(value: unknown): IncomingShareDraft {
-  return decodeIncomingShareDraftSync(value);
-}
+export const decodeIncomingShareDraft: (value: unknown) => IncomingShareDraft =
+  Schema.decodeUnknownSync(IncomingShareDraftSchema);
 
 /** Strip iOS /private so /var and /private/var paths compare equally. */
 function normalizedFileUriPath(uri: string): string | null {

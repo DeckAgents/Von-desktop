@@ -238,12 +238,18 @@ import {
   ComposerQueuedAttachmentRow,
   ComposerRestingImagePreviews,
 } from "../composer/ComposerAttachmentStrip";
-import { CollapsedComposerStopAction, ComposerPrimaryActions } from "../composer/ComposerPrimaryActions";
+import {
+  CollapsedComposerStopAction,
+  ComposerPrimaryActions,
+} from "../composer/ComposerPrimaryActions";
 import { ComposerFooterPrimaryActions } from "../composer/ComposerFooterControls";
 import { ComposerPendingUserInputPanel } from "../composer/ComposerPendingUserInputPanel";
 import { resolveComposerMenuActiveItemId } from "../composer/composerMenuHighlight";
 import { buildPullRequestReferenceContext } from "../../pullRequest/pullRequestDetail.logic";
-import { getComposerPromptInjectionState, getComposerReasoningStep } from "../composer/composerProviderState";
+import {
+  getComposerPromptInjectionState,
+  getComposerReasoningStep,
+} from "../composer/composerProviderState";
 import { readPromptUltrathink } from "../model-picker/TraitsPicker";
 import { useApplyThreadModelPick } from "../model-picker/useApplyThreadModelPick";
 import {
@@ -279,7 +285,11 @@ import type { UnifiedSettings } from "@von/contracts/settings";
 import { isVideoAttachment, type SessionPhase, type Thread } from "../../../types";
 import { type ComposerPromptHistoryPosition } from "../composer/composerPromptHistory";
 import { usePendingUserInputDraft } from "../composer/usePendingThreadRequests";
-import type { PendingApproval, PendingUserInput, TimelineEntry } from "../../../utils/session-logic";
+import type {
+  PendingApproval,
+  PendingUserInput,
+  TimelineEntry,
+} from "../../../utils/session-logic";
 import {
   composerRunsDraftLocally,
   resolveComposerDispatchMode,
@@ -323,7 +333,10 @@ import {
 } from "../composer/preparingComposerImages";
 import { HELD_COMPOSER_SEND_BANNER_ID } from "../composer/ComposerHeldSendBanner";
 import { ComposerControlsBar } from "../composer/ComposerControlsBar";
-import { computeContextEstimate, type ContextEstimate } from "../composer/composerContextEstimate.logic";
+import {
+  computeContextEstimate,
+  type ContextEstimate,
+} from "../composer/composerContextEstimate.logic";
 import { composerCommandKeyHandler } from "../composer/composerCommandKey";
 import { promptSuggestionToAccept, usePromptSuggestion } from "../composer/usePromptSuggestion";
 import { useFreshSessionArmed } from "../composer/freshSessionArms";

@@ -10,10 +10,7 @@ import {
   type ScopedProjectRef,
   type ScopedThreadRef,
 } from "@von/contracts";
-import {
-  presentThreadShell,
-  type EnvironmentThreadShell,
-} from "@von/client-runtime/state/shell";
+import { presentThreadShell, type EnvironmentThreadShell } from "@von/client-runtime/state/shell";
 import {
   deriveLatestThreadRun,
   deriveThreadRuntime,

@@ -476,7 +476,10 @@ export const IssueUnavailableReason = Schema.Literals([
 export type IssueUnavailableReason = typeof IssueUnavailableReason.Type;
 
 /** The tracker cannot be read at all for this project, as opposed to one request failing. */
-export class IssueUnavailableError extends Schema.TaggedError<IssueUnavailableError>()(
+export class IssueUnavailableError extends Schema.TaggedError<
+  IssueUnavailableError,
+  { readonly brand: unique symbol }
+>()(
   "IssueUnavailableError",
   {
     reason: IssueUnavailableReason,
@@ -501,7 +504,10 @@ export class IssueUnavailableError extends Schema.TaggedError<IssueUnavailableEr
   }
 }
 
-export class IssueOperationError extends Schema.TaggedError<IssueOperationError>()(
+export class IssueOperationError extends Schema.TaggedError<
+  IssueOperationError,
+  { readonly brand: unique symbol }
+>()(
   "IssueOperationError",
   {
     operation: Schema.String,
@@ -711,7 +717,10 @@ export type IssueTrackerBindProjectInput = typeof IssueTrackerBindProjectInput.T
  * A standalone tracker the connect flow could not reach or that refused the credential, or a
  * binding that could not be saved.
  */
-export class IssueTrackerConnectionError extends Schema.TaggedError<IssueTrackerConnectionError>()(
+export class IssueTrackerConnectionError extends Schema.TaggedError<
+  IssueTrackerConnectionError,
+  { readonly brand: unique symbol }
+>()(
   "IssueTrackerConnectionError",
   {
     tracker: IssueTrackerKind,

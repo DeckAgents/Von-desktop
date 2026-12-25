@@ -12,13 +12,13 @@ import * as SqlSchema from "effect/sql/SqlSchema";
 
 import { estimateTextTokens } from "@von/provider-core/server/handoffBudget";
 
-export class ProjectMemoryStoreError extends Schema.TaggedError<ProjectMemoryStoreError>()(
-  "ProjectMemoryStoreError",
-  {
-    operation: Schema.String,
-    cause: Schema.Defect(),
-  },
-) {
+export class ProjectMemoryStoreError extends Schema.TaggedError<
+  ProjectMemoryStoreError,
+  { readonly brand: unique symbol }
+>()("ProjectMemoryStoreError", {
+  operation: Schema.String,
+  cause: Schema.Defect(),
+}) {
   override get message(): string {
     return `Project memory operation '${this.operation}' failed.`;
   }

@@ -16,7 +16,11 @@ import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import { AsyncResult } from "effect/reactivity";
 import { msg } from "gt-react";
-import { getLocalStorageItem, setLocalStorageItem, useLocalStorage } from "../hooks/useLocalStorage";
+import {
+  getLocalStorageItem,
+  setLocalStorageItem,
+  useLocalStorage,
+} from "../hooks/useLocalStorage";
 import { m } from "../i18n/messages";
 import { shellEnvironment } from "../state/shell";
 import { useAtomCommand } from "../state/use-atom-command";
@@ -24,12 +28,12 @@ import { readEnvironmentScope } from "../state/session";
 
 const LAST_EDITOR_KEY = "deckcode:last-editor";
 
-export class PreferredEditorEnvironmentRequiredError extends Schema.TaggedError<PreferredEditorEnvironmentRequiredError>()(
-  "PreferredEditorEnvironmentRequiredError",
-  {
-    targetPath: Schema.String,
-  },
-) {
+export class PreferredEditorEnvironmentRequiredError extends Schema.TaggedError<
+  PreferredEditorEnvironmentRequiredError,
+  { readonly brand: unique symbol }
+>()("PreferredEditorEnvironmentRequiredError", {
+  targetPath: Schema.String,
+}) {
   override get message(): string {
     return m(
       msg("Cannot open {targetPath} because no environment is selected.", {
@@ -39,14 +43,14 @@ export class PreferredEditorEnvironmentRequiredError extends Schema.TaggedError<
   }
 }
 
-export class PreferredEditorUnavailableError extends Schema.TaggedError<PreferredEditorUnavailableError>()(
-  "PreferredEditorUnavailableError",
-  {
-    environmentId: EnvironmentId,
-    targetPath: Schema.String,
-    availableEditorIds: Schema.Array(EditorId),
-  },
-) {
+export class PreferredEditorUnavailableError extends Schema.TaggedError<
+  PreferredEditorUnavailableError,
+  { readonly brand: unique symbol }
+>()("PreferredEditorUnavailableError", {
+  environmentId: EnvironmentId,
+  targetPath: Schema.String,
+  availableEditorIds: Schema.Array(EditorId),
+}) {
   override get message(): string {
     return m(
       msg("No available editor can open {targetPath} in environment {environmentId}.", {

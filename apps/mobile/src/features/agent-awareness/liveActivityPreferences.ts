@@ -7,13 +7,13 @@ import type { SavedRemoteConnection } from "../../lib/connection";
 import type { CloudEnvironmentLinkError } from "../cloud/linkEnvironment";
 import { updateAgentAwarenessRegistrationPreferences } from "./remoteRegistration";
 
-export class LiveActivityEnvironmentUpdateError extends Schema.TaggedError<LiveActivityEnvironmentUpdateError>()(
-  "LiveActivityEnvironmentUpdateError",
-  {
-    updatedEnvironments: Schema.Array(Schema.String),
-    cause: Schema.Defect(),
-  },
-) {}
+export class LiveActivityEnvironmentUpdateError extends Schema.TaggedError<
+  LiveActivityEnvironmentUpdateError,
+  { readonly brand: unique symbol }
+>()("LiveActivityEnvironmentUpdateError", {
+  updatedEnvironments: Schema.Array(Schema.String),
+  cause: Schema.Defect(),
+}) {}
 
 export const setLiveActivityUpdatesEnabled = Effect.fn("setLiveActivityUpdatesEnabled")(function* <
   SaveError,

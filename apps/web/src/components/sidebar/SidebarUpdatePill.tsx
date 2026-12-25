@@ -56,6 +56,42 @@ type SidebarUpdatePopoverChangeDetails = Parameters<
 >[1];
 type SidebarUpdatePopoverHandle = ReturnType<typeof PopoverCreateHandle>;
 
+async function runUpdateEverything(input: {
+  readonly action: ReturnType<typeof resolveDesktopUpdateButtonAction>;
+  readonly everything: ReturnType<typeof useUpdateEverything>;
+  readonly setIsConfirmingEverything: (open: boolean) => void;
+  readonly setIsActionPending: (pending: boolean) => void;
+  readonly gt: (text: string) => string;
+}) {
+  const bridge = window.desktopBridge;
+  input.setIsConfirmingEverything(false);
+  input.setIsActionPending(true);
+  const result = await settlePromise(() =>
+    input.everything.run({
+      ...(bridge && input.action === "download"
+        ? {
+            downloadLocal: (reportError) =>
+              downloadLocalUpdate(bridge, { notifyDownloaded: false, reportError }),
+          }
+        : {}),
+      ...(bridge && input.action !== "none"
+        ? { installLocal: (reportError) => installLocalUpdate(bridge, reportError) }
+        : {}),
+    }),
+  );
+  if (result._tag === "Failure") {
+    const error = squashAtomCommandFailure(result);
+    toastManager.add(
+      stackedThreadToast({
+        type: "error",
+        title: input.gt("Could not update everything"),
+        description: thrownErrorMessage(error, m) ?? input.gt("An unexpected error occurred."),
+      }),
+    );
+  }
+  input.setIsActionPending(false);
+}
+
 function shouldUseSidebarUpdateReleaseNotesPopover(
   showUpdateDetails: boolean,
   state: DesktopUpdateState | null,
@@ -236,35 +272,14 @@ export function useSidebarUpdateMenuAction() {
             ? gt("Download update")
             : gt("Check for updates");
 
-  const runEverything = async () => {
-    const bridge = window.desktopBridge;
-    setIsConfirmingEverything(false);
-    setIsActionPending(true);
-    const result = await settlePromise(() =>
-      everything.run({
-        ...(bridge && action === "download"
-          ? {
-              downloadLocal: (reportError) =>
-                downloadLocalUpdate(bridge, { notifyDownloaded: false, reportError }),
-            }
-          : {}),
-        ...(bridge && action !== "none"
-          ? { installLocal: (reportError) => installLocalUpdate(bridge, reportError) }
-          : {}),
-      }),
-    );
-    if (result._tag === "Failure") {
-      const error = squashAtomCommandFailure(result);
-      toastManager.add(
-        stackedThreadToast({
-          type: "error",
-          title: gt("Could not update everything"),
-          description: thrownErrorMessage(error, m) ?? gt("An unexpected error occurred."),
-        }),
-      );
-    }
-    setIsActionPending(false);
-  };
+  const runEverything = () =>
+    runUpdateEverything({
+      action,
+      everything,
+      setIsConfirmingEverything,
+      setIsActionPending,
+      gt,
+    });
 
   const trigger = async () => {
     if (disabled) return;
@@ -549,35 +564,14 @@ function SidebarUpdateControl() {
     void Promise.allSettled([appCheck, providersChecked]).then(() => setIsActionPending(false));
   };
 
-  const runEverything = async () => {
-    const bridge = window.desktopBridge;
-    setIsConfirmingEverything(false);
-    setIsActionPending(true);
-    const result = await settlePromise(() =>
-      everything.run({
-        ...(bridge && action === "download"
-          ? {
-              downloadLocal: (reportError) =>
-                downloadLocalUpdate(bridge, { notifyDownloaded: false, reportError }),
-            }
-          : {}),
-        ...(bridge && action !== "none"
-          ? { installLocal: (reportError) => installLocalUpdate(bridge, reportError) }
-          : {}),
-      }),
-    );
-    if (result._tag === "Failure") {
-      const error = squashAtomCommandFailure(result);
-      toastManager.add(
-        stackedThreadToast({
-          type: "error",
-          title: gt("Could not update everything"),
-          description: thrownErrorMessage(error, m) ?? gt("An unexpected error occurred."),
-        }),
-      );
-    }
-    setIsActionPending(false);
-  };
+  const runEverything = () =>
+    runUpdateEverything({
+      action,
+      everything,
+      setIsConfirmingEverything,
+      setIsActionPending,
+      gt,
+    });
 
   const handleCheckAnimationIteration = () => {
     setIsCheckAnimationLatched(

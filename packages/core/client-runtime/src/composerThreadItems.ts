@@ -5,11 +5,7 @@ import {
   type ScopedThreadRef,
   type ThreadId,
 } from "@von/contracts";
-import {
-  foldSearchQuery,
-  rankSearchItems,
-  scoreThreadSearch,
-} from "@von/shared/paletteSearch";
+import { foldSearchQuery, rankSearchItems, scoreThreadSearch } from "@von/shared/paletteSearch";
 
 import type { EnvironmentThreadShell } from "./state/models.ts";
 import { threadSearchSubject, type ThreadSearchShell } from "./state/threadSearch.ts";

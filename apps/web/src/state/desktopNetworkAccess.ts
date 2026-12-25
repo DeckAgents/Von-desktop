@@ -1,8 +1,4 @@
-import type {
-  AdvertisedEndpoint,
-  DesktopBridge,
-  DesktopServerExposureState,
-} from "@von/contracts";
+import type { AdvertisedEndpoint, DesktopBridge, DesktopServerExposureState } from "@von/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { Atom } from "effect/reactivity";
@@ -24,28 +20,28 @@ export interface DesktopNetworkAccessSnapshot {
   readonly serverExposureState: DesktopServerExposureState;
 }
 
-class DesktopNetworkAccessUnavailableError extends Schema.TaggedError<DesktopNetworkAccessUnavailableError>()(
-  "DesktopNetworkAccessUnavailableError",
-  {},
-) {
+class DesktopNetworkAccessUnavailableError extends Schema.TaggedError<
+  DesktopNetworkAccessUnavailableError,
+  { readonly brand: unique symbol }
+>()("DesktopNetworkAccessUnavailableError", {}) {
   override get message(): string {
     return m(msg("Desktop network access is unavailable."));
   }
 }
 
-class DesktopServerExposureStateLoadError extends Schema.TaggedError<DesktopServerExposureStateLoadError>()(
-  "DesktopServerExposureStateLoadError",
-  { cause: Schema.Defect() },
-) {
+class DesktopServerExposureStateLoadError extends Schema.TaggedError<
+  DesktopServerExposureStateLoadError,
+  { readonly brand: unique symbol }
+>()("DesktopServerExposureStateLoadError", { cause: Schema.Defect() }) {
   override get message(): string {
     return m(msg("Failed to load desktop server exposure state."));
   }
 }
 
-class DesktopAdvertisedEndpointsLoadError extends Schema.TaggedError<DesktopAdvertisedEndpointsLoadError>()(
-  "DesktopAdvertisedEndpointsLoadError",
-  { cause: Schema.Defect() },
-) {
+class DesktopAdvertisedEndpointsLoadError extends Schema.TaggedError<
+  DesktopAdvertisedEndpointsLoadError,
+  { readonly brand: unique symbol }
+>()("DesktopAdvertisedEndpointsLoadError", { cause: Schema.Defect() }) {
   override get message(): string {
     return m(msg("Failed to load advertised desktop endpoints."));
   }

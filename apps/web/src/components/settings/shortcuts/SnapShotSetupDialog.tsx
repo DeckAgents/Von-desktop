@@ -1,4 +1,7 @@
-import { PermissionChecklist, PermissionContinueButton } from "../../permissions/PermissionChecklist";
+import {
+  PermissionChecklist,
+  PermissionContinueButton,
+} from "../../permissions/PermissionChecklist";
 import { usePermissionStatus } from "../../permissions/usePermissionStatus";
 import {
   isModifierPairShortcut,

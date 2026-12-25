@@ -1,9 +1,6 @@
 import { scopeThreadRef } from "@von/client-runtime/environment";
 import type { AssistantCitation, ResponseContextRecord } from "@von/contracts";
-import {
-  assistantCitationLabel,
-  serializeAssistantCitation,
-} from "@von/shared/assistantCitations";
+import { assistantCitationLabel, serializeAssistantCitation } from "@von/shared/assistantCitations";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useGT } from "gt-react";
 import { PencilIcon, QuoteIcon } from "lucide-react";

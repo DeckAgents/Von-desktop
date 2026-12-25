@@ -1,9 +1,4 @@
-import {
-  ProjectId,
-  ProviderInstanceId,
-  ScheduledTaskId,
-  type ScheduledTask,
-} from "@von/contracts";
+import { ProjectId, ProviderInstanceId, ScheduledTaskId, type ScheduledTask } from "@von/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

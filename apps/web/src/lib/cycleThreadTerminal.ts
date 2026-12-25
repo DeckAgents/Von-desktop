@@ -1,7 +1,10 @@
 import type { ScopedThreadRef } from "@von/contracts";
 
 import { selectThreadRightPanelState, useRightPanelStore } from "../stores/rightPanelStore";
-import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../stores/terminalUiStateStore";
+import {
+  selectThreadTerminalUiState,
+  useTerminalUiStateStore,
+} from "../stores/terminalUiStateStore";
 import { focusTerminal, type TerminalFocusOwner } from "./terminalFocus";
 
 export function cycleThreadTerminal(

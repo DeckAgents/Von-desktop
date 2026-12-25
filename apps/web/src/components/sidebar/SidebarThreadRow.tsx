@@ -129,7 +129,10 @@ import { ThreadSearchMatchExcerpt } from "../threads/ThreadSearchMatch";
 import { makeWorkspaceFileDropHandlers } from "../chat/workspace/workspaceFileDrop";
 import { ProviderInstanceIcon } from "../chat/model-picker/ProviderInstanceIcon";
 import { getTriggerDisplayModelName } from "../chat/model-picker/providerIconUtils";
-import { shouldShowInstanceBadge, type ProviderInstanceEntry } from "../../models/providerInstances";
+import {
+  shouldShowInstanceBadge,
+  type ProviderInstanceEntry,
+} from "../../models/providerInstances";
 import { useThreadRunningTerminalIds } from "../../state/terminalSessions";
 import { InlineButton } from "../ui/button";
 import { Kbd } from "../ui/kbd";

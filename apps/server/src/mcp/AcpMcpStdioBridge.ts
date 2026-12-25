@@ -19,15 +19,15 @@ import {
 
 const JsonRpcError = Schema.Struct({ code: Schema.Number, message: Schema.String });
 
-export class AcpMcpBridgeError extends Schema.TaggedError<AcpMcpBridgeError>()(
-  "AcpMcpBridgeError",
-  {
-    message: Schema.String,
-    cause: Schema.optional(Schema.Defect()),
-    /** The JSON-RPC error the server answered with, when it answered. */
-    rpcError: Schema.optional(JsonRpcError),
-  },
-) {}
+export class AcpMcpBridgeError extends Schema.TaggedError<
+  AcpMcpBridgeError,
+  { readonly brand: unique symbol }
+>()("AcpMcpBridgeError", {
+  message: Schema.String,
+  cause: Schema.optional(Schema.Defect()),
+  /** The JSON-RPC error the server answered with, when it answered. */
+  rpcError: Schema.optional(JsonRpcError),
+}) {}
 
 const decodeRpcError = Schema.decodeUnknownOption(JsonRpcError);
 

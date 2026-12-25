@@ -34,20 +34,20 @@ import {
 } from "./FeedbackTrace.ts";
 import { scrubFeedback } from "./scrubFeedback.ts";
 
-export class FeedbackSubjectError extends Schema.TaggedError<FeedbackSubjectError>()(
-  "FeedbackSubjectError",
-  {},
-) {
+export class FeedbackSubjectError extends Schema.TaggedError<
+  FeedbackSubjectError,
+  { readonly brand: unique symbol }
+>()("FeedbackSubjectError", {}) {
   override get message() {
     return FEEDBACK_SUBJECT_MESSAGE;
   }
 }
 
 /** A requested report needs a thread with an active turn to show the user its card. */
-export class FeedbackApprovalError extends Schema.TaggedError<FeedbackApprovalError>()(
-  "FeedbackApprovalError",
-  {},
-) {
+export class FeedbackApprovalError extends Schema.TaggedError<
+  FeedbackApprovalError,
+  { readonly brand: unique symbol }
+>()("FeedbackApprovalError", {}) {
   override get message() {
     return "A report the user asks for is shown to them for approval in their thread, and this call has no active thread turn, so nothing was sent.";
   }

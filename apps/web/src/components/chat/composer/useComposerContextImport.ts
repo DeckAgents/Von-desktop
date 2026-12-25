@@ -1,9 +1,6 @@
 import { msg } from "gt-react";
 import { m } from "~/i18n/messages";
-import {
-  ConnectionBlockedError,
-  ConnectionTransientError,
-} from "@von/client-runtime/connection";
+import { ConnectionBlockedError, ConnectionTransientError } from "@von/client-runtime/connection";
 import { EnvironmentRpcUnavailableError } from "@von/client-runtime/rpc";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
@@ -41,7 +38,10 @@ import {
 } from "~/lib/composerContextRecords";
 import { assetEnvironment } from "~/state/assets";
 import { copiedComposerAttachmentFile } from "~/lib/copiedComposerAttachments";
-import { countQuestionAttachments, questionAttachmentDraftId } from "../../../composer/questionAttachments";
+import {
+  countQuestionAttachments,
+  questionAttachmentDraftId,
+} from "../../../composer/questionAttachments";
 import { collectInlineContextIds } from "../../../lib/composerContextReferences";
 import { elementContextToPreviewAnnotation } from "../../../lib/elementContext";
 import { orchestrationEnvironment } from "~/state/orchestration";

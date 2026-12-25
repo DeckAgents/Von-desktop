@@ -1,12 +1,10 @@
 // @effect-diagnostics tryCatchInEffectGen:off
-import { ProviderDriverKind, type ModelSelection } from "@von/contracts";
+import { ProviderDriverKind } from "@von/contracts";
 import { OpenAICompatibleSettings } from "../settings.ts";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import * as Queue from "effect/Queue";
-import * as Scope from "effect/Scope";
 import * as DateTime from "effect/DateTime";
-import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import * as IdAllocator from "@von/provider-core/server/IdAllocator";
@@ -135,7 +133,6 @@ export const makeOpenAICompatibleAdapterV2 = Effect.fn("makeOpenAICompatibleAdap
     openSession: Effect.fn("OpenAICompatibleAdapter.openSession")(function* (
       input: ProviderAdapter.ProviderAdapterV2OpenSessionInput,
     ) {
-      const scope = yield* Effect.scope;
       const now = yield* DateTime.now;
       let session: any = {
         id: input.providerSessionId,
@@ -189,10 +186,10 @@ export const makeOpenAICompatibleAdapterV2 = Effect.fn("makeOpenAICompatibleAdap
           });
           return providerThread;
         }),
-        resumeThread: Effect.fn("OpenAICompatibleAdapter.resumeThread")(function* (
+        resumeThread: Effect.fn("OpenAICompatibleAdapter.resumeThread")(function (
           threadInput: any,
         ) {
-          return threadInput.providerThread;
+          return Effect.succeed(threadInput.providerThread);
         }),
         startTurn: Effect.fn("OpenAICompatibleAdapter.startTurn")(function* (turnInput: any) {
           const turnNow = yield* DateTime.now;
@@ -336,37 +333,31 @@ export const makeOpenAICompatibleAdapterV2 = Effect.fn("makeOpenAICompatibleAdap
             });
           }
         }),
-        steerTurn: Effect.fn("OpenAICompatibleAdapter.steerTurn")(function* () {
-          return;
-        }),
-        interruptTurn: Effect.fn("OpenAICompatibleAdapter.interruptTurn")(function* () {
-          return;
-        }),
+        steerTurn: Effect.fn("OpenAICompatibleAdapter.steerTurn")(() => Effect.void),
+        interruptTurn: Effect.fn("OpenAICompatibleAdapter.interruptTurn")(() => Effect.void),
         respondToRuntimeRequest: Effect.fn("OpenAICompatibleAdapter.respondToRuntimeRequest")(
-          function* () {
-            return;
-          },
+          () => Effect.void,
         ),
-        readThreadSnapshot: Effect.fn("OpenAICompatibleAdapter.readThreadSnapshot")(function* (
+        readThreadSnapshot: Effect.fn("OpenAICompatibleAdapter.readThreadSnapshot")(function (
           snapInput: any,
         ) {
-          return {
+          return Effect.succeed({
             providerThread: snapInput.providerThread,
             messages: [],
             runtimeRequests: [],
-          };
+          });
         }),
-        rollbackThread: Effect.fn("OpenAICompatibleAdapter.rollbackThread")(function* (
+        rollbackThread: Effect.fn("OpenAICompatibleAdapter.rollbackThread")(function (
           rollbackInput: any,
         ) {
-          return {
+          return Effect.succeed({
             providerThread: rollbackInput.providerThread,
             messages: [],
             runtimeRequests: [],
-          };
+          });
         }),
-        forkThread: Effect.fn("OpenAICompatibleAdapter.forkThread")(function* (forkInput: any) {
-          return forkInput.sourceProviderThread as any;
+        forkThread: Effect.fn("OpenAICompatibleAdapter.forkThread")(function (forkInput: any) {
+          return Effect.succeed(forkInput.sourceProviderThread as any);
         }),
       };
     }),

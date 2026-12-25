@@ -70,25 +70,25 @@ export const ProviderMcpSignInCompleteResult = Schema.Struct({
 export type ProviderMcpSignInCompleteResult = typeof ProviderMcpSignInCompleteResult.Type;
 
 /** Safe to show: never carries the callback URL, codes or tokens. */
-export class ProviderMcpSignInError extends Schema.TaggedError<ProviderMcpSignInError>()(
-  "ProviderMcpSignInError",
-  {
-    server: Schema.String,
-    detail: Schema.String,
-  },
-) {
+export class ProviderMcpSignInError extends Schema.TaggedError<
+  ProviderMcpSignInError,
+  { readonly brand: unique symbol }
+>()("ProviderMcpSignInError", {
+  server: Schema.String,
+  detail: Schema.String,
+}) {
   override get message(): string {
     return this.detail;
   }
 }
 
-export class ProviderUploadFeedbackError extends Schema.TaggedError<ProviderUploadFeedbackError>()(
-  "ProviderUploadFeedbackError",
-  {
-    threadId: ThreadId,
-    cause: Schema.optional(Schema.Defect()),
-  },
-) {
+export class ProviderUploadFeedbackError extends Schema.TaggedError<
+  ProviderUploadFeedbackError,
+  { readonly brand: unique symbol }
+>()("ProviderUploadFeedbackError", {
+  threadId: ThreadId,
+  cause: Schema.optional(Schema.Defect()),
+}) {
   override get message(): string {
     return `Failed to upload feedback for thread ${this.threadId}.`;
   }

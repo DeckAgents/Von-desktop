@@ -4,11 +4,7 @@
  *
  * @module managedLimits
  */
-import type {
-  ManagedPolicyClient,
-  ManagedPolicyDocument,
-  ServerAuthPolicy,
-} from "@von/contracts";
+import type { ManagedPolicyClient, ManagedPolicyDocument, ServerAuthPolicy } from "@von/contracts";
 import {
   disableTailscaleServe,
   disableTailscaleServeTcp,
@@ -28,16 +24,16 @@ import { loopbackBindAddress } from "../auth/utils.ts";
 
 type PolicyDocument = { readonly document: ManagedPolicyDocument | undefined };
 
-export class ManagedPolicyRefusedError extends Schema.TaggedError<ManagedPolicyRefusedError>()(
-  "ManagedPolicyRefusedError",
-  {
-    organization: Schema.String,
-    /** What the policy does not allow, for example "Von Connect". */
-    action: Schema.String,
-    /** What that means for this request, for example "so the server cannot listen on 0.0.0.0". */
-    detail: Schema.optionalKey(Schema.String),
-  },
-) {
+export class ManagedPolicyRefusedError extends Schema.TaggedError<
+  ManagedPolicyRefusedError,
+  { readonly brand: unique symbol }
+>()("ManagedPolicyRefusedError", {
+  organization: Schema.String,
+  /** What the policy does not allow, for example "Von Connect". */
+  action: Schema.String,
+  /** What that means for this request, for example "so the server cannot listen on 0.0.0.0". */
+  detail: Schema.optionalKey(Schema.String),
+}) {
   override get message(): string {
     return `${this.organization}'s policy does not allow ${this.action}${
       this.detail === undefined ? "" : `, ${this.detail}`
@@ -99,8 +95,8 @@ const NOTHING_TO_CLOSE: ReadonlySet<TailscaleStderrDiagnostic | undefined> = new
 ]);
 
 /**
- * Turns off the Tailscale Serve routes that forward to the server at `target`, such as one
- * `deck pair --tailscale` left from before the policy, and keeps every other route. Runs before the
+ * Turns off any Tailscale Serve routes that forward to the server at `target` left from before
+ * the policy, and keeps every other route. Runs before the
  * server binds, and fails unless a fresh read shows no route here, since `off` can exit 0 and
  * leave it. Without the CLI, or with Tailscale down or logged out, nothing forwards.
  */

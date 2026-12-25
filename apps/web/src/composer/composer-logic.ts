@@ -1,9 +1,5 @@
 import type { ClientSettings } from "@von/contracts/settings";
-import type {
-  AssistantCitation,
-  EnvironmentId,
-  ResolvedKeybindingsConfig,
-} from "@von/contracts";
+import type { AssistantCitation, EnvironmentId, ResolvedKeybindingsConfig } from "@von/contracts";
 import type { ComposerPathSearchTarget } from "@von/client-runtime/state/threads";
 import {
   serializeAssistantCitation,

@@ -10,11 +10,7 @@ import {
 } from "@von/client-runtime/link-batch";
 import { offersLinkedEnvironments } from "@von/client-runtime/link-request";
 import { squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
-import {
-  AuthAccessWriteScope,
-  type AuthMcpClientAccess,
-  type EnvironmentId,
-} from "@von/contracts";
+import { AuthAccessWriteScope, type AuthMcpClientAccess, type EnvironmentId } from "@von/contracts";
 import * as Result from "effect/Result";
 import { T, useGT, useMessages } from "gt-react-native";
 import { useMemo, useRef, useState } from "react";

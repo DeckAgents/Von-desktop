@@ -127,7 +127,7 @@ function appendOutput(source: NodeJS.ReadableStream, fd: number): void {
 }
 
 /**
- * The unit or launch agent that `deck service install` wrote. Its program names
+ * The installed unit or launch agent. Its program names
  * the runtime that ran the install, and a remote update never replaces it, so
  * after a commit the launcher points it at the committed runtime. Otherwise the
  * next start lands on a runtime that nothing in the service state records.
@@ -264,8 +264,8 @@ const SERVICE_UNIT_PROGRAMS = [
 
 /**
  * The unit contents with their program pointed at `version`'s runtime. A unit
- * already at that version or a newer one is returned unchanged: `deck update`
- * may have repointed it to a later version while this commit was in flight.
+ * already at that version or a newer one is returned unchanged in case another
+ * updater repointed it to a later version while this commit was in flight.
  */
 function repointServiceUnit(contents: string, version: string): string {
   for (const program of SERVICE_UNIT_PROGRAMS) {
@@ -552,7 +552,9 @@ async function startOnlineDatabaseBackup(
   const release = () => {
     try {
       snapshot?.close();
-    } catch {}
+    } catch {
+      // Snapshot handle may already be closed or failed to open.
+    }
     snapshot = undefined;
   };
   try {
@@ -1081,7 +1083,9 @@ export class Launcher {
     try {
       if (this.#output === undefined) process.stderr.write(line);
       else NodeFS.writeSync(this.#output, line);
-    } catch {}
+    } catch {
+      // Full log disk must not crash the launcher.
+    }
   }
 
   #enqueue(transition: () => Promise<void>): void {
@@ -1107,7 +1111,9 @@ export class Launcher {
     // Write synchronously on signal receipt; a terminating child needs the marker in its finalizer.
     try {
       NodeFS.writeFileSync(stopMarkerPath(this.#baseDir), "", { mode: 0o600 });
-    } catch {}
+    } catch {
+      // Marker write is best-effort on signal receipt.
+    }
     if (this.#stopRequested || this.#stopping) {
       await this.#completion.promise.catch(() => undefined);
       return;

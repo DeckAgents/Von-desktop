@@ -9,14 +9,14 @@ import { connectionAtomRuntime } from "../../connection/runtime";
 import { m } from "../../i18n/messages";
 import { archiveCloudComposerDrafts } from "../../state/use-composer-drafts";
 
-export class CloudDraftArchiveError extends Schema.TaggedError<CloudDraftArchiveError>()(
-  "CloudDraftArchiveError",
-  {
-    environmentCount: Schema.Number,
-    hasAccountId: Schema.Boolean,
-    cause: Schema.Defect(),
-  },
-) {
+export class CloudDraftArchiveError extends Schema.TaggedError<
+  CloudDraftArchiveError,
+  { readonly brand: unique symbol }
+>()("CloudDraftArchiveError", {
+  environmentCount: Schema.Number,
+  hasAccountId: Schema.Boolean,
+  cause: Schema.Defect(),
+}) {
   override get message(): string {
     return m(
       msg(

@@ -1,11 +1,6 @@
 import { scopeProjectRef } from "@von/client-runtime/environment";
 import type { EnvironmentThreadShell } from "@von/client-runtime/state/shell";
-import type {
-  EnvironmentId,
-  ModelSelection,
-  ProjectId,
-  ScopedProjectRef,
-} from "@von/contracts";
+import type { EnvironmentId, ModelSelection, ProjectId, ScopedProjectRef } from "@von/contracts";
 import type { ComposerThreadDraftState, DraftThreadEnvMode } from "../stores/composerDraftStore";
 
 type ComposerModelSelectionState = Pick<

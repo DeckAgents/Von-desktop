@@ -18,13 +18,13 @@ import * as DesktopClientSettings from "../settings/DesktopClientSettings.ts";
 import * as DesktopUpdates from "../updates/DesktopUpdates.ts";
 import * as DesktopWindow from "./DesktopWindow.ts";
 
-export class DesktopApplicationMenuActionError extends Schema.TaggedError<DesktopApplicationMenuActionError>()(
-  "DesktopApplicationMenuActionError",
-  {
-    action: Schema.String,
-    cause: Schema.Defect(),
-  },
-) {
+export class DesktopApplicationMenuActionError extends Schema.TaggedError<
+  DesktopApplicationMenuActionError,
+  { readonly brand: unique symbol }
+>()("DesktopApplicationMenuActionError", {
+  action: Schema.String,
+  cause: Schema.Defect(),
+}) {
   override get message(): string {
     return `Desktop menu action "${this.action}" failed.`;
   }

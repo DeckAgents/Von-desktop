@@ -17,7 +17,10 @@ import {
 } from "@von/shared/model";
 
 import type { DraftId } from "../../../stores/composerDraftStore";
-import { getProviderModelCapabilities, keepsUnavailableModelOptions } from "../../../models/providerModels";
+import {
+  getProviderModelCapabilities,
+  keepsUnavailableModelOptions,
+} from "../../../models/providerModels";
 import {
   getReasoningTraitStep,
   type PromptUltrathink,

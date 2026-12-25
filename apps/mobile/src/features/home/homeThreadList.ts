@@ -3,14 +3,8 @@ import {
   pickableProjectGroups,
   resolveScratchProjectScopeKey,
 } from "@von/client-runtime/state/project-grouping";
-import type {
-  EnvironmentProject,
-  EnvironmentThreadShell,
-} from "@von/client-runtime/state/shell";
-import {
-  getThreadSortTimestamp,
-  toSortableTimestamp,
-} from "@von/client-runtime/state/thread-sort";
+import type { EnvironmentProject, EnvironmentThreadShell } from "@von/client-runtime/state/shell";
+import { getThreadSortTimestamp, toSortableTimestamp } from "@von/client-runtime/state/thread-sort";
 import type {
   EnvironmentId,
   ScopedProjectRef,

@@ -6,19 +6,19 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-export class DevRunnerStateDirInUseError extends Schema.TaggedError<DevRunnerStateDirInUseError>()(
-  "DevRunnerStateDirInUseError",
-  { stateDir: Schema.String, owner: Schema.String },
-) {
+export class DevRunnerStateDirInUseError extends Schema.TaggedError<
+  DevRunnerStateDirInUseError,
+  { readonly brand: unique symbol }
+>()("DevRunnerStateDirInUseError", { stateDir: Schema.String, owner: Schema.String }) {
   override get message(): string {
     return `Another dev runner already uses ${this.stateDir} (${this.owner}). Stop it, or pass --home-dir to use a separate Deck home.`;
   }
 }
 
-export class DevRunnerLockError extends Schema.TaggedError<DevRunnerLockError>()(
-  "DevRunnerLockError",
-  { stateDir: Schema.String, cause: Schema.Defect() },
-) {
+export class DevRunnerLockError extends Schema.TaggedError<
+  DevRunnerLockError,
+  { readonly brand: unique symbol }
+>()("DevRunnerLockError", { stateDir: Schema.String, cause: Schema.Defect() }) {
   override get message(): string {
     return `Could not lock ${this.stateDir} for this dev runner.`;
   }

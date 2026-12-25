@@ -23,7 +23,10 @@ import {
 import { useProject, useQuietThreadShell } from "../../state/entities";
 import { useEnvironmentScope } from "../../state/session";
 import { useKnownTerminalSessions, useTerminalDrawerSessions } from "../../state/terminalSessions";
-import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../../stores/terminalUiStateStore";
+import {
+  selectThreadTerminalUiState,
+  useTerminalUiStateStore,
+} from "../../stores/terminalUiStateStore";
 import { useThreadTerminalActions } from "../terminal/useThreadTerminalActions";
 import ThreadTerminalDrawer from "./ThreadTerminalDrawer";
 import { resolveTerminalWorktreePath } from "../chat/ChatView.logic";

@@ -20,15 +20,15 @@ import { executeAuthenticatedEnvironmentHttpRequest } from "./environmentHttpAut
 
 const DEFAULT_PULL_REQUEST_DIFF_TIMEOUT_MS = 60_000;
 
-export class PullRequestDiffCredentialRejectedError extends Schema.TaggedError<PullRequestDiffCredentialRejectedError>()(
-  "PullRequestDiffCredentialRejectedError",
-  {
-    repository: Schema.String,
-    number: Schema.Number,
-    traceId: Schema.String,
-    cause: EnvironmentAuthInvalidError,
-  },
-) {
+export class PullRequestDiffCredentialRejectedError extends Schema.TaggedError<
+  PullRequestDiffCredentialRejectedError,
+  { readonly brand: unique symbol }
+>()("PullRequestDiffCredentialRejectedError", {
+  repository: Schema.String,
+  number: Schema.Number,
+  traceId: Schema.String,
+  cause: EnvironmentAuthInvalidError,
+}) {
   override get message(): string {
     return markedTextEnglish(this.i18nMessage);
   }

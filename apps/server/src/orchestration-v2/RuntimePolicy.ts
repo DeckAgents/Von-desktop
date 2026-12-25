@@ -20,14 +20,14 @@ import * as ServerSettings from "../runtime/serverSettings.ts";
 import * as WorkspaceFolders from "../workspace/WorkspaceFolders.ts";
 import * as ProjectStore from "./ProjectStore.ts";
 
-export class RuntimePolicyResolveError extends Schema.TaggedError<RuntimePolicyResolveError>()(
-  "RuntimePolicyResolveError",
-  {
-    projectId: ProjectId,
-    providerInstanceId: ProviderInstanceId,
-    cause: Schema.optional(Schema.Defect()),
-  },
-) {
+export class RuntimePolicyResolveError extends Schema.TaggedError<
+  RuntimePolicyResolveError,
+  { readonly brand: unique symbol }
+>()("RuntimePolicyResolveError", {
+  projectId: ProjectId,
+  providerInstanceId: ProviderInstanceId,
+  cause: Schema.optional(Schema.Defect()),
+}) {
   override get message(): string {
     return `Failed to resolve runtime policy for provider instance ${this.providerInstanceId} in project ${this.projectId}.`;
   }
@@ -38,15 +38,15 @@ export class RuntimePolicyResolveError extends Schema.TaggedError<RuntimePolicyR
  * they are dispatched; this catches the ones it never saw, such as a run resumed after a restart
  * on a thread whose mode predates the policy.
  */
-export class RuntimePolicyAboveCeilingError extends Schema.TaggedError<RuntimePolicyAboveCeilingError>()(
-  "RuntimePolicyAboveCeilingError",
-  {
-    threadId: ThreadId,
-    runtimeMode: RuntimeMode,
-    maxRuntimeMode: RuntimeMode,
-    organization: Schema.String,
-  },
-) {
+export class RuntimePolicyAboveCeilingError extends Schema.TaggedError<
+  RuntimePolicyAboveCeilingError,
+  { readonly brand: unique symbol }
+>()("RuntimePolicyAboveCeilingError", {
+  threadId: ThreadId,
+  runtimeMode: RuntimeMode,
+  maxRuntimeMode: RuntimeMode,
+  organization: Schema.String,
+}) {
   override get message(): string {
     return `${managedRuntimeModeCeilingMessage(this.organization, this.maxRuntimeMode)} Switch this thread's mode to continue.`;
   }

@@ -79,7 +79,10 @@ import type { ChatMarkdownContextReference } from "../../composer/ChatMarkdown";
 import { cn } from "~/lib/utils";
 import { markdownProseDirection } from "~/utils/textDirection";
 import { useMediaQuery } from "~/hooks/useMediaQuery";
-import { formatChatTimestampTooltip, formatDayAwareTimestamp } from "../../../utils/timestampFormat";
+import {
+  formatChatTimestampTooltip,
+  formatDayAwareTimestamp,
+} from "../../../utils/timestampFormat";
 import { WorkflowOpeningBlock } from "./WorkflowOpeningBlock";
 import { useTallEnoughToFold } from "../workspace/useTallEnoughToFold";
 import { TimelineRowCtx, TimelineRowActivityCtx, type TimelineRow } from "./timelineRowContext";

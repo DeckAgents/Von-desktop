@@ -1,13 +1,7 @@
 import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { contextMenuSourceOf } from "../../utils/contextMenuSource";
-import {
-  formatFilePathForClipboard,
-  type MediaActionId,
-} from "@von/client-runtime/media-actions";
-import {
-  mediaReferenceFileName,
-  type MediaReference,
-} from "@von/client-runtime/media-reference";
+import { formatFilePathForClipboard, type MediaActionId } from "@von/client-runtime/media-actions";
+import { mediaReferenceFileName, type MediaReference } from "@von/client-runtime/media-reference";
 import { resolveAssetUrl } from "@von/client-runtime/state/assets";
 import { settlePromise, squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
 import {

@@ -1,8 +1,4 @@
-import type {
-  BrowserNavigationTarget,
-  EnvironmentId,
-  PreviewUrlResolution,
-} from "@von/contracts";
+import type { BrowserNavigationTarget, EnvironmentId, PreviewUrlResolution } from "@von/contracts";
 import { isLoopbackHost, normalizePreviewUrl } from "@von/shared/preview";
 import { isLocalLoopbackHost, isPrivateNetworkHost } from "@von/shared/hostClassification";
 

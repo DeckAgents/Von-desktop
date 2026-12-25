@@ -13,11 +13,7 @@ import {
   type ScopedProjectRef,
   type ThreadContextRecord,
 } from "@von/contracts";
-import {
-  scopedThreadKey,
-  scopeProjectRef,
-  scopeThreadRef,
-} from "@von/client-runtime/environment";
+import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@von/client-runtime/environment";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,

@@ -27,15 +27,15 @@ import * as ThreadCommandExecutor from "./ThreadCommandExecutor.ts";
 // Git processes are already capped server-wide; this keeps one thread from taking every slot.
 const REPOSITORY_CAPTURE_CONCURRENCY = 6;
 
-export class CheckpointCaptureExecutionError extends Schema.TaggedError<CheckpointCaptureExecutionError>()(
-  "CheckpointCaptureExecutionError",
-  {
-    threadId: ThreadId,
-    runId: RunId,
-    scopeId: CheckpointScopeId,
-    cause: Schema.optional(Schema.Defect()),
-  },
-) {}
+export class CheckpointCaptureExecutionError extends Schema.TaggedError<
+  CheckpointCaptureExecutionError,
+  { readonly brand: unique symbol }
+>()("CheckpointCaptureExecutionError", {
+  threadId: ThreadId,
+  runId: RunId,
+  scopeId: CheckpointScopeId,
+  cause: Schema.optional(Schema.Defect()),
+}) {}
 
 const isCheckpointCaptureExecutionError = Schema.is(CheckpointCaptureExecutionError);
 

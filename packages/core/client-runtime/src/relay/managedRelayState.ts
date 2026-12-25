@@ -59,14 +59,14 @@ export interface ManagedRelayQueryEvent {
   readonly traceId?: string | null;
 }
 
-export class ManagedRelaySessionError extends Schema.TaggedError<ManagedRelaySessionError>()(
-  "ManagedRelaySessionError",
-  {
-    message: Schema.String,
-    i18nMessage: Schema.optionalKey(MarkedText),
-    cause: Schema.optional(Schema.Defect()),
-  },
-) {}
+export class ManagedRelaySessionError extends Schema.TaggedError<
+  ManagedRelaySessionError,
+  { readonly brand: unique symbol }
+>()("ManagedRelaySessionError", {
+  message: Schema.String,
+  i18nMessage: Schema.optionalKey(MarkedText),
+  cause: Schema.optional(Schema.Defect()),
+}) {}
 
 export const managedRelaySessionAtom = Atom.make<ManagedRelaySession | null>(null).pipe(
   Atom.keepAlive,

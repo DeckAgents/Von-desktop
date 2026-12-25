@@ -1,10 +1,9 @@
 import { pipe } from "effect/Function";
-import { changeRequestTermKind, type ChangeRequestTermKind } from "../pullRequest/changeRequestTerm";
 import {
-  scopeProjectRef,
-  scopedThreadKey,
-  scopeThreadRef,
-} from "@von/client-runtime/environment";
+  changeRequestTermKind,
+  type ChangeRequestTermKind,
+} from "../pullRequest/changeRequestTerm";
+import { scopeProjectRef, scopedThreadKey, scopeThreadRef } from "@von/client-runtime/environment";
 import { useSupportsMultiplePullRequests } from "~/hooks/useSupportsMultiplePullRequests";
 import { useStableCallback } from "~/hooks/useStableCallback";
 

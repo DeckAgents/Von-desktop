@@ -23,23 +23,23 @@ import { withWorkspaceLease } from "./workspaceLease.ts";
 import * as TaskFolders from "./TaskFolders.ts";
 import { TerminalCwdRecovery } from "../terminal/Manager.ts";
 
-export class WorktreeRecreateError extends Schema.TaggedError<WorktreeRecreateError>()(
-  "WorktreeRecreateError",
-  {
-    worktreePath: Schema.String,
-    branch: Schema.String,
-    cause: Schema.Defect(),
-  },
-) {
+export class WorktreeRecreateError extends Schema.TaggedError<
+  WorktreeRecreateError,
+  { readonly brand: unique symbol }
+>()("WorktreeRecreateError", {
+  worktreePath: Schema.String,
+  branch: Schema.String,
+  cause: Schema.Defect(),
+}) {
   override get message(): string {
     return `Could not recreate the worktree for branch '${this.branch}' at ${this.worktreePath}.`;
   }
 }
 
-class WorktreeRecreateNoBaseError extends Schema.TaggedError<WorktreeRecreateNoBaseError>()(
-  "WorktreeRecreateNoBaseError",
-  { worktreePath: Schema.String, branch: Schema.String },
-) {
+class WorktreeRecreateNoBaseError extends Schema.TaggedError<
+  WorktreeRecreateNoBaseError,
+  { readonly brand: unique symbol }
+>()("WorktreeRecreateNoBaseError", { worktreePath: Schema.String, branch: Schema.String }) {
   override get message(): string {
     return `Could not recreate branch '${this.branch}' at ${this.worktreePath}: the project workspace has no commit to start it from.`;
   }
@@ -283,12 +283,14 @@ export const layerThreadWorktreeRestore = Layer.effect(
           : withWorkspaceLease(path.resolve(thread.worktreePath), restore(thread));
         if (result !== undefined) recreated.set(thread.id, result);
       }),
-      takeRecreated: Effect.fn("ThreadWorktreeRestore.takeRecreated")(function* (
+      takeRecreated: Effect.fn("ThreadWorktreeRestore.takeRecreated")(function (
         threadId: ThreadId,
       ) {
-        const result = recreated.get(threadId);
-        recreated.delete(threadId);
-        return result;
+        return Effect.sync(() => {
+          const result = recreated.get(threadId);
+          recreated.delete(threadId);
+          return result;
+        });
       }),
     };
   }),

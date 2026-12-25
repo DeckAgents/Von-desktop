@@ -195,13 +195,13 @@ export const ChatDocumentDeleteResult = Schema.Struct({
 });
 export type ChatDocumentDeleteResult = typeof ChatDocumentDeleteResult.Type;
 
-export class ChatDocumentRequestError extends Schema.TaggedError<ChatDocumentRequestError>()(
-  "ChatDocumentRequestError",
-  {
-    operation: Schema.String,
-    detail: Schema.String,
-  },
-) {
+export class ChatDocumentRequestError extends Schema.TaggedError<
+  ChatDocumentRequestError,
+  { readonly brand: unique symbol }
+>()("ChatDocumentRequestError", {
+  operation: Schema.String,
+  detail: Schema.String,
+}) {
   override get message(): string {
     return `Chat document request '${this.operation}' failed: ${this.detail}`;
   }
@@ -215,13 +215,13 @@ export const DocumentBuildErrorCode = Schema.Literals([
 ]);
 export type DocumentBuildErrorCode = typeof DocumentBuildErrorCode.Type;
 
-export class DocumentBuildError extends Schema.TaggedError<DocumentBuildError>()(
-  "DocumentBuildError",
-  {
-    code: DocumentBuildErrorCode,
-    detail: Schema.String,
-  },
-) {
+export class DocumentBuildError extends Schema.TaggedError<
+  DocumentBuildError,
+  { readonly brand: unique symbol }
+>()("DocumentBuildError", {
+  code: DocumentBuildErrorCode,
+  detail: Schema.String,
+}) {
   override get message(): string {
     return `Document build failed (${this.code}): ${this.detail}`;
   }
@@ -484,13 +484,13 @@ export const MemorySubscribeSavedInput = Schema.Struct({
 });
 export type MemorySubscribeSavedInput = typeof MemorySubscribeSavedInput.Type;
 
-export class MemoryRequestError extends Schema.TaggedError<MemoryRequestError>()(
-  "MemoryRequestError",
-  {
-    operation: Schema.String,
-    detail: Schema.String,
-  },
-) {
+export class MemoryRequestError extends Schema.TaggedError<
+  MemoryRequestError,
+  { readonly brand: unique symbol }
+>()("MemoryRequestError", {
+  operation: Schema.String,
+  detail: Schema.String,
+}) {
   override get message(): string {
     return `Memory request '${this.operation}' failed: ${this.detail}`;
   }

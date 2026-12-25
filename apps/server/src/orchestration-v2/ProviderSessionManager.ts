@@ -172,63 +172,63 @@ const activeTurnItemStatuses: ReadonlyArray<OrchestrationV2TurnItem["status"]> =
   "waiting",
 ];
 
-export class ProviderSessionOpenError extends Schema.TaggedError<ProviderSessionOpenError>()(
-  "ProviderSessionOpenError",
-  {
-    instanceId: ProviderInstanceId,
-    providerSessionId: ProviderSessionId,
-    cause: Schema.optional(Schema.Defect()),
-  },
-) {
+export class ProviderSessionOpenError extends Schema.TaggedError<
+  ProviderSessionOpenError,
+  { readonly brand: unique symbol }
+>()("ProviderSessionOpenError", {
+  instanceId: ProviderInstanceId,
+  providerSessionId: ProviderSessionId,
+  cause: Schema.optional(Schema.Defect()),
+}) {
   override get message(): string {
     return `Failed to open provider instance ${this.instanceId} session ${this.providerSessionId}.`;
   }
 }
 
-export class ProviderSessionLookupError extends Schema.TaggedError<ProviderSessionLookupError>()(
-  "ProviderSessionLookupError",
-  {
-    providerSessionId: ProviderSessionId,
-    cause: Schema.optional(Schema.Defect()),
-  },
-) {
+export class ProviderSessionLookupError extends Schema.TaggedError<
+  ProviderSessionLookupError,
+  { readonly brand: unique symbol }
+>()("ProviderSessionLookupError", {
+  providerSessionId: ProviderSessionId,
+  cause: Schema.optional(Schema.Defect()),
+}) {
   override get message(): string {
     return `Failed to look up provider session ${this.providerSessionId}.`;
   }
 }
 
-export class ProviderSessionCloseError extends Schema.TaggedError<ProviderSessionCloseError>()(
-  "ProviderSessionCloseError",
-  {
-    providerSessionId: ProviderSessionId,
-    cause: Schema.optional(Schema.Defect()),
-  },
-) {
+export class ProviderSessionCloseError extends Schema.TaggedError<
+  ProviderSessionCloseError,
+  { readonly brand: unique symbol }
+>()("ProviderSessionCloseError", {
+  providerSessionId: ProviderSessionId,
+  cause: Schema.optional(Schema.Defect()),
+}) {
   override get message(): string {
     return `Failed to close provider session ${this.providerSessionId}.`;
   }
 }
 
-export class ProviderSessionReleaseError extends Schema.TaggedError<ProviderSessionReleaseError>()(
-  "ProviderSessionReleaseError",
-  {
-    providerSessionId: ProviderSessionId,
-    reason: ProviderSessionReleaseReason,
-    cause: Schema.optional(Schema.Defect()),
-  },
-) {
+export class ProviderSessionReleaseError extends Schema.TaggedError<
+  ProviderSessionReleaseError,
+  { readonly brand: unique symbol }
+>()("ProviderSessionReleaseError", {
+  providerSessionId: ProviderSessionId,
+  reason: ProviderSessionReleaseReason,
+  cause: Schema.optional(Schema.Defect()),
+}) {
   override get message(): string {
     return `Failed to release provider session ${this.providerSessionId}.`;
   }
 }
 
-export class ProviderSessionActivityError extends Schema.TaggedError<ProviderSessionActivityError>()(
-  "ProviderSessionActivityError",
-  {
-    providerSessionId: ProviderSessionId,
-    cause: Schema.optional(Schema.Defect()),
-  },
-) {
+export class ProviderSessionActivityError extends Schema.TaggedError<
+  ProviderSessionActivityError,
+  { readonly brand: unique symbol }
+>()("ProviderSessionActivityError", {
+  providerSessionId: ProviderSessionId,
+  cause: Schema.optional(Schema.Defect()),
+}) {
   override get message(): string {
     return `Failed to update provider session activity for ${this.providerSessionId}.`;
   }
@@ -381,10 +381,6 @@ function releasedRuntimeRequestStatusFor(
   reason: ProviderSessionReleaseReason,
 ): OrchestrationV2RuntimeRequest["status"] {
   return reason === "manual_shutdown" || reason === "server_shutdown" ? "cancelled" : "expired";
-}
-
-function sessionKey(providerSessionId: ProviderSessionId): string {
-  return String(providerSessionId);
 }
 
 function sessionScopedArtifactThreadId(
@@ -1396,7 +1392,7 @@ export const layerWithOptions = (
             sessionOpen.withLock(
               providerSessionId,
               Effect.gen(function* () {
-                const replaced = (yield* Ref.get(sessions)).has(sessionKey(providerSessionId));
+                const replaced = (yield* Ref.get(sessions)).has(String(providerSessionId));
                 yield* writeReleaseRecords({ ...input, replaced });
               }),
             ),
@@ -1444,7 +1440,7 @@ export const layerWithOptions = (
           readonly keepIfBusyOtherThan?: OwnBusyTurns;
           readonly keepIf?: Effect.Effect<boolean>;
         }): Effect.fn.Return<readonly [Option.Option<LiveSessionEntry>, DateTime.Utc]> {
-          const key = sessionKey(input.providerSessionId);
+          const key = String(input.providerSessionId);
           const candidate = (yield* Ref.get(sessions)).get(key);
           if (candidate === undefined) {
             return [Option.none<LiveSessionEntry>(), yield* DateTime.now] as const;
@@ -1667,7 +1663,7 @@ export const layerWithOptions = (
           readonly generation: number;
         }): Effect.fn.Return<void> {
           const current = yield* Ref.get(sessions);
-          const key = sessionKey(input.providerSessionId);
+          const key = String(input.providerSessionId);
           const entry = current.get(key);
           if (
             entry === undefined ||
@@ -1779,7 +1775,7 @@ export const layerWithOptions = (
         providerSessionId: ProviderSessionId,
         options?: { readonly providerActivity?: boolean },
       ) {
-        const key = sessionKey(providerSessionId);
+        const key = String(providerSessionId);
         const current = yield* Ref.get(sessions);
         const entry = current.get(key);
         if (entry === undefined || entry.busyTurns.size > 0) {
@@ -1827,12 +1823,12 @@ export const layerWithOptions = (
         withActivityError(
           input.providerSessionId,
           Ref.modify(sessions, (current) => {
-            const entry = current.get(sessionKey(input.providerSessionId));
+            const entry = current.get(String(input.providerSessionId));
             if (entry === undefined || entry.attachedThreadIds.has(input.threadId)) {
               return [undefined, current] as const;
             }
             const updated = new Map(current);
-            updated.set(sessionKey(input.providerSessionId), {
+            updated.set(String(input.providerSessionId), {
               ...entry,
               attachedThreadIds: new Set([...entry.attachedThreadIds, input.threadId]),
             });
@@ -1846,7 +1842,7 @@ export const layerWithOptions = (
         readonly runtime: ProviderAdapter.ProviderAdapterV2SessionRuntime;
       }) =>
         Ref.update(sessions, (current) => {
-          const key = sessionKey(input.providerSessionId);
+          const key = String(input.providerSessionId);
           const entry = current.get(key);
           if (
             entry === undefined ||
@@ -1880,7 +1876,7 @@ export const layerWithOptions = (
           Effect.map(
             (current) =>
               current
-                .get(sessionKey(input.providerSessionId))
+                .get(String(input.providerSessionId))
                 ?.loadedProviderThreadKeyByThread.get(input.threadId) === input.providerThreadKey,
           ),
         );
@@ -1891,7 +1887,7 @@ export const layerWithOptions = (
         readonly runtime: ProviderAdapter.ProviderAdapterV2SessionRuntime;
       }) =>
         Ref.update(sessions, (current) => {
-          const key = sessionKey(input.providerSessionId);
+          const key = String(input.providerSessionId);
           const entry = current.get(key);
           if (
             entry?.runtime !== input.runtime ||
@@ -1912,7 +1908,7 @@ export const layerWithOptions = (
         readonly linkedEnvironments: boolean | null | undefined;
       }) =>
         Ref.update(sessions, (current) => {
-          const key = sessionKey(input.providerSessionId);
+          const key = String(input.providerSessionId);
           const entry = current.get(key);
           if (entry === undefined) {
             return current;
@@ -1970,7 +1966,7 @@ export const layerWithOptions = (
               if (prepared.mcpCredentialId !== undefined) {
                 const mcpCredentialId = prepared.mcpCredentialId;
                 yield* Ref.update(sessions, (current) => {
-                  const key = sessionKey(input.providerSessionId);
+                  const key = String(input.providerSessionId);
                   const entry = current.get(key);
                   if (entry === undefined) return current;
                   const mcpCredentialIdByThread = new Map(entry.mcpCredentialIdByThread);
@@ -1980,7 +1976,7 @@ export const layerWithOptions = (
                   return updated;
                 });
               }
-              const entry = (yield* Ref.get(sessions)).get(sessionKey(input.providerSessionId));
+              const entry = (yield* Ref.get(sessions)).get(String(input.providerSessionId));
               if (entry !== undefined) {
                 yield* withActivityError(
                   input.providerSessionId,
@@ -2041,7 +2037,7 @@ export const layerWithOptions = (
         withActivityError(
           providerSessionId,
           Effect.gen(function* () {
-            const key = sessionKey(providerSessionId);
+            const key = String(providerSessionId);
             const marked = yield* Ref.modify(sessions, (current) => {
               const entry = current.get(key);
               if (entry === undefined || entry.runtime !== runtime) {
@@ -2070,7 +2066,7 @@ export const layerWithOptions = (
         withActivityError(
           providerSessionId,
           Effect.gen(function* () {
-            const key = sessionKey(providerSessionId);
+            const key = String(providerSessionId);
             yield* Ref.update(sessions, (current) => {
               const entry = current.get(key);
               if (entry === undefined) {
@@ -2104,7 +2100,7 @@ export const layerWithOptions = (
         update: (current: IdleThreadUnload | undefined) => IdleThreadUnload | undefined,
       ) =>
         Ref.modify(sessions, (current) => {
-          const key = sessionKey(providerSessionId);
+          const key = String(providerSessionId);
           const entry = current.get(key);
           if (entry === undefined) return [undefined, current] as const;
           const previous = entry.idleThreadUnloads.get(providerThreadId);
@@ -2128,7 +2124,7 @@ export const layerWithOptions = (
           readonly threadId: ThreadId;
           readonly providerThread: OrchestrationV2ProviderThread;
         }) {
-          const entry = (yield* Ref.get(sessions)).get(sessionKey(input.providerSessionId));
+          const entry = (yield* Ref.get(sessions)).get(String(input.providerSessionId));
           if (
             entry === undefined ||
             !entry.supportsMultipleProviderThreads ||
@@ -2153,7 +2149,7 @@ export const layerWithOptions = (
 
       const scheduleThreadUnload = Effect.fn("ProviderSessionManager.scheduleThreadUnload")(
         function* (providerSessionId: ProviderSessionId, providerThreadId: ProviderThreadId) {
-          const entry = (yield* Ref.get(sessions)).get(sessionKey(providerSessionId));
+          const entry = (yield* Ref.get(sessions)).get(String(providerSessionId));
           if (entry === undefined || hasBusyTurn(entry, providerThreadId)) return;
           const pending = entry.idleThreadUnloads.get(providerThreadId);
           if (pending === undefined) return;
@@ -2226,7 +2222,7 @@ export const layerWithOptions = (
           const outcome = yield* threadAttachment.withLock(
             threadAttachmentKey(input),
             Effect.gen(function* () {
-              const key = sessionKey(input.providerSessionId);
+              const key = String(input.providerSessionId);
               const entry = (yield* Ref.get(sessions)).get(key);
               const pending = entry?.idleThreadUnloads.get(input.providerThreadId);
               const unloadThread = entry?.exposedRuntime.unloadThread;
@@ -2342,7 +2338,7 @@ export const layerWithOptions = (
         readonly threadId: ThreadId;
         readonly providerThread: OrchestrationV2ProviderThread;
       }) {
-        const key = sessionKey(input.providerSessionId);
+        const key = String(input.providerSessionId);
         const entry = (yield* Ref.get(sessions)).get(key);
         const loadedWith = entry?.linkedEnvironmentsByThread.get(input.threadId);
         const unloadThread = entry?.runtime.unloadThread;
@@ -2830,9 +2826,7 @@ export const layerWithOptions = (
             { readonly type: "provider_session.updated" }
           >,
         ) {
-          const current = (yield* Ref.get(sessions)).get(
-            sessionKey(entry.runtime.providerSessionId),
-          );
+          const current = (yield* Ref.get(sessions)).get(String(entry.runtime.providerSessionId));
           if (current?.runtime !== entry.runtime) {
             return;
           }
@@ -2884,9 +2878,7 @@ export const layerWithOptions = (
             if (runningRetries.get(item.providerTurnId) !== item) return;
             // The terminal this stop causes must not interrupt the stop itself.
             stallTimers.delete(item.providerTurnId);
-            const current = (yield* Ref.get(sessions)).get(
-              sessionKey(entry.runtime.providerSessionId),
-            );
+            const current = (yield* Ref.get(sessions)).get(String(entry.runtime.providerSessionId));
             if (current?.runtime !== entry.runtime) return;
             const { providerThread } = yield* projectionStore.getProviderControlContext(
               item.threadId,
@@ -3125,7 +3117,7 @@ export const layerWithOptions = (
                   ) {
                     const threadId = event.providerThread.appThreadId;
                     yield* Ref.update(sessions, (sessions) => {
-                      const key = sessionKey(entry.runtime.providerSessionId);
+                      const key = String(entry.runtime.providerSessionId);
                       const latest = sessions.get(key);
                       if (latest?.runtime !== entry.runtime || threadId === null) return sessions;
                       const loadedProviderThreadKeyByThread = new Map(
@@ -3143,7 +3135,7 @@ export const layerWithOptions = (
                   if (threadId !== undefined) {
                     yield* Effect.gen(function* () {
                       const current = (yield* Ref.get(sessions)).get(
-                        sessionKey(entry.runtime.providerSessionId),
+                        String(entry.runtime.providerSessionId),
                       );
                       if (
                         current?.runtime !== entry.runtime ||
@@ -3186,7 +3178,7 @@ export const layerWithOptions = (
             Effect.gen(function* () {
               if (shutdownSignal.received) return;
               const current = (yield* Ref.get(sessions)).get(
-                sessionKey(entry.runtime.providerSessionId),
+                String(entry.runtime.providerSessionId),
               );
               if (current?.runtime !== entry.runtime) {
                 return;
@@ -3275,7 +3267,7 @@ export const layerWithOptions = (
                   });
                 }
               }
-              const key = sessionKey(input.providerSessionId);
+              const key = String(input.providerSessionId);
               const live = (yield* Ref.get(sessions)).get(key);
               if (live !== undefined) yield* releaseForLinkedEnvironments(live);
               const existing = (yield* Ref.get(sessions)).get(key);
@@ -3445,12 +3437,10 @@ export const layerWithOptions = (
             }),
           ),
         isLive: (providerSessionId) =>
-          Ref.get(sessions).pipe(
-            Effect.map((current) => current.has(sessionKey(providerSessionId))),
-          ),
+          Ref.get(sessions).pipe(Effect.map((current) => current.has(String(providerSessionId)))),
         get: Effect.fn("ProviderSessionManager.get")(
           function* (providerSessionId) {
-            const entry = (yield* Ref.get(sessions)).get(sessionKey(providerSessionId));
+            const entry = (yield* Ref.get(sessions)).get(String(providerSessionId));
             if (entry === undefined) {
               return Option.none<ProviderAdapter.ProviderAdapterV2SessionRuntime>();
             }
@@ -3513,7 +3503,7 @@ export const layerWithOptions = (
         ),
         release: releaseEntry,
         releaseUnlessBusy: Effect.fn("ProviderSessionManager.releaseUnlessBusy")(function* (input) {
-          const key = sessionKey(input.providerSessionId);
+          const key = String(input.providerSessionId);
           const before = (yield* Ref.get(sessions)).get(key);
           yield* releaseEntry({
             providerSessionId: input.providerSessionId,
@@ -3535,7 +3525,7 @@ export const layerWithOptions = (
         }),
         otherWorkingThreads: Effect.fn("ProviderSessionManager.otherWorkingThreads")(
           function* (input) {
-            const entry = (yield* Ref.get(sessions)).get(sessionKey(input.providerSessionId));
+            const entry = (yield* Ref.get(sessions)).get(String(input.providerSessionId));
             if (entry === undefined || !entry.supportsMultipleProviderThreads) return [];
             return yield* Effect.filter(
               [...entry.attachedThreadIds].filter((threadId) => threadId !== input.threadId),
@@ -3557,7 +3547,7 @@ export const layerWithOptions = (
         ),
         detach: Effect.fn("ProviderSessionManager.detach")(
           function* (input) {
-            const key = sessionKey(input.providerSessionId);
+            const key = String(input.providerSessionId);
             const currentEntry = (yield* Ref.get(sessions)).get(key);
             let detachedProviderThreads: ReadonlyArray<OrchestrationV2ProviderThread> = [];
             if (currentEntry?.supportsMultipleProviderThreads === true) {
@@ -3759,7 +3749,7 @@ export const layerWithOptions = (
         ),
         forgetLoadedProviderThread: (input) =>
           Ref.update(sessions, (current) => {
-            const key = sessionKey(input.providerSessionId);
+            const key = String(input.providerSessionId);
             const entry = current.get(key);
             // Only the matching load: a different key belongs to a later load of this thread.
             if (

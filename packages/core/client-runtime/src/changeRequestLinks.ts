@@ -1,9 +1,4 @@
-import type {
-  EnvironmentId,
-  ProjectId,
-  PullRequestRef,
-  RepositoryIdentity,
-} from "@von/contracts";
+import type { EnvironmentId, ProjectId, PullRequestRef, RepositoryIdentity } from "@von/contracts";
 import type { ChangeRequestLink } from "@von/source-control-core/shared/definition";
 
 import { sourceControlClients } from "./sourceControlClients.ts";

@@ -1,8 +1,4 @@
-import {
-  AuthOrchestrationOperateScope,
-  type EnvironmentId,
-  type ThreadId,
-} from "@von/contracts";
+import { AuthOrchestrationOperateScope, type EnvironmentId, type ThreadId } from "@von/contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,

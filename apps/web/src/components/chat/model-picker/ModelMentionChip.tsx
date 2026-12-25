@@ -4,7 +4,10 @@ import type { EnvironmentId, ProviderDriverKind } from "@von/contracts";
 import * as Option from "effect/Option";
 import { Atom } from "effect/reactivity";
 
-import { brandProviderInstanceEntries, deriveProviderInstanceEntries } from "~/models/providerInstances";
+import {
+  brandProviderInstanceEntries,
+  deriveProviderInstanceEntries,
+} from "~/models/providerInstances";
 import { serverEnvironment } from "~/state/server";
 import { contextChipAccentWithHueOf } from "~/theme/themePalette";
 import { ContextChipPopover } from "../../composer/contextChipParts";

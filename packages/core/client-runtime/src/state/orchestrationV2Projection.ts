@@ -1,8 +1,5 @@
 import { applyThreadPullRequestLinkUpdate } from "../threadPullRequests.ts";
-import {
-  applyOrchestrationV2ThreadVisit,
-  isQueuedProviderThreadPlaceholder,
-} from "@von/contracts";
+import { applyOrchestrationV2ThreadVisit, isQueuedProviderThreadPlaceholder } from "@von/contracts";
 import type {
   OrchestrationV2DomainEvent,
   OrchestrationV2Run,

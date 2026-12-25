@@ -47,7 +47,7 @@ export const PeerLinkCreateInput = Schema.Struct({
   url: TrimmedNonEmptyString,
   /** More addresses for the same peer, tried after `url`. */
   alternateUrls: Schema.optionalKey(Schema.Array(TrimmedNonEmptyString)),
-  /** A pairing code from the peer (`deck pair` there, or its Connections settings). */
+  /** A pairing code from the peer's Connections settings. */
   pairingCode: TrimmedNonEmptyString,
   access: AuthMcpClientAccess,
   /**
@@ -71,7 +71,10 @@ export const PeerLinkRemoveResult = Schema.Struct({
 export type PeerLinkRemoveResult = typeof PeerLinkRemoveResult.Type;
 
 /** Why linking or calling a peer failed, in words a user can act on. */
-export class PeerLinkError extends Schema.TaggedError<PeerLinkError>()("PeerLinkError", {
+export class PeerLinkError extends Schema.TaggedError<
+  PeerLinkError,
+  { readonly brand: unique symbol }
+>()("PeerLinkError", {
   reason: Schema.Literals([
     "unreachable",
     "not_a_deck_environment",
@@ -137,28 +140,28 @@ export const PeerLinkThreadItemInput = Schema.Struct({
 export type PeerLinkThreadItemInput = typeof PeerLinkThreadItemInput.Type;
 
 /** Why a linked environment's thread could not be read, with the reason in words. */
-export class PeerLinkThreadReadError extends Schema.TaggedError<PeerLinkThreadReadError>()(
-  "PeerLinkThreadReadError",
-  {
-    reason: Schema.Literals([
-      /** Linked environments is off here. */
-      "disabled",
-      "unknown_link",
-      "expired",
-      /** The linked environment no longer accepts the link, or refuses the read. */
-      "rejected",
-      "unreachable",
-      "thread_not_found",
-      /** The linked environment runs a version that does not serve its threads to a link. */
-      "incompatible",
-    ]),
-    /** What this environment calls the linked one, when it still has the link. */
-    label: Schema.NullOr(Schema.String),
-    message: Schema.String,
-    /** The failure underneath, when the read got as far as the link or the linked environment. */
-    cause: Schema.optionalKey(Schema.Defect()),
-  },
-) {}
+export class PeerLinkThreadReadError extends Schema.TaggedError<
+  PeerLinkThreadReadError,
+  { readonly brand: unique symbol }
+>()("PeerLinkThreadReadError", {
+  reason: Schema.Literals([
+    /** Linked environments is off here. */
+    "disabled",
+    "unknown_link",
+    "expired",
+    /** The linked environment no longer accepts the link, or refuses the read. */
+    "rejected",
+    "unreachable",
+    "thread_not_found",
+    /** The linked environment runs a version that does not serve its threads to a link. */
+    "incompatible",
+  ]),
+  /** What this environment calls the linked one, when it still has the link. */
+  label: Schema.NullOr(Schema.String),
+  message: Schema.String,
+  /** The failure underneath, when the read got as far as the link or the linked environment. */
+  cause: Schema.optionalKey(Schema.Defect()),
+}) {}
 
 /** A client of this environment asks to pair with one it links to, without typing a code. */
 export const PeerLinkClientPairingInput = Schema.Struct({ environmentId: EnvironmentId });
@@ -275,13 +278,13 @@ export type PeerLinkRequestFailureReason = typeof PeerLinkRequestFailureReason.T
  * Answering a link request failed before anything was linked. A link the
  * other environment refused is not this error: the card records it as failed.
  */
-export class PeerLinkRequestError extends Schema.TaggedError<PeerLinkRequestError>()(
-  "PeerLinkRequestError",
-  {
-    reason: PeerLinkRequestFailureReason,
-    cause: Schema.optionalKey(Schema.Defect()),
-  },
-) {
+export class PeerLinkRequestError extends Schema.TaggedError<
+  PeerLinkRequestError,
+  { readonly brand: unique symbol }
+>()("PeerLinkRequestError", {
+  reason: PeerLinkRequestFailureReason,
+  cause: Schema.optionalKey(Schema.Defect()),
+}) {
   override get message(): string {
     return PEER_LINK_REQUEST_FAILURE_MESSAGES[this.reason];
   }

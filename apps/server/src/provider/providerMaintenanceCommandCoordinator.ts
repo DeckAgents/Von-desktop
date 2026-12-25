@@ -19,7 +19,10 @@ export interface ProviderMaintenanceCommandCoordinatorShape<E> {
   }) => Effect.Effect<A, E, R>;
 }
 
-class MachineLockError extends Schema.TaggedError<MachineLockError>()("MachineLockError", {
+class MachineLockError extends Schema.TaggedError<
+  MachineLockError,
+  { readonly brand: unique symbol }
+>()("MachineLockError", {
   held: Schema.Boolean,
   cause: Schema.Defect(),
 }) {}

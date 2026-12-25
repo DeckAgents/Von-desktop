@@ -24,10 +24,10 @@ const Stored = Schema.fromJsonString(Schema.Struct({ entries: Schema.Array(Pendi
 const decodeStored = Schema.decodeUnknownExit(Stored);
 const encodeStored = Schema.encodeSync(Stored);
 
-export class ThreadTriageOutboxStorageError extends Schema.TaggedError<ThreadTriageOutboxStorageError>()(
-  "ThreadTriageOutboxStorageError",
-  { cause: Schema.Defect() },
-) {
+export class ThreadTriageOutboxStorageError extends Schema.TaggedError<
+  ThreadTriageOutboxStorageError,
+  { readonly brand: unique symbol }
+>()("ThreadTriageOutboxStorageError", { cause: Schema.Defect() }) {
   override get message(): string {
     return "Could not save the change for later sync.";
   }

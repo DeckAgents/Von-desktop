@@ -1,8 +1,4 @@
-import {
-  scopedProjectKey,
-  scopeProjectRef,
-  scopeThreadRef,
-} from "@von/client-runtime/environment";
+import { scopedProjectKey, scopeProjectRef, scopeThreadRef } from "@von/client-runtime/environment";
 import {
   DEFAULT_SERVER_SETTINGS,
   type ScopedProjectRef,

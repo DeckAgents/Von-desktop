@@ -52,10 +52,7 @@ import { ManagedControl, ManagedNotice } from "../../system/ManagedPolicy";
 import { managedInstanceLocks, useManagedPolicy } from "../../../state/managedPolicy";
 import { disallowedProviderMessage, isManagedDriverAllowed } from "@von/contracts";
 import { stackedThreadToast, toastManager } from "../../ui/toast";
-import type {
-  ProviderClientDefinition,
-  ProviderEnvironmentField,
-} from "@von/provider-core/client";
+import type { ProviderClientDefinition, ProviderEnvironmentField } from "@von/provider-core/client";
 import {
   deriveProviderSettingsFields,
   ProviderSettingsForm,

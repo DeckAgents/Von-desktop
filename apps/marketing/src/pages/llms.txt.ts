@@ -9,7 +9,7 @@ export const GET: APIRoute = () => {
 
 > ${SITE_TAGLINE}. Deck Code is free, MIT-licensed, and built by Deck Code It runs Claude Code, Codex, Cursor, OpenCode, Grok, Antigravity, and other coding agents from one desktop, web, and mobile app.
 
-The only official websites are https://deckcode.app and the web app at https://app.deckcode.app. Official builds come from ${absoluteUrl("/download")}, ${GITHUB_REPOSITORY_URL}/releases, the \`deck\` package on npm (\`npx deck@latest\`), the iOS App Store, and Google Play. Any other website that offers a Deck Code download is not affiliated with Deck Code
+The only official websites are https://deckcode.app and the web app at https://app.deckcode.app. Official builds come from ${absoluteUrl("/download")}, ${GITHUB_REPOSITORY_URL}/releases, the iOS App Store, and Google Play. Any other website that offers a Deck Code download is not affiliated with Deck Code
 
 ## Official links
 
@@ -17,7 +17,6 @@ The only official websites are https://deckcode.app and the web app at https://a
 - [Web app](https://app.deckcode.app): connect to a Deck Code server from a browser
 - [Source code](${GITHUB_REPOSITORY_URL}): the MIT-licensed repository
 - [Releases](${GITHUB_REPOSITORY_URL}/releases): release builds and changelogs
-- [npm package](https://www.npmjs.com/package/deck): run \`npx deck@latest\`
 - [iOS app](${IOS_APP_STORE_URL})
 - [Android app](${ANDROID_PLAY_STORE_URL})
 

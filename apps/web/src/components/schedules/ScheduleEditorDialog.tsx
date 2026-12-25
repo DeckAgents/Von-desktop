@@ -107,7 +107,7 @@ export interface ScheduleEditorDialogProps {
   readonly onClose: () => void;
 }
 
-function Field({
+export function Field({
   label,
   hint,
   htmlFor,

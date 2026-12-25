@@ -5,14 +5,12 @@ import * as Config from "effect/Config";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as ByteSize from "effect/ByteSize";
-import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
-import * as Order from "effect/Order";
 import * as Path from "effect/Path";
 import * as PubSub from "effect/PubSub";
 import * as Ref from "effect/Ref";
@@ -42,32 +40,22 @@ import {
   type VcsStatusRemoteResult,
   VcsStatusResult,
   ModelSelection,
-  type OrchestrationV2TurnItem,
   type ProjectId,
   PROVIDER_DISPLAY_NAMES,
   ProviderDriverKind,
-  SourceControlProviderError,
   type SourceControlWritingStyleSettings,
   type ThreadId,
   type ThreadPullRequestKey,
   type VcsCreateWorktreeInput,
   type VcsCreateWorktreeResult,
 } from "@von/contracts";
-import {
-  hasProjectSettingsOverrides,
-  resolveProjectSettings,
-} from "@von/shared/projectSettings";
+import { hasProjectSettingsOverrides, resolveProjectSettings } from "@von/shared/projectSettings";
 import {
   mergeGitStatusParts,
   resolveAutoFeatureBranchName,
-  sanitizeBranchFragment,
   sanitizeFeatureBranchName,
 } from "@von/shared/git";
-import { isSshRemoteUrl } from "@von/shared/sourceControl";
-import {
-  type ChangeRequestTerminology,
-  UNKNOWN_SOURCE_CONTROL_CLIENT,
-} from "@von/source-control-core/shared/definition";
+import { UNKNOWN_SOURCE_CONTROL_CLIENT } from "@von/source-control-core/shared/definition";
 import {
   normalizeThreadPullRequestKey,
   threadPullRequestKeyOf,
@@ -101,11 +89,9 @@ import { detachStackFrame } from "./detachStackFrame.ts";
 import * as ServerSettings from "../runtime/serverSettings.ts";
 import type { GitManagerServiceError } from "@von/contracts";
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
-import { isNonRepositoryGitStderr } from "../vcs/GitVcsDriverCore.ts";
 import * as SourceControlProvider from "@von/source-control-core/server/SourceControlProvider";
 import * as SourceControlRateLimit from "@von/source-control-core/server/SourceControlRateLimit";
 import * as SourceControlProviderRegistry from "../sourceControl/SourceControlProviderRegistry.ts";
-import type { ChangeRequest } from "@von/contracts";
 
 export interface GitActionProgressReporter {
   readonly publish: (event: GitActionProgressEvent) => Effect.Effect<void, never>;
@@ -142,15 +128,15 @@ interface SourceControlTextGenerationSettings {
 }
 
 /** A push would run hooks nobody approved as they are now. Nothing was pushed. */
-export class GitPushHooksUnapprovedError extends Schema.TaggedError<GitPushHooksUnapprovedError>()(
-  "GitPushHooksUnapprovedError",
-  {
-    branch: Schema.String,
-    files: Schema.Array(Schema.String),
-    commands: Schema.Array(Schema.Struct({ name: Schema.String, command: Schema.String })),
-    digest: Schema.String,
-  },
-) {
+export class GitPushHooksUnapprovedError extends Schema.TaggedError<
+  GitPushHooksUnapprovedError,
+  { readonly brand: unique symbol }
+>()("GitPushHooksUnapprovedError", {
+  branch: Schema.String,
+  files: Schema.Array(Schema.String),
+  commands: Schema.Array(Schema.Struct({ name: Schema.String, command: Schema.String })),
+  digest: Schema.String,
+}) {
   override get message(): string {
     return `Pushing ${this.branch} would run repository hooks that were not approved.`;
   }
@@ -267,581 +253,63 @@ export class GitManager extends Context.Service<
 >()("von/git/GitManager") {}
 
 const COMMIT_TIMEOUT_MS = 10 * 60_000;
-const MAX_PROGRESS_TEXT_LENGTH = 500;
-const SHORT_SHA_LENGTH = 7;
-const TOAST_DESCRIPTION_MAX = 72;
-const STATUS_RESULT_CACHE_TTL = Duration.seconds(1);
-const STATUS_RESULT_CACHE_CAPACITY = 2_048;
-const PR_LOOKUP_CACHE_TTL = Duration.seconds(60);
-const PR_LOOKUP_NO_OPEN_PR_CACHE_TTL = Duration.minutes(5);
-const PR_LOOKUP_FAILURE_BASE_TTL = Duration.seconds(20);
-const PR_LOOKUP_FAILURE_MAX_TTL = Duration.minutes(15);
-const PR_LOOKUP_CACHE_CAPACITY = 2_048;
-const PR_LOOKUP_GIT_STATE_TTL = Duration.minutes(5);
-// Turn end looks up the PR ~0.5 s after local status; older reads are read again.
-const LOCAL_STATUS_GIT_READS_HANDOFF_TTL = Duration.seconds(5);
-const SETTLED_PR_LOOKUP_RECHECK_INTERVAL = Duration.minutes(15);
-// Shared by every background caller (backfill, settlement, cleanup), so startup discovery
-// cannot fill the git and forge process slots that foreground work also needs.
-const BRANCH_PR_LOOKUP_CONCURRENCY = 4;
-const PR_THREAD_CONTEXT_BYTES = 16_000;
-const NO_THREAD_CONTEXT = { history: undefined, producedBy: undefined };
-const PR_THREAD_COMMAND_OUTPUT_CHARS = 2_000;
-const isSourceControlProviderError = Schema.is(SourceControlProviderError);
-
-/**
- * Throttled lookups fail fast, so a flat failure TTL would retry faster than a healthy
- * lookup refreshes. Backing off per branch keeps a 429 from becoming sustained pressure.
- */
-function prLookupFailureTtl(consecutiveFailures: number): Duration.Duration {
-  const exponent = Math.max(0, consecutiveFailures - 1);
-  const backoffMs = Duration.toMillis(PR_LOOKUP_FAILURE_BASE_TTL) * Math.pow(2, exponent);
-  return Duration.min(Duration.millis(backoffMs), PR_LOOKUP_FAILURE_MAX_TTL);
-}
-type StripProgressContext<T> = T extends any ? Omit<T, "actionId" | "cwd" | "action"> : never;
-type GitActionProgressPayload = StripProgressContext<GitActionProgressEvent>;
-type GitActionProgressEmitter = (event: GitActionProgressPayload) => Effect.Effect<void, never>;
-
-function isNotGitRepositoryError(error: GitCommandError): boolean {
-  return isNonRepositoryGitStderr(error.message);
-}
-
-interface RememberedPrLookupValue {
-  readonly readAtMs: number;
-  readonly value: string | null;
-}
-
-// Inherited by fibers forked inside one lookup (including prLookupCache loaders), so it is
-// closed and cleared when the lookup ends and bypassed if invalidateStatus bumps the epoch.
-interface SharedPrLookupGitReads {
-  open: boolean;
-  queriedProvider: boolean;
-  readonly cwd: string;
-  readonly epoch: number;
-  remotes: ReadonlyArray<string> | undefined;
-  readonly configValues: Map<string, RememberedPrLookupValue>;
-  readonly remoteUrls: Map<string, RememberedPrLookupValue>;
-}
-
-const prLookupGitReads = Context.Reference<SharedPrLookupGitReads | null>(
-  "von/GitManager/prLookupGitReads",
-  { defaultValue: () => null },
-);
-
-function parseRemoteNames(stdout: string): ReadonlyArray<string> {
-  return stdout
-    .split("\n")
-    .map(trimAsciiWhitespace)
-    .filter((name) => name.length > 0);
-}
-
-interface OpenPrInfo {
-  number: number;
-  title: string;
-  url: string;
-  baseRefName: string;
-  headRefName: string;
-}
-
-interface PullRequestInfo extends OpenPrInfo, PullRequestHeadRemoteInfo {
-  state: "open" | "closed" | "merged";
-  isDraft?: boolean;
-  closedAt?: string | null;
-  mergedAt?: string | null;
-  updatedAt: Option.Option<DateTime.Utc>;
-  headSha?: string | undefined;
-}
-
-const pullRequestUpdatedAtDescOrder: Order.Order<PullRequestInfo> = Order.mapInput(
-  Order.flip(Option.makeOrder(DateTime.Order)),
-  (pullRequest) => pullRequest.updatedAt,
-);
-
-interface ResolvedPullRequest {
-  number: number;
-  title: string;
-  url: string;
-  baseBranch: string;
-  headBranch: string;
-  state: "open" | "closed" | "merged";
-}
-
-interface PullRequestHeadRemoteInfo {
-  isCrossRepository?: boolean | undefined;
-  headRepositoryNameWithOwner?: string | null | undefined;
-  headRepositoryOwnerLogin?: string | null | undefined;
-}
-
-interface BranchHeadContext {
-  localBranch: string;
-  headBranch: string;
-  headSelectors: ReadonlyArray<string>;
-  preferredHeadSelector: string;
-  remoteName: string | null;
-  headRemoteUrlKey: string | null;
-  targetRemoteUrlKey: string | null;
-  headRepositoryNameWithOwner: string | null;
-  headRepositoryOwnerLogin: string | null;
-  isCrossRepository: boolean;
-}
-
-export function pullRequestRepositoryKey(value: string): string | null {
-  const repositoryUrl = sourceControlDefinitions.parseChangeRequestUrl(value)?.link.repositoryUrl;
-  return repositoryUrl === undefined
-    ? null
-    : sourceControlDefinitions.repositoryKeyFromRemote(repositoryUrl);
-}
-
-/** Null when the host did not name the repository the head lives in. */
-function resolveHeadRepositoryNameWithOwner(pullRequest: PullRequestHeadRemoteInfo): string | null {
-  return normalizeOptionalString(pullRequest.headRepositoryNameWithOwner);
-}
-
-// Both names `resolvePullRequestWorktreeLocalBranchName` gives a fork pull request's branch.
-function isPullRequestWorktreeLocalBranchName(branch: string): boolean {
-  return /^deckcode[/-]pr-\d+[/-]/u.test(branch);
-}
-
-function resolvePullRequestWorktreeLocalBranchName(
-  pullRequest: ResolvedPullRequest & PullRequestHeadRemoteInfo,
-  localBranches: ReadonlySet<string>,
-): string {
-  if (!pullRequest.isCrossRepository) {
-    return pullRequest.headBranch;
-  }
-
-  const sanitizedHeadBranch = sanitizeBranchFragment(pullRequest.headBranch).trim();
-  const suffix = sanitizedHeadBranch.length > 0 ? sanitizedHeadBranch : "head";
-  // Git cannot create a ref whose path is a parent or child of an existing one (`deckcode` blocks `deckcode/...`).
-  const isCreatable = (name: string) =>
-    !name
-      .split("/")
-      .slice(0, -1)
-      .some((_, index, segments) => localBranches.has(segments.slice(0, index + 1).join("/"))) &&
-    ![...localBranches].some((branch) => branch.startsWith(`${name}/`));
-  const preferred = `deckcode/pr-${pullRequest.number}/${suffix}`;
-  if (isCreatable(preferred)) {
-    return preferred;
-  }
-  const flat = `deckcode-pr-${pullRequest.number}-${suffix.replaceAll("/", "-")}`;
-  for (let attempt = 1; ; attempt++) {
-    const candidate = attempt === 1 ? flat : `${flat}-${attempt}`;
-    if (isCreatable(candidate)) {
-      return candidate;
-    }
-  }
-}
-
-export function parseRepositoryNameWithOwnerFromRemoteUrl(
-  url: string | null,
-  provider?: Pick<
-    SourceControlProvider.SourceControlProvider["Service"],
-    "repositoryNameFromRemoteUrl"
-  >,
-): string | null {
-  const trimmed = url?.trim() ?? "";
-  if (trimmed.length === 0) return null;
-  return (
-    provider?.repositoryNameFromRemoteUrl?.(trimmed) ??
-    SourceControlProvider.repositoryPathFromRemoteUrl(trimmed)
-  );
-}
-
-function parseRepositoryOwnerLogin(nameWithOwner: string | null): string | null {
-  const trimmed = nameWithOwner?.trim() ?? "";
-  if (trimmed.length === 0) {
-    return null;
-  }
-  // The first segment only: a nested path's owner is its top-level group. The full path
-  // distinguishes subgroups.
-  const [ownerLogin] = trimmed.split("/");
-  const normalizedOwnerLogin = ownerLogin?.trim() ?? "";
-  return normalizedOwnerLogin.length > 0 ? normalizedOwnerLogin : null;
-}
-
-function normalizeOptionalString(value: string | null | undefined): string | null {
-  const trimmed = value?.trim() ?? "";
-  return trimmed.length > 0 ? trimmed : null;
-}
-
-function normalizeOptionalRepositoryNameWithOwner(value: string | null | undefined): string | null {
-  const normalized = normalizeOptionalString(value);
-  return normalized ? normalized.toLowerCase() : null;
-}
-
-function normalizeOptionalOwnerLogin(value: string | null | undefined): string | null {
-  const normalized = normalizeOptionalString(value);
-  return normalized ? normalized.toLowerCase() : null;
-}
-
-interface PullRequestHeadIdentity {
-  readonly repositoryNameWithOwner: string | null;
-  readonly ownerLogin: string | null;
-}
-
-function resolveExpectedHeadIdentity(
-  headContext: Pick<BranchHeadContext, "headRepositoryNameWithOwner" | "headRepositoryOwnerLogin">,
-): PullRequestHeadIdentity {
-  const repositoryNameWithOwner = normalizeOptionalRepositoryNameWithOwner(
-    headContext.headRepositoryNameWithOwner,
-  );
-  return {
-    repositoryNameWithOwner,
-    ownerLogin:
-      normalizeOptionalOwnerLogin(headContext.headRepositoryOwnerLogin) ??
-      parseRepositoryOwnerLogin(repositoryNameWithOwner),
-  };
-}
-
-function resolvePullRequestHeadIdentity(pr: PullRequestInfo): PullRequestHeadIdentity {
-  const repositoryNameWithOwner = normalizeOptionalRepositoryNameWithOwner(
-    resolveHeadRepositoryNameWithOwner(pr),
-  );
-  return {
-    repositoryNameWithOwner,
-    ownerLogin:
-      normalizeOptionalOwnerLogin(pr.headRepositoryOwnerLogin) ??
-      parseRepositoryOwnerLogin(repositoryNameWithOwner),
-  };
-}
-
-export function matchesBranchHeadContext(
-  pr: PullRequestInfo,
-  headContext: Pick<
-    BranchHeadContext,
-    "headBranch" | "headRepositoryNameWithOwner" | "headRepositoryOwnerLogin" | "isCrossRepository"
-  >,
-): boolean {
-  if (pr.headRefName !== headContext.headBranch) {
-    return false;
-  }
-
-  const expectedHead = resolveExpectedHeadIdentity(headContext);
-  const pullRequestHead = resolvePullRequestHeadIdentity(pr);
-
-  if (expectedHead.repositoryNameWithOwner) {
-    if (pullRequestHead.repositoryNameWithOwner) {
-      if (expectedHead.repositoryNameWithOwner !== pullRequestHead.repositoryNameWithOwner) {
-        return false;
-      }
-    }
-    if (expectedHead.ownerLogin && pullRequestHead.ownerLogin) {
-      if (expectedHead.ownerLogin !== pullRequestHead.ownerLogin) {
-        return false;
-      }
-    }
-  }
-
-  if (expectedHead.ownerLogin && pullRequestHead.ownerLogin) {
-    if (expectedHead.ownerLogin !== pullRequestHead.ownerLogin) {
-      return false;
-    }
-  }
-
-  if (headContext.isCrossRepository) {
-    if (pr.isCrossRepository === false) {
-      return false;
-    }
-    if (
-      (expectedHead.repositoryNameWithOwner || expectedHead.ownerLogin) &&
-      !pullRequestHead.repositoryNameWithOwner &&
-      !pullRequestHead.ownerLogin
-    ) {
-      return false;
-    }
-    return true;
-  }
-
-  if (pr.isCrossRepository === true) {
-    if (
-      (!expectedHead.repositoryNameWithOwner && !expectedHead.ownerLogin) ||
-      (!pullRequestHead.repositoryNameWithOwner && !pullRequestHead.ownerLogin)
-    ) {
-      return false;
-    }
-  }
-
-  return true;
-}
-
-function toPullRequestInfo(summary: ChangeRequest): PullRequestInfo {
-  return {
-    number: summary.number,
-    title: summary.title,
-    url: summary.url,
-    baseRefName: summary.baseRefName,
-    headRefName: summary.headRefName,
-    ...(summary.headSha !== undefined ? { headSha: summary.headSha } : {}),
-    state: summary.state ?? "open",
-    ...(summary.isDraft === true ? { isDraft: true } : {}),
-    closedAt: summary.closedAt ?? null,
-    mergedAt: summary.mergedAt ?? null,
-    updatedAt: summary.updatedAt,
-    ...(summary.isCrossRepository !== undefined
-      ? { isCrossRepository: summary.isCrossRepository }
-      : {}),
-    ...(summary.headRepositoryNameWithOwner !== undefined
-      ? { headRepositoryNameWithOwner: summary.headRepositoryNameWithOwner }
-      : {}),
-    ...(summary.headRepositoryOwnerLogin !== undefined
-      ? { headRepositoryOwnerLogin: summary.headRepositoryOwnerLogin }
-      : {}),
-  };
-}
-
-function limitContext(value: string, maxChars: number): string {
-  if (value.length <= maxChars) return value;
-  return `${value.slice(0, maxChars)}\n\n[truncated]`;
-}
-
-// Preserve command evidence when selectHistory drops oversized items; test verdicts are at the tail.
-function limitCommandOutput(item: OrchestrationV2TurnItem): OrchestrationV2TurnItem {
-  if (item.type !== "command_execution" || item.output === undefined) return item;
-  if (item.output.length <= PR_THREAD_COMMAND_OUTPUT_CHARS) return item;
-  const tail = item.output.slice(-PR_THREAD_COMMAND_OUTPUT_CHARS).replace(/^[\uDC00-\uDFFF]/u, "");
-  return { ...item, output: `[truncated]\n${tail}` };
-}
-
-function shortenSha(sha: string | undefined): string | null {
-  if (!sha) return null;
-  return sha.slice(0, SHORT_SHA_LENGTH);
-}
-
-function truncateText(
-  value: string | undefined,
-  maxLength = TOAST_DESCRIPTION_MAX,
-): string | undefined {
-  if (!value) return undefined;
-  if (value.length <= maxLength) return value;
-  if (maxLength <= 3) return "...".slice(0, maxLength);
-  return `${value
-    .slice(0, Math.max(0, maxLength - 3))
-    .replace(/[\uD800-\uDBFF]$/u, "")
-    .trimEnd()}...`;
-}
-
-function withDescription(title: string, description: string | undefined) {
-  return description ? { title, description } : { title };
-}
-
-function summarizeGitActionResult(
-  result: Pick<GitRunStackedActionResult, "commit" | "push" | "pr">,
-  terms: ChangeRequestTerminology,
-): {
-  title: string;
-  description?: string;
-} {
-  if (result.pr.status === "created" || result.pr.status === "opened_existing") {
-    const prNumber = result.pr.number ? ` #${result.pr.number}` : "";
-    const title = `${result.pr.status === "created" ? "Created" : "Opened"} ${terms.shortLabel}${prNumber}`;
-    return withDescription(title, truncateText(result.pr.title));
-  }
-
-  if (result.push.status === "pushed") {
-    const shortSha = shortenSha(result.commit.commitSha);
-    const branch = result.push.upstreamBranch ?? result.push.branch;
-    const pushedCommitPart = shortSha ? ` ${shortSha}` : "";
-    const branchPart = branch ? ` to ${branch}` : "";
-    return withDescription(
-      `Pushed${pushedCommitPart}${branchPart}`,
-      truncateText(result.commit.subject),
-    );
-  }
-
-  if (result.commit.status === "created") {
-    const shortSha = shortenSha(result.commit.commitSha);
-    const title = shortSha ? `Committed ${shortSha}` : "Committed changes";
-    return withDescription(title, truncateText(result.commit.subject));
-  }
-
-  return { title: "Done" };
-}
-
-// A backstop for models that ignore the preset's lowercase instruction; acronyms and names like GitHub are left alone.
-const CONVENTIONAL_CAPITALIZED_DESCRIPTION =
-  /^([a-z]+(?:\([^)\n]*\))?!?: )([A-Z][a-z]*)(?![A-Za-z0-9])/;
-
-function sanitizeCommitMessage(
-  generated: {
-    subject: string;
-    body: string;
-    branch?: string | undefined;
-  },
-  conventionalCommits: boolean,
-): {
-  subject: string;
-  body: string;
-  branch?: string | undefined;
-} {
-  const rawSubject = generated.subject.trim().split(/\r?\n/g)[0]?.trim() ?? "";
-  const trimmedSubject = rawSubject.replace(/[.]+$/g, "").trim();
-  const subject = conventionalCommits
-    ? trimmedSubject.replace(
-        CONVENTIONAL_CAPITALIZED_DESCRIPTION,
-        (_, prefix: string, word: string) => prefix + word.toLowerCase(),
-      )
-    : trimmedSubject;
-  const safeSubject =
-    subject
-      .slice(0, 72)
-      .replace(/[\uD800-\uDBFF]$/u, "")
-      .trimEnd() || "Update project files";
-  return {
-    subject: safeSubject,
-    body: generated.body.trim(),
-    ...(generated.branch !== undefined ? { branch: generated.branch } : {}),
-  };
-}
-
-function sanitizeProgressText(value: string): string | null {
-  const trimmed = value.trim();
-  if (trimmed.length === 0) {
-    return null;
-  }
-  if (trimmed.length <= MAX_PROGRESS_TEXT_LENGTH) {
-    return trimmed;
-  }
-  return trimmed
-    .slice(0, MAX_PROGRESS_TEXT_LENGTH)
-    .replace(/[\uD800-\uDBFF]$/u, "")
-    .trimEnd();
-}
-
-interface CommitAndBranchSuggestion {
-  subject: string;
-  body: string;
-  branch?: string | undefined;
-  commitMessage: string;
-}
-
-function isCommitAction(
-  action: GitStackedAction,
-): action is "commit" | "commit_push" | "commit_push_pr" {
-  return action === "commit" || action === "commit_push" || action === "commit_push_pr";
-}
-
-function formatCommitMessage(subject: string, body: string): string {
-  const trimmedBody = body.trim();
-  if (trimmedBody.length === 0) {
-    return subject;
-  }
-  return `${subject}\n\n${trimmedBody}`;
-}
-
-function parseCustomCommitMessage(raw: string): { subject: string; body: string } | null {
-  const normalized = raw.replace(/\r\n/g, "\n").trim();
-  if (normalized.length === 0) {
-    return null;
-  }
-
-  const [firstLine, ...rest] = normalized.split("\n");
-  const subject = firstLine?.trim() ?? "";
-  if (subject.length === 0) {
-    return null;
-  }
-
-  return {
-    subject,
-    body: rest.join("\n").trim(),
-  };
-}
-
-// A branch remote of "." tracks another local branch, which no change request can have as its head.
-function publishedRemoteName(branchRemote: string | null): string | null {
-  return branchRemote === "." ? null : branchRemote;
-}
-
-function headBranchProbe(
-  provider: SourceControlProvider.SourceControlProvider["Service"],
-  headSelectors: ReadonlyArray<string>,
-  state: "open" | "all",
-  ownerHeadSelector?: string,
-) {
-  return (
-    provider.headBranchProbe?.({ headSelectors, state, ownerHeadSelector }) ?? {
-      headSelectors,
-      limit: state === "open" ? 1 : 20,
-    }
-  );
-}
-
-function appendUnique(values: string[], next: string | null | undefined): void {
-  const trimmed = next?.trim() ?? "";
-  if (trimmed.length === 0 || values.includes(trimmed)) {
-    return;
-  }
-  values.push(trimmed);
-}
-
-function toStatusPr(pr: PullRequestInfo): {
-  number: number;
-  title: string;
-  url: string;
-  baseRef: string;
-  headRef: string;
-  state: "open" | "closed" | "merged";
-  isDraft?: boolean;
-  updatedAt: string | null;
-} {
-  return {
-    number: pr.number,
-    title: pr.title,
-    url: pr.url,
-    baseRef: pr.baseRefName,
-    headRef: pr.headRefName,
-    state: pr.state,
-    ...(pr.isDraft === true ? { isDraft: true } : {}),
-    updatedAt: Option.match(pr.updatedAt, {
-      onNone: () => null,
-      onSome: (updatedAt) => DateTime.formatIso(updatedAt),
-    }),
-  };
-}
-
-function normalizePullRequestReference(reference: string): string {
-  const trimmed = reference.trim();
-  const hashNumber = /^#(\d+)$/.exec(trimmed);
-  return hashNumber?.[1] ?? trimmed;
-}
-
-function toResolvedPullRequest(pr: {
-  number: number;
-  title: string;
-  url: string;
-  baseRefName: string;
-  headRefName: string;
-  state?: "open" | "closed" | "merged";
-}): ResolvedPullRequest {
-  return {
-    number: pr.number,
-    title: pr.title,
-    url: pr.url,
-    baseBranch: pr.baseRefName,
-    headBranch: pr.headRefName,
-    state: pr.state ?? "open",
-  };
-}
-
-function shouldPreferSshRemote(url: string | null): boolean {
-  if (!url) return false;
-  return isSshRemoteUrl(url);
-}
-
-function toPullRequestHeadRemoteInfo(pr: {
-  isCrossRepository?: boolean | undefined;
-  headRepositoryNameWithOwner?: string | null | undefined;
-  headRepositoryOwnerLogin?: string | null | undefined;
-}): PullRequestHeadRemoteInfo {
-  return {
-    ...(pr.isCrossRepository !== undefined ? { isCrossRepository: pr.isCrossRepository } : {}),
-    ...(pr.headRepositoryNameWithOwner !== undefined
-      ? { headRepositoryNameWithOwner: pr.headRepositoryNameWithOwner }
-      : {}),
-    ...(pr.headRepositoryOwnerLogin !== undefined
-      ? { headRepositoryOwnerLogin: pr.headRepositoryOwnerLogin }
-      : {}),
-  };
-}
+import {
+  STATUS_RESULT_CACHE_TTL,
+  STATUS_RESULT_CACHE_CAPACITY,
+  PR_LOOKUP_CACHE_TTL,
+  PR_LOOKUP_NO_OPEN_PR_CACHE_TTL,
+  PR_LOOKUP_CACHE_CAPACITY,
+  PR_LOOKUP_GIT_STATE_TTL,
+  LOCAL_STATUS_GIT_READS_HANDOFF_TTL,
+  SETTLED_PR_LOOKUP_RECHECK_INTERVAL,
+  BRANCH_PR_LOOKUP_CONCURRENCY,
+  PR_THREAD_CONTEXT_BYTES,
+  NO_THREAD_CONTEXT,
+  isSourceControlProviderError,
+  prLookupFailureTtl,
+  type GitActionProgressPayload,
+  type GitActionProgressEmitter,
+  isNotGitRepositoryError,
+  type RememberedPrLookupValue,
+  type SharedPrLookupGitReads,
+  prLookupGitReads,
+  parseRemoteNames,
+  type PullRequestInfo,
+  pullRequestUpdatedAtDescOrder,
+  type ResolvedPullRequest,
+  type PullRequestHeadRemoteInfo,
+  type BranchHeadContext,
+  pullRequestRepositoryKey,
+  resolveHeadRepositoryNameWithOwner,
+  isPullRequestWorktreeLocalBranchName,
+  resolvePullRequestWorktreeLocalBranchName,
+  parseRepositoryNameWithOwnerFromRemoteUrl,
+  parseRepositoryOwnerLogin,
+  matchesBranchHeadContext,
+  toPullRequestInfo,
+  limitContext,
+  limitCommandOutput,
+  summarizeGitActionResult,
+  sanitizeCommitMessage,
+  sanitizeProgressText,
+  type CommitAndBranchSuggestion,
+  isCommitAction,
+  formatCommitMessage,
+  parseCustomCommitMessage,
+  publishedRemoteName,
+  headBranchProbe,
+  appendUnique,
+  toStatusPr,
+  normalizePullRequestReference,
+  toResolvedPullRequest,
+  shouldPreferSshRemote,
+  toPullRequestHeadRemoteInfo,
+} from "./gitManagerHelpers.ts";
+export {
+  matchesBranchHeadContext,
+  parseRepositoryNameWithOwnerFromRemoteUrl,
+  pullRequestRepositoryKey,
+};
 
 export const make = Effect.gen(function* () {
   const gitCore = yield* GitVcsDriver.GitVcsDriver;
@@ -4459,7 +3927,7 @@ export const make = Effect.gen(function* () {
 
   const draftChanges: GitManager["Service"]["draftChanges"] = Effect.fn("draftChanges")(
     function* (input) {
-      const statusResult = yield* gitCore.status(input.cwd).pipe(
+      const statusResult = yield* gitCore.statusDetails(input.cwd).pipe(
         Effect.mapError(
           (cause) =>
             new GitManagerError({
@@ -4471,33 +3939,25 @@ export const make = Effect.gen(function* () {
         ),
       );
 
-      const projectId =
-        input.projectId ??
-        (input.threadId === undefined ? undefined : yield* readThreadProjectId(input.threadId));
-      const settings = yield* serverSettings.getSettings.pipe(
-        Effect.flatMap((s) =>
-          providerRegistry.list().pipe(
+      const settings = yield* projectSettingsFor({
+        cwd: input.cwd,
+        threadId: input.threadId,
+        projectId: input.projectId,
+      }).pipe(
+        Effect.flatMap(({ settings: resolved, projectId }) =>
+          providerRegistry.getProviders.pipe(
             Effect.map((providers) => ({
               modelSelection: ServerSettings.resolveSourceControlWriterModelSelection(
-                s,
+                resolved,
                 providers,
                 projectId,
               ),
               projectId,
-              style: s.sourceControlWritingStyle,
+              style: resolved.sourceControlWritingStyle,
             })),
           ),
         ),
-        Effect.catchCause(() =>
-          Effect.succeed({
-            modelSelection: undefined,
-            projectId,
-            style: {
-              followCommitStyle: true,
-              followChangeRequestTemplates: true,
-            } as unknown as SourceControlWritingStyleSettings,
-          }),
-        ),
+        Effect.catchCause(() => Effect.succeed(null)),
       );
 
       const changedNames = (
@@ -4516,22 +3976,27 @@ export const make = Effect.gen(function* () {
             ? `chore: update ${changedNames[0]}`
             : `chore: update ${totalChanged} files (${changedNames.slice(0, 3).join(", ")})`;
 
-      const suggestedCommit = yield* resolveCommitAndBranchSuggestion({
-        cwd: input.cwd,
-        branch: statusResult.branch,
-        ...(input.filePaths ? { filePaths: input.filePaths } : {}),
-        settings,
-      }).pipe(Effect.catchCause(() => Effect.succeed(null)));
+      const suggestedCommit =
+        settings === null
+          ? null
+          : yield* resolveCommitAndBranchSuggestion({
+              cwd: input.cwd,
+              branch: statusResult.branch,
+              ...(input.filePaths ? { filePaths: input.filePaths } : {}),
+              settings,
+            }).pipe(Effect.catchCause(() => Effect.succeed(null)));
 
       const commitMessage = suggestedCommit?.commitMessage ?? fallbackCommitMessage;
-
       if (!input.includePr) {
         return { commitMessage };
       }
 
-      const baseBranch = yield* resolveDefaultBaseBranch(input.cwd).pipe(
-        Effect.catchCause(() => Effect.succeed("main")),
-      );
+      const baseBranch = yield* gitCore
+        .statusDetailsRemote(input.cwd, { refreshUpstream: false, includeAheadOfDefault: false })
+        .pipe(
+          Effect.map((remote) => remote.defaultBranch ?? "main"),
+          Effect.catchCause(() => Effect.succeed("main")),
+        );
       const headBranch = statusResult.branch ?? "HEAD";
       const rangeContext = yield* gitCore
         .readRangeContext(input.cwd, baseBranch)
@@ -4541,18 +4006,21 @@ export const make = Effect.gen(function* () {
           ),
         );
 
-      const generatedPr = yield* textGeneration
-        .generatePrContent({
-          cwd: input.cwd,
-          baseBranch,
-          headBranch,
-          commitSummary: limitContext(rangeContext.commitSummary, 20_000),
-          diffSummary: limitContext(rangeContext.diffSummary, 20_000),
-          diffPatch: limitContext(rangeContext.diffPatch, 60_000),
-          modelSelection: settings.modelSelection,
-          projectId: settings.projectId,
-        })
-        .pipe(Effect.catchCause(() => Effect.succeed(null)));
+      const generatedPr =
+        settings === null
+          ? null
+          : yield* textGeneration
+              .generatePrContent({
+                cwd: input.cwd,
+                baseBranch,
+                headBranch,
+                commitSummary: limitContext(rangeContext.commitSummary, 20_000),
+                diffSummary: limitContext(rangeContext.diffSummary, 20_000),
+                diffPatch: limitContext(rangeContext.diffPatch, 60_000),
+                modelSelection: settings.modelSelection,
+                projectId: settings.projectId,
+              })
+              .pipe(Effect.catchCause(() => Effect.succeed(null)));
 
       const fallbackPrTitle =
         suggestedCommit?.subject ??
@@ -4573,7 +4041,7 @@ export const make = Effect.gen(function* () {
   const draftReleaseNotes: GitManager["Service"]["draftReleaseNotes"] = Effect.fn(
     "draftReleaseNotes",
   )(function* (input) {
-    const tagResult = yield* gitCore
+    const lastTag = yield* gitCore
       .execute({
         operation: "GitManager.draftReleaseNotes.lastTag",
         cwd: input.cwd,
@@ -4581,14 +4049,15 @@ export const make = Effect.gen(function* () {
         timeoutMs: 5_000,
         allowNonZeroExit: true,
       })
-      .pipe(Effect.catchCause(() => Effect.succeed({ stdout: "", stderr: "", code: 1 })));
-
-    const lastTag = tagResult.code === 0 ? tagResult.stdout.trim() || null : null;
+      .pipe(
+        Effect.map((result) => (result.exitCode === 0 ? result.stdout.trim() || null : null)),
+        Effect.orElseSucceed(() => null),
+      );
     const logArgs = lastTag
       ? ["log", `${lastTag}..HEAD`, "--pretty=format:%H%x00%s", "-n", "100"]
       : ["log", "--pretty=format:%H%x00%s", "-n", "30"];
 
-    const logResult = yield* gitCore
+    const logStdout = yield* gitCore
       .execute({
         operation: "GitManager.draftReleaseNotes.log",
         cwd: input.cwd,
@@ -4596,9 +4065,12 @@ export const make = Effect.gen(function* () {
         timeoutMs: 10_000,
         allowNonZeroExit: true,
       })
-      .pipe(Effect.catchCause(() => Effect.succeed({ stdout: "", stderr: "", code: 1 })));
+      .pipe(
+        Effect.map((result) => result.stdout),
+        Effect.orElseSucceed(() => ""),
+      );
 
-    const commits = logResult.stdout
+    const commits = logStdout
       .split("\n")
       .map((line) => line.trim())
       .filter((line) => line.length > 0)
@@ -4608,17 +4080,16 @@ export const make = Effect.gen(function* () {
       })
       .filter((entry) => entry.subject.length > 0);
 
-    const grouped = groupCommitsForReleaseNotes(commits);
     return {
       lastTag,
       commits,
-      draftMarkdown: grouped.markdown,
+      draftMarkdown: groupCommitsForReleaseNotes(commits).markdown,
     };
   });
 
   const predictConflicts: GitManager["Service"]["predictConflicts"] = Effect.fn("predictConflicts")(
     function* (input) {
-      const mergeTreeResult = yield* gitCore
+      const stdout = yield* gitCore
         .execute({
           operation: "GitManager.predictConflicts",
           cwd: input.cwd,
@@ -4626,8 +4097,11 @@ export const make = Effect.gen(function* () {
           timeoutMs: 10_000,
           allowNonZeroExit: true,
         })
-        .pipe(Effect.catchCause(() => Effect.succeed({ stdout: "", stderr: "", code: 0 })));
-      return parseMergeTreeConflicts(mergeTreeResult.stdout);
+        .pipe(
+          Effect.map((result) => result.stdout),
+          Effect.orElseSucceed(() => ""),
+        );
+      return parseMergeTreeConflicts(stdout);
     },
   );
 

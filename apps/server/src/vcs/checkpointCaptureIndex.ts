@@ -33,10 +33,10 @@ const decodeMeta = Schema.decodeEffect(MetaJson);
 const encodeMeta = Schema.encodeEffect(MetaJson);
 
 /** The capture index no longer matches what a rebuilt index would stage; capture again without it. */
-export class StaleCaptureIndex extends Schema.TaggedError<StaleCaptureIndex>()(
-  "StaleCaptureIndex",
-  {},
-) {}
+export class StaleCaptureIndex extends Schema.TaggedError<
+  StaleCaptureIndex,
+  { readonly brand: unique symbol }
+>()("StaleCaptureIndex", {}) {}
 
 /** Refs of one scope differ only in their last segment, the ordinal. */
 const scopeOf = (checkpointRef: string) =>

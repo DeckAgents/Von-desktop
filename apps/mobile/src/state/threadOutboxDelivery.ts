@@ -221,26 +221,26 @@ function settingsCommandId(message: QueuedThreadMessage, setting: string): Comma
 }
 
 /** Outbox or draft storage refused a step; the step decides what that means for the message. */
-class ThreadOutboxStorageError extends Schema.TaggedError<ThreadOutboxStorageError>()(
-  "ThreadOutboxStorageError",
-  {
-    operation: Schema.Literals([
-      "forget-sign-out-snapshot",
-      "remove-delivered",
-      "remove-acknowledged",
-      "remove-unsendable",
-      "hand-back-to-draft",
-      "restore-to-draft",
-      "undo-draft-merge",
-      "load-drafts",
-      "flush-drafts",
-      "remove-recovered",
-      "remove-restored",
-    ]),
-    messageId: Schema.String,
-    cause: Schema.Defect(),
-  },
-) {
+class ThreadOutboxStorageError extends Schema.TaggedError<
+  ThreadOutboxStorageError,
+  { readonly brand: unique symbol }
+>()("ThreadOutboxStorageError", {
+  operation: Schema.Literals([
+    "forget-sign-out-snapshot",
+    "remove-delivered",
+    "remove-acknowledged",
+    "remove-unsendable",
+    "hand-back-to-draft",
+    "restore-to-draft",
+    "undo-draft-merge",
+    "load-drafts",
+    "flush-drafts",
+    "remove-recovered",
+    "remove-restored",
+  ]),
+  messageId: Schema.String,
+  cause: Schema.Defect(),
+}) {
   override get message(): string {
     return `Queued message ${this.messageId} could not ${this.operation.replaceAll("-", " ")}.`;
   }
@@ -257,7 +257,10 @@ const storage = <A>(
   });
 
 /** The head was not handled; back off and try it again. */
-export class DeliveryRetry extends Schema.TaggedError<DeliveryRetry>()("DeliveryRetry", {}) {}
+export class DeliveryRetry extends Schema.TaggedError<
+  DeliveryRetry,
+  { readonly brand: unique symbol }
+>()("DeliveryRetry", {}) {}
 
 const retryDelivery = Effect.fail(new DeliveryRetry());
 

@@ -5,11 +5,7 @@ import { useAtomRefresh } from "@effect/atom-react";
 import { squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
 import { sourceControlClients } from "@von/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
-import type {
-  PullRequestAction,
-  PullRequestDetail,
-  PullRequestUpdateMethod,
-} from "@von/contracts";
+import type { PullRequestAction, PullRequestDetail, PullRequestUpdateMethod } from "@von/contracts";
 import { useGT, useMessages } from "gt-react-native";
 import { useRef, useState } from "react";
 import { composerPullRequests } from "../../state/pull-requests";

@@ -192,14 +192,14 @@ export function buildOpenCodeUpstreamReleaseAsset(input: {
   };
 }
 
-export class OpenCodeInstallationError extends Schema.TaggedError<OpenCodeInstallationError>()(
-  "OpenCodeInstallationError",
-  {
-    operation: Schema.String,
-    detail: Schema.String,
-    cause: Schema.optional(Schema.Defect()),
-  },
-) {
+export class OpenCodeInstallationError extends Schema.TaggedError<
+  OpenCodeInstallationError,
+  { readonly brand: unique symbol }
+>()("OpenCodeInstallationError", {
+  operation: Schema.String,
+  detail: Schema.String,
+  cause: Schema.optional(Schema.Defect()),
+}) {
   override get message() {
     return this.detail;
   }

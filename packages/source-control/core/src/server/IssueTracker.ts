@@ -33,23 +33,23 @@ import type { IssueLink } from "../shared/definition.ts";
  * without knowing which CLI or API produced it. A missing or unauthenticated tool disables the
  * tracker for the whole workspace; everything else is specific to the request.
  */
-export class IssueTrackerError extends Schema.TaggedError<IssueTrackerError>()(
-  "IssueTrackerError",
-  {
-    tracker: IssueTrackerKindSchema,
-    operation: Schema.String,
-    reason: Schema.Literals([
-      "missing-tool",
-      "unauthenticated",
-      "rate-limited",
-      "not-found",
-      "failed",
-    ]),
-    detail: Schema.String,
-    retryAt: Schema.optional(Schema.Number),
-    cause: Schema.optional(Schema.Defect()),
-  },
-) {
+export class IssueTrackerError extends Schema.TaggedError<
+  IssueTrackerError,
+  { readonly brand: unique symbol }
+>()("IssueTrackerError", {
+  tracker: IssueTrackerKindSchema,
+  operation: Schema.String,
+  reason: Schema.Literals([
+    "missing-tool",
+    "unauthenticated",
+    "rate-limited",
+    "not-found",
+    "failed",
+  ]),
+  detail: Schema.String,
+  retryAt: Schema.optional(Schema.Number),
+  cause: Schema.optional(Schema.Defect()),
+}) {
   override get message(): string {
     return `${this.tracker} failed in ${this.operation}: ${this.detail}`;
   }

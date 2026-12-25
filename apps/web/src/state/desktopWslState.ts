@@ -12,19 +12,19 @@ import { m } from "../i18n/messages";
 type DesktopWslStateBridge = Pick<DesktopBridge, "getWslState">;
 const WSL_SEARCH_STALE_TIME_MS = 30_000;
 
-class DesktopWslStateUnavailableError extends Schema.TaggedError<DesktopWslStateUnavailableError>()(
-  "DesktopWslStateUnavailableError",
-  {},
-) {
+class DesktopWslStateUnavailableError extends Schema.TaggedError<
+  DesktopWslStateUnavailableError,
+  { readonly brand: unique symbol }
+>()("DesktopWslStateUnavailableError", {}) {
   override get message(): string {
     return m(msg("Desktop WSL state is unavailable."));
   }
 }
 
-class DesktopWslStateLoadError extends Schema.TaggedError<DesktopWslStateLoadError>()(
-  "DesktopWslStateLoadError",
-  { cause: Schema.Defect() },
-) {
+class DesktopWslStateLoadError extends Schema.TaggedError<
+  DesktopWslStateLoadError,
+  { readonly brand: unique symbol }
+>()("DesktopWslStateLoadError", { cause: Schema.Defect() }) {
   override get message(): string {
     return m(msg("Failed to load WSL state."));
   }

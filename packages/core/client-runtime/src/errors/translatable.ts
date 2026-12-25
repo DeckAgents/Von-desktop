@@ -113,3 +113,25 @@ export function withI18nMessage<E extends Error>(
 ): E & { readonly i18nMessage: MarkedText } {
   return Object.assign(error, { i18nMessage: text });
 }
+
+/** Shows the server message only for allowlisted error tags; otherwise returns `fallback`. */
+export function taggedRequestFailureMessage(
+  failure: unknown,
+  allowedTags: ReadonlySet<string>,
+  fallback: string,
+  resolve: MFunctionType = mFallback,
+): string {
+  if (
+    typeof failure === "object" &&
+    failure !== null &&
+    "_tag" in failure &&
+    typeof failure._tag === "string" &&
+    allowedTags.has(failure._tag) &&
+    "message" in failure &&
+    typeof failure.message === "string" &&
+    failure.message.trim().length > 0
+  ) {
+    return errorDisplayMessage(failure, resolve) ?? failure.message;
+  }
+  return resolve(fallback);
+}

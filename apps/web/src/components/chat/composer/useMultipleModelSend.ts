@@ -12,7 +12,10 @@ import { settlePromise, squashAtomCommandFailure } from "@von/client-runtime/sta
 import type { EnvironmentProject } from "@von/client-runtime/state/shell";
 import { useNavigate } from "@tanstack/react-router";
 import { newMessageId } from "~/lib/utils";
-import { collapseExpandedComposerCursor, hasPlanSlashCommand } from "../../../composer/composer-logic";
+import {
+  collapseExpandedComposerCursor,
+  hasPlanSlashCommand,
+} from "../../../composer/composer-logic";
 import {
   type ComposerThreadTarget,
   composerDraftHasUserContent,

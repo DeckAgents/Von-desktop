@@ -6,10 +6,10 @@ import { extractPng } from "@von/shared/png";
 import { withDeviceHubQuery } from "./hubAccess.ts";
 import type { DeviceStreamTarget } from "./stream.ts";
 
-export class DeviceScreenshotError extends Schema.TaggedError<DeviceScreenshotError>()(
-  "DeviceScreenshotError",
-  { status: Schema.Number },
-) {
+export class DeviceScreenshotError extends Schema.TaggedError<
+  DeviceScreenshotError,
+  { readonly brand: unique symbol }
+>()("DeviceScreenshotError", { status: Schema.Number }) {
   override get message(): string {
     return markedTextEnglish(this.i18nMessage);
   }

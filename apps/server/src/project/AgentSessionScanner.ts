@@ -53,16 +53,19 @@ import {
 
 const TRANSCRIPT_PREFIX_BYTES = 32 * 1024;
 
-class TranscriptParseError extends Schema.TaggedError<TranscriptParseError>()(
-  "TranscriptParseError",
-  { filePath: Schema.String, cause: Schema.Defect() },
-) {
+class TranscriptParseError extends Schema.TaggedError<
+  TranscriptParseError,
+  { readonly brand: unique symbol }
+>()("TranscriptParseError", { filePath: Schema.String, cause: Schema.Defect() }) {
   override get message(): string {
     return `Could not parse the transcript at ${this.filePath}.`;
   }
 }
 
-class CodexStateReadError extends Schema.TaggedError<CodexStateReadError>()("CodexStateReadError", {
+class CodexStateReadError extends Schema.TaggedError<
+  CodexStateReadError,
+  { readonly brand: unique symbol }
+>()("CodexStateReadError", {
   databasePath: Schema.String,
   cause: Schema.Defect(),
 }) {
@@ -1575,25 +1578,32 @@ export const make = Effect.gen(function* () {
     return path.join(homeDir, ".claude");
   };
 
+  const createDirectoryBudget = (limit: number) => {
+    const budget = {
+      remaining: limit,
+      truncated: false,
+      readDirectory(directory: string) {
+        if (budget.remaining <= 0) {
+          budget.truncated = true;
+          return Effect.succeed<ReadonlyArray<string>>([]);
+        }
+        budget.remaining -= 1;
+        return listDirectory(directory);
+      },
+    };
+    return budget;
+  };
+
   const discoverClaudeTranscripts = Effect.fn("AgentSessionScanner.discoverClaudeTranscripts")(
     function* (homePath: string, providerInstanceId: ProviderInstanceId, operationBudget: number) {
       const projectsDir = path.join(homePath, "projects");
-      let operationsRemaining = operationBudget;
-      let truncated = false;
-      const readDirectory = (directory: string) => {
-        if (operationsRemaining <= 0) {
-          truncated = true;
-          return Effect.succeed<ReadonlyArray<string>>([]);
-        }
-        operationsRemaining -= 1;
-        return listDirectory(directory);
-      };
+      const budget = createDirectoryBudget(operationBudget);
       // Folder names carry no date, so read the newest folders first: a budget that runs out
       // then drops the oldest sessions. Dating has its own allowance, apart from the reads.
       let datesRemaining = operationBudget;
       const dated: Array<{ readonly name: string; readonly mtimeMs: number }> = [];
       const undated: Array<string> = [];
-      for (const name of yield* readDirectory(projectsDir)) {
+      for (const name of yield* budget.readDirectory(projectsDir)) {
         if (datesRemaining <= 0) {
           undated.push(name);
           continue;
@@ -1620,21 +1630,21 @@ export const make = Effect.gen(function* () {
       const transcripts: Array<TranscriptCandidate> = [];
 
       for (const projectDirectory of projectDirectories) {
-        if (operationsRemaining <= 0) {
-          truncated = true;
+        if (budget.remaining <= 0) {
+          budget.truncated = true;
           break;
         }
         const directory = path.join(projectsDir, projectDirectory);
-        const directoryTranscripts = (yield* readDirectory(directory))
+        const directoryTranscripts = (yield* budget.readDirectory(directory))
           .filter((entry) => entry.endsWith(".jsonl"))
           .map((entry) => path.join(directory, entry));
 
         for (const filePath of directoryTranscripts) {
-          if (operationsRemaining <= 0) {
-            truncated = true;
+          if (budget.remaining <= 0) {
+            budget.truncated = true;
             break;
           }
-          operationsRemaining -= 1;
+          budget.remaining -= 1;
           const stats = yield* statOption(filePath);
           if (
             Option.isNone(stats) ||
@@ -1652,7 +1662,11 @@ export const make = Effect.gen(function* () {
           });
         }
       }
-      return { transcripts, truncated, operationsUsed: operationBudget - operationsRemaining };
+      return {
+        transcripts,
+        truncated: budget.truncated,
+        operationsUsed: operationBudget - budget.remaining,
+      };
     },
   );
 
@@ -1707,49 +1721,40 @@ export const make = Effect.gen(function* () {
       const sessionsDir = path.join(homePath, "sessions");
 
       const transcripts: Array<TranscriptCandidate> = [];
-      let operationsRemaining = operationBudget;
-      let truncated = false;
-      const readDirectory = (directory: string) => {
-        if (operationsRemaining <= 0) {
-          truncated = true;
-          return Effect.succeed<ReadonlyArray<string>>([]);
-        }
-        operationsRemaining -= 1;
-        return listDirectory(directory);
-      };
-      for (const year of (yield* readDirectory(sessionsDir)).toSorted().toReversed()) {
-        if (operationsRemaining <= 0) {
-          truncated = true;
+      const budget = createDirectoryBudget(operationBudget);
+      for (const year of (yield* budget.readDirectory(sessionsDir)).toSorted().toReversed()) {
+        if (budget.remaining <= 0) {
+          budget.truncated = true;
           break;
         }
-        for (const month of (yield* readDirectory(path.join(sessionsDir, year)))
+        for (const month of (yield* budget.readDirectory(path.join(sessionsDir, year)))
           .toSorted()
           .toReversed()) {
-          if (operationsRemaining <= 0) {
-            truncated = true;
+          if (budget.remaining <= 0) {
+            budget.truncated = true;
             break;
           }
-          for (const day of (yield* readDirectory(path.join(sessionsDir, year, month)))
+          for (const day of (yield* budget.readDirectory(path.join(sessionsDir, year, month)))
             .toSorted()
             .toReversed()) {
-            if (operationsRemaining <= 0) {
-              truncated = true;
+            if (budget.remaining <= 0) {
+              budget.truncated = true;
               break;
             }
             const directory = path.join(sessionsDir, year, month, day);
-            for (const entry of (yield* readDirectory(directory)).toSorted().toReversed()) {
+            for (const entry of (yield* budget.readDirectory(directory)).toSorted().toReversed()) {
               if (
                 !entry.startsWith("rollout-") ||
                 !(entry.endsWith(".jsonl") || isCompressedTranscript(entry))
               ) {
                 continue;
               }
-              if (operationsRemaining <= 0) {
-                truncated = true;
+              if (budget.remaining <= 0) {
+                budget.truncated = true;
                 break;
               }
               const filePath = path.join(directory, entry);
-              operationsRemaining -= 1;
+              budget.remaining -= 1;
               const stats = yield* statOption(filePath);
               if (
                 Option.isSome(stats) &&
@@ -1775,8 +1780,8 @@ export const make = Effect.gen(function* () {
           const roots = threadId === undefined ? undefined : projectRoots.get(threadId);
           return roots === undefined ? transcript : { ...transcript, projectRoots: roots };
         }),
-        truncated,
-        operationsUsed: operationBudget - operationsRemaining,
+        truncated: budget.truncated,
+        operationsUsed: operationBudget - budget.remaining,
       };
     },
   );
@@ -1787,35 +1792,26 @@ export const make = Effect.gen(function* () {
     providerInstanceId: ProviderInstanceId,
     operationBudget: number,
   ) {
-    let operationsRemaining = operationBudget;
-    let truncated = false;
-    const readDirectory = (directory: string) => {
-      if (operationsRemaining <= 0) {
-        truncated = true;
-        return Effect.succeed<ReadonlyArray<string>>([]);
-      }
-      operationsRemaining -= 1;
-      return listDirectory(directory);
-    };
+    const budget = createDirectoryBudget(operationBudget);
     const transcripts: Array<TranscriptCandidate> = [];
-    for (const entry of yield* readDirectory(sessionsDir)) {
-      if (operationsRemaining <= 0) {
-        truncated = true;
+    for (const entry of yield* budget.readDirectory(sessionsDir)) {
+      if (budget.remaining <= 0) {
+        budget.truncated = true;
         break;
       }
       const entryPath = path.join(sessionsDir, entry);
       const filePaths = entry.endsWith(".jsonl")
         ? [entryPath]
-        : (yield* readDirectory(entryPath))
+        : (yield* budget.readDirectory(entryPath))
             .filter((nested) => nested.endsWith(".jsonl"))
             .map((nested) => path.join(entryPath, nested));
 
       for (const filePath of filePaths) {
-        if (operationsRemaining <= 0) {
-          truncated = true;
+        if (budget.remaining <= 0) {
+          budget.truncated = true;
           break;
         }
-        operationsRemaining -= 1;
+        budget.remaining -= 1;
         const stats = yield* statOption(filePath);
         if (
           Option.isSome(stats) &&
@@ -1832,7 +1828,11 @@ export const make = Effect.gen(function* () {
         }
       }
     }
-    return { transcripts, truncated, operationsUsed: operationBudget - operationsRemaining };
+    return {
+      transcripts,
+      truncated: budget.truncated,
+      operationsUsed: operationBudget - budget.remaining,
+    };
   });
 
   const groupTranscriptsByCwd = Effect.fn("AgentSessionScanner.groupTranscriptsByCwd")(function* (

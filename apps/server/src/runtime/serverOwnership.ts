@@ -40,10 +40,10 @@ import {
   type PersistedServerRuntimeState,
 } from "./serverRuntimeState.ts";
 
-export class ServerAlreadyRunningError extends Schema.TaggedError<ServerAlreadyRunningError>()(
-  "ServerAlreadyRunningError",
-  { stateDir: Schema.String },
-) {
+export class ServerAlreadyRunningError extends Schema.TaggedError<
+  ServerAlreadyRunningError,
+  { readonly brand: unique symbol }
+>()("ServerAlreadyRunningError", { stateDir: Schema.String }) {
   // Distinct exit codes let supervisors stop restarting an already-owned server.
   override readonly [Runtime.errorExitCode] = SERVER_EXIT_CODE_STATE_DIR_OWNED;
 
@@ -52,21 +52,21 @@ export class ServerAlreadyRunningError extends Schema.TaggedError<ServerAlreadyR
   }
 }
 
-export class OlderBootServiceError extends Schema.TaggedError<OlderBootServiceError>()(
-  "OlderBootServiceError",
-  { baseDir: Schema.String },
-) {
+export class OlderBootServiceError extends Schema.TaggedError<
+  OlderBootServiceError,
+  { readonly brand: unique symbol }
+>()("OlderBootServiceError", { baseDir: Schema.String }) {
   override readonly [Runtime.errorExitCode] = SERVER_EXIT_CODE_STATE_DIR_OWNED;
 
   override get message(): string {
-    return `A Von background service set up for ${this.baseDir} may still run a release without the ownership lock. On that machine, try \`deck update\` and let it restart (or run \`deck service restart\` if the update is already installed). If the older launcher cannot update, run \`deck service uninstall\`, then reinstall with \`deck service install\` from a current CLI. You can also leave the service uninstalled. Pass \`--base-dir ${this.baseDir}\` to each command, and use \`npx deck@latest\` if \`deck\` is not installed or is outdated. Then retry. No server was stopped.`;
+    return `A Von background service set up for ${this.baseDir} may still run a release without the ownership lock. Update or stop that service on that machine, then retry. No server was stopped.`;
   }
 }
 
-export class ServerOwnershipError extends Schema.TaggedError<ServerOwnershipError>()(
-  "ServerOwnershipError",
-  { stateDir: Schema.String, cause: Schema.Defect() },
-) {
+export class ServerOwnershipError extends Schema.TaggedError<
+  ServerOwnershipError,
+  { readonly brand: unique symbol }
+>()("ServerOwnershipError", { stateDir: Schema.String, cause: Schema.Defect() }) {
   override get message(): string {
     return `Could not acquire server ownership of ${this.stateDir}.`;
   }

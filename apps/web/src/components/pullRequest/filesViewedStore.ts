@@ -3,11 +3,7 @@ import {
   isAtomCommandInterrupted,
   runAtomCommand,
 } from "@von/client-runtime/state/runtime";
-import type {
-  EnvironmentId,
-  PullRequestFilesViewedResult,
-  PullRequestRef,
-} from "@von/contracts";
+import type { EnvironmentId, PullRequestFilesViewedResult, PullRequestRef } from "@von/contracts";
 
 import { msg } from "gt-react";
 

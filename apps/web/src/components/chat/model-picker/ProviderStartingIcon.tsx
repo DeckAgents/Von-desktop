@@ -8,7 +8,10 @@ import {
 import * as Option from "effect/Option";
 import { Atom } from "effect/reactivity";
 
-import { brandProviderInstanceEntries, deriveProviderInstanceEntries } from "~/models/providerInstances";
+import {
+  brandProviderInstanceEntries,
+  deriveProviderInstanceEntries,
+} from "~/models/providerInstances";
 import { serverEnvironment } from "~/state/server";
 import { ProviderInstanceIcon } from "./ProviderInstanceIcon";
 

@@ -52,7 +52,7 @@ export interface IconOverride {
   readonly targetRelativePath: string;
 }
 
-const WEB_ICON_TARGET_FILENAMES = {
+const WEB_ICON_TARGETS = {
   faviconIco: "favicon.ico",
   favicon16Png: "favicon-16x16.png",
   favicon32Png: "favicon-32x32.png",
@@ -61,7 +61,9 @@ const WEB_ICON_TARGET_FILENAMES = {
   icon512Png: "icon-512x512.png",
 } as const;
 
-const WEB_ICON_SOURCE_PATHS_BY_BRAND = {
+type WebIconKey = keyof typeof WEB_ICON_TARGETS;
+
+const WEB_ICON_SOURCES: Record<WebAssetBrand, Record<WebIconKey, string>> = {
   development: {
     faviconIco: BRAND_ASSET_PATHS.developmentWebFaviconIco,
     favicon16Png: BRAND_ASSET_PATHS.developmentWebFavicon16Png,
@@ -86,39 +88,19 @@ const WEB_ICON_SOURCE_PATHS_BY_BRAND = {
     icon192Png: BRAND_ASSET_PATHS.productionWebIcon192Png,
     icon512Png: BRAND_ASSET_PATHS.productionWebIcon512Png,
   },
-} as const satisfies Record<WebAssetBrand, Record<keyof typeof WEB_ICON_TARGET_FILENAMES, string>>;
+};
 
 export function resolveWebIconOverrides(
   brand: WebAssetBrand,
   targetDirectory: string,
 ): ReadonlyArray<IconOverride> {
-  const sourcePaths = WEB_ICON_SOURCE_PATHS_BY_BRAND[brand];
-  return [
-    {
-      sourceRelativePath: sourcePaths.faviconIco,
-      targetRelativePath: `${targetDirectory}/${WEB_ICON_TARGET_FILENAMES.faviconIco}`,
-    },
-    {
-      sourceRelativePath: sourcePaths.favicon16Png,
-      targetRelativePath: `${targetDirectory}/${WEB_ICON_TARGET_FILENAMES.favicon16Png}`,
-    },
-    {
-      sourceRelativePath: sourcePaths.favicon32Png,
-      targetRelativePath: `${targetDirectory}/${WEB_ICON_TARGET_FILENAMES.favicon32Png}`,
-    },
-    {
-      sourceRelativePath: sourcePaths.appleTouchIconPng,
-      targetRelativePath: `${targetDirectory}/${WEB_ICON_TARGET_FILENAMES.appleTouchIconPng}`,
-    },
-    {
-      sourceRelativePath: sourcePaths.icon192Png,
-      targetRelativePath: `${targetDirectory}/${WEB_ICON_TARGET_FILENAMES.icon192Png}`,
-    },
-    {
-      sourceRelativePath: sourcePaths.icon512Png,
-      targetRelativePath: `${targetDirectory}/${WEB_ICON_TARGET_FILENAMES.icon512Png}`,
-    },
-  ];
+  const sources = WEB_ICON_SOURCES[brand];
+  return (Object.entries(WEB_ICON_TARGETS) as Array<[WebIconKey, string]>).map(
+    ([key, filename]) => ({
+      sourceRelativePath: sources[key],
+      targetRelativePath: `${targetDirectory}/${filename}`,
+    }),
+  );
 }
 
 export const DEVELOPMENT_ICON_OVERRIDES = resolveWebIconOverrides("development", "dist/client");

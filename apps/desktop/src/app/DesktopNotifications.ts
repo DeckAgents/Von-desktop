@@ -31,10 +31,10 @@ export class DesktopNotifications extends Context.Service<
 
 const { logWarning } = makeComponentLogger("desktop-notifications");
 
-class DesktopNotificationLoadError extends Schema.TaggedError<DesktopNotificationLoadError>()(
-  "DesktopNotificationLoadError",
-  { cause: Schema.Defect() },
-) {}
+class DesktopNotificationLoadError extends Schema.TaggedError<
+  DesktopNotificationLoadError,
+  { readonly brand: unique symbol }
+>()("DesktopNotificationLoadError", { cause: Schema.Defect() }) {}
 
 const DEFAULT_DURATION_MS = 7_500;
 const INTERACTION_DURATION_MS = 12_000;

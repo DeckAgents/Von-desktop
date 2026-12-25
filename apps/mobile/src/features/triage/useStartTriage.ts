@@ -6,7 +6,6 @@ import {
 } from "@von/client-runtime/state/runtime";
 import type { EnvironmentId } from "@von/contracts";
 import { useNavigation } from "@react-navigation/native";
-import * as Clipboard from "expo-clipboard";
 import { useGT } from "gt-react-native";
 import { m } from "../../i18n/messages";
 
@@ -21,10 +20,8 @@ import {
 import { useSelectWorkspaceDetail } from "../layout/workspace/useSelectWorkspaceDetail";
 import { usePrepareTriage } from "./usePrepareTriage";
 
-const CLI_COMMAND = "npx deck triage";
-
 /**
- * In-app `deck triage`, as on web: the server writes the session files and
+ * In-app triage, as on web: the server writes the session files and
  * clones the matching source, then a No project draft opens with the prompt.
  */
 export function useStartTriage() {
@@ -35,26 +32,7 @@ export function useStartTriage() {
   const openScratch = useAtomCommand(projectEnvironment.openScratch, { reportFailure: false });
 
   const fail = (message: string) =>
-    Dialog.alert(
-      gt("Could not start triage"),
-      gt("{message} Run {command} in a terminal on that machine instead.", {
-        message,
-        command: CLI_COMMAND,
-      }),
-      [
-        {
-          text: gt("Copy command"),
-          onPress: () =>
-            void Clipboard.setStringAsync(CLI_COMMAND).catch(() =>
-              Dialog.alert(
-                gt("Could not copy"),
-                gt("Type {command} instead.", { command: CLI_COMMAND }),
-              ),
-            ),
-        },
-        { text: gt("OK"), style: "cancel" },
-      ],
-    );
+    Dialog.alert(gt("Could not start triage"), message, [{ text: gt("OK"), style: "cancel" }]);
   const errorMessage = (error: unknown, fallback: string) =>
     error instanceof Error ? (errorDisplayMessage(error, m) ?? error.message) : fallback;
 

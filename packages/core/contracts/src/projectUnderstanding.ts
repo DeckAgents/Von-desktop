@@ -42,13 +42,13 @@ export const ProjectUnderstandingQueryResult = Schema.Struct({
 });
 export type ProjectUnderstandingQueryResult = typeof ProjectUnderstandingQueryResult.Type;
 
-export class ProjectUnderstandingError extends Schema.TaggedError<ProjectUnderstandingError>()(
-  "ProjectUnderstandingError",
-  {
-    operation: Schema.String,
-    detail: Schema.String,
-  },
-) {
+export class ProjectUnderstandingError extends Schema.TaggedError<
+  ProjectUnderstandingError,
+  { readonly brand: unique symbol }
+>()("ProjectUnderstandingError", {
+  operation: Schema.String,
+  detail: Schema.String,
+}) {
   override get message(): string {
     return `Project understanding '${this.operation}' failed: ${this.detail}`;
   }

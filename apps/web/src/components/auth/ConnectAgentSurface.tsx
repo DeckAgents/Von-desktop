@@ -350,10 +350,7 @@ export function McpConsent({
               value={pairingCode}
             />
             <p className="text-xs text-muted-foreground">
-              <T>
-                Get one from Use Von in another app (MCP), Settings → Sharing & access, or{" "}
-                <code>deck auth pairing create</code> on this machine.
-              </T>
+              <T>Get one from Use Von in another app (MCP) or Settings → Sharing & access.</T>
             </p>
           </div>
         ) : null}

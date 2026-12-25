@@ -103,14 +103,6 @@ async function findSessionDirs(root: string): Promise<string[]> {
   return [...new Set(found)];
 }
 
-function cwdFromEncoded(name: string): string | undefined {
-  try {
-    return decodeURIComponent(name);
-  } catch {
-    return name;
-  }
-}
-
 export const grokBuildAdapter: ImportSourceAdapter = {
   id: SOURCE,
   async detect(): Promise<AdapterDetection> {
@@ -181,7 +173,3 @@ export const grokBuildAdapter: ImportSourceAdapter = {
     return { source: SOURCE, projects, threads };
   },
 };
-
-export function _grokCwdFromEncoded(name: string): string | undefined {
-  return cwdFromEncoded(name);
-}

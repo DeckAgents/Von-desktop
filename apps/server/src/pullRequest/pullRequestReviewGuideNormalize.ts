@@ -1,7 +1,4 @@
-import type {
-  PullRequestReviewGuideExcerpt,
-  PullRequestReviewGuideStop,
-} from "@von/contracts";
+import type { PullRequestReviewGuideExcerpt, PullRequestReviewGuideStop } from "@von/contracts";
 import type { ReviewGuideGenerationResult } from "@von/provider-core/server/textGeneration";
 import { unquoteGitPatchPath } from "@von/shared/gitPatchPath";
 

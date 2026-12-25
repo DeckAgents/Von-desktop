@@ -1,8 +1,4 @@
-import {
-  CreateDocumentInput,
-  GeneratedDocument,
-  OrchestratorMcpFailure,
-} from "@von/contracts";
+import { CreateDocumentInput, GeneratedDocument, OrchestratorMcpFailure } from "@von/contracts";
 import * as Schema from "effect/Schema";
 import { McpSchema, Tool, Toolkit } from "effect/ai";
 

@@ -1,7 +1,4 @@
-import {
-  appendTrackedFolders,
-  suggestedTrackedFolders,
-} from "@von/client-runtime/state/projects";
+import { appendTrackedFolders, suggestedTrackedFolders } from "@von/client-runtime/state/projects";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,

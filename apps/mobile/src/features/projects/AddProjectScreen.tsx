@@ -89,7 +89,7 @@ import { useEnvironmentPresentation } from "../../state/presentation";
 import { sourceControlEnvironment } from "../../state/sourceControl";
 import { AppText as Text, AppTextInput as TextInput } from "../../components/ui/AppText";
 import { EnvironmentMachineSymbol } from "../../components/EnvironmentMachineSymbol";
-import { ErrorBanner } from "../../components/ui/ErrorBanner";
+import { Notice } from "../../components/ui/Notice";
 import { SourceControlIcon } from "./SourceControlIcon";
 import { sourceControlClients } from "@von/client-runtime/source-control-clients";
 import { ThemedSwitch } from "../../components/ui/ThemedSwitch";
@@ -1046,7 +1046,7 @@ export function AddProjectRepositoryScreen(props: {
     <AddProjectShell
       title={source === "url" ? gt("Git URL") : addProjectRemoteSourceLabel(source, messages)}
     >
-      {error ? <ErrorBanner message={error} /> : null}
+      {error ? <Notice tone="danger" message={error} /> : null}
       {environment ? (
         <>
           <TextInput
@@ -1129,7 +1129,8 @@ function FolderBrowser(props: {
     <>
       <SectionTitle>{gt("Browse folders")}</SectionTitle>
       {!canReadFiles && !fileAccess.isPending ? (
-        <ErrorBanner
+        <Notice
+          tone="danger"
           message={fileAccess.error ?? gt("This connection cannot browse host folders.")}
         />
       ) : null}
@@ -1141,7 +1142,7 @@ function FolderBrowser(props: {
           {gt("This folder does not exist yet. Cloning creates it.")}
         </Text>
       ) : (
-        <ErrorBanner message={browseState.error} />
+        <Notice tone="danger" message={browseState.error} />
       )}
       <ListSection>
         {fileAccess.isPending || (browseState.isPending && browseState.data === null) ? (
@@ -1359,7 +1360,7 @@ export function AddProjectNewScreen(props: { readonly environmentId?: string | s
 
   return (
     <AddProjectShell title={gt("New project")}>
-      {error ? <ErrorBanner message={error} /> : null}
+      {error ? <Notice tone="danger" message={error} /> : null}
       {environment ? (
         <>
           <TextInput
@@ -1533,11 +1534,11 @@ export function AddProjectLocalFolderScreen(props: { readonly environmentId?: st
 
   return (
     <AddProjectShell title={gt("Local folder")}>
-      {error ? <ErrorBanner message={error} /> : null}
+      {error ? <Notice tone="danger" message={error} /> : null}
       {environment ? (
         <>
           {!canCreateProject ? (
-            <ErrorBanner message={gt("This connection cannot add projects.")} />
+            <Notice tone="danger" message={gt("This connection cannot add projects.")} />
           ) : null}
           <ProjectPathInput value={pathInput} onChangeText={setPathInput} onSubmit={submitPath} />
           <PrimaryActionButton
@@ -1690,7 +1691,7 @@ export function AddProjectDestinationScreen(props: {
 
   return (
     <AddProjectShell title={gt("Clone destination")}>
-      {error ? <ErrorBanner message={error} /> : null}
+      {error ? <Notice tone="danger" message={error} /> : null}
       {repositoryTitle ? (
         <View className="rounded-[24px] bg-grouped-card px-4 py-3">
           <Text className="text-base font-deck-bold">{repositoryTitle}</Text>

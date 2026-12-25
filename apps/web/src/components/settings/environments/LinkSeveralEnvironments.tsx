@@ -8,11 +8,7 @@ import {
   runLinkBatch,
 } from "@von/client-runtime/link-batch";
 import { squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
-import {
-  AuthAccessWriteScope,
-  type AuthMcpClientAccess,
-  type EnvironmentId,
-} from "@von/contracts";
+import { AuthAccessWriteScope, type AuthMcpClientAccess, type EnvironmentId } from "@von/contracts";
 import * as Result from "effect/Result";
 import { T, useGT, useMessages } from "gt-react";
 import { useId, useRef, useState } from "react";

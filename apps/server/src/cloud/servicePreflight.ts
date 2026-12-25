@@ -47,14 +47,7 @@ export function runServicePreflight(input: {
     return {
       status: "blocked",
       version,
-      // A stale `deck` earlier on PATH (an old npm/nvm global) makes `deck service install`
-      // reinstall itself and report success, so name the exact install and the path check.
-      reason: [
-        `The installed service launcher speaks protocol ${launcherProtocol}, but deck@${version} requires protocol ${SERVICE_LAUNCHER_PROTOCOL}.`,
-        `On the server machine, install this exact CLI: \`curl -fsSL https://deckcode.app/install.sh | DECKCODE_VERSION=${version} sh\`.`,
-        `Check that \`deck --version\` prints ${version} and that \`which -a deck\` lists no older deck (such as an npm or nvm install) first, then run \`~/.local/bin/deck service install\` (the installer's default path).`,
-        "Updating the desktop app does not update this CLI, and `deck service update` only repairs the service with whichever CLI runs it.",
-      ].join(" "),
+      reason: `The installed service launcher speaks protocol ${launcherProtocol}, but deck@${version} requires protocol ${SERVICE_LAUNCHER_PROTOCOL}. Update the background service runtime on the server machine to ${version}.`,
     };
   }
 

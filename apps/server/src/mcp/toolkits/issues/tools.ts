@@ -62,55 +62,55 @@ const ThreadTargetInput = Schema.Struct({
   ),
 });
 
-export class IssueTargetIncompleteError extends Schema.TaggedError<IssueTargetIncompleteError>()(
-  "IssueTargetIncompleteError",
-  {},
-) {
+export class IssueTargetIncompleteError extends Schema.TaggedError<
+  IssueTargetIncompleteError,
+  { readonly brand: unique symbol }
+>()("IssueTargetIncompleteError", {}) {
   override get message(): string {
     return "Pass either url, or key (with projectId when not running inside a Deck thread).";
   }
 }
 
-export class IssueProjectRequiredError extends Schema.TaggedError<IssueProjectRequiredError>()(
-  "IssueProjectRequiredError",
-  {},
-) {
+export class IssueProjectRequiredError extends Schema.TaggedError<
+  IssueProjectRequiredError,
+  { readonly brand: unique symbol }
+>()("IssueProjectRequiredError", {}) {
   override get message(): string {
     return "Pass projectId: this MCP client is not running inside a Deck thread.";
   }
 }
 
-export class IssueThreadRequiredError extends Schema.TaggedError<IssueThreadRequiredError>()(
-  "IssueThreadRequiredError",
-  {},
-) {
+export class IssueThreadRequiredError extends Schema.TaggedError<
+  IssueThreadRequiredError,
+  { readonly brand: unique symbol }
+>()("IssueThreadRequiredError", {}) {
   override get message(): string {
     return "Pass threadId: this MCP client is not running inside a Deck thread.";
   }
 }
 
-export class IssueThreadNotFoundError extends Schema.TaggedError<IssueThreadNotFoundError>()(
-  "IssueThreadNotFoundError",
-  { threadId: Schema.String },
-) {
+export class IssueThreadNotFoundError extends Schema.TaggedError<
+  IssueThreadNotFoundError,
+  { readonly brand: unique symbol }
+>()("IssueThreadNotFoundError", { threadId: Schema.String }) {
   override get message(): string {
     return `Thread ${this.threadId} was not found.`;
   }
 }
 
-export class IssueProjectNotFoundError extends Schema.TaggedError<IssueProjectNotFoundError>()(
-  "IssueProjectNotFoundError",
-  { projectId: Schema.String },
-) {
+export class IssueProjectNotFoundError extends Schema.TaggedError<
+  IssueProjectNotFoundError,
+  { readonly brand: unique symbol }
+>()("IssueProjectNotFoundError", { projectId: Schema.String }) {
   override get message(): string {
     return `Project ${this.projectId} was not found or has no issue tracker.`;
   }
 }
 
-export class IssueLinkFailedError extends Schema.TaggedError<IssueLinkFailedError>()(
-  "IssueLinkFailedError",
-  { cause: Schema.Defect() },
-) {
+export class IssueLinkFailedError extends Schema.TaggedError<
+  IssueLinkFailedError,
+  { readonly brand: unique symbol }
+>()("IssueLinkFailedError", { cause: Schema.Defect() }) {
   override get message(): string {
     return "Could not change the issue link.";
   }

@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off
+// @effect-diagnostics nodeBuiltinImport:off globalDate:off
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 
@@ -52,15 +52,13 @@ function findFirstExisting(cwd: string, names: ReadonlyArray<string>): string | 
 }
 
 function detectCiConfigured(cwd: string): string | null {
-  const workflowsDir = NodePath.join(cwd, ".github", "workflows");
-  if (NodeFS.existsSync(workflowsDir)) {
-    try {
-      const entries = NodeFS.readdirSync(workflowsDir);
-      const workflow = entries.find((entry) => /\.ya?ml$/i.test(entry));
-      if (workflow) return `.github/workflows/${workflow}`;
-    } catch {
-      // Ignore unreadable directory
-    }
+  try {
+    const workflow = NodeFS.readdirSync(NodePath.join(cwd, ".github", "workflows")).find((entry) =>
+      /\.ya?ml$/i.test(entry),
+    );
+    if (workflow) return `.github/workflows/${workflow}`;
+  } catch {
+    // Missing or unreadable workflows directory falls through to root CI files.
   }
   return findFirstExisting(cwd, CI_FILES);
 }

@@ -1,8 +1,4 @@
-import {
-  type EnvironmentId,
-  type GeneratedDocument,
-  type ScopedThreadRef,
-} from "@von/contracts";
+import { type EnvironmentId, type GeneratedDocument, type ScopedThreadRef } from "@von/contracts";
 import { DownloadIcon, ExternalLinkIcon, FolderOpenIcon, XIcon } from "lucide-react";
 import { msg } from "gt-react";
 import { useState } from "react";

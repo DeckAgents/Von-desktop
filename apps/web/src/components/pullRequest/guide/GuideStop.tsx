@@ -1,8 +1,5 @@
 import type { FileDiffContentsLoader, FileDiffMetadata } from "@pierre/diffs";
-import type {
-  PullRequestReviewGuideAttention,
-  PullRequestReviewGuideStop,
-} from "@von/contracts";
+import type { PullRequestReviewGuideAttention, PullRequestReviewGuideStop } from "@von/contracts";
 import {
   ArrowRightIcon,
   ChevronDownIcon,

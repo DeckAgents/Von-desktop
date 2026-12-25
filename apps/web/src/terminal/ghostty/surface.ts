@@ -64,7 +64,9 @@ function ensureTerminalSymbolsFont(): Promise<void> {
     try {
       const face = new FontFace("Symbols Nerd Font Mono", `url(${symbolsFontUrl})`);
       document.fonts.add(await face.load());
-    } catch {}
+    } catch {
+      // Fall back to system glyph fonts if bundled symbols fail to load.
+    }
   })();
   return symbolsFontLoad;
 }
@@ -116,7 +118,9 @@ async function loadTerminalFontFamily(
         load(`${variant} ${size}px ${candidate}`, TERMINAL_FONT_LOAD_TEXT),
       ),
     );
-  } catch {}
+  } catch {
+    // Proceed with fallback font resolution if preloading fails.
+  }
   return (environment?.resolve ?? terminalFontFamily)(family);
 }
 
@@ -759,10 +763,8 @@ export class GhosttyTerminalSurface {
     const stopObservingI18n = subscribeI18n(updateAccessibleNames);
     try {
       const fontSize = terminalFontSize(options.font?.size);
-      try {
-        // Load bundled fonts before measuring; fallback metrics would size the wrong grid.
-        await ensureTerminalSymbolsFont();
-      } catch {}
+      // Load bundled fonts before measuring; fallback metrics would size the wrong grid.
+      await ensureTerminalSymbolsFont();
       const fontFamily = await loadTerminalFontFamily(options.font?.family, fontSize);
       const metrics = measureGhosttyCell(context, fontSize, fontFamily);
       const grid = terminalGridSize(

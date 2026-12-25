@@ -53,10 +53,10 @@ const DEFINITION_FILE = /^[A-Za-z0-9_][\w.-]*\.(ts|mts|js|mjs)$/;
 const NAMING =
   "Name the file with letters, digits, dashes, underscores and dots, ending in .ts: for example release.ts.";
 
-export class WorkflowDefinitionsLoadError extends Schema.TaggedError<WorkflowDefinitionsLoadError>()(
-  "WorkflowDefinitionsLoadError",
-  { module: Schema.String, cause: Schema.Defect() },
-) {
+export class WorkflowDefinitionsLoadError extends Schema.TaggedError<
+  WorkflowDefinitionsLoadError,
+  { readonly brand: unique symbol }
+>()("WorkflowDefinitionsLoadError", { module: Schema.String, cause: Schema.Defect() }) {
   override get message(): string {
     return `Could not load workflow definitions from ${this.module}.`;
   }

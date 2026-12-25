@@ -25,10 +25,10 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "../../ui/input-gro
 import { SettingsPageContainer, SettingsSection } from "../layout/settingsLayout";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
 
-class LicenseManifestLoadError extends Schema.TaggedError<LicenseManifestLoadError>()(
-  "LicenseManifestLoadError",
-  { message: Schema.String },
-) {}
+class LicenseManifestLoadError extends Schema.TaggedError<
+  LicenseManifestLoadError,
+  { readonly brand: unique symbol }
+>()("LicenseManifestLoadError", { message: Schema.String }) {}
 
 // Not keepAlive: a failed load must not stick for the session, so each visit to the page loads
 // the manifest again (a static asset the HTTP cache serves).

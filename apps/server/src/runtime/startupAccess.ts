@@ -292,8 +292,8 @@ const issueHeadlessServeAccessInfo = Effect.fn("issueHeadlessServeAccessInfo")(f
 });
 
 /**
- * What `deck serve` prints once it is ready. A terminal gets pairing details. The background
- * service's output is its log file, so it gets the address and the command that pairs a device.
+ * What the server prints once it is ready. A terminal gets pairing details. The background
+ * service's output is its log file, so it gets the address and where to pair a device.
  */
 export const headlessServeOutput = Effect.fn("headlessServeOutput")(function* (options: {
   readonly serviceManaged: boolean;
@@ -304,7 +304,7 @@ export const headlessServeOutput = Effect.fn("headlessServeOutput")(function* (o
   return [
     "Von server is ready.",
     `Connection string: ${yield* resolveServeConnectionString}`,
-    "Run `deck pair` on this machine to connect a device.",
+    "Create a pairing code in Settings → Sharing & access to connect a device.",
     "",
   ].join("\n");
 });

@@ -19,7 +19,7 @@ const USERNS_RESTRICTION = "/proc/sys/kernel/apparmor_restrict_unprivileged_user
 export const APPARMOR_PROFILE_PATH = "/etc/apparmor.d/deck-chrome-headless-shell";
 
 /** Match Ubuntu's Chrome profile; unconfined adds nothing beyond userns. */
-export const APPARMOR_PROFILE = `# Written by \`deck browser setup\`: lets Von's headless browser use Chrome's sandbox.
+export const APPARMOR_PROFILE = `# Lets Von's headless browser use Chrome's sandbox.
 abi <abi/4.0>,
 include <tunables/global>
 
@@ -51,31 +51,34 @@ export const DEBIAN_PACKAGES: ReadonlyArray<ReadonlyArray<string>> = [
   ["libexpat1"],
 ];
 
-export class PreviewBrowserSandboxError extends Schema.TaggedError<PreviewBrowserSandboxError>()(
-  "PreviewBrowserSandboxError",
-  { setupCommand: Schema.String },
-) {
+export class PreviewBrowserSandboxError extends Schema.TaggedError<
+  PreviewBrowserSandboxError,
+  { readonly brand: unique symbol }
+>()("PreviewBrowserSandboxError", { setupCommand: Schema.String }) {
   override get message(): string {
     return `This host blocks the sandbox Deck's browser runs in (AppArmor on Ubuntu 23.10+). Run \`${this.setupCommand}\` on the host once to allow it, then try again.`;
   }
 }
 
-export class PreviewBrowserLibrariesError extends Schema.TaggedError<PreviewBrowserLibrariesError>()(
-  "PreviewBrowserLibrariesError",
-  { setupCommand: Schema.String, libraries: Schema.Array(Schema.String) },
-) {
+export class PreviewBrowserLibrariesError extends Schema.TaggedError<
+  PreviewBrowserLibrariesError,
+  { readonly brand: unique symbol }
+>()("PreviewBrowserLibrariesError", {
+  setupCommand: Schema.String,
+  libraries: Schema.Array(Schema.String),
+}) {
   override get message(): string {
     return `This host is missing libraries Deck's browser needs (${this.libraries.join(", ")}). Run \`${this.setupCommand}\` on the host to install them, then try again.`;
   }
 }
 
 /** Chrome will not start its sandbox as root (crbug.com/638180), which no host setup fixes. */
-export class PreviewBrowserRootError extends Schema.TaggedError<PreviewBrowserRootError>()(
-  "PreviewBrowserRootError",
-  {},
-) {
+export class PreviewBrowserRootError extends Schema.TaggedError<
+  PreviewBrowserRootError,
+  { readonly brand: unique symbol }
+>()("PreviewBrowserRootError", {}) {
   override get message(): string {
-    return "Deck server is running as root; Chrome's sandbox cannot start. Run Deck as a nonroot user. Otherwise set `DECKCODE_SERVER_BROWSER_SANDBOX=0` in the Deck server's environment and restart the server; this disables Chrome's sandbox. Manual: `DECKCODE_SERVER_BROWSER_SANDBOX=0 deck serve`. Systemd: add `Environment=DECKCODE_SERVER_BROWSER_SANDBOX=0` under `[Service]`, reload systemd, then restart the service. `deck browser setup` cannot fix root sandboxing.";
+    return "Deck server is running as root; Chrome's sandbox cannot start. Run Deck as a nonroot user. Otherwise set `DECKCODE_SERVER_BROWSER_SANDBOX=0` in the Deck server's environment and restart the server; this disables Chrome's sandbox. Systemd: add `Environment=DECKCODE_SERVER_BROWSER_SANDBOX=0` under `[Service]`, reload systemd, then restart the service.";
   }
 }
 

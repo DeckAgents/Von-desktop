@@ -39,10 +39,7 @@ import { collectStreamAsString } from "@von/provider-core/server/snapshotProbe";
 import * as NetService from "@von/shared/Net";
 import { AgentScope } from "@von/shared/AgentScope";
 import * as HostProcess from "@von/shared/HostProcess";
-import {
-  DEFAULT_VARIANT_CHOICE_ID,
-  getModelSelectionStringOptionValue,
-} from "@von/shared/model";
+import { DEFAULT_VARIANT_CHOICE_ID, getModelSelectionStringOptionValue } from "@von/shared/model";
 import { parseSemver } from "@von/shared/semver";
 import { resolveSpawnCommand } from "@von/shared/shell";
 const encodeUnknownJsonStringExit = Schema.encodeUnknownExit(Schema.fromJsonString(Schema.Unknown));
@@ -111,15 +108,15 @@ const OPENCODE_RUNTIME_ERROR_TAG = "OpenCodeRuntimeError";
 const OpenCodeStartupFailureReason = Schema.Literal("databaseLocked");
 export type OpenCodeStartupFailureReason = typeof OpenCodeStartupFailureReason.Type;
 
-export class OpenCodeRuntimeError extends Schema.TaggedError<OpenCodeRuntimeError>()(
-  OPENCODE_RUNTIME_ERROR_TAG,
-  {
-    operation: Schema.String,
-    cause: Schema.optional(Schema.Defect()),
-    detail: Schema.String,
-    reason: Schema.optional(OpenCodeStartupFailureReason),
-  },
-) {}
+export class OpenCodeRuntimeError extends Schema.TaggedError<
+  OpenCodeRuntimeError,
+  { readonly brand: unique symbol }
+>()(OPENCODE_RUNTIME_ERROR_TAG, {
+  operation: Schema.String,
+  cause: Schema.optional(Schema.Defect()),
+  detail: Schema.String,
+  reason: Schema.optional(OpenCodeStartupFailureReason),
+}) {}
 
 // Classify stderr database locks at exit so callers need not parse diagnostics.
 function classifyStartupExit(stderr: string): OpenCodeStartupFailureReason | undefined {

@@ -1,10 +1,6 @@
 import * as NetService from "@von/shared/Net";
 import { isWildcardHost, normalizeHostname } from "@von/shared/hostClassification";
-import {
-  OtlpHeadersFromString,
-  OtlpProtocol,
-  type SignalExport,
-} from "@von/shared/observability";
+import { OtlpHeadersFromString, OtlpProtocol, type SignalExport } from "@von/shared/observability";
 import * as OtelEnvironment from "@von/shared/otelEnvironment";
 import { parsePersistedServerObservabilitySettings } from "@von/shared/serverSettings";
 import { DesktopBackendBootstrap } from "@von/contracts";
@@ -25,12 +21,12 @@ import { isProcessAlive, readPersistedServerRuntimeState } from "./serverRuntime
 import { isServerOwnershipHeld } from "./serverOwnership.ts";
 import type { AutomaticPortSelectionError } from "../http/automaticPort.ts";
 
-export class ServerAlreadyRunningError extends Schema.TaggedError<ServerAlreadyRunningError>()(
-  "ServerAlreadyRunningError",
-  {
-    message: Schema.String,
-  },
-) {}
+export class ServerAlreadyRunningError extends Schema.TaggedError<
+  ServerAlreadyRunningError,
+  { readonly brand: unique symbol }
+>()("ServerAlreadyRunningError", {
+  message: Schema.String,
+}) {}
 
 export const traceFileConfig = Config.String("DECKCODE_TRACE_FILE").pipe(
   Config.option,

@@ -44,11 +44,7 @@ import {
   submitCodexFeedback,
   type CodexFeedbackSubmission,
 } from "@von/client-runtime/state/threads";
-import {
-  scopedThreadKey,
-  scopeProjectRef,
-  scopeThreadRef,
-} from "@von/client-runtime/environment";
+import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@von/client-runtime/environment";
 import { createModelSelection } from "@von/shared/model";
 import { conversationCapabilitiesForProject } from "../../../chat-side/conversation/ConversationCapabilities";
 import { buildNotebookThreadCreation } from "../../../chat-side/conversation/notebookThreadCreation";
@@ -149,10 +145,7 @@ import {
   prepareTurnAttachments,
   restoreComposerDraft,
 } from "./chatViewSend";
-import type {
-  EnvironmentProject,
-  EnvironmentThreadShell,
-} from "@von/client-runtime/state/shell";
+import type { EnvironmentProject, EnvironmentThreadShell } from "@von/client-runtime/state/shell";
 import type { Dispatch } from "react";
 import type { ComposerThreadTarget } from "../../../stores/composerDraftStore";
 import type { ProviderInstanceEntry } from "../../../models/providerInstances";

@@ -721,11 +721,15 @@ export class VoiceInputController {
     this.rememberRecordingUri(this.recordingUri);
     try {
       this.rememberRecordingUri(this.dependencies.recorder.uri);
-    } catch {}
+    } catch {
+      // Recorder may already be torn down.
+    }
     if (this.recordingConfigured) {
       try {
         await this.dependencies.recorder.stop();
-      } catch {}
+      } catch {
+        // Best-effort stop during cleanup.
+      }
     }
     await this.liveTranscription;
     this.liveTranscription = null;
@@ -746,7 +750,9 @@ export class VoiceInputController {
       if (uri === this.retryRecording?.uri) continue;
       try {
         this.dependencies.deleteRecording(uri);
-      } catch {}
+      } catch {
+        // Temp recording file may already be gone.
+      }
     }
     this.ownedRecordingUris.clear();
     if (this.retryRecording) this.ownedRecordingUris.add(this.retryRecording.uri);
@@ -761,7 +767,9 @@ export class VoiceInputController {
     try {
       await this.dependencies.releaseRecording();
       this.recordingConfigured = false;
-    } catch {}
+    } catch {
+      // Audio session release is best-effort during teardown.
+    }
   }
 
   private invalidateOperation(): void {

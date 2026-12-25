@@ -55,7 +55,10 @@ import { composerImageDedupKey } from "./composerAttachmentFiles";
 import { replaceComposerContextReferences } from "@von/shared/composerContextReferences";
 import { resizeSnapShotSource } from "../../../lib/snapShotSource";
 import { registerCommands } from "../../../shortcuts/dispatcher";
-import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../../../stores/terminalUiStateStore";
+import {
+  selectThreadTerminalUiState,
+  useTerminalUiStateStore,
+} from "../../../stores/terminalUiStateStore";
 import { toastManager } from "../../ui/toast";
 import type { useComposerTriggerState } from "./useComposerTriggerState";
 import {

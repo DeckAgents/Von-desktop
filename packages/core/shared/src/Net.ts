@@ -10,12 +10,18 @@ import { isWildcardHost, listensOnLoopback, normalizeHostname } from "./hostClas
 
 const WILDCARD_PORT_ATTEMPTS = 8;
 
-export class NetError extends Schema.TaggedError<NetError>()("NetError", {
-  message: Schema.String,
-  cause: Schema.optional(Schema.Defect()),
-}) {}
+export class NetError extends Schema.TaggedError<NetError, { readonly brand: unique symbol }>()(
+  "NetError",
+  {
+    message: Schema.String,
+    cause: Schema.optional(Schema.Defect()),
+  },
+) {}
 
-export class NetListenError extends Schema.TaggedError<NetListenError>()("NetListenError", {
+export class NetListenError extends Schema.TaggedError<
+  NetListenError,
+  { readonly brand: unique symbol }
+>()("NetListenError", {
   host: Schema.String,
   port: Schema.Number,
   code: Schema.String,

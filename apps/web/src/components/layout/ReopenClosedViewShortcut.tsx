@@ -1,11 +1,7 @@
 import { m } from "../../i18n/messages";
 import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
-import {
-  scopeProjectRef,
-  scopedThreadKey,
-  scopeThreadRef,
-} from "@von/client-runtime/environment";
+import { scopeProjectRef, scopedThreadKey, scopeThreadRef } from "@von/client-runtime/environment";
 import type { ScopedThreadRef } from "@von/contracts";
 import { linkOptions, useNavigate, useParams, useRouter } from "@tanstack/react-router";
 import { useGT } from "gt-react";
@@ -41,7 +37,10 @@ import { previewEnvironment } from "../../state/preview";
 import { primaryServerKeybindingsAtom } from "../../state/server";
 import { environmentShell } from "../../state/shell";
 import { useAtomCommand } from "../../state/use-atom-command";
-import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../../stores/terminalUiStateStore";
+import {
+  selectThreadTerminalUiState,
+  useTerminalUiStateStore,
+} from "../../stores/terminalUiStateStore";
 import {
   buildDraftThreadRouteParams,
   buildThreadRouteParams,

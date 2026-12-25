@@ -98,10 +98,7 @@ import { useThreadComposerState } from "../../state/use-thread-composer-state";
 import { resolveMergeBackTargetThreadId } from "@von/client-runtime/state/thread-relationships";
 import { resolveLatestMergeBackRun } from "@von/client-runtime/state/thread-workflows";
 import { threadEnvironment } from "../../state/threads";
-import {
-  EMPTY_ENVIRONMENT_THREAD_STATE,
-  threadErrorText,
-} from "@von/client-runtime/state/threads";
+import { EMPTY_ENVIRONMENT_THREAD_STATE, threadErrorText } from "@von/client-runtime/state/threads";
 import { useProjects } from "../../state/entities";
 import {
   projectThreadContentPresentation,

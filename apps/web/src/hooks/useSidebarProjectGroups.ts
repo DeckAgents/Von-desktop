@@ -1,7 +1,10 @@
 import { isScratchProject } from "@von/client-runtime/state/projects";
 import { useMessages } from "gt-react";
 
-import { orderItemsByPreferredIds, sortSidebarV2ProjectGroups } from "../components/sidebar/Sidebar.logic";
+import {
+  orderItemsByPreferredIds,
+  sortSidebarV2ProjectGroups,
+} from "../components/sidebar/Sidebar.logic";
 import {
   getProjectOrderKey,
   selectProjectGroupingSettings,

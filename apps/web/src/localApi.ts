@@ -9,7 +9,10 @@ import { msg } from "gt-react";
 import { isWebUrl } from "./browser/webUrl";
 import { requestConfirmDialog } from "./utils/confirmDialog";
 import { dismissContextMenu, showContextMenuFallback } from "./utils/contextMenuFallback";
-import { readBrowserClientSettings, writeBrowserClientSettings } from "./utils/clientPersistenceStorage";
+import {
+  readBrowserClientSettings,
+  writeBrowserClientSettings,
+} from "./utils/clientPersistenceStorage";
 import { m } from "./i18n/messages";
 
 let cachedApi: LocalApi | undefined;

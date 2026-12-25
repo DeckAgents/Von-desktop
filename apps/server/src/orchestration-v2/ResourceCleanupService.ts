@@ -16,15 +16,15 @@ import * as PreviewManager from "../preview/Manager.ts";
 import * as ScheduledTaskService from "../scheduledTasks/ScheduledTaskService.ts";
 import * as TerminalManager from "../terminal/Manager.ts";
 
-export class ResourceCleanupError extends Schema.TaggedError<ResourceCleanupError>()(
-  "ResourceCleanupError",
-  {
-    operation: Schema.Literals(["terminal", "preview", "device", "attachment", "scheduled-tasks"]),
-    threadId: Schema.optional(Schema.String),
-    attachmentId: Schema.optional(Schema.String),
-    cause: Schema.Defect(),
-  },
-) {}
+export class ResourceCleanupError extends Schema.TaggedError<
+  ResourceCleanupError,
+  { readonly brand: unique symbol }
+>()("ResourceCleanupError", {
+  operation: Schema.Literals(["terminal", "preview", "device", "attachment", "scheduled-tasks"]),
+  threadId: Schema.optional(Schema.String),
+  attachmentId: Schema.optional(Schema.String),
+  cause: Schema.Defect(),
+}) {}
 
 export class ResourceCleanupService extends Context.Reference<{
   readonly cleanupScheduledTasks: (threadId: ThreadId) => Effect.Effect<void, ResourceCleanupError>;

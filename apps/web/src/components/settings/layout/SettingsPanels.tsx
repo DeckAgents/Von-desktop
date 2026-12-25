@@ -27,10 +27,7 @@ import {
   ScreenReaderAnnouncements,
   ToolCallVisibility,
 } from "@von/contracts/settings";
-import {
-  managedUpdatesDenial,
-  managedUpdatesMessage,
-} from "@von/client-runtime/contract-labels";
+import { managedUpdatesDenial, managedUpdatesMessage } from "@von/client-runtime/contract-labels";
 import { desktopUpdateChannelOf } from "@von/shared/cliRelease";
 import { createModelSelection, pickModelSelection } from "@von/shared/model";
 import { resolvePastedPath } from "@von/shared/path";
@@ -52,7 +49,10 @@ import {
 import { ProviderModelPicker } from "../../chat/model-picker/ProviderModelPicker";
 import { TraitsPicker } from "../../chat/model-picker/TraitsPicker";
 import { isElectron } from "../../../env";
-import { buildHostedChannelSelectionUrl, type HostedAppChannel } from "../../../utils/hostedPairing";
+import {
+  buildHostedChannelSelectionUrl,
+  type HostedAppChannel,
+} from "../../../utils/hostedPairing";
 import {
   readAppearanceModePreference,
   readThemeHalves,

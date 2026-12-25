@@ -581,9 +581,7 @@ export function LinkEnvironmentDialog({
                   value={pairingCode}
                   onChange={(event) => setPairingCode(event.target.value)}
                   placeholder={
-                    machine === null
-                      ? gt("From Sharing & access there, or deck pair")
-                      : gt("Paste the code")
+                    machine === null ? gt("From Sharing & access there") : gt("Paste the code")
                   }
                   disabled={busy}
                   autoComplete="one-time-code"

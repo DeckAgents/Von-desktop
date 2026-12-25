@@ -28,7 +28,10 @@ import {
 import { T, msg, useGT, useMessages } from "gt-react";
 import { memo, useLayoutEffect, useRef, useState } from "react";
 
-import { type ComposerSlashCommand, type ComposerTriggerKind } from "../../../composer/composer-logic";
+import {
+  type ComposerSlashCommand,
+  type ComposerTriggerKind,
+} from "../../../composer/composer-logic";
 import { cn } from "~/lib/utils";
 import { Badge } from "../../ui/badge";
 import { Command, CommandGroup, CommandItem, CommandList } from "../../ui/command";

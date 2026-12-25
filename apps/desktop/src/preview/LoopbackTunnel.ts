@@ -260,37 +260,41 @@ const pump =
     while (true) yield* writeAll(yield* pull);
   });
 
-export class LoopbackTunnelRouteError extends Schema.TaggedError<LoopbackTunnelRouteError>()(
-  "LoopbackTunnelRouteError",
-  { environmentId: Schema.String, cause: Schema.Defect() },
-) {
+export class LoopbackTunnelRouteError extends Schema.TaggedError<
+  LoopbackTunnelRouteError,
+  { readonly brand: unique symbol }
+>()("LoopbackTunnelRouteError", { environmentId: Schema.String, cause: Schema.Defect() }) {
   override get message(): string {
     return `Failed to route preview traffic for environment "${this.environmentId}".`;
   }
 }
 
-export class LoopbackTunnelForwardError extends Schema.TaggedError<LoopbackTunnelForwardError>()(
-  "LoopbackTunnelForwardError",
-  { environmentId: Schema.String, port: Schema.Number, cause: Schema.Defect() },
-) {
+export class LoopbackTunnelForwardError extends Schema.TaggedError<
+  LoopbackTunnelForwardError,
+  { readonly brand: unique symbol }
+>()("LoopbackTunnelForwardError", {
+  environmentId: Schema.String,
+  port: Schema.Number,
+  cause: Schema.Defect(),
+}) {
   override get message(): string {
     return `Failed to forward port ${this.port} of environment "${this.environmentId}".`;
   }
 }
 
-export class LoopbackTunnelUnavailableError extends Schema.TaggedError<LoopbackTunnelUnavailableError>()(
-  "LoopbackTunnelUnavailableError",
-  { environmentId: Schema.String },
-) {
+export class LoopbackTunnelUnavailableError extends Schema.TaggedError<
+  LoopbackTunnelUnavailableError,
+  { readonly brand: unique symbol }
+>()("LoopbackTunnelUnavailableError", { environmentId: Schema.String }) {
   override get message(): string {
     return `Environment "${this.environmentId}" can't be reached through the tunnel right now.`;
   }
 }
 
-export class LoopbackTunnelSameMachineError extends Schema.TaggedError<LoopbackTunnelSameMachineError>()(
-  "LoopbackTunnelSameMachineError",
-  { environmentId: Schema.String, port: Schema.Number },
-) {
+export class LoopbackTunnelSameMachineError extends Schema.TaggedError<
+  LoopbackTunnelSameMachineError,
+  { readonly brand: unique symbol }
+>()("LoopbackTunnelSameMachineError", { environmentId: Schema.String, port: Schema.Number }) {
   override get message(): string {
     return `This environment runs on this computer, so localhost:${this.port} already reaches it.`;
   }

@@ -24,13 +24,13 @@ import * as SqlSchema from "effect/sql/SqlSchema";
  * logical file updates that row in place (new `buildId`); a new name inserts a row.
  */
 
-export class ChatDocumentStoreError extends Schema.TaggedError<ChatDocumentStoreError>()(
-  "ChatDocumentStoreError",
-  {
-    operation: Schema.String,
-    cause: Schema.Defect(),
-  },
-) {
+export class ChatDocumentStoreError extends Schema.TaggedError<
+  ChatDocumentStoreError,
+  { readonly brand: unique symbol }
+>()("ChatDocumentStoreError", {
+  operation: Schema.String,
+  cause: Schema.Defect(),
+}) {
   override get message(): string {
     return `Chat document operation '${this.operation}' failed.`;
   }

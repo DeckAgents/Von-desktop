@@ -1,14 +1,8 @@
 import * as Effect from "effect/Effect";
 import * as SqlClient from "effect/sql/SqlClient";
 
-/**
- * Extends `chat_documents` to support artifacts created across both Chat and Code modes:
- * - Adds `source_mode` (`'chat'` | `'code'`) so artifacts record which mode produced them.
- * - Drops the basename-only unique index (`chat_documents_project_file`) because Code repositories
- *   can legitimately contain identically named documents in different subdirectories (e.g.
- *   `docs/spec.pdf` and `exports/spec.pdf`); uniqueness is enforced by `chat_documents_project_logical`
- *   on `(project_id, logical_name) WHERE deleted_at IS NULL`.
- */
+// Adds `source_mode` ('chat' | 'code') and replaces the basename-only unique index so Code
+// repos can hold identically named artifacts in different folders (`docs/spec.pdf` vs `exports/spec.pdf`).
 export default Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;
 

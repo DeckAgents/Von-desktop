@@ -25,7 +25,10 @@ import { retainedModelWhileProviderLocked } from "./ProviderModelPicker.logic";
 import { ChatGptSharingControl } from "../media/ChatGptSharingControl";
 import { ProviderInstanceIcon } from "./ProviderInstanceIcon";
 import { ModelEsque, getDisplayModelName, getTriggerDisplayModelName } from "./providerIconUtils";
-import { shouldShowInstanceBadge, type ProviderInstanceEntry } from "../../../models/providerInstances";
+import {
+  shouldShowInstanceBadge,
+  type ProviderInstanceEntry,
+} from "../../../models/providerInstances";
 import { ComposerControl, type ComposerControlSize } from "../composer/ComposerControl";
 import { takeOpenTarget, useComposerMenuProps } from "../composer/composerEventScope";
 import { shortcutLabelForCommand } from "../../../utils/keybindings";

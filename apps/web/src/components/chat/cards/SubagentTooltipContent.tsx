@@ -29,7 +29,10 @@ import { ThreadHoverCard } from "../../threads/ThreadHoverCard";
 import { MiddleTruncate } from "../../ui/middle-truncate";
 import { ProviderInstanceIcon } from "../model-picker/ProviderInstanceIcon";
 import { cn } from "~/lib/utils";
-import { deriveProviderInstanceEntries, shouldShowInstanceBadge } from "../../../models/providerInstances";
+import {
+  deriveProviderInstanceEntries,
+  shouldShowInstanceBadge,
+} from "../../../models/providerInstances";
 
 export function SubagentTooltipContent(props: {
   title: string;

@@ -6,10 +6,10 @@ import * as Schema from "effect/Schema";
 import * as HostProcess from "@von/shared/HostProcess";
 import { app, type Details, type Event } from "electron";
 
-class AudioServiceRestartError extends Schema.TaggedError<AudioServiceRestartError>()(
-  "AudioServiceRestartError",
-  { cause: Schema.Defect() },
-) {}
+class AudioServiceRestartError extends Schema.TaggedError<
+  AudioServiceRestartError,
+  { readonly brand: unique symbol }
+>()("AudioServiceRestartError", { cause: Schema.Defect() }) {}
 
 let pendingRestart: Promise<boolean> | undefined;
 

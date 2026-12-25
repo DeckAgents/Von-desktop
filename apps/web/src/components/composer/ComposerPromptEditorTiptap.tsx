@@ -66,7 +66,10 @@ import {
 } from "~/composer/composer-logic";
 import { useStableCallback } from "~/hooks/useStableCallback";
 import { preserveReadingPosition } from "~/lib/preserveReadingPosition";
-import { caretLineDirection, ComposerTextDirectionExtension } from "~/composer/composer-text-direction";
+import {
+  caretLineDirection,
+  ComposerTextDirectionExtension,
+} from "~/composer/composer-text-direction";
 import {
   collapseShownMarkdownSource,
   ComposerMarkdownSourceExtension,
@@ -134,9 +137,16 @@ import { basenameOfPath } from "~/theme/pierre-icons";
 import { WorkspaceEntryTooltip } from "../chat/workspace/WorkspaceEntryIcon";
 import { FileTagChipContent } from "../chat/media/FileTagChip";
 import { SkillChipPopover, skillPopoverDescription } from "../chat/markdown/SkillInlineText";
-import { ConnectorChipPopover, SlashCommandChipPopover } from "../chat/composer/ComposerDirectiveChips";
+import {
+  ConnectorChipPopover,
+  SlashCommandChipPopover,
+} from "../chat/composer/ComposerDirectiveChips";
 import { AssistantCitationChip } from "../chat/media/AssistantCitationChip";
-import { ModelMentionChip, modelMentionKey, modelMentionKeysAtom } from "../chat/model-picker/ModelMentionChip";
+import {
+  ModelMentionChip,
+  modelMentionKey,
+  modelMentionKeysAtom,
+} from "../chat/model-picker/ModelMentionChip";
 import { getTimelinePageScrollKey } from "../chat/timeline/pageScrollController";
 import { ContextChip } from "./ContextChip";
 import {

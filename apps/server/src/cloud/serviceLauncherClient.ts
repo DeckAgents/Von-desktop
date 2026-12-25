@@ -28,20 +28,20 @@ import {
 } from "./serviceProtocol.ts";
 import { RESTORE_OOMD_WATCH_SCRIPT } from "./userManagerOom.ts";
 
-export class ServiceLauncherClientError extends Schema.TaggedError<ServiceLauncherClientError>()(
-  "ServiceLauncherClientError",
-  {
-    operation: Schema.Literals([
-      "decode-context",
-      "version-mismatch",
-      "unmanaged",
-      "send",
-      "disconnect",
-      "timeout",
-    ]),
-    cause: Schema.optional(Schema.Defect()),
-  },
-) {
+export class ServiceLauncherClientError extends Schema.TaggedError<
+  ServiceLauncherClientError,
+  { readonly brand: unique symbol }
+>()("ServiceLauncherClientError", {
+  operation: Schema.Literals([
+    "decode-context",
+    "version-mismatch",
+    "unmanaged",
+    "send",
+    "disconnect",
+    "timeout",
+  ]),
+  cause: Schema.optional(Schema.Defect()),
+}) {
   override get message(): string {
     switch (this.operation) {
       case "decode-context":
@@ -60,13 +60,13 @@ export class ServiceLauncherClientError extends Schema.TaggedError<ServiceLaunch
   }
 }
 
-export class ServiceLauncherRejectedError extends Schema.TaggedError<ServiceLauncherRejectedError>()(
-  "ServiceLauncherRejectedError",
-  {
-    targetVersion: Schema.String,
-    reason: Schema.String,
-  },
-) {
+export class ServiceLauncherRejectedError extends Schema.TaggedError<
+  ServiceLauncherRejectedError,
+  { readonly brand: unique symbol }
+>()("ServiceLauncherRejectedError", {
+  targetVersion: Schema.String,
+  reason: Schema.String,
+}) {
   override get message(): string {
     return this.reason;
   }
@@ -209,7 +209,7 @@ export const repointLaunchers = Effect.fn("cloud.service_launcher_client.repoint
               () => Effect.succeedNone,
             ),
           );
-          // A legacy symlink, or the script install.sh and `deck update` write.
+          // A legacy symlink or generated POSIX launcher script.
           const current = Option.isSome(linkTarget)
             ? path.resolve(path.dirname(launchedAs), linkTarget.value)
             : yield* readPosixLauncherTarget(launchedAs);

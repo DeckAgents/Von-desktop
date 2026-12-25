@@ -38,10 +38,7 @@ import {
   createInboxReturnTracker,
   isThreadWorking,
 } from "@von/client-runtime/state/thread-inbox";
-import {
-  activeThreadSortKey,
-  sortSettledThreads,
-} from "@von/client-runtime/state/thread-sort";
+import { activeThreadSortKey, sortSettledThreads } from "@von/client-runtime/state/thread-sort";
 import {
   threadRuntimeCanArchive,
   type EnvironmentThreadShell,
@@ -151,7 +148,10 @@ import { primaryServerKeybindingsAtom } from "../../state/server";
 import { environmentProjects } from "../../state/projects";
 import { threadEnvironment } from "../../state/threads";
 import { useOlderSettledShelf, useOlderSettledShelfGrowth } from "../../state/olderSettledShelf";
-import { threadTriagePermitted, useOrchestrationCommand } from "../../state/use-orchestration-command";
+import {
+  threadTriagePermitted,
+  useOrchestrationCommand,
+} from "../../state/use-orchestration-command";
 import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
 import { appAtomRegistry } from "../../rpc/atomRegistry";
 import { canShareWithGuestAtom } from "../chat/media/guestShareAvailability";
@@ -248,10 +248,7 @@ import {
   useDraftTerminalLabels,
   useSidebarDrafts,
 } from "./SidebarDraftBlock";
-import {
-  SidebarProjectFolderHeader,
-  sidebarFolderRowId,
-} from "./SidebarProjectFolderHeader";
+import { SidebarProjectFolderHeader, sidebarFolderRowId } from "./SidebarProjectFolderHeader";
 import {
   SidebarDragBoundary,
   SidebarSectionHeader,

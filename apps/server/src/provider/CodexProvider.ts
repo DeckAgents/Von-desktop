@@ -33,11 +33,7 @@ import type {
 } from "@von/contracts";
 import { PREFERRED_DEFAULT_CODEX_MODELS, ServerSettingsError } from "@von/contracts";
 
-import {
-  codexModelFamily,
-  createModelCapabilities,
-  formatCodexModelName,
-} from "@von/shared/model";
+import { codexModelFamily, createModelCapabilities, formatCodexModelName } from "@von/shared/model";
 import { resolveSpawnCommand } from "@von/shared/shell";
 import {
   codexAppServerArgs,

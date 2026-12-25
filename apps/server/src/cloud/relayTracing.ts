@@ -1,9 +1,6 @@
 import type { ManagedPolicySummary } from "@von/contracts";
 import * as HostProcess from "@von/shared/HostProcess";
-import {
-  nodeProcessRuntimeAttributes,
-  processServiceInstanceId,
-} from "@von/shared/observability";
+import { nodeProcessRuntimeAttributes, processServiceInstanceId } from "@von/shared/observability";
 import { isRelayTracingEnabled } from "@von/shared/otelEnvironment";
 import * as RelayTracing from "@von/shared/relayTracing";
 import * as Effect from "effect/Effect";

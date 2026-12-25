@@ -14,13 +14,13 @@ type DesktopUpdateBridge = Pick<DesktopBridge, "getUpdateState" | "onUpdateState
 
 const INITIAL_STATE_READ_ATTEMPT_COUNT = 3;
 
-export class DesktopUpdateStateReadError extends Schema.TaggedError<DesktopUpdateStateReadError>()(
-  "DesktopUpdateStateReadError",
-  {
-    attemptCount: Schema.Number,
-    cause: Schema.Defect(),
-  },
-) {
+export class DesktopUpdateStateReadError extends Schema.TaggedError<
+  DesktopUpdateStateReadError,
+  { readonly brand: unique symbol }
+>()("DesktopUpdateStateReadError", {
+  attemptCount: Schema.Number,
+  cause: Schema.Defect(),
+}) {
   override get message(): string {
     return m(
       msg("Failed to read the initial desktop update state after {count} attempts.", {

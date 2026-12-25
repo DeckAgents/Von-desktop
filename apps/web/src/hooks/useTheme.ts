@@ -93,15 +93,15 @@ function themeHalvesSignature(halves: ThemeHalves | null): string {
 const THEME_COLOR_META_NAME = "theme-color";
 const DYNAMIC_THEME_COLOR_SELECTOR = `meta[name="${THEME_COLOR_META_NAME}"][data-dynamic-theme-color="true"]`;
 
-export class ThemeStorageError extends Schema.TaggedError<ThemeStorageError>()(
-  "ThemeStorageError",
-  {
-    operation: Schema.Literals(["read", "write"]),
-    storageKey: Schema.String,
-    theme: Schema.optional(ThemePreference),
-    cause: Schema.Defect(),
-  },
-) {
+export class ThemeStorageError extends Schema.TaggedError<
+  ThemeStorageError,
+  { readonly brand: unique symbol }
+>()("ThemeStorageError", {
+  operation: Schema.Literals(["read", "write"]),
+  storageKey: Schema.String,
+  theme: Schema.optional(ThemePreference),
+  cause: Schema.Defect(),
+}) {
   override get message(): string {
     return `Failed to ${this.operation} theme preference for ${this.storageKey}.`;
   }
@@ -109,13 +109,13 @@ export class ThemeStorageError extends Schema.TaggedError<ThemeStorageError>()(
 
 const isThemeStorageError = Schema.is(ThemeStorageError);
 
-export class DesktopThemeSyncError extends Schema.TaggedError<DesktopThemeSyncError>()(
-  "DesktopThemeSyncError",
-  {
-    theme: ThemePreference,
-    cause: Schema.Defect(),
-  },
-) {
+export class DesktopThemeSyncError extends Schema.TaggedError<
+  DesktopThemeSyncError,
+  { readonly brand: unique symbol }
+>()("DesktopThemeSyncError", {
+  theme: ThemePreference,
+  cause: Schema.Defect(),
+}) {
   override get message(): string {
     return `Failed to sync the ${this.theme} theme to the desktop shell.`;
   }
@@ -150,7 +150,9 @@ function readStoredFollowSystem(theme: Theme): boolean {
     const raw = window.localStorage.getItem(THEME_FOLLOW_SYSTEM_STORAGE_KEY);
     if (raw === "true") return true;
     if (raw === "false") return false;
-  } catch {}
+  } catch {
+    // localStorage can be disabled or throw in private browsing.
+  }
 
   return theme === "system";
 }
@@ -164,7 +166,9 @@ export function readAppearanceModePreference(theme: Theme): ThemePreferenceMode 
     try {
       const raw = window.localStorage.getItem(THEME_APPEARANCE_MODE_STORAGE_KEY);
       if (isThemePreferenceMode(raw)) return raw;
-    } catch {}
+    } catch {
+      // localStorage can be disabled or throw in private browsing.
+    }
   }
 
   if (readStoredFollowSystem(theme)) return "system";
@@ -551,7 +555,9 @@ export function setTheme(next: Theme): boolean {
       if (previousHalvesRaw !== null) {
         try {
           window.localStorage.setItem(THEME_HALVES_STORAGE_KEY, previousHalvesRaw);
-        } catch {}
+        } catch {
+          // Best-effort rollback of previous preference; rethrow original failure.
+        }
       }
       throw cause;
     }

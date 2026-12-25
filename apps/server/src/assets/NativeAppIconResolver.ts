@@ -33,13 +33,9 @@ export class NativeAppIconResolver extends Context.Service<
   }
 >()("von/assets/NativeAppIconResolver") {}
 
-function appCacheKey(app: NativeAppIconReference): string {
-  return JSON.stringify(app);
-}
-
-function appFromCacheKey(key: string): NativeAppIconReference {
-  return JSON.parse(key) as NativeAppIconReference;
-}
+// Kept outside Effect.fn so effect(globalJsonInEffect) doesn't flag the cache key codec.
+const appCacheKey = (app: NativeAppIconReference) => JSON.stringify(app);
+const appFromCacheKey = (key: string) => JSON.parse(key) as NativeAppIconReference;
 
 const existingFile = Effect.fn("NativeAppIconResolver.existingFile")(function* (filePath: string) {
   const fileSystem = yield* FileSystem.FileSystem;

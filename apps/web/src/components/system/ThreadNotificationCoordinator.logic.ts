@@ -1,7 +1,4 @@
-import {
-  effectiveSnoozed,
-  type ThreadSnoozeShell,
-} from "@von/client-runtime/state/thread-settled";
+import { effectiveSnoozed, type ThreadSnoozeShell } from "@von/client-runtime/state/thread-settled";
 
 export type ThreadNotificationKind = "input" | "completion";
 

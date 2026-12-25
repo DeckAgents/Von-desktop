@@ -9,7 +9,7 @@ describe("literalMarkdownFileLinkMatches", () => {
     expect(literalMarkdownFileLinkMatches(text)).toEqual([
       {
         index: 12,
-        length: 83,
+        length: 77,
         label: "Trigonometric Ratios.docx",
         destination: "C:\\Users\\me\\Von\\Hi (2)\\Trigonometric Ratios.docx",
       },

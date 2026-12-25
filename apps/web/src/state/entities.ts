@@ -14,11 +14,7 @@ import {
   type EnvironmentThreadStatus,
   type ThreadHistoryMeta,
 } from "@von/client-runtime/state/threads";
-import {
-  arrayElementsEqual,
-  parseThreadKey,
-  threadKey,
-} from "@von/client-runtime/state/entities";
+import { arrayElementsEqual, parseThreadKey, threadKey } from "@von/client-runtime/state/entities";
 import type { ScopedProjectRef, ScopedThreadRef } from "@von/contracts";
 import type {
   EnvironmentId,

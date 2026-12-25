@@ -329,7 +329,7 @@ export const WorkflowRunCancelInput = Schema.Struct({
   reason: Schema.optional(Schema.String),
 });
 
-export class WorkflowRequestError extends Schema.TaggedError<WorkflowRequestError>()(
-  "WorkflowRequestError",
-  { message: Schema.String },
-) {}
+export class WorkflowRequestError extends Schema.TaggedError<
+  WorkflowRequestError,
+  { readonly brand: unique symbol }
+>()("WorkflowRequestError", { message: Schema.String }) {}

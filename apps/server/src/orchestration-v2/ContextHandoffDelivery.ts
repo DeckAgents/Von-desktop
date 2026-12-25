@@ -1,16 +1,9 @@
-import type {
-  OrchestrationV2ContextHandoff,
-  OrchestrationV2ProviderThread,
-} from "@von/contracts";
+import type { OrchestrationV2ContextHandoff, OrchestrationV2ProviderThread } from "@von/contracts";
 import type * as ProviderAdapter from "@von/provider-core/server/ProviderAdapter";
 import { ContextHandoffBudgetError } from "@von/provider-core/server/failure";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
-import {
-  historyCost,
-  renderHistory,
-  selectHistory,
-} from "@von/provider-core/server/handoffBudget";
+import { historyCost, renderHistory, selectHistory } from "@von/provider-core/server/handoffBudget";
 
 // A first word with a second slash is a path, not a command.
 const SLASH_COMMAND = /^\s*\/[^\s/]+(?:\s|$)/u;
@@ -156,10 +149,10 @@ export const deliverContextHandoffs = Effect.fn("orchestrationV2.deliverContextH
   },
 );
 
-export class ContextHandoffDeliveryUncertainError extends Schema.TaggedError<ContextHandoffDeliveryUncertainError>()(
-  "ContextHandoffDeliveryUncertainError",
-  {},
-) {
+export class ContextHandoffDeliveryUncertainError extends Schema.TaggedError<
+  ContextHandoffDeliveryUncertainError,
+  { readonly brand: unique symbol }
+>()("ContextHandoffDeliveryUncertainError", {}) {
   override get message() {
     return "Historical context delivery is uncertain; replace the native thread before retrying.";
   }

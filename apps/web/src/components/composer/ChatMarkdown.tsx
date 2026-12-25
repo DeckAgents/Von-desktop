@@ -98,7 +98,10 @@ import {
   decodeMarkdownLinkEscapes,
   renderCodexInlineDirectivesAsMarkdown,
 } from "../../markdown/markdownText";
-import { hasInlineDirectiveChip, renderSkillInlineMarkdownChildren } from "../chat/markdown/SkillInlineText";
+import {
+  hasInlineDirectiveChip,
+  renderSkillInlineMarkdownChildren,
+} from "../chat/markdown/SkillInlineText";
 import {
   resolveMarkdownMediaPreview,
   type ExpandedImagePreview,

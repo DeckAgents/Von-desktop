@@ -1,9 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import {
-  allowsPreviewTunnel,
-  type DesktopPortForward,
-  type EnvironmentId,
-} from "@von/contracts";
+import { allowsPreviewTunnel, type DesktopPortForward, type EnvironmentId } from "@von/contracts";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -71,10 +67,10 @@ export const canForwardPorts = (environment: {
  */
 export type ForwardLocality = "remote" | "local" | "pending" | "unknown";
 
-class PortForwardLocalityError extends Schema.TaggedError<PortForwardLocalityError>()(
-  "PortForwardLocalityError",
-  { environmentId: Schema.String, cause: Schema.Defect() },
-) {
+class PortForwardLocalityError extends Schema.TaggedError<
+  PortForwardLocalityError,
+  { readonly brand: unique symbol }
+>()("PortForwardLocalityError", { environmentId: Schema.String, cause: Schema.Defect() }) {
   override get message(): string {
     return m(msg("Could not tell whether this environment runs on this computer."));
   }

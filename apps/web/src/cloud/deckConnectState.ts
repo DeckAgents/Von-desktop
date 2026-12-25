@@ -1,8 +1,5 @@
 import type { EnvironmentCloudLinkStateResult } from "@von/contracts";
-import type {
-  RelayManagedEndpoint,
-  RelayManagedEndpointProviderKind,
-} from "@von/contracts/relay";
+import type { RelayManagedEndpoint, RelayManagedEndpointProviderKind } from "@von/contracts/relay";
 import { parseUrl } from "@von/shared/url";
 
 // Require managed discovery: stale tunnel config after a publish-only switch causes endpoint_provider_not_managed.

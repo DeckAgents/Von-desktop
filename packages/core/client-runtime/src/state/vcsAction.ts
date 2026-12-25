@@ -89,14 +89,14 @@ export interface RunVcsStackedActionInput {
   readonly onProgress?: (event: GitActionProgressEvent) => void;
 }
 
-export class VcsActionUnavailableError extends Schema.TaggedError<VcsActionUnavailableError>()(
-  "VcsActionUnavailableError",
-  {
-    operation: VcsActionOperation,
-    environmentId: Schema.NullOr(EnvironmentId),
-    cwd: Schema.NullOr(Schema.String),
-  },
-) {
+export class VcsActionUnavailableError extends Schema.TaggedError<
+  VcsActionUnavailableError,
+  { readonly brand: unique symbol }
+>()("VcsActionUnavailableError", {
+  operation: VcsActionOperation,
+  environmentId: Schema.NullOr(EnvironmentId),
+  cwd: Schema.NullOr(Schema.String),
+}) {
   override get message(): string {
     return markedTextEnglish(this.i18nMessage);
   }
@@ -110,18 +110,18 @@ export class VcsActionUnavailableError extends Schema.TaggedError<VcsActionUnava
   }
 }
 
-export class VcsActionRemoteFailureError extends Schema.TaggedError<VcsActionRemoteFailureError>()(
-  "VcsActionRemoteFailureError",
-  {
-    actionId: Schema.String,
-    transportActionId: Schema.String,
-    action: GitStackedAction,
-    environmentId: EnvironmentId,
-    cwd: Schema.String,
-    phase: Schema.NullOr(GitActionProgressPhase),
-    remoteMessageLength: Schema.Number,
-  },
-) {
+export class VcsActionRemoteFailureError extends Schema.TaggedError<
+  VcsActionRemoteFailureError,
+  { readonly brand: unique symbol }
+>()("VcsActionRemoteFailureError", {
+  actionId: Schema.String,
+  transportActionId: Schema.String,
+  action: GitStackedAction,
+  environmentId: EnvironmentId,
+  cwd: Schema.String,
+  phase: Schema.NullOr(GitActionProgressPhase),
+  remoteMessageLength: Schema.Number,
+}) {
   override get message(): string {
     return markedTextEnglish(this.i18nMessage);
   }
@@ -140,16 +140,16 @@ export class VcsActionRemoteFailureError extends Schema.TaggedError<VcsActionRem
   }
 }
 
-export class VcsActionMissingTerminalEventError extends Schema.TaggedError<VcsActionMissingTerminalEventError>()(
-  "VcsActionMissingTerminalEventError",
-  {
-    actionId: Schema.String,
-    transportActionId: Schema.String,
-    action: GitStackedAction,
-    environmentId: EnvironmentId,
-    cwd: Schema.String,
-  },
-) {
+export class VcsActionMissingTerminalEventError extends Schema.TaggedError<
+  VcsActionMissingTerminalEventError,
+  { readonly brand: unique symbol }
+>()("VcsActionMissingTerminalEventError", {
+  actionId: Schema.String,
+  transportActionId: Schema.String,
+  action: GitStackedAction,
+  environmentId: EnvironmentId,
+  cwd: Schema.String,
+}) {
   override get message(): string {
     return markedTextEnglish(this.i18nMessage);
   }
@@ -163,13 +163,13 @@ export class VcsActionMissingTerminalEventError extends Schema.TaggedError<VcsAc
   }
 }
 
-export class VcsActionTargetKeyParseError extends Schema.TaggedError<VcsActionTargetKeyParseError>()(
-  "VcsActionTargetKeyParseError",
-  {
-    keyLength: Schema.Number,
-    cause: Schema.Defect(),
-  },
-) {
+export class VcsActionTargetKeyParseError extends Schema.TaggedError<
+  VcsActionTargetKeyParseError,
+  { readonly brand: unique symbol }
+>()("VcsActionTargetKeyParseError", {
+  keyLength: Schema.Number,
+  cause: Schema.Defect(),
+}) {
   override get message(): string {
     return `Invalid source control action target key (${this.keyLength} characters).`;
   }

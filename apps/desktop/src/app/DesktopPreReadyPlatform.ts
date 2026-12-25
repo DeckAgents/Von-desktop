@@ -119,7 +119,9 @@ export const make = Effect.gen(function* () {
                 ),
               ),
             );
-          } catch {}
+          } catch {
+            // Optional desktop icon copy; URL handler entry still works without it.
+          }
         }
         const desktopEntryPath = NodePath.posix.join(applicationsDir, linux.linuxDesktopEntryName);
         const { appImagePath } = linuxDesktopEntryConfig;
@@ -137,7 +139,9 @@ export const make = Effect.gen(function* () {
             if (replacedPath !== null) {
               NodeFS.symlinkSync(NodePath.posix.basename(appImagePath.value), replacedPath);
             }
-          } catch {}
+          } catch {
+            // Symlink creation is best-effort for post-update AppImage continuity.
+          }
         }
         NodeFS.writeFileSync(
           desktopEntryPath,
@@ -158,7 +162,9 @@ export const make = Effect.gen(function* () {
           }),
           "utf8",
         );
-      } catch {}
+      } catch {
+        // Desktop entry registration is best-effort in restricted Linux environments.
+      }
       // Chromium caches portal identity; set it before any asynchronous initialization.
       Electron.app.setDesktopName(linux.linuxDesktopEntryName);
       if (linux.passwordStore !== null && linuxPasswordStoreCommandLine === null) {

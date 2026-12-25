@@ -41,7 +41,10 @@ import {
 import { useTimelineRewind } from "./timeline/useTimelineRewind";
 import { useThreadLifecycle } from "./workspace/useThreadLifecycle";
 import { useRightPanelActions } from "./workspace/useRightPanelActions";
-import { type TerminalLaunchContext, useChatTerminalActions } from "./workspace/useChatTerminalActions";
+import {
+  type TerminalLaunchContext,
+  useChatTerminalActions,
+} from "./workspace/useChatTerminalActions";
 import { useComposerSend } from "./composer/useComposerSend";
 import { useComposerResume } from "./composer/useComposerResume";
 import { ThreadFind, ThreadFindCanvas } from "./details/ThreadFindProvider";
@@ -66,7 +69,11 @@ import type { UsageLimitSourceSnapshots } from "@von/contracts";
 import { feedbackBannerItem } from "./composer/ComposerFeedback";
 import { freshSessionBannerItem } from "./composer/ComposerFreshSession";
 import { heldComposerSendBannerItem } from "./composer/ComposerHeldSendBanner";
-import { armFreshSession, disarmFreshSession, useFreshSessionArmed } from "./composer/freshSessionArms";
+import {
+  armFreshSession,
+  disarmFreshSession,
+  useFreshSessionArmed,
+} from "./composer/freshSessionArms";
 import { cancelHeldComposerSend, useComposerSendHeld } from "./composer/preparingComposerImages";
 import { useUsageLimitsPanel } from "./model-picker/useUsageLimitsPanel";
 import { useWorktreeSetup } from "./cards/useWorktreeSetup";
@@ -279,8 +286,14 @@ import {
 } from "../../stores/composerDraftStore";
 import { type TerminalContextDraft } from "../../lib/terminalContext";
 import { collectInlineContextIds } from "../../lib/composerContextReferences";
-import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../../stores/terminalUiStateStore";
-import { useKnownTerminalSessions, useThreadRunningTerminalIds } from "../../state/terminalSessions";
+import {
+  selectThreadTerminalUiState,
+  useTerminalUiStateStore,
+} from "../../stores/terminalUiStateStore";
+import {
+  useKnownTerminalSessions,
+  useThreadRunningTerminalIds,
+} from "../../state/terminalSessions";
 import { useEnvironmentQueryRefresh } from "../../state/query";
 import { revisionedQuery } from "../../state/revisionedQuery";
 import { useEnvironmentScope } from "~/state/session";
@@ -420,7 +433,10 @@ import { ChatRightPanel } from "./workspace/ChatRightPanel";
 import { SideThreadDropZone } from "./workspace/SideThreadDropZone";
 import type { RightPanelTabsHandle } from "../layout/RightPanelTabs";
 import { useDraftEnvironmentRouting } from "./draft/useDraftEnvironmentRouting";
-import { branchMismatchBannerItem, extensionStatusBannerItem } from "./details/ThreadActivityBanners";
+import {
+  branchMismatchBannerItem,
+  extensionStatusBannerItem,
+} from "./details/ThreadActivityBanners";
 import { ThreadNow } from "./timeline/ThreadNow";
 import { threadRuntimeIsActive, type ThreadStructure } from "@von/client-runtime/state/shell";
 import { useDelayedStatus } from "../../hooks/useDelayedStatus";

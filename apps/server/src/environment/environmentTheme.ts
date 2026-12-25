@@ -74,15 +74,15 @@ const INVALID_ID =
 const NOT_PUBLISHED = "could not be published. The themes directory may be full or not writable.";
 
 /** A theme the service will not publish or select. `problem` ends the sentence naming it. */
-export class EnvironmentThemeRefusedError extends Schema.TaggedError<EnvironmentThemeRefusedError>()(
-  "EnvironmentThemeRefusedError",
-  {
-    themeId: Schema.String,
-    problem: Schema.String,
-    known: Schema.optional(Schema.Array(Schema.String)),
-    cause: Schema.optional(Schema.Defect()),
-  },
-) {
+export class EnvironmentThemeRefusedError extends Schema.TaggedError<
+  EnvironmentThemeRefusedError,
+  { readonly brand: unique symbol }
+>()("EnvironmentThemeRefusedError", {
+  themeId: Schema.String,
+  problem: Schema.String,
+  known: Schema.optional(Schema.Array(Schema.String)),
+  cause: Schema.optional(Schema.Defect()),
+}) {
   override get message(): string {
     const known = this.known ? ` Available: ${this.known.join(", ")}.` : "";
     return `Theme "${this.themeId}" ${this.problem}${known}`;
@@ -90,14 +90,14 @@ export class EnvironmentThemeRefusedError extends Schema.TaggedError<Environment
 }
 
 /** The settings write that makes a theme or mode the default failed. */
-export class EnvironmentThemeNotSelectedError extends Schema.TaggedError<EnvironmentThemeNotSelectedError>()(
-  "EnvironmentThemeNotSelectedError",
-  {
-    /** Absent when only the appearance was set. */
-    themeId: Schema.optional(Schema.String),
-    cause: Schema.Defect(),
-  },
-) {
+export class EnvironmentThemeNotSelectedError extends Schema.TaggedError<
+  EnvironmentThemeNotSelectedError,
+  { readonly brand: unique symbol }
+>()("EnvironmentThemeNotSelectedError", {
+  /** Absent when only the appearance was set. */
+  themeId: Schema.optional(Schema.String),
+  cause: Schema.Defect(),
+}) {
   override get message(): string {
     const subject = this.themeId === undefined ? "The appearance" : `Theme "${this.themeId}"`;
     return `${subject} was not applied, because the settings could not be saved.`;

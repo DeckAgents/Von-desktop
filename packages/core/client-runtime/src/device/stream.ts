@@ -609,7 +609,9 @@ export function createDeviceStreamClient(
     decoderEpoch++;
     try {
       videoDecoder?.close();
-    } catch {}
+    } catch {
+      // Decoder may already be closed or errored.
+    }
     videoDecoder = null;
     awaitingKeyframe = true;
   };
@@ -1248,7 +1250,9 @@ export function createDeviceStreamClient(
             }
           }
         }
-      } catch {}
+      } catch {
+        // Ignore malformed control receipts on the device stream socket.
+      }
     };
     ws.onclose = (event) => {
       if (socket !== ws) return;

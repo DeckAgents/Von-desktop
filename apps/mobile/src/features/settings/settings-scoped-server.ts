@@ -8,10 +8,7 @@ import {
   type ServerSettings,
   type ServerSettingsPatch,
 } from "@von/contracts";
-import {
-  clearProjectSettingsOverrides,
-  resolveProjectSettings,
-} from "@von/shared/projectSettings";
+import { clearProjectSettingsOverrides, resolveProjectSettings } from "@von/shared/projectSettings";
 
 import { msg } from "gt-react-native";
 

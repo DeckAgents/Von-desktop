@@ -50,7 +50,7 @@ function createTerminalUiStateStorage() {
   return resolveStorage(typeof window !== "undefined" ? window.localStorage : undefined);
 }
 
-function normalizeTerminalIds(terminalIds: string[]): string[] {
+export function normalizeTerminalIds(terminalIds: string[]): string[] {
   const normalizedIds: string[] = [];
   const seen = new Set<string>();
   for (const id of terminalIds) {

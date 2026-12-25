@@ -31,10 +31,10 @@ import { quoteRemoteArg, remoteDeviceEnvironment, remoteDeviceScript } from "./s
 const UNHEALTHY_PROBE_LIMIT = 3;
 
 /** The host bootstrap failed on a host identified as Windows. */
-export class SshWindowsHostError extends Schema.TaggedError<SshWindowsHostError>()(
-  "SshWindowsHostError",
-  { cause: Schema.Defect() },
-) {
+export class SshWindowsHostError extends Schema.TaggedError<
+  SshWindowsHostError,
+  { readonly brand: unique symbol }
+>()("SshWindowsHostError", { cause: Schema.Defect() }) {
   override get message(): string {
     return "Connected over SSH, but this host runs Windows, and SSH device hosts currently need macOS or Linux. To use this machine's devices, run Von on it and connect to that environment.";
   }
@@ -42,7 +42,10 @@ export class SshWindowsHostError extends Schema.TaggedError<SshWindowsHostError>
 export const isSshWindowsHostError = Schema.is(SshWindowsHostError);
 
 /** ssh itself refused the connection before the host bootstrap ran. */
-export class SshConnectError extends Schema.TaggedError<SshConnectError>()("SshConnectError", {
+export class SshConnectError extends Schema.TaggedError<
+  SshConnectError,
+  { readonly brand: unique symbol }
+>()("SshConnectError", {
   reason: Schema.Literals(["host_key_unknown", "host_key_changed", "auth", "resolve", "connect"]),
   target: Schema.String,
   /** The ssh diagnostic line that identified the reason. */

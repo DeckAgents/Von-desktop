@@ -1,9 +1,5 @@
 import { desktopTrackMismatchText } from "@von/client-runtime/state/server";
-import type {
-  DesktopBridge,
-  DesktopUpdateActionResult,
-  DesktopUpdateState,
-} from "@von/contracts";
+import type { DesktopBridge, DesktopUpdateActionResult, DesktopUpdateState } from "@von/contracts";
 import { desktopUpdateChannelOf } from "@von/shared/cliRelease";
 import { msg } from "gt-react";
 

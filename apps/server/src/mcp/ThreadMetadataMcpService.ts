@@ -36,10 +36,6 @@ function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
-function stablePart(value: string): string {
-  return encodeURIComponent(value);
-}
-
 function commandId(input: {
   readonly scope: McpInvocationScope;
   readonly threadId: ThreadId;
@@ -50,11 +46,11 @@ function commandId(input: {
     [
       "command",
       "mcp",
-      stablePart(input.scope.requestNamespace),
+      encodeURIComponent(input.scope.requestNamespace),
       "thread-update",
-      stablePart(input.threadId),
-      stablePart(input.action),
-      stablePart(input.requestKey),
+      encodeURIComponent(input.threadId),
+      encodeURIComponent(input.action),
+      encodeURIComponent(input.requestKey),
     ].join(":"),
   );
 }

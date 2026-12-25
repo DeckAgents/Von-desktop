@@ -53,13 +53,13 @@ export const SafetySetSafeBoxInput = Schema.Struct({
 });
 export type SafetySetSafeBoxInput = typeof SafetySetSafeBoxInput.Type;
 
-export class SafetyRequestError extends Schema.TaggedError<SafetyRequestError>()(
-  "SafetyRequestError",
-  {
-    operation: Schema.String,
-    detail: Schema.String,
-  },
-) {
+export class SafetyRequestError extends Schema.TaggedError<
+  SafetyRequestError,
+  { readonly brand: unique symbol }
+>()("SafetyRequestError", {
+  operation: Schema.String,
+  detail: Schema.String,
+}) {
   override get message(): string {
     return `Safety request '${this.operation}' failed: ${this.detail}`;
   }

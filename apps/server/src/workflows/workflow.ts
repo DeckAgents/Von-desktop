@@ -42,17 +42,23 @@ import * as WorkflowStore from "./WorkflowStore.ts";
 import { withoutRoutineSpans } from "@von/shared/observability";
 
 /** A step that could not be completed. Its run is paused until someone resumes it. */
-export class StepFailed extends Schema.TaggedError<StepFailed>()("StepFailed", {
-  step: Schema.String,
-  reason: Schema.String,
-}) {
+export class StepFailed extends Schema.TaggedError<StepFailed, { readonly brand: unique symbol }>()(
+  "StepFailed",
+  {
+    step: Schema.String,
+    reason: Schema.String,
+  },
+) {
   override get message(): string {
     return `${this.step}: ${this.reason}`;
   }
 }
 
 /** The workflow's own decision to end without a result. */
-export class WorkflowStop extends Schema.TaggedError<WorkflowStop>()("WorkflowStop", {
+export class WorkflowStop extends Schema.TaggedError<
+  WorkflowStop,
+  { readonly brand: unique symbol }
+>()("WorkflowStop", {
   reason: Schema.String,
   /** The run was never for this workflow to do, which lists leave out. */
   skipped: Schema.optional(Schema.Boolean),

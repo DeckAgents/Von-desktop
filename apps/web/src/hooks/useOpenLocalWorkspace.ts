@@ -1,8 +1,5 @@
 import { squashAtomCommandFailure } from "@von/client-runtime/state/runtime";
-import {
-  findProjectByPath,
-  inferProjectTitleFromPath,
-} from "@von/client-runtime/state/projects";
+import { findProjectByPath, inferProjectTitleFromPath } from "@von/client-runtime/state/projects";
 import { useAtomValue } from "@effect/atom-react";
 import type { DesktopAppActivationRequest } from "@von/contracts";
 import { msg } from "gt-react";

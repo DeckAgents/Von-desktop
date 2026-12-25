@@ -5,10 +5,7 @@ import type { MediaActionsSource } from "../lib/mediaActionsSource";
 import { useNavigation } from "@react-navigation/native";
 import { msg, useGT } from "gt-react-native";
 import { m } from "../i18n/messages";
-import {
-  formatFilePathForClipboard,
-  type MediaActionId,
-} from "@von/client-runtime/media-actions";
+import { formatFilePathForClipboard, type MediaActionId } from "@von/client-runtime/media-actions";
 import {
   AuthFilesystemReadScope,
   type EnvironmentId,

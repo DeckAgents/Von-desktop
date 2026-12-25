@@ -1,3 +1,4 @@
+import { Field } from "../../schedules/ScheduleEditorDialog";
 import { thrownErrorMessage } from "@von/client-runtime/errors";
 import { managedCapabilityDenial } from "@von/client-runtime/contract-labels";
 import { useAtomValue } from "@effect/atom-react";
@@ -82,7 +83,10 @@ import { threadFamilies } from "../../../state/threads";
 import { useAtomCommand } from "../../../state/use-atom-command";
 import { WorktreeBaseBranchPicker } from "../../branch/WorktreeBaseBranchPicker";
 import { EnvironmentMachineIcon } from "../../project/EnvironmentMachineIcon";
-import { ConnectionStatusDot, connectionPhaseDotClassName } from "../../project/ConnectionStatusDot";
+import {
+  ConnectionStatusDot,
+  connectionPhaseDotClassName,
+} from "../../project/ConnectionStatusDot";
 import { AuthOrchestrationOperateScope, clampManagedRuntimeMode } from "@von/contracts";
 import { resolvePastedPath } from "@von/shared/path";
 import { useManagedPolicy } from "~/state/managedPolicy";
@@ -91,7 +95,10 @@ import { readEnvironmentScope } from "~/state/session";
 import { useSettingsScope } from "../layout/SettingsScopeContext";
 import { EnvironmentRow, useEnvironmentTransportLabel } from "../environments/EnvironmentRow";
 import { SettingsGroup } from "../layout/SettingsGroup";
-import { settingsScopeEnvironmentLabel, settingsScopeEnvironmentLabels } from "../layout/settingsScopeAxis";
+import {
+  settingsScopeEnvironmentLabel,
+  settingsScopeEnvironmentLabels,
+} from "../layout/settingsScopeAxis";
 import {
   WEBHOOK_SIGNATURE_DEFAULTS,
   changeDraftProject,
@@ -314,30 +321,6 @@ function WebhookFiltersField({
           </div>
         </div>
       ))}
-    </div>
-  );
-}
-
-function Field({
-  label,
-  hint,
-  htmlFor,
-  children,
-}: {
-  label: string;
-  hint?: string;
-  htmlFor?: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className="space-y-1.5">
-      <Label className="flex items-baseline justify-between" htmlFor={htmlFor}>
-        <span>{label}</span>
-        {hint ? (
-          <span className="font-normal text-2xs text-muted-foreground/80">{hint}</span>
-        ) : null}
-      </Label>
-      {children}
     </div>
   );
 }

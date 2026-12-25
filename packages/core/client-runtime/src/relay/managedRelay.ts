@@ -57,13 +57,13 @@ export interface ManagedRelayDpopProofInput {
   readonly accessToken?: string;
 }
 
-export class ManagedRelayDpopKeyLoadError extends Schema.TaggedError<ManagedRelayDpopKeyLoadError>()(
-  "ManagedRelayDpopKeyLoadError",
-  {
-    keyStore: Schema.Literals(["expo-secure-store", "indexed-db"]),
-    cause: Schema.Defect(),
-  },
-) {
+export class ManagedRelayDpopKeyLoadError extends Schema.TaggedError<
+  ManagedRelayDpopKeyLoadError,
+  { readonly brand: unique symbol }
+>()("ManagedRelayDpopKeyLoadError", {
+  keyStore: Schema.Literals(["expo-secure-store", "indexed-db"]),
+  cause: Schema.Defect(),
+}) {
   override get message(): string {
     return markedTextEnglish(this.i18nMessage);
   }
@@ -73,14 +73,14 @@ export class ManagedRelayDpopKeyLoadError extends Schema.TaggedError<ManagedRela
   }
 }
 
-export class ManagedRelayDpopProofCreationError extends Schema.TaggedError<ManagedRelayDpopProofCreationError>()(
-  "ManagedRelayDpopProofCreationError",
-  {
-    method: Schema.String,
-    url: Schema.String,
-    cause: Schema.Defect(),
-  },
-) {
+export class ManagedRelayDpopProofCreationError extends Schema.TaggedError<
+  ManagedRelayDpopProofCreationError,
+  { readonly brand: unique symbol }
+>()("ManagedRelayDpopProofCreationError", {
+  method: Schema.String,
+  url: Schema.String,
+  cause: Schema.Defect(),
+}) {
   override get message(): string {
     return `Could not create the relay DPoP proof for ${this.method} ${this.url}.`;
   }
@@ -148,14 +148,14 @@ const REQUEST_TIMED_OUT_TEXT: Record<ManagedRelayRequestActivity, string> = {
   "Relay Von Chat unlinking": msg("Relay Von Chat unlinking timed out."),
 };
 
-export class ManagedRelayRequestTimeoutError extends Schema.TaggedError<ManagedRelayRequestTimeoutError>()(
-  "ManagedRelayRequestTimeoutError",
-  {
-    activity: ManagedRelayRequestActivity,
-    timeoutMs: Schema.Number,
-    traceId: Schema.NullOr(Schema.String),
-  },
-) {
+export class ManagedRelayRequestTimeoutError extends Schema.TaggedError<
+  ManagedRelayRequestTimeoutError,
+  { readonly brand: unique symbol }
+>()("ManagedRelayRequestTimeoutError", {
+  activity: ManagedRelayRequestActivity,
+  timeoutMs: Schema.Number,
+  traceId: Schema.NullOr(Schema.String),
+}) {
   override get message(): string {
     return markedTextEnglish(this.i18nMessage);
   }
@@ -165,12 +165,12 @@ export class ManagedRelayRequestTimeoutError extends Schema.TaggedError<ManagedR
   }
 }
 
-export class ManagedRelayUrlInvalidError extends Schema.TaggedError<ManagedRelayUrlInvalidError>()(
-  "ManagedRelayUrlInvalidError",
-  {
-    relayUrl: Schema.String,
-  },
-) {
+export class ManagedRelayUrlInvalidError extends Schema.TaggedError<
+  ManagedRelayUrlInvalidError,
+  { readonly brand: unique symbol }
+>()("ManagedRelayUrlInvalidError", {
+  relayUrl: Schema.String,
+}) {
   override get message(): string {
     return markedTextEnglish(this.i18nMessage);
   }
@@ -246,17 +246,17 @@ const REQUEST_FAILED_TEXT: Record<
   },
 };
 
-export class ManagedRelayRequestFailedError extends Schema.TaggedError<ManagedRelayRequestFailedError>()(
-  "ManagedRelayRequestFailedError",
-  {
-    action: ManagedRelayRequestAction,
-    transportFailed: Schema.optionalKey(Schema.Boolean),
-    cause: Schema.Defect(),
-    relayError: Schema.optional(RelayProtectedError),
-    status: Schema.optional(Schema.Number),
-    traceId: Schema.optional(Schema.String),
-  },
-) {
+export class ManagedRelayRequestFailedError extends Schema.TaggedError<
+  ManagedRelayRequestFailedError,
+  { readonly brand: unique symbol }
+>()("ManagedRelayRequestFailedError", {
+  action: ManagedRelayRequestAction,
+  transportFailed: Schema.optionalKey(Schema.Boolean),
+  cause: Schema.Defect(),
+  relayError: Schema.optional(RelayProtectedError),
+  status: Schema.optional(Schema.Number),
+  traceId: Schema.optional(Schema.String),
+}) {
   override get message(): string {
     return markedTextEnglish(this.i18nMessage);
   }
@@ -269,13 +269,13 @@ export class ManagedRelayRequestFailedError extends Schema.TaggedError<ManagedRe
   }
 }
 
-export class ManagedRelayAccessTokenScopesUnexpectedError extends Schema.TaggedError<ManagedRelayAccessTokenScopesUnexpectedError>()(
-  "ManagedRelayAccessTokenScopesUnexpectedError",
-  {
-    requestedScopes: Schema.Array(RelayDpopAccessTokenScope),
-    grantedScope: Schema.String,
-  },
-) {
+export class ManagedRelayAccessTokenScopesUnexpectedError extends Schema.TaggedError<
+  ManagedRelayAccessTokenScopesUnexpectedError,
+  { readonly brand: unique symbol }
+>()("ManagedRelayAccessTokenScopesUnexpectedError", {
+  requestedScopes: Schema.Array(RelayDpopAccessTokenScope),
+  grantedScope: Schema.String,
+}) {
   override get message(): string {
     return markedTextEnglish(this.i18nMessage);
   }
@@ -285,14 +285,14 @@ export class ManagedRelayAccessTokenScopesUnexpectedError extends Schema.TaggedE
   }
 }
 
-export class ManagedRelayTokenProofCreationError extends Schema.TaggedError<ManagedRelayTokenProofCreationError>()(
-  "ManagedRelayTokenProofCreationError",
-  {
-    method: Schema.String,
-    url: Schema.String,
-    cause: Schema.Defect(),
-  },
-) {
+export class ManagedRelayTokenProofCreationError extends Schema.TaggedError<
+  ManagedRelayTokenProofCreationError,
+  { readonly brand: unique symbol }
+>()("ManagedRelayTokenProofCreationError", {
+  method: Schema.String,
+  url: Schema.String,
+  cause: Schema.Defect(),
+}) {
   override get message(): string {
     return markedTextEnglish(this.i18nMessage);
   }
@@ -302,14 +302,14 @@ export class ManagedRelayTokenProofCreationError extends Schema.TaggedError<Mana
   }
 }
 
-export class ManagedRelayRequestProofCreationError extends Schema.TaggedError<ManagedRelayRequestProofCreationError>()(
-  "ManagedRelayRequestProofCreationError",
-  {
-    method: Schema.String,
-    url: Schema.String,
-    cause: Schema.Defect(),
-  },
-) {
+export class ManagedRelayRequestProofCreationError extends Schema.TaggedError<
+  ManagedRelayRequestProofCreationError,
+  { readonly brand: unique symbol }
+>()("ManagedRelayRequestProofCreationError", {
+  method: Schema.String,
+  url: Schema.String,
+  cause: Schema.Defect(),
+}) {
   override get message(): string {
     return markedTextEnglish(this.i18nMessage);
   }

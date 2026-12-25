@@ -1,7 +1,11 @@
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { localEnvironmentIdAtom } from "../state/primaryEnvironment";
 import { themeServerSettingsAtom } from "../state/server";
-import { getThemeDefinition, singleAppearanceOf, subscribeToCustomThemes } from "../theme/themePalette";
+import {
+  getThemeDefinition,
+  singleAppearanceOf,
+  subscribeToCustomThemes,
+} from "../theme/themePalette";
 import { getThemeSnapshot, setAppearanceMode, setTheme } from "./useTheme";
 
 const APPLIED_DEFAULT_THEME_STORAGE_PREFIX = "deckcode:default-theme-applied:v2:";

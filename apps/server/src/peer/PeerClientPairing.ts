@@ -34,13 +34,13 @@ const ClientPairingApi = HttpApi.make(EnvironmentHttpApi.identifier)
   .annotateMerge(EnvironmentHttpApi.annotations);
 
 /** Why the linked environment will not mint a client pairing for this caller. */
-export class PeerClientPairingRefused extends Schema.TaggedError<PeerClientPairingRefused>()(
-  "PeerClientPairingRefused",
-  {
-    reason: Schema.Literals(["disabled", "not_a_full_access_link", "no_scopes", "policy"]),
-    message: Schema.String,
-  },
-) {}
+export class PeerClientPairingRefused extends Schema.TaggedError<
+  PeerClientPairingRefused,
+  { readonly brand: unique symbol }
+>()("PeerClientPairingRefused", {
+  reason: Schema.Literals(["disabled", "not_a_full_access_link", "no_scopes", "policy"]),
+  message: Schema.String,
+}) {}
 
 /**
  * The linked side: mints a one-time pairing credential for a client of the environment that
@@ -102,9 +102,9 @@ const makeIssuer = Effect.gen(function* () {
         message: PeerLinks.LINKED_ENVIRONMENTS_OFF,
       });
     }
-    // A full-access link's agents already run as this machine's user and could run
-    // `deck auth pairing create` themselves, so minting here adds no power. Any lower link would
-    // gain more than it holds, and so would one an administrator's ceiling holds below full access.
+    // A full-access link's agents already run as this machine's user, so minting here adds no
+    // power. Any lower link would gain more than it holds, and so would one an administrator's
+    // ceiling holds below full access.
     if (
       !caller.peerLink ||
       caller.access !== "full-access" ||

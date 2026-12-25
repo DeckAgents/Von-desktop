@@ -6,7 +6,10 @@ import type { PreviewFailureCode } from "./previewFailureMessages";
 export type PreviewFailure = { readonly message: string; readonly code?: PreviewFailureCode };
 
 /** Thrown where catalogs are not loaded (workers); the window shows `previewFailureText`. */
-export class PreviewError extends Schema.TaggedError<PreviewError>()("PreviewError", {
+export class PreviewError extends Schema.TaggedError<
+  PreviewError,
+  { readonly brand: unique symbol }
+>()("PreviewError", {
   code: Schema.declare((value: unknown): value is PreviewFailureCode => typeof value === "string"),
 }) {}
 

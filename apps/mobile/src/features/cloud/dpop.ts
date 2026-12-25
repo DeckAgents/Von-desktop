@@ -14,7 +14,10 @@ import { DpopProof } from "@von/client-runtime/relay";
 import { DpopPublicJwk } from "@von/shared/dpopCommon";
 import * as Layer from "effect/Layer";
 
-export class CloudDpopError extends Schema.TaggedError<CloudDpopError>()("CloudDpopError", {
+export class CloudDpopError extends Schema.TaggedError<
+  CloudDpopError,
+  { readonly brand: unique symbol }
+>()("CloudDpopError", {
   message: Schema.String,
   cause: Schema.optional(Schema.Defect()),
 }) {}

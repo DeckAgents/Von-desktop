@@ -28,7 +28,10 @@ import { defaultProjectFallbackReadyAtom } from "../state/projects";
 import { environmentPresentations } from "../state/presentation";
 import { primaryEnvironmentIdAtom } from "../state/primaryEnvironment";
 import { readEnvironmentScope } from "../state/session";
-import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../stores/terminalUiStateStore";
+import {
+  selectThreadTerminalUiState,
+  useTerminalUiStateStore,
+} from "../stores/terminalUiStateStore";
 import { useThreadSelectionStore } from "../stores/threadSelectionStore";
 import { resolveThreadRouteTarget } from "../utils/threadRoutes";
 import { useUiStateStore } from "../stores/uiStateStore";

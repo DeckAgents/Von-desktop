@@ -17,10 +17,10 @@ export const allowedHosts = Config.String(ALLOWED_HOSTS_ENV).pipe(
   Config.map((value) => value.split(",").filter((host) => host.trim() !== "")),
 );
 
-export class WebhookAddressRejected extends Schema.TaggedError<WebhookAddressRejected>()(
-  "WebhookAddressRejected",
-  { message: Schema.String },
-) {}
+export class WebhookAddressRejected extends Schema.TaggedError<
+  WebhookAddressRejected,
+  { readonly brand: unique symbol }
+>()("WebhookAddressRejected", { message: Schema.String }) {}
 
 // The IANA special-purpose ranges that are not globally reachable. An IPv6 address must also be
 // in global unicast (2000::/3), which leaves out every form that embeds an IPv4 address. Two

@@ -106,7 +106,10 @@ import {
 import { UnifiedSettings } from "@von/contracts/settings";
 
 const isElementContextDetails = Schema.is(ElementContextDetails);
-import { ReviewCommentContextSchema, type ReviewCommentContext } from "../utils/reviewCommentContext";
+import {
+  ReviewCommentContextSchema,
+  type ReviewCommentContext,
+} from "../utils/reviewCommentContext";
 const isRuntimeMode = Schema.is(RuntimeMode);
 const isProviderDriverKind = Schema.is(ProviderDriverKind);
 const isReviewCommentContext = Schema.is(ReviewCommentContextSchema);

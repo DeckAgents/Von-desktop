@@ -34,10 +34,6 @@ import * as ThreadCommandExecutor from "../orchestration-v2/ThreadCommandExecuto
 
 const IMPORT_EVENT_PREFIX = "import-snapshot:v1";
 
-function dateTime(value: string): DateTime.Utc {
-  return DateTime.makeUnsafe(value);
-}
-
 /** Deterministic thread id -> re-imports converge, no separate dedupe table. */
 export function importThreadId(source: string, externalId: string): ThreadId {
   const safeSource = source.replace(/[^a-zA-Z0-9._-]/g, "_");
@@ -216,8 +212,8 @@ const make = Effect.gen(function* () {
   ) {
     const { thread } = target;
     const threadId = importThreadId(thread.source, thread.externalId);
-    const createdAt = dateTime(thread.createdAt);
-    const updatedAt = dateTime(thread.updatedAt);
+    const createdAt = DateTime.makeUnsafe(thread.createdAt);
+    const updatedAt = DateTime.makeUnsafe(thread.updatedAt);
 
     // Idempotent: skip if unchanged and no runs.
     const existing = yield* Effect.option(
@@ -288,7 +284,7 @@ const make = Effect.gen(function* () {
           threadId,
           index,
           message,
-          at: message.at !== undefined ? dateTime(message.at) : updatedAt,
+          at: message.at !== undefined ? DateTime.makeUnsafe(message.at) : updatedAt,
         }),
       ),
     ];

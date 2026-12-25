@@ -119,12 +119,12 @@ export const ConnectorCapabilitiesResult = Schema.Struct({
 });
 export type ConnectorCapabilitiesResult = typeof ConnectorCapabilitiesResult.Type;
 
-export class CustomizeRpcError extends Schema.TaggedError<CustomizeRpcError>()(
-  "CustomizeRpcError",
-  {
-    message: Schema.String,
-  },
-) {}
+export class CustomizeRpcError extends Schema.TaggedError<
+  CustomizeRpcError,
+  { readonly brand: unique symbol }
+>()("CustomizeRpcError", {
+  message: Schema.String,
+}) {}
 
 export const SkillScope = Schema.Literals(["global", "project", "builtin"]);
 export type SkillScope = typeof SkillScope.Type;

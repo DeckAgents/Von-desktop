@@ -5,11 +5,7 @@ import { ThreadContextDragGhost } from "../chat/workspace/ThreadContextDragGhost
 import { threadPullRequestLinkMode } from "@von/client-runtime/thread-pull-request-compatibility";
 import { visibleThreadPullRequests } from "@von/shared/threadPullRequests";
 
-import {
-  scopedThreadKey,
-  scopeProjectRef,
-  scopeThreadRef,
-} from "@von/client-runtime/environment";
+import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@von/client-runtime/environment";
 import {
   canCreateProjectInEnvironment,
   getCloneDestinationBrowsePath,
@@ -288,7 +284,10 @@ import { CommandDialog, CommandDialogPopup, CommandFooterAction } from "../ui/co
 import { Button } from "../ui/button";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import { suggestAppAccessForRemote } from "../system/sourceControlAppAccessToast";
-import { ComposerHandleContext, useComposerHandleContext } from "../../composer/composerHandleContext";
+import {
+  ComposerHandleContext,
+  useComposerHandleContext,
+} from "../../composer/composerHandleContext";
 import type { ChatComposerHandle } from "../chat/workspace/ChatComposer";
 import {
   isPickableProjectMember,
