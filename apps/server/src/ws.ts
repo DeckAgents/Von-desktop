@@ -86,7 +86,6 @@ import {
   type OrchestrationV2ShellStreamItem,
   type OrchestrationV2ThreadStreamItem,
   type ApplicationStoredEvent,
-  type ApplicationMemoryFactSavedEvent,
   type ProjectEntriesFailure,
   type ProjectFileFailure,
   type ProjectFileOperation,
@@ -122,7 +121,6 @@ import {
   type ChatDocumentContainer,
   ChatDocumentRequestError,
   DEFAULT_CHAT_CONTAINER_TITLE,
-  type MemoryFactView,
   MemoryRequestError,
   type PullRequestRef,
   WS_METHODS,
@@ -203,8 +201,7 @@ import {
 import { dedupeSnapshotBodies } from "@von/shared/orchestrationV2DedupedBodies";
 import * as ProjectStore from "./orchestration-v2/ProjectStore.ts";
 import * as ChatDocumentStore from "./documents/ChatDocumentStore.ts";
-import * as ChatMemoryStore from "./memory/ChatMemoryStore.ts";
-import { isReconfirmDue } from "./memory/MemoryPrecision.ts";
+import * as MemoryStore from "./memory/MemoryStore.ts";
 import * as ResearchService from "./research/ResearchService.ts";
 import * as NeedsYouService from "./review/NeedsYouService.ts";
 import * as SafetyService from "./skills/SafetyService.ts";
@@ -1487,56 +1484,17 @@ export const subscribeOrchestrationV2Shell = Effect.fn("ws.orchestrationV2.subsc
   },
 );
 
-const isMemoryFactSavedStoredEvent = (
-  stored: ApplicationStoredEvent,
-): stored is ApplicationMemoryFactSavedEvent =>
-  "aggregateKind" in stored &&
-  stored.aggregateKind === "project" &&
-  stored.type === "project.memory-fact-saved";
-
-const toMemoryRequestError = (operation: string) => (cause: unknown) =>
-  new MemoryRequestError({
-    operation,
-    detail: cause instanceof Error ? cause.message : "The memory store request failed.",
-  });
-
 const toChatDocumentRequestError = (operation: string) => (cause: unknown) =>
   new ChatDocumentRequestError({
     operation,
     detail: cause instanceof Error ? cause.message : "The chat document store request failed.",
   });
 
-/** Keeps storage internals out of the wire; the settings page only renders the readable fields. */
-const toMemoryFactView = (
-  fact: ChatMemoryStore.MemoryFactRecord,
-  containerTitles: ReadonlyMap<ProjectId, string>,
-  nowMs?: number,
-): MemoryFactView => ({
-  factId: fact.factId,
-  text: fact.text,
-  scope: fact.scope,
-  ownerProjectId: fact.ownerProjectId,
-  containerTitle:
-    fact.ownerProjectId === null ? null : (containerTitles.get(fact.ownerProjectId) ?? null),
-  category: fact.category,
-  source: fact.source,
-  confidence: fact.confidence,
-  pinned: fact.pinned,
-  sensitive: fact.sensitive,
-  sourceLabel: fact.sourceLabel,
-  learnedAt: fact.learnedAt,
-  lastUsedAt: fact.lastUsedAt,
-  stale: fact.stale,
-  ...(nowMs !== undefined ? { reconfirmDue: isReconfirmDue(fact, nowMs) } : {}),
-});
-
-const toMemorySettingsState = (settings: ChatMemoryStore.ChatMemorySettings) => ({
-  enabled: settings.enabled,
-  learnAboutMe: settings.learnAboutMe,
-  learnProjectFacts: settings.learnProjectFacts,
-  askBeforeSaving: settings.askBeforeSaving,
-  categoryToggles: settings.categoryToggles,
-});
+const toMemoryRequestError = (operation: string) => (cause: unknown) =>
+  new MemoryRequestError({
+    operation,
+    detail: cause instanceof Error ? cause.message : "The memory store request failed.",
+  });
 
 export const layerWsRpc = (
   currentSession: EnvironmentAuth.AuthenticatedSession,
@@ -1560,11 +1518,6 @@ export const layerWsRpc = (
       >();
       const applicationEvents = yield* OrchestrationEventStore.OrchestrationEventStore;
       const projectStore = yield* ProjectStore.ProjectStoreV2;
-      // The memory store is stateless SQL over the same connection; built per socket it shares the
-      // engine's own layer semantics without re-wiring the server-wide composition.
-      const chatMemory = yield* ChatMemoryStore.make.pipe(
-        Effect.provideService(SqlClient.SqlClient, sql),
-      );
       const needsYou = yield* NeedsYouService.make.pipe(
         Effect.provideService(SqlClient.SqlClient, sql),
       );
@@ -1578,6 +1531,9 @@ export const layerWsRpc = (
         Effect.provideService(SqlClient.SqlClient, sql),
       );
       const chatDocuments = yield* ChatDocumentStore.make.pipe(
+        Effect.provideService(SqlClient.SqlClient, sql),
+      );
+      const memoryStore = yield* MemoryStore.make.pipe(
         Effect.provideService(SqlClient.SqlClient, sql),
       );
       const projectService = yield* ProjectService.ProjectService;
@@ -2152,46 +2108,6 @@ export const layerWsRpc = (
         return yield* mutateProjectWithClone(projectService, projectCloneTracker, mutation);
       });
 
-      const listMemoryFacts = Effect.fn("ws.memoryListFacts")(function* () {
-        const facts = yield* chatMemory.listFacts();
-        const ownerProjectIds = [
-          ...new Set(
-            facts.flatMap((fact) => (fact.ownerProjectId === null ? [] : [fact.ownerProjectId])),
-          ),
-        ];
-        const containers =
-          ownerProjectIds.length === 0
-            ? []
-            : yield* projectStore.list({ projectIds: ownerProjectIds });
-        const containerTitles = new Map(containers.map((row) => [row.projectId, row.title]));
-        return { facts: facts.map((fact) => toMemoryFactView(fact, containerTitles)) };
-      });
-
-      const exportMemoryAll = Effect.fn("ws.memoryExportAll")(function* () {
-        const profile = yield* chatMemory.getProfile();
-        const facts = yield* chatMemory.listFacts();
-        const history = yield* chatMemory.listHistory();
-        const ownerProjectIds = [
-          ...new Set(
-            [...facts, ...history].flatMap((f) =>
-              f.ownerProjectId === null ? [] : [f.ownerProjectId],
-            ),
-          ),
-        ];
-        const containers =
-          ownerProjectIds.length === 0
-            ? []
-            : yield* projectStore.list({ projectIds: ownerProjectIds });
-        const containerTitles = new Map(containers.map((row) => [row.projectId, row.title]));
-        const now = yield* DateTime.now;
-        return {
-          exportedAt: DateTime.formatIso(now),
-          profile,
-          facts: facts.map((fact) => toMemoryFactView(fact, containerTitles)),
-          history: history.map((fact) => toMemoryFactView(fact, containerTitles)),
-        };
-      });
-
       const listChatDocuments = Effect.fn("ws.chatDocumentsList")(function* () {
         const rows = yield* chatDocuments.listAllLive();
         // Guardrail: Markdown files are only shown in Artifacts when created in Chat mode.
@@ -2368,106 +2284,6 @@ export const layerWsRpc = (
         [WS_METHODS.skillsImport]: (input) => skills.importFromUrl(input),
         [WS_METHODS.skillsDelete]: (input) => skills.delete(input),
         [WS_METHODS.skillsMarketplaceList]: (input) => skills.listMarketplace(input),
-        [WS_METHODS.memoryListFacts]: () =>
-          listMemoryFacts().pipe(Effect.mapError(toMemoryRequestError(WS_METHODS.memoryListFacts))),
-        [WS_METHODS.memoryDeleteFact]: (input) =>
-          chatMemory.deleteFact(input.factId).pipe(
-            Effect.map((deleted) => ({ deleted })),
-            Effect.mapError(toMemoryRequestError(WS_METHODS.memoryDeleteFact)),
-          ),
-        [WS_METHODS.memoryUpdateFact]: (input) =>
-          chatMemory
-            .updateFact({
-              factId: input.factId,
-              text: input.text,
-              ...(input.category === undefined ? {} : { category: input.category }),
-            })
-            .pipe(
-              Effect.map((updated) => ({ updated })),
-              Effect.mapError(toMemoryRequestError(WS_METHODS.memoryUpdateFact)),
-            ),
-        [WS_METHODS.memoryPinFact]: (input) =>
-          chatMemory.pinFact({ factId: input.factId, pinned: input.pinned }).pipe(
-            Effect.map((updated) => ({ updated })),
-            Effect.mapError(toMemoryRequestError(WS_METHODS.memoryPinFact)),
-          ),
-        [WS_METHODS.memoryForgetEverything]: () =>
-          chatMemory.forgetEverything().pipe(
-            Effect.map((forgotten) => ({ forgotten })),
-            Effect.mapError(toMemoryRequestError(WS_METHODS.memoryForgetEverything)),
-          ),
-        [WS_METHODS.memoryGetSettings]: () =>
-          chatMemory
-            .getSettings()
-            .pipe(
-              Effect.map(toMemorySettingsState),
-              Effect.mapError(toMemoryRequestError(WS_METHODS.memoryGetSettings)),
-            ),
-        [WS_METHODS.memorySetEnabled]: (input) =>
-          chatMemory
-            .setEnabled(input.enabled)
-            .pipe(
-              Effect.andThen(chatMemory.getSettings()),
-              Effect.map(toMemorySettingsState),
-              Effect.mapError(toMemoryRequestError(WS_METHODS.memorySetEnabled)),
-            ),
-        [WS_METHODS.memoryUpdateSettings]: (input) =>
-          chatMemory
-            .updateSettings(input)
-            .pipe(
-              Effect.map(toMemorySettingsState),
-              Effect.mapError(toMemoryRequestError(WS_METHODS.memoryUpdateSettings)),
-            ),
-        [WS_METHODS.memoryGetProfile]: () =>
-          chatMemory
-            .getProfile()
-            .pipe(Effect.mapError(toMemoryRequestError(WS_METHODS.memoryGetProfile))),
-        [WS_METHODS.memoryUpdateProfile]: (input) =>
-          chatMemory
-            .updateProfile(input)
-            .pipe(Effect.mapError(toMemoryRequestError(WS_METHODS.memoryUpdateProfile))),
-        [WS_METHODS.memoryExportAll]: () =>
-          exportMemoryAll().pipe(Effect.mapError(toMemoryRequestError(WS_METHODS.memoryExportAll))),
-        [WS_METHODS.memoryListSuggestions]: () =>
-          chatMemory.listSuggestions().pipe(
-            Effect.map((suggestions) => ({ suggestions })),
-            Effect.mapError(toMemoryRequestError(WS_METHODS.memoryListSuggestions)),
-          ),
-        [WS_METHODS.memoryAcceptSuggestion]: (input) =>
-          chatMemory
-            .acceptSuggestion({
-              suggestionId: input.suggestionId,
-              ...(input.text === undefined ? {} : { text: input.text }),
-            })
-            .pipe(
-              Effect.map((accepted) => ({ accepted })),
-              Effect.mapError(toMemoryRequestError(WS_METHODS.memoryAcceptSuggestion)),
-            ),
-        [WS_METHODS.memoryRejectSuggestion]: (input) =>
-          chatMemory.rejectSuggestion(input.suggestionId).pipe(
-            Effect.map((rejected) => ({ rejected })),
-            Effect.mapError(toMemoryRequestError(WS_METHODS.memoryRejectSuggestion)),
-          ),
-        [WS_METHODS.memoryGetGuidedProfile]: () =>
-          chatMemory
-            .getGuidedProfile()
-            .pipe(Effect.mapError(toMemoryRequestError(WS_METHODS.memoryGetGuidedProfile))),
-        [WS_METHODS.memorySaveGuidedProfile]: (input) =>
-          chatMemory
-            .saveGuidedProfile(input)
-            .pipe(Effect.mapError(toMemoryRequestError(WS_METHODS.memorySaveGuidedProfile))),
-        // Live-only by default: the "Remembered" note is a transient first-use line, not a replay
-        // of history; a client that needs history passes an explicit `afterSequence`.
-        [WS_METHODS.memorySubscribeSaved]: (input) =>
-          Stream.unwrap(
-            Effect.gen(function* () {
-              const afterSequence =
-                input.afterSequence ?? (yield* applicationEvents.latestApplicationSequence);
-              return applicationEvents
-                .streamApplicationEvents({ afterSequence })
-                .pipe(Stream.filter(isMemoryFactSavedStoredEvent));
-            }),
-          ).pipe(Stream.mapError(toMemoryRequestError(WS_METHODS.memorySubscribeSaved))),
         [WS_METHODS.chatDocumentsList]: () =>
           listChatDocuments().pipe(
             Effect.mapError(toChatDocumentRequestError(WS_METHODS.chatDocumentsList)),
@@ -2476,6 +2292,30 @@ export const layerWsRpc = (
           chatDocuments.softDelete(input.documentId).pipe(
             Effect.map((deleted) => ({ deleted })),
             Effect.mapError(toChatDocumentRequestError(WS_METHODS.chatDocumentsDelete)),
+          ),
+        [WS_METHODS.memoryList]: (input) =>
+          Effect.all({
+            enabled: memoryStore.isEnabled(),
+            memories: memoryStore.list(input),
+          }).pipe(Effect.mapError(toMemoryRequestError(WS_METHODS.memoryList))),
+        [WS_METHODS.memorySave]: (input) =>
+          memoryStore
+            .save({ ...input, source: "user" })
+            .pipe(Effect.mapError(toMemoryRequestError(WS_METHODS.memorySave))),
+        [WS_METHODS.memoryDelete]: (input) =>
+          memoryStore.remove(input.id).pipe(
+            Effect.map((deleted) => ({ deleted })),
+            Effect.mapError(toMemoryRequestError(WS_METHODS.memoryDelete)),
+          ),
+        [WS_METHODS.memoryClear]: () =>
+          memoryStore.clear().pipe(
+            Effect.map((deletedCount) => ({ deletedCount })),
+            Effect.mapError(toMemoryRequestError(WS_METHODS.memoryClear)),
+          ),
+        [WS_METHODS.memorySetEnabled]: (input) =>
+          memoryStore.setEnabled(input.enabled).pipe(
+            Effect.map((enabled) => ({ enabled })),
+            Effect.mapError(toMemoryRequestError(WS_METHODS.memorySetEnabled)),
           ),
         [WS_METHODS.reviewInboxList]: () => needsYou.listItems(),
         [WS_METHODS.reviewInboxApprove]: (input) => needsYou.approve(input.reviewId),

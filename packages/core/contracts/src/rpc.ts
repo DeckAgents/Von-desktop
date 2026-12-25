@@ -488,29 +488,17 @@ import {
   ChatDocumentListInput,
   ChatDocumentListResult,
   ChatDocumentRequestError,
-  MemoryAcceptSuggestionInput,
-  MemoryAcceptSuggestionResult,
-  MemoryDeleteFactResult,
-  MemoryExportResult,
-  MemoryForgetEverythingResult,
-  MemoryGuidedProfileState,
-  MemoryListFactsResult,
-  MemoryListSuggestionsResult,
-  MemoryPinFactInput,
-  MemoryPinFactResult,
-  MemoryProfile,
-  MemoryRejectSuggestionInput,
-  MemoryRejectSuggestionResult,
+  MemoryClearResult,
+  MemoryDeleteInput,
+  MemoryDeleteResult,
+  MemoryListInput,
+  MemoryListResult,
   MemoryRequestError,
+  MemorySaveInput,
+  MemorySaveResult,
   MemorySetEnabledInput,
-  MemorySettingsState,
-  MemorySubscribeSavedInput,
-  MemoryUpdateFactInput,
-  MemoryUpdateFactResult,
-  MemoryUpdateSettingsInput,
-  MemoryFactId,
+  MemorySetEnabledResult,
 } from "./chatSide.ts";
-import { ApplicationMemoryFactSavedEvent } from "./applicationEvent.ts";
 import {
   ProjectUnderstandingError,
   ProjectUnderstandingQueryInput,
@@ -882,23 +870,6 @@ export const WS_METHODS = {
   skillsDelete: "skills.delete",
   skillsMarketplaceList: "skills.marketplaceList",
 
-  memoryListFacts: "memory.listFacts",
-  memoryDeleteFact: "memory.deleteFact",
-  memoryUpdateFact: "memory.updateFact",
-  memoryPinFact: "memory.pinFact",
-  memoryForgetEverything: "memory.forgetEverything",
-  memoryGetSettings: "memory.getSettings",
-  memorySetEnabled: "memory.setEnabled",
-  memoryUpdateSettings: "memory.updateSettings",
-  memoryGetProfile: "memory.getProfile",
-  memoryUpdateProfile: "memory.updateProfile",
-  memoryExportAll: "memory.exportAll",
-  memoryListSuggestions: "memory.listSuggestions",
-  memoryAcceptSuggestion: "memory.acceptSuggestion",
-  memoryRejectSuggestion: "memory.rejectSuggestion",
-  memoryGetGuidedProfile: "memory.getGuidedProfile",
-  memorySaveGuidedProfile: "memory.saveGuidedProfile",
-  memorySubscribeSaved: "memory.subscribeSaved",
   reviewInboxList: "reviewInbox.list",
   reviewInboxApprove: "reviewInbox.approve",
   reviewInboxRequestFix: "reviewInbox.requestFix",
@@ -921,6 +892,12 @@ export const WS_METHODS = {
 
   chatDocumentsList: "chatDocuments.list",
   chatDocumentsDelete: "chatDocuments.delete",
+
+  memoryList: "memory.list",
+  memorySave: "memory.save",
+  memoryDelete: "memory.delete",
+  memoryClear: "memory.clear",
+  memorySetEnabled: "memory.setEnabled",
 
   sourceControlLookupRepository: "sourceControl.lookupRepository",
   sourceControlCloneRepository: "sourceControl.cloneRepository",
@@ -3064,102 +3041,6 @@ const WsSubscribeResourceTelemetryRpc = Rpc.make(WS_METHODS.subscribeResourceTel
   stream: true,
 });
 
-const WsMemoryListFactsRpc = Rpc.make(WS_METHODS.memoryListFacts, {
-  payload: Schema.Struct({}),
-  success: MemoryListFactsResult,
-  error: Schema.Union([MemoryRequestError, EnvironmentAuthorizationError]),
-});
-
-const WsMemoryDeleteFactRpc = Rpc.make(WS_METHODS.memoryDeleteFact, {
-  payload: Schema.Struct({ factId: MemoryFactId }),
-  success: MemoryDeleteFactResult,
-  error: Schema.Union([MemoryRequestError, EnvironmentAuthorizationError]),
-});
-
-const WsMemoryForgetEverythingRpc = Rpc.make(WS_METHODS.memoryForgetEverything, {
-  payload: Schema.Struct({}),
-  success: MemoryForgetEverythingResult,
-  error: Schema.Union([MemoryRequestError, EnvironmentAuthorizationError]),
-});
-
-const WsMemoryGetSettingsRpc = Rpc.make(WS_METHODS.memoryGetSettings, {
-  payload: Schema.Struct({}),
-  success: MemorySettingsState,
-  error: Schema.Union([MemoryRequestError, EnvironmentAuthorizationError]),
-});
-
-const WsMemorySetEnabledRpc = Rpc.make(WS_METHODS.memorySetEnabled, {
-  payload: MemorySetEnabledInput,
-  success: MemorySettingsState,
-  error: Schema.Union([MemoryRequestError, EnvironmentAuthorizationError]),
-});
-
-const WsMemoryUpdateSettingsRpc = Rpc.make(WS_METHODS.memoryUpdateSettings, {
-  payload: MemoryUpdateSettingsInput,
-  success: MemorySettingsState,
-  error: Schema.Union([MemoryRequestError, EnvironmentAuthorizationError]),
-});
-
-const WsMemoryUpdateFactRpc = Rpc.make(WS_METHODS.memoryUpdateFact, {
-  payload: MemoryUpdateFactInput,
-  success: MemoryUpdateFactResult,
-  error: Schema.Union([MemoryRequestError, EnvironmentAuthorizationError]),
-});
-
-const WsMemoryPinFactRpc = Rpc.make(WS_METHODS.memoryPinFact, {
-  payload: MemoryPinFactInput,
-  success: MemoryPinFactResult,
-  error: Schema.Union([MemoryRequestError, EnvironmentAuthorizationError]),
-});
-
-const WsMemoryGetProfileRpc = Rpc.make(WS_METHODS.memoryGetProfile, {
-  payload: Schema.Struct({}),
-  success: MemoryProfile,
-  error: Schema.Union([MemoryRequestError, EnvironmentAuthorizationError]),
-});
-
-const WsMemoryUpdateProfileRpc = Rpc.make(WS_METHODS.memoryUpdateProfile, {
-  payload: MemoryProfile,
-  success: MemoryProfile,
-  error: Schema.Union([MemoryRequestError, EnvironmentAuthorizationError]),
-});
-
-const WsMemoryExportAllRpc = Rpc.make(WS_METHODS.memoryExportAll, {
-  payload: Schema.Struct({}),
-  success: MemoryExportResult,
-  error: Schema.Union([MemoryRequestError, EnvironmentAuthorizationError]),
-});
-
-const WsMemoryListSuggestionsRpc = Rpc.make(WS_METHODS.memoryListSuggestions, {
-  payload: Schema.Struct({}),
-  success: MemoryListSuggestionsResult,
-  error: Schema.Union([MemoryRequestError, EnvironmentAuthorizationError]),
-});
-
-const WsMemoryAcceptSuggestionRpc = Rpc.make(WS_METHODS.memoryAcceptSuggestion, {
-  payload: MemoryAcceptSuggestionInput,
-  success: MemoryAcceptSuggestionResult,
-  error: Schema.Union([MemoryRequestError, EnvironmentAuthorizationError]),
-});
-
-const WsMemoryRejectSuggestionRpc = Rpc.make(WS_METHODS.memoryRejectSuggestion, {
-  payload: MemoryRejectSuggestionInput,
-  success: MemoryRejectSuggestionResult,
-  error: Schema.Union([MemoryRequestError, EnvironmentAuthorizationError]),
-});
-
-const WsMemoryGetGuidedProfileRpc = Rpc.make(WS_METHODS.memoryGetGuidedProfile, {
-  payload: Schema.Struct({}),
-  success: MemoryGuidedProfileState,
-  error: Schema.Union([MemoryRequestError, EnvironmentAuthorizationError]),
-});
-
-const WsMemorySaveGuidedProfileRpc = Rpc.make(WS_METHODS.memorySaveGuidedProfile, {
-  payload: MemoryGuidedProfileState,
-  success: MemoryGuidedProfileState,
-  error: Schema.Union([MemoryRequestError, EnvironmentAuthorizationError]),
-});
-
 const WsReviewInboxListRpc = Rpc.make(WS_METHODS.reviewInboxList, {
   payload: Schema.Struct({}),
   success: ReviewInboxListResult,
@@ -3274,14 +3155,6 @@ const WsProjectUnderstandingQueryRpc = Rpc.make(WS_METHODS.projectUnderstandingQ
   error: Schema.Union([ProjectUnderstandingError, EnvironmentAuthorizationError]),
 });
 
-/** The `project.memory-fact-saved` events, for the in-chat "Remembered" line. */
-const WsMemorySubscribeSavedRpc = Rpc.make(WS_METHODS.memorySubscribeSaved, {
-  payload: MemorySubscribeSavedInput,
-  success: ApplicationMemoryFactSavedEvent,
-  error: Schema.Union([MemoryRequestError, EnvironmentAuthorizationError]),
-  stream: true,
-});
-
 const WsChatDocumentsListRpc = Rpc.make(WS_METHODS.chatDocumentsList, {
   payload: ChatDocumentListInput,
   success: ChatDocumentListResult,
@@ -3292,6 +3165,36 @@ const WsChatDocumentsDeleteRpc = Rpc.make(WS_METHODS.chatDocumentsDelete, {
   payload: ChatDocumentDeleteInput,
   success: ChatDocumentDeleteResult,
   error: Schema.Union([ChatDocumentRequestError, EnvironmentAuthorizationError]),
+});
+
+const WsMemoryListRpc = Rpc.make(WS_METHODS.memoryList, {
+  payload: MemoryListInput,
+  success: MemoryListResult,
+  error: Schema.Union([MemoryRequestError, EnvironmentAuthorizationError]),
+});
+
+const WsMemorySaveRpc = Rpc.make(WS_METHODS.memorySave, {
+  payload: MemorySaveInput,
+  success: MemorySaveResult,
+  error: Schema.Union([MemoryRequestError, EnvironmentAuthorizationError]),
+});
+
+const WsMemoryDeleteRpc = Rpc.make(WS_METHODS.memoryDelete, {
+  payload: MemoryDeleteInput,
+  success: MemoryDeleteResult,
+  error: Schema.Union([MemoryRequestError, EnvironmentAuthorizationError]),
+});
+
+const WsMemoryClearRpc = Rpc.make(WS_METHODS.memoryClear, {
+  payload: Schema.Struct({}),
+  success: MemoryClearResult,
+  error: Schema.Union([MemoryRequestError, EnvironmentAuthorizationError]),
+});
+
+const WsMemorySetEnabledRpc = Rpc.make(WS_METHODS.memorySetEnabled, {
+  payload: MemorySetEnabledInput,
+  success: MemorySetEnabledResult,
+  error: Schema.Union([MemoryRequestError, EnvironmentAuthorizationError]),
 });
 
 export class RpcScopeAuthorization extends RpcMiddleware.Service<RpcScopeAuthorization>()(
@@ -3339,23 +3242,6 @@ export const WsRpcGroup = RpcGroup.make(
   WsSkillsImportRpc,
   WsSkillsDeleteRpc,
   WsSkillsMarketplaceListRpc,
-  WsMemoryListFactsRpc,
-  WsMemoryDeleteFactRpc,
-  WsMemoryUpdateFactRpc,
-  WsMemoryPinFactRpc,
-  WsMemoryForgetEverythingRpc,
-  WsMemoryGetSettingsRpc,
-  WsMemorySetEnabledRpc,
-  WsMemoryUpdateSettingsRpc,
-  WsMemoryGetProfileRpc,
-  WsMemoryUpdateProfileRpc,
-  WsMemoryExportAllRpc,
-  WsMemoryListSuggestionsRpc,
-  WsMemoryAcceptSuggestionRpc,
-  WsMemoryRejectSuggestionRpc,
-  WsMemoryGetGuidedProfileRpc,
-  WsMemorySaveGuidedProfileRpc,
-  WsMemorySubscribeSavedRpc,
   WsReviewInboxListRpc,
   WsReviewInboxApproveRpc,
   WsReviewInboxRequestFixRpc,
@@ -3377,6 +3263,11 @@ export const WsRpcGroup = RpcGroup.make(
   WsProjectUnderstandingQueryRpc,
   WsChatDocumentsListRpc,
   WsChatDocumentsDeleteRpc,
+  WsMemoryListRpc,
+  WsMemorySaveRpc,
+  WsMemoryDeleteRpc,
+  WsMemoryClearRpc,
+  WsMemorySetEnabledRpc,
   WsGuestShareCreateRpc,
   WsServerProbeRpc,
   WsServerGetConfigRpc,

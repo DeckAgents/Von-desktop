@@ -47,7 +47,7 @@ import {
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
 import * as McpToolAccess from "../../McpToolAccess.ts";
 import * as OrchestrationMcp from "../../OrchestratorMcpService.ts";
-import * as ProjectMemoryStore from "../../../orchestration-v2/ProjectMemoryStore.ts";
+import * as MemoryStore from "../../../memory/MemoryStore.ts";
 import { newCommandId, readCaller, resolveProjectId, unavailable } from "../../threadAccess.ts";
 import { ProjectToolkit } from "./tools.ts";
 
@@ -665,53 +665,56 @@ export const layer = McpToolAccess.toLayer(ProjectToolkit, {
     // An existing destination is never adopted.
     { linkedCallers: "allowed" },
   ),
-  deck_memory_search: McpToolAccess.reads((input) =>
+  memory_search: McpToolAccess.reads((input) =>
     Effect.gen(function* () {
       const context = yield* readCaller();
-      const projectId = yield* resolveProjectId(context, input.projectId);
-      const memories = yield* ProjectMemoryStore.ProjectMemoryStore;
-      const results = yield* memories
+      const projectId = Option.getOrUndefined(
+        yield* Effect.option(resolveProjectId(context, input.projectId)),
+      );
+      const memory = yield* MemoryStore.MemoryStore;
+      const memories = yield* memory
         .search({
-          projectId,
+          ...(projectId === undefined ? {} : { projectId }),
           ...(input.query === undefined ? {} : { query: input.query }),
-          ...(input.kind === undefined ? {} : { kinds: [input.kind] }),
           ...(input.limit === undefined ? {} : { limit: input.limit }),
         })
         .pipe(Effect.mapError(unavailable));
-      return { memories: results };
+      return { memories };
     }),
   ),
-  deck_memory_upsert: McpToolAccess.writes(
+  memory_save: McpToolAccess.writes(
     (input) =>
       Effect.gen(function* () {
+        const memory = yield* MemoryStore.MemoryStore;
+        const enabled = yield* memory.isEnabled().pipe(Effect.mapError(unavailable));
+        if (!enabled) {
+          return { saved: false, created: false, reason: "Memory is turned off." };
+        }
         const context = yield* readCaller();
-        const projectId = yield* resolveProjectId(context, input.projectId);
-        const memories = yield* ProjectMemoryStore.ProjectMemoryStore;
-        return yield* memories
-          .upsert({
-            projectId,
-            kind: input.kind,
+        const scope = input.scope ?? (input.projectId !== undefined ? "project" : "global");
+        const projectId =
+          scope === "project"
+            ? Option.getOrNull(yield* Effect.option(resolveProjectId(context, input.projectId)))
+            : null;
+        const result = yield* memory
+          .save({
+            ...(input.id === undefined ? {} : { id: input.id }),
             title: input.title,
             content: input.content,
-            sourceThreadId: input.sourceThreadId ?? context.caller?.id ?? null,
-            ...(input.memoryId === undefined ? {} : { memoryId: input.memoryId }),
+            projectId,
             ...(input.pinned === undefined ? {} : { pinned: input.pinned }),
-            ...(input.importance === undefined ? {} : { importance: input.importance }),
+            source: "auto",
           })
           .pipe(Effect.mapError(unavailable));
+        return { saved: true, created: result.created, memory: result.memory };
       }),
-    // Memory is this environment's own data; a linked agent may curate it for the project it works in.
     { linkedCallers: "allowed" },
   ),
-  deck_memory_delete: McpToolAccess.writes(
+  memory_delete: McpToolAccess.writes(
     (input) =>
       Effect.gen(function* () {
-        const context = yield* readCaller();
-        const projectId = yield* resolveProjectId(context, input.projectId);
-        const memories = yield* ProjectMemoryStore.ProjectMemoryStore;
-        const deleted = yield* memories
-          .remove({ projectId, memoryId: input.memoryId })
-          .pipe(Effect.mapError(unavailable));
+        const memory = yield* MemoryStore.MemoryStore;
+        const deleted = yield* memory.remove(input.id).pipe(Effect.mapError(unavailable));
         return { deleted };
       }),
     { linkedCallers: "allowed" },

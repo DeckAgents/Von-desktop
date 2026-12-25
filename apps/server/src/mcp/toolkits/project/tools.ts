@@ -16,6 +16,10 @@ import {
   ProjectCreatePayload,
   ProjectUpdatePayload,
   ProjectId,
+  MemoryEntry,
+  MemoryId,
+  MEMORY_TITLE_MAX_LENGTH,
+  MEMORY_CONTENT_MAX_LENGTH,
   OrchestratorMcpClientRequestId,
   OrchestratorMcpEnvironmentTarget,
   OrchestratorMcpFailure,
@@ -36,7 +40,7 @@ import * as ProjectService from "../../../project/ProjectService.ts";
 import * as ProjectCloneTracker from "../../../project/ProjectCloneTracker.ts";
 import * as ManagedProjectFolders from "../../../project/ManagedProjectFolders.ts";
 import * as ThreadManagementService from "../../../orchestration-v2/ThreadManagementService.ts";
-import * as ProjectMemoryStore from "../../../orchestration-v2/ProjectMemoryStore.ts";
+import * as MemoryStore from "../../../memory/MemoryStore.ts";
 import * as SourceControlRepositoryService from "../../../sourceControl/SourceControlRepositoryService.ts";
 import * as GitVcsDriver from "../../../vcs/GitVcsDriver.ts";
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
@@ -200,47 +204,52 @@ const memoryShared = {
   dependencies: [
     McpInvocationContext.McpInvocationContext,
     ThreadManagementService.ThreadManagementService,
-    ProjectMemoryStore.ProjectMemoryStore,
+    MemoryStore.MemoryStore,
   ],
 };
-const MemorySearchTool = Tool.make("deck_memory_search", {
+
+const MemorySearchTool = Tool.make("memory_search", {
   ...memoryShared,
   description:
-    "Search this project's memory: durable facts, conventions, architecture notes, decisions, and one summary per past thread. Omit `query` to list the most important. Memory can be stale; verify before relying on it.",
+    "Search saved memory (short title + note entries). Global entries apply everywhere; project entries apply only to the current project. Omit `query` to list the most relevant entries.",
   parameters: Schema.Struct({
     projectId: Schema.optional(ProjectId),
-    query: Schema.optional(Schema.String.check(Schema.isMaxLength(2000))),
-    kind: Schema.optional(ProjectMemoryStore.ProjectMemoryKind),
-    limit: Schema.optional(clampedPositiveInt(50)),
+    query: Schema.optional(Schema.String.check(Schema.isMaxLength(400))),
+    limit: Schema.optional(clampedPositiveInt(30)),
   }),
-  success: Schema.Struct({ memories: Schema.Array(ProjectMemoryStore.ProjectMemoryRecord) }),
+  success: Schema.Struct({ memories: Schema.Array(MemoryEntry) }),
 })
   .annotate(Tool.Readonly, true)
   .annotate(Tool.Destructive, false)
   .annotate(Tool.Idempotent, true);
-const MemoryUpsertTool = Tool.make("deck_memory_upsert", {
+
+const MemorySaveTool = Tool.make("memory_save", {
   ...memoryShared,
   description:
-    "Save one durable project memory that will still matter in a later thread: a fact, convention, architecture note, or decision. Not transient task state, progress, or anything the code already says. Same `kind` and `title` updates that entry; `memoryId` updates exactly one.",
+    "Save one short, durable memory note: a crisp `title` (2-5 words) and a clean rewritten `content` sentence. Only save lasting facts, preferences, or project decisions: never one-off tasks, typos pasted verbatim, secrets, passwords, or completed errands. Omit `projectId` for personal/global preferences; set `scope` to `'project'` for facts that belong only to this project. Saving the same title updates the existing entry in place.",
   parameters: Schema.Struct({
+    id: Schema.optional(MemoryId),
+    title: TrimmedNonEmptyString.check(Schema.isMaxLength(MEMORY_TITLE_MAX_LENGTH)),
+    content: TrimmedNonEmptyString.check(Schema.isMaxLength(MEMORY_CONTENT_MAX_LENGTH)),
+    scope: Schema.optional(Schema.Literals(["global", "project"])),
     projectId: Schema.optional(ProjectId),
-    memoryId: Schema.optional(Schema.String.check(Schema.isMaxLength(200))),
-    kind: ProjectMemoryStore.ProjectMemoryKind,
-    title: TrimmedNonEmptyString.check(Schema.isMaxLength(200)),
-    content: TrimmedNonEmptyString.check(Schema.isMaxLength(8000)),
-    sourceThreadId: Schema.optional(ThreadId),
     pinned: Schema.optional(Schema.Boolean),
-    importance: Schema.optional(Schema.Int.check(Schema.isBetween({ minimum: 0, maximum: 3 }))),
+  }),
+  success: Schema.Struct({
+    saved: Schema.Boolean,
+    created: Schema.Boolean,
+    reason: Schema.optional(Schema.String),
+    memory: Schema.optional(MemoryEntry),
   }),
 })
   .annotate(Tool.Destructive, false)
   .annotate(Tool.Idempotent, true);
-const MemoryDeleteTool = Tool.make("deck_memory_delete", {
+
+const MemoryDeleteTool = Tool.make("memory_delete", {
   ...memoryShared,
-  description: "Delete one project memory by id. Use for a wrong or stale note.",
+  description: "Delete one saved memory by id when it is wrong, outdated, or no longer wanted.",
   parameters: Schema.Struct({
-    projectId: Schema.optional(ProjectId),
-    memoryId: Schema.String,
+    id: MemoryId,
   }),
   success: Schema.Struct({ deleted: Schema.Boolean }),
 })
@@ -256,6 +265,6 @@ export const ProjectToolkit = Toolkit.make(
   ProjectDeleteTool,
   ProjectCloneTool,
   MemorySearchTool,
-  MemoryUpsertTool,
+  MemorySaveTool,
   MemoryDeleteTool,
 );

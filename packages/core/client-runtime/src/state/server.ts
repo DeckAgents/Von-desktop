@@ -1526,6 +1526,12 @@ export function createServerEnvironmentAtoms<R, E>(
     staleTimeMs: 0,
     idleTtlMs: 60_000,
   });
+  const memoryList = createEnvironmentRpcQueryAtomFamily(runtime, {
+    label: "environment-data:server:memory:list",
+    tag: WS_METHODS.memoryList,
+    staleTimeMs: 0,
+    idleTtlMs: 60_000,
+  });
 
   return {
     configValueAtom,
@@ -1698,6 +1704,7 @@ export function createServerEnvironmentAtoms<R, E>(
       tag: WS_METHODS.scheduledTasksSubscribe,
     }),
     chatDocumentsList,
+    memoryList,
     // A cold transcript scan is measured in seconds, so keep the result around
     // long enough that switching windows or re-rendering does not rescan. With
     // nothing to show yet, the server's last scan answers first, then a plain
@@ -2049,6 +2056,38 @@ export function createServerEnvironmentAtoms<R, E>(
       onSettled: (target, registry) =>
         Effect.sync(() =>
           registry.refresh(chatDocumentsList({ environmentId: target.environmentId, input: {} })),
+        ),
+    }),
+    saveMemory: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:memory:save",
+      tag: WS_METHODS.memorySave,
+      onSettled: (target, registry) =>
+        Effect.sync(() =>
+          registry.refresh(memoryList({ environmentId: target.environmentId, input: {} })),
+        ),
+    }),
+    deleteMemory: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:memory:delete",
+      tag: WS_METHODS.memoryDelete,
+      onSettled: (target, registry) =>
+        Effect.sync(() =>
+          registry.refresh(memoryList({ environmentId: target.environmentId, input: {} })),
+        ),
+    }),
+    clearMemories: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:memory:clear",
+      tag: WS_METHODS.memoryClear,
+      onSettled: (target, registry) =>
+        Effect.sync(() =>
+          registry.refresh(memoryList({ environmentId: target.environmentId, input: {} })),
+        ),
+    }),
+    setMemoryEnabled: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:memory:set-enabled",
+      tag: WS_METHODS.memorySetEnabled,
+      onSettled: (target, registry) =>
+        Effect.sync(() =>
+          registry.refresh(memoryList({ environmentId: target.environmentId, input: {} })),
         ),
     }),
     // Off the config lane: answering a card must not queue behind settings

@@ -1,25 +1,13 @@
-## What's New in v1.0.4
+## What's New in v1.0.5
 
-### Composer & Queued Prompts Redesign
+### Redesigned Memory Layer
 
-- **OpenCode-style two-row composer:** Refined the composer with a `10px` radius, single hairline ring, soft dark top-lit inner bevel, glass blur, crisp `28×28` send/stop button, and smooth native line-wrap height transitions (`useSmoothEditorHeight`).
-- **Cleaner control layout:** Removed the bar below the composer (`Local checkout · main · Full access`), placed `+` and voice dictation on the left, and moved the model selector, effort bars, and send/stop button to the right.
-- **Fixed width in wide/full modes:** Locked the composer to `--chat-composer-max-width: 42rem` so it stays comfortable and compact even when chat messages expand in wide or full width mode.
-- **Queued prompts drawer:** Stacked queued messages cleanly flush on top of the composer without an extra dark backing halo, matching the tasks menu design.
+- **Replaced the legacy memory system:** Removed the old multi-table chat/project memory extractors, suggestion queues, profile editors, and 16 legacy RPCs, replacing them with a single clean local `memories` table (`132_DropLegacyMemory` + `133_Memory`).
+- **Simple, durable notebook:** Stores each memory as a crisp **Title** and one short **Memory** sentence. Automatically updates matching titles in place to avoid duplicates, blocks passwords/API keys/secrets, keeps project notes strictly isolated, and auto-expires unused unpinned auto-saved notes after 60 days while keeping pinned and user-written notes permanently.
+- **Live recall on every turn:** Feeds the top 12 most relevant notes (pinned first, then keyword match, then newest) into every message when Memory is enabled, plus three streamlined agent tools (`memory_search`, `memory_save`, `memory_delete`) and five focused RPCs (`memory.list`, `memory.save`, `memory.delete`, `memory.clear`, `memory.setEnabled`).
 
-### Context Usage Sidepanel
+### Dedicated Memory Settings Page
 
-- **Top-bar context button:** Added an OpenCode-style progress ring and compact token count button on the top bar immediately left of the terminal toggle.
-- **OpenCode context breakdown panel:** Ported OpenCode's Context panel (`tab.js`, `tab_charts.js`, `tab_ledger.js`, `palette.js`) using Von's semantic theme tokens:
-  - Header with progress ring, `%`, `used / max`, clickable `Cache hit %`, **Raw** JSON inspector, and download button.
-  - Segmented needle rail with auto-compact threshold tick.
-  - Bruls-Huizing-van Wijk squarified treemap with diagonal-hatch `Unattributed` remainder and hover tooltips.
-  - Temporal dot-grid bar chart with **Added / Total / Cache** modes.
-  - **Session** and **Setup & rules** ledger cards with bidirectional hover/selection linking and expandable item drilldowns.
-
-### Instant Revert, Animations & AI Working Titles
-
-- **Universal instant prompt revert:** Enabled the Revert/Undo button on every user message across all chats (even when checkpoints or baselines are missing). Clicking reverts instantaneously in `0ms`, restores the prompt into the composer with zero confirmation modal, leaves files untouched (`restoreFiles: false`), and drops AI context in the background.
-- **Smooth send & revert animations:** Refined message send entrance (`.oc-user-send-enter` with clock-skew tolerance) and replaced abrupt removals with a smooth `grid-template-rows: 1fr → 0fr` fade-and-lift collapse (`.oc-revert-exit`).
-- **Collapsed AI working groups by default:** Live and finished AI working groups now stay collapsed until clicked, with smooth `OcActivityLabel` / `OcDrum` / `OcInlineSwap` transitions whenever labels or icons update.
-- **AI-generated 2–4 word titles:** Added the `server.summarizeWorkGroup` RPC reusing `TextGeneration.generateThreadTitle` to generate crisp 2–4 word action titles (for example `searching sports news`, `fixing the auth`) that crossfade smoothly onto collapsed working rows.
+- **Standalone sidebar page:** Added **Memory** as its own top-level Settings section (`/settings/memory`) right under **Chat**, with sidebar icon and Settings search support.
+- **Clean two-column table:** Displays an **On/Off** switch, **Add**, **Forget all** (with confirmation), and a crisp **Title | Memory** table with hover actions to pin, edit, or delete notes.
+- **Animated empty state:** Features a bare brain icon, soft top glow, and a looping motion graphic showing a cursor filling out a Title and Memory row with a Save button that turns blue while writing and checks off once saved. Respects reduced-motion preferences.

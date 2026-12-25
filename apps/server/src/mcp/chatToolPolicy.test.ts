@@ -15,9 +15,9 @@ import {
 const ALL_REPRESENTATIVE_TOOLS = [
   // Allowed in chat
   { name: "create_document" },
-  { name: "deck_memory_search" },
-  { name: "deck_memory_upsert" },
-  { name: "deck_memory_delete" },
+  { name: "memory_search" },
+  { name: "memory_save" },
+  { name: "memory_delete" },
   { name: "deck_attachment_prepare_upload" },
   { name: "deck_attachment_discard" },
   { name: "deck_thread_send_attachments" },
@@ -72,9 +72,9 @@ describe("chatToolPolicy", () => {
       (tool) => tool.name,
     );
     expect(allowedNames).toContain("create_document");
-    expect(allowedNames).toContain("deck_memory_search");
-    expect(allowedNames).toContain("deck_memory_upsert");
-    expect(allowedNames).toContain("deck_memory_delete");
+    expect(allowedNames).toContain("memory_search");
+    expect(allowedNames).toContain("memory_save");
+    expect(allowedNames).toContain("memory_delete");
     expect(allowedNames).toContain("deck_attachment_prepare_upload");
     expect(allowedNames).toContain("deck_attachment_discard");
     expect(allowedNames).toContain("deck_thread_send_attachments");

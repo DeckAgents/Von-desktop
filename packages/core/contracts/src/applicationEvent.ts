@@ -16,7 +16,6 @@ import { RepositoryIdentity, ThreadEnvMode } from "./environment.ts";
 import { ModelSelection } from "./modelSelection.ts";
 import type { OrchestrationV2StoredEvent } from "./orchestrationV2.ts";
 import { ProjectScript, ProjectTrackedFolders, StoredProjectIcon } from "./project.ts";
-import { MemoryFactId, MemoryFactKind, MemoryScope } from "./chatSide.ts";
 
 export const OrchestrationClientOrigin = Schema.Struct({
   surface: Schema.optional(ClientSurface),
@@ -81,15 +80,14 @@ export const ApplicationProjectDeletedPayload = Schema.Struct({
 });
 export type ApplicationProjectDeletedPayload = typeof ApplicationProjectDeletedPayload.Type;
 
-/** First save of a memory fact (dedup refreshes do not re-emit). The chat shows "Remembered: …". */
+/** Legacy event payload kept only so existing SQLite event logs still decode on replay. */
 export const ApplicationMemoryFactSavedPayload = Schema.Struct({
-  /** The project or notebook the fact was learned in; personal facts apply far beyond it. */
   projectId: ProjectId,
   threadId: ThreadId,
-  factId: MemoryFactId,
+  factId: TrimmedNonEmptyString,
   text: TrimmedNonEmptyString,
-  scope: MemoryScope,
-  kind: MemoryFactKind,
+  scope: Schema.Literals(["personal", "work"]),
+  kind: Schema.Literals(["preference", "profile", "convention", "decision", "detail"]),
   savedAt: IsoDateTime,
 });
 export type ApplicationMemoryFactSavedPayload = typeof ApplicationMemoryFactSavedPayload.Type;

@@ -48,7 +48,7 @@ Ordinary coding tasks need no Deck tools.
 - Unlinked ("delegate this to my vps"): \`deck_environment_link\` with a \`hint\` from the user's words, never a pairing code in chat. No link tools: say to enable Settings → Labs → Linked environments.
 - In your reply, mention a thread by its \`link\`, verbatim, never a plain title or bare id.
 - A login, token, PIN, pairing code or sudo password only the user can give: call \`request_secret\`, not a chat ask or a handoff. Not for access you have. Sudo: if \`sudo -n <cmd>\` needs a password, use \`delivery: "file"\` and run \`sudo -S -p '' <cmd> < "$file"\`; the password takes stdin, so give other input as a file argument. Asked only to schedule: \`schedule_task\` without running its prompt.
-- Project memory: durable notes from earlier threads in this project may already appear in your first prompt. \`deck_memory_search\` finds more; \`deck_memory_upsert\` saves one that will still matter later (a fact, convention, architecture note or decision, never progress or task state); \`deck_memory_delete\` removes a wrong or stale note. Notes can be stale: verify before relying on one.
+- Memory: relevant notes from earlier conversations may appear above. Use \`memory_save\` only for lasting preferences, facts about the user, or project decisions: always rewritten as a short title (2-5 words) and one clean sentence. Never save one-off tasks, typos pasted verbatim, secrets, or finished errands. Use \`memory_search\` to look up more notes and \`memory_delete\` to remove outdated ones.
 - Deck tools may load late. Try the name once before you call it absent.`,
   `### Visuals and preview
 

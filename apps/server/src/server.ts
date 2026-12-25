@@ -241,14 +241,10 @@ import * as ProjectStore from "./orchestration-v2/ProjectStore.ts";
 import * as ThreadSearch from "./orchestration-v2/ThreadSearch.ts";
 import * as ThreadSettlementService from "./orchestration-v2/ThreadSettlementService.ts";
 import * as IdleCompactionService from "./orchestration-v2/IdleCompactionService.ts";
-import * as ProjectMemoryStore from "./orchestration-v2/ProjectMemoryStore.ts";
 import * as ArtifactIndexer from "./documents/ArtifactIndexer.ts";
 import * as DocumentStorage from "./documents/DocumentStorage.ts";
 import { layer as layerChatDocumentStore } from "./documents/ChatDocumentStore.ts";
-import * as ProjectMemoryExtractor from "./orchestration-v2/ProjectMemoryExtractor.ts";
-import * as ChatMemoryStore from "./memory/ChatMemoryStore.ts";
-import * as ChatMemoryExtractor from "./memory/ChatMemoryExtractor.ts";
-import * as OrchestrationEventStore from "./persistence/OrchestrationEventStore.ts";
+import * as MemoryStore from "./memory/MemoryStore.ts";
 import * as ThreadPullRequestService from "./orchestration-v2/ThreadPullRequestService.ts";
 import * as ThreadIssueService from "./orchestration-v2/ThreadIssueService.ts";
 import * as RunFinalizationService from "./orchestration-v2/RunFinalizationService.ts";
@@ -699,21 +695,6 @@ const layerIdleCompactionWorker = Layer.effectDiscard(
   IdleCompactionService.make.pipe(Effect.flatMap((service) => service.start())),
 ).pipe(Layer.provide(ProjectionStoreV2.layer));
 
-const layerProjectMemoryWorker = Layer.effectDiscard(
-  ProjectMemoryExtractor.make.pipe(Effect.flatMap((service) => service.start())),
-).pipe(Layer.provide(ProjectionStoreV2.layer), Layer.provide(ProjectMemoryStore.layer));
-
-// The chat-side memory engine: extracts durable facts when a conversation settles, and — like the
-// episodic extractor above — hangs off the orchestration event stream. Shares the memoized
-// event-store instance so its first-save events reach the shell stream's publisher.
-const layerChatMemoryWorker = Layer.effectDiscard(
-  ChatMemoryExtractor.make.pipe(Effect.flatMap((service) => service.start())),
-).pipe(
-  Layer.provide(ProjectionStoreV2.layer),
-  Layer.provide(ChatMemoryStore.layer),
-  Layer.provide(OrchestrationEventStore.layer),
-);
-
 const layerArtifactIndexerWorker = Layer.effectDiscard(
   ArtifactIndexer.make.pipe(Effect.flatMap((service) => service.start())),
 ).pipe(
@@ -777,8 +758,6 @@ const layerRuntimeCoreDependenciesBase = Layer.mergeAll(
   HeldHooksWaker.layer,
   layerThreadSettlementWorker,
   layerIdleCompactionWorker,
-  layerProjectMemoryWorker,
-  layerChatMemoryWorker,
   layerArtifactIndexerWorker,
   layerThreadPullRequestWorker,
   KeepAwake.layer,
@@ -980,11 +959,11 @@ const layerMakeRoutes = Layer.mergeAll(
     Layer.provide(ProviderAdapterRegistry.layerFromProviderInstanceRegistry),
     Layer.provide(McpOAuth.layerMcpClientAuthenticator),
     Layer.provide(ProjectionStoreV2.layer),
-    Layer.provide(ProjectMemoryStore.layer),
     // Notebook document builds write files and register them in chat_documents; the create_document
     // tool's handler reads the register itself.
     Layer.provide(DocumentStorage.layerDocumentStorage),
     Layer.provide(layerChatDocumentStore),
+    Layer.provide(MemoryStore.layer),
   ),
   // Follows delegated tasks running in linked environments, including after a restart.
   Layer.effectDiscard(

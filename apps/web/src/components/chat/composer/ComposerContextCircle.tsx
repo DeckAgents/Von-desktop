@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import type { ScopedThreadRef } from "@von/contracts";
 import { T, useGT } from "gt-react";
 import { useState } from "react";
@@ -121,8 +120,6 @@ export function ComposerContextCircle({
         return gt("Mentioned files");
       case "project_summary":
         return gt("Project summary");
-      case "project_memory":
-        return gt("Project memory (read-only)");
       case "tools":
         return gt("Tools");
     }
@@ -192,16 +189,6 @@ export function ComposerContextCircle({
                 </div>
               </div>
             ))}
-          </div>
-
-          <div className="border-t border-border/60 pt-2">
-            <Link
-              to="/settings/memory"
-              onClick={() => setOpen(false)}
-              className="text-xs font-medium text-primary hover:underline"
-            >
-              <T>Manage in Settings</T>
-            </Link>
           </div>
         </div>
       </PopoverPopup>

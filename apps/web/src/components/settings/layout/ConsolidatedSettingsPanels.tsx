@@ -1,6 +1,5 @@
 import type { EnvironmentId, ProviderInstanceId } from "@von/contracts";
 
-import { MemorySettingsPanel } from "../../../chat-side/memory-ui/MemorySettingsPanel";
 import { AppearanceSettingsPanel } from "../appearance/AppearanceSettingsPanel";
 import { ArchivedThreadsPanel } from "../projects/ArchivedThreadsPanel";
 import { KeybindingsSettingsPanel } from "../shortcuts/KeybindingsSettings";
@@ -40,7 +39,6 @@ export function ConsolidatedChatSettingsPanel() {
   return (
     <SettingsPageContainer>
       <ChatSettingsPanel />
-      <MemorySettingsPanel />
     </SettingsPageContainer>
   );
 }

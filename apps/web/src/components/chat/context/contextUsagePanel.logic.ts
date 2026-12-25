@@ -13,7 +13,6 @@ export type ContextBucketId =
   | "tool_catalog"
   | "skills"
   | "system"
-  | "memory"
   | "mcp_instructions"
   | "unattributed";
 
@@ -86,13 +85,6 @@ export const CONTEXT_BUCKET_META: Record<ContextBucketId, ContextBucketMeta> = {
     28,
   ),
   system: makeBucketTone("system", "setup", "var(--muted-foreground)", 8, 10),
-  memory: makeBucketTone(
-    "memory",
-    "setup",
-    "color-mix(in oklab, var(--info) 55%, var(--destructive))",
-    13,
-    26,
-  ),
   mcp_instructions: makeBucketTone(
     "mcp_instructions",
     "setup",
@@ -197,7 +189,6 @@ export interface ContextUsageBreakdownInput {
   readonly hasTools: boolean;
   readonly hasMcp?: boolean;
   readonly skillCount?: number;
-  readonly memoryFactCount?: number;
 }
 
 // OpenCode `tab_charts.js` canonical aspect ratio so panel resizes never reshuffle tiles.
@@ -218,7 +209,6 @@ const SETUP_ORDER: readonly ContextBucketId[] = [
   "skills",
   "tool_catalog",
   "mcp_instructions",
-  "memory",
   "system",
 ];
 
@@ -425,10 +415,6 @@ export function computeContextUsageBreakdown(
     tool_catalog: input.hasTools ? 1_200 : 0,
     skills: input.skillCount && input.skillCount > 0 ? input.skillCount * 180 : 0,
     system: input.hasProject ? 580 : 320,
-    memory:
-      input.memoryFactCount && input.memoryFactCount > 0
-        ? Math.min(800, input.memoryFactCount * 35)
-        : 0,
     mcp_instructions: input.hasMcp ? 60 : 0,
   };
   for (const [id, tokens] of Object.entries(setupRaw)) {

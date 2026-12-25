@@ -1,12 +1,6 @@
 import * as Schema from "effect/Schema";
 
-import {
-  IsoDateTime,
-  NonNegativeInt,
-  ProjectId,
-  ThreadId,
-  TrimmedNonEmptyString,
-} from "./baseSchemas.ts";
+import { IsoDateTime, ProjectId, ThreadId, TrimmedNonEmptyString } from "./baseSchemas.ts";
 
 /**
  * The Chat side shares the project/thread model with the Code side. A notebook is a project with
@@ -20,9 +14,6 @@ export type ChatSideMode = typeof ChatSideMode.Type;
 
 export const DocumentId = TrimmedNonEmptyString.pipe(Schema.brand("DocumentId"));
 export type DocumentId = typeof DocumentId.Type;
-
-export const MemoryFactId = TrimmedNonEmptyString.pipe(Schema.brand("MemoryFactId"));
-export type MemoryFactId = typeof MemoryFactId.Type;
 
 export const BUILDABLE_DOCUMENT_FORMATS = [
   "docx",
@@ -227,262 +218,101 @@ export class DocumentBuildError extends Schema.TaggedError<
   }
 }
 
-export const MemoryScope = Schema.Literals(["personal", "work"]);
-export type MemoryScope = typeof MemoryScope.Type;
+export const ChatSidePreferences = Schema.Struct({
+  mode: ChatSideMode,
+  panelWidth: Schema.Int.check(Schema.isBetween({ minimum: 320, maximum: 720 })),
+});
+export type ChatSidePreferences = typeof ChatSidePreferences.Type;
 
-export const MemoryFactKind = Schema.Literals([
-  "preference",
-  "profile",
-  "convention",
-  "decision",
-  "detail",
-]);
-export type MemoryFactKind = typeof MemoryFactKind.Type;
+export const CHAT_SIDE_MODE_STORAGE_KEY = "deckcode.chatSide.mode";
+export const CHAT_SIDE_PANEL_WIDTH_STORAGE_KEY = "deckcode.chatSide.panelWidth";
+export const DEFAULT_CHAT_SIDE_MODE: ChatSideMode = "chat";
+export const DEFAULT_PANEL_WIDTH = 420;
+export const DOCUMENTS_DIRECTORY_NAME = "Von";
+/** The container a chat lands in when the profile has no notebook to put it in. */
+export const DEFAULT_CHAT_CONTAINER_TITLE = "Chats";
+export const DEFAULT_CHAT_CONTAINER_FOLDER = "Chats";
+export const CHAT_SIDE_FEATURE_FLAG = "chat_side";
 
-export const MemoryCategory = Schema.Literals([
-  "about_me",
-  "taste",
-  "rule",
-  "project",
-  "person",
-  "goal",
-]);
-export type MemoryCategory = typeof MemoryCategory.Type;
+/** Whether a project row is a notebook. Absent `kind` is a Code-side project. */
+export const isNotebookProject = (project: { readonly kind?: NotebookKind | undefined }): boolean =>
+  project.kind === "chat";
 
-export const MemorySource = Schema.Literals(["stated", "learned", "imported"]);
+export const MEMORY_TITLE_MAX_LENGTH = 80;
+export const MEMORY_CONTENT_MAX_LENGTH = 320;
+export const MEMORY_STALE_DAYS = 60;
+export const MEMORY_RECALL_LIMIT = 12;
+
+export const MemoryId = TrimmedNonEmptyString.pipe(Schema.brand("MemoryId"));
+export type MemoryId = typeof MemoryId.Type;
+
+export const MemorySource = Schema.Literals(["user", "auto"]);
 export type MemorySource = typeof MemorySource.Type;
 
-export const MemoryConfidence = Schema.Literals(["certain", "likely", "unverified"]);
-export type MemoryConfidence = typeof MemoryConfidence.Type;
-
-export const MemoryCategoryToggles = Schema.Struct({
-  about_me: Schema.Boolean,
-  taste: Schema.Boolean,
-  rule: Schema.Boolean,
-  project: Schema.Boolean,
-  person: Schema.Boolean,
-  goal: Schema.Boolean,
-});
-export type MemoryCategoryToggles = typeof MemoryCategoryToggles.Type;
-
-export const DEFAULT_MEMORY_CATEGORY_TOGGLES: MemoryCategoryToggles = {
-  about_me: true,
-  taste: true,
-  rule: true,
-  project: true,
-  person: true,
-  goal: true,
-};
-
-export const MemoryProfile = Schema.Struct({
-  name: Schema.String,
-  addressAs: Schema.String,
-  role: Schema.String,
-  designTaste: Schema.String,
-  tone: Schema.String,
-  stack: Schema.String,
-  goals: Schema.String,
-});
-export type MemoryProfile = typeof MemoryProfile.Type;
-
-export const EMPTY_MEMORY_PROFILE: MemoryProfile = {
-  name: "",
-  addressAs: "",
-  role: "",
-  designTaste: "",
-  tone: "",
-  stack: "",
-  goals: "",
-};
-
-export const MemoryFact = Schema.Struct({
-  factId: MemoryFactId,
-  scope: MemoryScope,
-  /** Personal facts have no owner; work facts are owned by exactly one project or notebook. */
-  ownerProjectId: Schema.NullOr(ProjectId),
-  text: TrimmedNonEmptyString,
-  kind: MemoryFactKind,
-  category: MemoryCategory,
-  source: MemorySource,
-  confidence: MemoryConfidence,
+export const MemoryEntry = Schema.Struct({
+  id: MemoryId,
+  title: TrimmedNonEmptyString,
+  content: TrimmedNonEmptyString,
+  projectId: Schema.NullOr(ProjectId),
   pinned: Schema.Boolean,
-  sensitive: Schema.Boolean,
-  sourceLabel: TrimmedNonEmptyString,
-  sourceThreadId: Schema.NullOr(ThreadId),
-  importance: Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 3 })),
-  learnedAt: IsoDateTime,
-  lastUsedAt: Schema.NullOr(IsoDateTime),
-  deletedAt: Schema.NullOr(IsoDateTime),
-});
-export type MemoryFact = typeof MemoryFact.Type;
-
-export const MemorySettings = Schema.Struct({
-  enabled: Schema.Boolean,
-  firstUseNoteShownAt: Schema.NullOr(IsoDateTime),
-});
-export type MemorySettings = typeof MemorySettings.Type;
-
-/**
- * The Memory settings page's readable fact row. It carries only what the UI shows — never storage
- * internals; if a blocked-by-design value ever appeared in `text`, the UI truncates and labels it
- * rather than rendering it (see MemoryFactDisplayText).
- */
-export const MemoryFactView = Schema.Struct({
-  factId: MemoryFactId,
-  text: Schema.String,
-  scope: MemoryScope,
-  /** The project or notebook a work fact belongs to; null for personal facts. */
-  ownerProjectId: Schema.NullOr(ProjectId),
-  /** The container's title; null when the owning project row is gone. */
-  containerTitle: Schema.NullOr(Schema.String),
-  category: MemoryCategory,
   source: MemorySource,
-  confidence: MemoryConfidence,
-  pinned: Schema.Boolean,
-  sensitive: Schema.Boolean,
-  sourceLabel: Schema.String,
-  learnedAt: IsoDateTime,
+  createdAt: IsoDateTime,
+  updatedAt: IsoDateTime,
   lastUsedAt: Schema.NullOr(IsoDateTime),
-  /** Outside the decay window, so recall currently skips it. */
-  stale: Schema.Boolean,
-  /** Volatile fact (role, tools, goals, active projects) past the reconfirmation window. */
-  reconfirmDue: Schema.optionalKey(Schema.Boolean),
 });
-export type MemoryFactView = typeof MemoryFactView.Type;
+export type MemoryEntry = typeof MemoryEntry.Type;
 
-export const MemoryListFactsResult = Schema.Struct({
-  facts: Schema.Array(MemoryFactView),
+export const MemoryListInput = Schema.Struct({
+  projectId: Schema.optional(Schema.NullOr(ProjectId)),
+  query: Schema.optional(Schema.String),
 });
-export type MemoryListFactsResult = typeof MemoryListFactsResult.Type;
+export type MemoryListInput = typeof MemoryListInput.Type;
 
-/** The master switch and learning toggles; facts live in their own RPC so the page can read them while memory is off. */
-export const MemorySettingsState = Schema.Struct({
+export const MemoryListResult = Schema.Struct({
   enabled: Schema.Boolean,
-  learnAboutMe: Schema.Boolean,
-  learnProjectFacts: Schema.Boolean,
-  askBeforeSaving: Schema.Boolean,
-  categoryToggles: MemoryCategoryToggles,
+  memories: Schema.Array(MemoryEntry),
 });
-export type MemorySettingsState = typeof MemorySettingsState.Type;
+export type MemoryListResult = typeof MemoryListResult.Type;
+
+export const MemorySaveInput = Schema.Struct({
+  id: Schema.optional(MemoryId),
+  title: TrimmedNonEmptyString.check(Schema.isMaxLength(MEMORY_TITLE_MAX_LENGTH)),
+  content: TrimmedNonEmptyString.check(Schema.isMaxLength(MEMORY_CONTENT_MAX_LENGTH)),
+  projectId: Schema.optional(Schema.NullOr(ProjectId)),
+  pinned: Schema.optional(Schema.Boolean),
+});
+export type MemorySaveInput = typeof MemorySaveInput.Type;
+
+export const MemorySaveResult = Schema.Struct({
+  memory: MemoryEntry,
+  created: Schema.Boolean,
+});
+export type MemorySaveResult = typeof MemorySaveResult.Type;
+
+export const MemoryDeleteInput = Schema.Struct({
+  id: MemoryId,
+});
+export type MemoryDeleteInput = typeof MemoryDeleteInput.Type;
+
+export const MemoryDeleteResult = Schema.Struct({
+  deleted: Schema.Boolean,
+});
+export type MemoryDeleteResult = typeof MemoryDeleteResult.Type;
+
+export const MemoryClearResult = Schema.Struct({
+  deletedCount: Schema.Int,
+});
+export type MemoryClearResult = typeof MemoryClearResult.Type;
 
 export const MemorySetEnabledInput = Schema.Struct({
   enabled: Schema.Boolean,
 });
 export type MemorySetEnabledInput = typeof MemorySetEnabledInput.Type;
 
-export const MemoryUpdateSettingsInput = Schema.Struct({
-  enabled: Schema.optionalKey(Schema.Boolean),
-  learnAboutMe: Schema.optionalKey(Schema.Boolean),
-  learnProjectFacts: Schema.optionalKey(Schema.Boolean),
-  askBeforeSaving: Schema.optionalKey(Schema.Boolean),
-  categoryToggles: Schema.optionalKey(MemoryCategoryToggles),
+export const MemorySetEnabledResult = Schema.Struct({
+  enabled: Schema.Boolean,
 });
-export type MemoryUpdateSettingsInput = typeof MemoryUpdateSettingsInput.Type;
-
-export const MemoryUpdateFactInput = Schema.Struct({
-  factId: MemoryFactId,
-  text: TrimmedNonEmptyString,
-  category: Schema.optionalKey(MemoryCategory),
-});
-export type MemoryUpdateFactInput = typeof MemoryUpdateFactInput.Type;
-
-export const MemoryUpdateFactResult = Schema.Struct({
-  updated: Schema.Boolean,
-});
-export type MemoryUpdateFactResult = typeof MemoryUpdateFactResult.Type;
-
-export const MemoryPinFactInput = Schema.Struct({
-  factId: MemoryFactId,
-  pinned: Schema.Boolean,
-});
-export type MemoryPinFactInput = typeof MemoryPinFactInput.Type;
-
-export const MemoryPinFactResult = Schema.Struct({
-  updated: Schema.Boolean,
-});
-export type MemoryPinFactResult = typeof MemoryPinFactResult.Type;
-
-export const MemorySuggestionStatus = Schema.Literals(["pending", "accepted", "rejected"]);
-export type MemorySuggestionStatus = typeof MemorySuggestionStatus.Type;
-
-export const MemorySuggestion = Schema.Struct({
-  suggestionId: Schema.String,
-  scope: MemoryScope,
-  ownerProjectId: Schema.NullOr(ProjectId),
-  text: Schema.String,
-  category: MemoryCategory,
-  kind: MemoryFactKind,
-  evidence: Schema.String,
-  signalCount: Schema.Int,
-  confidence: MemoryConfidence,
-  status: MemorySuggestionStatus,
-  createdAt: IsoDateTime,
-  updatedAt: IsoDateTime,
-});
-export type MemorySuggestion = typeof MemorySuggestion.Type;
-
-export const MemoryListSuggestionsResult = Schema.Struct({
-  suggestions: Schema.Array(MemorySuggestion),
-});
-export type MemoryListSuggestionsResult = typeof MemoryListSuggestionsResult.Type;
-
-export const MemoryAcceptSuggestionInput = Schema.Struct({
-  suggestionId: TrimmedNonEmptyString,
-  text: Schema.optionalKey(TrimmedNonEmptyString),
-});
-export type MemoryAcceptSuggestionInput = typeof MemoryAcceptSuggestionInput.Type;
-
-export const MemoryAcceptSuggestionResult = Schema.Struct({
-  accepted: Schema.Boolean,
-});
-export type MemoryAcceptSuggestionResult = typeof MemoryAcceptSuggestionResult.Type;
-
-export const MemoryRejectSuggestionInput = Schema.Struct({
-  suggestionId: TrimmedNonEmptyString,
-});
-export type MemoryRejectSuggestionInput = typeof MemoryRejectSuggestionInput.Type;
-
-export const MemoryRejectSuggestionResult = Schema.Struct({
-  rejected: Schema.Boolean,
-});
-export type MemoryRejectSuggestionResult = typeof MemoryRejectSuggestionResult.Type;
-
-export const MemoryGuidedProfileState = Schema.Struct({
-  completed: Schema.Boolean,
-  skipped: Schema.Boolean,
-  currentStep: NonNegativeInt,
-  answers: Schema.Record(Schema.String, Schema.String),
-});
-export type MemoryGuidedProfileState = typeof MemoryGuidedProfileState.Type;
-
-export const EMPTY_GUIDED_PROFILE_STATE: MemoryGuidedProfileState = {
-  completed: false,
-  skipped: false,
-  currentStep: 0,
-  answers: {},
-};
-
-export const MemoryExportResult = Schema.Struct({
-  exportedAt: IsoDateTime,
-  profile: MemoryProfile,
-  facts: Schema.Array(MemoryFactView),
-  history: Schema.Array(MemoryFactView),
-});
-export type MemoryExportResult = typeof MemoryExportResult.Type;
-
-export const MemoryDeleteFactResult = Schema.Struct({ deleted: Schema.Boolean });
-export type MemoryDeleteFactResult = typeof MemoryDeleteFactResult.Type;
-
-export const MemoryForgetEverythingResult = Schema.Struct({
-  forgotten: NonNegativeInt,
-});
-export type MemoryForgetEverythingResult = typeof MemoryForgetEverythingResult.Type;
-
-/** Live-only replay start for the saved-facts subscription; omitting it skips past events. */
-export const MemorySubscribeSavedInput = Schema.Struct({
-  afterSequence: Schema.optionalKey(NonNegativeInt),
-});
-export type MemorySubscribeSavedInput = typeof MemorySubscribeSavedInput.Type;
+export type MemorySetEnabledResult = typeof MemorySetEnabledResult.Type;
 
 export class MemoryRequestError extends Schema.TaggedError<
   MemoryRequestError,
@@ -495,32 +325,3 @@ export class MemoryRequestError extends Schema.TaggedError<
     return `Memory request '${this.operation}' failed: ${this.detail}`;
   }
 }
-
-export const ExtractedMemoryFact = Schema.Struct({
-  text: TrimmedNonEmptyString,
-  scope: MemoryScope,
-  kind: MemoryFactKind,
-  importance: Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 3 })),
-});
-export type ExtractedMemoryFact = typeof ExtractedMemoryFact.Type;
-
-export const ChatSidePreferences = Schema.Struct({
-  mode: ChatSideMode,
-  panelWidth: Schema.Int.check(Schema.isBetween({ minimum: 320, maximum: 720 })),
-});
-export type ChatSidePreferences = typeof ChatSidePreferences.Type;
-
-export const CHAT_SIDE_MODE_STORAGE_KEY = "deckcode.chatSide.mode";
-export const CHAT_SIDE_PANEL_WIDTH_STORAGE_KEY = "deckcode.chatSide.panelWidth";
-export const CHAT_SIDE_FIRST_USE_NOTE_KEY = "deckcode.chatSide.memoryFirstUseNote";
-export const DEFAULT_CHAT_SIDE_MODE: ChatSideMode = "chat";
-export const DEFAULT_PANEL_WIDTH = 420;
-export const DOCUMENTS_DIRECTORY_NAME = "Von";
-/** The container a chat lands in when the profile has no notebook to put it in. */
-export const DEFAULT_CHAT_CONTAINER_TITLE = "Chats";
-export const DEFAULT_CHAT_CONTAINER_FOLDER = "Chats";
-export const CHAT_SIDE_FEATURE_FLAG = "chat_side";
-
-/** Whether a project row is a notebook. Absent `kind` is a Code-side project. */
-export const isNotebookProject = (project: { readonly kind?: NotebookKind | undefined }): boolean =>
-  project.kind === "chat";

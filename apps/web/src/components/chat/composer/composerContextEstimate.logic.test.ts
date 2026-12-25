@@ -12,7 +12,6 @@ describe("composerContextEstimate.logic", () => {
       attachedFilesBytes: [],
       mentionedCount: 0,
       hasProject: true,
-      memoryFactCount: 3,
       hasTools: true,
     });
     expect(estimate.maxTokens).toBeNull();
@@ -41,17 +40,14 @@ describe("composerContextEstimate.logic", () => {
       attachedFilesBytes: [2_000],
       mentionedCount: 2,
       hasProject: true,
-      memoryFactCount: 4,
       hasTools: true,
     });
     const attached = withItems.categories.find((c) => c.id === "attached_files");
     const mentioned = withItems.categories.find((c) => c.id === "mentioned_files");
-    const memory = withItems.categories.find((c) => c.id === "project_memory");
     expect(attached?.removable).toBe(true);
     expect(attached?.count).toBe(2);
     expect(mentioned?.removable).toBe(true);
     expect(mentioned?.count).toBe(2);
-    expect(memory?.removable).toBe(false);
 
     const withoutItems = computeContextEstimate({
       reportedUsedTokens: 10_000,
@@ -62,7 +58,6 @@ describe("composerContextEstimate.logic", () => {
       attachedFilesBytes: [],
       mentionedCount: 0,
       hasProject: false,
-      memoryFactCount: 0,
       hasTools: false,
     });
     expect(withoutItems.categories.find((c) => c.id === "attached_files")?.removable).toBe(false);

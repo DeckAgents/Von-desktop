@@ -2914,7 +2914,7 @@ export const CLAUDE_READ_ONLY_DECK_MCP_ALLOWED_TOOLS: ReadonlyArray<string> = [
   "mcp__deck-code__deck_worktree_list",
   "mcp__deck-code__deck_project_list",
   "mcp__deck-code__deck_project_read",
-  "mcp__deck-code__deck_memory_search",
+  "mcp__deck-code__memory_search",
   "mcp__deck-code__deck_thread_search",
   "mcp__deck-code__deck_preview_list",
   "mcp__deck-code__deck_environment_read",

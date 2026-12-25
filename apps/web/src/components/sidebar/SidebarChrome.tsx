@@ -13,12 +13,11 @@ import {
   SettingsIcon,
   SunIcon,
 } from "lucide-react";
-import { T, useGT, useMessages } from "gt-react";
+import { T, useGT } from "gt-react";
 import { memo, useEffect, useId, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 
 import { ChatSideModeSwitch } from "../../chat-side/mode/ChatSideModeSwitch";
-import { memorySuggestions } from "../../chat-side/memory-ui/memoryState";
 import { useClientSettings, useEnvironmentIdentificationMode } from "../../hooks/useSettings";
 import { useTheme } from "../../hooks/useTheme";
 import { SUPPORTED_LOCALES } from "../../i18n/locales";
@@ -216,17 +215,11 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu({
   const navigate = useNavigate();
   const navigateToMainApp = useNavigateToMainApp();
   const gt = useGT();
-  const messages = useMessages();
   const primaryEnvironment = usePrimaryEnvironment();
   const connectedEnvId =
     primaryEnvironment && primaryEnvironment.connection.phase === "connected"
       ? primaryEnvironment.environmentId
       : null;
-  const suggestionsQuery = useEnvironmentQuery(
-    connectedEnvId ? memorySuggestions({ environmentId: connectedEnvId, input: {} }) : null,
-    messages,
-  );
-  const hasMemorySuggestions = (suggestionsQuery.data?.suggestions.length ?? 0) > 0;
   const { isMobile, setOpenMobile } = useSidebar();
   const isOnUtilityPage = useLocation({
     select: (location) => isSidebarUtilityPage(location.pathname),
@@ -520,13 +513,6 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu({
                 {displayName}
               </span>
             </div>
-            {hasMemorySuggestions ? (
-              <span
-                aria-label={gt("New memory suggestions")}
-                data-memory-suggestions-dot="true"
-                className="size-1.5 shrink-0 rounded-full bg-primary"
-              />
-            ) : null}
           </button>
         </SidebarMenuItem>
         <SidebarThreadUndoNotice />

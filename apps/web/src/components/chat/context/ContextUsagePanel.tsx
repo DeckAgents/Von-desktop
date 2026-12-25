@@ -4,7 +4,6 @@ import {
   CheckIcon,
   ChevronRightIcon,
   CopyIcon,
-  DatabaseIcon,
   DownloadIcon,
   FileTextIcon,
   GlobeIcon,
@@ -62,7 +61,6 @@ const BUCKET_ICON: Record<ContextBucketId, ComponentType<{ className?: string }>
   tool_catalog: LayoutListIcon,
   skills: ScrollTextIcon,
   system: SlidersHorizontalIcon,
-  memory: DatabaseIcon,
   mcp_instructions: PlugIcon,
   unattributed: MoreHorizontalIcon,
 };
@@ -98,8 +96,6 @@ function useBucketLabel(): (id: ContextBucketId | typeof SMALL_TREEMAP_KEY) => s
         return gt("Skills");
       case "system":
         return gt("System");
-      case "memory":
-        return gt("Memory");
       case "mcp_instructions":
         return gt("MCP instructions");
       case "unattributed":
@@ -114,12 +110,10 @@ export default function ContextUsagePanel({
   threadRef,
   hasProject,
   hasTools = true,
-  memoryFactCount = 0,
 }: {
   readonly threadRef: ScopedThreadRef;
   readonly hasProject: boolean;
   readonly hasTools?: boolean;
-  readonly memoryFactCount?: number;
 }) {
   const gt = useGT();
   const bucketLabel = useBucketLabel();
@@ -201,7 +195,6 @@ export default function ContextUsagePanel({
     hasProject,
     hasTools,
     hasMcp,
-    memoryFactCount,
   });
 
   const padX = panelWidth < 380 ? 14 : 20;

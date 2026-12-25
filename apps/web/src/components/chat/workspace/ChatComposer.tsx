@@ -483,7 +483,6 @@ export interface ChatComposerProps {
   activeProjectId: ProjectId | null;
   projectName?: string | undefined;
   contextWindow?: { readonly usedTokens: number | null; readonly maxTokens: number | null } | null;
-  memoryFactCount?: number;
 
   compactThreadUnavailable: boolean;
   compactDisabled: boolean;
@@ -2858,7 +2857,6 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
       composerPreviewAnnotations.length +
       composerEnvironmentContexts.length,
     hasProject: activeProjectId !== null,
-    memoryFactCount: props.memoryFactCount ?? 0,
     hasTools: conversation.engineApprovals,
   });
   const [debouncedContextEstimate, setDebouncedContextEstimate] =

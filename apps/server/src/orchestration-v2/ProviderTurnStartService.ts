@@ -78,8 +78,7 @@ import { isProviderCommand, outputInstructions } from "./runOutput.ts";
 import * as ProviderAdapter from "@von/provider-core/server/ProviderAdapter";
 import * as IdAllocator from "@von/provider-core/server/IdAllocator";
 import * as ProjectionStore from "./ProjectionStore.ts";
-import * as ProjectMemoryStore from "./ProjectMemoryStore.ts";
-import * as ChatMemoryStore from "../memory/ChatMemoryStore.ts";
+import * as MemoryStore from "../memory/MemoryStore.ts";
 import { buildTurnPromptPreamble, normalizeProjectKind } from "./chatPersona.ts";
 import { unsentManualContinuationSource } from "@von/shared/orchestrationV2ManualContinuation";
 import * as ProviderSessionManager from "./ProviderSessionManager.ts";
@@ -397,8 +396,7 @@ export const layer: Layer.Layer<
   | ProjectSetupScriptRunner.ProjectSetupScriptRunner
   | ProviderAuthService.ProviderAuthService
   | ProjectionStore.ProjectionStoreV2
-  | ProjectMemoryStore.ProjectMemoryStore
-  | ChatMemoryStore.ChatMemoryStore
+  | MemoryStore.MemoryStore
   | ProviderSessionManager.ProviderSessionManagerV2
   | RunExecutionService.RunExecutionServiceV2
   | RuntimePolicy.RuntimePolicyV2
@@ -418,8 +416,7 @@ export const layer: Layer.Layer<
     const setupScripts = yield* ProjectSetupScriptRunner.ProjectSetupScriptRunner;
     const providerAuth = yield* ProviderAuthService.ProviderAuthService;
     const projectionStore = yield* ProjectionStore.ProjectionStoreV2;
-    const projectMemory = yield* ProjectMemoryStore.ProjectMemoryStore;
-    const chatMemory = yield* ChatMemoryStore.ChatMemoryStore;
+    const memoryStore = yield* MemoryStore.MemoryStore;
     const providerSessions = yield* ProviderSessionManager.ProviderSessionManagerV2;
     const runExecution = yield* RunExecutionService.RunExecutionServiceV2;
     const runtimePolicy = yield* RuntimePolicy.RuntimePolicyV2;
@@ -1336,33 +1333,14 @@ export const layer: Layer.Layer<
       ]
         .filter((part) => part !== "")
         .join("\n\n");
-      // Project memory reaches a thread once, with its first real prompt. A slash command runs a
-      // native command that drops inline context, and later turns already carry it in history.
-      const slashCommandMessageIds = compactionMessageIds();
-      const firstPromptedTurn = projection.runs.every(
-        (source) =>
-          source.id === run.id ||
-          // A retry of this same message still gets the recall block the failed attempt lost.
-          source.userMessageId === run.userMessageId ||
-          slashCommandMessageIds.has(source.userMessageId),
-      );
       const memoryContext =
-        slashCommand || !firstPromptedTurn
+        slashCommand || message.createdBy === "system"
           ? ""
-          : yield* projectMemory
+          : yield* memoryStore
               .renderContext({
                 projectId: projection.thread.projectId,
                 promptText: messageText,
               })
-              .pipe(Effect.orElseSucceed(() => ""));
-      // Chat-side memory recall is injected on every prompted turn, reading live rows, so a fact
-      // saved or deleted in the previous exchange is respected by the very next prompt. Unlike
-      // project memory it must not wait for the thread's first prompt: the recall changes.
-      const chatMemoryContext =
-        slashCommand || message.createdBy === "system"
-          ? ""
-          : yield* chatMemory
-              .recallBlock({ projectId: projection.thread.projectId })
               .pipe(Effect.orElseSucceed(() => ""));
       const projectKind =
         projection.thread.workspaceMode === "chat"
@@ -2201,7 +2179,6 @@ export const layer: Layer.Layer<
         retryHandoff.attachments.length > 0 ||
         sideChatHandoff !== undefined ||
         memoryContext !== "" ||
-        chatMemoryContext !== "" ||
         chatPersonaContext !== "" ||
         restartNote !== "" ||
         noteContinuation;
@@ -2436,7 +2413,7 @@ export const layer: Layer.Layer<
           ];
           const context = assembleCacheFriendlyPromptContext({
             system: compact ? "" : chatPersonaContext,
-            memory: compact ? undefined : [memoryContext, chatMemoryContext],
+            memory: compact ? undefined : [memoryContext],
             conversation: [delivery.context, sideChatContext, restartNote],
           });
           const { restartContinuationOfRunId: _resumedRunId, ...promptedInput } = turnInput;

@@ -72,6 +72,49 @@ export function resolveReleaseChangelogUrl(version: string): string {
 
 function getCuratedReleases(): Record<string, Omit<ReleaseNotesEntry, "changelogUrl">> {
   return {
+    "1.0.5": {
+      version: "1.0.5",
+      dateLabel: m(msg("December 2026")),
+      summary: m(
+        msg(
+          "Redesigned Von's memory layer into a simple, free local notebook with a dedicated Memory settings page, a clean Title & Memory table, live per-turn recall, and an animated empty state.",
+        ),
+      ),
+      items: [
+        {
+          title: m(msg("Rebuilt memory layer")),
+          description: m(
+            msg(
+              "Replaced the legacy memory stack with a single clean local table that stores crisp Title + Memory notes, deduplicates by title, blocks secrets, keeps project notes isolated, and expires unused unpinned auto-saved notes after 60 days.",
+            ),
+          ),
+        },
+        {
+          title: m(msg("Live recall & focused tools")),
+          description: m(
+            msg(
+              "Injects up to 12 relevant notes on every message when enabled, backed by five streamlined commands and three simple agent tools (memory_search, memory_save, memory_delete).",
+            ),
+          ),
+        },
+        {
+          title: m(msg("Dedicated Memory settings")),
+          description: m(
+            msg(
+              "Added Memory as its own Settings page under Chat with an On/Off switch, Add, Forget all, and a clean Title | Memory table with hover pin, edit, and delete controls.",
+            ),
+          ),
+        },
+        {
+          title: m(msg("Animated empty state")),
+          description: m(
+            msg(
+              "Added a minimal brain icon, soft glow, clean hairline borders, and a smooth looping cursor animation demonstrating adding a memory, with a Save button that turns blue while writing and respects reduced-motion settings.",
+            ),
+          ),
+        },
+      ],
+    },
     "1.0.4": {
       version: "1.0.4",
       dateLabel: m(msg("December 2026")),

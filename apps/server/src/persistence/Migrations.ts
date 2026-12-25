@@ -142,6 +142,8 @@ import Migration0128 from "./Migrations/128_MemoryIntelligence.ts";
 import Migration0129 from "./Migrations/129_NeedsYouReview.ts";
 import Migration0130 from "./Migrations/130_SafetyAndProjectIndex.ts";
 import Migration0131 from "./Migrations/131_TokenUsageLedger.ts";
+import Migration0132 from "./Migrations/132_DropLegacyMemory.ts";
+import Migration0133 from "./Migrations/133_Memory.ts";
 
 const migrationEntries = [
   [1, "OrchestrationEvents", Migration0001],
@@ -276,6 +278,8 @@ const migrationEntries = [
   [129, "NeedsYouReview", Migration0129],
   [130, "SafetyAndProjectIndex", Migration0130],
   [131, "TokenUsageLedger", Migration0131],
+  [132, "DropLegacyMemory", Migration0132],
+  [133, "Memory", Migration0133],
 ] as const;
 
 export const migrationManifest = migrationEntries.map(([id, name]) => [id, name] as const);

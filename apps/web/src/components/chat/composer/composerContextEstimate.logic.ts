@@ -1,13 +1,7 @@
 export type ContextUsageTone = "unknown" | "low" | "warning" | "high";
 
 export interface ContextCategoryBreakdown {
-  readonly id:
-    | "conversation"
-    | "attached_files"
-    | "mentioned_files"
-    | "project_summary"
-    | "project_memory"
-    | "tools";
+  readonly id: "conversation" | "attached_files" | "mentioned_files" | "project_summary" | "tools";
   readonly tokens: number;
   readonly count?: number;
   readonly removable: boolean;
@@ -31,7 +25,6 @@ export interface ContextEstimateInput {
   readonly attachedFilesBytes: ReadonlyArray<number>;
   readonly mentionedCount: number;
   readonly hasProject: boolean;
-  readonly memoryFactCount: number;
   readonly hasTools: boolean;
 }
 
@@ -65,7 +58,6 @@ export function computeContextEstimate(input: ContextEstimateInput): ContextEsti
 
   const mentionedFilesTokens = input.mentionedCount * 450;
   const projectSummaryTokens = input.hasProject ? 400 : 0;
-  const projectMemoryTokens = Math.min(600, Math.max(0, input.memoryFactCount) * 35);
   const toolsTokens = input.hasTools ? 1_200 : 0;
 
   const totalTokens =
@@ -73,7 +65,6 @@ export function computeContextEstimate(input: ContextEstimateInput): ContextEsti
     attachedFilesTokens +
     mentionedFilesTokens +
     projectSummaryTokens +
-    projectMemoryTokens +
     toolsTokens;
 
   const maxTokens =
@@ -113,12 +104,6 @@ export function computeContextEstimate(input: ContextEstimateInput): ContextEsti
       {
         id: "project_summary",
         tokens: projectSummaryTokens,
-        removable: false,
-      },
-      {
-        id: "project_memory",
-        tokens: projectMemoryTokens,
-        count: input.memoryFactCount,
         removable: false,
       },
       {
