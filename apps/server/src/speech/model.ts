@@ -26,7 +26,7 @@ export const SPEECH_MODELS: readonly SpeechModel[] = catalog.models.map((model) 
   speed: 0,
 }));
 
-export const DEFAULT_SPEECH_MODEL_ID = "handy-computer/canary-180m-flash-gguf";
+export const DEFAULT_SPEECH_MODEL_ID = "handy-computer/whisper-tiny.en-gguf";
 export const getSpeechModel = (modelId: string): SpeechModel | undefined =>
   SPEECH_MODELS.find((model) => model.id === modelId);
 

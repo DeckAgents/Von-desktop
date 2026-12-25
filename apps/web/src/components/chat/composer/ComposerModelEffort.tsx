@@ -4,11 +4,11 @@ import {
   isReasoningControl,
   selectableProviderOptionChoices,
 } from "@von/client-runtime/model-traits";
-import type { ProviderOptionDescriptor, RuntimeMode } from "@von/contracts";
+import type { ProviderOptionDescriptor } from "@von/contracts";
 import type { EffortDisplay } from "@von/contracts/settings";
 import { getProviderOptionCurrentLabel } from "@von/shared/model";
 import { msg, useGT, useMessages } from "gt-react";
-import { ChevronUpIcon, WorkflowIcon } from "lucide-react";
+import { ChevronUpIcon, SlidersHorizontalIcon, WorkflowIcon } from "lucide-react";
 import { type ReactNode, useRef } from "react";
 
 import { m, type MessageResolver } from "~/i18n/messages";
@@ -23,9 +23,14 @@ import {
   MenuTrigger,
 } from "../../ui/menu";
 import type { ComposerControlSize } from "./ComposerControl";
-import { ComposerPermissionsSection, type RuntimeModeOption } from "./ComposerFooterControls";
-import { composerFloatingLayerProps, focusCheckedPermission } from "./composerEventScope";
-import { EffortGlyph, FastBolt, resolveEffortGlyph } from "../model-picker/EffortGlyph";
+import { composerFloatingLayerProps } from "./composerEventScope";
+import {
+  EffortGeometryGlyph,
+  EffortGlyph,
+  FastBolt,
+  resolveEffortGlyph,
+  resolveEffortTier,
+} from "../model-picker/EffortGlyph";
 import {
   getTraitsSectionVisibility,
   type TraitsSelectionInput,
@@ -186,7 +191,7 @@ export function describeComposerEffort(
 type TraitsSelection = ReturnType<typeof useTraitsSelection>;
 
 const FOOTER_MENU_TRIGGER =
-  "flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-2 text-muted-foreground text-xs outline-none hover:bg-foreground/[0.09] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-popup-open:bg-foreground/[0.09] data-popup-open:text-foreground disabled:cursor-not-allowed disabled:opacity-64";
+  "flex h-7 cursor-default items-center gap-1.5 rounded-md px-2 text-muted-foreground text-xs outline-none transition-colors duration-120 ease-out hover:bg-foreground/[0.08] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-popup-open:bg-foreground/[0.08] data-popup-open:text-foreground disabled:cursor-not-allowed disabled:opacity-64";
 
 function focusCheckedMenuItem(trigger: HTMLElement | null) {
   const popupId = trigger?.getAttribute("aria-controls");
@@ -209,7 +214,7 @@ function FooterSelectMenu(props: {
   const choices = selectableProviderOptionChoices(descriptor);
   const value = traits.selectValue(descriptor);
   const current = choices.find((choice) => choice.id === value);
-  const glyph = isEffort ? resolveEffortGlyph(descriptor, value) : null;
+  const effortTier = isEffort ? resolveEffortTier(descriptor, value) : null;
   const triggerLabel = current?.label ?? descriptor.label;
 
   const trigger = (
@@ -225,7 +230,7 @@ function FooterSelectMenu(props: {
         />
       }
     >
-      {glyph ? <EffortGlyph count={glyph.count} filled={glyph.filled} size="xs" /> : null}
+      {effortTier ? <EffortGeometryGlyph tier={effortTier.tier} size={14} /> : null}
       <span className="max-w-28 truncate">{triggerLabel}</span>
       <ChevronUpIcon aria-hidden="true" className="size-3 shrink-0" />
     </MenuTrigger>
@@ -242,7 +247,13 @@ function FooterSelectMenu(props: {
       ) : (
         trigger
       )}
-      <MenuPopup side="top" align="start" className="max-w-72" {...composerFloatingLayerProps}>
+      <MenuPopup
+        side="top"
+        align="start"
+        surface="solid"
+        className="max-w-72"
+        {...composerFloatingLayerProps}
+      >
         <MenuRadioGroup
           aria-label={descriptor.label}
           value={value}
@@ -250,26 +261,30 @@ function FooterSelectMenu(props: {
             if (next !== value) traits.changeSelect(descriptor, next);
           }}
         >
-          {choices.map((choice) => (
-            <MenuRadioItem key={choice.id} value={choice.id} closeOnClick>
-              <span className="flex items-center gap-3">
-                <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="truncate">{choice.label}</span>
-                  {choice.description ? (
-                    <span className="line-clamp-2 text-muted-foreground text-xs">
-                      {choice.description}
+          {choices.map((choice) => {
+            const choiceTier = isEffort ? resolveEffortTier(descriptor, choice.id) : null;
+            return (
+              <MenuRadioItem key={choice.id} value={choice.id} cursor="default" closeOnClick>
+                <span className="flex items-center gap-2.5">
+                  {choiceTier ? <EffortGeometryGlyph tier={choiceTier.tier} size={14} /> : null}
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <span className="truncate">{choice.label}</span>
+                    {choice.description ? (
+                      <span className="line-clamp-2 text-muted-foreground text-xs">
+                        {choice.description}
+                      </span>
+                    ) : null}
+                  </span>
+                  {choice.isDefault ? (
+                    <span className="text-muted-foreground/70 text-xs">
+                      {gt("Default", { $context: "marks the default option" })}
                     </span>
                   ) : null}
+                  <MenuRadioItemIndicator />
                 </span>
-                {choice.isDefault ? (
-                  <span className="text-muted-foreground/70 text-xs">
-                    {gt("Default", { $context: "marks the default option" })}
-                  </span>
-                ) : null}
-                <MenuRadioItemIndicator />
-              </span>
-            </MenuRadioItem>
-          ))}
+              </MenuRadioItem>
+            );
+          })}
         </MenuRadioGroup>
       </MenuPopup>
     </Menu>
@@ -311,7 +326,7 @@ function FooterBooleanMenu(props: {
         </span>
         <ChevronUpIcon aria-hidden="true" className="size-3 shrink-0" />
       </MenuTrigger>
-      <MenuPopup side="top" align="start" {...composerFloatingLayerProps}>
+      <MenuPopup side="top" align="start" surface="solid" {...composerFloatingLayerProps}>
         <MenuRadioGroup
           aria-label={descriptor.label}
           value={String(checked)}
@@ -320,7 +335,7 @@ function FooterBooleanMenu(props: {
           }}
         >
           {([true, false] as const).map((value) => (
-            <MenuRadioItem key={String(value)} value={String(value)} closeOnClick>
+            <MenuRadioItem key={String(value)} value={String(value)} cursor="default" closeOnClick>
               <span className="flex items-center gap-3">
                 <span className="flex-1">
                   {value
@@ -380,7 +395,7 @@ function EffortAndOptionsControls(props: { traits: TraitsSelectionInput }) {
 }
 
 const FOOTER_SEGMENT =
-  "flex h-6 cursor-pointer items-center justify-center gap-1 px-2 text-muted-foreground text-xs outline-none first:rounded-l-md last:rounded-r-md hover:text-foreground data-checked:bg-input/72 data-checked:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset";
+  "flex h-6 cursor-default items-center justify-center gap-1 px-2 text-muted-foreground text-xs outline-none first:rounded-l-md last:rounded-r-md hover:text-foreground data-checked:bg-input/72 data-checked:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset";
 
 function SpeedSegment(props: {
   checked: boolean;
@@ -479,66 +494,28 @@ function UltracodeControl(props: { traits: TraitsSelectionInput }) {
   );
 }
 
-/** Permissions change rarely, so the footer names the mode and nests the choice in a menu. */
-function PermissionsMenu(props: {
-  runtimeMode: RuntimeMode;
-  options: ReadonlyArray<RuntimeModeOption>;
-  onChange: (mode: RuntimeMode) => void;
-}) {
-  const gt = useGT();
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const current = props.options.find((option) => option.mode === props.runtimeMode);
-  if (!current) return null;
-  const CurrentIcon = current.icon;
-  return (
-    <Menu
-      onOpenChangeComplete={(open) => {
-        if (open) focusCheckedPermission(triggerRef.current);
-      }}
-    >
-      <MenuTrigger
-        render={
-          <button
-            ref={triggerRef}
-            type="button"
-            data-composer-permissions-trigger
-            aria-label={gt("Permissions: {mode}", { mode: current.label })}
-            className="ms-auto flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-2 text-muted-foreground text-xs outline-none hover:bg-foreground/[0.09] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-popup-open:bg-foreground/[0.09] data-popup-open:text-foreground"
-          />
-        }
-      >
-        <CurrentIcon aria-hidden="true" className="size-3.5" />
-        {current.label}
-        <ChevronUpIcon aria-hidden="true" className="size-3" />
-      </MenuTrigger>
-      <MenuPopup side="top" align="end" {...composerFloatingLayerProps}>
-        <ComposerPermissionsSection
-          runtimeMode={props.runtimeMode}
-          runtimeModeOptions={props.options}
-          onRuntimeModeChange={props.onChange}
-        />
-      </MenuPopup>
-    </Menu>
-  );
-}
-
-/** The model picker's footer: effort, speed, and options on the left, permissions on the right. */
+/** The model picker's footer: effort, speed, and model options on the left, Manage providers on the right. */
 export function ComposerPickerFooter(props: {
   traits: TraitsSelectionInput | null;
-  runtimeMode: RuntimeMode;
-  runtimeModeOptions: ReadonlyArray<RuntimeModeOption>;
-  onRuntimeModeChange: (mode: RuntimeMode) => void;
+  onManageProviders?: () => void;
 }) {
+  const gt = useGT();
   return (
-    <div className="flex flex-wrap items-center gap-2 border-t border-border/70 bg-muted/40 px-3 py-2">
+    <div className="flex flex-wrap items-center gap-1.5 border-t border-border/50 px-2.5 py-1.5 empty:hidden">
       {props.traits ? <EffortAndOptionsControls traits={props.traits} /> : null}
       {props.traits ? <SpeedControl traits={props.traits} /> : null}
       {props.traits ? <UltracodeControl traits={props.traits} /> : null}
-      <PermissionsMenu
-        runtimeMode={props.runtimeMode}
-        options={props.runtimeModeOptions}
-        onChange={props.onRuntimeModeChange}
-      />
+      {props.onManageProviders ? (
+        <button
+          type="button"
+          onClick={props.onManageProviders}
+          className={cn(FOOTER_MENU_TRIGGER, "ms-auto")}
+          aria-label={gt("Manage providers")}
+        >
+          <SlidersHorizontalIcon aria-hidden="true" className="size-3.5" />
+          <span>{gt("Manage")}</span>
+        </button>
+      ) : null}
     </div>
   );
 }

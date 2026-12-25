@@ -13,6 +13,8 @@ import {
 // Separate keys: a stale window saving ordinary preferences must not restore either grant.
 const AUDIO_KEY = "deckcode:voice-audio-grant:v1";
 const CLEANUP_KEY = "deckcode:voice-cleanup-grant:v1";
+/** Synthetic grant id used when voice runs automatically with the built-in local engine. */
+export const BUILTIN_AUDIO_GRANT_ID = "builtin:default";
 // "device" is Apple Speech in the macOS desktop app. Audio stays on this device, so it stays out of the shared contract.
 const AudioDestination = Schema.Union([
   VoiceTranscriptionDestination,
@@ -90,6 +92,7 @@ export function pendingCloudAudioChoice(
 
 // Bind this recording to this act of consent, even if the user later reselects the same destination.
 export function bindAudioGrant(id: string) {
+  if (id === BUILTIN_AUDIO_GRANT_ID) return () => true;
   try {
     let cachedRaw: string | null = null;
     let choice: AudioChoice = null;

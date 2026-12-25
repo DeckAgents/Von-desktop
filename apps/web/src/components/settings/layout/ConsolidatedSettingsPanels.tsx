@@ -17,7 +17,6 @@ import {
 } from "./SettingsPanels";
 import { useSettingsScope } from "./SettingsScopeContext";
 import { SourceControlSettingsPanel } from "../projects/SourceControlSettings";
-import { VoiceSettingsPanel } from "../voice/VoiceSettingsPanel";
 
 export function ConsolidatedGeneralSettingsPanel() {
   return (
@@ -42,7 +41,6 @@ export function ConsolidatedChatSettingsPanel() {
     <SettingsPageContainer>
       <ChatSettingsPanel />
       <MemorySettingsPanel />
-      <VoiceSettingsPanel />
     </SettingsPageContainer>
   );
 }

@@ -1,4 +1,5 @@
 import { copySnapshot } from "../media/copySnapshot";
+import { LiveVoicePreviewOverlay } from "../composer/LiveVoicePreview";
 import { VoiceInputSetup } from "../cards/VoiceInputSetup";
 import { useComposerTypingGuard } from "../composer/useComposerTypingGuard";
 import { insertAttachmentReferencesForDraft } from "../composer/composerAttachmentReferences";
@@ -2144,6 +2145,12 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
     },
   });
   const { blocksSubmission: voiceInputActive, submitAfterDictation } = speechInput;
+  const liveVoicePreview =
+    speechInput.preview &&
+    (speechInput.preview.committed.trim().length > 0 ||
+      speechInput.preview.tentative.trim().length > 0)
+      ? speechInput.preview
+      : null;
   const submissionTarget = activePendingProgress ? "pending-user-input" : "provider-turn";
   const submissionBlocked = isComposerSubmissionBlocked({
     submissionTarget,
@@ -4194,6 +4201,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                         "transition-[min-height] duration-200 ease-out",
                         !isExpandedComposerLayout && "min-h-[calc(1lh+--spacing(2))]",
                         showMobilePendingAnswerActions && "max-sm:pb-12",
+                        liveVoicePreview && "opacity-0",
                       )}
                       onChange={onPromptChangeStable}
                       onCommandKeyDown={onComposerCommandKeyStable}
@@ -4253,6 +4261,16 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                         speechInput.freezesEditor
                       }
                     />
+                    {liveVoicePreview ? (
+                      <LiveVoicePreviewOverlay
+                        existingText={
+                          activePendingProgress ? activePendingProgress.customAnswer : prompt
+                        }
+                        committed={liveVoicePreview.committed}
+                        tentative={liveVoicePreview.tentative}
+                        language={settings.speechLanguage}
+                      />
+                    ) : null}
                   </ComposerContextActionsContext>
                   {showMobilePendingAnswerActions ? (
                     <div

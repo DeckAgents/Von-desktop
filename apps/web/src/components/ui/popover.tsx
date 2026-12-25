@@ -34,6 +34,7 @@ function PopoverPopup({
   className,
   padding = "default",
   variant = "default",
+  surface = "glass",
   width = "auto",
   side = "bottom",
   align = "center",
@@ -48,6 +49,7 @@ function PopoverPopup({
 }: PopoverPrimitive.Popup.Props & {
   padding?: keyof typeof popoverViewportPaddingClassName;
   variant?: "default" | "panel";
+  surface?: "glass" | "solid";
   side?: PopoverPrimitive.Positioner.Props["side"];
   align?: PopoverPrimitive.Positioner.Props["align"];
   sideOffset?: PopoverPrimitive.Positioner.Props["sideOffset"];
@@ -93,7 +95,10 @@ function PopoverPopup({
         <PopoverPrimitive.Popup
           className={cn(
             "relative flex h-(--popup-height,auto) w-(--popup-width,auto) origin-(--transform-origin) rounded-lg text-popover-foreground outline-none transition-[width,height] before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-lg)-1px)] before:shadow-[0_1px_--theme(--color-black/4%)] has-data-[slot=calendar]:rounded-xl has-data-[slot=calendar]:before:rounded-[calc(var(--radius-xl)-1px)] dark:before:shadow-[0_-1px_--theme(--color-white/6%)]",
-            variant !== "panel" && "dropdown-glass",
+            variant !== "panel" &&
+              (surface === "solid"
+                ? "border border-border/80 bg-popover [backdrop-filter:none] [-webkit-backdrop-filter:none]"
+                : "dropdown-glass"),
             // Electron drag hit-testing ignores z-index; popups over a drag region would swallow hover.
             "[-webkit-app-region:no-drag]",
             tooltipStyle &&
@@ -107,6 +112,7 @@ function PopoverPopup({
             className,
           )}
           data-slot="popover-popup"
+          data-surface={variant !== "panel" ? surface : undefined}
           {...props}
         >
           <Viewport

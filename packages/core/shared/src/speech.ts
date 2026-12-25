@@ -122,10 +122,12 @@ export function speechModelDownloadPercent(downloaded: number, size: number) {
   return Math.min(99, Math.floor((downloaded * 100) / size));
 }
 
+/** Built-in lightweight speech model used across desktop and server (45.9 MB, fast on CPU). */
+export const BUILTIN_SPEECH_MODEL_ID = "handy-computer/whisper-tiny.en-gguf";
+
 /**
- * The model first-run setup offers: the selected one, else the benchmark pick, else any that the
- * server would really transcribe the person's language with. Without a language hint,
- * offer only the selected model, without a recommendation.
+ * The model first-run setup offers: prefers the built-in lightweight model, else the selected
+ * one, else the benchmark pick, else any that the server would transcribe the language with.
  */
 export function chooseSetupSpeechModel<
   Model extends RecommendationModel & {
@@ -141,7 +143,9 @@ export function chooseSetupSpeechModel<
   },
 ) {
   if (input.intent === "auto" && input.preferred.length === 0) {
-    const model = models.find(({ id }) => id === input.selectedModelId);
+    const model =
+      models.find(({ id }) => id === BUILTIN_SPEECH_MODEL_ID) ??
+      models.find(({ id }) => id === input.selectedModelId);
     return model && { model, language: null, recommended: false };
   }
   for (const language of input.intent === "auto" ? input.preferred : [input.intent]) {
@@ -153,6 +157,7 @@ export function chooseSetupSpeechModel<
       .keys()
       .next().value;
     const model =
+      capable.find(({ id }) => id === BUILTIN_SPEECH_MODEL_ID) ??
       capable.find(({ id }) => id === input.selectedModelId) ??
       capable.find(({ id }) => id === recommendedId) ??
       capable[0];
@@ -196,6 +201,128 @@ export function resolveSpeechVocabulary(input: {
     return [term];
   });
   return { speechCustomWords, speechHints };
+}
+
+const UNIVERSAL_FILLER_WORDS = [
+  "uh",
+  "uhm",
+  "umm",
+  "uhh",
+  "uhhh",
+  "er",
+  "erm",
+  "ehh",
+  "ehm",
+  "ahm",
+  "hmm",
+  "hm",
+  "mmm",
+  "хм",
+  "ммм",
+] as const;
+
+const LANGUAGE_FILLER_WORDS: Readonly<Record<string, readonly string[]>> = {
+  en: ["um", "ah", "eh"],
+  de: ["äh", "ähm"],
+  fr: ["euh"],
+};
+
+const LEGIT_DOUBLE_WORDS = new Set([
+  "bye",
+  "ha",
+  "had",
+  "no",
+  "really",
+  "so",
+  "that",
+  "very",
+  "wait",
+  "well",
+]);
+
+const ENGLISH_CONTRACTION_FIXES: ReadonlyArray<readonly [RegExp, string]> = [
+  [/(?<![\p{L}\p{N}_./])i(?=(?:['’](?:m|ve|ll|d))?(?![\p{L}\p{N}_./]))/gu, "I"],
+];
+
+const escapeSpeechRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/**
+ * Lightweight, zero-latency deterministic cleanup modeled after Wispr Flow:
+ * strips hesitation/filler words, collapses stutters, applies spoken newline
+ * commands, and normalizes punctuation and capitalization with no LLM required.
+ */
+export function formatSpeechTranscript(
+  text: string,
+  language?: string,
+  correctionCue?: string,
+  options?: { readonly finalize?: boolean },
+): string {
+  const finalize = options?.finalize !== false;
+  const baseLanguage = language?.split(/[-_]/, 1)[0]?.toLowerCase();
+  const isEnglish = !baseLanguage || baseLanguage === "en" || baseLanguage === "auto";
+  const words = [
+    ...UNIVERSAL_FILLER_WORDS,
+    ...(baseLanguage
+      ? (LANGUAGE_FILLER_WORDS[baseLanguage] ?? (isEnglish ? LANGUAGE_FILLER_WORDS.en! : []))
+      : LANGUAGE_FILLER_WORDS.en!),
+  ];
+  const cuePattern = correctionCue?.trim().split(/\s+/).map(escapeSpeechRegex).join("\\s+");
+  const pattern = new RegExp(
+    `(?<![\\p{L}\\p{N}_])(?:(${cuePattern || "(?!)"})(?![\\p{L}\\p{N}_])|(?:${words.map(escapeSpeechRegex).join("|")})(?![\\p{L}\\p{N}_])[,.]?)`,
+    "giu",
+  );
+  let filtered = text.replace(pattern, (_match, cue: string | undefined) => cue ?? "");
+  if (isEnglish) {
+    filtered = filtered
+      .replace(/^\s*(?:you know|i mean)\s*,\s*/giu, "")
+      .replace(/,\s*(?:you know|i mean|like|sort of|kind of)\s*,/giu, ",")
+      .replace(/,\s*(?:you know|i mean)(?=[.?!]|\s*$)/giu, "");
+  }
+  filtered = filtered
+    .replace(/[,.]?\s*\bnew paragraph\b\s*[,.]?/giu, "\n\n")
+    .replace(/[,.]?\s*\bnew\s*line\b\s*[,.]?/giu, "\n")
+    .replace(/(?<![\p{L}\p{N}_])([\p{L}]+)(?:,\s+|\s+)\1(?![\p{L}\p{N}_])/giu, (match, w: string) =>
+      LEGIT_DOUBLE_WORDS.has(w.toLowerCase()) ? match : w,
+    );
+
+  let result = filtered
+    .replace(/[^\S\r\n]{2,}/g, " ")
+    .replace(/[^\S\r\n]*([,.?!:;])/g, "$1")
+    .replace(/,\s*,+/g, ",")
+    .replace(/,\s*([.?!:;])/g, "$1")
+    .replace(/([?!])\s*,+/g, "$1")
+    .replace(/(^|\n)[ \t]*[,;]+[ \t]*/g, "$1")
+    .replace(/[^\S\r\n]*([\r\n])[^\S\r\n]*/g, "$1")
+    .replace(/([,:;])(?=\p{L})/gu, "$1 ")
+    .replace(/([?!])(?=[\p{L}])/gu, "$1 ")
+    .replace(/\.{3}/g, "\u2026")
+    .replace(/\.{2,}/g, ".")
+    .replace(/\u2026/g, "...")
+    .replace(/(\b[\p{L}]{2,}\.)(?=[A-Z][\p{Ll}])/gu, "$1 ")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+
+  if (!result) return "";
+
+  if (isEnglish) {
+    for (const [fixPattern, replacement] of ENGLISH_CONTRACTION_FIXES) {
+      result = result.replace(fixPattern, replacement);
+    }
+  }
+
+  result = result.replace(/(^|[.?!]\s+|\n+)(\p{Ll})/gu, (_m, prefix: string, letter: string) => {
+    return `${prefix}${letter.toUpperCase()}`;
+  });
+
+  if (finalize && isEnglish && !/[.?!:;,)"'…\]}]$/u.test(result)) {
+    const lastLine = result.slice(result.lastIndexOf("\n") + 1).trim();
+    const lastLineWords = lastLine.split(/\s+/).filter(Boolean).length;
+    if (lastLineWords >= 4) {
+      result = `${result}.`;
+    }
+  }
+
+  return result;
 }
 
 /** Binary requests contain a four-byte JSON length, UTF-8 options, then unencoded PCM. */

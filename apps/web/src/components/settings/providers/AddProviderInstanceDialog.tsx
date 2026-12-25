@@ -153,6 +153,10 @@ interface AddProviderInstanceDialogProps {
   readonly onCreated?: (instanceId: ProviderInstanceId, driver: ProviderDriverKind) => void;
   /** Opens with "Show more" expanded, so the ACP Registry search is in view. */
   readonly showMoreProviders?: boolean;
+  /** Preselects a specific provider driver when opening from the list. */
+  readonly initialDriver?: ProviderDriverKind | undefined;
+  /** Opens directly on step 1 for an already-prepared ACP Registry agent. */
+  readonly initialAcpAgent?: AcpRegistrySearchAgent | undefined;
 }
 
 export function AddProviderInstanceDialog({
@@ -162,6 +166,8 @@ export function AddProviderInstanceDialog({
   onOpenChange,
   onCreated,
   showMoreProviders: initialShowMoreProviders = false,
+  initialDriver,
+  initialAcpAgent,
 }: AddProviderInstanceDialogProps) {
   const gt = useGT();
   const m = useMessages();
@@ -170,7 +176,13 @@ export function AddProviderInstanceDialog({
   const persistProviderInstance = usePersistEnvironmentProviderInstanceMutation(environmentId);
   const canManageProviders = useEnvironmentScope(environmentId, AuthProvidersManageScope);
 
-  const [wizardStep, setWizardStep] = useState(0);
+  const existingIds = new Set([
+    "codex",
+    "claudeAgent",
+    ...Object.keys(settings.providerInstances ?? {}),
+  ]);
+
+  const [wizardStep, setWizardStep] = useState(() => (initialAcpAgent ? 1 : 0));
   const [addingChatGptAccount, setAddingChatGptAccount] = useState(false);
   // Drivers the administrator's policy leaves out are not offered at all.
   const managedPolicy = useManagedPolicy(environmentId);
@@ -181,32 +193,65 @@ export function AddProviderInstanceDialog({
     isManagedDriverAllowed(managedPolicy, option.driverKind),
   );
   const acpRegistryAllowed = isManagedDriverAllowed(managedPolicy, ACP_REGISTRY_DRIVER_KIND);
-  const [driver, setDriver] = useState<ProviderDriverKind>(
-    () =>
+  const [driver, setDriver] = useState<ProviderDriverKind>(() => {
+    if (initialAcpAgent) return ACP_REGISTRY_DRIVER_KIND;
+    if (
+      initialDriver !== undefined &&
+      isManagedDriverAllowed(managedPolicy, initialDriver) &&
+      (initialDriver === ACP_REGISTRY_DRIVER_KIND ||
+        featuredDriverOptions.some((option) => option.driverKind === initialDriver) ||
+        moreDriverOptions.some((option) => option.driverKind === initialDriver))
+    ) {
+      return initialDriver;
+    }
+    return (
       (featuredDriverOptions[0] ?? moreDriverOptions[0])?.driverKind ??
-      (acpRegistryAllowed ? ACP_REGISTRY_DRIVER_KIND : DEFAULT_DRIVER_KIND),
-  );
+      (acpRegistryAllowed ? ACP_REGISTRY_DRIVER_KIND : DEFAULT_DRIVER_KIND)
+    );
+  });
   const [identityByDriver, setIdentityByDriver] = useState<Record<string, ProviderIdentityDraft>>(
-    {},
+    () => {
+      if (!initialAcpAgent) return {};
+      const nextInstanceId = deriveAvailableInstanceId(
+        (candidateLabel) => deriveInstanceId(ACP_REGISTRY_DRIVER_KIND, candidateLabel),
+        initialAcpAgent.name,
+        existingIds,
+      );
+      return updateProviderIdentityDraft({}, ACP_REGISTRY_DRIVER_KIND, {
+        label: initialAcpAgent.name,
+        instanceIdOverride: nextInstanceId,
+      });
+    },
   );
-  const [selectedAcp, setSelectedAcp] = useState<AcpRegistrySearchAgent | null>(null);
+  const [selectedAcp, setSelectedAcp] = useState<AcpRegistrySearchAgent | null>(
+    () => initialAcpAgent ?? null,
+  );
   const [localEnvironment, setLocalEnvironment] = useState<
     ReadonlyArray<ProviderInstanceEnvironmentVariable>
   >([]);
   const [isManualAcpConfiguration, setIsManualAcpConfiguration] = useState(false);
-  const [showMoreProviders, setShowMoreProviders] = useState(initialShowMoreProviders);
-  const [configByDriver, setConfigByDriver] = useState<Record<string, Record<string, unknown>>>({});
+  const [showMoreProviders, setShowMoreProviders] = useState(
+    () =>
+      initialShowMoreProviders ||
+      (initialDriver !== undefined &&
+        moreDriverOptions.some((option) => option.driverKind === initialDriver)),
+  );
+  const [configByDriver, setConfigByDriver] = useState<Record<string, Record<string, unknown>>>(
+    () => {
+      if (!initialAcpAgent) return {};
+      const registryIconUrl = resolveOfficialAcpRegistryIconUrl(initialAcpAgent.icon);
+      return {
+        [ACP_REGISTRY_DRIVER_KIND]: {
+          agentId: initialAcpAgent.id,
+          distribution: "auto",
+          ...(registryIconUrl ? { registryIconUrl } : {}),
+        },
+      };
+    },
+  );
   const [hasAttemptedSubmit, setHasAttemptedSubmit] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [createdInstanceId, setCreatedInstanceId] = useState<ProviderInstanceId | null>(null);
-
-  // Reserve Codex/Claude default ids because they run before configuration; other unconfigured slots are
-  // available.
-  const existingIds = new Set([
-    "codex",
-    "claudeAgent",
-    ...Object.keys(settings.providerInstances ?? {}),
-  ]);
 
   const driverOption = providerClients.get(driver) ?? DEFAULT_DRIVER_OPTION;
   const isAcpRegistry = driver === ACP_REGISTRY_DRIVER_KIND;

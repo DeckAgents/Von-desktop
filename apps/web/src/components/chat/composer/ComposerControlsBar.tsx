@@ -2,8 +2,10 @@ import type { ChatComposerProps } from "../workspace/ChatComposer";
 import type { PromptUltrathink } from "../model-picker/TraitsPicker";
 import type { ProviderInstanceEntry } from "../../../models/providerInstances";
 import { type AppModelOption } from "../../../models/modelSelection";
+import { useState } from "react";
 import { useGT, useMessages } from "gt-react";
 import { CircleAlertIcon } from "lucide-react";
+import { ManageProvidersDialog } from "../model-picker/ManageProvidersDialog";
 import { CompactComposerControlsMenu } from "./CompactComposerControlsMenu";
 import { ComposerControl } from "./ComposerControl";
 import {
@@ -142,6 +144,7 @@ export function ComposerControlsBar(props: {
     getModelDisabledReason,
   } = props;
   const showPermissions = props.showPermissions !== false;
+  const [manageProvidersOpen, setManageProvidersOpen] = useState(false);
   const accessMatchesDefault = compatibleRuntimeMode === defaultRuntimeMode;
   const {
     accessDisplay,
@@ -251,9 +254,10 @@ export function ComposerControlsBar(props: {
       footer={
         <ComposerPickerFooter
           traits={traitsInput}
-          runtimeMode={compatibleRuntimeMode}
-          runtimeModeOptions={compatibleRuntimeModeOptions}
-          onRuntimeModeChange={handleRuntimeModeChange}
+          onManageProviders={() => {
+            onModelPickerOpenChange(false);
+            setManageProvidersOpen(true);
+          }}
         />
       }
     />
@@ -333,6 +337,12 @@ export function ComposerControlsBar(props: {
           />
         </div>
       </>
+      <ManageProvidersDialog
+        open={manageProvidersOpen}
+        onOpenChange={setManageProvidersOpen}
+        environmentId={environmentId}
+        instanceEntries={providerInstanceEntries}
+      />
     </>
   );
 }

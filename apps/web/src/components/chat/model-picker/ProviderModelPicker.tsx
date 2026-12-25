@@ -440,13 +440,13 @@ export const ProviderModelPicker = memo(function ProviderModelPicker(props: {
           : {})}
         className="before:hidden"
         padding="none"
+        surface="solid"
         touchBackdrop
       >
         {props.footer ? (
           <div className="flex max-h-(--available-height) flex-col">
-            {/* One fixed height, so a model with more options never resizes the popup. Short
-                windows shrink it and keep the footer. */}
-            <div className="flex h-86.5 min-h-0 max-sm:h-auto max-sm:flex-col">{picker}</div>
+            {/* Hugs content up to the list cap; short windows shrink it and keep the footer. */}
+            <div className="flex min-h-0 flex-col">{picker}</div>
             {props.footer}
           </div>
         ) : (

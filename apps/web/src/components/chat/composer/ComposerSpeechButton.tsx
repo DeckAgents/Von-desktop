@@ -153,7 +153,7 @@ export function ComposerSpeechButton(props: {
       <Button
         type="button"
         size={props.size === "compact" ? "icon-xs" : "icon-sm-pill"}
-        variant="ghost-muted"
+        variant={active ? "destructive" : "ghost-muted"}
         aria-label={label}
         aria-live="polite"
         disabled={props.disabled}
@@ -165,7 +165,7 @@ export function ComposerSpeechButton(props: {
         }}
         className="shrink-0"
       >
-        <MicIcon className={cn(active && "text-primary", isError && "text-destructive")} />
+        <MicIcon className={cn(!active && isError && "text-destructive")} />
       </Button>
     </ShortcutTooltip>
   );

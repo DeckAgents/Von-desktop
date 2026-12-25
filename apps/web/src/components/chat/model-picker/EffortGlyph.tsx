@@ -90,6 +90,95 @@ export function EffortGlyph(props: { count: number; filled: number; size?: Compo
   );
 }
 
+/**
+ * Maps an effort option onto a 0..4 filled-quadrant count in the 2x2 compute grid.
+ * 3-level scales map to 1 / 2 / 4 so High renders as a complete grid with no missing corner.
+ */
+export function resolveEffortTier(
+  descriptor: SelectDescriptor,
+  current: string | null,
+): { tier: 0 | 1 | 2 | 3 | 4; label: string } | null {
+  if (current === null) return null;
+  const optionLabel = descriptor.options.find((option) => option.id === current)?.label ?? current;
+  const lower = current.toLowerCase();
+  if (lower === "default") return { tier: 0, label: optionLabel };
+  if (lower === "max" || lower === "ultra" || lower === "ultracode" || lower === "xhigh") {
+    return { tier: 4, label: optionLabel };
+  }
+  const glyph = resolveEffortGlyph(descriptor, current);
+  if (!glyph) {
+    if (lower === "low" || lower === "minimal") return { tier: 1, label: optionLabel };
+    if (lower === "medium" || lower === "med") return { tier: 2, label: optionLabel };
+    if (lower === "high") return { tier: 4, label: optionLabel };
+    return null;
+  }
+  if (glyph.special !== null) {
+    return { tier: 4, label: glyph.label };
+  }
+  if (glyph.filled === 0) return { tier: 0, label: glyph.label };
+  if (glyph.count <= 2) {
+    return { tier: glyph.filled === 1 ? 2 : 4, label: glyph.label };
+  }
+  if (glyph.count === 3) {
+    const hasAboveHigh = descriptor.options.some((option) => {
+      const id = option.id.toLowerCase();
+      return id === "max" || id === "ultra" || id === "ultracode" || id === "xhigh";
+    });
+    if (glyph.filled === 1) return { tier: 1, label: glyph.label };
+    if (glyph.filled === 2) return { tier: 2, label: glyph.label };
+    return { tier: hasAboveHigh ? 3 : 4, label: glyph.label };
+  }
+  const ratio = glyph.filled / glyph.count;
+  const tier = ratio <= 0.25 ? 1 : ratio <= 0.5 ? 2 : ratio <= 0.75 ? 3 : 4;
+  return { tier, label: glyph.label };
+}
+
+// Fixed, once-shuffled placement and curated muted hues so the grid feels organic without changing per render.
+const EFFORT_GRID_CELLS = [
+  { key: "tr", x: 7.8, y: 2, color: "#e07a5f" },
+  { key: "bl", x: 2, y: 7.8, color: "#7aa2f7" },
+  { key: "br", x: 7.8, y: 7.8, color: "#81b29a" },
+  { key: "tl", x: 2, y: 2, color: "#e9c46a" },
+] as const;
+
+/**
+ * Geometric 2x2 tile grid for effort levels:
+ * 0 = all ghosted, 1 = 1 tile, 2 = diagonal pair, 3 = 3 tiles, 4 = complete 2x2 square.
+ * Active tiles use fixed curated colors and fade smoothly when the selected effort changes.
+ */
+export function EffortGeometryGlyph(props: { tier: 0 | 1 | 2 | 3 | 4; size?: number }) {
+  const size = props.size ?? 14;
+  return (
+    <svg
+      aria-hidden="true"
+      width={size}
+      height={size}
+      viewBox="0 0 14 14"
+      style={{ width: size, height: size }}
+      className="shrink-0 text-current"
+      data-composer-effort-glyph
+      data-composer-control-icon
+    >
+      {EFFORT_GRID_CELLS.map((cell, index) => {
+        const active = index < props.tier;
+        return (
+          <rect
+            key={cell.key}
+            x={cell.x}
+            y={cell.y}
+            width={4.2}
+            height={4.2}
+            rx={1}
+            fill={active ? cell.color : "currentColor"}
+            className="transition-[fill,opacity] duration-150 ease-out"
+            opacity={active ? 1 : 0.16}
+          />
+        );
+      })}
+    </svg>
+  );
+}
+
 /** One bolt for Fast. Ultrafast adds an outlined echo behind it, cut away by the surface color. */
 export function FastBolt(props: { ultra: boolean }) {
   if (!props.ultra) {

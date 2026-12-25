@@ -213,7 +213,7 @@ const make = Effect.gen(function* () {
   let closing = false;
   // @effect-diagnostics-next-line abortControllerInEffect:off - Cached native workers must also stop on service shutdown.
   const lifetime = new AbortController();
-  let unloadTimeout: SpeechModelUnloadTimeout = "min_15";
+  let unloadTimeout: SpeechModelUnloadTimeout = "min_2";
 
   // Deadlines are absolute: the consumer fiber registers its sleep a few scheduler
   // hops after the request, so a relative delay would drift.

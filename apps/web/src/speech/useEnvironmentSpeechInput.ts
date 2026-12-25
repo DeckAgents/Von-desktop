@@ -17,8 +17,7 @@ import type {
   SpeechBenchmarkTier,
 } from "@von/contracts";
 import { resolveProjectSettings } from "@von/shared/projectSettings";
-import { chooseSetupSpeechModel } from "@von/shared/speech";
-import { useNavigate } from "@tanstack/react-router";
+import { BUILTIN_SPEECH_MODEL_ID, chooseSetupSpeechModel } from "@von/shared/speech";
 import * as Option from "effect/Option";
 import { msg, useGT } from "gt-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -31,12 +30,12 @@ import {
   useClientSettingsHydrated,
   useEnvironmentSettings,
 } from "../hooks/useSettings";
-import { useEnvironment } from "../state/environments";
+import { useEnvironment, usePrimaryEnvironmentId } from "../state/environments";
 import { useEnvironmentScope, usePreparedConnection } from "../state/session";
 import { useAppleSpeechLocales } from "./appleSpeech";
 import { preferredSpeechLanguages } from "./preferredSpeechLanguages";
 import { runEnvironmentSpeech } from "./runEnvironmentSpeech";
-import { useAudioChoice } from "./voiceConsent";
+import { BUILTIN_AUDIO_GRANT_ID, useAudioChoice } from "./voiceConsent";
 import {
   IDLE_VOICE_STATE,
   presentVoiceOwner,
@@ -126,11 +125,17 @@ export function useVoiceTranscriptionDestination() {
   const choice = useAudioChoice();
   const grant = choice === "off" ? null : choice;
   const appleSpeechAvailable = useAppleSpeechLocales().length > 0;
-  const device = hydrated && grant?.destination.kind === "device";
-  const environmentId =
+  const primaryEnvironmentId = usePrimaryEnvironmentId();
+  const explicitDevice = hydrated && grant?.destination.kind === "device";
+  const useBuiltinDevice = hydrated && grant === null && appleSpeechAvailable;
+  const device = explicitDevice || useBuiltinDevice;
+  const explicitEnvironmentId =
     hydrated && grant && grant.destination.kind !== "device"
       ? grant.destination.environmentId
       : null;
+  const environmentId = device
+    ? null
+    : (explicitEnvironmentId ?? (hydrated ? primaryEnvironmentId : null));
   const environment = useEnvironment(environmentId);
   const connection = Option.getOrNull(usePreparedConnection(environmentId));
   const canDictate = useEnvironmentScope(environmentId, AuthOrchestrationOperateScope);
@@ -141,13 +146,21 @@ export function useVoiceTranscriptionDestination() {
     environment?.serverConfig?.environment.capabilities[
       provider ? "cloudVoiceTranscription" : "voiceTranscription"
     ] === true;
+  const builtinLocalReady =
+    hydrated &&
+    !device &&
+    explicitEnvironmentId === null &&
+    supported &&
+    canDictate &&
+    connection !== null;
+  const grantId =
+    grant?.id ?? (useBuiltinDevice || builtinLocalReady ? BUILTIN_AUDIO_GRANT_ID : null);
   return {
-    ...(hydrated && choice === null ? { offerFirstRunSetup: true } : {}),
     environmentId,
     ...(device ? { device: true, onDevice: appleSpeechAvailable } : {}),
     ...(provider ? { cloudProvider: provider } : {}),
     ...(model ? { cloudModel: model } : {}),
-    grantId: grant?.id ?? null,
+    grantId,
     label: device
       ? APPLE_SPEECH_LABEL
       : provider && environment
@@ -161,7 +174,6 @@ export function useVoiceTranscriptionDestination() {
 }
 
 export function useEnvironmentSpeechInput(input: HookInput) {
-  const navigate = useNavigate();
   const destination = useVoiceTranscriptionDestination();
   const prepared = destination.prepared;
   const onDevice = destination.onDevice === true;
@@ -357,18 +369,31 @@ export function useEnvironmentSpeechInput(input: HookInput) {
       benchmarkTier: SpeechBenchmarkTier,
       request: number,
     ) => {
-      setSetup({ ...INITIAL_SETUP, open: true });
       const catalog = await runEnvironmentSpeech(
         getEnvironmentSpeechModels(connection, true),
       ).catch(() => null);
       if (request !== startRequestRef.current) return;
-      const choice = chooseSetupSpeechModel(catalog?.models ?? [], {
-        selectedModelId,
-        intent: latestRef.current.clientSettings.speechLanguage,
-        preferred: preferredSpeechLanguages(),
-        benchmarkTier,
-      });
-      if (choice?.model.state === "installed" && session) {
+      const models = catalog?.models ?? [];
+      const builtinModel = models.find(({ id }) => id === BUILTIN_SPEECH_MODEL_ID);
+      const choice = builtinModel
+        ? { model: builtinModel, language: "en", recommended: true }
+        : chooseSetupSpeechModel(models, {
+            selectedModelId,
+            intent: latestRef.current.clientSettings.speechLanguage,
+            preferred: preferredSpeechLanguages(),
+            benchmarkTier,
+          });
+      if (!choice) {
+        toastManager.add({
+          type: "error",
+          title: m(msg("Voice input is not available")),
+          description: catalog
+            ? m(msg("No transcription model matches your language. Try again later."))
+            : m(msg("Could not load transcription models. Check the connection and try again.")),
+        });
+        return;
+      }
+      if (choice.model.state === "installed" && session) {
         if (choice.model.id !== selectedModelId) {
           await runEnvironmentSpeech(
             selectEnvironmentSpeechModel(connection, choice.model.id),
@@ -379,31 +404,66 @@ export function useEnvironmentSpeechInput(input: HookInput) {
         await session.start(createTarget());
         return;
       }
-      setSetup((current) => ({
-        ...current,
-        model: choice ? { ...choice.model, recommended: choice.recommended } : null,
-        language: choice?.language ?? null,
-        catalogFailed: catalog === null,
-        error: choice
-          ? null
-          : catalog
-            ? m(
-                msg(
-                  "No model matches your language. Choose a model or change the language in Voice settings.",
-                ),
-              )
-            : m(msg("Could not load transcription models. Check the connection and try again.")),
-      }));
+      // Download the lightweight built-in model once without showing a setup dialog.
+      const modelId = choice.model.id;
+      setSetup({
+        ...INITIAL_SETUP,
+        open: false,
+        downloading: true,
+        model: { ...choice.model, recommended: choice.recommended },
+        language: choice.language,
+      });
+      toastManager.add({
+        type: "info",
+        title: m(msg("Setting up built-in voice")),
+        description: m(msg("One-time tiny download (46 MB). Recording will start automatically.")),
+      });
+      try {
+        const downloaded = await runEnvironmentSpeech(
+          downloadEnvironmentSpeechModel(connection, modelId),
+        );
+        if (request !== startRequestRef.current) return;
+        const outcome = getSpeechModelDownloadOutcome(downloaded, modelId);
+        if (outcome === "needs-selection" || modelId !== selectedModelId) {
+          await runEnvironmentSpeech(selectEnvironmentSpeechModel(connection, modelId));
+        }
+        if (request !== startRequestRef.current) return;
+        const next = await probeSpeechStatus(connection, true);
+        if (request !== startRequestRef.current) return;
+        setStatus({ prepared: connection, value: next });
+        setSetup(INITIAL_SETUP);
+        if (
+          outcome !== "incomplete" &&
+          next.supported &&
+          next.modelId === modelId &&
+          next.state !== "missing-model" &&
+          session
+        ) {
+          await session.start(createTarget());
+        } else {
+          toastManager.add({
+            type: "error",
+            title: m(msg("Could not start voice input")),
+            description: m(msg("The voice model is not ready. Try clicking the microphone again.")),
+          });
+        }
+      } catch {
+        if (request !== startRequestRef.current) return;
+        setSetup(INITIAL_SETUP);
+        toastManager.add({
+          type: "error",
+          title: m(msg("Could not set up voice input")),
+          description: m(
+            msg("Check your internet connection and try clicking the microphone again."),
+          ),
+        });
+      }
     },
   );
 
   const start = useStableCallback(async () => {
-    if (latestRef.current.input.disabled || (setup.open && setup.downloading)) return;
-    if (!grantId) {
-      if (destination.offerFirstRunSetup && latestRef.current.input.offerSetup !== false)
-        await navigate({ to: "/settings/voice", hash: "voice-transcription-destination" });
-      return;
-    }
+    if (latestRef.current.input.disabled || setup.downloading) return;
+    if (!grantId) return;
     if (!session || voiceInputBlocksSubmission(session.state)) return;
     const request = ++startRequestRef.current;
     const owner = latestRef.current.input.ownerKey;
@@ -532,12 +592,11 @@ export function useEnvironmentSpeechInput(input: HookInput) {
   });
 
   const destinationReady =
-    grantId === null
-      ? Boolean(destination.offerFirstRunSetup) && input.offerSetup !== false
-      : onDevice ||
-        (prepared !== null &&
-          (cloudProvider !== undefined ||
-            (status?.prepared === prepared && status.value?.supported !== false)));
+    grantId !== null &&
+    (onDevice ||
+      (prepared !== null &&
+        (cloudProvider !== undefined ||
+          (status?.prepared === prepared && status.value?.supported !== false))));
   return {
     available:
       destinationReady &&

@@ -106,7 +106,26 @@ function ComboboxInput({
   );
 }
 
-function ComboboxSearchInput(props: React.ComponentProps<typeof ComboboxInput>) {
+function ComboboxSearchInput({
+  variant = "default",
+  ...props
+}: React.ComponentProps<typeof ComboboxInput> & {
+  variant?: "default" | "header";
+}) {
+  if (variant === "header") {
+    return (
+      <label className="flex shrink-0 cursor-text items-center gap-2 px-3 pt-2.5 pb-1">
+        <SearchIcon aria-hidden="true" className="size-4 shrink-0 text-muted-foreground/55" />
+        <ComboboxInput
+          {...props}
+          className="flex w-full [&_input]:h-6 [&_input]:font-sans [&_input]:text-sm [&_input]:leading-6 [&_input]:placeholder:text-muted-foreground/55"
+          showTrigger={false}
+          size="sm"
+          unstyled
+        />
+      </label>
+    );
+  }
   return (
     <label className="block min-w-0 shrink-0 cursor-text px-3 pt-2.5">
       <div className="relative -translate-y-px border-b border-border/70 pb-1.5 transition-colors focus-within:border-ring">
@@ -193,17 +212,21 @@ function ComboboxItem({
   children,
   hideIndicator: _hideIndicator = false,
   selectedFill = true,
+  appearance = "default",
   ...props
 }: ComboboxPrimitive.Item.Props & {
   hideIndicator?: boolean;
   /** Off for rows that mark selection themselves, so a fill only means hover or highlight. */
   selectedFill?: boolean;
+  /** Model picker rows use a sliding highlight pill rendered behind the virtualized list. */
+  appearance?: "default" | "picker";
 }) {
   return (
     <ComboboxPrimitive.Item
       className={cn(
         "relative z-1 flex min-h-8 in-data-[side=none]:min-w-[calc(var(--anchor-width)+1.25rem)] cursor-pointer items-center rounded-sm px-2 py-1 text-base outline-none data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-selected:text-foreground data-highlighted:text-accent-foreground [&[data-highlighted][data-selected]]:text-accent-foreground data-disabled:opacity-64 sm:min-h-7 sm:text-sm [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         selectedFill && "data-selected:bg-foreground/[0.06]",
+        appearance === "picker" && "cursor-default rounded-md px-2.5 py-1.5 sm:min-h-9",
         className,
       )}
       data-slot="combobox-item"
@@ -258,10 +281,14 @@ function ComboboxList({
 }
 
 /** Omits ScrollArea when an external virtualizer owns scrolling. */
-function ComboboxListVirtualized({ className, ...props }: ComboboxPrimitive.List.Props) {
+function ComboboxListVirtualized({
+  className,
+  padded = true,
+  ...props
+}: ComboboxPrimitive.List.Props & { padded?: boolean }) {
   return (
     <ComboboxPrimitive.List
-      className={cn("size-full min-w-0 not-empty:px-1 not-empty:py-1", className)}
+      className={cn("size-full min-w-0", padded && "not-empty:px-1 not-empty:py-1", className)}
       data-slot="combobox-list"
       {...props}
     />

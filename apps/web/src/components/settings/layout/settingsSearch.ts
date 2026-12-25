@@ -151,7 +151,6 @@ const ALL_SETTINGS_NAV_GROUPS: ReadonlyArray<SettingsNavGroup> = [
       "/settings/chat",
       "/settings/providers",
       "/settings/keybindings",
-      "/settings/voice",
     ],
   },
 ];
@@ -1695,6 +1694,7 @@ function titleMatchRank(title: string, query: string, queryTokens: ReadonlyArray
 }
 
 const HIDDEN_SETTINGS_PATHS: ReadonlySet<SettingsPath> = new Set([
+  "/settings/voice",
   "/settings/diffs",
   "/settings/snap-shot",
   "/settings/threads",
@@ -1727,6 +1727,19 @@ const HIDDEN_SETTING_IDS: ReadonlySet<string> = new Set([
   "effort-display",
   "panel-animations",
   "thread-details-items",
+  "microphone-test",
+  "transcription-test",
+  "speech-silence-filtering",
+  "remove-filler-words",
+  "speech-dictionary",
+  "speech-project-dictionary",
+  "speech-correction-word",
+  "speech-hardware",
+  "speech-streaming",
+  "usage-providers",
+  "text-generators",
+  "provider-health-check-interval",
+  "compact-idle-threads",
 ]);
 
 export function isSettingVisibleInSearch(item: SettingsSearchItem): boolean {

@@ -2584,11 +2584,11 @@ export const stageAppleSpeech = Effect.fn("stageAppleSpeech")(function* (input: 
 });
 
 const BUNDLED_SPEECH_MODEL = {
-  id: "handy-computer/canary-180m-flash-gguf",
-  filename: "canary-180m-flash-Q8_0.gguf",
-  size: 218_447_648,
-  sha256: "f942ab746040b531a29ab78ca3afc8dc9564efd8e4c942b5541e53644be9c408",
-  url: "https://huggingface.co/handy-computer/canary-180m-flash-gguf/resolve/46b86384d1db59108d6e060a0fc00924cb58499f/canary-180m-flash-Q8_0.gguf",
+  id: "handy-computer/whisper-tiny.en-gguf",
+  filename: "whisper-tiny.en-Q8_0.gguf",
+  size: 45_904_544,
+  sha256: "e8c9b73c06344307d8b346e07fbe93dd88d894627854bcff31523f1ce44394fa",
+  url: "https://huggingface.co/handy-computer/whisper-tiny.en-gguf/resolve/becb8bcb804405dc97b380a523d9975888820986/whisper-tiny.en-Q8_0.gguf",
 } as const;
 
 export const stageBundledSpeechModels = Effect.fn("stageBundledSpeechModels")(function* (input: {

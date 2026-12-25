@@ -265,6 +265,37 @@ export function AddManagedCodexAccountDialog({
   );
 }
 
+export function InlineManagedCodexSetup({
+  environmentId,
+  instanceId,
+  provider,
+  readOnly,
+  onSignInCancelled,
+}: {
+  readonly environmentId: EnvironmentId;
+  readonly instanceId: ProviderInstanceId;
+  readonly provider: ServerProvider;
+  readonly readOnly?: boolean;
+  readonly onSignInCancelled?: (() => void) | undefined;
+}) {
+  return (
+    <ManagedCodexSetup
+      key={`${environmentId}:${instanceId}`}
+      environmentId={environmentId}
+      instanceId={instanceId}
+      provider={provider}
+      mode="managed"
+      enabled
+      readOnly={readOnly === true}
+      autoStart
+      onAutoStartConsumed={noop}
+      onModeChange={noop}
+      onSignInCancelled={onSignInCancelled}
+      allowExistingCli={false}
+    />
+  );
+}
+
 function ManagedCodexSetup({
   environmentId,
   instanceId,

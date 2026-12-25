@@ -1,27 +1,20 @@
 import { SettingsGroup } from "../layout/SettingsGroup";
-import { RefreshIcon } from "~/components/ui/refresh-icon";
-import {
-  AuthSettingsWriteScope,
-  AuthProvidersManageScope,
-  AuthOrchestrationReadScope,
-} from "@von/contracts";
+import { AuthSettingsWriteScope, AuthProvidersManageScope } from "@von/contracts";
 import { useEnvironmentScope, readEnvironmentScope } from "../../../state/session";
 import { useAtomValue } from "@effect/atom-react";
 import { connectionErrorText, connectionStatusTitle } from "@von/client-runtime/connection";
-import {
-  errorDisplayMessage,
-  safeErrorLogAttributes,
-  thrownErrorMessage,
-} from "@von/client-runtime/errors";
+import { errorDisplayMessage, thrownErrorMessage } from "@von/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
 } from "@von/client-runtime/state/runtime";
 import {
+  type AcpRegistrySearchAgent,
   defaultInstanceIdForDriver,
   type EnvironmentId,
   type AcpRegistryUrlAuthAction,
+  isManagedDriverAllowed,
   PROVIDER_DISPLAY_NAMES,
   ProviderDriverKind,
   type ProjectId,
@@ -33,16 +26,18 @@ import {
   resolveProviderInstanceEnabled,
 } from "@von/contracts";
 import { DEFAULT_UNIFIED_SETTINGS, type UnifiedSettings } from "@von/contracts/settings";
-import {
-  getBackgroundActivityPresetSettings,
-  resolveServerBackgroundActivitySettings,
-} from "@von/shared/backgroundActivitySettings";
 import * as Arr from "effect/Array";
-import * as Duration from "effect/Duration";
 import * as Result from "effect/Result";
-import { PlusIcon } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { msg, T, useGT, useMessages, Var } from "gt-react";
+import { ArrowLeftIcon, ChevronRightIcon, PlusIcon, SearchIcon, XIcon } from "lucide-react";
+import {
+  useDeferredValue,
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
+import { msg, T, useGT, useMessages } from "gt-react";
 import { m as resolveNow, type MessageResolver } from "../../../i18n/messages";
 
 import { isDesktopLocalConnectionTarget } from "../../../connection/desktopLocal";
@@ -63,15 +58,10 @@ import {
   usePrimaryEnvironmentId,
   type EnvironmentPresentation,
 } from "../../../state/environments";
-import {
-  EMPTY_SERVER_PROVIDERS,
-  providersIgnoringCheckedAtAtom,
-  serverEnvironment,
-} from "../../../state/server";
+import { providersIgnoringCheckedAtAtom, serverEnvironment } from "../../../state/server";
 import { useEnvironmentSessionState } from "../../../state/session";
 import { useProjects } from "../../../state/entities";
 import { useAtomCommand } from "../../../state/use-atom-command";
-import { useRelativeTimeState } from "../../../hooks/useRelativeTimeState";
 import {
   ConnectionStatusDot,
   connectionPhaseDotClassName,
@@ -82,7 +72,6 @@ import {
   isProviderUpdateActive,
   type ProviderSettingsUpdateCandidate,
 } from "../../system/ProviderUpdateLaunchNotification.logic";
-import { ProviderUpdatesAction } from "../../system/ProviderUpdatesAction";
 import { Button } from "../../ui/button";
 import {
   Empty,
@@ -93,42 +82,32 @@ import {
   EmptyTitle,
 } from "../../ui/empty";
 import { ScrollArea } from "../../ui/scroll-area";
+import { SlidingHoverContainer } from "../../ui/sliding-hover-highlight";
+import { Spinner } from "../../ui/spinner";
 import { Toggle, ToggleGroup } from "../../ui/toggle-group";
 import { stackedThreadToast, toastManager } from "../../ui/toast";
-import { AddProviderInstanceDialog } from "./AddProviderInstanceDialog";
+import { ProviderConnectPanel } from "./ProviderConnectPanel";
+import { isConfiguredAcpRegistryAgent } from "./AddProviderInstanceDialog.logic";
+import { AcpRegistryAgentIcon } from "./AcpRegistryIcon";
+import { useAcpRegistrySearch } from "./AcpRegistrySearchStep";
 import { useManagedPolicy } from "~/state/managedPolicy";
 import { ExpandableText } from "../layout/ExpandableText";
-import { IntervalSecondsField } from "../layout/IntervalSecondsField";
+import { buildProviderInstanceUpdatePatch } from "../layout/SettingsPanels.logic";
 import { ProviderInstanceCard } from "./ProviderInstanceCard";
+import { providerAuthLabel } from "./providerStatus";
+import { ProviderInstanceIcon } from "../../chat/model-picker/ProviderInstanceIcon";
 import { useSecretSources } from "../security/SecretSourceInput";
-import { TextGeneratorsSettings } from "../layout/TextGeneratorsSettings";
-import { UsageProviderSettings } from "./UsageProviderSettings";
 import { ProviderSetupSection, readAntigravityAuthMethod } from "./ProviderSetupSection";
 import { ProviderAuthenticationSection } from "./ProviderAuthenticationSection";
 import { CodexSetupSection, CodexManagedRuntimeFields } from "./CodexSetupSection";
 import { readCodexSetupMode } from "./CodexSetupSection.logic";
 import { providerClients } from "./providerDriverMeta";
 import { useSearchableSetting } from "../layout/settingsSearch";
-import { CompactIdleThreadsRow } from "../layout/SettingsPanels";
-import {
-  backgroundActivityOverrideSettings,
-  buildProviderInstanceUpdatePatch,
-  durationToSeconds,
-  PROVIDER_HEALTH_INTERVAL_STEP_SECONDS,
-} from "../layout/SettingsPanels.logic";
-import {
-  PolicyTooltip,
-  SettingResetButton,
-  SettingsPageContainer,
-  SettingsRow,
-  SettingsSection,
-  useSettingsSearchTargetId,
-} from "../layout/settingsLayout";
+import { SettingsPageContainer, SettingsRow, SettingsSection } from "../layout/settingsLayout";
 import {
   buildProviderEnvironmentOptions,
   buildProviderInstanceOverridePatch,
   classifyProviderEnvironmentAccess,
-  isProviderSettingsEnvironmentAvailable,
   type ProviderEnvironmentAccess,
   type ProviderOperateAccess,
   resolveRemoteOperateAccess,
@@ -177,49 +156,6 @@ const PROVIDER_SETTINGS = providerClients.definitions.map((definition) => ({
 function configuredBinaryPath(config: unknown): string {
   if (config === null || typeof config !== "object" || !("binaryPath" in config)) return "";
   return typeof config.binaryPath === "string" ? config.binaryPath.trim() : "";
-}
-
-// Subscribe only in the label because every status push restamps all providers' checkedAt.
-function ProviderLastChecked({ environmentId }: { environmentId: EnvironmentId }) {
-  const serverProviders =
-    useAtomValue(serverEnvironment.providersValueAtom(environmentId)) ?? EMPTY_SERVER_PROVIDERS;
-  const lastCheckedAt =
-    serverProviders.length > 0
-      ? serverProviders.reduce(
-          (latest, provider) => (provider.checkedAt > latest ? provider.checkedAt : latest),
-          serverProviders[0]!.checkedAt,
-        )
-      : null;
-  const lastCheckedRelative = useRelativeTimeState(lastCheckedAt);
-  const gt = useGT();
-
-  if (lastCheckedRelative.status === "missing") {
-    return null;
-  }
-
-  if (lastCheckedRelative.status === "invalid") {
-    return (
-      <span>
-        <T>Checked unavailable</T>
-      </span>
-    );
-  }
-
-  return (
-    <span>
-      {lastCheckedRelative.suffix ? (
-        <T context="the time is an elapsed time such as 5m">
-          Checked{" "}
-          <span className="font-mono tabular-nums">
-            <Var>{lastCheckedRelative.value}</Var>
-          </span>{" "}
-          ago
-        </T>
-      ) : (
-        gt("Checked {time}", { time: lastCheckedRelative.value })
-      )}
-    </span>
-  );
 }
 
 const DECK_CONNECT_NAME = "Von Connect";
@@ -342,12 +278,10 @@ export function ProviderSettingsPanel(target: ProviderSettingsTarget) {
 }
 
 function ProviderSettingsPanelContent(target: ProviderSettingsTarget) {
-  const searchableSetting = useSearchableSetting();
   const gt = useGT();
   const m = useMessages();
   const { environments, isReady } = useEnvironments();
   const primaryEnvironmentId = usePrimaryEnvironmentId();
-  const searchTargetId = useSettingsSearchTargetId();
   const options = buildProviderEnvironmentOptions(
     environments,
     primaryEnvironmentId,
@@ -366,36 +300,6 @@ function ProviderSettingsPanelContent(target: ProviderSettingsTarget) {
       : resolveSelectedProviderEnvironmentId(options, selectedEnvironmentId, primaryEnvironmentId);
   const selectedEnvironment =
     options.find((environment) => environment.environmentId === effectiveEnvironmentId) ?? null;
-  const selectedEnvironmentCanRenderSettings =
-    selectedEnvironment !== null &&
-    isProviderSettingsEnvironmentAvailable({
-      connectionPhase: selectedEnvironment.connection.phase,
-      hasServerConfig: selectedEnvironment.serverConfig !== null,
-    });
-  const searchableEnvironmentId = options.find((environment) =>
-    isProviderSettingsEnvironmentAvailable({
-      connectionPhase: environment.connection.phase,
-      hasServerConfig: environment.serverConfig !== null,
-    }),
-  )?.environmentId;
-  let searchRedirectEnvironmentId: EnvironmentId | undefined;
-  {
-    if (
-      !target.scoped &&
-      (searchTargetId === searchableSetting("provider-health-check-interval").id ||
-        searchTargetId === searchableSetting("usage-providers").id) &&
-      !selectedEnvironmentCanRenderSettings &&
-      searchableEnvironmentId !== undefined
-    ) {
-      searchRedirectEnvironmentId = searchableEnvironmentId;
-    }
-  }
-  if (
-    searchRedirectEnvironmentId !== undefined &&
-    searchRedirectEnvironmentId !== selectedEnvironmentId
-  ) {
-    setSelectedEnvironmentId(searchRedirectEnvironmentId);
-  }
   const onlyPrimaryDevice =
     options.length === 1 && options[0]?.entry.target._tag === "PrimaryConnectionTarget";
   const deviceTabs =
@@ -578,13 +482,13 @@ export function EnvironmentProviderSettings({
 }) {
   const searchableSetting = useSearchableSetting();
   const gt = useGT();
+  const m = useMessages();
   const settings = useEnvironmentSettings(environmentId);
   const managedPolicy = useManagedPolicy(environmentId);
   // A policy that allows no provider leaves nothing to add.
   const canAddProvider =
     !readOnly && managedPolicy?.limits?.providers?.allowedDrivers?.length !== 0;
   const canWriteSettings = useEnvironmentScope(environmentId, AuthSettingsWriteScope);
-  const canRefreshProviders = useEnvironmentScope(environmentId, AuthOrchestrationReadScope);
   const updateSettings = useUpdateEnvironmentSettings(environmentId);
   const updateModelPreferences = useUpdateEnvironmentModelPreferences(environmentId);
   const toggleModelFavorite = useToggleEnvironmentModelFavorite(environmentId);
@@ -694,16 +598,40 @@ export function EnvironmentProviderSettings({
       void refreshServerProviders({ environmentId, input: {} });
     }
   };
-  const [isRefreshingProviders, setIsRefreshingProviders] = useState(false);
-  const [isAddInstanceDialogOpen, setIsAddInstanceDialogOpen] = useState(false);
+  const [connectState, setConnectState] = useState<{
+    readonly initialDriver?: ProviderDriverKind | undefined;
+    readonly initialAcpAgent?: AcpRegistrySearchAgent | undefined;
+  } | null>(null);
+  const [navDirection, setNavDirection] = useState<"none" | "forward" | "back">("none");
+  const [searchQuery, setSearchQuery] = useState("");
+  const deferredSearch = useDeferredValue(searchQuery);
+  const [activeListIndex, setActiveListIndex] = useState<number>(-1);
   const [selectedInstanceId, setSelectedInstanceId] = useState<ProviderInstanceId | null>(
     targetInstanceId ?? null,
   );
+  const listViewportRef = useRef<HTMLDivElement | null>(null);
+  const selectProviderInstance = (instanceId: ProviderInstanceId) => {
+    setNavDirection("forward");
+    setConnectState(null);
+    setSelectedInstanceId(instanceId);
+  };
+  const backToProviderList = () => {
+    setNavDirection("back");
+    setConnectState(null);
+    setSelectedInstanceId(null);
+  };
   const [updatingProviderInstanceIds, setUpdatingProviderInstanceIds] = useState<
     ReadonlySet<ProviderInstanceId>
   >(() => new Set());
-  const refreshingRef = useRef(false);
   const updatingInstanceIdsRef = useRef<Set<ProviderInstanceId>>(new Set());
+
+  const acpRegistryDriverKind = ProviderDriverKind.make("acpRegistry");
+  const acpRegistryAllowed =
+    canAddProvider && isManagedDriverAllowed(managedPolicy, acpRegistryDriverKind);
+  const registry = useAcpRegistrySearch(
+    environmentId,
+    acpRegistryAllowed && selectedInstanceId === null && connectState === null,
+  );
 
   const acceptUrlAuthentication = useStableCallback(
     (instanceId: ProviderInstanceId, action: AcpRegistryUrlAuthAction) => {
@@ -742,36 +670,6 @@ export function EnvironmentProviderSettings({
           provider.instanceId === defaultInstanceIdForDriver(ProviderDriverKind.make("cursor")),
       ),
   );
-  const resolvedBackgroundActivity = resolveServerBackgroundActivitySettings(settings);
-  const providerHealthPreset = getBackgroundActivityPresetSettings(
-    resolvedBackgroundActivity.profile,
-  ).providerHealthRefreshInterval;
-  const providerHealthRefreshIntervalSeconds = durationToSeconds(
-    resolvedBackgroundActivity.providerHealthRefreshInterval,
-  );
-  const defaultProviderHealthRefreshIntervalSeconds = durationToSeconds(providerHealthPreset);
-
-  const refreshProviders = () => {
-    if (refreshingRef.current || !readEnvironmentScope(environmentId, AuthOrchestrationReadScope))
-      return;
-    refreshingRef.current = true;
-    setIsRefreshingProviders(true);
-    void (async () => {
-      const result = await refreshServerProviders({
-        environmentId,
-        input: { refreshModels: true, reloadSecrets: true },
-      });
-      refreshingRef.current = false;
-      setIsRefreshingProviders(false);
-      if (result._tag === "Failure" && !isAtomCommandInterrupted(result)) {
-        console.warn("Failed to refresh providers", {
-          operation: "refresh-providers",
-          environmentId,
-          ...safeErrorLogAttributes(squashAtomCommandFailure(result)),
-        });
-      }
-    })();
-  };
 
   const runProviderUpdate = useStableCallback(
     async (
@@ -909,8 +807,9 @@ export function EnvironmentProviderSettings({
     selectedInstanceId === targetInstanceId &&
     !rows.some((row) => row.instanceId === targetInstanceId);
   const selectedRow =
-    rows.find((row) => row.instanceId === selectedInstanceId) ??
-    (targetInstanceMissing ? null : (rows[0] ?? null));
+    selectedInstanceId !== null
+      ? (rows.find((row) => row.instanceId === selectedInstanceId) ?? null)
+      : null;
 
   const persistInstance = async (
     instanceId: ProviderInstanceId,
@@ -1068,7 +967,7 @@ export function EnvironmentProviderSettings({
     writeProjectOverride,
     updateModelPreferences: stableUpdateModelPreferences,
     toggleModelFavorite: stableToggleModelFavorite,
-    selectInstance: setSelectedInstanceId,
+    selectInstance: selectProviderInstance,
   };
   // resolveModelPreferences falls back to a fresh `[]`; keep it stable for the rows.
   const favorites = settings.favorites.length > 0 ? settings.favorites : NO_FAVORITES;
@@ -1086,8 +985,8 @@ export function EnvironmentProviderSettings({
         driver={row.driver}
         explicitInstance={row.explicitInstance}
         isDefault={row.isDefault}
-        isDirty={row.isDirty === true}
         mode={mode}
+        onBack={mode === "editor" ? backToProviderList : undefined}
         selected={mode === "list" && selectedRow?.instanceId === row.instanceId}
         readOnly={readOnly}
         canWriteSettings={canWriteSettings}
@@ -1117,67 +1016,127 @@ export function EnvironmentProviderSettings({
     );
   };
 
+  const firstClassRegistryAgentIds = new Set(
+    providerClients.definitions.flatMap((definition) => definition.acpRegistryAgentIds ?? []),
+  );
+  const connectedDrivers = new Set(rows.map((row) => row.driver));
+  const needle = deferredSearch.trim().toLocaleLowerCase();
+  const matchesQuery = (...parts: ReadonlyArray<string | null | undefined>) =>
+    needle.length === 0 ||
+    parts.some((part) => typeof part === "string" && part.toLocaleLowerCase().includes(needle));
+
+  const connectedRows = rows.filter((row) => {
+    const instance = row.explicitInstance ?? { driver: row.driver };
+    const driverLabel = providerClients.get(row.driver)?.label ?? String(row.driver);
+    const displayName = instance.displayName?.trim() || driverLabel;
+    const liveProvider = serverProviders.find(
+      (candidate) => candidate.instanceId === row.instanceId,
+    );
+    return matchesQuery(displayName, driverLabel, String(row.instanceId), liveProvider?.auth.email);
+  });
+
+  const addableDefinitions = canAddProvider
+    ? providerClients.definitions.filter(
+        (definition) =>
+          definition.driverKind !== acpRegistryDriverKind &&
+          !connectedDrivers.has(definition.driverKind) &&
+          isManagedDriverAllowed(managedPolicy, definition.driverKind) &&
+          matchesQuery(definition.label, String(definition.driverKind)),
+      )
+    : [];
+  const popularDrivers = addableDefinitions.filter((definition) => definition.featured !== false);
+  const serviceDrivers = addableDefinitions.filter((definition) => definition.featured === false);
+  const registryAgents = acpRegistryAllowed
+    ? (registry.search.data?.agents ?? []).filter(
+        (agent) =>
+          !firstClassRegistryAgentIds.has(agent.id) &&
+          !isConfiguredAcpRegistryAgent(settings.providerInstances ?? {}, agent.id) &&
+          matchesQuery(agent.name, agent.id, agent.description),
+      )
+    : [];
+  const showSuggestedLocal =
+    suggestedLocalProvider !== null &&
+    canAddProvider &&
+    matchesQuery(suggestedLocalProvider.label, suggestedLocalProvider.kind, "local");
+  const showAcpRegistryEntry =
+    acpRegistryAllowed &&
+    registryAgents.length === 0 &&
+    matchesQuery("ACP Registry", "registry", "custom", "services", "more");
+  const showAddAccountEntry =
+    canAddProvider &&
+    rows.length > 0 &&
+    matchesQuery("Add another account", "account", "add", "instance");
+  const hasAnyListMatch =
+    connectedRows.length > 0 ||
+    popularDrivers.length > 0 ||
+    serviceDrivers.length > 0 ||
+    registryAgents.length > 0 ||
+    showSuggestedLocal ||
+    showAcpRegistryEntry ||
+    showAddAccountEntry;
+
+  const handlePrepareRegistryAgent = (agent: AcpRegistrySearchAgent) => {
+    void registry.prepare(agent, (prepared) => {
+      setNavDirection("forward");
+      setConnectState({
+        initialDriver: acpRegistryDriverKind,
+        initialAcpAgent: prepared,
+      });
+    });
+  };
+
+  type FlatAction = () => void;
+  const flatActions: FlatAction[] = [];
+  const registerIndex = (action: FlatAction) => {
+    const index = flatActions.length;
+    flatActions.push(action);
+    return index;
+  };
+  const clampedActiveIndex =
+    activeListIndex >= 0 && activeListIndex < flatActions.length ? activeListIndex : -1;
+
+  const handleSearchKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+    if (event.key === "Escape") {
+      if (searchQuery) {
+        event.preventDefault();
+        event.stopPropagation();
+        setSearchQuery("");
+        registry.type("");
+        setActiveListIndex(-1);
+      }
+      return;
+    }
+    if (event.key === "ArrowDown" && flatActions.length > 0) {
+      event.preventDefault();
+      const next = clampedActiveIndex < 0 ? 0 : (clampedActiveIndex + 1) % flatActions.length;
+      setActiveListIndex(next);
+      listViewportRef.current
+        ?.querySelector<HTMLElement>(`[data-row-index="${next}"]`)
+        ?.scrollIntoView({ block: "nearest" });
+      return;
+    }
+    if (event.key === "ArrowUp" && flatActions.length > 0) {
+      event.preventDefault();
+      const next = clampedActiveIndex <= 0 ? flatActions.length - 1 : clampedActiveIndex - 1;
+      setActiveListIndex(next);
+      listViewportRef.current
+        ?.querySelector<HTMLElement>(`[data-row-index="${next}"]`)
+        ?.scrollIntoView({ block: "nearest" });
+      return;
+    }
+    if (event.key === "Enter" && clampedActiveIndex >= 0) {
+      event.preventDefault();
+      flatActions[clampedActiveIndex]?.();
+    }
+  };
+
+  const inConnectView = connectState !== null && !readOnly && selectedRow === null;
+  const inDetailView = !inConnectView && (selectedRow !== null || targetInstanceMissing);
+
   return (
     <>
-      <SettingsSection
-        {...searchableSetting("providers")}
-        variant="plain"
-        titleAction={
-          canAddProvider ? (
-            <SharedTooltipTrigger
-              render={
-                <Button
-                  size="icon-xs"
-                  variant="ghost-muted"
-                  onClick={() => setIsAddInstanceDialogOpen(true)}
-                  aria-label={gt("Add provider")}
-                >
-                  <PlusIcon />
-                </Button>
-              }
-              label={
-                <>
-                  <T>Add provider</T>
-                </>
-              }
-            />
-          ) : null
-        }
-        headerAction={
-          // The ghost button's padding would inset its label, so pull the text to the card edge.
-          <div className="-me-2 flex min-w-0 items-center gap-2">
-            <ProviderUpdatesAction />
-            <SharedTooltipTrigger
-              render={
-                <Button
-                  size="xs"
-                  variant="ghost-muted"
-                  disabled={isRefreshingProviders || !canRefreshProviders}
-                  aria-busy={isRefreshingProviders}
-                  onClick={() => void refreshProviders()}
-                >
-                  <RefreshIcon refreshing={isRefreshingProviders} />
-                  <span className="sr-only">
-                    <T>Refresh provider status</T>
-                  </span>
-                  <span className="hidden min-w-0 truncate sm:inline">
-                    {isRefreshingProviders ? (
-                      gt("Refreshing providers")
-                    ) : (
-                      <ProviderLastChecked environmentId={environmentId} />
-                    )}
-                  </span>
-                </Button>
-              }
-              label={
-                <>
-                  <T>Refresh provider status</T>
-                </>
-              }
-            />
-          </div>
-        }
-      >
+      <SettingsSection {...searchableSetting("providers")} variant="plain">
         {deviceTabs ? (
           <div className="flex min-h-11 min-w-0 items-center gap-2 px-3 sm:px-4">{deviceTabs}</div>
         ) : null}
@@ -1194,195 +1153,413 @@ export function EnvironmentProviderSettings({
         ) : null}
         <SettingsGroup
           divided={false}
-          className={cn(
-            providerCardHeightClassName,
-            "overflow-hidden @min-[48rem]/providers:grid @min-[48rem]/providers:grid-cols-[17rem_minmax(0,1fr)]",
-          )}
+          className="overflow-hidden rounded-xl border border-border/60 bg-card/90 shadow-sm"
         >
-          <div className="border-b border-border/60 bg-muted/10 @min-[48rem]/providers:flex @min-[48rem]/providers:min-h-0 @min-[48rem]/providers:flex-col @min-[48rem]/providers:border-r @min-[48rem]/providers:border-b-0">
-            <ScrollArea
-              scrollFade
-              chainVerticalScroll
-              className="@min-[48rem]/providers:min-h-0 @min-[48rem]/providers:flex-1"
-            >
-              <div className="divide-y divide-border/50">
-                {rows.map((row) => renderProviderInstance(row, "list"))}
-                {suggestedLocalProvider && canAddProvider ? (
-                  <div className="flex items-center justify-between gap-2 bg-muted/20 px-3 py-2.5 text-sm sm:px-4">
-                    <div className="min-w-0">
-                      <p className="truncate font-medium text-foreground">
-                        {gt("Found {provider} on this machine", {
-                          provider: suggestedLocalProvider.label,
-                        })}
-                      </p>
-                      <p className="truncate text-xs text-muted-foreground">
-                        {suggestedLocalProvider.models.length > 0
-                          ? gt(
-                              "{count, plural, one {{count} local model} other {{count} local models}}",
-                              {
-                                count: suggestedLocalProvider.models.length,
-                              },
-                            )
-                          : suggestedLocalProvider.baseUrl}
-                      </p>
-                    </div>
-                    <div className="flex shrink-0 items-center gap-1.5">
-                      <Button
-                        type="button"
-                        size="xs"
-                        variant="default"
-                        disabled={addingLocalKind === suggestedLocalProvider.kind}
-                        onClick={() => void acceptSuggestedLocalProvider(suggestedLocalProvider)}
-                      >
-                        <T>Use</T>
-                      </Button>
-                      <Button
-                        type="button"
-                        size="xs"
-                        variant="ghost"
-                        onClick={() => dismissSuggestedLocalProvider(suggestedLocalProvider.kind)}
-                      >
-                        <T>Dismiss</T>
-                      </Button>
-                    </div>
-                  </div>
-                ) : null}
-                {canAddProvider ? (
-                  <button
-                    type="button"
-                    className="flex w-full cursor-pointer items-center gap-3 px-3 py-3 text-left text-sm text-muted-foreground transition-colors outline-none hover:bg-muted/25 hover:text-foreground focus-visible:bg-muted/25 focus-visible:text-foreground sm:px-4"
-                    onClick={() => setIsAddInstanceDialogOpen(true)}
-                  >
-                    <PlusIcon className="size-4 shrink-0" />
-                    <T>Add provider</T>
-                  </button>
-                ) : null}
-              </div>
-            </ScrollArea>
-          </div>
-
-          <div data-provider-detail className="min-w-0 @min-[48rem]/providers:min-h-0">
-            {selectedRow ? (
-              <ScrollArea scrollFade chainVerticalScroll className="@min-[48rem]/providers:h-full">
-                {/* Flat sections run dividers edge to edge and inset text like the list beside them. */}
-                <div className="space-y-6 py-4">
-                  {renderProviderInstance(selectedRow, "editor")}
-                </div>
-              </ScrollArea>
-            ) : (
-              <div className="p-6 text-sm text-muted-foreground">
-                {targetInstanceMissing
-                  ? gt("This provider instance is no longer available on this device.")
-                  : gt("No providers configured.")}
-              </div>
-            )}
-          </div>
-        </SettingsGroup>
-      </SettingsSection>
-
-      <UsageProviderSettings
-        key={environmentId}
-        environmentId={environmentId}
-        environmentLabel={environmentLabel}
-        sources={settings.usageLimitSources}
-        readOnly={readOnly}
-      />
-
-      {/* The server drops text generators under a provider allow-list. */}
-      {managedPolicy?.limits?.providers?.allowedDrivers === undefined ? (
-        <TextGeneratorsSettings
-          key={`text-generators:${environmentId}`}
-          environmentId={environmentId}
-          environmentLabel={environmentLabel}
-          providers={serverProviders}
-          readOnly={readOnly}
-        />
-      ) : null}
-
-      <SettingsSection title={gt("Advanced")}>
-        <SettingsRow
-          id={searchableSetting("provider-health-check-interval").id}
-          title={
-            <span className="inline-flex items-center gap-1.5">
-              {searchableSetting("provider-health-check-interval").title}
-              <PolicyTooltip>
-                {gt(
-                  "This interval is configured here, then the shared Background activity policy decides whether provider probes may run when the timer fires. Custom intervals appear as Advanced in Maintenance settings.",
-                )}
-              </PolicyTooltip>
-            </span>
-          }
-          description={gt(
-            "Refresh provider status, versions, and models in the background. Set to 0 to disable.",
-          )}
-          resetAction={
-            providerHealthRefreshIntervalSeconds !== defaultProviderHealthRefreshIntervalSeconds ? (
-              <span
-                inert={!canWriteSettings}
-                className={!canWriteSettings ? "opacity-50" : undefined}
-              >
-                <SettingResetButton
-                  ariaLabel={gt("Reset provider health check interval to default")}
-                  onClick={() =>
-                    updateSettings(
-                      backgroundActivityOverrideSettings(
-                        settings.backgroundActivity,
-                        resolvedBackgroundActivity,
-                        { providerHealthRefreshInterval: undefined },
-                      ),
-                    )
-                  }
-                />
-              </span>
-            ) : null
-          }
-          control={
+          {inConnectView && connectState ? (
+            <ProviderConnectPanel
+              key={`connect:${connectState.initialAcpAgent?.id ?? connectState.initialDriver ?? "pick"}`}
+              environmentId={environmentId}
+              environmentLabel={environmentLabel}
+              initialDriver={connectState.initialDriver}
+              initialAcpAgent={connectState.initialAcpAgent}
+              onBack={backToProviderList}
+              onConnected={selectProviderInstance}
+            />
+          ) : inDetailView ? (
             <div
-              inert={!canWriteSettings}
-              aria-disabled={!canWriteSettings || undefined}
+              key={`detail:${selectedRow?.instanceId ?? "missing"}`}
+              data-provider-detail
+              className="animate-von-drill-right min-w-0"
+            >
+              {selectedRow ? (
+                <ScrollArea
+                  scrollFade
+                  chainVerticalScroll
+                  className="max-h-[min(44rem,calc(100dvh-10rem))]"
+                >
+                  {renderProviderInstance(selectedRow, "editor")}
+                </ScrollArea>
+              ) : (
+                <div className="space-y-3 p-5 sm:p-6">
+                  <Button
+                    type="button"
+                    size="xs"
+                    variant="ghost-muted"
+                    onClick={backToProviderList}
+                  >
+                    <ArrowLeftIcon className="size-3.5" />
+                    <T>Back to providers</T>
+                  </Button>
+                  <p className="text-sm text-muted-foreground">
+                    <T>This provider instance is no longer available on this device.</T>
+                  </p>
+                </div>
+              )}
+            </div>
+          ) : (
+            <div
+              key="list"
               className={cn(
-                "flex shrink-0 items-center gap-2",
-                !canWriteSettings && "opacity-50 select-none",
+                "min-w-0",
+                navDirection === "back" ? "animate-von-drill-left" : "animate-von-tab-fade",
               )}
             >
-              <IntervalSecondsField
-                labels={{
-                  decrease: gt("Decrease provider health check interval"),
-                  input: gt("Provider health check interval in seconds"),
-                  increase: gt("Increase provider health check interval"),
-                }}
-                value={providerHealthRefreshIntervalSeconds}
-                min={0}
-                step={PROVIDER_HEALTH_INTERVAL_STEP_SECONDS}
-                onCommit={(seconds, options) =>
-                  updateSettings(
-                    backgroundActivityOverrideSettings(
-                      settings.backgroundActivity,
-                      resolvedBackgroundActivity,
-                      { providerHealthRefreshInterval: Duration.seconds(seconds) },
-                    ),
-                    options,
-                  )
-                }
-              />
-              <span className="text-xs text-muted-foreground">
-                <T>seconds</T>
-              </span>
-            </div>
-          }
-        />
-        <CompactIdleThreadsRow />
-      </SettingsSection>
+              <div className="flex items-center gap-2.5 border-b border-border/60 px-4 py-2.5 sm:px-5">
+                <SearchIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+                <input
+                  type="text"
+                  role="searchbox"
+                  value={searchQuery}
+                  onChange={(event) => {
+                    const next = event.currentTarget.value;
+                    setSearchQuery(next);
+                    setActiveListIndex(-1);
+                    if (acpRegistryAllowed) registry.type(next);
+                  }}
+                  onKeyDown={handleSearchKeyDown}
+                  placeholder={gt("Search")}
+                  aria-label={gt("Search providers")}
+                  className="min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground/80"
+                />
+                {registry.search.isPending && needle.length > 0 ? (
+                  <Spinner tone="muted" size="sm" />
+                ) : null}
+                {searchQuery ? (
+                  <Button
+                    type="button"
+                    size="icon-micro"
+                    variant="ghost-muted"
+                    aria-label={gt("Clear search")}
+                    onClick={() => {
+                      setSearchQuery("");
+                      setActiveListIndex(-1);
+                      if (acpRegistryAllowed) registry.type("");
+                    }}
+                  >
+                    <XIcon className="size-3.5" />
+                  </Button>
+                ) : null}
+              </div>
 
-      {isAddInstanceDialogOpen && !readOnly ? (
-        <AddProviderInstanceDialog
-          open
-          environmentId={environmentId}
-          environmentLabel={environmentLabel}
-          onOpenChange={setIsAddInstanceDialogOpen}
-          onCreated={setSelectedInstanceId}
-        />
-      ) : null}
+              {registry.prepareError ? (
+                <p
+                  role="alert"
+                  className="border-b border-border/60 px-4 py-2 text-xs text-destructive sm:px-5"
+                >
+                  {registry.prepareError}
+                </p>
+              ) : null}
+
+              <ScrollArea
+                scrollFade
+                chainVerticalScroll
+                className="max-h-[min(36rem,calc(100dvh-16rem))]"
+              >
+                <div ref={listViewportRef} className="px-2 py-3 sm:px-3">
+                  <SlidingHoverContainer
+                    itemSelector="[data-provider-row]"
+                    highlightedSelector='[data-highlighted="true"]'
+                    variant="menu"
+                  >
+                    <div className="space-y-3">
+                      {connectedRows.length > 0 ? (
+                        <section aria-label={gt("Connected")}>
+                          <h3 className="relative z-10 px-2.5 pb-1.5 text-xs font-medium text-muted-foreground">
+                            <T>Connected</T>
+                          </h3>
+                          <div className="space-y-0.5">
+                            {connectedRows.map((row) => {
+                              const instance = row.explicitInstance ?? { driver: row.driver };
+                              const driverOption = providerClients.get(row.driver);
+                              const displayName =
+                                instance.displayName?.trim() ||
+                                driverOption?.label ||
+                                String(row.driver);
+                              const liveProvider = serverProviders.find(
+                                (candidate) => candidate.instanceId === row.instanceId,
+                              );
+                              const effectiveEnabled =
+                                representativeProjectId !== undefined &&
+                                supportsProjectProviderOverrides
+                                  ? resolveProjectProviderInstanceEnabled(
+                                      settings,
+                                      representativeProjectId,
+                                      row.instanceId,
+                                    )
+                                  : resolveProviderInstanceEnabled(instance);
+                              const authEmail = liveProvider?.auth.email?.trim();
+                              const authBadge = !effectiveEnabled
+                                ? gt("Disabled")
+                                : authEmail ||
+                                  (liveProvider?.auth.status === "authenticated"
+                                    ? (providerAuthLabel(liveProvider.auth, m) ?? gt("Connected"))
+                                    : liveProvider?.auth.status === "unauthenticated"
+                                      ? gt("Sign in")
+                                      : null);
+                              const rowIndex = registerIndex(() =>
+                                selectProviderInstance(row.instanceId),
+                              );
+                              return (
+                                <button
+                                  key={row.instanceId}
+                                  type="button"
+                                  data-provider-row
+                                  data-row-index={rowIndex}
+                                  data-highlighted={clampedActiveIndex === rowIndex || undefined}
+                                  onClick={() => selectProviderInstance(row.instanceId)}
+                                  className={cn(
+                                    "relative z-10 flex w-full cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm transition-opacity outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+                                    !effectiveEnabled && "opacity-65",
+                                  )}
+                                >
+                                  <ProviderInstanceIcon
+                                    driverKind={row.driver}
+                                    displayName={displayName}
+                                    iconClassName="size-4 shrink-0"
+                                  />
+                                  <span className="min-w-0 truncate font-medium text-foreground">
+                                    {displayName}
+                                  </span>
+                                  {authBadge ? (
+                                    <span className="max-w-[16rem] truncate rounded border border-border/60 bg-muted/60 px-1.5 py-0.5 text-2xs font-medium text-muted-foreground">
+                                      {authBadge}
+                                    </span>
+                                  ) : null}
+                                  <ChevronRightIcon
+                                    className="ms-auto size-3.5 shrink-0 text-muted-foreground/60"
+                                    aria-hidden
+                                  />
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </section>
+                      ) : null}
+
+                      {popularDrivers.length > 0 ? (
+                        <section aria-label={gt("Popular")}>
+                          <h3 className="relative z-10 px-2.5 pb-1.5 text-xs font-medium text-muted-foreground">
+                            <T>Popular</T>
+                          </h3>
+                          <div className="space-y-0.5">
+                            {popularDrivers.map((option) => {
+                              const openConnect = () => {
+                                setNavDirection("forward");
+                                setConnectState({ initialDriver: option.driverKind });
+                              };
+                              const rowIndex = registerIndex(openConnect);
+                              return (
+                                <button
+                                  key={option.driverKind}
+                                  type="button"
+                                  data-provider-row
+                                  data-row-index={rowIndex}
+                                  data-highlighted={clampedActiveIndex === rowIndex || undefined}
+                                  onClick={openConnect}
+                                  className="relative z-10 flex w-full cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                                >
+                                  <ProviderInstanceIcon
+                                    driverKind={option.driverKind}
+                                    displayName={option.label}
+                                    iconClassName="size-4 shrink-0"
+                                  />
+                                  <span className="min-w-0 truncate font-medium text-foreground">
+                                    {option.label}
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </section>
+                      ) : null}
+
+                      {showSuggestedLocal ||
+                      serviceDrivers.length > 0 ||
+                      registryAgents.length > 0 ||
+                      showAcpRegistryEntry ||
+                      showAddAccountEntry ? (
+                        <section aria-label={gt("Services")}>
+                          <h3 className="relative z-10 px-2.5 pb-1.5 text-xs font-medium text-muted-foreground">
+                            <T>Services</T>
+                          </h3>
+                          <div className="space-y-0.5">
+                            {showSuggestedLocal && suggestedLocalProvider ? (
+                              <div
+                                data-provider-row
+                                className="relative z-10 flex items-center gap-3 rounded-lg px-2.5 py-2 text-sm"
+                              >
+                                <ProviderInstanceIcon
+                                  driverKind={ProviderDriverKind.make("openaiCompatible")}
+                                  displayName={suggestedLocalProvider.label}
+                                  iconClassName="size-4 shrink-0"
+                                />
+                                <span className="min-w-0 truncate font-medium text-foreground">
+                                  {suggestedLocalProvider.label}
+                                </span>
+                                <span className="rounded border border-border/60 bg-muted/60 px-1.5 py-0.5 text-2xs font-medium text-muted-foreground">
+                                  <T>Local</T>
+                                </span>
+                                <div className="ms-auto flex shrink-0 items-center gap-1">
+                                  <Button
+                                    type="button"
+                                    size="xs"
+                                    variant="default"
+                                    disabled={addingLocalKind === suggestedLocalProvider.kind}
+                                    onClick={() =>
+                                      void acceptSuggestedLocalProvider(suggestedLocalProvider)
+                                    }
+                                  >
+                                    <T>Connect</T>
+                                  </Button>
+                                  <Button
+                                    type="button"
+                                    size="icon-xs"
+                                    variant="ghost-muted"
+                                    aria-label={gt("Dismiss {provider}", {
+                                      provider: suggestedLocalProvider.label,
+                                    })}
+                                    onClick={() =>
+                                      dismissSuggestedLocalProvider(suggestedLocalProvider.kind)
+                                    }
+                                  >
+                                    <XIcon className="size-3.5" />
+                                  </Button>
+                                </div>
+                              </div>
+                            ) : null}
+                            {serviceDrivers.map((option) => {
+                              const openConnect = () => {
+                                setNavDirection("forward");
+                                setConnectState({ initialDriver: option.driverKind });
+                              };
+                              const rowIndex = registerIndex(openConnect);
+                              return (
+                                <button
+                                  key={option.driverKind}
+                                  type="button"
+                                  data-provider-row
+                                  data-row-index={rowIndex}
+                                  data-highlighted={clampedActiveIndex === rowIndex || undefined}
+                                  onClick={openConnect}
+                                  className="relative z-10 flex w-full cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                                >
+                                  <ProviderInstanceIcon
+                                    driverKind={option.driverKind}
+                                    displayName={option.label}
+                                    iconClassName="size-4 shrink-0"
+                                  />
+                                  <span className="min-w-0 truncate font-medium text-foreground">
+                                    {option.label}
+                                  </span>
+                                </button>
+                              );
+                            })}
+                            {registryAgents.map((agent) => {
+                              const preparing = registry.preparingId === agent.id;
+                              const disabled = registry.preparingId !== null;
+                              const selectAgent = () => handlePrepareRegistryAgent(agent);
+                              const rowIndex = registerIndex(selectAgent);
+                              return (
+                                <button
+                                  key={agent.id}
+                                  type="button"
+                                  data-provider-row
+                                  data-row-index={rowIndex}
+                                  data-disabled={disabled ? "" : undefined}
+                                  data-highlighted={clampedActiveIndex === rowIndex || undefined}
+                                  disabled={disabled}
+                                  onClick={selectAgent}
+                                  className="relative z-10 flex w-full cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:opacity-60"
+                                >
+                                  <AcpRegistryAgentIcon
+                                    icon={agent.icon}
+                                    className="size-4 rounded-sm bg-transparent"
+                                    fallbackClassName="size-4"
+                                  />
+                                  <span className="min-w-0 truncate font-medium text-foreground">
+                                    {agent.name}
+                                  </span>
+                                  <span className="rounded border border-border/60 bg-muted/60 px-1.5 py-0.5 text-2xs font-medium text-muted-foreground">
+                                    v{agent.version}
+                                  </span>
+                                  {preparing ? (
+                                    <Spinner className="ms-auto" tone="muted" size="sm" />
+                                  ) : null}
+                                </button>
+                              );
+                            })}
+                            {showAcpRegistryEntry
+                              ? (() => {
+                                  const openRegistry = () => {
+                                    setNavDirection("forward");
+                                    setConnectState({ initialDriver: acpRegistryDriverKind });
+                                  };
+                                  const rowIndex = registerIndex(openRegistry);
+                                  return (
+                                    <button
+                                      type="button"
+                                      data-provider-row
+                                      data-row-index={rowIndex}
+                                      data-highlighted={
+                                        clampedActiveIndex === rowIndex || undefined
+                                      }
+                                      onClick={openRegistry}
+                                      className="relative z-10 flex w-full cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                                    >
+                                      <SearchIcon className="size-4 shrink-0" aria-hidden />
+                                      <span className="min-w-0 truncate font-medium">
+                                        <T>Browse ACP Registry…</T>
+                                      </span>
+                                    </button>
+                                  );
+                                })()
+                              : null}
+                            {showAddAccountEntry
+                              ? (() => {
+                                  const openAdd = () => {
+                                    setNavDirection("forward");
+                                    setConnectState({});
+                                  };
+                                  const rowIndex = registerIndex(openAdd);
+                                  return (
+                                    <button
+                                      type="button"
+                                      data-provider-row
+                                      data-row-index={rowIndex}
+                                      data-highlighted={
+                                        clampedActiveIndex === rowIndex || undefined
+                                      }
+                                      onClick={openAdd}
+                                      className="relative z-10 flex w-full cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                                    >
+                                      <PlusIcon className="size-4 shrink-0" aria-hidden />
+                                      <span className="min-w-0 truncate font-medium">
+                                        <T>Add another account…</T>
+                                      </span>
+                                    </button>
+                                  );
+                                })()
+                              : null}
+                          </div>
+                        </section>
+                      ) : null}
+
+                      {!hasAnyListMatch ? (
+                        <p
+                          role="status"
+                          className="px-3 py-8 text-center text-sm text-muted-foreground"
+                        >
+                          <T>No providers found</T>
+                        </p>
+                      ) : null}
+                    </div>
+                  </SlidingHoverContainer>
+                </div>
+              </ScrollArea>
+            </div>
+          )}
+        </SettingsGroup>
+      </SettingsSection>
     </>
   );
 }
@@ -1429,8 +1606,8 @@ function ProviderInstanceRow({
   driver,
   explicitInstance,
   isDefault,
-  isDirty,
   mode,
+  onBack,
   selected,
   readOnly,
   canWriteSettings,
@@ -1449,8 +1626,8 @@ function ProviderInstanceRow({
   readonly driver: ProviderDriverKind;
   readonly explicitInstance: ProviderInstanceConfig | undefined;
   readonly isDefault: boolean;
-  readonly isDirty: boolean;
   readonly mode: "list" | "editor";
+  readonly onBack?: (() => void) | undefined;
   readonly selected: boolean;
   readonly readOnly: boolean;
   readonly canWriteSettings: boolean;
@@ -1485,7 +1662,6 @@ function ProviderInstanceRow({
   const favoriteModels = Arr.filterMap(favorites, (favorite) =>
     favorite.provider === instanceId ? Result.succeed(favorite.model) : Result.failVoid,
   );
-  const resetLabel = driverOption?.label ?? String(driver);
   const projectOverride = showProjectOverride
     ? {
         value: projectOverrideValue,
@@ -1517,6 +1693,7 @@ function ProviderInstanceRow({
       driverOption={driverOption}
       liveProvider={liveProvider}
       mode={mode}
+      onBack={onBack}
       selected={selected}
       onSelect={mode === "list" ? () => actions.selectInstance(instanceId) : undefined}
       readOnly={readOnly}
@@ -1595,16 +1772,6 @@ function ProviderInstanceRow({
         mode === "editor" && !isDefault
           ? () => actions.deleteInstance(instanceId, instance)
           : undefined
-      }
-      headerAction={
-        mode === "editor" && isDefault && isDirty ? (
-          <SettingResetButton
-            ariaLabel={gt("Reset {provider} provider settings to default", {
-              provider: resetLabel,
-            })}
-            onClick={() => actions.resetDefaultInstance(driver)}
-          />
-        ) : null
       }
       hiddenModels={hiddenModels}
       favoriteModels={favoriteModels}
