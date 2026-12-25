@@ -13,7 +13,6 @@ import {
   SupabaseAuthRpcError,
   type SupabaseAuthSessionResult,
   type SupabaseAuthSetPasswordInput,
-  type SupabaseAuthSignUpResult,
   type SupabaseAuthUser,
 } from "@von/contracts";
 import * as Clock from "effect/Clock";
@@ -31,7 +30,6 @@ import packageJson from "../../package.json" with { type: "json" };
 import * as ServerSecretStore from "./ServerSecretStore.ts";
 
 export const SUPABASE_USER_SESSION_SECRET = "supabase_user_session";
-export const SUPABASE_LEGACY_ANON_SESSION_SECRET = "supabase_composio_session";
 
 const DEFAULT_SUPABASE_URL = "https://nrjbgsghxqkugivppmrd.supabase.co";
 const DEFAULT_SUPABASE_ANON_KEY =
@@ -41,7 +39,7 @@ const OAUTH_TIMEOUT_MS = 5 * 60 * 1000;
 const textEncoder = new TextEncoder();
 const textDecoder = new TextDecoder();
 
-export type SupabaseLoginMethod = "password" | "signup" | "email_otp" | "google_oauth";
+export type SupabaseLoginMethod = "password" | "email_otp" | "google_oauth";
 
 export interface StoredSupabaseUserSession {
   readonly accessToken: string;
@@ -66,9 +64,6 @@ export interface SupabaseAuthServiceShape {
   readonly signInWithPassword: (
     input: SupabaseAuthPasswordInput,
   ) => Effect.Effect<SupabaseAuthSessionResult, SupabaseAuthRpcError>;
-  readonly signUp: (
-    input: SupabaseAuthPasswordInput,
-  ) => Effect.Effect<SupabaseAuthSignUpResult, SupabaseAuthRpcError>;
   readonly sendEmailOtp: (
     input: SupabaseAuthEmailOtpSendInput,
   ) => Effect.Effect<SupabaseAuthEmailOtpSendResult, SupabaseAuthRpcError>;
@@ -503,27 +498,6 @@ async function insertSupabaseLoginEvent(
   return { ok: true, status: response.status };
 }
 
-async function triggerCloudUsersDocxSync(
-  url: string,
-  anonKey: string,
-  accessToken: string,
-): Promise<{ readonly ok: boolean; readonly status: number; readonly error?: string }> {
-  const response = await undiciFetch(`${url}/functions/v1/sync-users-docx`, {
-    method: "POST",
-    headers: {
-      apikey: anonKey,
-      authorization: `Bearer ${accessToken}`,
-      "content-type": "application/json",
-    },
-    body: "{}",
-    signal: AbortSignal.timeout(25_000),
-  });
-  if (!response.ok) {
-    return { ok: false, status: response.status, error: await response.text() };
-  }
-  return { ok: true, status: response.status };
-}
-
 function hydrateSessionWithOnboarding(
   url: string,
   anonKey: string,
@@ -554,7 +528,7 @@ function hydrateSessionWithOnboarding(
   );
 }
 
-function recordLoginAndSyncCloudDocx(
+function recordLoginEvent(
   url: string,
   anonKey: string,
   session: StoredSupabaseUserSession,
@@ -582,23 +556,6 @@ function recordLoginAndSyncCloudDocx(
           status: loginResult.status,
           error: loginResult.error ?? "",
           loginMethod,
-        }),
-      );
-    }
-
-    const syncResult = yield* Effect.tryPromise({
-      try: () => triggerCloudUsersDocxSync(url, anonKey, session.accessToken),
-      catch: (cause) => ({
-        ok: false as const,
-        status: 0,
-        error: cause instanceof Error ? cause.message : String(cause),
-      }),
-    }).pipe(Effect.catch((err) => Effect.succeed(err)));
-    if (!syncResult.ok) {
-      yield* Effect.logWarning("Cloud Word database export (sync-users-docx) did not run.").pipe(
-        Effect.annotateLogs({
-          status: syncResult.status,
-          error: syncResult.error ?? "",
         }),
       );
     }
@@ -813,14 +770,9 @@ const make = Effect.gen(function* () {
       .set(SUPABASE_USER_SESSION_SECRET, textEncoder.encode(JSON.stringify(session)))
       .pipe(Effect.ignore);
 
-  const clearStoredSessions = Effect.all([
-    secrets.remove(SUPABASE_USER_SESSION_SECRET).pipe(Effect.ignore),
-    secrets.remove(SUPABASE_LEGACY_ANON_SESSION_SECRET).pipe(Effect.ignore),
-  ]).pipe(Effect.asVoid);
+  const clearStoredSessions = secrets.remove(SUPABASE_USER_SESSION_SECRET).pipe(Effect.ignore);
 
-  const ensureValidSession = Effect.fn("SupabaseAuthService.ensureValidSession")(function* (
-    allowAnonymousFallback: boolean,
-  ) {
+  const ensureValidSession = Effect.fn("SupabaseAuthService.ensureValidSession")(function* () {
     return yield* sessionMutex.withPermits(1)(
       Effect.gen(function* () {
         const { url, anonKey } = getSupabaseConfig();
@@ -834,7 +786,16 @@ const make = Effect.gen(function* () {
         const current = yield* readStoredSession;
         const nowMs = yield* Clock.currentTimeMillis;
 
-        if (current && (!current.isAnonymous || allowAnonymousFallback)) {
+        if (current?.isAnonymous) {
+          yield* clearStoredSessions;
+          return {
+            configured: true,
+            session: null as StoredSupabaseUserSession | null,
+            stale: false,
+          };
+        }
+
+        if (current) {
           if (current.expiresAtMs - nowMs > REFRESH_SKEW_MS) {
             return { configured: true, session: current, stale: false };
           }
@@ -892,56 +853,25 @@ const make = Effect.gen(function* () {
             }),
           );
           yield* clearStoredSessions;
-
-          // Never silently replace a revoked user session with an anonymous session.
-          if (!current.isAnonymous) {
-            return {
-              configured: true,
-              session: null as StoredSupabaseUserSession | null,
-              stale: false,
-            };
-          }
         }
 
-        if (!allowAnonymousFallback) {
-          return {
-            configured: true,
-            session: null as StoredSupabaseUserSession | null,
-            stale: false,
-          };
-        }
-
-        const anon = yield* Effect.tryPromise({
-          try: () => postSupabaseAuth(url, anonKey, "/auth/v1/signup", {}),
-          catch: () => new SupabaseAuthTransportError({ message: "Anonymous signup failed." }),
-        }).pipe(
-          Effect.flatMap((payload) =>
-            Clock.currentTimeMillis.pipe(
-              Effect.map((anonAtMs) => {
-                const parsed = parseAuthPayloadToSession(payload, anonAtMs);
-                return parsed ? { ...parsed, isAnonymous: true } : null;
-              }),
-            ),
-          ),
-          Effect.orElseSucceed(() => null),
-        );
-
-        if (anon) {
-          yield* persistSession(anon);
-        }
-        return { configured: true, session: anon, stale: false };
+        return {
+          configured: true,
+          session: null as StoredSupabaseUserSession | null,
+          stale: false,
+        };
       }),
     );
   });
 
-  const getSession: SupabaseAuthServiceShape["getSession"] = ensureValidSession(false).pipe(
+  const getSession: SupabaseAuthServiceShape["getSession"] = ensureValidSession().pipe(
     Effect.map(({ configured, session }) => toSessionResult(configured, session)),
   );
 
   const signInWithPassword: SupabaseAuthServiceShape["signInWithPassword"] = Effect.fn(
     "SupabaseAuthService.signInWithPassword",
   )(function* (input) {
-    const email = input.email.trim();
+    const email = input.email.trim().toLowerCase();
     const password = input.password;
     if (!email || !password) {
       return yield* new SupabaseAuthRpcError({
@@ -972,59 +902,16 @@ const make = Effect.gen(function* () {
           message: cause instanceof Error ? cause.message : String(cause),
         }),
     });
-    const session = {
+    const session: StoredSupabaseUserSession = {
       ...(yield* hydrateSessionWithOnboarding(url, anonKey, rawSession)),
       hasPassword: true,
     };
     yield* sessionMutex.withPermits(1)(persistSession(session));
     yield* Effect.forkDetach(
-      recordLoginAndSyncCloudDocx(url, anonKey, session, "password", "email", hostPlatform),
+      recordLoginEvent(url, anonKey, session, "password", "email", hostPlatform),
     );
     return toSessionResult(true, session);
   });
-
-  const signUp: SupabaseAuthServiceShape["signUp"] = Effect.fn("SupabaseAuthService.signUp")(
-    function* (input) {
-      const email = input.email.trim();
-      const password = input.password;
-      if (!email || !password) {
-        return yield* new SupabaseAuthRpcError({
-          message: "Email and password are required.",
-        });
-      }
-      const { url, anonKey } = getSupabaseConfig();
-      if (!url || !anonKey) {
-        return yield* new SupabaseAuthRpcError({
-          message: "Supabase is not configured.",
-        });
-      }
-      const nowMs = yield* Clock.currentTimeMillis;
-      const payload = yield* Effect.tryPromise({
-        try: () => postSupabaseAuth(url, anonKey, "/auth/v1/signup", { email, password }),
-        catch: (cause) =>
-          new SupabaseAuthRpcError({
-            message: cause instanceof Error ? cause.message : String(cause),
-          }),
-      });
-      const rawSession = parseAuthPayloadToSession(payload, nowMs);
-      if (rawSession) {
-        const session = yield* hydrateSessionWithOnboarding(url, anonKey, rawSession);
-        yield* sessionMutex.withPermits(1)(persistSession(session));
-        yield* Effect.forkDetach(
-          recordLoginAndSyncCloudDocx(url, anonKey, session, "signup", "email", hostPlatform),
-        );
-        return {
-          status: "signed_in",
-          session: toSessionResult(true, session),
-        } satisfies SupabaseAuthSignUpResult;
-      }
-      return {
-        status: "confirmation_required",
-        session: toSessionResult(true, null),
-        message: "Check your email for a 6-digit verification code to confirm your account.",
-      } satisfies SupabaseAuthSignUpResult;
-    },
-  );
 
   const sendEmailOtp: SupabaseAuthServiceShape["sendEmailOtp"] = Effect.fn(
     "SupabaseAuthService.sendEmailOtp",
@@ -1045,8 +932,10 @@ const make = Effect.gen(function* () {
       try: () =>
         postSupabaseAuth(url, anonKey, "/functions/v1/email-otp/send", {
           email,
+          ...(input.forceOtp ? { forceOtp: true } : {}),
         }) as Promise<{
           readonly sent?: boolean;
+          readonly next?: "otp" | "password";
           readonly email?: string;
           readonly message?: string;
         }>,
@@ -1055,12 +944,16 @@ const make = Effect.gen(function* () {
           message: cause instanceof Error ? cause.message : String(cause),
         }),
     });
+    const sent = payload.sent !== false;
     return {
-      sent: payload.sent !== false,
+      sent,
+      next: payload.next ?? (sent ? "otp" : "password"),
       email: payload.email ?? email,
       message:
         payload.message ??
-        `We sent a 6-digit login code to ${email}. Check your inbox (and spam folder).`,
+        (sent
+          ? `We sent a 6-digit login code to ${email}. Check your inbox (and spam folder).`
+          : "Enter your password to sign in."),
     } satisfies SupabaseAuthEmailOtpSendResult;
   });
 
@@ -1069,7 +962,6 @@ const make = Effect.gen(function* () {
   )(function* (input) {
     const email = input.email.trim().toLowerCase();
     const token = input.code.replace(/\s+/g, "").trim();
-    const verifyType = input.type ?? "email";
     if (!email || !token) {
       return yield* new SupabaseAuthRpcError({
         message: "Email and verification code are required.",
@@ -1084,17 +976,10 @@ const make = Effect.gen(function* () {
     const nowMs = yield* Clock.currentTimeMillis;
     const rawSession = yield* Effect.tryPromise({
       try: async () => {
-        const payload =
-          verifyType === "signup"
-            ? await postSupabaseAuth(url, anonKey, "/auth/v1/verify", {
-                email,
-                token,
-                type: "signup",
-              })
-            : await postSupabaseAuth(url, anonKey, "/functions/v1/email-otp/verify", {
-                email,
-                code: token,
-              });
+        const payload = await postSupabaseAuth(url, anonKey, "/functions/v1/email-otp/verify", {
+          email,
+          code: token,
+        });
         const parsed = parseAuthPayloadToSession(payload, nowMs);
         if (!parsed) {
           throw new Error("Supabase did not return a valid session for that code.");
@@ -1108,9 +993,8 @@ const make = Effect.gen(function* () {
     });
     const session = yield* hydrateSessionWithOnboarding(url, anonKey, rawSession);
     yield* sessionMutex.withPermits(1)(persistSession(session));
-    const loginMethod: SupabaseLoginMethod = verifyType === "signup" ? "signup" : "email_otp";
     yield* Effect.forkDetach(
-      recordLoginAndSyncCloudDocx(url, anonKey, session, loginMethod, "email", hostPlatform),
+      recordLoginEvent(url, anonKey, session, "email_otp", "email", hostPlatform),
     );
     return toSessionResult(true, session);
   });
@@ -1124,7 +1008,7 @@ const make = Effect.gen(function* () {
         message: "Password must be at least 6 characters.",
       });
     }
-    const { configured, session, stale } = yield* ensureValidSession(false);
+    const { configured, session, stale } = yield* ensureValidSession();
     if (!configured || !session) {
       return yield* new SupabaseAuthRpcError({
         message: "Your session expired. Please sign in again.",
@@ -1221,14 +1105,7 @@ const make = Effect.gen(function* () {
               await runPromise(sessionMutex.withPermits(1)(persistSession(session)));
               await runPromise(
                 Effect.forkDetach(
-                  recordLoginAndSyncCloudDocx(
-                    url,
-                    anonKey,
-                    session,
-                    "google_oauth",
-                    "google",
-                    hostPlatform,
-                  ),
+                  recordLoginEvent(url, anonKey, session, "google_oauth", "google", hostPlatform),
                 ),
               );
               res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
@@ -1323,7 +1200,7 @@ const make = Effect.gen(function* () {
   const saveOnboarding: SupabaseAuthServiceShape["saveOnboarding"] = Effect.fn(
     "SupabaseAuthService.saveOnboarding",
   )(function* (input) {
-    const { configured, session, stale } = yield* ensureValidSession(false);
+    const { configured, session, stale } = yield* ensureValidSession();
     if (!configured || !session) {
       return;
     }
@@ -1419,30 +1296,9 @@ const make = Effect.gen(function* () {
         }),
       );
     }
-
-    // 3. Refresh the cloud Word (.docx) user database export in the background.
-    yield* Effect.forkDetach(
-      Effect.tryPromise({
-        try: () => triggerCloudUsersDocxSync(url, anonKey, session.accessToken),
-        catch: (cause) => ({
-          ok: false as const,
-          status: 0,
-          error: cause instanceof Error ? cause.message : String(cause),
-        }),
-      }).pipe(
-        Effect.catch((err) => Effect.succeed(err)),
-        Effect.flatMap((res) =>
-          res.ok
-            ? Effect.void
-            : Effect.logWarning("Cloud Word database export (sync-users-docx) did not run.").pipe(
-                Effect.annotateLogs({ status: res.status, error: res.error ?? "" }),
-              ),
-        ),
-      ),
-    );
   });
 
-  const getProxyAuth: SupabaseAuthServiceShape["getProxyAuth"] = ensureValidSession(true).pipe(
+  const getProxyAuth: SupabaseAuthServiceShape["getProxyAuth"] = ensureValidSession().pipe(
     Effect.map(({ configured, session, stale }) => {
       if (!configured || !session || stale) return null;
       const { url, anonKey } = getSupabaseConfig();
@@ -1458,7 +1314,6 @@ const make = Effect.gen(function* () {
   return SupabaseAuthService.of({
     getSession,
     signInWithPassword,
-    signUp,
     sendEmailOtp,
     verifyEmailOtp,
     setPassword,

@@ -1,38 +1,28 @@
-/* oxlint-disable shadcn/no-raw-colors -- official Google and Gemini brand colors */
 import type { EnvironmentId } from "@von/contracts";
 import { msg, useGT, useMessages } from "gt-react";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
   BriefcaseIcon,
-  CheckCircle2Icon,
-  CheckIcon,
   Code2Icon,
-  EyeOffIcon,
-  LayoutGridIcon,
   MessageSquareIcon,
-  PaletteIcon,
-  PencilIcon,
+  PenToolIcon,
+  PlusIcon,
   ScaleIcon,
-  SunMoonIcon,
   TypeIcon,
-  UserIcon,
-  XCircleIcon,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { DEFAULT_SANS_FONT_STACK, resolveDefaultFamilyLabel } from "../../theme/appearanceFonts";
 import { persistClientSettingsPatch, useClientSettings } from "../../hooks/useSettings";
+import { useSmoothCaret } from "../../hooks/useSmoothCaret";
 import { useTheme } from "../../hooks/useTheme";
 import { cn } from "../../lib/utils";
 import { supabaseAuthAtoms } from "../../state/supabaseAuth";
 import { useAtomCommand } from "../../state/use-atom-command";
-import { SideRingsBackground } from "../auth/SupabaseAuthGate";
-import { ClaudeAI, OpenAI } from "../common/Icons";
+import { ClaudeAI, GeminiIcon, OpenAI } from "../common/Icons";
 import { FontFamilyPicker } from "../settings/appearance/FontFamilyPicker";
 import { ThemeLibrary } from "../settings/appearance/ThemeSettings";
-import { Button } from "../ui/button";
-import { Input } from "../ui/input";
 
 const ONBOARDING_SURVEY_STORAGE_PREFIX = "deckcode:onboarding-survey:v1";
 
@@ -87,112 +77,182 @@ export function saveOnboardingSurveyProfile(
   }
 }
 
-type SurveyStep = "use-case" | "ai-experience" | "ai-tools" | "username" | "appearance";
+type SurveyStep = "username" | "use-case" | "ai-tools" | "appearance";
+const STEPS: readonly SurveyStep[] = ["username", "use-case", "ai-tools", "appearance"];
 
 const USE_CASE_OPTIONS = [
-  { id: "software-development", label: msg("Software development"), Icon: Code2Icon },
-  { id: "design", label: msg("Design"), Icon: PaletteIcon },
+  { id: "software-development", label: msg("Development"), Icon: Code2Icon },
+  { id: "design", label: msg("Design"), Icon: PenToolIcon },
   { id: "law", label: msg("Law"), Icon: ScaleIcon },
   { id: "office", label: msg("Office"), Icon: BriefcaseIcon },
   { id: "chatting", label: msg("Chatting"), Icon: MessageSquareIcon },
-  { id: "prefer-not-to-say", label: msg("Prefer not to say"), Icon: EyeOffIcon },
-  { id: "custom", label: msg("Write my own"), Icon: PencilIcon },
+  { id: "custom", label: msg("Other"), Icon: PlusIcon },
 ] as const;
 
-function GeminiMark({ className = "size-4 shrink-0" }: { readonly className?: string }) {
+const AI_TOOL_OPTIONS = [
+  { id: "chatgpt", label: msg("ChatGPT"), Icon: OpenAI, isBrand: true },
+  { id: "claude", label: msg("Claude"), Icon: ClaudeAI, isBrand: true },
+  { id: "gemini", label: msg("Gemini"), Icon: GeminiIcon, isBrand: true },
+  { id: "others", label: msg("Other"), Icon: PlusIcon, isBrand: false },
+] as const;
+
+function SmoothTypedHeading({
+  text,
+  fast,
+  onBodyReveal,
+}: {
+  readonly text: string;
+  readonly fast: boolean;
+  readonly onBodyReveal: () => void;
+}) {
+  const lineRef = useRef<HTMLSpanElement | null>(null);
+  const caretRef = useRef<HTMLSpanElement | null>(null);
+  const revealRef = useRef(onBodyReveal);
+
+  // oxlint-disable-next-line deckcode/no-unreasoned-state-sync -- keeps the reveal callback ref current for the active typing sweep without restarting it.
+  useEffect(() => {
+    revealRef.current = onBodyReveal;
+  }, [onBodyReveal]);
+
+  // oxlint-disable-next-line deckcode/no-unreasoned-state-sync -- runs a single-pass rAF feathered mask sweep locked to the gliding cursor with zero DOM reflow.
+  useEffect(() => {
+    const line = lineRef.current;
+    const caret = caretRef.current;
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!line || !caret || reduced) {
+      line?.classList.remove("is-typing");
+      caret?.classList.remove("active");
+      revealRef.current();
+      return;
+    }
+
+    let rafId: number | null = null;
+    let caretTimer: number | null = null;
+    const duration = fast
+      ? Math.max(320, Math.min(500, text.length * 16))
+      : Math.max(520, Math.min(860, text.length * 28));
+    const startDelay = fast ? 30 : 90;
+
+    line.classList.add("is-typing");
+    line.style.setProperty("--feather", "7%");
+    line.style.setProperty("--reveal", "-7%");
+    caret.style.transform = "translate3d(0px, -50%, 0)";
+    caret.classList.add("active");
+
+    const revealTimer = window.setTimeout(
+      () => {
+        revealRef.current();
+      },
+      fast ? 140 : 320,
+    );
+
+    const ease = (t: number) => {
+      const s = 0.5 - 0.5 * Math.cos(Math.PI * t);
+      const q = 1 - Math.pow(1 - t, 2.2);
+      return s * 0.55 + q * 0.45;
+    };
+
+    const startTimer = window.setTimeout(() => {
+      const start = performance.now();
+      const tick = (now: number) => {
+        const raw = Math.min(1, (now - start) / duration);
+        const p = ease(raw);
+        const w = line.offsetWidth;
+        const pct = p * 107 - 7;
+        line.style.setProperty("--reveal", `${pct.toFixed(2)}%`);
+        caret.style.transform = `translate3d(${(p * w).toFixed(2)}px, -50%, 0)`;
+
+        if (raw < 1) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          rafId = null;
+          line.classList.remove("is-typing");
+          line.style.setProperty("--reveal", "100%");
+          line.style.setProperty("--feather", "0%");
+          revealRef.current();
+          caretTimer = window.setTimeout(() => {
+            caret.classList.remove("active");
+          }, 220);
+        }
+      };
+      rafId = requestAnimationFrame(tick);
+    }, startDelay);
+
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      window.clearTimeout(revealTimer);
+      window.clearTimeout(startTimer);
+      if (caretTimer !== null) window.clearTimeout(caretTimer);
+    };
+  }, [text, fast]);
+
   return (
-    <svg aria-hidden="true" className={className} viewBox="0 0 24 24" fill="none">
-      <defs>
-        <radialGradient id="gemini-grad-tl" cx="0%" cy="0%" r="90%">
-          <stop offset="0%" stopColor="#EA4335" />
-          <stop offset="65%" stopColor="#EA4335" stopOpacity="0" />
-        </radialGradient>
-        <radialGradient id="gemini-grad-bl" cx="0%" cy="100%" r="90%">
-          <stop offset="0%" stopColor="#FBBC05" />
-          <stop offset="65%" stopColor="#FBBC05" stopOpacity="0" />
-        </radialGradient>
-        <radialGradient id="gemini-grad-br" cx="100%" cy="100%" r="90%">
-          <stop offset="0%" stopColor="#34A853" />
-          <stop offset="65%" stopColor="#34A853" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient
-          id="gemini-grad-base"
-          x1="2"
-          y1="2"
-          x2="22"
-          y2="22"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0%" stopColor="#4285F4" />
-          <stop offset="50%" stopColor="#4285F4" />
-          <stop offset="100%" stopColor="#34A853" />
-        </linearGradient>
-        <clipPath id="gemini-star-clip">
-          <path d="M12 0C12 6.6274 6.6274 12 0 12C6.6274 12 12 17.3726 12 24C12 17.3726 17.3726 12 24 12C17.3726 12 12 6.6274 12 0Z" />
-        </clipPath>
-      </defs>
-      <g clipPath="url(#gemini-star-clip)">
-        <rect x="0" y="0" width="24" height="24" fill="url(#gemini-grad-base)" />
-        <rect x="0" y="0" width="24" height="24" fill="url(#gemini-grad-tl)" />
-        <rect x="0" y="0" width="24" height="24" fill="url(#gemini-grad-bl)" />
-        <rect x="0" y="0" width="24" height="24" fill="url(#gemini-grad-br)" />
-      </g>
-    </svg>
+    <h1 className="von-ob-question" aria-label={text}>
+      <span ref={lineRef} className="von-ob-type-line" aria-hidden="true">
+        {text}
+        <span ref={caretRef} className="von-ob-type-caret" />
+      </span>
+    </h1>
   );
 }
 
-const AI_TOOL_OPTIONS = [
-  { id: "chatgpt", label: msg("ChatGPT"), Icon: OpenAI },
-  { id: "claude", label: msg("Claude"), Icon: ClaudeAI },
-  { id: "gemini", label: msg("Gemini"), Icon: GeminiMark },
-  { id: "others", label: msg("Others"), Icon: LayoutGridIcon },
-] as const;
+function CenteredUnderlineInput({
+  id,
+  value,
+  placeholder,
+  autoFocus,
+  autoComplete,
+  compact = false,
+  onChange,
+}: {
+  readonly id: string;
+  readonly value: string;
+  readonly placeholder: string;
+  readonly autoFocus?: boolean;
+  readonly autoComplete?: string;
+  readonly compact?: boolean;
+  readonly onChange: (next: string) => void;
+}) {
+  const { inputRef, caretRef } = useSmoothCaret([value]);
 
-function TypedQuestion({ text, onDone }: { readonly text: string; readonly onDone: () => void }) {
-  const [visibleCount, setVisibleCount] = useState(0);
-  const doneRef = useRef(onDone);
-  const characters = Array.from(text);
-
-  // oxlint-disable-next-line deckcode/no-unreasoned-state-sync -- mirrors the latest completion callback into a ref so the typing timer always calls the current one.
+  // oxlint-disable-next-line deckcode/no-unreasoned-state-sync -- focuses the centered input smoothly once the step settles.
   useEffect(() => {
-    doneRef.current = onDone;
-  }, [onDone]);
-
-  // oxlint-disable-next-line deckcode/no-unreasoned-state-sync -- drives a typing interval from the question text and clears it on unmount.
-  useEffect(() => {
-    // oxlint-disable-next-line react/set-state-in-effect -- restarts the typing animation whenever the question text changes.
-    setVisibleCount(0);
-    const chars = Array.from(text);
-    let current = 0;
-    let finished = false;
-    const interval = window.setInterval(() => {
-      current += 1;
-      if (current >= chars.length) {
-        setVisibleCount(chars.length);
-        window.clearInterval(interval);
-        if (!finished) {
-          finished = true;
-          doneRef.current();
+    if (!autoFocus) return;
+    const timer = window.setTimeout(() => {
+      const el = inputRef.current;
+      if (el) {
+        el.focus();
+        const len = el.value.length;
+        try {
+          el.setSelectionRange(len, len);
+        } catch {
+          // ignore
         }
-        return;
       }
-      setVisibleCount(current);
-    }, 16);
-
-    return () => {
-      window.clearInterval(interval);
-    };
-  }, [text]);
+    }, 160);
+    return () => window.clearTimeout(timer);
+  }, [autoFocus, inputRef]);
 
   return (
-    <h1 className="min-h-[2.25rem] text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-      {characters.slice(0, visibleCount).map((char, index) => (
-        // oxlint-disable-next-line react/no-array-index-key -- reveals a growing prefix of the same question text, so positions are stable.
-        <span key={`${text}-${index}`} className="onboarding-char-fade">
-          {char}
-        </span>
-      ))}
-    </h1>
+    <div className={cn("von-ob-field", compact && "compact")}>
+      <div className={cn("von-ob-input-wrap", compact && "compact")}>
+        <input
+          ref={inputRef}
+          id={id}
+          type="text"
+          autoComplete={autoComplete}
+          spellCheck={false}
+          placeholder={placeholder}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className={cn("von-ob-input has-smooth-caret", compact && "compact")}
+        />
+        <span ref={caretRef} className="von-smooth-caret" aria-hidden="true" />
+      </div>
+    </div>
   );
 }
 
@@ -218,56 +278,80 @@ export function OnboardingSurvey({
   const defaultSansFamily =
     resolveDefaultFamilyLabel(DEFAULT_SANS_FONT_STACK) ?? gt("System default");
 
-  const [step, setStep] = useState<SurveyStep>("use-case");
-  const [sweepingOut, setSweepingOut] = useState(false);
+  const [step, setStep] = useState<SurveyStep>("username");
+  const [navDir, setNavDir] = useState<"fwd" | "back">("fwd");
+  const [leaving, setLeaving] = useState(false);
+  const [bodyVisible, setBodyVisible] = useState(false);
   const [launching, setLaunching] = useState(false);
-  const [answersVisible, setAnswersVisible] = useState(false);
 
-  const [useCase, setUseCase] = useState<string>("");
+  const [username, setUsername] = useState(() => initialDisplayName?.trim() ?? "");
+  const [useCase, setUseCase] = useState("");
   const [customUseCase, setCustomUseCase] = useState("");
   const [usedAiBefore, setUsedAiBefore] = useState<boolean | null>(null);
   const [aiTools, setAiTools] = useState<string[]>([]);
   const [otherAiTools, setOtherAiTools] = useState("");
-  const [username, setUsername] = useState(() => initialDisplayName?.trim() ?? "");
 
   const transitionTimerRef = useRef<number | null>(null);
+  const autoAdvanceTimerRef = useRef<number | null>(null);
 
-  // oxlint-disable-next-line deckcode/no-unreasoned-state-sync -- clears the step sweep timer on unmount so it cannot fire after the survey closes.
+  const clearTimers = () => {
+    if (transitionTimerRef.current !== null) {
+      window.clearTimeout(transitionTimerRef.current);
+      transitionTimerRef.current = null;
+    }
+    if (autoAdvanceTimerRef.current !== null) {
+      window.clearTimeout(autoAdvanceTimerRef.current);
+      autoAdvanceTimerRef.current = null;
+    }
+  };
+
+  // oxlint-disable-next-line deckcode/no-unreasoned-state-sync -- cancels pending step transition timers on unmount.
   useEffect(() => {
     return () => {
       if (transitionTimerRef.current !== null) {
         window.clearTimeout(transitionTimerRef.current);
       }
+      if (autoAdvanceTimerRef.current !== null) {
+        window.clearTimeout(autoAdvanceTimerRef.current);
+      }
     };
   }, []);
 
-  const sweepToStep = (nextStep: SurveyStep) => {
-    if (sweepingOut || launching) return;
-    setSweepingOut(true);
-    if (transitionTimerRef.current !== null) {
-      window.clearTimeout(transitionTimerRef.current);
-    }
+  const transitionTo = (nextStep: SurveyStep) => {
+    if (leaving || launching || nextStep === step) return;
+    clearTimers();
+    const dir = STEPS.indexOf(nextStep) < STEPS.indexOf(step) ? "back" : "fwd";
+    setNavDir(dir);
+    setLeaving(true);
     transitionTimerRef.current = window.setTimeout(() => {
-      setAnswersVisible(false);
+      setBodyVisible(false);
       setStep(nextStep);
-      setSweepingOut(false);
+      setLeaving(false);
     }, 200);
   };
 
+  const canAdvanceName = username.trim().length > 0;
+  const canAdvanceUseCase = Boolean(useCase && (useCase !== "custom" || customUseCase.trim()));
+  const canAdvanceAi = usedAiBefore === false || (usedAiBefore === true && aiTools.length > 0);
+
   const handleUseCaseSelect = (optionId: string) => {
+    clearTimers();
     setUseCase(optionId);
     if (optionId !== "custom") {
-      sweepToStep("ai-experience");
+      autoAdvanceTimerRef.current = window.setTimeout(() => {
+        transitionTo("ai-tools");
+      }, 300);
     }
   };
 
   const handleAiExperienceSelect = (usedBefore: boolean) => {
+    clearTimers();
     setUsedAiBefore(usedBefore);
-    if (usedBefore) {
-      sweepToStep("ai-tools");
-    } else {
+    if (!usedBefore) {
       setAiTools([]);
-      sweepToStep("username");
+      autoAdvanceTimerRef.current = window.setTimeout(() => {
+        transitionTo("appearance");
+      }, 300);
     }
   };
 
@@ -278,19 +362,12 @@ export function OnboardingSurvey({
   };
 
   const handleBack = () => {
-    if (step === "ai-experience") {
-      sweepToStep("use-case");
-    } else if (step === "ai-tools") {
-      sweepToStep("ai-experience");
-    } else if (step === "username") {
-      sweepToStep(usedAiBefore ? "ai-tools" : "ai-experience");
-    } else if (step === "appearance") {
-      sweepToStep("username");
-    }
+    if (step === "use-case") transitionTo("username");
+    else if (step === "ai-tools") transitionTo("use-case");
+    else if (step === "appearance") transitionTo("ai-tools");
   };
 
-  const handleLaunch = async (event: React.FormEvent) => {
-    event.preventDefault();
+  const handleLaunch = async () => {
     const trimmedName = username.trim();
     if (!trimmedName || launching) return;
 
@@ -333,317 +410,278 @@ export function OnboardingSurvey({
     }, 240);
   };
 
-  const stepOrder: readonly SurveyStep[] =
-    usedAiBefore === false
-      ? ["use-case", "ai-experience", "username", "appearance"]
-      : ["use-case", "ai-experience", "ai-tools", "username", "appearance"];
-  const activeStepIndex = Math.max(0, stepOrder.indexOf(step));
+  const advanceCurrent = () => {
+    if (step === "username" && canAdvanceName) transitionTo("use-case");
+    else if (step === "use-case" && canAdvanceUseCase) transitionTo("ai-tools");
+    else if (step === "ai-tools" && canAdvanceAi) transitionTo("appearance");
+    else if (step === "appearance") void handleLaunch();
+  };
 
+  // oxlint-disable-next-line deckcode/no-unreasoned-state-sync -- handles Enter/Escape step navigation while respecting open popovers and buttons.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.isComposing) return;
+      const active = document.activeElement;
+      if (event.key === "Enter" && !event.shiftKey) {
+        if (active?.tagName === "BUTTON") return;
+        if (active?.closest("[role='listbox'], [role='dialog']")) return;
+        event.preventDefault();
+        advanceCurrent();
+      } else if (event.key === "Escape") {
+        if (document.querySelector("[role='listbox']")) return;
+        if (step !== "username") {
+          event.preventDefault();
+          handleBack();
+        }
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
+
+  const activeIndex = STEPS.indexOf(step) + 1;
   const questionText =
-    step === "use-case"
-      ? gt("What will you use Von for?")
-      : step === "ai-experience"
-        ? gt("Have you used any AI tools before?")
+    step === "username"
+      ? gt("What should we call you?")
+      : step === "use-case"
+        ? gt("What will you use Von for?")
         : step === "ai-tools"
-          ? gt("Which ones have you used?")
-          : step === "username"
-            ? gt("What should we call you?")
-            : gt("Make Von yours");
+          ? gt("Have you used AI tools before?")
+          : gt("Make Von yours");
 
   return (
-    <div
-      className={cn(
-        "relative flex min-h-screen w-full items-center justify-center overflow-x-hidden overflow-y-auto bg-background px-6 py-10 [scrollbar-gutter:stable] transition-opacity duration-300",
-        launching ? "opacity-0" : "opacity-100",
-      )}
-    >
-      <SideRingsBackground />
-      <div className="relative z-10 min-h-[380px] w-full max-w-3xl">
-        {/* Progress bar */}
-        <div className="mb-7 flex items-center justify-between gap-4">
-          <div className="flex flex-1 items-center gap-1.5" aria-label={gt("Onboarding progress")}>
-            {(["use-case", "ai-experience", "ai-tools", "username", "appearance"] as const).map(
-              (stepKey) => {
-                const isCollapsed = stepKey === "ai-tools" && usedAiBefore === false;
-                const visibleIndex = stepOrder.indexOf(stepKey);
-                const isActive =
-                  !isCollapsed && visibleIndex !== -1 && visibleIndex <= activeStepIndex;
-                return (
-                  <div
-                    key={stepKey}
-                    className={cn(
-                      "h-1 rounded-full transition-all duration-300 ease-out",
-                      isCollapsed ? "-ml-1.5 flex-[0_0_0px] opacity-0" : "flex-1 opacity-100",
-                      isActive ? "bg-foreground" : "bg-border/70",
-                    )}
-                  />
-                );
-              },
-            )}
-          </div>
-          {step !== "use-case" ? (
-            <button
-              type="button"
-              onClick={handleBack}
-              className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              <ArrowLeftIcon className="size-3.5" />
-              {gt("Back")}
-            </button>
-          ) : null}
-        </div>
+    <section className={cn("von-onboard-stage", launching && "is-leaving")}>
+      <div className="von-onboard-scrim" aria-hidden="true" />
 
-        <div
-          key={step}
-          className={cn(sweepingOut ? "onboarding-sweep-out" : "onboarding-sweep-in")}
+      {step !== "username" ? (
+        <button
+          type="button"
+          className="von-ob-back"
+          aria-label={gt("Go back")}
+          onClick={handleBack}
         >
-          <TypedQuestion text={questionText} onDone={() => setAnswersVisible(true)} />
+          <ArrowLeftIcon className="size-3.5" aria-hidden />
+          <span>{gt("Back")}</span>
+        </button>
+      ) : null}
 
-          <div
-            className={cn(
-              "mt-6 transition-opacity duration-200",
-              answersVisible ? "opacity-100" : "pointer-events-none opacity-0",
-            )}
-          >
-            {step === "use-case" ? (
-              <div className="space-y-3">
-                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                  {USE_CASE_OPTIONS.map((option, index) => {
-                    const selected = useCase === option.id;
-                    const Icon = option.Icon;
-                    return (
-                      <button
-                        key={option.id}
-                        type="button"
-                        style={answersVisible ? { animationDelay: `${index * 30}ms` } : undefined}
-                        onClick={() => handleUseCaseSelect(option.id)}
-                        className={cn(
-                          "flex h-11 w-full items-center justify-between rounded-xl border px-3.5 text-left text-sm font-medium transition-colors",
-                          option.id === "custom" ? "sm:col-span-2" : "",
-                          answersVisible ? "onboarding-answer-fade" : "opacity-0",
-                          selected
-                            ? "border-foreground bg-accent/50 text-foreground"
-                            : "border-border/70 bg-card/50 text-foreground/90 hover:border-border hover:bg-accent/30",
-                        )}
-                      >
-                        <span className="flex items-center gap-2.5">
-                          <Icon className="size-4 shrink-0 text-muted-foreground" />
-                          <span>{m(option.label)}</span>
-                        </span>
-                        <CheckIcon
-                          className={cn(
-                            "size-4 shrink-0 transition-opacity",
-                            selected ? "opacity-100" : "opacity-0",
-                          )}
-                        />
-                      </button>
-                    );
-                  })}
-                </div>
+      <div className="von-ob-topbar" aria-hidden="true">
+        <div className="von-ob-progress">
+          {STEPS.map((s, idx) => (
+            <span
+              key={s}
+              className={cn(idx + 1 < activeIndex && "done", idx + 1 === activeIndex && "active")}
+            />
+          ))}
+        </div>
+      </div>
 
-                {useCase === "custom" ? (
-                  <form
-                    className="onboarding-answer-fade flex items-center gap-2 pt-1"
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      if (customUseCase.trim()) {
-                        sweepToStep("ai-experience");
-                      }
-                    }}
-                  >
-                    <Input
-                      autoFocus
-                      placeholder={gt("Tell us what you'll use Von for...")}
-                      value={customUseCase}
-                      onChange={(e) => setCustomUseCase(e.target.value)}
-                    />
-                    <Button type="submit" disabled={!customUseCase.trim()}>
-                      {gt("Continue")}
-                      <ArrowRightIcon className="size-4" />
-                    </Button>
-                  </form>
-                ) : null}
+      <div
+        key={step}
+        className={cn(
+          "von-ob-content",
+          leaving ? "leaving" : navDir === "back" ? "entering-back" : "entering",
+        )}
+      >
+        <div className="von-ob-eyebrow">{`${activeIndex} / ${STEPS.length}`}</div>
+        <SmoothTypedHeading
+          text={questionText}
+          fast={navDir === "back"}
+          onBodyReveal={() => setBodyVisible(true)}
+        />
+
+        <div className={cn("von-ob-body-reveal", bodyVisible && "in")}>
+          {step === "username" ? (
+            <>
+              <CenteredUnderlineInput
+                id="von-ob-username"
+                value={username}
+                autoComplete="name"
+                autoFocus
+                placeholder={gt("Type your name")}
+                onChange={setUsername}
+              />
+              <div className="von-ob-actions">
+                <button
+                  type="button"
+                  className="von-ob-btn"
+                  disabled={!canAdvanceName}
+                  onClick={advanceCurrent}
+                >
+                  <span>{gt("Continue")}</span>
+                  <ArrowRightIcon className="size-4" aria-hidden />
+                </button>
+                <span className={cn("von-ob-keyhint", canAdvanceName && "visible")}>
+                  {gt("Press")} <kbd>Enter</kbd>
+                </span>
               </div>
-            ) : null}
+            </>
+          ) : null}
 
-            {step === "ai-experience" ? (
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                {[
-                  { value: true, label: gt("Yes"), Icon: CheckCircle2Icon },
-                  { value: false, label: gt("No"), Icon: XCircleIcon },
-                ].map((option, index) => {
-                  const selected = usedAiBefore === option.value;
+          {step === "use-case" ? (
+            <>
+              <div className="von-ob-grid-3x2">
+                {USE_CASE_OPTIONS.map((option) => {
+                  const selected = useCase === option.id;
                   const Icon = option.Icon;
                   return (
                     <button
-                      key={String(option.value)}
+                      key={option.id}
                       type="button"
-                      style={answersVisible ? { animationDelay: `${index * 45}ms` } : undefined}
-                      onClick={() => handleAiExperienceSelect(option.value)}
-                      className={cn(
-                        "flex h-11 w-full items-center justify-between rounded-xl border px-3.5 text-left text-sm font-medium transition-colors",
-                        answersVisible ? "onboarding-answer-fade" : "opacity-0",
-                        selected
-                          ? "border-foreground bg-accent/50 text-foreground"
-                          : "border-border/70 bg-card/50 text-foreground/90 hover:border-border hover:bg-accent/30",
-                      )}
+                      aria-pressed={selected}
+                      className={cn("von-ob-tile", selected && "selected")}
+                      onClick={() => handleUseCaseSelect(option.id)}
                     >
-                      <span className="flex items-center gap-2.5">
-                        <Icon className="size-4 shrink-0 text-muted-foreground" />
-                        <span>{option.label}</span>
-                      </span>
-                      <CheckIcon
-                        className={cn(
-                          "size-4 shrink-0 transition-opacity",
-                          selected ? "opacity-100" : "opacity-0",
-                        )}
-                      />
+                      <Icon aria-hidden />
+                      <span>{m(option.label)}</span>
                     </button>
                   );
                 })}
               </div>
-            ) : null}
 
-            {step === "ai-tools" ? (
-              <div className="space-y-3">
-                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                  {AI_TOOL_OPTIONS.map((option, index) => {
-                    const selected = aiTools.includes(option.id);
-                    const Icon = option.Icon;
-                    return (
-                      <button
-                        key={option.id}
-                        type="button"
-                        style={answersVisible ? { animationDelay: `${index * 35}ms` } : undefined}
-                        onClick={() => toggleAiTool(option.id)}
-                        aria-pressed={selected}
-                        className={cn(
-                          "flex h-11 w-full items-center justify-between rounded-xl border px-3.5 text-left text-sm font-medium transition-colors",
-                          answersVisible ? "onboarding-answer-fade" : "opacity-0",
-                          selected
-                            ? "border-foreground bg-accent/50 text-foreground"
-                            : "border-border/70 bg-card/50 text-foreground/90 hover:border-border hover:bg-accent/30",
-                        )}
-                      >
-                        <span className="flex items-center gap-2.5">
-                          <Icon className="size-4 shrink-0 text-muted-foreground" />
-                          <span>{m(option.label)}</span>
-                        </span>
-                        <span
-                          className={cn(
-                            "flex size-4 shrink-0 items-center justify-center rounded border transition-colors",
-                            selected
-                              ? "border-foreground bg-foreground text-background"
-                              : "border-border/80",
-                          )}
-                        >
-                          {selected ? <CheckIcon className="size-3" /> : null}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {aiTools.includes("others") ? (
-                  <div className="onboarding-answer-fade">
-                    <Input
-                      placeholder={gt("Which other AI tools? (optional)")}
-                      value={otherAiTools}
-                      onChange={(e) => setOtherAiTools(e.target.value)}
+              <div className={cn("von-ob-collapse", useCase === "custom" && "open")}>
+                <div className="von-ob-collapse-inner">
+                  {useCase === "custom" ? (
+                    <CenteredUnderlineInput
+                      id="von-ob-custom-uc"
+                      compact
+                      autoFocus
+                      value={customUseCase}
+                      placeholder={gt("Tell us in a few words")}
+                      onChange={setCustomUseCase}
                     />
-                  </div>
-                ) : null}
-
-                <div
-                  className={cn(
-                    "flex justify-end pt-1",
-                    answersVisible ? "onboarding-answer-fade" : "opacity-0",
-                  )}
-                  style={answersVisible ? { animationDelay: "140ms" } : undefined}
-                >
-                  <Button
-                    type="button"
-                    disabled={aiTools.length === 0}
-                    onClick={() => sweepToStep("username")}
-                  >
-                    {gt("Continue")}
-                    <ArrowRightIcon className="size-4" />
-                  </Button>
+                  ) : null}
                 </div>
               </div>
-            ) : null}
 
-            {step === "username" ? (
-              <form
-                className="space-y-4"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  if (username.trim()) {
-                    sweepToStep("appearance");
-                  }
-                }}
+              <div className="von-ob-actions">
+                <button
+                  type="button"
+                  className="von-ob-btn"
+                  disabled={!canAdvanceUseCase}
+                  onClick={advanceCurrent}
+                >
+                  <span>{gt("Continue")}</span>
+                  <ArrowRightIcon className="size-4" aria-hidden />
+                </button>
+                <span className={cn("von-ob-keyhint", canAdvanceUseCase && "visible")}>
+                  {gt("Press")} <kbd>Enter</kbd>
+                </span>
+              </div>
+            </>
+          ) : null}
+
+          {step === "ai-tools" ? (
+            <>
+              <div
+                className={cn(
+                  "von-ob-yn",
+                  usedAiBefore === true && "has-yes",
+                  usedAiBefore === false && "has-no",
+                )}
+                role="radiogroup"
+                aria-label={gt("Have you used AI tools before?")}
               >
-                <div
-                  className={answersVisible ? "onboarding-answer-fade" : "opacity-0"}
-                  style={answersVisible ? { animationDelay: "30ms" } : undefined}
+                <span className="von-ob-yn-thumb" aria-hidden="true" />
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={usedAiBefore === true}
+                  className={cn("von-ob-yn-btn", usedAiBefore === true && "selected")}
+                  onClick={() => handleAiExperienceSelect(true)}
                 >
-                  <label
-                    htmlFor="onboarding-username"
-                    className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-muted-foreground"
-                  >
-                    <UserIcon className="size-3.5" />
-                    <span>{gt("Username")}</span>
-                  </label>
-                  <Input
-                    id="onboarding-username"
-                    autoFocus
-                    required
-                    placeholder={gt("Enter your name")}
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                  />
-                </div>
+                  {gt("Yes")}
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={usedAiBefore === false}
+                  className={cn("von-ob-yn-btn", usedAiBefore === false && "selected")}
+                  onClick={() => handleAiExperienceSelect(false)}
+                >
+                  {gt("No")}
+                </button>
+              </div>
 
-                <div
-                  className={cn(
-                    "flex justify-end pt-1",
-                    answersVisible ? "onboarding-answer-fade" : "opacity-0",
-                  )}
-                  style={answersVisible ? { animationDelay: "90ms" } : undefined}
-                >
-                  <Button type="submit" disabled={!username.trim()}>
-                    {gt("Continue")}
-                    <ArrowRightIcon className="size-4" />
-                  </Button>
-                </div>
-              </form>
-            ) : null}
+              <div className={cn("von-ob-collapse", usedAiBefore === true && "open")}>
+                <div className="von-ob-collapse-inner">
+                  <div className="von-ob-divider-label">{gt("Which ones?")}</div>
+                  <div className="von-ob-grid-4">
+                    {AI_TOOL_OPTIONS.map((option) => {
+                      const selected = aiTools.includes(option.id);
+                      const Icon = option.Icon;
+                      return (
+                        <button
+                          key={option.id}
+                          type="button"
+                          aria-pressed={selected}
+                          className={cn("von-ob-tile", selected && "selected")}
+                          onClick={() => toggleAiTool(option.id)}
+                        >
+                          <Icon className={option.isBrand ? "brand-logo" : undefined} aria-hidden />
+                          <span>{m(option.label)}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
 
-            {step === "appearance" ? (
-              <form className="space-y-5" onSubmit={(e) => void handleLaunch(e)}>
-                <div
-                  className={answersVisible ? "onboarding-answer-fade" : "opacity-0"}
-                  style={answersVisible ? { animationDelay: "30ms" } : undefined}
+                  <div className={cn("von-ob-collapse", aiTools.includes("others") && "open")}>
+                    <div className="von-ob-collapse-inner">
+                      {aiTools.includes("others") ? (
+                        <CenteredUnderlineInput
+                          id="von-ob-other-tools"
+                          compact
+                          autoFocus
+                          value={otherAiTools}
+                          placeholder={gt("Other tools")}
+                          onChange={setOtherAiTools}
+                        />
+                      ) : null}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="von-ob-actions">
+                <button
+                  type="button"
+                  className="von-ob-btn"
+                  disabled={!canAdvanceAi}
+                  onClick={advanceCurrent}
                 >
-                  <p className="mb-2 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                    <SunMoonIcon className="size-3.5" />
+                  <span>{gt("Continue")}</span>
+                  <ArrowRightIcon className="size-4" aria-hidden />
+                </button>
+                <span className={cn("von-ob-keyhint", canAdvanceAi && "visible")}>
+                  {gt("Press")} <kbd>Enter</kbd>
+                </span>
+              </div>
+            </>
+          ) : null}
+
+          {step === "appearance" ? (
+            <>
+              <div className="von-ob-prefs">
+                <div className="flex w-full flex-col items-start gap-2.5">
+                  <div className="inline-flex items-center gap-1.5 pl-0.5 text-xs font-medium text-muted-foreground">
                     <span>{gt("Theme")}</span>
-                  </p>
+                  </div>
                   <ThemeLibrary
                     appearanceMode={appearanceMode}
                     resolvedTheme={resolvedTheme}
                     setAppearanceMode={setAppearanceMode}
+                    variant="onboarding"
                   />
                 </div>
 
-                <div
-                  className={answersVisible ? "onboarding-answer-fade" : "opacity-0"}
-                  style={answersVisible ? { animationDelay: "90ms" } : undefined}
-                >
-                  <p className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                    <TypeIcon className="size-3.5" />
-                    <span>{gt("Font")}</span>
-                  </p>
+                <div className="von-fp-bar">
+                  <div className="inline-flex shrink-0 items-center gap-2 text-xs font-medium text-foreground">
+                    <TypeIcon className="size-3.5 text-muted-foreground" aria-hidden />
+                    <span>{gt("Interface font")}</span>
+                  </div>
+                  <span className="hidden min-w-0 flex-1 truncate pr-1 text-right text-xs text-muted-foreground/75 sm:block">
+                    {gt("Build with clarity")}
+                  </span>
                   <FontFamilyPicker
                     ariaLabel={gt("Interface font family")}
                     defaultFamily={defaultSansFamily}
@@ -653,21 +691,26 @@ export function OnboardingSurvey({
                     }}
                   />
                 </div>
+              </div>
 
-                <div
-                  className={cn("pt-1", answersVisible ? "onboarding-answer-fade" : "opacity-0")}
-                  style={answersVisible ? { animationDelay: "150ms" } : undefined}
+              <div className="von-ob-actions mt-7">
+                <button
+                  type="button"
+                  className="von-ob-btn"
+                  disabled={!canAdvanceName || launching}
+                  onClick={() => void handleLaunch()}
                 >
-                  <Button type="submit" className="w-full" disabled={!username.trim() || launching}>
-                    {gt("Launch Von")}
-                    <ArrowRightIcon className="size-4" />
-                  </Button>
-                </div>
-              </form>
-            ) : null}
-          </div>
+                  <span>{gt("Launch Von")}</span>
+                  <ArrowRightIcon className="size-4" aria-hidden />
+                </button>
+                <span className="von-ob-keyhint visible">
+                  {gt("Press")} <kbd>Enter</kbd>
+                </span>
+              </div>
+            </>
+          ) : null}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

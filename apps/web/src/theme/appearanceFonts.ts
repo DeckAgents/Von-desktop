@@ -11,7 +11,7 @@ import {
 } from "@von/contracts";
 
 export const DEFAULT_SANS_FONT_STACK =
-  '"Source Serif 4 Variable", "Source Serif 4", "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
+  '"Google Sans Variable", "Google Sans", "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
 
 // Some engines map `ui-monospace` to a proportional font, so prefer concrete names.
 export const DEFAULT_CODE_FONT_STACK =

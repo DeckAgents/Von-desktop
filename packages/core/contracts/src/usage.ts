@@ -163,6 +163,15 @@ export const UsageSummary = Schema.Struct({
 });
 export type UsageSummary = typeof UsageSummary.Type;
 
+export const UsageUpdateEvent = Schema.Struct({
+  kind: Schema.Literals(["updated", "ratesUpdated"]),
+  updatedAt: Schema.String,
+  provider: Schema.optional(UsageProviderKind),
+  model: Schema.optional(TrimmedNonEmptyString),
+  addedTokens: Schema.optional(NonNegativeInt),
+});
+export type UsageUpdateEvent = typeof UsageUpdateEvent.Type;
+
 export class UsageReadError extends Schema.TaggedError<
   UsageReadError,
   { readonly brand: unique symbol }

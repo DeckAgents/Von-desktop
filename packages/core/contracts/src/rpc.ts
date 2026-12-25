@@ -464,7 +464,13 @@ import {
   ProviderConsumeResetCreditInput,
   ProviderConsumeResetCreditResult,
 } from "./providerUsageLimits.ts";
-import { UsagePricing, UsageReadError, UsageSummary, UsageSummaryInput } from "./usage.ts";
+import {
+  UsagePricing,
+  UsageReadError,
+  UsageSummary,
+  UsageSummaryInput,
+  UsageUpdateEvent,
+} from "./usage.ts";
 import {
   StorageCleanupReport,
   DatabaseReclaimError,
@@ -767,6 +773,7 @@ export const WS_METHODS = {
   serverReportClientActivity: "server.reportClientActivity",
   serverGetUsageSummary: "server.getUsageSummary",
   serverRefreshUsageRates: "server.refreshUsageRates",
+  serverSubscribeUsageUpdates: "server.subscribeUsageUpdates",
 
   workflowsSubscribe: "workflows.subscribe",
   workflowsCounts: "workflows.counts",
@@ -858,7 +865,6 @@ export const WS_METHODS = {
 
   supabaseAuthGetSession: "supabaseAuth.getSession",
   supabaseAuthSignInPassword: "supabaseAuth.signInPassword",
-  supabaseAuthSignUp: "supabaseAuth.signUp",
   supabaseAuthSendEmailOtp: "supabaseAuth.sendEmailOtp",
   supabaseAuthVerifyEmailOtp: "supabaseAuth.verifyEmailOtp",
   supabaseAuthSetPassword: "supabaseAuth.setPassword",
@@ -1412,6 +1418,13 @@ const WsServerRefreshUsageRatesRpc = Rpc.make(WS_METHODS.serverRefreshUsageRates
   error: EnvironmentAuthorizationError,
 });
 
+const WsServerSubscribeUsageUpdatesRpc = Rpc.make(WS_METHODS.serverSubscribeUsageUpdates, {
+  payload: Schema.Struct({}),
+  success: UsageUpdateEvent,
+  error: EnvironmentAuthorizationError,
+  stream: true,
+});
+
 const WsServerSignalProcessRpc = Rpc.make(WS_METHODS.serverSignalProcess, {
   payload: ServerSignalProcessInput,
   success: ServerSignalProcessResult,
@@ -1871,11 +1884,13 @@ export type SupabaseAuthPasswordInput = typeof SupabaseAuthPasswordInput.Type;
 
 export const SupabaseAuthEmailOtpSendInput = Schema.Struct({
   email: Schema.String,
+  forceOtp: Schema.optional(Schema.Boolean),
 });
 export type SupabaseAuthEmailOtpSendInput = typeof SupabaseAuthEmailOtpSendInput.Type;
 
 export const SupabaseAuthEmailOtpSendResult = Schema.Struct({
   sent: Schema.Boolean,
+  next: Schema.optional(Schema.Literals(["otp", "password"])),
   email: Schema.String,
   message: Schema.String,
 });
@@ -1884,16 +1899,8 @@ export type SupabaseAuthEmailOtpSendResult = typeof SupabaseAuthEmailOtpSendResu
 export const SupabaseAuthEmailOtpVerifyInput = Schema.Struct({
   email: Schema.String,
   code: Schema.String,
-  type: Schema.optional(Schema.Literals(["email", "signup"])),
 });
 export type SupabaseAuthEmailOtpVerifyInput = typeof SupabaseAuthEmailOtpVerifyInput.Type;
-
-export const SupabaseAuthSignUpResult = Schema.Struct({
-  status: Schema.Literals(["signed_in", "confirmation_required"]),
-  session: SupabaseAuthSessionResult,
-  message: Schema.optional(Schema.String),
-});
-export type SupabaseAuthSignUpResult = typeof SupabaseAuthSignUpResult.Type;
 
 export const SupabaseAuthOAuthStartResult = Schema.Struct({
   authorizeUrl: Schema.String,
@@ -1928,12 +1935,6 @@ const WsSupabaseAuthGetSessionRpc = Rpc.make(WS_METHODS.supabaseAuthGetSession, 
 const WsSupabaseAuthSignInPasswordRpc = Rpc.make(WS_METHODS.supabaseAuthSignInPassword, {
   payload: SupabaseAuthPasswordInput,
   success: SupabaseAuthSessionResult,
-  error: SupabaseAuthRpcError,
-});
-
-const WsSupabaseAuthSignUpRpc = Rpc.make(WS_METHODS.supabaseAuthSignUp, {
-  payload: SupabaseAuthPasswordInput,
-  success: SupabaseAuthSignUpResult,
   error: SupabaseAuthRpcError,
 });
 
@@ -3311,7 +3312,6 @@ export const WsRpcGroup = RpcGroup.make(
   WsConnectorsCapabilitiesRpc,
   WsSupabaseAuthGetSessionRpc,
   WsSupabaseAuthSignInPasswordRpc,
-  WsSupabaseAuthSignUpRpc,
   WsSupabaseAuthSendEmailOtpRpc,
   WsSupabaseAuthVerifyEmailOtpRpc,
   WsSupabaseAuthSetPasswordRpc,
@@ -3432,6 +3432,7 @@ export const WsRpcGroup = RpcGroup.make(
   WsServerPrepareTriageRpc,
   WsServerGetUsageSummaryRpc,
   WsServerRefreshUsageRatesRpc,
+  WsServerSubscribeUsageUpdatesRpc,
   WsServerSignalProcessRpc,
   WsWorkflowsSubscribeRpc,
   WsWorkflowsCountsRpc,

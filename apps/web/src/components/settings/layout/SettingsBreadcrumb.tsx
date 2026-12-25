@@ -1,10 +1,6 @@
 import { msg, useGT, useMessages } from "gt-react";
 
-import {
-  WorkspaceBreadcrumb,
-  WorkspaceBreadcrumbItem,
-  WorkspaceBreadcrumbSeparator,
-} from "../../layout/WorkspaceBreadcrumb";
+import { WorkspaceBreadcrumb, WorkspaceBreadcrumbItem } from "../../layout/WorkspaceBreadcrumb";
 import { SETTINGS_SECTION_LABELS } from "./settingsSearch";
 
 const SETTINGS_LABEL = msg("Settings");
@@ -27,13 +23,7 @@ export function SettingsBreadcrumb({ pathname }: { pathname: string }) {
 
   return (
     <WorkspaceBreadcrumb ariaLabel={gt("Settings breadcrumb")}>
-      {sectionLabel ? (
-        <>
-          <WorkspaceBreadcrumbItem>{m(SETTINGS_LABEL)}</WorkspaceBreadcrumbItem>
-          <WorkspaceBreadcrumbSeparator />
-        </>
-      ) : null}
-      <WorkspaceBreadcrumbItem current className="truncate">
+      <WorkspaceBreadcrumbItem current className="truncate text-sm font-medium text-foreground">
         {m(sectionLabel ?? SETTINGS_LABEL)}
       </WorkspaceBreadcrumbItem>
     </WorkspaceBreadcrumb>

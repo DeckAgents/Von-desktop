@@ -49,6 +49,7 @@ import {
 import { useRenderedSettingsPathname } from "./useRenderedSettingsPathname";
 
 export const SETTINGS_DEVICE_ONLY_PATHS: ReadonlySet<string> = new Set([
+  "/settings/account",
   "/settings/general",
   "/settings/appearance",
   "/settings/chat",
@@ -71,6 +72,14 @@ export function SettingsScopeSentence() {
   const pathname = useRenderedSettingsPathname();
   const { environments } = useEnvironments();
   if (scope === null || SETTINGS_DEVICE_ONLY_PATHS.has(pathname)) return null;
+  // Hide the scope banner when there is only one environment and no project/checkout selected.
+  const hasExplicitScope =
+    Boolean(scope.search.project) ||
+    Boolean(scope.search.checkout) ||
+    Boolean(scope.search.machine);
+  if (pathname !== "/settings/projects" && environments.length <= 1 && !hasExplicitScope) {
+    return null;
+  }
   const props: SettingsScopeMenuProps = {
     value: scope.search,
     singleEnvironment: scope.singleEnvironment,

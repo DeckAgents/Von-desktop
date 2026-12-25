@@ -18,10 +18,12 @@ import {
   type RuntimeRequestId,
   ThreadId,
 } from "@von/contracts";
+import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as SqlError from "effect/sql/SqlError";
 
@@ -34,6 +36,8 @@ import {
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
 import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
 import { UsageLimitResetFallback } from "../usage/UsageLimitSources.ts";
+import * as TokenLedger from "../usage/TokenLedger.ts";
+import * as UsageService from "../usage/UsageService.ts";
 import * as EventSink from "./EventSink.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
 import * as IdAllocator from "@von/provider-core/server/IdAllocator";
@@ -258,6 +262,8 @@ export const layer: Layer.Layer<
     const agentScope = yield* AgentScope;
     const instances = yield* ProviderInstanceRegistry.ProviderInstanceRegistry;
     const usageLimitResets = yield* UsageLimitResetFallback;
+    const tokenLedger = yield* Effect.serviceOption(TokenLedger.TokenLedger);
+    const usageService = yield* Effect.serviceOption(UsageService.UsageService);
     const scope = yield* Effect.scope;
     const completedTurnAnalytics = new Set<string>();
 
@@ -823,19 +829,72 @@ export const layer: Layer.Layer<
             effect.pipe(
               Effect.tap((storedEvents) =>
                 Effect.gen(function* () {
+                  if (storedEvents.length === 0) return;
                   if (
-                    storedEvents.length === 0 ||
-                    input.event.type !== "turn.terminal" ||
-                    input.event.status !== "failed" ||
-                    input.event.failure.class !== "usage_limit"
-                  )
-                    return;
-                  const instance = yield* instances.getInstance(input.providerInstanceId);
-                  if (!instance?.snapshot.refreshUsage) return;
-                  yield* instance.snapshot.refreshUsage.pipe(
-                    Effect.ignoreCause({ log: true }),
-                    Effect.forkIn(scope, { startImmediately: true }),
-                  );
+                    input.event.type === "provider_turn.updated" &&
+                    input.event.providerTurn.tokenUsage !== undefined
+                  ) {
+                    const turn = input.event.providerTurn;
+                    const usage = turn.tokenUsage!;
+                    const inputTokens = usage.inputTokens ?? 0;
+                    const cachedInputTokens = usage.cachedInputTokens ?? 0;
+                    const uncachedInputTokens = Math.max(0, inputTokens - cachedInputTokens);
+                    const outputTokens = usage.outputTokens ?? 0;
+                    const reasoningTokens = usage.reasoningOutputTokens ?? 0;
+                    const totalTokens =
+                      uncachedInputTokens + cachedInputTokens + outputTokens + reasoningTokens;
+                    if (totalTokens > 0) {
+                      const parsedMs = Date.parse(usage.updatedAt);
+                      const timestampMs = Number.isNaN(parsedMs)
+                        ? yield* Clock.currentTimeMillis
+                        : parsedMs;
+                      const eventKey = `live:${input.providerInstanceId}:${turn.providerThreadId}:${turn.id}`;
+                      if (Option.isSome(tokenLedger)) {
+                        yield* tokenLedger.value
+                          .recordEvent({
+                            eventKey,
+                            provider: input.providerInstanceId,
+                            model: input.analyticsContext?.modelSelection.model ?? "unknown",
+                            threadId: input.threadId,
+                            turnId: turn.id,
+                            sessionId: turn.providerThreadId,
+                            timestampMs,
+                            uncachedInputTokens,
+                            cachedInputTokens,
+                            cacheCreationTokens: 0,
+                            outputTokens,
+                            reasoningTokens,
+                            costSource: "rate_table",
+                            sourceKind: "live",
+                          })
+                          .pipe(Effect.ignoreCause({ log: true }));
+                      }
+                      if (Option.isSome(usageService)) {
+                        yield* usageService.value
+                          .notifyChanged({ kind: "updated" })
+                          .pipe(Effect.ignoreCause({ log: true }));
+                      }
+                    }
+                  }
+                  if (input.event.type === "turn.terminal") {
+                    if (Option.isSome(usageService)) {
+                      yield* usageService.value
+                        .notifyChanged({ kind: "updated" })
+                        .pipe(Effect.ignoreCause({ log: true }));
+                    }
+                    if (
+                      input.event.status === "failed" &&
+                      input.event.failure.class === "usage_limit"
+                    ) {
+                      const instance = yield* instances.getInstance(input.providerInstanceId);
+                      if (instance?.snapshot.refreshUsage) {
+                        yield* instance.snapshot.refreshUsage.pipe(
+                          Effect.ignoreCause({ log: true }),
+                          Effect.forkIn(scope, { startImmediately: true }),
+                        );
+                      }
+                    }
+                  }
                 }),
               ),
               Effect.flatMap((storedEvents) =>

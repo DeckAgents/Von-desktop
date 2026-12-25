@@ -12,7 +12,7 @@ import { refreshUsage, usageSummaryInput } from "@von/client-runtime/state/usage
 import { resolveUsageAccess } from "@von/client-runtime/state/usage-access";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { msg } from "gt-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { mergeUsage, type EnvironmentUsage, type MergedUsage } from "@von/shared/usageMerge";
 import { appAtomRegistry } from "../rpc/atomRegistry";
@@ -198,6 +198,39 @@ export function useUsage(
         .map(({ environmentId }) => environmentId),
       input: nextInput ?? (JSON.parse(windowKey) as UsageSummaryInput),
     });
+
+  const refreshRef = useRef(refresh);
+  // oxlint-disable-next-line deckcode/no-unreasoned-state-sync -- keeps latest refresh closure available to the live usage push subscription
+  useEffect(() => {
+    refreshRef.current = refresh;
+  });
+
+  const liveEnvIdsKey = selectedEnvironments
+    .filter((env) => env.isConnected && env.canReadDiagnostics)
+    .map((env) => env.environmentId)
+    .join(",");
+
+  // oxlint-disable-next-line deckcode/no-unreasoned-state-sync -- subscribes to server.subscribeUsageUpdates and debounces live refreshes
+  useEffect(() => {
+    if (!liveEnvIdsKey) return;
+    const envIds = liveEnvIdsKey.split(",") as EnvironmentId[];
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const scheduleRefresh = () => {
+      if (timer !== null) return;
+      timer = setTimeout(() => {
+        timer = null;
+        void refreshRef.current();
+      }, 1500);
+    };
+    const unsubs = envIds.map((environmentId) => {
+      const atom = serverEnvironment.usageUpdates({ environmentId, input: {} });
+      return appAtomRegistry.subscribe(atom, scheduleRefresh);
+    });
+    return () => {
+      if (timer !== null) clearTimeout(timer);
+      for (const unsub of unsubs) unsub();
+    };
+  }, [liveEnvIdsKey]);
 
   const answeredCount = selectedEnvironments.filter(
     (environment) => environment.summary !== null,

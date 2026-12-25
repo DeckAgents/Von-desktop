@@ -69,6 +69,11 @@ function escapeHtml(value: string): string {
     .replaceAll("'", "&#39;");
 }
 
+const EMAIL_ORB_BG_URL =
+  "https://nrjbgsghxqkugivppmrd.supabase.co/storage/v1/object/public/email-assets/von-orb-bg-light.jpg";
+const EMAIL_LOGO_URL =
+  "https://nrjbgsghxqkugivppmrd.supabase.co/storage/v1/object/public/email-assets/von-logo-transparent.png";
+
 function buildOtpEmailHtml(code: string, toEmail: string): string {
   const safeEmail = escapeHtml(toEmail);
   return `<!doctype html>
@@ -76,31 +81,69 @@ function buildOtpEmailHtml(code: string, toEmail: string): string {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Login to Von</title>
+    <meta name="color-scheme" content="light" />
+    <meta name="supported-color-schemes" content="light" />
+    <title>Your Von sign-in code</title>
   </head>
-  <body style="margin:0;padding:40px 20px;background:#f5f5f7;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif;">
-    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;">
+  <body bgcolor="#d6d9de" style="margin:0;padding:0;background-color:#d6d9de;color:#111113;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;">
+    <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;">Your Von sign-in code is ${code}. It expires in 10 minutes.</div>
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#d6d9de" background="${EMAIL_ORB_BG_URL}" style="width:100%;background-color:#d6d9de;background-image:url('${EMAIL_ORB_BG_URL}');background-size:cover;background-position:center center;background-repeat:no-repeat;">
       <tr>
-        <td style="text-align:center;padding-bottom:28px;">
-          <h1 style="margin:0;font-size:32px;font-weight:700;letter-spacing:-0.02em;color:#1d1d1f;">Login to Von</h1>
-        </td>
-      </tr>
-      <tr>
-        <td style="background:#f5f5f7;border:1px solid #d4d4d8;border-radius:6px;padding:48px 28px;text-align:center;">
-          <p style="margin:0 0 8px;font-size:17px;font-weight:600;line-height:1.45;color:#1d1d1f;">
-            Enter the below OTP in your login screen.
-          </p>
-          <p style="margin:0 0 36px;font-size:17px;font-weight:600;line-height:1.45;color:#1d1d1f;">
-            Note that the OTP expires in 10 minutes.
-          </p>
-          <div style="display:inline-block;padding:16px 32px;border:1px solid #d4d4d8;border-radius:8px;background:#ebebee;font-size:32px;font-weight:700;letter-spacing:2px;color:#1d1d1f;font-variant-numeric:tabular-nums;">
-            ${code}
-          </div>
-        </td>
-      </tr>
-      <tr>
-        <td style="text-align:center;padding-top:32px;font-size:15px;color:#7a7a7a;">
-          This email is meant for <span style="text-decoration:underline;color:#7a7a7a;">${safeEmail}</span>
+        <td align="center" style="padding:54px 20px 46px;">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:400px;width:100%;margin:0 auto;">
+            <tr>
+              <td align="center" style="padding-bottom:22px;">
+                <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 auto;">
+                  <tr>
+                    <td valign="middle" style="padding-right:9px;font-family:'Source Serif 4','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-size:23px;font-weight:400;line-height:1;letter-spacing:-0.025em;color:#111113;">Von</td>
+                    <td valign="middle" style="line-height:0;"><img src="${EMAIL_LOGO_URL}" alt="Von logo" width="22" height="22" style="display:block;width:22px;height:22px;border:0;" /></td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td bgcolor="#ffffff" style="background-color:#ffffff;background:rgba(255,255,255,0.80);border:1px solid rgba(0,0,0,0.10);border-radius:16px;padding:36px 32px 32px;box-shadow:0 22px 54px -20px rgba(15,20,30,0.24),0 1px 0 rgba(255,255,255,0.92) inset;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);">
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                  <tr>
+                    <td style="font-family:'Source Serif 4','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-size:32px;font-weight:300;line-height:1.08;letter-spacing:-0.024em;color:#111113;padding-bottom:10px;">
+                      Enter code
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.55;color:#55565d;padding-bottom:26px;">
+                      Use this 6-digit verification code to sign in to Von for <span style="color:#111113;font-weight:500;">${safeEmail}</span>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="padding-bottom:20px;">
+                      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#ffffff" style="background-color:#ffffff;background:rgba(255,255,255,0.72);border:1px solid rgba(0,0,0,0.12);border-radius:10px;">
+                        <tr>
+                          <td align="center" style="padding:18px 16px 18px 26px;font-family:'JetBrains Mono',ui-monospace,'SF Mono','SFMono-Regular',Menlo,Consolas,monospace;font-size:28px;font-weight:500;letter-spacing:10px;color:#111113;font-variant-numeric:tabular-nums;">
+                            ${code}
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif;font-size:12px;line-height:1.5;color:#676870;padding-bottom:22px;">
+                      This code expires in <span style="color:#111113;font-weight:500;">10 minutes</span>. For your security, don&rsquo;t share it with anyone.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="border-top:1px solid rgba(0,0,0,0.08);padding-top:18px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif;font-size:12px;line-height:1.5;color:#7b7c84;">
+                      Didn&rsquo;t request this email? You can safely ignore it &mdash; no changes were made to your account.
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td align="center" style="padding-top:24px;font-family:'Source Serif 4','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-size:13px;font-weight:400;letter-spacing:-0.01em;color:rgba(17,17,19,0.62);">
+                Build with clarity, not clutter.
+              </td>
+            </tr>
+          </table>
         </td>
       </tr>
     </table>
@@ -118,6 +161,27 @@ async function parseJsonBody(req: Request): Promise<Record<string, unknown> | nu
   } catch {
     return null;
   }
+}
+
+async function checkEmailHasPassword(
+  supabaseUrl: string,
+  serviceRoleKey: string,
+  email: string,
+): Promise<boolean> {
+  const res = await fetch(`${supabaseUrl}/rest/v1/rpc/auth_email_has_password`, {
+    method: "POST",
+    headers: {
+      apikey: serviceRoleKey,
+      authorization: `Bearer ${serviceRoleKey}`,
+      "content-type": "application/json",
+    },
+    body: JSON.stringify({ p_email: email }),
+  });
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Failed checking account status (${res.status}): ${errText}`);
+  }
+  return (await res.json()) === true;
 }
 
 async function fetchOtpRow(
@@ -216,7 +280,7 @@ async function sendViaBrevo(params: {
         email: params.senderEmail,
       },
       to: [{ email: params.toEmail }],
-      subject: "Login to Von",
+      subject: "Your Von sign-in code",
       htmlContent: buildOtpEmailHtml(params.code, params.toEmail),
       textContent: `Your Von sign-in code is: ${params.code}\n\nThis code expires in 10 minutes. If you did not request this code, you can ignore this email.`,
     }),
@@ -356,8 +420,31 @@ Deno.serve(async (req: Request) => {
     return jsonResponse({ error: "Invalid JSON body." }, 400);
   }
 
-  // 1. POST /send — generate & email a 6-digit login code via Brevo HTTP API.
+  // 1. POST /send — skip email if account already has a password (unless forceOtp), else send 6-digit code via Brevo.
   if (subPath === "/send") {
+    const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+    const forceOtp = body.forceOtp === true;
+    if (!email || !isValidEmail(email)) {
+      return jsonResponse({ error: "Please enter a valid email address." }, 400);
+    }
+
+    if (!forceOtp) {
+      try {
+        const hasPassword = await checkEmailHasPassword(supabaseUrl, serviceRoleKey, email);
+        if (hasPassword) {
+          return jsonResponse({
+            sent: false,
+            next: "password",
+            email,
+            message: "Enter your password to sign in.",
+          });
+        }
+      } catch (cause) {
+        const message = cause instanceof Error ? cause.message : String(cause);
+        return jsonResponse({ error: message }, 500);
+      }
+    }
+
     const brevoApiKey = Deno.env.get("BREVO_API_KEY")?.trim();
     const senderEmail = Deno.env.get("BREVO_SENDER_EMAIL")?.trim();
     const senderName = Deno.env.get("BREVO_SENDER_NAME")?.trim() || "Von";
@@ -369,11 +456,6 @@ Deno.serve(async (req: Request) => {
         },
         503,
       );
-    }
-
-    const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
-    if (!email || !isValidEmail(email)) {
-      return jsonResponse({ error: "Please enter a valid email address." }, 400);
     }
 
     try {
@@ -416,6 +498,7 @@ Deno.serve(async (req: Request) => {
 
       return jsonResponse({
         sent: true,
+        next: "otp",
         email,
         message: `We sent a 6-digit login code to ${email}. Check your inbox (and spam folder).`,
       });

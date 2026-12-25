@@ -1458,7 +1458,6 @@ export function VoiceSettingsPanel() {
         <SettingsRow
           {...setting("voice-microphone")}
           title={gt("Microphone")}
-          description={gt("Voice input uses the first connected microphone in this list.")}
           control={
             <SharedTooltipTrigger
               render={
@@ -1492,7 +1491,6 @@ export function VoiceSettingsPanel() {
         <SettingsRow
           {...setting("dictation-shortcut-mode")}
           title={gt("Dictation shortcut")}
-          description={`${messages(SHORTCUT_MODES[settings.voiceShortcutMode].hint)}.`}
           control={
             <Select
               value={settings.voiceShortcutMode}
@@ -1532,7 +1530,7 @@ export function VoiceSettingsPanel() {
               ? gt("{label} can’t transcribe audio locally. Choose another destination.", {
                   label: chosenEnvironment.label,
                 })
-              : gt("Where your speech is turned into text.")
+              : undefined
           }
           control={
             <div className="flex w-full min-w-0 items-center gap-1.5 @min-[32rem]/settings-row:w-auto">
@@ -1709,19 +1707,6 @@ export function VoiceSettingsPanel() {
           <SettingsRow
             {...setting("speech-language")}
             title={gt("Language")}
-            description={
-              destination.device
-                ? gt(
-                    "Automatic uses your Mac’s language. The first use of a language downloads it.",
-                  )
-                : destination.cloudProvider
-                  ? gt("The provider detects your language automatically.")
-                  : model?.supportsLanguageDetection
-                    ? gt("{model} detects the language automatically.", { model: model.model })
-                    : model
-                      ? gt("{model} uses one fixed language.", { model: model.model })
-                      : gt("This model uses one fixed language.")
-            }
             control={
               <SpeechLanguageSelect
                 automaticLabel={
@@ -1743,7 +1728,6 @@ export function VoiceSettingsPanel() {
         {model?.supportsTranslation ? (
           <SettingsRow
             title={gt("Translate to English")}
-            description={gt("Speak any language and get English text.")}
             control={
               <Switch
                 aria-label={gt("Translate to English")}
@@ -1763,7 +1747,7 @@ export function VoiceSettingsPanel() {
               ? gt("Apple Speech handles silence itself.")
               : destination.cloudProvider === "openai"
                 ? gt("OpenAI handles silence itself.")
-                : gt("Skip silence and background noise before transcribing.")
+                : undefined
           }
           control={
             <Switch
@@ -1779,11 +1763,7 @@ export function VoiceSettingsPanel() {
         <SettingsRow
           {...setting("remove-filler-words")}
           title={gt("Remove filler words")}
-          description={
-            destination.device
-              ? gt("Not available with Apple Speech.")
-              : gt("Drop “um” and “uh” from transcripts.")
-          }
+          description={destination.device ? gt("Not available with Apple Speech.") : undefined}
           control={
             <Switch
               aria-label={gt("Remove filler words")}
@@ -1811,11 +1791,7 @@ export function VoiceSettingsPanel() {
       </SettingsSection>
 
       <SettingsSection id="voice-dictionary" title={gt("Dictionary")}>
-        <SettingsRow
-          {...setting("speech-dictionary")}
-          title={gt("Your dictionary")}
-          description={gt("Names and terms to spell your way, saved on this device.")}
-        >
+        <SettingsRow {...setting("speech-dictionary")} title={gt("Your dictionary")}>
           <div className="mt-3 pb-2">
             <DictionaryEditor
               label="dictionary"
@@ -1830,9 +1806,7 @@ export function VoiceSettingsPanel() {
       <SettingsSection id={setting("speech-post-processing").id} title={gt("Cleanup")}>
         <SettingsRow
           title={gt("Clean up transcripts")}
-          description={gt(
-            "Off by default. Sends the transcript and nearby draft text, never audio, to the cleanup model.",
-          )}
+          description={gt("Sends transcript text (not audio) to the cleanup model.")}
           control={
             <Switch
               aria-label={gt("Clean up transcripts")}
@@ -1844,11 +1818,6 @@ export function VoiceSettingsPanel() {
         {cleanupEnabled ? (
           <SettingsRow
             title={gt("Instructions")}
-            description={
-              settings.speechPostProcessingPrompt.mode === "custom"
-                ? gt("Your own instructions for cleanup.")
-                : gt("Fix punctuation, numbers, lists, and spoken corrections.")
-            }
             control={
               <Select
                 value={settings.speechPostProcessingPrompt.mode}
@@ -1908,7 +1877,6 @@ export function VoiceSettingsPanel() {
           <SettingsRow
             {...setting("speech-correction-word")}
             title={gt("Correction cue")}
-            description={gt("The phrase you say to fix a mistake, like “scratch that”.")}
             control={
               <Input
                 key={settings.speechCorrectionWord}

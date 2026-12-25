@@ -30,6 +30,7 @@ import {
   Settings2Icon,
   ShieldCheckIcon,
   SmartphoneIcon,
+  UserIcon,
   WrenchIcon,
   XIcon,
 } from "lucide-react";
@@ -40,6 +41,7 @@ import { T, useGT, useMessages } from "gt-react";
 import { cn } from "../../../lib/utils";
 import { Button } from "../../ui/button";
 import { Kbd } from "../../ui/kbd";
+import { SlidingHoverContainer } from "../../ui/sliding-hover-highlight";
 import {
   SidebarContent,
   SidebarFooter,
@@ -65,6 +67,7 @@ import {
   useHasSecretProvidersEnvironment,
 } from "./useAvailableSettingsSearchItems";
 import { handleSettingsSectionKeyDown } from "./settingsSectionNavigation";
+import { SettingsSidebarAccountFooter } from "./SettingsSidebarAccountFooter";
 import { workspaceAreaProps } from "../../../lib/workspaceFocus";
 
 const SnapShotIcon = createLucideIcon("snap-shot", [
@@ -93,6 +96,7 @@ const DeckConnectSidebarAvatar = lazy(() =>
 const SETTINGS_SECTION_ICONS: Readonly<
   Record<SettingsPath, ComponentType<{ className?: string }>>
 > = {
+  "/settings/account": UserIcon,
   "/settings/general": Settings2Icon,
   "/settings/diagnostics": WrenchIcon,
   "/settings/voice": MicIcon,
@@ -131,7 +135,7 @@ function scrollResultIntoView(row: HTMLElement | null) {
 
 function SettingsSectionIcon({ to }: { to: SettingsPath }) {
   const Icon = SETTINGS_SECTION_ICONS[to];
-  return <Icon className="size-4 h-5 shrink-0 text-(--sidebar-icon-color)" />;
+  return <Icon className="size-4 h-5 shrink-0 text-sidebar-foreground" />;
 }
 
 export function SettingsSidebarNav({ pathname }: { pathname: string }) {
@@ -271,21 +275,31 @@ export function SettingsSidebarNav({ pathname }: { pathname: string }) {
       {...navArea}
       role="navigation"
       className={cn(
-        "flex w-60 shrink-0 flex-col border-e bg-sidebar text-sidebar-foreground max-md:w-14",
+        "flex w-56 shrink-0 flex-col border-e border-border/60 bg-sidebar text-sidebar-foreground max-md:w-14",
         compactSearchOpen &&
           "max-md:absolute max-md:inset-y-0 max-md:start-0 max-md:z-10 max-md:w-full",
       )}
     >
+      <div
+        className={cn(
+          "flex h-12 shrink-0 items-center px-4.5",
+          !compactSearchOpen && "max-md:hidden",
+        )}
+      >
+        <span className="text-base font-semibold tracking-tight text-sidebar-foreground">
+          <T>Settings</T>
+        </span>
+      </div>
       <SidebarContent className="overflow-x-hidden">
         <SidebarGroup>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-3">
             <div
               className={cn(
-                "flex h-8 items-center gap-2 rounded-md px-2 py-1.5 text-sm font-medium text-sidebar-muted-foreground hover:bg-sidebar-row-hover hover:text-sidebar-foreground",
+                "flex h-8 items-center gap-2 rounded-lg border border-sidebar-border/60 bg-foreground/[0.04] ps-2.5 pe-1.5 text-sm text-sidebar-muted-foreground transition-colors hover:bg-foreground/[0.06] focus-within:border-foreground/25 focus-within:bg-foreground/[0.06] focus-within:text-sidebar-foreground",
                 !compactSearchOpen && "max-md:hidden",
               )}
             >
-              <SearchIcon className="size-4 shrink-0 text-sidebar-muted-foreground/80" />
+              <SearchIcon className="size-3.5 shrink-0 text-sidebar-muted-foreground/85" />
               {/* Native search inputs clear on Escape even during IME composition. */}
               <SidebarInput
                 ref={searchInputRef}
@@ -329,7 +343,7 @@ export function SettingsSidebarNav({ pathname }: { pathname: string }) {
                   <XIcon className="size-3" />
                 </Button>
               ) : (
-                <Kbd>/</Kbd>
+                <Kbd variant="subtle">/</Kbd>
               )}
             </div>
             {isSearching && results.length === 0 ? (
@@ -341,42 +355,49 @@ export function SettingsSidebarNav({ pathname }: { pathname: string }) {
               </p>
             ) : null}
             {isSearching ? (
-              <SidebarMenu
-                id={hasResults ? "settings-search-results" : undefined}
-                role={hasResults ? "listbox" : undefined}
-                aria-label={hasResults ? gt("Settings search results") : undefined}
+              <SlidingHoverContainer
+                itemSelector='[role="option"]'
+                highlightedSelector='[aria-selected="true"]'
+                variant="sidebar"
               >
-                {results.map((item, index) => (
-                  <SidebarMenuItem
-                    key={item.id}
-                    role="presentation"
-                    ref={index === activeResultIndex ? scrollResultIntoView : undefined}
-                  >
-                    <SidebarMenuButton
-                      id={`settings-search-result-${item.id}`}
-                      role="option"
-                      aria-selected={index === activeResultIndex}
-                      tabIndex={-1}
-                      size="sm"
-                      isActive={index === activeResultIndex}
-                      className="h-auto min-h-10 items-start"
-                      onMouseMove={() => setActiveResultIndex(index)}
-                      onPointerEnter={() => preloadSection(item.to)}
-                      onClick={() => handleSearchResultClick(item)}
+                <SidebarMenu
+                  id={hasResults ? "settings-search-results" : undefined}
+                  role={hasResults ? "listbox" : undefined}
+                  aria-label={hasResults ? gt("Settings search results") : undefined}
+                >
+                  {results.map((item, index) => (
+                    <SidebarMenuItem
+                      key={item.id}
+                      role="presentation"
+                      ref={index === activeResultIndex ? scrollResultIntoView : undefined}
                     >
-                      <SettingsSectionIcon to={item.to} />
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-medium text-sidebar-foreground">
-                          {m(item.title)}
+                      <SidebarMenuButton
+                        id={`settings-search-result-${item.id}`}
+                        role="option"
+                        aria-selected={index === activeResultIndex}
+                        tabIndex={-1}
+                        size="sm"
+                        variant="sliding"
+                        isActive={index === activeResultIndex}
+                        className="h-auto min-h-10 items-start"
+                        onMouseMove={() => setActiveResultIndex(index)}
+                        onPointerEnter={() => preloadSection(item.to)}
+                        onClick={() => handleSearchResultClick(item)}
+                      >
+                        <SettingsSectionIcon to={item.to} />
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-sm font-medium text-sidebar-foreground">
+                            {m(item.title)}
+                          </span>
+                          <span className="block truncate text-2xs text-sidebar-muted-foreground/75">
+                            {m(SETTINGS_SECTION_LABELS[item.to])}
+                          </span>
                         </span>
-                        <span className="block truncate text-2xs text-sidebar-muted-foreground/75">
-                          {m(SETTINGS_SECTION_LABELS[item.to])}
-                        </span>
-                      </span>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                ))}
-              </SidebarMenu>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  ))}
+                </SidebarMenu>
+              </SlidingHoverContainer>
             ) : (
               <div className="flex flex-col gap-4">
                 {compactSearchOpen ? null : (
@@ -391,16 +412,16 @@ export function SettingsSidebarNav({ pathname }: { pathname: string }) {
                     </SidebarMenuItem>
                   </SidebarMenu>
                 )}
-                <div onKeyDown={handleSettingsSectionKeyDown} className="flex flex-col gap-4">
+                <div onKeyDown={handleSettingsSectionKeyDown} className="flex flex-col gap-1">
                   {navGroups.map((group, index) => (
                     <div
                       key={group.heading}
-                      className="flex flex-col gap-1 max-md:border-t max-md:border-sidebar-border max-md:pt-4 max-md:first:border-t-0 max-md:first:pt-0"
+                      className="flex flex-col gap-0.5 max-md:border-t max-md:border-sidebar-border max-md:pt-2 max-md:first:border-t-0 max-md:first:pt-0"
                     >
                       <h3
                         id={`settings-nav-group-${index}`}
                         className={cn(
-                          "px-2 text-xs font-medium text-sidebar-muted-foreground/80",
+                          "px-2.5 pt-2 pb-1 text-2xs font-medium tracking-wide text-sidebar-muted-foreground/75 uppercase",
                           group.headingHidden ? "sr-only" : !compactSearchOpen && "max-md:sr-only",
                         )}
                       >
@@ -408,34 +429,40 @@ export function SettingsSidebarNav({ pathname }: { pathname: string }) {
                       </h3>
                       {/* The heading stays outside the group it names so NVDA does not read the name twice. */}
                       <div role="group" aria-labelledby={`settings-nav-group-${index}`}>
-                        <SidebarMenu>
-                          {group.paths.map((to) => {
-                            const Icon = SETTINGS_SECTION_ICONS[to];
-                            const isActive = activePath === to || activePath.startsWith(`${to}/`);
-                            return (
-                              <SidebarMenuItem key={to}>
-                                <SidebarMenuButton
-                                  data-settings-section={to}
-                                  aria-current={isActive ? "page" : undefined}
-                                  isActive={isActive}
-                                  onPointerEnter={() => preloadSection(to)}
-                                  onFocus={() => preloadSection(to)}
-                                  onClick={() => handleSectionClick(to)}
-                                >
-                                  <Icon />
-                                  <span
-                                    className={cn(
-                                      "truncate",
-                                      !compactSearchOpen && "max-md:sr-only",
-                                    )}
+                        <SlidingHoverContainer
+                          itemSelector="[data-settings-section]"
+                          variant="sidebar"
+                        >
+                          <SidebarMenu>
+                            {group.paths.map((to) => {
+                              const Icon = SETTINGS_SECTION_ICONS[to];
+                              const isActive = activePath === to || activePath.startsWith(`${to}/`);
+                              return (
+                                <SidebarMenuItem key={to}>
+                                  <SidebarMenuButton
+                                    data-settings-section={to}
+                                    aria-current={isActive ? "page" : undefined}
+                                    variant="sliding"
+                                    isActive={isActive}
+                                    onPointerEnter={() => preloadSection(to)}
+                                    onFocus={() => preloadSection(to)}
+                                    onClick={() => handleSectionClick(to)}
                                   >
-                                    {m(SETTINGS_NAV_LABELS[to])}
-                                  </span>
-                                </SidebarMenuButton>
-                              </SidebarMenuItem>
-                            );
-                          })}
-                        </SidebarMenu>
+                                    <Icon />
+                                    <span
+                                      className={cn(
+                                        "truncate",
+                                        !compactSearchOpen && "max-md:sr-only",
+                                      )}
+                                    >
+                                      {m(SETTINGS_NAV_LABELS[to])}
+                                    </span>
+                                  </SidebarMenuButton>
+                                </SidebarMenuItem>
+                              );
+                            })}
+                          </SidebarMenu>
+                        </SlidingHoverContainer>
                       </div>
                     </div>
                   ))}
@@ -452,6 +479,7 @@ export function SettingsSidebarNav({ pathname }: { pathname: string }) {
         <Suspense fallback={null}>
           <DeckConnectSidebarAvatar />
         </Suspense>
+        <SettingsSidebarAccountFooter />
       </SidebarFooter>
     </nav>
   );

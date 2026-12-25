@@ -8,6 +8,7 @@ import {
   type UsagePricing,
   type UsageSummary,
   type UsageSummaryInput,
+  type UsageUpdateEvent,
   UsageReadError,
 } from "@von/contracts";
 import * as HostProcess from "@von/shared/HostProcess";
@@ -23,8 +24,10 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
+import * as PubSub from "effect/PubSub";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
+import * as Stream from "effect/Stream";
 import { HttpClient, HttpClientResponse } from "effect/http";
 
 import { writeFileStringAtomically } from "@von/shared/atomicWrite";
@@ -166,6 +169,8 @@ export class UsageService extends Context.Service<
   {
     readonly readSummary: (input: UsageSummaryInput) => Effect.Effect<UsageSummary, UsageReadError>;
     readonly refreshRates: Effect.Effect<UsagePricing>;
+    readonly subscribeUpdates: Stream.Stream<UsageUpdateEvent>;
+    readonly notifyChanged: (event?: Omit<UsageUpdateEvent, "updatedAt">) => Effect.Effect<void>;
   }
 >()("von/usage/UsageService") {}
 
@@ -345,8 +350,22 @@ export const make = Effect.gen(function* () {
     for (const model of unlisted) checkedUnlistedModels.add(model);
   });
 
+  const updatePubSub = yield* PubSub.sliding<UsageUpdateEvent>(64);
+  const subscribeUpdates: Stream.Stream<UsageUpdateEvent> = Stream.fromPubSub(updatePubSub);
+  const notifyChanged = (event: Omit<UsageUpdateEvent, "updatedAt"> = { kind: "updated" }) =>
+    DateTime.now.pipe(
+      Effect.flatMap((now) =>
+        PubSub.publish(updatePubSub, {
+          ...event,
+          updatedAt: DateTime.formatIso(now),
+        }),
+      ),
+      Effect.asVoid,
+    );
+
   const refreshRates = ensureRates(true).pipe(
     Effect.map(pricing),
+    Effect.tap(() => notifyChanged({ kind: "ratesUpdated" })),
     Effect.withSpan("UsageService.refreshRates"),
   );
 
@@ -1269,7 +1288,7 @@ export const make = Effect.gen(function* () {
     return yield* Deferred.await(deferred);
   });
 
-  return { readSummary, refreshRates, awaitPersisted } as const;
+  return { readSummary, refreshRates, subscribeUpdates, notifyChanged, awaitPersisted } as const;
 });
 
 export const layer = Layer.effect(UsageService, make);

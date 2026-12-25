@@ -10,9 +10,9 @@ import {
   EyeOffIcon,
   Loader2Icon,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 
-import { APP_BASE_NAME } from "../../theme/branding";
+import { useSmoothCaret } from "../../hooks/useSmoothCaret";
 import { unwrapCommandResult } from "../../state/customize";
 import { useEnvironmentQuery } from "../../state/query";
 import { primaryServerConfigAtom } from "../../state/server";
@@ -23,9 +23,7 @@ import {
   readOnboardingSurveyProfile,
   saveOnboardingSurveyProfile,
 } from "../onboarding/OnboardingSurvey";
-import { Button } from "../ui/button";
-import { Input } from "../ui/input";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "../ui/input-group";
+import { AuthOnboardingShell } from "./AuthOnboardingShell";
 
 function openAuthorizeUrl(url: string) {
   if (window.desktopBridge?.openExternal) {
@@ -35,128 +33,78 @@ function openAuthorizeUrl(url: string) {
   window.open(url, "_blank", "noopener,noreferrer");
 }
 
-export function SideRingsBackground() {
+function SplitAuthFrame({ children }: { readonly children: ReactNode }) {
+  const gt = useGT();
   return (
-    <svg
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 h-full w-full text-foreground"
-      viewBox="0 0 1440 900"
-      preserveAspectRatio="xMidYMid slice"
-      fill="none"
-    >
-      <defs>
-        <linearGradient id="ring-3d-bl-outer" x1="85%" y1="15%" x2="10%" y2="95%">
-          <stop offset="0%" stopColor="currentColor" stopOpacity="0.65" />
-          <stop offset="40%" stopColor="currentColor" stopOpacity="0.2" />
-          <stop offset="78%" stopColor="currentColor" stopOpacity="0.04" />
-          <stop offset="100%" stopColor="currentColor" stopOpacity="0.14" />
-        </linearGradient>
-        <linearGradient id="ring-3d-bl-inner" x1="85%" y1="20%" x2="15%" y2="90%">
-          <stop offset="0%" stopColor="currentColor" stopOpacity="0.45" />
-          <stop offset="45%" stopColor="currentColor" stopOpacity="0.12" />
-          <stop offset="100%" stopColor="currentColor" stopOpacity="0.04" />
-        </linearGradient>
-        <linearGradient id="ring-3d-br-outer" x1="15%" y1="15%" x2="90%" y2="95%">
-          <stop offset="0%" stopColor="currentColor" stopOpacity="0.65" />
-          <stop offset="40%" stopColor="currentColor" stopOpacity="0.2" />
-          <stop offset="78%" stopColor="currentColor" stopOpacity="0.04" />
-          <stop offset="100%" stopColor="currentColor" stopOpacity="0.14" />
-        </linearGradient>
-        <linearGradient id="ring-3d-br-inner" x1="15%" y1="20%" x2="85%" y2="90%">
-          <stop offset="0%" stopColor="currentColor" stopOpacity="0.45" />
-          <stop offset="45%" stopColor="currentColor" stopOpacity="0.12" />
-          <stop offset="100%" stopColor="currentColor" stopOpacity="0.04" />
-        </linearGradient>
-      </defs>
-
-      {/* Bottom-left corner: bigger, tilted back toward the left edge */}
-      <g className="auth-ring-drift-bl">
-        <ellipse
-          cx="0"
-          cy="0"
-          rx="420"
-          ry="152"
-          stroke="url(#ring-3d-bl-outer)"
-          strokeWidth="3.6"
-        />
-        <ellipse
-          cx="0"
-          cy="4"
-          rx="417"
-          ry="148"
-          stroke="currentColor"
-          strokeOpacity="0.08"
-          strokeWidth="1.1"
-        />
-        <ellipse
-          cx="0"
-          cy="0"
-          rx="362"
-          ry="128"
-          stroke="url(#ring-3d-bl-inner)"
-          strokeWidth="2.4"
-        />
-        <ellipse
-          cx="0"
-          cy="3"
-          rx="359"
-          ry="124"
-          stroke="currentColor"
-          strokeOpacity="0.06"
-          strokeWidth="1"
-        />
-      </g>
-
-      {/* Bottom-right corner: mirrored bigger, tilted back toward the right edge */}
-      <g className="auth-ring-drift-br">
-        <ellipse
-          cx="0"
-          cy="0"
-          rx="420"
-          ry="152"
-          stroke="url(#ring-3d-br-outer)"
-          strokeWidth="3.6"
-        />
-        <ellipse
-          cx="0"
-          cy="4"
-          rx="417"
-          ry="148"
-          stroke="currentColor"
-          strokeOpacity="0.08"
-          strokeWidth="1.1"
-        />
-        <ellipse
-          cx="0"
-          cy="0"
-          rx="362"
-          ry="128"
-          stroke="url(#ring-3d-br-inner)"
-          strokeWidth="2.4"
-        />
-        <ellipse
-          cx="0"
-          cy="3"
-          rx="359"
-          ry="124"
-          stroke="currentColor"
-          strokeOpacity="0.06"
-          strokeWidth="1"
-        />
-      </g>
-    </svg>
+    <div className="von-split-shell">
+      <aside className="von-hero-panel" aria-hidden="true">
+        <div className="flex flex-1 flex-col items-start justify-center text-left max-w-[560px]">
+          <h2 className="von-hero-quote">
+            {gt("Build with clarity,")}
+            <br />
+            {gt("not clutter.")}
+          </h2>
+        </div>
+      </aside>
+      <main className="von-auth-pane">
+        <div className="von-glass-card">{children}</div>
+      </main>
+    </div>
   );
 }
 
-function VonLogoMark({ className = "size-10 text-foreground" }: { readonly className?: string }) {
+function SmoothAuthInput({
+  id,
+  type,
+  value,
+  placeholder,
+  autoFocus,
+  autoComplete,
+  disabled,
+  invalid,
+  hasEnd,
+  onChange,
+  onKeyDown,
+  onKeyUp,
+  onBlur,
+}: {
+  readonly id: string;
+  readonly type: "email" | "password" | "text";
+  readonly value: string;
+  readonly placeholder: string;
+  readonly autoFocus?: boolean;
+  readonly autoComplete?: string;
+  readonly disabled?: boolean;
+  readonly invalid?: boolean;
+  readonly hasEnd?: boolean;
+  readonly onChange: (next: string) => void;
+  readonly onKeyDown?: (e: React.KeyboardEvent<HTMLInputElement>) => void;
+  readonly onKeyUp?: (e: React.KeyboardEvent<HTMLInputElement>) => void;
+  readonly onBlur?: () => void;
+}) {
+  const { inputRef, caretRef } = useSmoothCaret([value, type, invalid]);
+
   return (
-    <svg aria-hidden="true" className={className} viewBox="106 102 300 308" fill="none">
-      <path
-        d="M0 0 C0.66 0 1.32 0 2 0 C12.29 0.02 22.15 0.56 32.31 2.19 C33.65 2.35 34.98 2.51 36.31 2.67 C58.21 5.5 79.64 13.36 99.31 23.19 C100.04 23.54 100.77 23.9 101.53 24.26 C118.09 32.35 132.55 43.02 146.31 55.19 C147.23 55.98 148.15 56.78 149.09 57.59 C154.28 62.15 158.88 66.9 163.31 72.19 C164.12 73.1 164.93 74.01 165.77 74.95 C187.18 99.17 202.91 129.47 209.83 161.08 C210.43 163.72 211.13 166.32 211.81 168.94 C218.2 194.45 217.98 222.12 214.59 248.07 C214.32 250.1 214.09 252.14 213.88 254.18 C207.34 310.4 173.44 366.33 129.38 401.23 C106.82 418.6 81.81 432.5 54.31 440.19 C53.39 440.47 52.46 440.75 51.51 441.05 C43.65 443.38 35.61 444.63 27.52 445.85 C25.58 446.15 23.65 446.48 21.72 446.82 C-22.69 453.79 -71.45 444.72 -110.69 423.19 C-111.3 422.85 -111.91 422.52 -112.55 422.17 C-116.64 419.92 -120.67 417.57 -124.69 415.19 C-126.05 414.39 -126.05 414.39 -127.44 413.59 C-143.76 403.71 -159.62 389.96 -171.69 375.19 C-172.65 374.06 -173.61 372.93 -174.57 371.81 C-182.4 362.55 -189.16 352.88 -195.34 342.45 C-196.18 341.04 -197.04 339.62 -197.9 338.22 C-209.56 319.33 -216.78 294.95 -220.69 273.19 C-220.9 272.13 -220.9 272.13 -221.12 271.06 C-223.88 257.35 -224 243.56 -224.06 229.62 C-224.07 228.72 -224.08 227.82 -224.09 226.89 C-224.21 208.58 -222.15 190.88 -217.25 173.21 C-216.64 171.03 -216.07 168.85 -215.5 166.66 C-199.69 107.08 -158.48 56.6 -105.57 25.74 C-73.16 7.53 -36.9 -0.03 0 0 Z M-134.07 80.5 C-136 83.02 -137.85 85.6 -139.69 88.19 C-140.29 89.01 -140.9 89.83 -141.53 90.68 C-154.02 107.94 -164.3 127.24 -171.69 147.19 C-172.05 148.09 -172.42 148.99 -172.8 149.93 C-190.6 195.06 -182.81 254.72 -164.23 298.38 C-163.08 300.99 -161.89 303.59 -160.69 306.19 C-160.29 307.05 -159.9 307.91 -159.49 308.8 C-152.25 324.34 -143.58 338.91 -132.69 352.19 C-131.72 353.43 -131.72 353.43 -130.73 354.7 C-126.67 359.89 -122.45 364.64 -117.69 369.19 C-112.69 374.19 -112.69 374.19 -111.23 375.82 C-87.4 401.52 -51.09 416.48 -17.17 421.8 C-15.01 422.14 -12.85 422.5 -10.7 422.88 C11.25 426.33 33.13 423.72 54.62 418.75 C55.47 418.56 56.31 418.36 57.17 418.17 C62.12 416.95 66.63 415.32 71.23 413.14 C73.43 412.13 75.66 411.31 77.94 410.5 C94.32 403.97 108.64 392.18 121.31 380.19 C122.56 379.02 122.56 379.02 123.84 377.82 C130.1 371.78 135.33 365.31 140.31 358.19 C141.02 357.2 141.73 356.21 142.45 355.19 C175.78 306.22 180.85 243.31 170.94 186.12 C170.56 184.13 170.15 182.15 169.73 180.17 C169.3 178.11 168.9 176.04 168.51 173.97 C165.63 159.57 160.25 143.58 148.31 134.19 C140.79 129.89 133.96 127.02 125.28 127.14 C124.07 127.15 122.85 127.16 121.59 127.18 C120.27 127.19 118.95 127.21 117.59 127.23 C116.21 127.24 114.82 127.25 113.44 127.26 C107.58 127.31 101.73 127.35 95.87 127.43 C75.61 127.71 56.24 127.51 37.31 119.19 C36.35 118.77 35.39 118.35 34.41 117.92 C9.99 106.49 -5.34 84.7 -19.33 62.59 C-25.49 52.98 -32.79 45.01 -42.69 39.19 C-43.42 38.75 -44.15 38.32 -44.91 37.87 C-77.57 21.79 -115.65 57.25 -134.07 80.5 Z "
-        fill="currentColor"
-        transform="translate(256, 256) scale(0.661) translate(3.0050, -226.8800)"
+    <>
+      <input
+        ref={inputRef}
+        id={id}
+        type={type}
+        required
+        autoFocus={autoFocus}
+        disabled={disabled}
+        aria-invalid={invalid || undefined}
+        autoComplete={autoComplete}
+        placeholder={placeholder}
+        value={value}
+        onKeyDown={onKeyDown}
+        onKeyUp={onKeyUp}
+        onBlur={onBlur}
+        onChange={(e) => onChange(e.target.value)}
+        className={`von-auth-input has-smooth-caret${hasEnd ? " has-end" : ""}`}
       />
-    </svg>
+      <span ref={caretRef} className="von-smooth-caret" aria-hidden="true" />
+    </>
   );
 }
 
@@ -170,23 +118,17 @@ function getPasswordStrength(value: string): {
   readonly score: 0 | 1 | 2 | 3;
   readonly barClass: string;
 } {
-  if (!value) {
-    return { score: 0, barClass: "bg-border" };
-  }
-  if (value.length < MIN_PASSWORD_LENGTH) {
-    return { score: 1, barClass: "bg-destructive" };
-  }
+  if (!value) return { score: 0, barClass: "bg-border" };
+  if (value.length < MIN_PASSWORD_LENGTH) return { score: 1, barClass: "bg-destructive" };
   let points = 0;
   if (value.length >= 8) points += 1;
   if (/[a-z]/.test(value) && /[A-Z]/.test(value)) points += 1;
   if (/\d/.test(value)) points += 1;
   if (/[^A-Za-z0-9]/.test(value)) points += 1;
   if (points >= 3 || (value.length >= 12 && points >= 2)) {
-    return { score: 3, barClass: "bg-primary" };
+    return { score: 3, barClass: "bg-success" };
   }
-  if (points >= 1) {
-    return { score: 2, barClass: "bg-warning" };
-  }
+  if (points >= 1) return { score: 2, barClass: "bg-warning" };
   return { score: 1, barClass: "bg-destructive" };
 }
 
@@ -201,6 +143,7 @@ function PasswordStepScreen({
   onConfirmPasswordChange,
   onSubmit,
   onForgotPassword,
+  onSkip,
   onBack,
 }: {
   readonly email: string;
@@ -213,6 +156,7 @@ function PasswordStepScreen({
   readonly onConfirmPasswordChange: (next: string) => void;
   readonly onSubmit: (event: React.FormEvent) => void;
   readonly onForgotPassword: () => void;
+  readonly onSkip: () => void;
   readonly onBack: () => void;
 }) {
   const gt = useGT();
@@ -238,234 +182,188 @@ function PasswordStepScreen({
   };
 
   return (
-    <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-background p-6">
-      <SideRingsBackground />
-      <div className="auth-card-in relative z-10 w-full max-w-sm rounded-2xl border border-border bg-card px-7 py-7 shadow-sm sm:px-8 sm:py-8">
-        <div className="mb-6 flex items-center justify-between gap-3">
-          <button
-            type="button"
-            disabled={submitting}
-            onClick={onBack}
-            className="inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 -ml-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground disabled:opacity-50"
-          >
-            <ArrowLeftIcon className="size-3.5" />
-            <T>Back</T>
-          </button>
-          <div className="flex items-center gap-1.5" aria-label={gt("Sign-in step 3 of 3")}>
-            <span className="h-1 w-4 rounded-full bg-foreground/30" />
-            <span className="h-1 w-4 rounded-full bg-foreground/30" />
-            <span className="h-1 w-5 rounded-full bg-foreground" />
+    <SplitAuthFrame>
+      <div className="mb-5 flex items-center justify-between gap-3">
+        <button
+          type="button"
+          disabled={submitting}
+          onClick={onBack}
+          className="-ml-1.5 inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground disabled:opacity-50"
+        >
+          <ArrowLeftIcon className="size-3.5" />
+          <T>Back</T>
+        </button>
+      </div>
+
+      <div className="mb-6">
+        <h1 className="von-auth-title">
+          {mode === "create" ? (
+            <T>Set password</T>
+          ) : mode === "reset" ? (
+            <T>New password</T>
+          ) : (
+            <T>Enter password</T>
+          )}
+        </h1>
+        <p className="mt-1.5 truncate text-xs text-muted-foreground">{email}</p>
+      </div>
+
+      <form key={mode} noValidate className="auth-panel-in space-y-3.5" onSubmit={onSubmit}>
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between gap-2">
+            <label htmlFor="von-auth-step-password" className="text-xs font-medium text-foreground">
+              {mode === "reset" ? <T>New password</T> : <T>Password</T>}
+            </label>
+            {capsLockOn ? (
+              <span className="text-2xs font-medium text-warning">
+                <T>Caps Lock is on</T>
+              </span>
+            ) : isSettingPassword ? (
+              <span className="text-2xs text-muted-foreground">{strengthLabel}</span>
+            ) : null}
           </div>
+          <div className="von-auth-input-wrap">
+            <SmoothAuthInput
+              id="von-auth-step-password"
+              type={showPassword ? "text" : "password"}
+              autoFocus
+              hasEnd
+              disabled={submitting}
+              invalid={Boolean(errorMessage)}
+              autoComplete={isSettingPassword ? "new-password" : "current-password"}
+              placeholder={isSettingPassword ? gt("At least 6 characters") : gt("Password")}
+              value={password}
+              onKeyDown={handleCapsLockEvent}
+              onKeyUp={handleCapsLockEvent}
+              onBlur={() => setCapsLockOn(false)}
+              onChange={onPasswordChange}
+            />
+            <button
+              type="button"
+              disabled={submitting}
+              aria-pressed={showPassword}
+              aria-label={showPassword ? gt("Hide password") : gt("Show password")}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => setShowPassword((current) => !current)}
+              className="absolute right-1 z-[3] inline-flex size-7 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+            >
+              {showPassword ? <EyeOffIcon className="size-4" /> : <EyeIcon className="size-4" />}
+            </button>
+          </div>
+
+          {isSettingPassword && password.length > 0 ? (
+            <div className="flex items-center gap-1 pt-1" aria-hidden="true">
+              {([1, 2, 3] as const).map((segment) => (
+                <span
+                  key={segment}
+                  className={`h-[3px] flex-1 rounded-full transition-colors duration-200 ${
+                    strength.score >= segment ? strength.barClass : "bg-border/70"
+                  }`}
+                />
+              ))}
+            </div>
+          ) : null}
         </div>
 
-        <div className="mb-6 text-center">
-          <VonLogoMark className="auth-logo-enter mx-auto mb-4 size-10 text-foreground" />
-          <h1
-            className="auth-rise-in text-xl font-medium tracking-tight text-foreground"
-            style={{ animationDelay: "50ms" }}
-          >
-            {mode === "create" ? (
-              <T>Create a password</T>
-            ) : mode === "reset" ? (
-              <T>Reset your password</T>
-            ) : (
-              <T>Enter your password</T>
-            )}
-          </h1>
-          <p
-            className="auth-rise-in mt-1 text-xs leading-relaxed text-muted-foreground"
-            style={{ animationDelay: "90ms" }}
-          >
-            {mode === "create" ? (
-              <T>Protect your account for future sign-ins</T>
-            ) : mode === "reset" ? (
-              <T>Choose a new password for your verified account</T>
-            ) : (
-              <T>Confirm your password to finish signing in</T>
-            )}
-          </p>
-          <div
-            className="auth-rise-in mt-3 inline-flex max-w-full items-center gap-1.5 rounded-full border border-border bg-muted/50 px-2.5 py-1 text-xs text-muted-foreground"
-            style={{ animationDelay: "120ms" }}
-          >
-            <CheckCircle2Icon className="size-3.5 shrink-0 text-primary" />
-            <span className="truncate font-medium text-foreground">{email}</span>
-          </div>
-        </div>
-
-        <form key={mode} noValidate className="auth-panel-in space-y-4" onSubmit={onSubmit}>
+        {isSettingPassword ? (
           <div className="space-y-1.5">
             <div className="flex items-center justify-between gap-2">
               <label
-                htmlFor="von-auth-step-password"
-                className="text-xs font-medium text-foreground/85"
+                htmlFor="von-auth-step-confirm-password"
+                className="text-xs font-medium text-foreground"
               >
-                {mode === "reset" ? <T>New password</T> : <T>Password</T>}
+                <T>Confirm</T>
               </label>
-              {capsLockOn ? (
-                <span className="text-2xs font-medium text-warning">
-                  <T>Caps Lock is on</T>
+              {passwordsMatch ? (
+                <span className="text-2xs font-medium text-success-foreground">
+                  <T>Matches</T>
+                </span>
+              ) : passwordsMismatch ? (
+                <span className="text-2xs font-medium text-destructive">
+                  <T>Doesn&apos;t match</T>
                 </span>
               ) : null}
             </div>
-            <InputGroup>
-              <InputGroupInput
-                id="von-auth-step-password"
-                type={showPassword ? "text" : "password"}
-                size="lg"
-                autoFocus
+            <div className="von-auth-input-wrap">
+              <SmoothAuthInput
+                id="von-auth-step-confirm-password"
+                type={showConfirmPassword ? "text" : "password"}
+                hasEnd
                 disabled={submitting}
-                aria-invalid={Boolean(errorMessage) || undefined}
-                autoComplete={isSettingPassword ? "new-password" : "current-password"}
-                placeholder={
-                  isSettingPassword ? gt("Create a password") : gt("Enter your password")
-                }
-                value={password}
+                invalid={passwordsMismatch}
+                autoComplete="new-password"
+                placeholder={gt("Repeat password")}
+                value={confirmPassword}
                 onKeyDown={handleCapsLockEvent}
                 onKeyUp={handleCapsLockEvent}
                 onBlur={() => setCapsLockOn(false)}
-                onChange={(e) => onPasswordChange(e.target.value)}
+                onChange={onConfirmPasswordChange}
               />
-              <InputGroupAddon align="inline-end">
-                <Button
-                  type="button"
-                  size="icon-xs"
-                  variant="ghost-muted"
-                  disabled={submitting}
-                  aria-pressed={showPassword}
-                  aria-label={showPassword ? gt("Hide password") : gt("Show password")}
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => setShowPassword((current) => !current)}
-                >
-                  {showPassword ? <EyeOffIcon aria-hidden /> : <EyeIcon aria-hidden />}
-                </Button>
-              </InputGroupAddon>
-            </InputGroup>
-
-            {isSettingPassword ? (
-              <div className="flex items-center justify-between gap-3 pt-1">
-                <div className="flex flex-1 items-center gap-1" aria-hidden="true">
-                  {([1, 2, 3] as const).map((segment) => (
-                    <span
-                      key={segment}
-                      className={`h-1 flex-1 rounded-full transition-colors duration-200 ${
-                        strength.score >= segment ? strength.barClass : "bg-border/70"
-                      }`}
-                    />
-                  ))}
-                </div>
-                <span
-                  className={`shrink-0 text-2xs font-medium tabular-nums ${
-                    strength.score === 3
-                      ? "text-primary"
-                      : strength.score === 2
-                        ? "text-warning"
-                        : password.length > 0
-                          ? "text-destructive"
-                          : "text-muted-foreground"
-                  }`}
-                >
-                  {strengthLabel}
-                </span>
-              </div>
-            ) : null}
-          </div>
-
-          {isSettingPassword ? (
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between gap-2">
-                <label
-                  htmlFor="von-auth-step-confirm-password"
-                  className="text-xs font-medium text-foreground/85"
-                >
-                  <T>Confirm password</T>
-                </label>
-                {passwordsMatch ? (
-                  <span className="inline-flex items-center gap-1 text-2xs font-medium text-primary">
-                    <CheckCircle2Icon className="size-3" />
-                    <T>Matches</T>
-                  </span>
-                ) : passwordsMismatch ? (
-                  <span className="text-2xs font-medium text-destructive">
-                    <T>Doesn&apos;t match</T>
-                  </span>
-                ) : null}
-              </div>
-              <InputGroup>
-                <InputGroupInput
-                  id="von-auth-step-confirm-password"
-                  type={showConfirmPassword ? "text" : "password"}
-                  size="lg"
-                  disabled={submitting}
-                  aria-invalid={passwordsMismatch || undefined}
-                  autoComplete="new-password"
-                  placeholder={gt("Re-enter your password")}
-                  value={confirmPassword}
-                  onKeyDown={handleCapsLockEvent}
-                  onKeyUp={handleCapsLockEvent}
-                  onBlur={() => setCapsLockOn(false)}
-                  onChange={(e) => onConfirmPasswordChange(e.target.value)}
-                />
-                <InputGroupAddon align="inline-end">
-                  <Button
-                    type="button"
-                    size="icon-xs"
-                    variant="ghost-muted"
-                    disabled={submitting}
-                    aria-pressed={showConfirmPassword}
-                    aria-label={
-                      showConfirmPassword
-                        ? gt("Hide confirm password")
-                        : gt("Show confirm password")
-                    }
-                    onMouseDown={(e) => e.preventDefault()}
-                    onClick={() => setShowConfirmPassword((current) => !current)}
-                  >
-                    {showConfirmPassword ? <EyeOffIcon aria-hidden /> : <EyeIcon aria-hidden />}
-                  </Button>
-                </InputGroupAddon>
-              </InputGroup>
-            </div>
-          ) : null}
-
-          {errorMessage ? (
-            <div
-              key={errorMessage}
-              role="alert"
-              className="auth-panel-in auth-shake flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2.5 text-xs text-destructive"
-            >
-              <AlertCircleIcon className="mt-0.5 size-3.5 shrink-0" />
-              <span>{errorMessage}</span>
-            </div>
-          ) : null}
-
-          <div className="space-y-2.5 pt-1">
-            <Button type="submit" size="lg" className="w-full" disabled={submitting}>
-              {submitting ? (
-                <Loader2Icon className="size-4 animate-spin" />
-              ) : mode === "create" ? (
-                <T>Create password</T>
-              ) : mode === "reset" ? (
-                <T>Save new password</T>
-              ) : (
-                <T>Sign in</T>
-              )}
-            </Button>
-
-            {mode === "verify" ? (
               <button
                 type="button"
                 disabled={submitting}
-                onClick={onForgotPassword}
-                className="w-full py-0.5 text-center text-xs font-medium text-muted-foreground transition-colors hover:text-foreground disabled:opacity-50"
+                aria-pressed={showConfirmPassword}
+                aria-label={
+                  showConfirmPassword ? gt("Hide confirm password") : gt("Show confirm password")
+                }
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => setShowConfirmPassword((current) => !current)}
+                className="absolute right-1 z-[3] inline-flex size-7 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               >
-                <T>Forgot password? Reset it</T>
+                {showConfirmPassword ? (
+                  <EyeOffIcon className="size-4" />
+                ) : (
+                  <EyeIcon className="size-4" />
+                )}
               </button>
-            ) : null}
+            </div>
           </div>
-        </form>
-      </div>
-    </div>
+        ) : null}
+
+        {errorMessage ? (
+          <div
+            key={errorMessage}
+            role="alert"
+            className="auth-panel-in auth-shake flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive"
+          >
+            <AlertCircleIcon className="mt-0.5 size-3.5 shrink-0" />
+            <span>{errorMessage}</span>
+          </div>
+        ) : null}
+
+        <div className="space-y-2.5 pt-1">
+          <button type="submit" className="von-auth-cta" disabled={submitting}>
+            {submitting ? (
+              <Loader2Icon className="size-4 animate-spin" />
+            ) : isSettingPassword ? (
+              <T>Save password</T>
+            ) : (
+              <T>Sign in</T>
+            )}
+          </button>
+
+          {mode === "verify" ? (
+            <button
+              type="button"
+              disabled={submitting}
+              onClick={onForgotPassword}
+              className="w-full py-0.5 text-center text-xs text-muted-foreground transition-colors hover:text-foreground disabled:opacity-50"
+            >
+              <T>Forgot password? Email me a code</T>
+            </button>
+          ) : mode === "create" ? (
+            <button
+              type="button"
+              disabled={submitting}
+              onClick={onSkip}
+              className="w-full py-0.5 text-center text-xs text-muted-foreground transition-colors hover:text-foreground disabled:opacity-50"
+            >
+              <T>Skip for now</T>
+            </button>
+          ) : null}
+        </div>
+      </form>
+    </SplitAuthFrame>
   );
 }
 
@@ -519,9 +417,7 @@ function OtpVerificationScreen({
       onCodeChange(nextCode);
       const focusIdx = Math.min(nextCode.length, OTP_LENGTH - 1);
       inputRefs.current[focusIdx]?.focus();
-      if (nextCode.length === OTP_LENGTH) {
-        onVerify(nextCode);
-      }
+      if (nextCode.length === OTP_LENGTH) onVerify(nextCode);
       return;
     }
 
@@ -529,12 +425,8 @@ function OtpVerificationScreen({
     next[index] = clean;
     const joined = next.join("");
     onCodeChange(joined);
-    if (index < OTP_LENGTH - 1) {
-      inputRefs.current[index + 1]?.focus();
-    }
-    if (joined.length === OTP_LENGTH && next.every((d) => d.length === 1)) {
-      onVerify(joined);
-    }
+    if (index < OTP_LENGTH - 1) inputRefs.current[index + 1]?.focus();
+    if (joined.length === OTP_LENGTH && next.every((d) => d.length === 1)) onVerify(joined);
   };
 
   const handleKeyDown = (index: number, event: React.KeyboardEvent<HTMLInputElement>) => {
@@ -562,101 +454,92 @@ function OtpVerificationScreen({
     onCodeChange(pasted);
     const focusIdx = Math.min(pasted.length, OTP_LENGTH - 1);
     inputRefs.current[focusIdx]?.focus();
-    if (pasted.length === OTP_LENGTH) {
-      onVerify(pasted);
-    }
+    if (pasted.length === OTP_LENGTH) onVerify(pasted);
   };
 
   return (
-    <div className="relative flex min-h-screen w-full items-center justify-center bg-background p-6">
-      <button
-        type="button"
-        disabled={submitting}
-        onClick={onBack}
-        className="auth-rise-in fixed top-5 left-5 z-20 inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-all hover:bg-accent/60 hover:text-foreground active:scale-[0.97] disabled:opacity-50"
-      >
-        <ArrowLeftIcon className="size-3.5" />
-        <T>Back</T>
-      </button>
-      <div className="auth-card-in w-full max-w-[460px] rounded-2xl border border-border bg-card px-8 py-10 text-center shadow-sm sm:px-10">
-        <VonLogoMark className="auth-logo-enter mx-auto mb-6 size-11 text-foreground" />
+    <SplitAuthFrame>
+      <div className="mb-5 flex items-center justify-between gap-3">
+        <button
+          type="button"
+          disabled={submitting}
+          onClick={onBack}
+          className="-ml-1.5 inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground disabled:opacity-50"
+        >
+          <ArrowLeftIcon className="size-3.5" />
+          <T>Back</T>
+        </button>
+      </div>
 
-        <h1
-          className="auth-rise-in text-2xl font-medium tracking-tight text-foreground"
-          style={{ animationDelay: "70ms" }}
-        >
-          <T>Enter verification code</T>
+      <div className="mb-6">
+        <h1 className="von-auth-title">
+          <T>Enter code</T>
         </h1>
-        <p
-          className="auth-rise-in mt-2.5 text-sm leading-relaxed text-muted-foreground"
-          style={{ animationDelay: "120ms" }}
-        >
-          <T>We have sent a verification code to email</T>
-          <br />
-          <T>address </T>
+        <p className="mt-1.5 text-xs text-muted-foreground">
+          <T>Sent to </T>
           <span className="font-medium text-foreground">{email}</span>
         </p>
-
-        <div
-          key={errorMessage ? `err-${errorMessage}` : "ok"}
-          className={`mt-8 flex items-center justify-center gap-2.5 sm:gap-3${errorMessage ? " auth-shake" : ""}`}
-        >
-          {digits.map((digit, index) => (
-            <input
-              // oxlint-disable-next-line react/no-array-index-key -- fixed 6-slot OTP digit array.
-              key={index}
-              ref={(el) => {
-                inputRefs.current[index] = el;
-              }}
-              type="text"
-              inputMode="numeric"
-              autoComplete={index === 0 ? "one-time-code" : "off"}
-              maxLength={index === 0 ? OTP_LENGTH : 1}
-              aria-label={gt("Verification digit {digit}", { digit: index + 1 })}
-              disabled={submitting}
-              value={digit}
-              onChange={(e) => updateDigitAt(index, e.target.value)}
-              onKeyDown={(e) => handleKeyDown(index, e)}
-              onPaste={handlePaste}
-              onFocus={(e) => e.currentTarget.select()}
-              style={{ animationDelay: `${160 + index * 45}ms` }}
-              className={`auth-digit-in h-14 w-11 rounded-xl border border-input bg-background text-center text-2xl font-medium tabular-nums text-foreground outline-none transition-[border-color,box-shadow,transform] duration-200 focus:scale-[1.03] focus:border-ring focus:ring-2 focus:ring-inset focus:ring-ring/25 disabled:opacity-60 sm:h-[58px] sm:w-[52px]${digit ? " auth-digit-pop border-foreground/30" : ""}`}
-            />
-          ))}
-        </div>
-
-        {submitting ? (
-          <div className="auth-panel-in mt-5 flex justify-center text-muted-foreground">
-            <Loader2Icon className="size-4 animate-spin" />
-          </div>
-        ) : errorMessage ? (
-          <p className="auth-panel-in mt-5 text-xs text-destructive">{errorMessage}</p>
-        ) : null}
-
-        <div
-          className="auth-rise-in mt-7 text-sm text-muted-foreground"
-          style={{ animationDelay: "420ms" }}
-        >
-          {resendSecondsLeft > 0 ? (
-            <>
-              <T>Resend code in </T>
-              <span className="font-medium tabular-nums text-primary">
-                {formatCountdown(resendSecondsLeft)}
-              </span>
-            </>
-          ) : (
-            <button
-              type="button"
-              disabled={submitting}
-              onClick={onResend}
-              className="font-medium text-primary transition-all hover:opacity-80 active:scale-[0.97] disabled:opacity-50"
-            >
-              <T>Resend code</T>
-            </button>
-          )}
-        </div>
       </div>
-    </div>
+
+      <div
+        key={errorMessage ? `err-${errorMessage}` : "ok"}
+        className={`flex items-center justify-center gap-2${errorMessage ? " auth-shake" : ""}`}
+      >
+        {digits.map((digit, index) => (
+          <input
+            // oxlint-disable-next-line react/no-array-index-key -- fixed 6-slot OTP digit array.
+            key={index}
+            ref={(el) => {
+              inputRefs.current[index] = el;
+            }}
+            type="text"
+            inputMode="numeric"
+            autoComplete={index === 0 ? "one-time-code" : "off"}
+            maxLength={index === 0 ? OTP_LENGTH : 1}
+            aria-label={gt("Verification digit {digit}", { digit: index + 1 })}
+            disabled={submitting}
+            value={digit}
+            onChange={(e) => updateDigitAt(index, e.target.value)}
+            onKeyDown={(e) => handleKeyDown(index, e)}
+            onPaste={handlePaste}
+            onFocus={(e) => e.currentTarget.select()}
+            className={`h-12 w-10 rounded-md border bg-transparent text-center font-mono text-lg font-medium text-foreground outline-none transition-colors duration-150 focus:border-foreground/50 disabled:opacity-60 ${
+              errorMessage
+                ? "border-destructive"
+                : digit
+                  ? "border-foreground/30"
+                  : "border-foreground/15"
+            }`}
+          />
+        ))}
+      </div>
+
+      {submitting ? (
+        <div className="mt-5 flex justify-center text-muted-foreground">
+          <Loader2Icon className="size-4 animate-spin" />
+        </div>
+      ) : errorMessage ? (
+        <p className="mt-4 text-center text-xs text-destructive">{errorMessage}</p>
+      ) : null}
+
+      <div className="mt-6 text-center text-xs text-muted-foreground">
+        {resendSecondsLeft > 0 ? (
+          <>
+            <T>Resend in </T>
+            <span className="font-mono text-foreground">{formatCountdown(resendSecondsLeft)}</span>
+          </>
+        ) : (
+          <button
+            type="button"
+            disabled={submitting}
+            onClick={onResend}
+            className="font-medium text-foreground transition-opacity hover:opacity-75 disabled:opacity-50"
+          >
+            <T>Resend code</T>
+          </button>
+        )}
+      </div>
+    </SplitAuthFrame>
   );
 }
 
@@ -742,6 +625,7 @@ function SupabaseAuthGateInner({
   const [confirmPassword, setConfirmPassword] = useState("");
   const [otpSentTo, setOtpSentTo] = useState<string | null>(null);
   const [otpCode, setOtpCode] = useState("");
+  const [otpPurpose, setOtpPurpose] = useState<"login" | "reset">("login");
   const [passwordStep, setPasswordStep] = useState<{
     readonly email: string;
     readonly mode: PasswordStepMode;
@@ -763,9 +647,7 @@ function SupabaseAuthGateInner({
 
   // oxlint-disable-next-line deckcode/no-unreasoned-state-sync -- polls the auth session while a Google OAuth flow is pending.
   useEffect(() => {
-    if (!oauthPending || isAuthenticated) {
-      return;
-    }
+    if (!oauthPending || isAuthenticated) return;
     const interval = window.setInterval(() => {
       sessionQuery.refresh();
     }, 1500);
@@ -801,9 +683,7 @@ function SupabaseAuthGateInner({
 
   // oxlint-disable-next-line deckcode/no-unreasoned-state-sync -- ticks the OTP resend countdown every second while active.
   useEffect(() => {
-    if (resendSecondsLeft <= 0) {
-      return;
-    }
+    if (resendSecondsLeft <= 0) return;
     const timer = window.setTimeout(() => {
       setResendSecondsLeft((current) => Math.max(0, current - 1));
     }, 1000);
@@ -822,42 +702,62 @@ function SupabaseAuthGateInner({
     return <>{children}</>;
   }
 
-  if (isAuthenticated && !passwordStep && !otpVerifyingGate) {
-    const hasCompletedSurvey =
-      completedSurveyUserKey === currentUserKey ||
-      Boolean(session?.onboardingCompleted) ||
-      readOnboardingSurveyProfile(currentUserId) !== null;
+  const showOnboarding =
+    isAuthenticated &&
+    !passwordStep &&
+    !otpVerifyingGate &&
+    completedSurveyUserKey !== currentUserKey &&
+    !session?.onboardingCompleted &&
+    readOnboardingSurveyProfile(currentUserId) === null;
 
-    if (!hasCompletedSurvey) {
-      return (
-        <OnboardingSurvey
-          environmentId={environmentId}
-          userId={currentUserId}
-          initialDisplayName={session?.user?.displayName ?? null}
-          onComplete={() => setCompletedSurveyUserKey(currentUserKey)}
-        />
-      );
-    }
-
+  if (isAuthenticated && !passwordStep && !otpVerifyingGate && !showOnboarding) {
     return <>{children}</>;
   }
 
-  const handleSendOtp = async (event?: React.FormEvent) => {
+  const handleSendOtp = async (
+    event?: React.FormEvent,
+    options?: { readonly forceOtp?: boolean; readonly emailOverride?: string },
+  ) => {
     event?.preventDefault();
     if (submitting) return;
-    const trimmedEmail = email.trim().toLowerCase();
-    if (!trimmedEmail) return;
+    const trimmedEmail = (options?.emailOverride ?? email).trim().toLowerCase();
+    if (!trimmedEmail) {
+      setErrorMessage(gt("Enter your email address."));
+      document.getElementById("von-auth-otp-email")?.focus();
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setErrorMessage(gt("Enter a valid email address."));
+      document.getElementById("von-auth-otp-email")?.focus();
+      return;
+    }
+    const forceOtp = options?.forceOtp === true;
     setSubmitting(true);
     setErrorMessage(null);
     setInfoMessage(null);
     try {
       const result = unwrapCommandResult(
-        await sendEmailOtp({ environmentId, input: { email: trimmedEmail } }),
+        await sendEmailOtp({
+          environmentId,
+          input: {
+            email: trimmedEmail,
+            ...(forceOtp ? { forceOtp: true } : {}),
+          },
+        }),
       );
       if (!result.ok) {
         setErrorMessage(result.message);
+      } else if (result.value.next === "password" || !result.value.sent) {
+        setEmail(result.value.email);
+        setOtpSentTo(null);
+        setOtpCode("");
+        setPassword("");
+        setConfirmPassword("");
+        setPasswordStep({ email: result.value.email, mode: "verify" });
       } else {
         setEmail(result.value.email);
+        setPasswordStep(null);
+        setOtpPurpose(forceOtp ? "reset" : "login");
         setOtpSentTo(result.value.email);
         setOtpCode("");
         setResendSecondsLeft(OTP_RESEND_SECONDS);
@@ -884,20 +784,26 @@ function SupabaseAuthGateInner({
       const result = unwrapCommandResult(
         await verifyEmailOtp({
           environmentId,
-          input: { email: otpSentTo, code: cleanCode, type: "email" },
+          input: { email: otpSentTo, code: cleanCode },
         }),
       );
       if (!result.ok) {
         setOtpVerifyingGate(false);
         setErrorMessage(result.message);
         setOtpCode("");
-      } else {
+      } else if (otpPurpose === "reset") {
         setPassword("");
         setConfirmPassword("");
-        setPasswordStep({
-          email: otpSentTo,
-          mode: result.value.hasPassword ? "verify" : "create",
-        });
+        setPasswordStep({ email: otpSentTo, mode: "reset" });
+      } else if (!result.value.hasPassword) {
+        setPassword("");
+        setConfirmPassword("");
+        setPasswordStep({ email: otpSentTo, mode: "create" });
+      } else {
+        setPasswordStep(null);
+        setOtpVerifyingGate(false);
+        setOtpSentTo(null);
+        setOtpCode("");
       }
     } finally {
       verifyingRef.current = false;
@@ -962,7 +868,23 @@ function SupabaseAuthGateInner({
     }
   };
 
+  const handleForgotPassword = () => {
+    if (!passwordStep || submitting) return;
+    void handleSendOtp(undefined, { forceOtp: true, emailOverride: passwordStep.email });
+  };
+
+  const handleSkipPassword = () => {
+    setPasswordStep(null);
+    setOtpVerifyingGate(false);
+    setOtpSentTo(null);
+    setOtpCode("");
+    setPassword("");
+    setConfirmPassword("");
+    resetMessages();
+  };
+
   const handleBackFromPassword = async () => {
+    const needsSignOut = passwordStep?.mode === "create" || passwordStep?.mode === "reset";
     setPasswordStep(null);
     setOtpVerifyingGate(false);
     setOtpSentTo(null);
@@ -971,10 +893,12 @@ function SupabaseAuthGateInner({
     setConfirmPassword("");
     setResendSecondsLeft(0);
     resetMessages();
-    try {
-      await signOut({ environmentId, input: {} });
-    } catch {
-      // ignore sign out errors when returning to step 1
+    if (needsSignOut) {
+      try {
+        await signOut({ environmentId, input: {} });
+      } catch {
+        // ignore sign out errors when returning to step 1
+      }
     }
   };
 
@@ -997,162 +921,142 @@ function SupabaseAuthGateInner({
     setInfoMessage(null);
   };
 
-  if (passwordStep) {
-    return (
-      <PasswordStepScreen
-        email={passwordStep.email}
-        mode={passwordStep.mode}
-        password={password}
-        confirmPassword={confirmPassword}
-        submitting={submitting}
-        errorMessage={errorMessage}
-        onPasswordChange={(next) => {
-          setPassword(next);
-          if (errorMessage) setErrorMessage(null);
-        }}
-        onConfirmPasswordChange={(next) => {
-          setConfirmPassword(next);
-          if (errorMessage) setErrorMessage(null);
-        }}
-        onSubmit={(e) => void handlePasswordStepSubmit(e)}
-        onForgotPassword={() => {
-          setPassword("");
-          setConfirmPassword("");
-          setErrorMessage(null);
-          setPasswordStep({ email: passwordStep.email, mode: "reset" });
-        }}
-        onBack={() => void handleBackFromPassword()}
-      />
-    );
-  }
-
-  if (otpSentTo) {
-    return (
-      <OtpVerificationScreen
-        email={otpSentTo}
-        code={otpCode}
-        submitting={submitting}
-        errorMessage={errorMessage}
-        resendSecondsLeft={resendSecondsLeft}
-        onCodeChange={(next) => {
-          setOtpCode(next);
-          if (errorMessage) setErrorMessage(null);
-        }}
-        onVerify={(fullCode) => void handleVerifyOtp(fullCode)}
-        onResend={() => void handleSendOtp()}
-        onBack={() => {
-          setOtpSentTo(null);
-          setOtpCode("");
-          setOtpVerifyingGate(false);
-          setResendSecondsLeft(0);
-          resetMessages();
-        }}
-      />
-    );
-  }
-
   return (
-    <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-background p-6">
-      <SideRingsBackground />
-      <div className="relative z-10 w-full max-w-[360px]">
-        <div className="mb-7 text-center">
-          <VonLogoMark className="auth-logo-enter mx-auto mb-5 size-11 text-foreground" />
-          <h1
-            className="auth-rise-in text-2xl font-medium tracking-tight text-foreground"
-            style={{ animationDelay: "60ms" }}
-          >
-            <T>Welcome to </T>
-            {APP_BASE_NAME}
-          </h1>
-          <p
-            className="auth-rise-in mt-1.5 text-sm text-muted-foreground"
-            style={{ animationDelay: "110ms" }}
-          >
-            <T>Enter your email to get a 6-digit login code</T>
-          </p>
-        </div>
-
-        <form
-          className="auth-rise-in space-y-3.5"
-          style={{ animationDelay: "170ms" }}
-          onSubmit={(e) => void handleSendOtp(e)}
-        >
-          <div className="space-y-1.5">
-            <label
-              htmlFor="von-auth-otp-email"
-              className="block text-xs font-medium text-foreground/85"
-            >
-              <T>Email address</T>
-            </label>
-            <Input
-              id="von-auth-otp-email"
-              type="email"
-              size="lg"
-              required
-              autoFocus
-              autoComplete="email"
-              placeholder={gt("you@gmail.com")}
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
+    <AuthOnboardingShell onboarding={showOnboarding}>
+      {showOnboarding ? (
+        <OnboardingSurvey
+          environmentId={environmentId}
+          userId={currentUserId}
+          initialDisplayName={session?.user?.displayName ?? null}
+          onComplete={() => setCompletedSurveyUserKey(currentUserKey)}
+        />
+      ) : passwordStep ? (
+        <PasswordStepScreen
+          email={passwordStep.email}
+          mode={passwordStep.mode}
+          password={password}
+          confirmPassword={confirmPassword}
+          submitting={submitting}
+          errorMessage={errorMessage}
+          onPasswordChange={(next) => {
+            setPassword(next);
+            if (errorMessage) setErrorMessage(null);
+          }}
+          onConfirmPasswordChange={(next) => {
+            setConfirmPassword(next);
+            if (errorMessage) setErrorMessage(null);
+          }}
+          onSubmit={(e) => void handlePasswordStepSubmit(e)}
+          onForgotPassword={handleForgotPassword}
+          onSkip={handleSkipPassword}
+          onBack={() => void handleBackFromPassword()}
+        />
+      ) : otpSentTo ? (
+        <OtpVerificationScreen
+          email={otpSentTo}
+          code={otpCode}
+          submitting={submitting}
+          errorMessage={errorMessage}
+          resendSecondsLeft={resendSecondsLeft}
+          onCodeChange={(next) => {
+            setOtpCode(next);
+            if (errorMessage) setErrorMessage(null);
+          }}
+          onVerify={(fullCode) => void handleVerifyOtp(fullCode)}
+          onResend={() =>
+            void handleSendOtp(undefined, {
+              forceOtp: otpPurpose === "reset",
+              emailOverride: otpSentTo,
+            })
+          }
+          onBack={() => {
+            setOtpSentTo(null);
+            setOtpCode("");
+            setOtpVerifyingGate(false);
+            setOtpPurpose("login");
+            setResendSecondsLeft(0);
+            resetMessages();
+          }}
+        />
+      ) : (
+        <SplitAuthFrame>
+          <div className="mb-6">
+            <h1 className="von-auth-title">
+              <T>Sign in</T>
+            </h1>
+            <p className="mt-1.5 text-xs text-muted-foreground">
+              <T>Enter your email to continue to Von</T>
+            </p>
           </div>
 
-          {errorMessage ? (
-            <div
-              role="alert"
-              className="auth-panel-in auth-shake flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2.5 text-xs text-destructive"
-            >
-              <AlertCircleIcon className="mt-0.5 size-3.5 shrink-0" />
-              <span>{errorMessage}</span>
+          <form noValidate className="space-y-3.5" onSubmit={(e) => void handleSendOtp(e)}>
+            <div className="space-y-1.5">
+              <label
+                htmlFor="von-auth-otp-email"
+                className="block text-xs font-medium text-foreground"
+              >
+                <T>Email</T>
+              </label>
+              <div className="von-auth-input-wrap">
+                <SmoothAuthInput
+                  id="von-auth-otp-email"
+                  type="email"
+                  autoFocus
+                  autoComplete="email"
+                  placeholder={gt("you@example.com")}
+                  value={email}
+                  invalid={Boolean(errorMessage)}
+                  onChange={(next) => {
+                    setEmail(next);
+                    if (errorMessage) setErrorMessage(null);
+                  }}
+                />
+              </div>
             </div>
-          ) : null}
 
-          {infoMessage ? (
-            <div className="auth-panel-in flex items-start gap-2 rounded-lg border border-border bg-muted/50 px-3 py-2.5 text-xs text-foreground">
-              <CheckCircle2Icon className="mt-0.5 size-3.5 shrink-0 text-primary" />
-              <span>{infoMessage}</span>
-            </div>
-          ) : null}
+            {errorMessage ? (
+              <div
+                key={errorMessage}
+                role="alert"
+                className="auth-panel-in auth-shake flex items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive"
+              >
+                <AlertCircleIcon className="size-3.5 shrink-0" />
+                <span>{errorMessage}</span>
+              </div>
+            ) : null}
 
-          <Button type="submit" size="lg" className="w-full" disabled={submitting || oauthPending}>
-            {submitting ? (
-              <Loader2Icon className="size-4 animate-spin" />
-            ) : (
-              <T>Continue with email</T>
-            )}
-          </Button>
-        </form>
+            {infoMessage ? (
+              <div className="auth-panel-in flex items-start gap-2 rounded-lg border border-border bg-muted/50 px-3 py-2 text-xs text-foreground">
+                <CheckCircle2Icon className="mt-0.5 size-3.5 shrink-0 text-primary" />
+                <span>{infoMessage}</span>
+              </div>
+            ) : null}
 
-        <div className="my-5 flex items-center gap-3">
-          <div
-            className="auth-line-grow-left h-px flex-1 bg-border/70"
-            style={{ animationDelay: "230ms" }}
-          />
-          <span
-            className="auth-rise-in text-2xs font-medium tracking-wider text-muted-foreground uppercase"
-            style={{ animationDelay: "250ms" }}
-          >
+            <button type="submit" className="von-auth-cta" disabled={submitting || oauthPending}>
+              {submitting ? (
+                <Loader2Icon className="size-4 animate-spin" />
+              ) : (
+                <T>Continue with email</T>
+              )}
+            </button>
+          </form>
+
+          <div className="my-4 flex items-center gap-2.5 text-2xs font-medium tracking-wider text-muted-foreground uppercase">
+            <span className="h-px flex-1 bg-border" />
             <T>or</T>
-          </span>
-          <div
-            className="auth-line-grow-right h-px flex-1 bg-border/70"
-            style={{ animationDelay: "230ms" }}
-          />
-        </div>
+            <span className="h-px flex-1 bg-border" />
+          </div>
 
-        <div className="auth-rise-in" style={{ animationDelay: "280ms" }}>
-          <Button
+          <button
             type="button"
-            variant="outline"
-            size="lg"
-            className="w-full"
+            className="von-auth-outline"
             disabled={submitting || oauthPending}
             onClick={() => void handleGoogleSignIn()}
           >
             {oauthPending ? (
               <>
                 <Loader2Icon className="size-4 animate-spin" />
-                <T>Waiting for Google sign-in...</T>
+                <T>Waiting for Google…</T>
               </>
             ) : (
               <>
@@ -1160,19 +1064,19 @@ function SupabaseAuthGateInner({
                 <T>Continue with Google</T>
               </>
             )}
-          </Button>
-        </div>
-
-        {oauthPending ? (
-          <button
-            type="button"
-            className="auth-panel-in mt-2.5 w-full text-center text-xs text-muted-foreground transition-colors hover:text-foreground"
-            onClick={() => setOauthPending(false)}
-          >
-            <T>Cancel Google sign-in</T>
           </button>
-        ) : null}
-      </div>
-    </div>
+
+          {oauthPending ? (
+            <button
+              type="button"
+              className="mt-2.5 w-full text-center text-xs text-muted-foreground transition-colors hover:text-foreground"
+              onClick={() => setOauthPending(false)}
+            >
+              <T>Cancel</T>
+            </button>
+          ) : null}
+        </SplitAuthFrame>
+      )}
+    </AuthOnboardingShell>
   );
 }

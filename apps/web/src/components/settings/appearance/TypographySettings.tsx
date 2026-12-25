@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import {
   DEFAULT_UNIFIED_SETTINGS,
@@ -23,12 +22,9 @@ import {
   isFontFamilyAvailable,
   isMonospaceFamily,
   resolveDefaultFamilyLabel,
-  resolveTerminalFontPreference,
-  resolveTerminalFontSizePreference,
   TYPOGRAPHY_ADVANCED_STORAGE_KEY,
 } from "../../../theme/appearanceFonts";
 import { AdvancedSettings } from "../diagnostics/AdvancedSettings";
-import { CodeFontPreview, PromptFontPreview, TerminalFontPreview } from "./SettingsFontPreviews";
 import { discoverInstalledFonts, FontFamilyPicker, useFontEnumeration } from "./FontFamilyPicker";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../../ui/select";
 import { Switch } from "../../ui/switch";
@@ -68,7 +64,7 @@ function useFontDefaultFamilies() {
   };
 }
 
-function InterfaceFontRow({ preview }: { preview?: ReactNode }) {
+function InterfaceFontRow() {
   const gt = useGT();
   const searchableSetting = useSearchableSetting();
   const settings = useScopedSettings();
@@ -78,7 +74,6 @@ function InterfaceFontRow({ preview }: { preview?: ReactNode }) {
     <FontFamilySettingsRow
       {...searchableSetting("interface-font")}
       resetLabel={gt("Reset interface font to default")}
-      description={gt("Everything outside code blocks and the terminal.")}
       defaultFamily={defaults.sans}
       defaultValue={DEFAULT_UNIFIED_SETTINGS.fontFamilySans}
       value={settings.fontFamilySans}
@@ -97,7 +92,6 @@ function InterfaceFontRow({ preview }: { preview?: ReactNode }) {
         defaultValue: DEFAULT_UNIFIED_SETTINGS.fontSizeInterface,
         onChange: (fontSizeInterface) => updateSettings({ fontSizeInterface }),
       }}
-      {...(preview !== undefined ? { preview } : {})}
     />
   );
 }
@@ -112,7 +106,6 @@ function PromptFontRow() {
     <FontFamilySettingsRow
       {...searchableSetting("prompt-font")}
       resetLabel={gt("Reset prompt font to default")}
-      description={gt("Only the box you write prompts in. Mono works well here.")}
       defaultFamily={defaults.interfaceFamily}
       defaultValue={DEFAULT_UNIFIED_SETTINGS.fontFamilyComposer}
       value={settings.fontFamilyComposer}
@@ -131,22 +124,11 @@ function PromptFontRow() {
         defaultValue: DEFAULT_UNIFIED_SETTINGS.fontSizePrompt,
         onChange: (fontSizePrompt) => updateSettings({ fontSizePrompt }),
       }}
-      preview={<PromptFontPreview />}
     />
   );
 }
 
-function CodeFontRow({
-  title,
-  resetLabel,
-  description,
-  preview,
-}: {
-  title?: string;
-  resetLabel?: string;
-  description?: string;
-  preview?: ReactNode;
-}) {
+function CodeFontRow({ title, resetLabel }: { title?: string; resetLabel?: string }) {
   const gt = useGT();
   const searchableSetting = useSearchableSetting();
   const settings = useScopedSettings();
@@ -157,7 +139,6 @@ function CodeFontRow({
       {...searchableSetting("code-font")}
       {...(title !== undefined ? { title } : {})}
       resetLabel={resetLabel ?? gt("Reset code font to default")}
-      description={description ?? gt("Code blocks, diffs, and file previews.")}
       defaultFamily={defaults.code}
       defaultValue={DEFAULT_UNIFIED_SETTINGS.fontFamilyCode}
       value={settings.fontFamilyCode}
@@ -177,7 +158,6 @@ function CodeFontRow({
         defaultValue: DEFAULT_UNIFIED_SETTINGS.fontSizeCode,
         onChange: (fontSizeCode) => updateSettings({ fontSizeCode }),
       }}
-      preview={preview ?? <CodeFontPreview />}
     />
   );
 }
@@ -192,7 +172,6 @@ function TerminalFontRow() {
     <FontFamilySettingsRow
       {...searchableSetting("terminal-font")}
       resetLabel={gt("Reset terminal font to default")}
-      description={gt("Terminal output, independent from code blocks and diffs.")}
       defaultFamily={defaults.code}
       defaultValue={DEFAULT_UNIFIED_SETTINGS.fontFamilyTerminal}
       value={settings.fontFamilyTerminal}
@@ -212,16 +191,6 @@ function TerminalFontRow() {
         defaultValue: DEFAULT_UNIFIED_SETTINGS.fontSizeTerminal,
         onChange: (fontSizeTerminal) => updateSettings({ fontSizeTerminal }),
       }}
-      preview={
-        <TerminalFontPreview
-          family={resolveTerminalFontPreference({
-            advanced: true,
-            code: settings.fontFamilyCode,
-            terminal: settings.fontFamilyTerminal,
-          })}
-          size={settings.fontSizeTerminal}
-        />
-      }
     />
   );
 }
@@ -235,7 +204,6 @@ function FontSmoothingRow() {
   return (
     <SettingsRow
       {...searchableSetting("font-smoothing")}
-      description={gt("Use thinner grayscale text smoothing instead of the macOS default.")}
       resetAction={
         settings.fontSmoothing !== DEFAULT_UNIFIED_SETTINGS.fontSmoothing ? (
           <SettingResetButton
@@ -265,7 +233,6 @@ function WordWrapRow() {
   return (
     <SettingsRow
       {...searchableSetting("word-wrap")}
-      description={gt("Wrap long lines in code blocks, diffs, and file previews by default.")}
       resetAction={
         settings.wordWrap !== DEFAULT_UNIFIED_SETTINGS.wordWrap ? (
           <SettingResetButton
@@ -308,9 +275,6 @@ function SeparateFontsRow({
   return (
     <SettingsRow
       {...searchableSetting("separate-fonts")}
-      description={gt(
-        "Set the prompt, code, and terminal fonts separately instead of one monospace font.",
-      )}
       control={
         <Switch
           checked={checked}
@@ -324,31 +288,12 @@ function SeparateFontsRow({
 
 function SimpleFontRows() {
   const gt = useGT();
-  const settings = useScopedSettings();
   return (
     <>
-      <InterfaceFontRow preview={<PromptFontPreview />} />
+      <InterfaceFontRow />
       <CodeFontRow
         title={gt("Monospace font")}
         resetLabel={gt("Reset monospace font to default")}
-        description={gt("Code blocks, diffs, file previews, and the terminal.")}
-        preview={
-          <>
-            <CodeFontPreview />
-            <TerminalFontPreview
-              family={resolveTerminalFontPreference({
-                advanced: false,
-                code: settings.fontFamilyCode,
-                terminal: settings.fontFamilyTerminal,
-              })}
-              size={resolveTerminalFontSizePreference({
-                advanced: false,
-                code: settings.fontSizeCode,
-                terminal: settings.fontSizeTerminal,
-              })}
-            />
-          </>
-        }
       />
     </>
   );
@@ -393,7 +338,6 @@ function FontFamilySettingsRow({
   description,
   defaultFamily,
   defaultValue,
-  preview,
   value,
   onValueChange,
   onReset,
@@ -403,10 +347,9 @@ function FontFamilySettingsRow({
   id?: string;
   title: string;
   resetLabel: string;
-  description: string;
+  description?: string;
   defaultFamily: string;
   defaultValue: string;
-  preview?: ReactNode;
   value: string;
   onValueChange: (value: string) => void;
   onReset: () => void;
@@ -475,13 +418,13 @@ function FontFamilySettingsRow({
   const fontEnumeration = useFontEnumeration();
   const [inputFocused, setInputFocused] = useState(false);
   const familyControl =
-    fontEnumeration.status === "granted" ? (
+    !requireMonospace || fontEnumeration.status === "granted" ? (
       <FontFamilyPicker
         ariaLabel={gt("{title} family", { title })}
         defaultFamily={defaultFamily}
         selectedFamily={trimmed}
         requireMonospace={requireMonospace}
-        initialOpen={inputFocused}
+        initialOpen={requireMonospace && inputFocused}
         onSelect={onValueChange}
       />
     ) : (
@@ -569,8 +512,6 @@ function FontFamilySettingsRow({
       description={description}
       resetAction={resetAction}
       control={control}
-    >
-      {preview}
-    </SettingsRow>
+    />
   );
 }

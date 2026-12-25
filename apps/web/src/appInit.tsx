@@ -1,6 +1,6 @@
 import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@von/client-runtime/environment";
 import type { ScopedThreadRef } from "@von/contracts";
-import type { ClientSettings } from "@von/contracts/settings";
+import { DEFAULT_CLIENT_SETTINGS, type ClientSettings } from "@von/contracts/settings";
 import { createBrowserHistory, createHashHistory } from "@tanstack/react-router";
 import * as Schema from "effect/Schema";
 
@@ -93,16 +93,10 @@ function startClientAppearance(): void {
     if (previous?.htmlPreviewWidth !== settings.htmlPreviewWidth) {
       root.dataset.htmlPreviewWidth = settings.htmlPreviewWidth;
     }
-    if (previous?.appearanceContrast !== settings.appearanceContrast) {
-      applyAppearanceContrast(root, settings.appearanceContrast);
-    }
-    if (previous?.glassOpacity !== settings.glassOpacity) {
-      root.style.setProperty("--glass-opacity", `${settings.glassOpacity}%`);
-      if (settings.glassOpacity === 100) {
-        root.style.setProperty("--glass-blur", "0px");
-      } else {
-        root.style.removeProperty("--glass-blur");
-      }
+    if (previous === null) {
+      applyAppearanceContrast(root, DEFAULT_CLIENT_SETTINGS.appearanceContrast);
+      root.style.setProperty("--glass-opacity", `${DEFAULT_CLIENT_SETTINGS.glassOpacity}%`);
+      root.style.removeProperty("--glass-blur");
     }
     if (
       previous?.fontFamilySans !== settings.fontFamilySans ||

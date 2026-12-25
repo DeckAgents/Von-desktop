@@ -10,8 +10,6 @@ import {
   BROWSER_PROFILE_MAX_COUNT,
   type BrowserLinkTarget,
   type BrowserProfile,
-  BrowserSearchEngine,
-  BROWSER_CUSTOM_SEARCH_URL_MAX_LENGTH,
   type EnvironmentId,
   BROWSER_PROFILE_NAME_MAX_LENGTH,
   BROWSER_RECORDING_FRAME_RATES,
@@ -19,7 +17,6 @@ import {
   DEFAULT_BROWSER_PROFILE_ID,
   DEFAULT_BROWSER_LINK_TARGET,
   DEFAULT_BROWSER_RECORDING_FRAME_RATE,
-  DEFAULT_BROWSER_SEARCH_ENGINE,
   DEFAULT_BROWSER_VIEWPORT,
   DEFAULT_PREVIEW_APPEARANCE,
   DEFAULT_PREVIEW_ZOOM_FACTOR,
@@ -37,7 +34,6 @@ import {
   type PreviewViewportSetting,
 } from "@von/contracts";
 import { usePrimaryManagedPolicy } from "~/state/managedPolicy";
-import { isValidSearchUrlTemplate } from "@von/shared/preview";
 import { PREVIEW_VIEWPORT_PRESETS } from "@von/shared/previewViewport";
 import { MoreVertical, Plus as PlusIcon } from "lucide-react";
 import * as Schema from "effect/Schema";
@@ -750,96 +746,6 @@ function BrowserLinkTargetSetting({ disabled }: { readonly disabled: boolean }) 
   );
 }
 
-const SEARCH_ENGINE_LABELS: Readonly<Record<BrowserSearchEngine, string>> = {
-  duckduckgo: "DuckDuckGo",
-  google: "Google",
-  bing: "Bing",
-  brave: "Brave Search",
-  kagi: "Kagi",
-  ecosia: "Ecosia",
-  custom: msg("Custom", { $context: "custom search engine" }),
-};
-
-function BrowserSearchEngineSetting() {
-  const searchableSetting = useSearchableSetting();
-  const gt = useGT();
-  const m = useMessages();
-  const engine = useClientSettings((settings) => settings.browserSearchEngine);
-  const customUrl = useClientSettings((settings) => settings.browserCustomSearchUrl);
-  const updateSettings = useUpdateScopedSettings();
-
-  return (
-    <>
-      <SettingsRow
-        {...searchableSetting("browser-search-engine")}
-        devicePreference
-        description={gt("What the address bar searches when you type something that isn't a URL.")}
-        resetAction={
-          engine !== DEFAULT_BROWSER_SEARCH_ENGINE || customUrl !== "" ? (
-            <SettingResetButton
-              ariaLabel={gt("Reset search engine to default")}
-              onClick={() =>
-                updateSettings({
-                  browserSearchEngine: DEFAULT_BROWSER_SEARCH_ENGINE,
-                  browserCustomSearchUrl: "",
-                })
-              }
-            />
-          ) : null
-        }
-        control={
-          <Select
-            value={engine}
-            onValueChange={(value) => {
-              const next = BrowserSearchEngine.literals.find((literal) => literal === value);
-              if (next !== undefined) {
-                updateSettings({ browserSearchEngine: next });
-              }
-            }}
-          >
-            <SelectTrigger size="sm" className="w-full sm:w-40" aria-label={gt("Search engine")}>
-              <SelectValue>{m(SEARCH_ENGINE_LABELS[engine])}</SelectValue>
-            </SelectTrigger>
-            <SelectPopup align="end" alignItemWithTrigger={false}>
-              {BrowserSearchEngine.literals.map((literal) => (
-                <SelectItem hideIndicator key={literal} value={literal}>
-                  {m(SEARCH_ENGINE_LABELS[literal])}
-                </SelectItem>
-              ))}
-            </SelectPopup>
-          </Select>
-        }
-      />
-      {engine === "custom" ? (
-        <SettingsRow
-          title={gt("Custom search URL")}
-          devicePreference
-          description={gt("Use %s where the search terms go.")}
-          status={
-            isValidSearchUrlTemplate(customUrl)
-              ? undefined
-              : gt("Enter an http or https URL containing %s. Searches use DuckDuckGo until then.")
-          }
-          control={
-            <DraftInput
-              nativeInput
-              size="sm"
-              className="w-full sm:w-64"
-              aria-label={gt("Custom search URL")}
-              placeholder="https://example.com/search?q=%s"
-              autoCapitalize="none"
-              spellCheck={false}
-              maxLength={BROWSER_CUSTOM_SEARCH_URL_MAX_LENGTH}
-              value={customUrl}
-              onCommit={(next) => updateSettings({ browserCustomSearchUrl: next.trim() })}
-            />
-          }
-        />
-      ) : null}
-    </>
-  );
-}
-
 export function PullRequestLinksOpenInAppSetting() {
   const searchableSetting = useSearchableSetting();
   const gt = useGT();
@@ -849,9 +755,6 @@ export function PullRequestLinksOpenInAppSetting() {
   return (
     <SettingsRow
       {...searchableSetting("pull-request-links-open-in-app")}
-      description={gt(
-        "Clicking a pull request link opens it in Von. Turn off to open pull request links like any other link, on your git host.",
-      )}
       resetAction={
         openInApp ? null : (
           <SettingResetButton
@@ -1709,8 +1612,6 @@ export function BrowserSettingsPanel() {
           <BrowserLinkTargetSetting disabled={desktopOnly} />
           <BrowserAutoShowFloatingPreviewSetting disabled={desktopOnly} />
         </SettingsUnavailableGroup>
-        {/* Not desktop-only: web clients search from server-run browser tabs too. */}
-        <BrowserSearchEngineSetting />
         <AdvancedSettings
           targetIds={[
             searchableSetting("browser-default-viewport").id,

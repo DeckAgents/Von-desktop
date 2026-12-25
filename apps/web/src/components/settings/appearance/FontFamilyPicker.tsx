@@ -1,6 +1,6 @@
 import { useLegendListRef } from "~/hooks/useLegendListRef";
 import { LegendList, type LegendListRef } from "@legendapp/list/react";
-import { T, useGT } from "gt-react";
+import { msg, T, useGT, useMessages } from "gt-react";
 import { CheckIcon } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
@@ -17,10 +17,33 @@ import {
   ComboboxPopup,
   ComboboxTrigger,
 } from "../../ui/combobox";
-import { SelectButton } from "../../ui/select";
+import {
+  Select,
+  SelectButton,
+  SelectItem,
+  SelectPopup,
+  SelectTrigger,
+  SelectValue,
+} from "../../ui/select";
 import { stackedThreadToast, toastManager } from "../../ui/toast";
 
 const DEFAULT_FONT_VALUE = "__default__";
+
+export const VON_FONT_OPTIONS = [
+  { value: "Inter Variable", label: msg("Inter") },
+  { value: "Google Sans Variable", label: msg("Von Sans") },
+  { value: "Source Serif 4 Variable", label: msg("Von Serif") },
+] as const;
+
+const DEFAULT_VON_FONT_VALUE = "Google Sans Variable";
+
+function vonFontLabel(family: string): string {
+  const matched = VON_FONT_OPTIONS.find((option) => option.value === family);
+  if (matched) return matched.label;
+  if (family.toLowerCase().includes("inter")) return VON_FONT_OPTIONS[0].label;
+  if (family.toLowerCase().includes("serif")) return VON_FONT_OPTIONS[2].label;
+  return VON_FONT_OPTIONS[1].label;
+}
 
 function supportsFontEnumeration(): boolean {
   return (
@@ -84,7 +107,66 @@ export function useFontEnumeration(): FontEnumerationState {
   return useSyncExternalStore(subscribeToEnumeration, readEnumerationState);
 }
 
-export function FontFamilyPicker({
+export function FontFamilyPicker(props: {
+  ariaLabel: string;
+  defaultFamily: string;
+  selectedFamily: string;
+  requireMonospace?: boolean;
+  initialOpen?: boolean;
+  onSelect: (family: string) => void;
+}) {
+  if (!props.requireMonospace) {
+    return (
+      <VonFontSelect
+        ariaLabel={props.ariaLabel}
+        selectedFamily={props.selectedFamily}
+        onSelect={props.onSelect}
+      />
+    );
+  }
+  return <MonospaceFontFamilyPicker {...props} />;
+}
+
+function VonFontSelect({
+  ariaLabel,
+  selectedFamily,
+  onSelect,
+}: {
+  ariaLabel: string;
+  selectedFamily: string;
+  onSelect: (family: string) => void;
+}) {
+  const m = useMessages();
+  const resolvedValue = selectedFamily.length === 0 ? DEFAULT_VON_FONT_VALUE : selectedFamily;
+  const activeOption = VON_FONT_OPTIONS.find((option) => option.value === resolvedValue);
+  return (
+    <Select
+      value={activeOption?.value ?? DEFAULT_VON_FONT_VALUE}
+      onValueChange={(next) => {
+        if (typeof next !== "string") return;
+        onSelect(next === DEFAULT_VON_FONT_VALUE ? "" : next);
+      }}
+    >
+      <SelectTrigger aria-label={ariaLabel} size="sm" className="w-full min-w-0">
+        <SelectValue>{m(vonFontLabel(resolvedValue))}</SelectValue>
+      </SelectTrigger>
+      <SelectPopup align="end" alignItemWithTrigger={false}>
+        {VON_FONT_OPTIONS.map((option) => (
+          <SelectItem hideIndicator key={option.value} value={option.value}>
+            <span className="flex w-full items-center justify-between gap-3">
+              <span style={{ fontFamily: displayFontFamily(option.value) }}>{m(option.label)}</span>
+              {(activeOption?.value ?? DEFAULT_VON_FONT_VALUE) === option.value ? (
+                <CheckIcon className="size-3.5 text-muted-foreground" />
+              ) : null}
+            </span>
+          </SelectItem>
+        ))}
+      </SelectPopup>
+    </Select>
+  );
+}
+
+function MonospaceFontFamilyPicker({
   ariaLabel,
   defaultFamily,
   selectedFamily,
@@ -124,9 +206,7 @@ export function FontFamilyPicker({
     if (nextOpen) setQuery("");
   };
 
-  const bundledFamilies = requireMonospace
-    ? ["JetBrains Mono Variable"]
-    : ["Source Serif 4 Variable", "Inter Variable"];
+  const bundledFamilies = ["JetBrains Mono Variable"];
   const installedFamilies = enumeration.status === "granted" ? enumeration.families : [];
   const families = [
     ...bundledFamilies,

@@ -237,24 +237,24 @@ export function SettingsSection({
       {...sectionProps}
       ref={targetRef}
       tabIndex={sectionProps.id ? -1 : sectionProps.tabIndex}
-      className={cn(!hideTitle && "space-y-2.5", className)}
+      className={cn(!hideTitle && "space-y-2", className)}
     >
       {hideTitle ? (
         <h2 className="sr-only">{title}</h2>
       ) : (
         <div
           data-settings-scroll-target
-          className="flex min-h-7 flex-wrap items-start justify-between gap-x-4 gap-y-1 px-3 sm:px-4"
+          className="flex min-h-6 flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1 sm:px-1.5"
         >
-          <div className="flex min-w-0 items-center gap-1">
-            <h2 className="flex min-h-7 items-center gap-2 text-base font-medium text-foreground">
+          <div className="flex min-w-0 items-center gap-1.5">
+            <h2 className="flex min-h-6 items-center gap-2 text-xs font-medium tracking-wide text-muted-foreground uppercase">
               {icon}
               {title}
             </h2>
             {titleAction}
           </div>
           {headerAction ? (
-            <div className="flex min-h-7 min-w-7 items-center justify-end">{headerAction}</div>
+            <div className="flex min-h-6 min-w-7 items-center justify-end">{headerAction}</div>
           ) : null}
         </div>
       )}
@@ -529,8 +529,8 @@ export function SettingsRow({
       tabIndex={rowProps.tabIndex ?? -1}
       data-slot="settings-row"
       className={cn(
-        "group/settings-row @container/settings-row rounded-xl px-3 sm:px-4 aria-disabled:opacity-64 aria-disabled:[&_*]:text-muted-foreground",
-        children ? "pt-3 pb-1" : "py-3",
+        "group/settings-row @container/settings-row rounded-xl px-4 aria-disabled:opacity-64 aria-disabled:[&_*]:text-muted-foreground",
+        children ? "pt-3.5 pb-1.5" : "py-3.5",
         className,
       )}
     >
@@ -674,7 +674,7 @@ export function SettingsPageContainer({
           className="topbar-scroll-fade scrollbar-gutter-both flex-1 overflow-y-auto"
           data-settings-page-scroll
         >
-          <WorkspacePageContainer width={width} className={cn("gap-8", className)}>
+          <WorkspacePageContainer width={width} className={cn("gap-7 py-6 sm:px-8", className)}>
             <SettingsScopeSentence />
             {children}
           </WorkspacePageContainer>

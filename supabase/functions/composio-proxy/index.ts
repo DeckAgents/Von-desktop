@@ -54,8 +54,8 @@ async function verifySupabaseUser(authHeader: string | null): Promise<{ id: stri
   if (!res.ok) {
     return null;
   }
-  const user = (await res.json()) as { id?: string };
-  if (!user?.id) {
+  const user = (await res.json()) as { id?: string; is_anonymous?: boolean };
+  if (!user?.id || user.is_anonymous) {
     return null;
   }
   return { id: user.id };

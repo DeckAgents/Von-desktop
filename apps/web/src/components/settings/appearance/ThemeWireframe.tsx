@@ -4,25 +4,28 @@ import type { ThemeCardPreviewColors } from "./ThemePreviewCircles";
 function ThemeWireframePane({
   colors,
   clip,
+  diagonal,
+  monochrome,
 }: {
   colors: ThemeCardPreviewColors;
   clip?: "left" | "right" | undefined;
+  diagonal?: boolean | undefined;
+  monochrome?: boolean | undefined;
 }) {
-  const line = "rgb(127 127 127 / 0.25)";
+  const line = "rgb(127 127 127 / 0.22)";
+  const clipPath =
+    clip === undefined
+      ? undefined
+      : diagonal
+        ? clip === "left"
+          ? "polygon(0 0, 58% 0, 42% 100%, 0 100%)"
+          : "polygon(58% 0, 100% 0, 100% 100%, 42% 100%)"
+        : clip === "left"
+          ? "polygon(0 0, calc(50% - 1px) 0, calc(50% - 1px) 100%, 0 100%)"
+          : "polygon(calc(50% + 1px) 0, 100% 0, 100% 100%, calc(50% + 1px) 100%)";
+
   return (
-    <span
-      className="absolute inset-0"
-      style={
-        clip === undefined
-          ? undefined
-          : {
-              clipPath:
-                clip === "left"
-                  ? "polygon(0 0, calc(50% - 1px) 0, calc(50% - 1px) 100%, 0 100%)"
-                  : "polygon(calc(50% + 1px) 0, 100% 0, 100% 100%, calc(50% + 1px) 100%)",
-            }
-      }
-    >
+    <span className="absolute inset-0" style={clipPath === undefined ? undefined : { clipPath }}>
       <span className="absolute inset-0" style={{ backgroundColor: colors.canvas }} />
       <span
         className="absolute inset-y-0 left-0 w-[22%]"
@@ -80,7 +83,9 @@ function ThemeWireframePane({
         className="absolute right-[5%] top-[8%] h-[46%] w-[20%] rounded-lg"
         style={{
           backgroundColor: colors.surface,
-          boxShadow: `inset 0 0 0 1px ${line}, 0 2px 5px rgb(0 0 0 / 0.14)`,
+          boxShadow: monochrome
+            ? `inset 0 0 0 1px ${line}`
+            : `inset 0 0 0 1px ${line}, 0 2px 5px rgb(0 0 0 / 0.14)`,
         }}
       >
         {[0, 1, 2].map((row) => (
@@ -92,9 +97,14 @@ function ThemeWireframePane({
             <span
               className="block aspect-square h-[26%] rounded-full"
               style={{
-                backgroundColor:
-                  row === 0 ? "#34d399" : row === 1 ? colors.messageAction : "#fbbf24",
-                opacity: 0.55,
+                backgroundColor: monochrome
+                  ? colors.messageAction
+                  : row === 0
+                    ? "#34d399"
+                    : row === 1
+                      ? colors.messageAction
+                      : "#fbbf24",
+                opacity: monochrome ? (row === 0 ? 0.55 : row === 1 ? 0.38 : 0.24) : 0.55,
               }}
             />
             <span className="block h-[30%] w-[52%] rounded-sm" style={{ backgroundColor: line }} />
@@ -108,20 +118,33 @@ function ThemeWireframePane({
 export function ThemeWireframe({
   className,
   panes,
+  diagonal,
+  monochrome,
+  flush,
 }: {
   className?: string;
   panes: ReadonlyArray<{ colors: ThemeCardPreviewColors; clip?: "left" | "right" }>;
+  diagonal?: boolean | undefined;
+  monochrome?: boolean | undefined;
+  flush?: boolean | undefined;
 }) {
   return (
     <span
       aria-hidden
       className={cn(
-        "relative block w-full overflow-hidden rounded-lg border border-border/60",
+        "relative block w-full overflow-hidden",
+        flush ? "rounded-none" : "rounded-lg border border-border/60",
         className,
       )}
     >
       {panes.map((pane) => (
-        <ThemeWireframePane clip={pane.clip} colors={pane.colors} key={pane.clip ?? "pane"} />
+        <ThemeWireframePane
+          clip={pane.clip}
+          colors={pane.colors}
+          diagonal={diagonal}
+          monochrome={monochrome}
+          key={pane.clip ?? "pane"}
+        />
       ))}
     </span>
   );

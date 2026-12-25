@@ -1,43 +1,28 @@
-# Real Auth, Email Code (OTP), and Cloud Word Database Setup
+# Von Supabase Setup
 
-Follow these steps on your Supabase project **Deck code** (`nrjbgsghxqkugivppmrd`) to enable every feature end-to-end.
+Project: **Von** (`nrjbgsghxqkugivppmrd`, org `von`, region `ap-south-1`).
 
-## 1. Database tables & private Word export bucket (Deployed)
+## Auth Flow
 
-Already pushed via `supabase db push` from [`supabase/migrations/20261221000000_real_auth_and_users_db.sql`](./migrations/20261221000000_real_auth_and_users_db.sql).
+- **Returning email user with a password**: `email-otp/send` checks `public.auth_email_has_password(p_email)` (`service_role` only). No email is sent — the app asks for their password directly (with a **"Forgot password? Email me a code"** recovery button).
+- **New email user (or passwordless account)**: `email-otp/send` emails a 6-digit code via Brevo's HTTPS API (`BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `BREVO_SENDER_NAME`). After verifying the code, they can create a password (or click **Skip for now**).
+- **Google OAuth**: handled directly by Supabase Auth — creates the account on first login and signs straight in on returning logins.
+- **Anonymous sign-ins**: disabled (signing in is required for Von and Connectors).
 
-This creates:
+## Security Note on Accounts & Passwords
 
-- `public.user_profiles` — master table of all users (`email`, `display_name`, `auth_provider`, `onboarding_completed`, `login_count`, `first_seen_at`, `last_login_at`).
-- `public.login_events` — every single login stored simply (`user_id`, `email`, `login_method`, `provider`, `platform`, `app_version`, `logged_in_at`).
-- `public.onboarding_responses` — every onboarding form submission (`username`, `use_case`, `custom_use_case`, `used_ai_before`, `ai_tools`, `other_ai_tools`, `theme`, `font`, `completed_at`).
-- Automatic Postgres triggers keeping `user_profiles` synced on every signup, login, and form save.
-- Private Storage bucket **`user-exports`** (not publicly readable).
+- Passwords are stored **hashed only** by Supabase Auth in `auth.users` — never in plaintext files.
+- Account profiles (`user_id`, `email`, `display_name`, `auth_provider`, `onboarding_completed`, `login_count`, `first_seen_at`, `last_login_at`) are stored in `public.user_profiles` and can be exported as CSV anytime from **Supabase Dashboard → Table Editor**.
 
-## 2. Enable real Gmail / Email 6-digit login codes (Brevo — Zero SMTP)
+## Composio Proxy
 
-No Gmail App Password or SMTP form required! Von sends 6-digit codes via the `email-otp` Edge Function using **Brevo's free HTTPS API** (300 emails/day free, sends to any Gmail address):
+- Handled by [`composio-proxy`](./functions/composio-proxy/index.ts).
+- Keeps `COMPOSIO_API_KEY` on the server, verifies the user's Supabase JWT, rejects anonymous users, and forces `user_id = user.id` on connected accounts and tool executions.
 
-1. Sign up free at https://www.brevo.com and verify your sender email once (**Senders & IP → Senders**).
-2. Create an API key under **SMTP & API → API Keys → Generate a new API key**.
-3. Save the two secrets in Supabase:
-
-```bash
-npx supabase secrets set BREVO_API_KEY="xkeysib-..." BREVO_SENDER_EMAIL="you@gmail.com" BREVO_SENDER_NAME="Von"
-```
-
-_(The `email-otp` function and `public.email_otp_codes` table are already deployed on `nrjbgsghxqkugivppmrd`.)_
-
-## 3. Cloud Word (`.docx`) sync function (Deployed)
-
-Already deployed as `sync-users-docx` on `nrjbgsghxqkugivppmrd`:
+## Deploy Commands
 
 ```bash
-npx supabase functions deploy sync-users-docx --no-verify-jwt --use-api
+npx supabase db push
+npx supabase functions deploy email-otp --no-verify-jwt --use-api
+npx supabase functions deploy composio-proxy --no-verify-jwt --use-api
 ```
-
-Once deployed:
-
-- Every login (Email Code, Password, Signup, Google OAuth) and every onboarding form submission updates **`user-exports/von-users-database.docx`** in your private **Supabase Storage → user-exports** bucket.
-- You (as the project admin) can download the live Word file anytime from **Supabase Dashboard → Storage → `user-exports` → `von-users-database.docx`**.
-- The Edge Function keeps `SUPABASE_SERVICE_ROLE_KEY` strictly on the server so regular users can never read other users' data.

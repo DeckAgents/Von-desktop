@@ -1736,6 +1736,11 @@ export function createServerEnvironmentAtoms<R, E>(
         );
       },
     }),
+    usageUpdates: createEnvironmentRpcSubscriptionAtomFamily(runtime, {
+      label: "environment-data:server:usage-updates",
+      tag: WS_METHODS.serverSubscribeUsageUpdates,
+      idleTtlMs: 0,
+    }),
     resourceTelemetry: createEnvironmentRpcSubscriptionAtomFamily(runtime, {
       label: "environment-data:server:resource-telemetry",
       tag: WS_METHODS.subscribeResourceTelemetry,

@@ -18,6 +18,7 @@ import { commandLabel } from "../shortcuts/KeybindingsSettings.logic";
 import type { ResolvedSettingsScope } from "./settingsScope";
 
 export type SettingsPath =
+  | "/settings/account"
   | "/settings/projects"
   | "/settings/general"
   | "/settings/diagnostics"
@@ -97,13 +98,14 @@ export interface SettingsSearchAvailability {
 }
 
 export const SETTINGS_SECTION_LABELS: Readonly<Record<SettingsPath, string>> = {
+  "/settings/account": msg("Account"),
   "/settings/diagnostics": msg("Diagnostics"),
   "/settings/projects": msg("Projects"),
   "/settings/general": msg("General"),
   "/settings/appearance": msg("Appearance"),
   "/settings/chat": msg("Chat"),
   "/settings/diffs": msg("Diffs & pull requests"),
-  "/settings/keybindings": msg("Keybindings"),
+  "/settings/keybindings": msg("Shortcuts"),
   "/settings/snap-shot": msg("SnapShots"),
   "/settings/providers": msg("Providers"),
   "/settings/threads": msg("Threads"),
@@ -137,45 +139,26 @@ type SettingsNavGroup = {
   readonly paths: ReadonlyArray<SettingsPath>;
 };
 
-/** Sidebar order. A group with a hidden heading is set apart on screen by space alone. */
+/** Sidebar order: a single, flat list of the core settings sections. */
 const ALL_SETTINGS_NAV_GROUPS: ReadonlyArray<SettingsNavGroup> = [
   {
-    heading: msg("Preferences"),
+    heading: msg("Settings"),
     headingHidden: true,
     paths: [
+      "/settings/account",
       "/settings/general",
       "/settings/appearance",
       "/settings/chat",
-      "/settings/diffs",
+      "/settings/providers",
       "/settings/keybindings",
       "/settings/voice",
-      "/settings/snap-shot",
     ],
-  },
-  {
-    heading: msg("Agents"),
-    paths: ["/settings/providers", "/settings/threads", "/settings/browser"],
-  },
-  {
-    heading: msg("Code"),
-    paths: ["/settings/projects", "/settings/source-control", "/settings/worktrees"],
-  },
-  {
-    heading: msg("Connections"),
-    paths: ["/settings/secrets"],
   },
 ];
 
-const SETTINGS_NAV_GROUPS_WITHOUT_SECRETS = ALL_SETTINGS_NAV_GROUPS.map((group) => ({
-  ...group,
-  paths: group.paths.filter((path) => path !== "/settings/secrets"),
-})).filter((group) => group.paths.length > 0);
-
-/** Sidebar groups; Secrets shows only when some environment's server enables secret providers. */
-export function settingsNavGroups(hasSecretProvidersEnvironment: boolean) {
-  return hasSecretProvidersEnvironment
-    ? ALL_SETTINGS_NAV_GROUPS
-    : SETTINGS_NAV_GROUPS_WITHOUT_SECRETS;
+/** Returns the simplified settings sidebar navigation. */
+export function settingsNavGroups(_hasSecretProvidersEnvironment: boolean) {
+  return ALL_SETTINGS_NAV_GROUPS;
 }
 
 export function keybindingSearchAnchorId<Command extends KeybindingCommand>(command: Command) {
@@ -358,7 +341,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "diff-color-scheme",
     title: msg("Diff colors"),
-    to: "/settings/diffs",
+    to: "/settings/appearance",
     searchTerms: [
       msg("red green blue orange additions deletions changes counts palette colorblind"),
     ],
@@ -786,25 +769,25 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "hide-whitespace-changes",
     title: msg("Hide whitespace changes"),
-    to: "/settings/diffs",
+    to: "/settings/chat",
     searchTerms: [msg("diff ignore spaces edits default")],
   },
   {
     id: "default-diff-file-state",
     title: msg("Default diff file state"),
-    to: "/settings/diffs",
+    to: "/settings/chat",
     searchTerms: [msg("collapsed expanded collapse expand files pull request pr code tab")],
   },
   {
     id: "diff-layout",
     title: msg("Diff layout"),
-    to: "/settings/diffs",
+    to: "/settings/chat",
     searchTerms: [msg("stacked split side by side unified inline view")],
   },
   {
     id: "proactive-panels",
     title: msg("Open pull requests and changes panels proactively"),
-    to: "/settings/diffs",
+    to: "/settings/chat",
     searchTerms: [
       msg("proactive automatically open diff pull request pr right panel agent completion"),
     ],
@@ -976,7 +959,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "cli-command",
-    title: msg("t3 command"),
+    title: msg("von command"),
     to: "/settings/about",
     searchTerms: [msg("cli terminal shell path install command line")],
     desktopOnly: true,
@@ -1221,8 +1204,8 @@ export const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "pull-request-links-open-in-app",
-    title: msg("Open pull requests in T3 Code"),
-    to: "/settings/diffs",
+    title: msg("Open pull requests in Von"),
+    to: "/settings/chat",
     searchTerms: [
       `pr commit links ${SOURCE_CONTROL_HOST_LABELS} browser external click default pull request view panel`,
     ],
@@ -1524,6 +1507,7 @@ export type SettingsSearchItemId = (typeof SETTINGS_SEARCH_ITEMS)[number]["id"];
 const SEARCH_ITEMS_BY_ID = new Map(SETTINGS_SEARCH_ITEMS.map((item) => [item.id, item] as const));
 
 const SETTINGS_CATEGORY_SCOPES: Readonly<Record<SettingsPath, SettingsSearchScope | null>> = {
+  "/settings/account": null,
   "/settings/diagnostics": "environment",
   "/settings/projects": "project",
   "/settings/general": null,
@@ -1711,6 +1695,13 @@ function titleMatchRank(title: string, query: string, queryTokens: ReadonlyArray
 }
 
 const HIDDEN_SETTINGS_PATHS: ReadonlySet<SettingsPath> = new Set([
+  "/settings/diffs",
+  "/settings/snap-shot",
+  "/settings/threads",
+  "/settings/browser",
+  "/settings/source-control",
+  "/settings/worktrees",
+  "/settings/secrets",
   "/settings/devices",
   "/settings/scheduled-tasks",
   "/settings/connections",
@@ -1720,6 +1711,27 @@ const HIDDEN_SETTINGS_PATHS: ReadonlySet<SettingsPath> = new Set([
   "/settings/about",
   "/settings/archived",
 ]);
+
+const HIDDEN_SETTING_IDS: ReadonlySet<string> = new Set([
+  "math-rendering",
+  "composer-context",
+  "skills-in-slash-menu",
+  "browser-search-engine",
+  "environment-identification",
+  "setting-appearance-contrast",
+  "setting-glass-opacity",
+  "project-grouping",
+  "working-shelf",
+  "unpin-confirmation",
+  "archive-confirmation",
+  "effort-display",
+  "panel-animations",
+  "thread-details-items",
+]);
+
+export function isSettingVisibleInSearch(item: SettingsSearchItem): boolean {
+  return !HIDDEN_SETTINGS_PATHS.has(item.to) && !HIDDEN_SETTING_IDS.has(item.id);
+}
 
 export function searchSettings(
   query: string,
@@ -1731,7 +1743,7 @@ export function searchSettings(
   const queryTokens = normalizedQuery.split(" ");
 
   return settingsForThisPlatform(items)
-    .filter((item) => !HIDDEN_SETTINGS_PATHS.has(item.to))
+    .filter(isSettingVisibleInSearch)
     .flatMap((item, index) => {
       const title = normalizeSearchText(decodeMsg(item.title));
       // The title as displayed, so search also works in the active language.

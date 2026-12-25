@@ -3,9 +3,10 @@ import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
 import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
-import type * as React from "react";
+import * as React from "react";
 
 import { cn } from "~/lib/utils";
+import { renderClosingPositioner } from "./closing-positioner";
 
 const Select = SelectPrimitive.Root;
 
@@ -46,13 +47,15 @@ function SelectTrigger({
   VariantProps<typeof selectTriggerVariants> & { icon?: React.ReactNode }) {
   return (
     <SelectPrimitive.Trigger
-      className={cn(selectTriggerVariants({ size, variant }), className)}
+      className={cn("group/select-trigger", selectTriggerVariants({ size, variant }), className)}
       data-slot="select-trigger"
       {...props}
     >
       {children}
       <SelectPrimitive.Icon data-slot="select-icon">
-        {icon ?? <ChevronDownIcon className="-me-1 size-3.5 opacity-70" />}
+        {icon ?? (
+          <ChevronDownIcon className="-me-1 size-3.5 opacity-70 transition-transform duration-150 ease-out group-hover/select-trigger:translate-y-0.5 group-data-popup-open/select-trigger:translate-y-0 group-data-popup-open/select-trigger:rotate-180" />
+        )}
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   );
@@ -95,6 +98,110 @@ function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
   );
 }
 
+function SlidingSelectList({
+  className,
+  children,
+}: {
+  className?: SelectPrimitive.Popup.Props["className"];
+  children: React.ReactNode;
+}) {
+  const listRef = React.useRef<HTMLDivElement | null>(null);
+  const [indicator, setIndicator] = React.useState<{
+    readonly top: number;
+    readonly height: number;
+    readonly visible: boolean;
+    readonly glide: boolean;
+  }>({ top: 0, height: 0, visible: false, glide: false });
+
+  const syncToItem = (item: HTMLElement | null) => {
+    const list = listRef.current;
+    if (!list || !item || !list.contains(item)) {
+      setIndicator((prev) => (prev.visible ? { ...prev, visible: false, glide: false } : prev));
+      return;
+    }
+    const listRect = list.getBoundingClientRect();
+    const itemRect = item.getBoundingClientRect();
+    const top = itemRect.top - listRect.top + list.scrollTop;
+    const height = itemRect.height;
+    setIndicator((prev) =>
+      prev.visible && prev.top === top && prev.height === height
+        ? prev
+        : { top, height, visible: true, glide: prev.visible },
+    );
+  };
+
+  // oxlint-disable-next-line deckcode/no-unreasoned-state-sync -- tracks Base UI's data-highlighted attribute so the hover pill glides on keyboard navigation
+  React.useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const syncHighlighted = () => {
+      const item = list.querySelector<HTMLElement>('[data-slot="select-item"][data-highlighted]');
+      if (!item) {
+        setIndicator((prev) => (prev.visible ? { ...prev, visible: false, glide: false } : prev));
+        return;
+      }
+      const listRect = list.getBoundingClientRect();
+      const itemRect = item.getBoundingClientRect();
+      const top = itemRect.top - listRect.top + list.scrollTop;
+      const height = itemRect.height;
+      setIndicator((prev) =>
+        prev.visible && prev.top === top && prev.height === height
+          ? prev
+          : { top, height, visible: true, glide: prev.visible },
+      );
+    };
+    const observer = new MutationObserver(syncHighlighted);
+    observer.observe(list, {
+      attributes: true,
+      attributeFilter: ["data-highlighted"],
+      subtree: true,
+    });
+    const raf = window.requestAnimationFrame(syncHighlighted);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      observer.disconnect();
+    };
+  }, []);
+
+  return (
+    <SelectPrimitive.List
+      ref={listRef}
+      className={cn(
+        "relative max-h-(--available-height) overflow-y-auto p-1",
+        typeof className === "string" ? className : undefined,
+      )}
+      data-slot="select-list"
+      onPointerMove={(event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const item = target.closest<HTMLElement>('[data-slot="select-item"]');
+        if (item && !item.hasAttribute("data-disabled")) {
+          syncToItem(item);
+        }
+      }}
+      onPointerLeave={() => {
+        setIndicator((prev) => (prev.visible ? { ...prev, visible: false, glide: false } : prev));
+      }}
+    >
+      <div
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none absolute inset-x-1 top-0 rounded-sm bg-accent motion-reduce:transition-none",
+          indicator.glide
+            ? "transition-[transform,height,opacity] duration-180 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            : "transition-opacity duration-120 ease-out",
+        )}
+        style={{
+          height: indicator.height,
+          opacity: indicator.visible ? 1 : 0,
+          transform: `translateY(${indicator.top}px)`,
+        }}
+      />
+      {children}
+    </SelectPrimitive.List>
+  );
+}
+
 function SelectPopup({
   className,
   children,
@@ -124,6 +231,7 @@ function SelectPopup({
         anchor={anchor}
         className="z-[130] select-none"
         data-slot="select-positioner"
+        render={renderClosingPositioner}
         side={side}
         sideOffset={sideOffset}
       >
@@ -145,12 +253,7 @@ function SelectPopup({
               matchTriggerWidth && "min-w-(--anchor-width)",
             )}
           >
-            <SelectPrimitive.List
-              className={cn("max-h-(--available-height) overflow-y-auto p-1", className)}
-              data-slot="select-list"
-            >
-              {children}
-            </SelectPrimitive.List>
+            <SlidingSelectList className={className}>{children}</SlidingSelectList>
           </div>
           <SelectPrimitive.ScrollDownArrow
             className="bottom-0 z-50 flex h-6 w-full cursor-default items-center justify-center before:pointer-events-none before:absolute before:inset-x-px before:bottom-px before:h-[200%] before:rounded-b-[calc(var(--radius-lg)-1px)] before:bg-linear-to-t before:from-50% before:from-popover"
@@ -175,7 +278,7 @@ function SelectItem({
   return (
     <SelectPrimitive.Item
       className={cn(
-        "flex min-h-8 in-data-[side=none]:min-w-[calc(var(--anchor-width)+1.25rem)] cursor-pointer items-center rounded-sm px-2 py-1 text-base outline-none data-selected:bg-foreground/[0.08] data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:opacity-64 sm:min-h-7 sm:text-sm [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "relative z-1 flex min-h-8 in-data-[side=none]:min-w-[calc(var(--anchor-width)+1.25rem)] cursor-pointer items-center rounded-sm px-2 py-1 text-base outline-none transition-colors duration-120 ease-out data-selected:bg-foreground/[0.08] data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-highlighted:text-accent-foreground data-disabled:opacity-64 sm:min-h-7 sm:text-sm [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className,
       )}
       data-slot="select-item"

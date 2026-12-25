@@ -32,19 +32,6 @@ export const supabaseAuthAtoms = {
       }),
   }),
 
-  signUp: createEnvironmentRpcCommand(connectionAtomRuntime, {
-    label: "supabaseAuth:signUp",
-    tag: WS_METHODS.supabaseAuthSignUp,
-    scheduler: commandScheduler,
-    onSettled: (target, registry) =>
-      Effect.sync(() => {
-        registry.refresh(sessionQuery({ environmentId: target.environmentId, input: {} }));
-        registry.refresh(
-          customizeAtoms.connectorsList({ environmentId: target.environmentId, input: {} }),
-        );
-      }),
-  }),
-
   sendEmailOtp: createEnvironmentRpcCommand(connectionAtomRuntime, {
     label: "supabaseAuth:sendEmailOtp",
     tag: WS_METHODS.supabaseAuthSendEmailOtp,
