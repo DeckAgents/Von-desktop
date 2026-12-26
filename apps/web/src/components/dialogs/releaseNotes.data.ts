@@ -72,6 +72,49 @@ export function resolveReleaseChangelogUrl(version: string): string {
 
 function getCuratedReleases(): Record<string, Omit<ReleaseNotesEntry, "changelogUrl">> {
   return {
+    "1.0.6": {
+      version: "1.0.6",
+      dateLabel: m(msg("December 2026")),
+      summary: m(
+        msg(
+          "Redesigned the message send flight into a quiet, fluid glide and rebuilt text streaming rendering so replies stay smooth on older CPU-only computers without sacrificing animation quality.",
+        ),
+      ),
+      items: [
+        {
+          title: m(msg("Smooth send flight animation")),
+          description: m(
+            msg(
+              "Sent messages now softly fade out of the composer and glide smoothly into place using GPU-composited Web Animations API, with StrictMode reliability fixes and full reduced-motion support.",
+            ),
+          ),
+        },
+        {
+          title: m(msg("Lightweight per-word streaming")),
+          description: m(
+            msg(
+              "Settled words fold back into plain merged text after their 180 ms ink fade so only actively fading words stay mounted as offset-keyed spans, cutting React reconciliation churn dramatically.",
+            ),
+          ),
+        },
+        {
+          title: m(msg("Zero mask-repaint streaming & shimmer")),
+          description: m(
+            msg(
+              "Replaced full-message alpha masking with a 14 px bottom gradient overlay, switched resize observers to non-flushing DOM updates, and rebuilt the shimmer sweep with compositor-only transforms.",
+            ),
+          ),
+        },
+        {
+          title: m(msg("Adaptive CPU-friendly pacing")),
+          description: m(
+            msg(
+              "Added incremental markdown block splitting, link-scan fast paths, and automatic frame-time tiering that throttles commits and softens blur on constrained CPUs while preserving smooth animations.",
+            ),
+          ),
+        },
+      ],
+    },
     "1.0.5": {
       version: "1.0.5",
       dateLabel: m(msg("December 2026")),

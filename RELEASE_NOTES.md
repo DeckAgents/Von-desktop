@@ -1,13 +1,13 @@
-## What's New in v1.0.5
+## What's New in v1.0.6
 
-### Redesigned Memory Layer
+### Smooth Send Flight Animation
 
-- **Replaced the legacy memory system:** Removed the old multi-table chat/project memory extractors, suggestion queues, profile editors, and 16 legacy RPCs, replacing them with a single clean local `memories` table (`132_DropLegacyMemory` + `133_Memory`).
-- **Simple, durable notebook:** Stores each memory as a crisp **Title** and one short **Memory** sentence. Automatically updates matching titles in place to avoid duplicates, blocks passwords/API keys/secrets, keeps project notes strictly isolated, and auto-expires unused unpinned auto-saved notes after 60 days while keeping pinned and user-written notes permanently.
-- **Live recall on every turn:** Feeds the top 12 most relevant notes (pinned first, then keyword match, then newest) into every message when Memory is enabled, plus three streamlined agent tools (`memory_search`, `memory_save`, `memory_delete`) and five focused RPCs (`memory.list`, `memory.save`, `memory.delete`, `memory.clear`, `memory.setEnabled`).
+- **Composer-to-bubble glide:** Messages now softly fade out from the composer and glide smoothly into place (`300ms` cubic ease-out with a subtle arc and gentle scale settle) using GPU-composited Web Animations API.
+- **Dev-mode StrictMode reliability:** Fixed `<React.StrictMode>` double-invocation handling so the flight and entrance animations play reliably on every send, with reduced-motion support preserved.
 
-### Dedicated Memory Settings Page
+### CPU-Friendly Text Streaming
 
-- **Standalone sidebar page:** Added **Memory** as its own top-level Settings section (`/settings/memory`) right under **Chat**, with sidebar icon and Settings search support.
-- **Clean two-column table:** Displays an **On/Off** switch, **Add**, **Forget all** (with confirmation), and a crisp **Title | Memory** table with hover actions to pin, edit, or delete notes.
-- **Animated empty state:** Features a bare brain icon, soft top glow, and a looping motion graphic showing a cursor filling out a Title and Memory row with a Save button that turns blue while writing and checks off once saved. Respects reduced-motion preferences.
+- **Far fewer React islands and DOM nodes:** Settled words now fold seamlessly back into plain merged text once their 180 ms fade finishes, leaving only the few actively fading words as offset-keyed spans without re-fading or remounting trailing links and code.
+- **Zero full-message mask repaints:** Replaced the streaming `mask-image` feather with a lightweight 14 px bottom gradient overlay and `contain: layout paint`, and skipped `flushSync` on DOM-only resize observers.
+- **Compositor-only shimmer sweep:** Rebuilt `OcShimmer` with a `transform` + counter-`transform` sliding window over a static mask band at the exact same 145 pt/s velocity and 85% intensity.
+- **Adaptive pacing & incremental parsing:** Throttled drip commits smoothly (~31 Hz normal, ~18 Hz on constrained CPUs) while flushing immediately at stream end, cached closed markdown blocks incrementally, skipped redundant link scans, and automatically softened glass blur when sustained slow frames are detected.
