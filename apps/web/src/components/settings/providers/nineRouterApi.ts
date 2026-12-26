@@ -153,9 +153,28 @@ export interface NineRouterOAuthSession {
 
 async function routerFetch<T>(
   path: string,
-  init?: { readonly method?: string; readonly body?: unknown; readonly signal?: AbortSignal },
+  init?: {
+    readonly method?: string;
+    readonly body?: unknown;
+    readonly searchParams?: Record<string, string>;
+    readonly signal?: AbortSignal;
+  },
 ): Promise<T> {
-  const url = resolvePrimaryEnvironmentHttpUrl(path);
+  const qIndex = path.indexOf("?");
+  const pathname = qIndex >= 0 ? path.slice(0, qIndex) : path;
+  const mergedParams: Record<string, string> = {};
+  if (qIndex >= 0) {
+    for (const [k, v] of new URLSearchParams(path.slice(qIndex + 1))) {
+      mergedParams[k] = v;
+    }
+  }
+  if (init?.searchParams) {
+    Object.assign(mergedParams, init.searchParams);
+  }
+  const url = resolvePrimaryEnvironmentHttpUrl(
+    pathname,
+    Object.keys(mergedParams).length > 0 ? mergedParams : undefined,
+  );
   const headers: Record<string, string> = {};
   const token = await readDesktopPrimaryBearerToken().catch(() => null);
   if (token) {
@@ -198,7 +217,8 @@ export const nineRouterApi = {
   restart: () => routerFetch<NineRouterStatus>("/api/nine-router/restart", { method: "POST" }),
   getCatalog: (refresh = false) =>
     routerFetch<NineRouterCatalogResponse>(
-      `/api/nine-router/catalog${refresh ? "?refresh=1" : ""}`,
+      "/api/nine-router/catalog",
+      refresh ? { searchParams: { refresh: "1" } } : undefined,
     ),
   getProviders: () =>
     routerFetch<{
@@ -264,11 +284,13 @@ export const nineRouterApi = {
       { method: "POST" },
     ),
   getModels: (options?: { readonly kind?: string; readonly refresh?: boolean }) => {
-    const params = new URLSearchParams();
-    if (options?.kind) params.set("kind", options.kind);
-    if (options?.refresh) params.set("refresh", "1");
-    const qs = params.toString();
-    return routerFetch<NineRouterModelsResponse>(`/api/nine-router/models${qs ? `?${qs}` : ""}`);
+    const searchParams: Record<string, string> = {};
+    if (options?.kind) searchParams.kind = options.kind;
+    if (options?.refresh) searchParams.refresh = "1";
+    return routerFetch<NineRouterModelsResponse>(
+      "/api/nine-router/models",
+      Object.keys(searchParams).length > 0 ? { searchParams } : undefined,
+    );
   },
   refreshModels: (kind?: string) =>
     routerFetch<NineRouterModelsResponse>("/api/nine-router/models/refresh", {
@@ -291,7 +313,8 @@ export const nineRouterApi = {
     ),
   getOAuthStatus: (provider: string, sessionId?: string) =>
     routerFetch<NineRouterOAuthSession>(
-      `/api/nine-router/oauth/${encodeURIComponent(provider)}/status${sessionId ? `?sessionId=${encodeURIComponent(sessionId)}` : ""}`,
+      `/api/nine-router/oauth/${encodeURIComponent(provider)}/status`,
+      sessionId ? { searchParams: { sessionId } } : undefined,
     ),
   completeOAuth: (
     provider: string,
