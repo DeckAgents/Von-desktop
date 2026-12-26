@@ -6,7 +6,12 @@ import {
   providerInstanceInitials,
 } from "@von/client-runtime/state/provider-instance-display";
 
-import { ProviderDriverKind } from "@von/contracts";
+import {
+  isNineRouterInstanceId,
+  NINE_ROUTER_INSTANCE_PREFIX,
+  ProviderDriverKind,
+  type ProviderInstanceId,
+} from "@von/contracts";
 import {
   AnthropicIcon,
   AntigravityIcon,
@@ -18,6 +23,7 @@ import {
 } from "../../common/Icons";
 
 import { cn } from "~/lib/utils";
+import { NineRouterProviderIcon } from "../../settings/providers/NineRouterProviderIcon";
 import { providerClients } from "../../settings/providers/providerDriverMeta";
 import { ProviderPackageIcon } from "./ProviderPackageIcon";
 import {
@@ -87,6 +93,7 @@ export function resolveProviderInstanceAcpRegistryIconUrl(input: {
 }
 
 export const ProviderInstanceIcon = memo(function ProviderInstanceIcon(props: {
+  instanceId?: ProviderInstanceId | undefined;
   driverKind: ProviderDriverKind;
   displayName: string;
   accentColor?: string | undefined;
@@ -113,8 +120,12 @@ export const ProviderInstanceIcon = memo(function ProviderInstanceIcon(props: {
   const badgeContent = props.badgeContent ?? "initials";
   const iconClassName = cn(props.size === "compact" && "size-3.5", props.iconClassName);
   const isAcpRegistry = props.driverKind === "acpRegistry";
+  const nineRouterProviderId =
+    props.instanceId && isNineRouterInstanceId(props.instanceId)
+      ? String(props.instanceId).slice(NINE_ROUTER_INSTANCE_PREFIX.length)
+      : null;
   // A custom OpenAI-compatible endpoint has no brand: show its name, marked with the protocol.
-  const isCustomEndpoint = props.driverKind === "openaiCompatible";
+  const isCustomEndpoint = props.driverKind === "openaiCompatible" && nineRouterProviderId === null;
   const acpRegistryIconUrl = resolveProviderInstanceAcpRegistryIconUrl({
     driverKind: props.driverKind,
     agentId: props.acpRegistryAgentId,
@@ -130,7 +141,14 @@ export const ProviderInstanceIcon = memo(function ProviderInstanceIcon(props: {
       style={accentStyle}
       data-provider-accent-color={accentColor}
     >
-      {isAcpRegistry ? (
+      {nineRouterProviderId !== null ? (
+        <NineRouterProviderIcon
+          providerId={nineRouterProviderId}
+          name={props.displayName}
+          color={accentColor}
+          className={cn("size-5 shrink-0", iconClassName)}
+        />
+      ) : isAcpRegistry ? (
         <AcpRegistryAgentIcon
           className={cn("size-5 rounded-none bg-transparent", iconClassName)}
           fallbackClassName="size-full"

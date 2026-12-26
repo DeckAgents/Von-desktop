@@ -49,6 +49,7 @@ import {
   PreviewZoomFactor,
 } from "./preview.ts";
 import {
+  isNineRouterInstanceId,
   ProviderInstanceConfig,
   ProviderInstanceId,
   ProviderDriverKind,
@@ -1784,7 +1785,9 @@ export const resolveProviderInstanceEnabled = (
 };
 
 export const resolveProjectProviderInstanceEnabled = (
-  settings: Pick<ServerSettings, "providerInstances" | "projectSettingsOverrides">,
+  settings: Pick<ServerSettings, "providerInstances" | "projectSettingsOverrides"> & {
+    readonly nativeAiLoopEnabled?: boolean;
+  },
   projectId: ProjectId | null,
   instanceId: ProviderInstanceId,
 ): boolean => {
@@ -1796,9 +1799,12 @@ export const resolveProjectProviderInstanceEnabled = (
   const instanceConfig = Object.hasOwn(settings.providerInstances, instanceId)
     ? settings.providerInstances[instanceId]
     : undefined;
-  return instanceConfig !== undefined
-    ? resolveProviderInstanceEnabled(instanceConfig)
-    : isUnconfiguredDefaultInstanceEnabled(instanceId);
+  if (instanceConfig !== undefined) return resolveProviderInstanceEnabled(instanceConfig);
+  // Loop mode synthesizes connected 9Router providers dynamically as `nr-*` instances.
+  if (settings.nativeAiLoopEnabled === true && isNineRouterInstanceId(instanceId)) {
+    return true;
+  }
+  return isUnconfiguredDefaultInstanceEnabled(instanceId);
 };
 
 /** The text generator a selection names, if any; it takes precedence over a provider instance. */

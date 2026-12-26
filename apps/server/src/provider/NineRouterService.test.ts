@@ -5,7 +5,13 @@ import * as NodeHttp from "node:http";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 
-import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@von/contracts";
+import {
+  DEFAULT_SERVER_SETTINGS,
+  ProjectId,
+  ProviderInstanceId,
+  resolveProjectProviderInstanceEnabled,
+  type ServerSettings,
+} from "@von/contracts";
 import * as Effect from "effect/Effect";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -523,5 +529,63 @@ process.on("SIGTERM", () => server.close(() => process.exit(0)));
       NodeFS.rmSync(tmp, { recursive: true, force: true });
       NodeFS.rmSync(vendorTmp, { recursive: true, force: true });
     }
+  });
+
+  it("enables synthesized nr-* instances only when nativeAiLoopEnabled is ON and honors overrides", () => {
+    const projectId = ProjectId.make("proj-1");
+    const nrAntigravity = ProviderInstanceId.make("nr-antigravity");
+    const legacyAntigravity = ProviderInstanceId.make("antigravity");
+
+    // Feature OFF: nr-* stays disabled, legacy defaults untouched
+    expect(
+      resolveProjectProviderInstanceEnabled(
+        { ...DEFAULT_SERVER_SETTINGS, nativeAiLoopEnabled: false },
+        projectId,
+        nrAntigravity,
+      ),
+    ).toBe(false);
+    expect(
+      resolveProjectProviderInstanceEnabled(
+        { ...DEFAULT_SERVER_SETTINGS, nativeAiLoopEnabled: false },
+        projectId,
+        legacyAntigravity,
+      ),
+    ).toBe(false);
+
+    // Feature ON: synthesized nr-* instances are enabled by default
+    expect(
+      resolveProjectProviderInstanceEnabled(
+        { ...DEFAULT_SERVER_SETTINGS, nativeAiLoopEnabled: true },
+        projectId,
+        nrAntigravity,
+      ),
+    ).toBe(true);
+    // Unconfigured non-nr-* providers stay governed by legacy defaults
+    expect(
+      resolveProjectProviderInstanceEnabled(
+        { ...DEFAULT_SERVER_SETTINGS, nativeAiLoopEnabled: true },
+        projectId,
+        legacyAntigravity,
+      ),
+    ).toBe(false);
+
+    // Project override can still explicitly disable an nr-* instance
+    expect(
+      resolveProjectProviderInstanceEnabled(
+        {
+          ...DEFAULT_SERVER_SETTINGS,
+          nativeAiLoopEnabled: true,
+          projectSettingsOverrides: {
+            [projectId]: {
+              providerInstances: {
+                [nrAntigravity]: { enabled: false },
+              },
+            },
+          },
+        },
+        projectId,
+        nrAntigravity,
+      ),
+    ).toBe(false);
   });
 });

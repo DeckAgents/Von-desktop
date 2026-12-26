@@ -106,3 +106,8 @@ export type ProviderInstanceConfigMap = typeof ProviderInstanceConfigMap.Type;
 /** Driver-kind ids keep stored selections routable without migration. */
 export const defaultInstanceIdForDriver = (driver: ProviderDriverKind): ProviderInstanceId =>
   ProviderInstanceId.make(driver);
+
+export const NINE_ROUTER_INSTANCE_PREFIX = "nr-";
+
+export const isNineRouterInstanceId = (instanceId: string | ProviderInstanceId): boolean =>
+  String(instanceId).startsWith(NINE_ROUTER_INSTANCE_PREFIX);

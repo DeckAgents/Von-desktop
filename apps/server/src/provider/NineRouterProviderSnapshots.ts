@@ -4,6 +4,8 @@
 // tooltips work seamlessly when `nativeAiLoopEnabled === true`.
 
 import {
+  isNineRouterInstanceId,
+  NINE_ROUTER_INSTANCE_PREFIX,
   ProviderDriverKind,
   ProviderInstanceId,
   type ServerProvider,
@@ -16,11 +18,7 @@ import * as Effect from "effect/Effect";
 import type { NineRouterCatalogProvider } from "./NineRouterCatalog.ts";
 import type { NineRouterServiceShape } from "./NineRouterService.ts";
 
-export const NINE_ROUTER_INSTANCE_PREFIX = "nr-";
-
-export function isNineRouterInstanceId(instanceId: string | ProviderInstanceId): boolean {
-  return String(instanceId).startsWith(NINE_ROUTER_INSTANCE_PREFIX);
-}
+export { isNineRouterInstanceId, NINE_ROUTER_INSTANCE_PREFIX };
 
 export function nineRouterInstanceIdForProvider(providerId: string): ProviderInstanceId {
   const sanitized = providerId
