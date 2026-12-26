@@ -259,6 +259,7 @@ export function NineRouterProvidersPanel({
   const beginOAuthFlow = async (
     provider: NineRouterCatalogProvider,
     existingConnection: NineRouterConnection | null,
+    oauthMeta?: Record<string, string>,
   ) => {
     cancelActiveOAuth();
     setOauthStarting(true);
@@ -271,10 +272,10 @@ export function NineRouterProvidersPanel({
       mode: "oauth",
     });
     try {
-      const session = await nineRouterApi.startOAuth(
-        provider.id,
-        existingConnection?.id ? { reconnectConnectionId: existingConnection.id } : {},
-      );
+      const session = await nineRouterApi.startOAuth(provider.id, {
+        ...(existingConnection?.id ? { reconnectConnectionId: existingConnection.id } : {}),
+        ...(oauthMeta && Object.keys(oauthMeta).length > 0 ? { oauthMeta } : {}),
+      });
       setOauthSession(session);
       setOauthStarting(false);
       activeOAuthRef.current = { provider: provider.id, sessionId: session.sessionId };
@@ -313,7 +314,12 @@ export function NineRouterProvidersPanel({
     existingConnection: NineRouterConnection | null = null,
   ) => {
     const mode = primaryAuthMode(provider);
-    if (mode === "oauth") {
+    if (
+      mode === "oauth" &&
+      provider.oauthFlow !== "import_token" &&
+      provider.id !== "cursor" &&
+      provider.id !== "gitlab"
+    ) {
       void beginOAuthFlow(provider, existingConnection);
       return;
     }
@@ -589,8 +595,8 @@ export function NineRouterProvidersPanel({
                     oauthSession={oauthSession}
                     oauthStarting={oauthStarting}
                     oauthError={oauthError}
-                    onRetryOAuth={() =>
-                      void beginOAuthFlow(selectedDetail.provider, selectedDetail.connection)
+                    onRetryOAuth={(meta) =>
+                      void beginOAuthFlow(selectedDetail.provider, selectedDetail.connection, meta)
                     }
                     onManualOAuthComplete={(input) =>
                       handleManualOAuthComplete(selectedDetail.provider, input)

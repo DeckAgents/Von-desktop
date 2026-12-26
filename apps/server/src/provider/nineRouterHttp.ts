@@ -167,6 +167,79 @@ const webLoginRoute = HttpRouter.add(
   }).pipe(Effect.catch((res) => Effect.succeed(res))),
 );
 
+const getWebLoginStatusRoute = HttpRouter.add(
+  "GET",
+  "/api/nine-router/providers/web-login",
+  Effect.gen(function* () {
+    yield* authorize(AuthProvidersManageScope);
+    const request = yield* HttpServerRequest.HttpServerRequest;
+    const provider = getQueryParam(request, "provider") ?? "";
+    if (!provider.trim()) return jsonError(400, "provider is required");
+    const nineRouter = yield* NineRouterService;
+    const data = yield* nineRouter
+      .getWebLoginStatus(provider.trim())
+      .pipe(Effect.mapError(mapRouterError));
+    if (data["status"] === "success") {
+      yield* triggerProviderRegistryRefresh;
+    }
+    return HttpServerResponse.jsonUnsafe(data);
+  }).pipe(Effect.catch((res) => Effect.succeed(res))),
+);
+
+const cancelWebLoginRoute = HttpRouter.add(
+  "POST",
+  "/api/nine-router/providers/web-login/cancel",
+  Effect.gen(function* () {
+    yield* authorize(AuthProvidersManageScope);
+    const request = yield* HttpServerRequest.HttpServerRequest;
+    const body = yield* readJsonBody(request);
+    const provider = typeof body["provider"] === "string" ? body["provider"].trim() : "";
+    if (!provider) return jsonError(400, "provider is required");
+    const nineRouter = yield* NineRouterService;
+    const data = yield* nineRouter.cancelWebLogin(provider).pipe(Effect.mapError(mapRouterError));
+    return HttpServerResponse.jsonUnsafe(data);
+  }).pipe(Effect.catch((res) => Effect.succeed(res))),
+);
+
+const cursorAutoImportRoute = HttpRouter.add(
+  "POST",
+  "/api/nine-router/oauth/cursor/auto-import",
+  Effect.gen(function* () {
+    yield* authorize(AuthProvidersManageScope);
+    const nineRouter = yield* NineRouterService;
+    const data = yield* nineRouter.autoImportCursor().pipe(Effect.mapError(mapRouterError));
+    return HttpServerResponse.jsonUnsafe(data);
+  }).pipe(Effect.catch((res) => Effect.succeed(res))),
+);
+
+const cursorImportRoute = HttpRouter.add(
+  "POST",
+  "/api/nine-router/oauth/cursor/import",
+  Effect.gen(function* () {
+    yield* authorize(AuthProvidersManageScope);
+    const request = yield* HttpServerRequest.HttpServerRequest;
+    const body = yield* readJsonBody(request);
+    const nineRouter = yield* NineRouterService;
+    const data = yield* nineRouter.importCursor(body).pipe(Effect.mapError(mapRouterError));
+    yield* triggerProviderRegistryRefresh;
+    return HttpServerResponse.jsonUnsafe(data);
+  }).pipe(Effect.catch((res) => Effect.succeed(res))),
+);
+
+const gitlabPatRoute = HttpRouter.add(
+  "POST",
+  "/api/nine-router/oauth/gitlab/pat",
+  Effect.gen(function* () {
+    yield* authorize(AuthProvidersManageScope);
+    const request = yield* HttpServerRequest.HttpServerRequest;
+    const body = yield* readJsonBody(request);
+    const nineRouter = yield* NineRouterService;
+    const data = yield* nineRouter.gitlabPat(body).pipe(Effect.mapError(mapRouterError));
+    yield* triggerProviderRegistryRefresh;
+    return HttpServerResponse.jsonUnsafe(data);
+  }).pipe(Effect.catch((res) => Effect.succeed(res))),
+);
+
 const testProviderRoute = HttpRouter.add(
   "POST",
   "/api/nine-router/providers/:id/test",
@@ -490,6 +563,11 @@ export const routeLayer = Layer.mergeAll(
   createProviderRoute,
   validateProviderRoute,
   webLoginRoute,
+  getWebLoginStatusRoute,
+  cancelWebLoginRoute,
+  cursorAutoImportRoute,
+  cursorImportRoute,
+  gitlabPatRoute,
   testProviderRoute,
   deleteProviderRoute,
   getProviderModelsRoute,

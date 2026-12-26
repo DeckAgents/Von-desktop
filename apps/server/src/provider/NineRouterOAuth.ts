@@ -72,9 +72,14 @@ interface InternalOAuthSession {
   proxyStarted: boolean;
   proxyStopped: boolean;
   pollCancelled: boolean;
+  exchanging: boolean;
+  consecutivePollErrors: number;
   callbackServer: NodeHttp.Server | null;
   pollTimer: ReturnType<typeof setTimeout> | null;
 }
+
+const STATE_OPTIONAL_OAUTH_PROVIDERS = new Set(["cline", "clinepass"]);
+const MAX_CONSECUTIVE_POLL_ERRORS = 3;
 
 export type RouterApiFn = (
   path: string,
@@ -142,11 +147,26 @@ function toSnapshot(session: InternalOAuthSession): OAuthSessionSnapshot {
 
 export class NineRouterOAuthManager {
   private readonly routerApi: RouterApiFn;
+  private readonly onConnected?: ((connectionId: string | undefined) => void) | undefined;
   private readonly sessionsByProvider = new Map<string, InternalOAuthSession>();
   private readonly sessionsById = new Map<string, InternalOAuthSession>();
 
-  constructor(routerApi: RouterApiFn) {
+  constructor(
+    routerApi: RouterApiFn,
+    options?: { readonly onConnected?: ((connectionId: string | undefined) => void) | undefined },
+  ) {
     this.routerApi = routerApi;
+    this.onConnected = options?.onConnected;
+  }
+
+  private notifyConnected(session: InternalOAuthSession): void {
+    const id =
+      typeof session.connection?.["id"] === "string" ? session.connection["id"] : undefined;
+    try {
+      this.onConnected?.(id);
+    } catch {
+      /* best-effort cache/model refresh */
+    }
   }
 
   private async cleanupSession(session: InternalOAuthSession): Promise<void> {
@@ -223,6 +243,11 @@ export class NineRouterOAuthManager {
     const provider = input.provider.trim();
     const sessionId = `oauth_${NodeCrypto.randomUUID()}`;
 
+    if (provider === "cursor") {
+      throw new Error(
+        "Cursor uses local token import instead of browser OAuth. Use Import from Cursor or paste your token.",
+      );
+    }
     if (DEVICE_CODE_OAUTH_PROVIDERS.has(provider)) {
       return this.startDeviceCodeFlow(sessionId, provider, input);
     }
@@ -292,6 +317,8 @@ export class NineRouterOAuthManager {
       proxyStarted: false,
       proxyStopped: false,
       pollCancelled: false,
+      exchanging: false,
+      consecutivePollErrors: 0,
       callbackServer: null,
       pollTimer: null,
     };
@@ -348,8 +375,10 @@ export class NineRouterOAuthManager {
           });
           if (session.pollCancelled) return;
           if (res["success"]) {
+            session.consecutivePollErrors = 0;
             session.status = "done";
             session.connection = (res["connection"] as Record<string, unknown>) ?? null;
+            this.notifyConnected(session);
             void this.cleanupSession(session);
             return;
           }
@@ -363,15 +392,32 @@ export class NineRouterOAuthManager {
             void this.cleanupSession(session);
             return;
           }
+          if (errCode === "poll_failed") {
+            session.consecutivePollErrors += 1;
+            if (session.consecutivePollErrors >= MAX_CONSECUTIVE_POLL_ERRORS) {
+              session.status = "error";
+              session.error =
+                typeof res["errorDescription"] === "string"
+                  ? res["errorDescription"]
+                  : "Authorization polling failed repeatedly. Please try again.";
+              void this.cleanupSession(session);
+              return;
+            }
+          } else {
+            session.consecutivePollErrors = 0;
+          }
           if (errCode === "slow_down") {
             intervalSec = Math.min(intervalSec + 5, 30);
           }
         } catch (err) {
           if (session.pollCancelled) return;
-          session.status = "error";
-          session.error = err instanceof Error ? err.message : String(err);
-          void this.cleanupSession(session);
-          return;
+          session.consecutivePollErrors += 1;
+          if (session.consecutivePollErrors >= MAX_CONSECUTIVE_POLL_ERRORS) {
+            session.status = "error";
+            session.error = err instanceof Error ? err.message : String(err);
+            void this.cleanupSession(session);
+            return;
+          }
         }
         scheduleTick();
       }, intervalSec * 1000);
@@ -407,6 +453,8 @@ export class NineRouterOAuthManager {
       proxyStarted: true,
       proxyStopped: false,
       pollCancelled: false,
+      exchanging: false,
+      consecutivePollErrors: 0,
       callbackServer: null,
       pollTimer: null,
     };
@@ -454,6 +502,8 @@ export class NineRouterOAuthManager {
       proxyStarted: true,
       proxyStopped: false,
       pollCancelled: false,
+      exchanging: false,
+      consecutivePollErrors: 0,
       callbackServer: null,
       pollTimer: null,
     };
@@ -461,7 +511,7 @@ export class NineRouterOAuthManager {
 
     try {
       const params = new URLSearchParams({ redirect_uri: startData["callbackUrl"] });
-      if (input.reconnectConnectionId) params.set("force_consent", "1");
+      if (input.reconnectConnectionId) params.set("forceConsent", "1");
       if (input.oauthMeta) {
         for (const [k, v] of Object.entries(input.oauthMeta)) {
           if (v) params.set(k, v);
@@ -540,6 +590,8 @@ export class NineRouterOAuthManager {
       proxyStarted: false,
       proxyStopped: false,
       pollCancelled: false,
+      exchanging: false,
+      consecutivePollErrors: 0,
       callbackServer: null,
       pollTimer: null,
     };
@@ -628,6 +680,8 @@ export class NineRouterOAuthManager {
       proxyStarted: false,
       proxyStopped: false,
       pollCancelled: false,
+      exchanging: false,
+      consecutivePollErrors: 0,
       callbackServer: server,
       pollTimer: null,
     };
@@ -658,7 +712,20 @@ export class NineRouterOAuthManager {
           res.end(callbackResultHtml(false, "Missing authorization code in callback."));
           return;
         }
-        if (provider === "antigravity" && session.state && state !== session.state) {
+        if (session.exchanging || session.status !== "waiting") {
+          res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+          res.end(
+            callbackResultHtml(
+              session.status === "done",
+              session.status === "done"
+                ? `${provider} is already connected.`
+                : "Sign-in is already being processed.",
+            ),
+          );
+          return;
+        }
+        const stateRequired = !STATE_OPTIONAL_OAUTH_PROVIDERS.has(provider);
+        if (session.state && ((state && state !== session.state) || (stateRequired && !state))) {
           const msg = "This callback does not match the active sign-in attempt.";
           session.status = "error";
           session.error = msg;
@@ -721,7 +788,9 @@ export class NineRouterOAuthManager {
               email: res["email"],
             };
           }
+          session.consecutivePollErrors = 0;
           session.status = "done";
+          this.notifyConnected(session);
           void this.cleanupSession(session);
           return;
         }
@@ -731,8 +800,15 @@ export class NineRouterOAuthManager {
           void this.cleanupSession(session);
           return;
         }
-      } catch {
-        /* keep polling until timeout */
+        session.consecutivePollErrors = 0;
+      } catch (err) {
+        session.consecutivePollErrors += 1;
+        if (session.consecutivePollErrors >= MAX_CONSECUTIVE_POLL_ERRORS * 2) {
+          session.status = "error";
+          session.error = err instanceof Error ? err.message : String(err);
+          void this.cleanupSession(session);
+          return;
+        }
       }
       session.pollTimer = setTimeout(tick, 1500);
     };
@@ -745,26 +821,35 @@ export class NineRouterOAuthManager {
     state: string | null,
     extraMeta?: Record<string, unknown>,
   ): Promise<void> {
-    const body: Record<string, unknown> = {
-      code,
-      redirectUri: session.redirectUri,
-      codeVerifier: session.codeVerifier,
-      state: state ?? session.state,
-      ...(session.systemId ? { systemId: session.systemId } : {}),
-      ...(session.oauthMeta || extraMeta ? { meta: { ...session.oauthMeta, ...extraMeta } } : {}),
-      ...(session.reconnectConnectionId
-        ? { reconnectConnectionId: session.reconnectConnectionId }
-        : {}),
-    };
-    const res = await this.routerApi(
-      `/api/oauth/${encodeURIComponent(session.provider)}/exchange`,
-      {
-        method: "POST",
-        body,
-      },
-    );
-    session.connection = (res["connection"] as Record<string, unknown>) ?? null;
-    session.status = "done";
+    if (session.exchanging) {
+      throw new Error("Sign-in completion is already in progress.");
+    }
+    session.exchanging = true;
+    try {
+      const body: Record<string, unknown> = {
+        code,
+        redirectUri: session.redirectUri,
+        codeVerifier: session.codeVerifier,
+        state: state ?? session.state,
+        ...(session.systemId ? { systemId: session.systemId } : {}),
+        ...(session.oauthMeta || extraMeta ? { meta: { ...session.oauthMeta, ...extraMeta } } : {}),
+        ...(session.reconnectConnectionId
+          ? { reconnectConnectionId: session.reconnectConnectionId }
+          : {}),
+      };
+      const res = await this.routerApi(
+        `/api/oauth/${encodeURIComponent(session.provider)}/exchange`,
+        {
+          method: "POST",
+          body,
+        },
+      );
+      session.connection = (res["connection"] as Record<string, unknown>) ?? null;
+      session.status = "done";
+      this.notifyConnected(session);
+    } finally {
+      session.exchanging = false;
+    }
   }
 
   async complete(provider: string, input: CompleteOAuthInput): Promise<OAuthSessionSnapshot> {
@@ -802,6 +887,8 @@ export class NineRouterOAuthManager {
           proxyStarted: false,
           proxyStopped: true,
           pollCancelled: true,
+          exchanging: false,
+          consecutivePollErrors: 0,
           callbackServer: null,
           pollTimer: null,
         };
@@ -854,17 +941,37 @@ export class NineRouterOAuthManager {
         await this.exchangeForSession(session, trimmed, null);
       } else if (provider === "kimchi" && !trimmed.includes("://") && !trimmed.includes("?")) {
         await this.exchangeForSession(session, trimmed, null);
-      } else {
-        const parsed = new URL(trimmed);
+      } else if (
+        trimmed.includes("://") ||
+        trimmed.includes("code=") ||
+        trimmed.includes("token=")
+      ) {
+        const parsed = new URL(
+          trimmed.includes("://")
+            ? trimmed
+            : `http://localhost/callback?${trimmed.replace(/^\?/, "")}`,
+        );
         const errParam = parsed.searchParams.get("error");
         if (errParam) throw new Error(parsed.searchParams.get("error_description") || errParam);
         const code = parsed.searchParams.get("code") || parsed.searchParams.get("token");
         const state = parsed.searchParams.get("state");
         if (!code) throw new Error("No authorization code found in callback URL.");
-        if (provider === "antigravity" && session.state && state !== session.state) {
-          throw new Error("Callback state does not match the current Antigravity sign-in.");
+        const stateRequired = !STATE_OPTIONAL_OAUTH_PROVIDERS.has(provider);
+        if (session.state && ((state && state !== session.state) || (stateRequired && !state))) {
+          throw new Error("Callback state does not match the current sign-in attempt.");
         }
         await this.exchangeForSession(session, code, state);
+      } else if (trimmed.includes("#")) {
+        const hashIdx = trimmed.indexOf("#");
+        const code = trimmed.slice(0, hashIdx).trim();
+        const state = trimmed.slice(hashIdx + 1).trim() || null;
+        if (!code) throw new Error("Authorization code is missing.");
+        if (session.state && state && state !== session.state) {
+          throw new Error("Callback state does not match the current sign-in attempt.");
+        }
+        await this.exchangeForSession(session, trimmed, state ?? session.state);
+      } else {
+        await this.exchangeForSession(session, trimmed, session.state);
       }
       await this.cleanupSession(session);
       return toSnapshot(session);

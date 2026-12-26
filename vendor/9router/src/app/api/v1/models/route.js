@@ -630,8 +630,13 @@ export async function buildModelsList(kindFilter, options = {}) {
       // whatever rawModelIds already holds.
       // The scheduler owns initial discovery and retries for active accounts.
       const scheduled = globalThis.__routerModelSync && supportsLiveCatalog(conn);
-      const liveResolver = scheduled ? null : LIVE_MODEL_RESOLVERS[providerId];
       const saved = savedModels[providerId];
+      const liveResolver =
+        !saved?.length && LIVE_MODEL_RESOLVERS[providerId]
+          ? LIVE_MODEL_RESOLVERS[providerId]
+          : scheduled
+            ? null
+            : LIVE_MODEL_RESOLVERS[providerId];
       if ((saved?.length || liveResolver) && !hasExplicitEnabledModels) {
         try {
           const live = saved?.length ? { models: saved } : await liveResolver(conn);

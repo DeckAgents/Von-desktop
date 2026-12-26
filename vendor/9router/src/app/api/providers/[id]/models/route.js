@@ -27,12 +27,14 @@ async function listModels({ params }, forceRefresh) {
         return NextResponse.json({ error: "No base URL configured for OpenAI compatible provider" }, { status: 400 });
       }
       const url = `${baseUrl.replace(/\/$/, "")}/models`;
+      const headers = { "Content-Type": "application/json" };
+      if (typeof connection.apiKey === "string" && connection.apiKey.trim()) {
+        headers.Authorization = `Bearer ${connection.apiKey.trim()}`;
+      }
       const response = await fetch(url, {
         method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${connection.apiKey}`,
-        },
+        headers,
+        signal: AbortSignal.timeout(15_000),
       });
 
       if (!response.ok) {
@@ -44,7 +46,10 @@ async function listModels({ params }, forceRefresh) {
         );
       }
 
-      const data = await response.json();
+      const data = await response.json().catch(() => null);
+      if (!data || typeof data !== "object") {
+        return NextResponse.json({ error: "Invalid models JSON response from provider" }, { status: 502 });
+      }
       const models = data.data || data.models || [];
 
       return NextResponse.json({
@@ -66,14 +71,18 @@ async function listModels({ params }, forceRefresh) {
       }
 
       const url = `${baseUrl}/models`;
+      const headers = {
+        "Content-Type": "application/json",
+        "anthropic-version": "2023-06-01",
+      };
+      if (typeof connection.apiKey === "string" && connection.apiKey.trim()) {
+        headers["x-api-key"] = connection.apiKey.trim();
+        headers.Authorization = `Bearer ${connection.apiKey.trim()}`;
+      }
       const response = await fetch(url, {
         method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-          "x-api-key": connection.apiKey,
-          "anthropic-version": "2023-06-01",
-          "Authorization": `Bearer ${connection.apiKey}`
-        },
+        headers,
+        signal: AbortSignal.timeout(15_000),
       });
 
       if (!response.ok) {
@@ -85,7 +94,10 @@ async function listModels({ params }, forceRefresh) {
         );
       }
 
-      const data = await response.json();
+      const data = await response.json().catch(() => null);
+      if (!data || typeof data !== "object") {
+        return NextResponse.json({ error: "Invalid models JSON response from provider" }, { status: 502 });
+      }
       const models = data.data || data.models || [];
 
       return NextResponse.json({

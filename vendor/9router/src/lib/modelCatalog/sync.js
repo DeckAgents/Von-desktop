@@ -5,6 +5,7 @@
 // stale or missing file just means those tables keep deciding on their own.
 
 import { getProviderConnections, listCatalogProviders, readProviderCatalogs, saveProviderCatalog } from "@/lib/db/repos/connectionsRepo.js";
+import { AI_PROVIDERS } from "@/shared/constants/providers";
 import { selectCatalogAccount, supportsLiveCatalog } from "@/shared/utils/selectableModels";
 import fs from "node:fs";
 import path from "node:path";
@@ -15,7 +16,7 @@ const FETCH_TIMEOUT_MS = 60000;
 
 export const SYNC_INTERVAL_MS = 24 * 60 * 60 * 1000;
 const STARTUP_DELAY_MS = 60 * 1000;   // let the server boot and serve first requests
-const RETRY_DELAY_MS = 30 * 60 * 1000;
+const RETRY_DELAY_MS = 2 * 60 * 1000;
 
 const MODALITY_BY_INPUT = { image: "vision", pdf: "pdf", audio: "audioInput", video: "videoInput" };
 // Ignore limit differences below this: gateways round 200000 vs 202752.
@@ -339,7 +340,8 @@ const pool = globalThis.__routerCatalogPool ??= {
 
 async function refreshProvider(provider) {
   const connections = await getProviderConnections({ provider, isActive: true });
-  const candidates = connections.filter((conn) => conn.apiKey || conn.accessToken || provider === "ollama-local");
+  const isNoAuth = provider === "ollama-local" || AI_PROVIDERS[provider]?.noAuth === true;
+  const candidates = connections.filter((conn) => conn.apiKey || conn.accessToken || isNoAuth);
   const conn = selectCatalogAccount(candidates, pool.lastFailed.get(provider));
   if (!conn) return { models: [], unavailable: true, warning: "No available account for model sync." };
   const { discoverConnectionModels } = await import("./discovery.js");

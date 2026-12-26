@@ -47,7 +47,14 @@ export interface NineRouterCatalogProvider {
   readonly defaultModel: string | null;
   readonly models: ReadonlyArray<NineRouterCatalogModel>;
   readonly hasModelsFetcher: boolean;
-  readonly oauthFlow?: "authorization_code" | "device_code" | "proxy_oauth" | "cookie" | null;
+  readonly supportsWebLogin?: boolean;
+  readonly oauthFlow?:
+    | "authorization_code"
+    | "device_code"
+    | "proxy_oauth"
+    | "import_token"
+    | "cookie"
+    | null;
 }
 
 export interface NineRouterCustomNodeType {
@@ -260,10 +267,55 @@ export const nineRouterApi = {
       { method: "POST" },
     ),
   webLogin: (body: Record<string, unknown>) =>
-    routerFetch<Record<string, unknown>>("/api/nine-router/providers/web-login", {
+    routerFetch<{ readonly provider?: string; readonly status?: string; readonly error?: string }>(
+      "/api/nine-router/providers/web-login",
+      {
+        method: "POST",
+        body,
+      },
+    ),
+  getWebLoginStatus: (provider: string) =>
+    routerFetch<{
+      readonly provider?: string;
+      readonly status?: string;
+      readonly error?: string | null;
+      readonly connectionId?: string | null;
+      readonly email?: string | null;
+    }>("/api/nine-router/providers/web-login", { searchParams: { provider } }),
+  cancelWebLogin: (provider: string) =>
+    routerFetch<{ readonly cancelled?: boolean }>("/api/nine-router/providers/web-login/cancel", {
       method: "POST",
-      body,
+      body: { provider },
     }),
+  autoImportCursor: () =>
+    routerFetch<{
+      readonly found?: boolean;
+      readonly accessToken?: string;
+      readonly machineId?: string;
+      readonly refreshToken?: string | null;
+      readonly dpopJwk?: unknown;
+      readonly error?: string;
+    }>("/api/nine-router/oauth/cursor/auto-import", { method: "POST", body: {} }),
+  importCursor: (body: {
+    readonly accessToken: string;
+    readonly machineId: string;
+    readonly refreshToken?: string | null;
+    readonly dpopJwk?: unknown;
+  }) =>
+    routerFetch<{ readonly success?: boolean; readonly connection?: NineRouterConnection }>(
+      "/api/nine-router/oauth/cursor/import",
+      { method: "POST", body },
+    ),
+  gitlabPat: (body: { readonly token: string; readonly baseUrl?: string }) =>
+    routerFetch<{ readonly success?: boolean; readonly connection?: NineRouterConnection }>(
+      "/api/nine-router/oauth/gitlab/pat",
+      { method: "POST", body },
+    ),
+  getProviderModels: (id: string, refresh = false) =>
+    routerFetch<{ readonly models?: ReadonlyArray<{ id: string; name?: string }> }>(
+      `/api/nine-router/providers/${encodeURIComponent(id)}/models`,
+      refresh ? { searchParams: { refresh: "1" } } : undefined,
+    ),
   getNodes: () =>
     routerFetch<{ readonly nodes: ReadonlyArray<NineRouterNode> }>("/api/nine-router/nodes"),
   createNode: (body: {

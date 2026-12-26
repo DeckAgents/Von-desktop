@@ -138,9 +138,12 @@ async function catalogProxy(connection) {
   return proxy;
 }
 
+const USER_CONTROLLED_URL_PROVIDERS = new Set(["ollama-local", "llm7", "xiaomi-tokenplan"]);
+
 async function fetchCatalog(connection, url, options) {
   const proxy = await catalogProxy(connection);
-  const init = { cache: "no-store", redirect: "error", signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS), ...options };
+  const redirect = USER_CONTROLLED_URL_PROVIDERS.has(connection.provider) ? "error" : "follow";
+  const init = { cache: "no-store", redirect, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS), ...options };
   if (proxy?.connectionProxyEnabled || proxy?.vercelRelayUrl || proxy?.strictProxy) {
     return proxyAwareFetch(url, init, proxy);
   }
@@ -239,6 +242,30 @@ const PROVIDER_MODELS_CONFIG = {
     return conn.apiKey
       ? { ...coding, authHeader: "x-api-key", authPrefix: "" }
       : { ...coding, headers: buildKimiHeaders(conn.providerSpecificData?.deviceId) };
+  },
+  opencode: {
+    url: "https://opencode.ai/zen/v1/models",
+    method: "GET",
+    headers: { "x-opencode-client": "desktop" },
+    public: true,
+    parseResponse: (data) => {
+      const raw = Array.isArray(data?.models) ? data.models : Array.isArray(data?.data) ? data.data : [];
+      const KNOWN_FREE = new Set(["big-pickle"]);
+      const DEAD = new Set(["deepseek-v4-flash-free"]);
+      return raw
+        .filter((m) => {
+          const id = m?.id || m?.name;
+          return typeof id === "string" && (id.endsWith("-free") || KNOWN_FREE.has(id)) && !DEAD.has(id);
+        })
+        .map((m) => ({
+          id: m.id || m.name,
+          name: m.name || m.id,
+          contextLength: m.limit?.context,
+          maxOutputTokens: m.limit?.output,
+          isReasoning: m.capabilities?.reasoning?.supported,
+          supportsTools: m.capabilities?.tools?.supported,
+        }));
+    },
   },
   ...Object.fromEntries(["minimax-code", "minimax-code-global", "opencode-go", "opencode-zen", "kilocode"].map((id) => {
     const { url, type } = AI_PROVIDERS[id]?.modelsFetcher || {};
@@ -623,7 +650,7 @@ function nonChatKind(model, id) {
   if (/embed/i.test(id)) return "embedding";
   if (/^(whisper|gpt-.*-transcribe)/i.test(id)) return "stt";
   if (/^(tts-|gpt-.*-tts)/i.test(id)) return "tts";
-  if (/^(gpt-image|dall-e|imagen-|flux-)|-image(-preview)?$/i.test(id)) return "image";
+  if (/^(gpt-image|dall-e|imagen-|flux-)|-image(-preview)?$|nano-banana/i.test(id)) return "image";
   return null;
 }
 

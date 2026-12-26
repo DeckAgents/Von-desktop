@@ -36,7 +36,7 @@ export async function POST(request) {
     const user = await userRes.json();
     const email = user.email || user.public_email || "";
 
-    await createProviderConnection({
+    const connection = await createProviderConnection({
       provider: "gitlab",
       authType: "oauth",
       accessToken: token.trim(),
@@ -45,6 +45,7 @@ export async function POST(request) {
       email,
       displayName: user.name || user.username || email,
       testStatus: "active",
+      ...(process.env.VON_ROUTER_HEADLESS === "1" ? { allowOverwrite: true } : {}),
       providerSpecificData: {
         username: user.username || "",
         email,
@@ -54,7 +55,10 @@ export async function POST(request) {
       },
     });
 
-    return NextResponse.json({ success: true });
+    return NextResponse.json({
+      success: true,
+      connection: { id: connection.id, provider: connection.provider, email: connection.email },
+    });
   } catch (error) {
     console.error("GitLab PAT auth error:", error);
     return NextResponse.json({ error: error.message }, { status: 500 });

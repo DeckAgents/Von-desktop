@@ -63,6 +63,7 @@ export async function POST(request) {
         ...(isDpopPrivateJwk(dpopJwk) ? { dpopJwk, tokenType: "DPoP" } : {}),
       },
       testStatus: "active",
+      ...(process.env.VON_ROUTER_HEADLESS === "1" ? { allowOverwrite: true } : {}),
     });
 
     return NextResponse.json({

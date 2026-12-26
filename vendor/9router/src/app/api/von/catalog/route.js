@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import REGISTRY from "open-sse/providers/registry/index.js";
 import { RISK_NOTICE } from "@/shared/constants/providersDisplay.js";
 import { getDefaultModel } from "open-sse/config/providerModels.js";
+import { getWebLoginConfig } from "open-sse/services/webLoginConfig.js";
 
 export const dynamic = "force-dynamic";
 
@@ -104,6 +105,7 @@ function serializeProvider(entry) {
         }))
       : [],
     hasModelsFetcher: Boolean(entry.modelsFetcher),
+    supportsWebLogin: Boolean(getWebLoginConfig(entry.id)),
   };
 }
 

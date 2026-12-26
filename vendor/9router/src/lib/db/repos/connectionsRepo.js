@@ -250,7 +250,10 @@ export async function createProviderConnection(data) {
           replacement.providerSpecificData = data.providerSpecificData;
         }
         if (data.email !== undefined) replacement.email = data.email;
-        if (catalogSourceChanged(target, replacement)) clearUnusedCatalog(db, target.provider, target.id);
+        // Always invalidate cached catalog when replacing/reconnecting so newly
+        // provisioned upstream models and updated tiers sync immediately.
+        clearUnusedCatalog(db, target.provider, target.id);
+        globalThis.__routerModelSync?.forget(target.provider);
         upsert(db, replacement);
         result = replacement;
         return;

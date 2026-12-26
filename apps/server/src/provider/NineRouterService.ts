@@ -146,6 +146,19 @@ export interface NineRouterServiceShape {
   readonly webLogin: (
     input: Record<string, unknown>,
   ) => Effect.Effect<Record<string, unknown>, NineRouterError>;
+  readonly getWebLoginStatus: (
+    provider: string,
+  ) => Effect.Effect<Record<string, unknown>, NineRouterError>;
+  readonly cancelWebLogin: (
+    provider: string,
+  ) => Effect.Effect<Record<string, unknown>, NineRouterError>;
+  readonly autoImportCursor: () => Effect.Effect<Record<string, unknown>, NineRouterError>;
+  readonly importCursor: (
+    input: Record<string, unknown>,
+  ) => Effect.Effect<Record<string, unknown>, NineRouterError>;
+  readonly gitlabPat: (
+    input: Record<string, unknown>,
+  ) => Effect.Effect<Record<string, unknown>, NineRouterError>;
   readonly listNodes: () => Effect.Effect<Record<string, unknown>, NineRouterError>;
   readonly createNode: (
     input: NineRouterNodeInput,
@@ -319,14 +332,38 @@ export function makeNineRouterService(
       return { origin: currentOrigin, token: currentToken };
     };
 
-    const oauthManager = new NineRouterOAuthManager(async (apiPath, init) => {
-      const { origin, token } = await getConnectionTarget();
-      const res = await apiFetch(origin, token, apiPath, init);
-      if (apiPath.includes("/exchange") || apiPath.includes("/poll")) {
-        modelsCache.clear();
-      }
-      return res;
-    });
+    const forceRefreshConnectionModels = async (
+      origin: string,
+      token: string | null,
+      connectionId: string | undefined,
+    ): Promise<void> => {
+      modelsCache.clear();
+      if (!connectionId) return;
+      await apiFetch(origin, token, `/api/providers/${encodeURIComponent(connectionId)}/models`, {
+        method: "POST",
+        timeoutMs: 12_000,
+      }).catch(() => {});
+      modelsCache.clear();
+    };
+
+    const oauthManager = new NineRouterOAuthManager(
+      async (apiPath, init) => {
+        const { origin, token } = await getConnectionTarget();
+        const res = await apiFetch(origin, token, apiPath, init);
+        if (apiPath.includes("/exchange") || apiPath.includes("/poll")) {
+          modelsCache.clear();
+        }
+        return res;
+      },
+      {
+        onConnected: (connectionId) => {
+          modelsCache.clear();
+          if (connectionId && currentOrigin) {
+            void forceRefreshConnectionModels(currentOrigin, currentToken, connectionId);
+          }
+        },
+      },
+    );
 
     const stopChild = async (): Promise<void> => {
       stopping = true;
@@ -605,7 +642,14 @@ export function makeNineRouterService(
             method: "POST",
             body: { ...input, allowOverwrite: input.allowOverwrite !== false },
           });
-          modelsCache.clear();
+          const conn = res["connection"] as { id?: unknown } | undefined;
+          const connId =
+            typeof conn?.id === "string"
+              ? conn.id
+              : typeof res["id"] === "string"
+                ? res["id"]
+                : undefined;
+          await forceRefreshConnectionModels(origin, token, connId);
           return res;
         }),
       validateProvider: (input) =>
@@ -656,9 +700,66 @@ export function makeNineRouterService(
           const res = await apiFetch(origin, token, "/api/providers/web-login", {
             method: "POST",
             body: input,
-            timeoutMs: 120_000,
+            timeoutMs: 30_000,
           });
           modelsCache.clear();
+          return res;
+        }),
+      getWebLoginStatus: (provider) =>
+        wrapFetch(async (origin, token) => {
+          const res = await apiFetch(
+            origin,
+            token,
+            `/api/providers/web-login?provider=${encodeURIComponent(provider)}`,
+          );
+          if (res["status"] === "success") {
+            const connId =
+              typeof res["connectionId"] === "string" ? res["connectionId"] : undefined;
+            await forceRefreshConnectionModels(origin, token, connId);
+          }
+          return res;
+        }),
+      cancelWebLogin: (provider) =>
+        wrapFetch((origin, token) =>
+          apiFetch(
+            origin,
+            token,
+            `/api/providers/web-login?provider=${encodeURIComponent(provider)}`,
+            {
+              method: "DELETE",
+            },
+          ),
+        ),
+      autoImportCursor: () =>
+        wrapFetch((origin, token) =>
+          apiFetch(origin, token, "/api/oauth/cursor/auto-import", { method: "GET" }),
+        ),
+      importCursor: (input) =>
+        wrapFetch(async (origin, token) => {
+          const res = await apiFetch(origin, token, "/api/oauth/cursor/import", {
+            method: "POST",
+            body: input,
+          });
+          const conn = res["connection"] as { id?: unknown } | undefined;
+          await forceRefreshConnectionModels(
+            origin,
+            token,
+            typeof conn?.id === "string" ? conn.id : undefined,
+          );
+          return res;
+        }),
+      gitlabPat: (input) =>
+        wrapFetch(async (origin, token) => {
+          const res = await apiFetch(origin, token, "/api/oauth/gitlab/pat", {
+            method: "POST",
+            body: input,
+          });
+          const conn = res["connection"] as { id?: unknown } | undefined;
+          await forceRefreshConnectionModels(
+            origin,
+            token,
+            typeof conn?.id === "string" ? conn.id : undefined,
+          );
           return res;
         }),
       listNodes: () => wrapFetch((origin, token) => apiFetch(origin, token, "/api/provider-nodes")),

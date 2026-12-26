@@ -43,8 +43,15 @@ export interface NineRouterCatalogProvider {
   readonly defaultModel: string | null;
   readonly models: ReadonlyArray<NineRouterCatalogModel>;
   readonly hasModelsFetcher: boolean;
+  readonly supportsWebLogin?: boolean;
   /** Derived OAuth flow hint so the UI knows whether to show browser/device/proxy/manual controls. */
-  readonly oauthFlow?: "authorization_code" | "device_code" | "proxy_oauth" | "cookie" | null;
+  readonly oauthFlow?:
+    | "authorization_code"
+    | "device_code"
+    | "proxy_oauth"
+    | "import_token"
+    | "cookie"
+    | null;
 }
 
 export interface NineRouterCustomNodeType {
@@ -107,11 +114,12 @@ export const FIXED_PORT_OAUTH_PROVIDERS: Readonly<
 
 export function classifyOAuthFlow(
   provider: Pick<NineRouterCatalogProvider, "id" | "category" | "authModes" | "hasOAuth">,
-): "authorization_code" | "device_code" | "proxy_oauth" | "cookie" | null {
+): "authorization_code" | "device_code" | "proxy_oauth" | "import_token" | "cookie" | null {
   if (provider.category === "webCookie" || provider.authModes.includes("cookie")) {
     return "cookie";
   }
   if (!provider.hasOAuth && !provider.authModes.includes("oauth")) return null;
+  if (provider.id === "cursor") return "import_token";
   if (DEVICE_CODE_OAUTH_PROVIDERS.has(provider.id)) return "device_code";
   if (PROXY_OAUTH_PROVIDERS.has(provider.id)) return "proxy_oauth";
   return "authorization_code";

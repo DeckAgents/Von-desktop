@@ -190,6 +190,23 @@ describe("NineRouterService", () => {
     expect(catalog.providers[0]?.oauthFlow).toBe("device_code");
     expect(catalog.providers[1]?.oauthFlow).toBeNull();
 
+    const cursorCat = enrichCatalogResponse({
+      providers: [
+        {
+          id: "cursor",
+          alias: "cu",
+          name: "Cursor",
+          category: "oauth",
+          authModes: ["oauth"],
+          hasOAuth: true,
+          hidden: false,
+          serviceKinds: ["llm"],
+        },
+      ],
+      customNodeTypes: [],
+    });
+    expect(cursorCat.providers[0]?.oauthFlow).toBe("import_token");
+
     const grouped = groupRouterModels({
       data: [
         { id: "fast-combo", owned_by: "combo" },
@@ -251,6 +268,90 @@ describe("NineRouterService", () => {
       const cbRes = await fetch(`${authCode.redirectUri}?code=code_xyz&state=st_abc`);
       expect(cbRes.status).toBe(200);
       expect(manager.getStatus("claude", authCode.sessionId)?.status).toBe("done");
+    } finally {
+      await manager.cancelAll();
+    }
+  });
+
+  it("enforces CSRF state for all providers, handles code#state, tolerates transient poll_failed, and fires onConnected", async () => {
+    let pollCalls = 0;
+    const connectedIds: Array<string | undefined> = [];
+    let claudeExchanges = 0;
+    const manager = new NineRouterOAuthManager(
+      async (path, init) => {
+        if (path.startsWith("/api/oauth/github/device-code")) {
+          return {
+            device_code: "dev_retry",
+            user_code: "RETRY-123",
+            verification_uri: "https://github.com/login/device",
+            interval: 0.05,
+            expires_in: 30,
+          };
+        }
+        if (path === "/api/oauth/github/poll") {
+          pollCalls += 1;
+          if (pollCalls === 1) {
+            return { success: false, error: "poll_failed", errorDescription: "Temporary blip" };
+          }
+          return { success: true, connection: { id: "gh_ok", provider: "github" } };
+        }
+        if (path.startsWith("/api/oauth/claude/authorize")) {
+          const u = new URL(`http://127.0.0.1${path}`);
+          return {
+            authUrl: "https://claude.ai/oauth/authorize",
+            state: "expected_state",
+            codeVerifier: "ver_claude",
+            redirectUri: u.searchParams.get("redirect_uri"),
+          };
+        }
+        if (path === "/api/oauth/claude/exchange") {
+          claudeExchanges += 1;
+          expect((init?.body as Record<string, unknown> | undefined)?.["code"]).toBe(
+            "abc123#expected_state",
+          );
+          return { success: true, connection: { id: "cl_ok", provider: "claude" } };
+        }
+        if (path.startsWith("/api/oauth/google-ai-plan/start-proxy")) {
+          return { success: true, callbackUrl: "http://127.0.0.1:49999/cb" };
+        }
+        if (path.startsWith("/api/oauth/google-ai-plan/authorize")) {
+          expect(path).toContain("forceConsent=1");
+          return { authUrl: "https://accounts.google.com/o/oauth2/auth", state: "gap_state" };
+        }
+        if (path.startsWith("/api/oauth/google-ai-plan/register-session")) {
+          return { success: true };
+        }
+        if (path.startsWith("/api/oauth/google-ai-plan/poll-status")) {
+          return { status: "waiting" };
+        }
+        return { success: true };
+      },
+      { onConnected: (id) => connectedIds.push(id) },
+    );
+
+    try {
+      await expect(manager.start({ provider: "cursor" })).rejects.toThrow(/token import/i);
+
+      const dev = await manager.start({ provider: "github" });
+      await new Promise((r) => setTimeout(r, 220));
+      expect(manager.getStatus("github", dev.sessionId)?.status).toBe("done");
+      expect(connectedIds).toContain("gh_ok");
+
+      const claude = await manager.start({ provider: "claude" });
+      const badCb = await fetch(`${claude.redirectUri}?code=evil&state=wrong_state`);
+      expect(badCb.status).toBe(400);
+      expect(claudeExchanges).toBe(0);
+
+      const claude2 = await manager.start({ provider: "claude" });
+      const manual = await manager.complete("claude", {
+        sessionId: claude2.sessionId,
+        input: "abc123#expected_state",
+      });
+      expect(manual.status).toBe("done");
+      expect(claudeExchanges).toBe(1);
+      expect(connectedIds).toContain("cl_ok");
+
+      await manager.start({ provider: "google-ai-plan", reconnectConnectionId: "gap_old" });
     } finally {
       await manager.cancelAll();
     }

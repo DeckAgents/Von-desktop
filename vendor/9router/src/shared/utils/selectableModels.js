@@ -50,7 +50,7 @@ export const LIVE_CATALOG_PROVIDERS = [
   "minimax", "mistral", "muse", "nebius", "nous", "nvidia", "ollama", "ollama-local", "openai",
   "openrouter", "perplexity", "perplexity-agent", "siliconflow", "synthetic", "together",
   "tokenharbor", "vercel-ai-gateway", "volcengine-ark", "xai", "blackbox", "xiaomi-tokenplan",
-  "glm", "glm-cn", "kimi", "minimax-code", "minimax-code-global", "opencode-go", "opencode-zen", "kilocode", "alitp-intl",
+  "glm", "glm-cn", "kimi", "minimax-code", "minimax-code-global", "opencode", "opencode-go", "opencode-zen", "kilocode", "alitp-intl",
 ];
 
 const BAD_STATUSES = new Set(["error", "expired", "failed", "invalid"]);
