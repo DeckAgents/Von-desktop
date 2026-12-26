@@ -29,7 +29,7 @@ export const MAX_STEPS_PROMPT =
   "This is your last step: tools won't run. Reply with what you did, what's left, and what to do next.";
 
 export const CONTINUE_AFTER_OUTPUT_LIMIT =
-  "Your last response hit the output token limit (stop reason: length). Do not apologize, recap, or repeat yourself. Break the remaining work into smaller pieces.";
+  "Your last response hit the output token limit (stop reason: length). Do not apologize, recap, repeat yourself, or over-think. Immediately write the next concrete tool call (one focused file or step at a time) or a concise answer.";
 
 export const CONTINUE_AFTER_EMPTY_RESPONSE =
   "Your previous response had no visible output. Continue and produce a visible response.";
@@ -122,7 +122,8 @@ export const runTurn = Effect.fn("SessionRunnerLLM.runTurn")(function* (input: R
   const tools = input.tools ?? registry.getDefinitions();
   const messages = input.history;
   const contextWindow = input.endpoint.contextWindow ?? 128_000;
-  const maxOutputTokens = input.endpoint.maxOutputTokens ?? 8_192;
+  // Reasoning models share output tokens between thinking and visible output; 8k truncates large files.
+  const maxOutputTokens = input.endpoint.maxOutputTokens ?? 32_768;
   let totalUsage: Usage = { inputTokens: 0, outputTokens: 0 };
 
   const wrappedCallbacks: LoopCallbacks = {
