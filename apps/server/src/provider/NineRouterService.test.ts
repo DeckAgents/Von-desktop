@@ -23,10 +23,12 @@ import {
   buildSanitizedRouterEnv,
   redactRouterSecrets,
 } from "./NineRouterRuntime.ts";
+import { buildNineRouterProviderSnapshots } from "./NineRouterProviderSnapshots.ts";
 import {
   collectSeedEntriesFromSettings,
   detectNineRouterEntrypoint,
   makeNineRouterService,
+  type NineRouterServiceShape,
 } from "./NineRouterService.ts";
 
 describe("NineRouterService", () => {
@@ -587,5 +589,157 @@ process.on("SIGTERM", () => server.close(() => process.exit(0)));
         nrAntigravity,
       ),
     ).toBe(false);
+  });
+
+  it("formats 9Router model display names and short trigger names cleanly", async () => {
+    const stubRouter = {
+      listProviders: () =>
+        Effect.succeed({
+          connections: [
+            { id: "c1", provider: "antigravity", isActive: true, testStatus: "active" },
+            { id: "c2", provider: "opencode", isActive: true, testStatus: "active" },
+          ],
+        }),
+      getCatalog: () =>
+        Effect.succeed({
+          providers: [
+            {
+              id: "antigravity",
+              alias: "ag",
+              name: "Antigravity",
+              icon: null,
+              color: "#5b87bf",
+              textIcon: null,
+              description: null,
+              website: null,
+              category: "oauth",
+              priority: 1,
+              hidden: false,
+              hasFree: false,
+              noAuth: false,
+              passthroughModels: true,
+              authModes: ["oauth"],
+              authType: "oauth",
+              authHint: null,
+              hasOAuth: true,
+              apiKeyOptionalWith: null,
+              credentialForm: null,
+              hasProviderSpecificData: false,
+              riskNotice: null,
+              regions: null,
+              defaultRegion: null,
+              serviceKinds: ["llm"],
+              supportsWebSearch: false,
+              supportsWebFetch: false,
+              supportsImage: false,
+              supportsVideo: false,
+              supportsAudio: false,
+              defaultBaseUrl: null,
+              defaultModel: "gemini-helium-medium",
+              models: [
+                { id: "gemini-helium-tiered-high", name: "Gemini Helium (High)", kind: "llm" },
+                { id: "gemini-4-hydrogen-high", name: "Gemini 4 Hydrogen (High)", kind: "llm" },
+              ],
+              hasModelsFetcher: true,
+            },
+            {
+              id: "opencode",
+              alias: "oc",
+              name: "OpenCode Free",
+              icon: null,
+              color: null,
+              textIcon: null,
+              description: null,
+              website: null,
+              category: "free",
+              priority: 2,
+              hidden: false,
+              hasFree: true,
+              noAuth: true,
+              passthroughModels: true,
+              authModes: ["none"],
+              authType: "none",
+              authHint: null,
+              hasOAuth: false,
+              apiKeyOptionalWith: null,
+              credentialForm: null,
+              hasProviderSpecificData: false,
+              riskNotice: null,
+              regions: null,
+              defaultRegion: null,
+              serviceKinds: ["llm"],
+              supportsWebSearch: false,
+              supportsWebFetch: false,
+              supportsImage: false,
+              supportsVideo: false,
+              supportsAudio: false,
+              defaultBaseUrl: null,
+              defaultModel: "big-pickle",
+              models: [],
+              hasModelsFetcher: true,
+            },
+          ],
+          customNodeTypes: [],
+          counts: { total: 2, visible: 2, llm: 2 },
+        }),
+      listModels: () =>
+        Effect.succeed({
+          object: "list" as const,
+          data: [],
+          models: [
+            {
+              id: "ag/gemini-helium-medium",
+              owned_by: "ag",
+              thinking_levels: ["low", "medium", "high", "xhigh"],
+            },
+            {
+              id: "ag/gemini-helium-tiered-high",
+              owned_by: "ag",
+              thinking_levels: ["low", "medium", "high", "xhigh"],
+            },
+            {
+              id: "ag/gemini-4-hydrogen-high",
+              owned_by: "ag",
+              thinking_levels: ["low", "medium", "high", "xhigh"],
+            },
+            {
+              id: "ag/gemini-4-hydrogen-sonar",
+              owned_by: "ag",
+              thinking_levels: ["low", "medium", "high", "xhigh"],
+            },
+            {
+              id: "ag/gemini-3.5-flash-lite",
+              owned_by: "ag",
+            },
+            {
+              id: "oc/big-pickle",
+              owned_by: "oc",
+            },
+          ],
+          groups: [],
+        }),
+      listNodes: () => Effect.succeed({ nodes: [] }),
+    } as unknown as NineRouterServiceShape;
+
+    const snapshots = await Effect.runPromise(buildNineRouterProviderSnapshots(stubRouter));
+    const ag = snapshots.find((s) => s.instanceId === "nr-antigravity");
+    const oc = snapshots.find((s) => s.instanceId === "nr-opencode");
+    expect(ag).toBeDefined();
+    expect(oc).toBeDefined();
+
+    const bySlug = new Map(ag!.models.map((m) => [m.slug, m]));
+    expect(bySlug.get("ag/gemini-helium-medium")?.name).toBe("Gemini Helium (Medium)");
+    expect(bySlug.get("ag/gemini-helium-medium")?.shortName).toBe("Helium");
+    expect(bySlug.get("ag/gemini-helium-medium")?.capabilities?.optionDescriptors?.[0]).toEqual(
+      expect.objectContaining({ id: "effort", role: "reasoning", currentValue: "medium" }),
+    );
+    expect(bySlug.get("ag/gemini-helium-tiered-high")?.name).toBe("Gemini Helium Tiered (High)");
+    expect(bySlug.get("ag/gemini-helium-tiered-high")?.shortName).toBe("Helium Tiered");
+    expect(bySlug.get("ag/gemini-4-hydrogen-high")?.name).toBe("Gemini 4 Hydrogen (High)");
+    expect(bySlug.get("ag/gemini-4-hydrogen-high")?.shortName).toBe("Hydrogen");
+    expect(bySlug.get("ag/gemini-4-hydrogen-sonar")?.shortName).toBe("Hydrogen Sonar");
+    expect(bySlug.get("ag/gemini-3.5-flash-lite")?.shortName).toBe("3.5 Flash Lite");
+    expect(oc!.models[0]?.name).toBe("Big Pickle");
+    expect(oc!.models[0]?.shortName).toBe("Big Pickle");
   });
 });

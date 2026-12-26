@@ -35,6 +35,154 @@ function validHexAccent(raw: string | null | undefined): string | undefined {
   return /^#[0-9a-fA-F]{6}$/.test(trimmed) ? trimmed : undefined;
 }
 
+const EFFORT_LABELS: Readonly<Record<string, string>> = {
+  none: "None",
+  minimal: "Minimal",
+  low: "Low",
+  medium: "Medium",
+  high: "High",
+  xhigh: "XHigh",
+  max: "Max",
+};
+
+const WORD_CASING: Readonly<Record<string, string>> = {
+  gpt: "GPT",
+  oss: "OSS",
+  llm: "LLM",
+  vlm: "VLM",
+  vl: "VL",
+  api: "API",
+  it: "IT",
+  qa: "QA",
+  swe: "SWE",
+  xl: "XL",
+  xhigh: "XHigh",
+  o1: "o1",
+  o3: "o3",
+  o4: "o4",
+  r1: "R1",
+  r2: "R2",
+  v1: "v1",
+  v2: "v2",
+  v3: "v3",
+  v4: "v4",
+  deepseek: "DeepSeek",
+  openai: "OpenAI",
+  openrouter: "OpenRouter",
+  qwen: "Qwen",
+  mistral: "Mistral",
+  devstral: "Devstral",
+  codestral: "Codestral",
+  minimax: "MiniMax",
+  grok: "Grok",
+};
+
+const VARIANT_WORDS = new Set([
+  "pro",
+  "flash",
+  "mini",
+  "max",
+  "lite",
+  "nano",
+  "ultra",
+  "plus",
+  "fast",
+  "turbo",
+  "preview",
+  "latest",
+  "thinking",
+  "reasoning",
+  "build",
+  "code",
+  "image",
+  "vision",
+  "audio",
+  "live",
+  "custom",
+  "tools",
+  "exp",
+  "experimental",
+  "chat",
+  "tiered",
+]);
+
+const TRAILING_EFFORT_SUFFIX_RE = /-(none|minimal|low|medium|high|xhigh|max)$/i;
+const TRAILING_EFFORT_PAREN_RE = /\s*\((?:none|minimal|low|medium|high|xhigh|max)\)\s*$/i;
+const VERSION_TOKEN_RE = /^v?\d+(?:\.\d+)*[a-z]?$/i;
+
+function formatEffortLabel(level: string): string {
+  return EFFORT_LABELS[level.toLowerCase()] ?? level.charAt(0).toUpperCase() + level.slice(1);
+}
+
+function extractEffortSuffix(displayPart: string): {
+  readonly base: string;
+  readonly effort: string | undefined;
+} {
+  const match = TRAILING_EFFORT_SUFFIX_RE.exec(displayPart);
+  if (!match || !match[1]) return { base: displayPart, effort: undefined };
+  const base = displayPart.slice(0, match.index);
+  if (!base) return { base: displayPart, effort: undefined };
+  return { base, effort: match[1].toLowerCase() };
+}
+
+function humanizeToken(token: string): string {
+  const lower = token.toLowerCase();
+  if (WORD_CASING[lower]) return WORD_CASING[lower];
+  if (VERSION_TOKEN_RE.test(token)) return token;
+  if (/^\d+[bmk]$/i.test(token)) return token.toUpperCase();
+  return token.charAt(0).toUpperCase() + token.slice(1);
+}
+
+function humanizeModelSlug(displayPart: string): string {
+  const { base, effort } = extractEffortSuffix(displayPart);
+  const rawTokens = base.split(/[-_]+/).filter((t) => t.length > 0);
+  const words = rawTokens.map(humanizeToken);
+  const joined = words
+    .join(" ")
+    .replace(/\bGPT (\d+(?:\.\d+)*)\b/g, "GPT-$1")
+    .trim();
+  const baseLabel = joined || displayPart;
+  return effort ? `${baseLabel} (${formatEffortLabel(effort)})` : baseLabel;
+}
+
+function formatModelShortName(fullName: string): string {
+  let short = fullName.replace(TRAILING_EFFORT_PAREN_RE, "").trim();
+  // Strip leading family prefix (and Gemini generation number when followed by a codename such as Helium/Hydrogen).
+  const geminiMatch = /^Gemini\s+(?:(\d+(?:\.\d+)*)\s+)?(.+)$/i.exec(short);
+  if (geminiMatch && geminiMatch[2]) {
+    const version = geminiMatch[1];
+    const rest = geminiMatch[2].trim();
+    const firstWord = rest.split(/[\s-]+/)[0]?.toLowerCase() ?? "";
+    if (
+      version &&
+      firstWord &&
+      !VARIANT_WORDS.has(firstWord) &&
+      !VERSION_TOKEN_RE.test(firstWord)
+    ) {
+      short = rest;
+    } else if (version) {
+      short = `${version} ${rest}`;
+    } else {
+      short = rest;
+    }
+  } else {
+    short = short.replace(/^(?:Claude|Muse)\s+/i, "").trim();
+  }
+  const finalShort = short || fullName;
+  return finalShort.length > 48 ? `${finalShort.slice(0, 45)}...` : finalShort;
+}
+
+function ensureTieredQualifier(name: string, displayPart: string): string {
+  if (!/(?:^|-)tiered(?:$|-)/i.test(displayPart) || /\btiered\b/i.test(name)) {
+    return name;
+  }
+  const effortMatch = TRAILING_EFFORT_PAREN_RE.exec(name);
+  if (effortMatch) {
+    return `${name.slice(0, effortMatch.index).trim()} Tiered ${effortMatch[0].trim()}`;
+  }
+  return `${name} Tiered`;
+}
+
 function buildProviderModel(
   raw: {
     readonly id: string;
@@ -42,12 +190,24 @@ function buildProviderModel(
     readonly thinking_levels?: ReadonlyArray<string>;
   },
   defaultModel: string | null,
+  catalogModelNames: ReadonlyMap<string, string>,
 ): ServerProviderModel {
   const slug = raw.id;
   const slash = slug.indexOf("/");
   const displayPart = slash >= 0 ? slug.slice(slash + 1) : slug;
-  const shortName = displayPart.length > 48 ? `${displayPart.slice(0, 45)}...` : displayPart;
+  const { effort: slugEffort } = extractEffortSuffix(displayPart);
+  const catalogName = catalogModelNames.get(displayPart);
+  const rawFullName =
+    catalogName && catalogName.trim().length > 0 && catalogName.trim() !== displayPart
+      ? catalogName.trim()
+      : humanizeModelSlug(displayPart);
+  const name = ensureTieredQualifier(rawFullName, displayPart);
+  const shortName = formatModelShortName(name);
   const thinkingLevels = raw.thinking_levels;
+  const hasSlugEffort =
+    slugEffort !== undefined &&
+    Array.isArray(thinkingLevels) &&
+    thinkingLevels.some((lvl) => lvl.toLowerCase() === slugEffort);
   const capabilities = createModelCapabilities({
     optionDescriptors:
       Array.isArray(thinkingLevels) && thinkingLevels.length > 0
@@ -56,7 +216,13 @@ function buildProviderModel(
               id: "effort",
               label: "Reasoning",
               type: "select",
-              options: thinkingLevels.map((lvl) => ({ id: lvl, label: lvl })),
+              role: "reasoning",
+              ...(hasSlugEffort ? { currentValue: slugEffort } : {}),
+              options: thinkingLevels.map((lvl) => ({
+                id: lvl,
+                label: formatEffortLabel(lvl),
+                ...(hasSlugEffort && lvl.toLowerCase() === slugEffort ? { isDefault: true } : {}),
+              })),
             },
           ]
         : [],
@@ -64,7 +230,7 @@ function buildProviderModel(
 
   return {
     slug,
-    name: displayPart || slug,
+    name: name || slug,
     shortName,
     isCustom: false,
     ...(defaultModel && (displayPart === defaultModel || slug === defaultModel)
@@ -135,11 +301,15 @@ export const buildNineRouterProviderSnapshots = Effect.fn("NineRouterProviderSna
         cat?.alias ||
         providerId;
 
+      const catalogModelNames = new Map<string, string>();
+      for (const cm of cat?.models ?? []) {
+        if (cm.id && cm.name) catalogModelNames.set(cm.id, cm.name);
+      }
       const matchingModels = modelsRes.models.filter(
         (m) => m.owned_by === prefix || m.owned_by === cat?.alias || m.owned_by === providerId,
       );
       const mappedModels = matchingModels.map((m) =>
-        buildProviderModel(m, cat?.defaultModel ?? null),
+        buildProviderModel(m, cat?.defaultModel ?? null, catalogModelNames),
       );
       const testStatus = typeof conn["testStatus"] === "string" ? conn["testStatus"] : "unknown";
       const status = testStatus === "error" || testStatus === "unavailable" ? "warning" : "ready";
