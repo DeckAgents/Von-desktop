@@ -12,6 +12,7 @@ import {
   CheckCircle2Icon,
   ChevronRightIcon,
   PlusIcon,
+  RefreshCwIcon,
   SearchIcon,
   UnplugIcon,
   XIcon,
@@ -94,6 +95,7 @@ export function NineRouterProvidersPanel({
   const [navDirection, setNavDirection] = useState<"none" | "forward" | "back">("none");
   const [customDialogOpen, setCustomDialogOpen] = useState(false);
   const [testingId, setTestingId] = useState<string | null>(null);
+  const [refreshingModelsId, setRefreshingModelsId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [oauthSession, setOauthSession] = useState<NineRouterOAuthSession | null>(null);
   const [oauthStarting, setOauthStarting] = useState(false);
@@ -388,6 +390,27 @@ export function NineRouterProvidersPanel({
     }
   };
 
+  const handleRefreshModels = async (conn: NineRouterConnection) => {
+    setRefreshingModelsId(conn.id);
+    try {
+      const res = await nineRouterApi.getProviderModels(conn.id, true);
+      await loadAll(true);
+      const count = Array.isArray(res.models) ? res.models.length : 0;
+      toastManager.add({
+        type: "success",
+        title: gt("Refreshed {count} models", { count }),
+      });
+    } catch (err) {
+      toastManager.add({
+        type: "error",
+        title: gt("Failed to refresh models"),
+        description: err instanceof Error ? err.message : String(err),
+      });
+    } finally {
+      setRefreshingModelsId(null);
+    }
+  };
+
   const handleDeleteConnection = async (conn: NineRouterConnection) => {
     const confirmed = await ensureLocalApi()
       .dialogs.confirm(
@@ -633,6 +656,7 @@ export function NineRouterProvidersPanel({
                           gt("Connected");
                         const isDisconnecting = deletingId === selectedConnection.id;
                         const isTesting = testingId === selectedConnection.id;
+                        const isRefreshingModels = refreshingModelsId === selectedConnection.id;
                         return (
                           <div className="space-y-5">
                             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -704,11 +728,27 @@ export function NineRouterProvidersPanel({
                               </p>
                             ) : null}
 
-                            {models.length > 0 ? (
-                              <div className="space-y-2">
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between gap-2">
                                 <h4 className="text-xs font-medium text-muted-foreground">
-                                  {gt("{count} models", { count: models.length })}
+                                  {models.length > 0
+                                    ? gt("{count} models", { count: models.length })
+                                    : gt("Models")}
                                 </h4>
+                                <Button
+                                  type="button"
+                                  size="xs"
+                                  variant="ghost-muted"
+                                  disabled={isRefreshingModels}
+                                  onClick={() => void handleRefreshModels(selectedConnection)}
+                                >
+                                  <RefreshCwIcon
+                                    className={cn("size-3.5", isRefreshingModels && "animate-spin")}
+                                  />
+                                  <T>Refresh models</T>
+                                </Button>
+                              </div>
+                              {models.length > 0 ? (
                                 <div className="flex flex-wrap gap-1.5">
                                   {models.map((modelId) => (
                                     <span
@@ -719,8 +759,12 @@ export function NineRouterProvidersPanel({
                                     </span>
                                   ))}
                                 </div>
-                              </div>
-                            ) : null}
+                              ) : (
+                                <p className="text-xs text-muted-foreground">
+                                  <T>No models reported yet.</T>
+                                </p>
+                              )}
+                            </div>
                           </div>
                         );
                       })()
