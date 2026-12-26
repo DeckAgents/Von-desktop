@@ -1,8 +1,8 @@
 import { withCodexReviewModels } from "../models/helpers.js";
 
-// Codex CLI version seen by OpenAI's backend — single source for the Version /
-// User-Agent identity headers. Bump when the installed codex CLI is upgraded.
-const CODEX_CLI_VERSION = "0.177.1";
+// Codex CLI version floor seen by OpenAI's backend (live version resolved from
+// @openai/codex on npm by open-sse/utils/codexCliVersion.js).
+const CODEX_CLI_VERSION = "0.180.0";
 const GPT_6_LITE_THINKING_LEVELS = ["low", "medium", "high", "xhigh", "max"];
 // Codex manages long-running turns locally and disables the fixed effort on the wire.
 export const CODEX_PERSISTENT = { level: "persistent", wireEffort: "disabled" };

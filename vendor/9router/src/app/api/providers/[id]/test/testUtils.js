@@ -281,7 +281,7 @@ function parseProviderErrorMessage(bodyText, fallback) {
 async function probeCloudCodeAssistAccess(connection, accessToken, effectiveProxy = null) {
   const userAgent = connection.provider === "antigravity"
     ? (ANTIGRAVITY_CONFIG.loadCodeAssistUserAgent || ANTIGRAVITY_IDE_USER_AGENT)
-    : "google-api-nodejs-client/9.15.1 gemini-cli/0.34.0";
+    : "google-api-nodejs-client/9.15.1 gemini-cli/0.74.1";
 
   const res = await fetchWithConnectionProxy(CLOUD_CODE_ASSIST_TEST_URL, {
     method: "POST",

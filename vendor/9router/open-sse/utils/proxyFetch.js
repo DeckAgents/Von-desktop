@@ -10,8 +10,15 @@ import {
 } from "../config/runtimeConfig.js";
 import { dbg } from "./debugLog.js";
 import { ensureClaudeCliVersion, applyClaudeCliVersion } from "./claudeCliVersion.js";
+import { ensureCodexCliVersion, applyCodexCliVersion } from "./codexCliVersion.js";
 
 const CLAUDE_UA_PROBE = /claude-cli\/\d/;
+const CODEX_UA_PROBE = /codex_cli_rs\/\d/;
+function hasCodexCliHeader(headers) {
+  if (!headers) return false;
+  const values = headers instanceof Headers ? [...headers.values()] : Array.isArray(headers) ? headers.map((h) => h[1]) : Object.values(headers);
+  return values.some((v) => typeof v === "string" && CODEX_UA_PROBE.test(v));
+}
 function hasClaudeCliHeader(headers) {
   if (!headers) return false;
   const values = headers instanceof Headers ? [...headers.values()] : Array.isArray(headers) ? headers.map((h) => h[1]) : Object.values(headers);
@@ -487,6 +494,10 @@ export async function proxyAwareFetch(url, options = {}, proxyOptions = null) {
   if (hasClaudeCliHeader(options?.headers)) {
     void ensureClaudeCliVersion(rawFetch);
     options = { ...options, headers: applyClaudeCliVersion(options.headers) };
+  }
+  if (hasCodexCliHeader(options?.headers)) {
+    void ensureCodexCliVersion(rawFetch);
+    options = { ...options, headers: applyCodexCliVersion(options.headers) };
   }
   const targetUrl = typeof url === "string" ? url : url.toString();
 

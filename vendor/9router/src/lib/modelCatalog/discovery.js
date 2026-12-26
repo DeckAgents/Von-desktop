@@ -26,6 +26,10 @@ import { installCodeBuddyMetadataSource } from "open-sse/providers/codebuddyMeta
 import { getCapabilitiesForModel } from "open-sse/providers/capabilities.js";
 import { getThinkingLevels } from "open-sse/providers/thinkingLevels.js";
 import codexProvider from "open-sse/providers/registry/codex.js";
+import geminiCliProvider from "open-sse/providers/registry/gemini-cli.js";
+import { ensureCodexCliVersion, setCodexCliFallback } from "open-sse/utils/codexCliVersion.js";
+
+setCodexCliFallback(codexProvider.transport.cliVersion);
 
 /**
  * Fill in what the provider omitted, in the field names the pickers already read.
@@ -61,8 +65,12 @@ export const withModelCapabilities = (provider, models) => {
 
 const GEMINI_CLI_MODELS_URL = "https://cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels";
 
-// Model discovery must identify as the same Codex CLI version as inference.
-const CODEX_MODELS_URL = `https://chatgpt.com/backend-api/codex/models?client_version=${codexProvider.transport.cliVersion}`;
+// Model discovery resolves the live @openai/codex version dynamically so newer
+// Codex models gated behind client_version appear automatically.
+const getCodexModelsUrl = async () => {
+  const version = await ensureCodexCliVersion(fetch);
+  return `https://chatgpt.com/backend-api/codex/models?client_version=${encodeURIComponent(version)}`;
+};
 
 const parseOpenAIStyleModels = (data) => {
   if (Array.isArray(data)) return data;
@@ -308,7 +316,7 @@ const PROVIDER_MODELS_CONFIG = {
         contextLength: m.inputTokenLimit, maxOutputTokens: m.outputTokenLimit }))
   },
   codex: {
-    ...createOpenAIModelsConfig(CODEX_MODELS_URL),
+    ...createOpenAIModelsConfig(getCodexModelsUrl),
     headers: { Accept: "application/json", originator: "codex_cli_rs" },
     parseResponse: parseCodexModels,
   },
@@ -329,7 +337,17 @@ const PROVIDER_MODELS_CONFIG = {
       return project ? { project } : {};
     },
     parseResponse: (data) => Object.entries(data?.models || {})
-      .filter(([id, info]) => !info?.isInternal && !id.includes("-disabled") && !id.startsWith("tab_"))
+      .filter(
+        ([id, info]) =>
+          !info?.isInternal &&
+          !info?.disabled &&
+          !info?.isDisabled &&
+          !info?.deprecated &&
+          !info?.isDeprecated &&
+          !info?.hidden &&
+          !id.includes("-disabled") &&
+          !id.startsWith("tab_"),
+      )
       .map(([id, info]) => ({
         id,
         name: info?.displayName || id,
@@ -590,7 +608,7 @@ const PROVIDER_MODELS_CONFIG = {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "User-Agent": "google-api-nodejs-client/9.15.1",
+      "User-Agent": `google-api-nodejs-client/9.15.1 gemini-cli/${geminiCliProvider.transport.cliVersion}`,
       "X-Goog-Api-Client": "google-cloud-sdk vscode_cloudshelleditor/0.1",
     },
     body: (conn) => ({ project: conn.projectId || conn.providerSpecificData?.projectId }),
@@ -660,7 +678,17 @@ function normalizeCatalog(provider, rows) {
   for (const row of rows) {
     const m = typeof row === "string" ? { id: row } : row;
     const raw = m?.id ?? m?.slug ?? m?.model ?? m?.name;
-    if (typeof raw !== "string" || !raw.trim() || m.isDisabled || m.disabled || m.hidden) continue;
+    if (
+      typeof raw !== "string" ||
+      !raw.trim() ||
+      m.isDisabled ||
+      m.disabled ||
+      m.hidden ||
+      m.deprecated ||
+      m.isDeprecated
+    ) {
+      continue;
+    }
     const id = raw.trim();
     if (models.has(id) || /[\x00-\x1f]/.test(id)) continue;
     const original = known.get(id);
@@ -668,7 +696,14 @@ function normalizeCatalog(provider, rows) {
     const outputs = m.architecture?.output_modalities;
     if (!kind && Array.isArray(outputs) && !outputs.includes("text")) continue;
     if (!kind && /^(rerank|moderation|audio|realtime|fine-tuning)$/.test(m.type)) continue;
-    if (!original && /^(omni-moderation|text-moderation|sora-|gpt-.*-realtime)/i.test(id)) continue;
+    if (
+      !original &&
+      /^(omni-moderation|text-moderation|sora-|gpt-.*-realtime|gpt-.*-audio|babbage-|davinci-|curie-|ada-|text-(davinci|curie|babbage|ada|search|similarity)-|code-(davinci|cushman)-|ft:|chatgpt-image|aqa$|veo-|tunedModels\/)/i.test(
+        id,
+      )
+    ) {
+      continue;
+    }
     const name = [m.display_name, m.displayName, m.name, original?.name].find((v) => typeof v === "string" && v.trim());
     const model = { id, name: name || id };
     if (m.isFree === true) model.isFree = true;
@@ -701,7 +736,7 @@ async function requestModels(conn, config) {
   if (config.customResolver) return config.customResolver(conn);
   const token = conn.apiKey || conn.accessToken;
   if (!config.public && !token) return { error: "No valid token found", status: 401 };
-  let url = typeof config.url === "function" ? config.url(conn) : config.url;
+  let url = typeof config.url === "function" ? await config.url(conn) : config.url;
   if (conn.provider === "llm7" && conn.providerSpecificData?.baseUrl) {
     url = conn.providerSpecificData.baseUrl.replace(/\/$/, "") + "/models";
   }
@@ -714,8 +749,13 @@ async function requestModels(conn, config) {
   } else if (!config.public && config.authHeader) {
     headers[config.authHeader] = (config.authPrefix || "") + token;
   }
-  if (conn.provider === "codex" && conn.providerSpecificData?.chatgptAccountId) {
-    headers["ChatGPT-Account-Id"] = conn.providerSpecificData.chatgptAccountId;
+  if (conn.provider === "codex") {
+    const version = await ensureCodexCliVersion(fetch);
+    headers["User-Agent"] = `codex_cli_rs/${version}`;
+    headers["version"] = version;
+    if (conn.providerSpecificData?.chatgptAccountId) {
+      headers["ChatGPT-Account-Id"] = conn.providerSpecificData.chatgptAccountId;
+    }
   }
   const body = typeof config.body === "function" ? config.body(conn) : config.body;
   const response = await fetchCatalog(conn, url, { method: config.method, headers, body: JSON.stringify(body) });
