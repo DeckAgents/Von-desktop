@@ -9,7 +9,8 @@
     }
   },
   "scripts": {
-    "typecheck": "effect-tsgo tsrs --noEmit"
+    "typecheck": "effect-tsgo tsrs --noEmit",
+    "test": "vp test run"
   },
   "dependencies": {
     "@von/contracts": "workspace:*",

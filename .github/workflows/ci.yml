@@ -53,6 +53,9 @@ jobs:
       - name: Provider core tests
         run: pnpm --filter @von/provider-core test
 
+      - name: OpenCode loop tests
+        run: pnpm --filter @von/opencode-loop test
+
       - name: Desktop tests
         run: pnpm --filter @von/desktop test
 

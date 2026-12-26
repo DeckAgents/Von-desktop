@@ -2778,28 +2778,51 @@ export const stageNineRouter = Effect.fn("stageNineRouter")(function* (input: {
       try: async () => {
         // oxlint-disable-next-line deckcode/no-global-process-runtime -- build script host platform
         const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
-        const resolved = resolveSpawnCommand(npmCmd, ["run", "build"]);
-        const child = (await import("node:child_process")).spawn(resolved.command, resolved.args, {
-          cwd: vendorDir,
-          env: {
-            ...process.env,
-            DATA_DIR: tmpDataDir,
-            VON_ROUTER_HEADLESS: "1",
-            NEXT_TELEMETRY_DISABLED: "1",
-            NODE_OPTIONS: process.env.NODE_OPTIONS || "--max-old-space-size=8192",
-          },
-          stdio: input.verbose ? "inherit" : "pipe",
-          windowsHide: true,
-        });
-        let stderr = "";
-        child.stderr?.on("data", (chunk) => {
-          stderr = (stderr + String(chunk)).slice(-4000);
-        });
-        const code = await new Promise<number | null>((resolve, reject) => {
-          child.once("error", reject);
-          child.once("exit", resolve);
-        });
-        return { code, stderr };
+        const { spawn } = await import("node:child_process");
+        const nodeFs = await import("node:fs");
+        const buildEnv = {
+          ...process.env,
+          DATA_DIR: tmpDataDir,
+          VON_ROUTER_HEADLESS: "1",
+          NEXT_TELEMETRY_DISABLED: "1",
+          NODE_OPTIONS: process.env.NODE_OPTIONS || "--max-old-space-size=8192",
+        };
+        const runNpm = async (args: ReadonlyArray<string>) => {
+          const resolved = resolveSpawnCommand(npmCmd, [...args]);
+          const child = spawn(resolved.command, resolved.args, {
+            cwd: vendorDir,
+            env: buildEnv,
+            stdio: input.verbose ? "inherit" : "pipe",
+            windowsHide: true,
+          });
+          let stderr = "";
+          child.stderr?.on("data", (chunk) => {
+            stderr = (stderr + String(chunk)).slice(-4000);
+          });
+          const code = await new Promise<number | null>((resolve, reject) => {
+            child.once("error", reject);
+            child.once("exit", resolve);
+          });
+          return { code, stderr };
+        };
+
+        // Fresh CI checkouts do not have vendor/9router/node_modules (it is outside the pnpm workspace).
+        const nextBin = path.join(vendorDir, "node_modules", ".bin", "next");
+        if (!nodeFs.existsSync(nextBin) && !nodeFs.existsSync(`${nextBin}.cmd`)) {
+          const hasLockfile = nodeFs.existsSync(path.join(vendorDir, "package-lock.json"));
+          const installArgs = hasLockfile
+            ? ["ci", "--no-audit", "--no-fund"]
+            : ["install", "--no-audit", "--no-fund"];
+          const installRes = await runNpm(installArgs);
+          if (installRes.code !== 0) {
+            return {
+              code: installRes.code,
+              stderr: `npm ${installArgs.join(" ")} failed: ${installRes.stderr}`,
+            };
+          }
+        }
+
+        return await runNpm(["run", "build"]);
       },
       catch: (cause) =>
         new NineRouterStageError({

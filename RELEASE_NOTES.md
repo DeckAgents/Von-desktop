@@ -1,13 +1,10 @@
-## What's New in v1.0.6
+## What's New in v1.0.7
 
-### Smooth Send Flight Animation
+### Built-in 9Router Engine & Full OpenCode AI Loop (Experimental)
 
-- **Composer-to-bubble glide:** Messages now softly fade out from the composer and glide smoothly into place (`300ms` cubic ease-out with a subtle arc and gentle scale settle) using GPU-composited Web Animations API.
-- **Dev-mode StrictMode reliability:** Fixed `<React.StrictMode>` double-invocation handling so the flight and entrance animations play reliably on every send, with reduced-motion support preserved.
-
-### CPU-Friendly Text Streaming
-
-- **Far fewer React islands and DOM nodes:** Settled words now fold seamlessly back into plain merged text once their 180 ms fade finishes, leaving only the few actively fading words as offset-keyed spans without re-fading or remounting trailing links and code.
-- **Zero full-message mask repaints:** Replaced the streaming `mask-image` feather with a lightweight 14 px bottom gradient overlay and `contain: layout paint`, and skipped `flushSync` on DOM-only resize observers.
-- **Compositor-only shimmer sweep:** Rebuilt `OcShimmer` with a `transform` + counter-`transform` sliding window over a static mask band at the exact same 145 pt/s velocity and 85% intensity.
-- **Adaptive pacing & incremental parsing:** Throttled drip commits smoothly (~31 Hz normal, ~18 Hz on constrained CPUs) while flushing immediately at stream end, cached closed markdown blocks incrementally, skipped redundant link scans, and automatically softened glass blur when sustained slow frames are detected.
+- **Single opt-in switch (`nativeAiLoopEnabled`):** Defaults to **OFF** with zero change to existing providers, legacy proxies, or chats. Turn it ON in Settings → Labs or Providers to automatically run the bundled headless 9Router engine in the background.
+- **Full 9Router provider catalog:** Access 151+ providers (OAuth, device-code, API key, cookie/web, local/no-auth, and custom OpenAI/Anthropic-compatible endpoints) directly inside Settings → Providers with bare brand logos and one connection per provider (no combos, round-robin, or hidden cross-provider fallback).
+- **Clean grouped model picker & effort routing:** Effort/tiered model variants (such as Gemini Helium/Hydrogen and Codex models) collapse into one clean model entry with an effort selector, and non-suffixed reasoning models forward `reasoning_effort` directly through 9Router. Cold-start restarts lazily rebuild effort routes automatically.
+- **Full OpenCode agent loop parity:** Native tools (`read`, `write`, `edit`, `patch`, `glob`, `grep`, `bash`, `todo`, `question`, `websearch`, `webfetch`, `skill`, `subagent`, MCP stdio/SSE/HTTP, media, plugins), `AGENTS.md` instructions, slash commands, plan mode, granular permissions, compaction, and persistent root/child sessions.
+- **Strict state isolation:** All 9Router data, tokens, and logs stay strictly inside Von's state directory (`<stateDir>/9router`), never touching `~/.9router` or `%APPDATA%\9router`.
+- **OAuth reconnect hint fix:** Normalized legacy migration hints so OAuth drivers map to their real 9Router provider ids (eliminating stale duplicate "Sign in again" rows).

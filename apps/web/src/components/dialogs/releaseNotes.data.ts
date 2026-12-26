@@ -72,6 +72,49 @@ export function resolveReleaseChangelogUrl(version: string): string {
 
 function getCuratedReleases(): Record<string, Omit<ReleaseNotesEntry, "changelogUrl">> {
   return {
+    "1.0.7": {
+      version: "1.0.7",
+      dateLabel: m(msg("December 2026")),
+      summary: m(
+        msg(
+          "Introduces the opt-in experimental AI Loop powered by a built-in headless 9Router engine and full OpenCode agent capabilities, with 151+ providers, bare brand logos, grouped reasoning models, and strict state isolation.",
+        ),
+      ),
+      items: [
+        {
+          title: m(msg("Built-in 9Router engine (opt-in)")),
+          description: m(
+            msg(
+              "Defaults to OFF with zero change to existing providers or chats. Enable the experimental AI Loop to automatically run the bundled headless 9Router engine strictly inside Von's state directory.",
+            ),
+          ),
+        },
+        {
+          title: m(msg("Full provider catalog & bare logos")),
+          description: m(
+            msg(
+              "Connect 151+ OAuth, device-code, API-key, cookie, local, and custom OpenAI/Anthropic-compatible providers with one connection per provider (no combos or hidden fallback) and clean bare provider logos.",
+            ),
+          ),
+        },
+        {
+          title: m(msg("Grouped models & reasoning effort routing")),
+          description: m(
+            msg(
+              "Consolidates effort and tiered model variants into single clean entries with an effort selector, formats names across all provider families, and forwards reasoning_effort for non-suffixed reasoning models.",
+            ),
+          ),
+        },
+        {
+          title: m(msg("Full OpenCode agent loop parity")),
+          description: m(
+            msg(
+              "Adds built-in file, search, shell, todo, question, web, media, skill, MCP (stdio/SSE/HTTP), plugin, and subagent tools with plan mode, AGENTS.md instructions, compaction, and persistent sessions.",
+            ),
+          ),
+        },
+      ],
+    },
     "1.0.6": {
       version: "1.0.6",
       dateLabel: m(msg("December 2026")),

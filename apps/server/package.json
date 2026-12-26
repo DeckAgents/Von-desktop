@@ -1,6 +1,6 @@
 {
   "name": "von",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "Local-first server and multi-provider AI agent orchestration runtime for Von.",
   "keywords": [
     "acp",
