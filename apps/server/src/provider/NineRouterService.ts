@@ -621,17 +621,36 @@ export function makeNineRouterService(
           return res;
         }),
       testProvider: (id) =>
-        wrapFetch((origin, token) =>
-          apiFetch(origin, token, `/api/providers/${encodeURIComponent(id)}/test`, {
-            method: "POST",
-          }),
-        ),
+        wrapFetch(async (origin, token) => {
+          const res = await apiFetch(
+            origin,
+            token,
+            `/api/providers/${encodeURIComponent(id)}/test`,
+            {
+              method: "POST",
+            },
+          );
+          if (res["valid"] === true) {
+            await apiFetch(origin, token, `/api/providers/${encodeURIComponent(id)}/models`, {
+              method: "POST",
+            }).catch(() => {});
+            modelsCache.clear();
+          }
+          return res;
+        }),
       getProviderModels: (id, refresh = false) =>
-        wrapFetch((origin, token) =>
-          apiFetch(origin, token, `/api/providers/${encodeURIComponent(id)}/models`, {
-            method: refresh ? "POST" : "GET",
-          }),
-        ),
+        wrapFetch(async (origin, token) => {
+          const res = await apiFetch(
+            origin,
+            token,
+            `/api/providers/${encodeURIComponent(id)}/models`,
+            {
+              method: refresh ? "POST" : "GET",
+            },
+          );
+          if (refresh) modelsCache.clear();
+          return res;
+        }),
       webLogin: (input) =>
         wrapFetch(async (origin, token) => {
           const res = await apiFetch(origin, token, "/api/providers/web-login", {

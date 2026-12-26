@@ -177,6 +177,9 @@ const testProviderRoute = HttpRouter.add(
     if (!id) return jsonError(400, "id is required");
     const nineRouter = yield* NineRouterService;
     const data = yield* nineRouter.testProvider(id).pipe(Effect.mapError(mapRouterError));
+    if (data["valid"] === true) {
+      yield* triggerProviderRegistryRefresh;
+    }
     return HttpServerResponse.jsonUnsafe(data);
   }).pipe(Effect.catch((res) => Effect.succeed(res))),
 );
@@ -210,6 +213,9 @@ const getProviderModelsRoute = HttpRouter.add(
     const data = yield* nineRouter
       .getProviderModels(id, refresh)
       .pipe(Effect.mapError(mapRouterError));
+    if (refresh) {
+      yield* triggerProviderRegistryRefresh;
+    }
     return HttpServerResponse.jsonUnsafe(data);
   }).pipe(Effect.catch((res) => Effect.succeed(res))),
 );
@@ -317,6 +323,22 @@ const refreshModelsRoute = HttpRouter.add(
     const body = yield* readJsonBody(request);
     const kind = typeof body["kind"] === "string" ? body["kind"] : undefined;
     const nineRouter = yield* NineRouterService;
+    const provRes = yield* nineRouter
+      .listProviders(false)
+      .pipe(Effect.orElseSucceed(() => ({ connections: [] })));
+    const connections = Array.isArray(provRes["connections"])
+      ? (provRes["connections"] as ReadonlyArray<Record<string, unknown>>)
+      : [];
+    const activeIds = connections
+      .filter((c) => c["isActive"] !== false && typeof c["id"] === "string")
+      .map((c) => String(c["id"]));
+    if (activeIds.length > 0) {
+      yield* Effect.forEach(
+        activeIds,
+        (connId) => nineRouter.getProviderModels(connId, true).pipe(Effect.ignore),
+        { concurrency: 4 },
+      );
+    }
     const data = yield* nineRouter
       .listModels({ kind, refresh: true })
       .pipe(Effect.mapError(mapRouterError));

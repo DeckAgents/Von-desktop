@@ -296,7 +296,11 @@ const PROVIDER_MODELS_CONFIG = {
     },
     authHeader: "Authorization",
     authPrefix: "Bearer ",
-    body: {},
+    body: (conn) => {
+      const raw = conn.projectId || conn.providerSpecificData?.projectId;
+      const project = typeof raw === "string" ? raw.trim() : "";
+      return project ? { project } : {};
+    },
     parseResponse: (data) => Object.entries(data?.models || {})
       .filter(([id, info]) => !info?.isInternal && !id.includes("-disabled") && !id.startsWith("tab_"))
       .map(([id, info]) => ({

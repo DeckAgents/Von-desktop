@@ -309,6 +309,7 @@ describe("NineRouterService", () => {
 const http = require("node:http");
 const port = Number(process.env.PORT);
 const token = process.env.VON_ROUTER_TOKEN;
+let refreshed = false;
 const server = http.createServer((req, res) => {
   if (req.url === "/api/health") {
     res.writeHead(200, { "content-type": "application/json" });
@@ -323,7 +324,23 @@ const server = http.createServer((req, res) => {
   }
   if (req.url === "/v1/models" && req.method === "GET") {
     res.writeHead(200, { "content-type": "application/json" });
-    res.end(JSON.stringify({ object: "list", data: [{ id: "oc/union-alpha", owned_by: "oc" }] }));
+    res.end(
+      JSON.stringify({
+        object: "list",
+        data: [{ id: refreshed ? "ag/gemini-4-neon-high" : "oc/union-alpha", owned_by: refreshed ? "ag" : "oc" }],
+      }),
+    );
+    return;
+  }
+  if (req.url === "/api/providers/c1/test" && req.method === "POST") {
+    res.writeHead(200, { "content-type": "application/json" });
+    res.end(JSON.stringify({ valid: true, error: null }));
+    return;
+  }
+  if (req.url === "/api/providers/c1/models" && req.method === "POST") {
+    refreshed = true;
+    res.writeHead(200, { "content-type": "application/json" });
+    res.end(JSON.stringify({ models: [{ id: "gemini-4-neon-high" }] }));
     return;
   }
   res.writeHead(200, { "content-type": "application/json" });
@@ -364,6 +381,12 @@ process.on("SIGTERM", () => server.close(() => process.exit(0)));
 
             const models = yield* service.listModels();
             expect(models.data).toHaveLength(1);
+            expect((models.models[0] as { id: string }).id).toBe("oc/union-alpha");
+
+            const testRes = yield* service.testProvider("c1");
+            expect(testRes["valid"]).toBe(true);
+            const refreshedModels = yield* service.listModels();
+            expect((refreshedModels.models[0] as { id: string }).id).toBe("ag/gemini-4-neon-high");
 
             const unauthStatus = yield* Effect.promise(
               () =>
