@@ -24,6 +24,7 @@ import {
   useUpdateScopedSettings,
 } from "../layout/useScopedSettings";
 import { useSettingsScope } from "../layout/SettingsScopeContext";
+import { LoopCapabilitiesSettingsSection } from "./LoopCapabilitiesSettingsSection";
 
 /** Features still settling in. */
 export function LabsSettingsPanel() {
@@ -35,11 +36,13 @@ export function LabsSettingsPanel() {
         <LinkedEnvironmentsRow />
         <WorkflowsRow />
         <WorkflowSkippedRunsRow />
+        <NativeAiLoopRow />
         <PromptSuggestionsRow />
         <SimlockHostsRow />
         <FastWorktreeCheckoutRow />
         <AgentFeedbackRow />
       </SettingsSection>
+      <LoopCapabilitiesSettingsSection />
     </SettingsPageContainer>
   );
 }
@@ -90,6 +93,31 @@ function LinkedEnvironmentsRow() {
             updateSettings({ linkedEnvironmentsEnabled: Boolean(checked) })
           }
           aria-label={gt("Linked environments")}
+        />
+      }
+    />
+  );
+}
+
+export function NativeAiLoopRow() {
+  const searchableSetting = useSearchableSetting();
+  const settings = useScopedSettings();
+  const updateSettings = useUpdateScopedSettings();
+  const gt = useGT();
+  return (
+    <SettingsRow
+      serverScoped
+      {...searchableSetting("native-ai-loop-experimental")}
+      settingKeys={["nativeAiLoopEnabled"]}
+      description={gt(
+        "Experimental: run turns through Von's built-in OpenCode AI loop. Providers and sign-in automatically run through the bundled local router when enabled. Turning this off stops the router and restores legacy providers immediately.",
+      )}
+      control={
+        <ScopedSwitch
+          settingKeys={["nativeAiLoopEnabled"]}
+          checked={settings.nativeAiLoopEnabled}
+          onCheckedChange={(checked) => updateSettings({ nativeAiLoopEnabled: Boolean(checked) })}
+          aria-label={gt("Built-in AI loop (OpenCode)")}
         />
       }
     />

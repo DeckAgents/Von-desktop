@@ -182,7 +182,9 @@ export type TreemapNode = TreemapLeaf | TreemapSplit;
 export interface ContextUsageBreakdownInput {
   readonly visibleTurnItems: ReadonlyArray<{ readonly item: ThreadStructureTurnItem }>;
   readonly providerTurns: ReadonlyArray<
-    Pick<OrchestrationV2ProviderTurn, "id" | "runId" | "ordinal" | "tokenUsage">
+    Pick<OrchestrationV2ProviderTurn, "id" | "ordinal" | "tokenUsage"> & {
+      readonly runId?: string | null;
+    }
   >;
   readonly snapshot: ContextWindowSnapshot | null;
   readonly hasProject: boolean;
@@ -240,21 +242,18 @@ function classifyTurnItem(item: ThreadStructureTurnItem): {
       };
     }
     case "reasoning": {
-      const chars = item.text?.length ?? 0;
+      const text = "text" in item && typeof item.text === "string" ? item.text : undefined;
+      const chars = text?.length ?? 0;
       return {
         bucket: "thinking",
         chars,
         tokens: approxTokens(chars, 4),
-        label: snipLabel(item.text, "thinking"),
+        label: snipLabel(text, "thinking"),
       };
     }
     case "file_change": {
       const detailChars = (item.changes ?? []).reduce(
-        (sum, change) =>
-          sum +
-          (change.diffStr?.length ?? 0) +
-          (change.oldStr?.length ?? 0) +
-          (change.newStr?.length ?? 0),
+        (sum, change) => sum + change.path.length + change.operation.length,
         0,
       );
       const chars =
@@ -311,12 +310,13 @@ function classifyTurnItem(item: ThreadStructureTurnItem): {
       };
     }
     case "assistant_message": {
-      const chars = item.text?.length ?? 0;
+      const text = "text" in item && typeof item.text === "string" ? item.text : undefined;
+      const chars = text?.length ?? 0;
       return {
         bucket: "messages",
         chars,
         tokens: approxTokens(chars, 4),
-        label: snipLabel(item.text, "assistant reply"),
+        label: snipLabel(text, "assistant reply"),
       };
     }
     case "proposed_plan": {

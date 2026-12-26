@@ -1,4 +1,4 @@
-import type { WorkLogEntry } from "../../../types";
+import type { WorkLogEntry } from "../../../utils/session-logic";
 
 const MAX_WORDS = 4;
 const MAX_TITLE_CHARS = 32;

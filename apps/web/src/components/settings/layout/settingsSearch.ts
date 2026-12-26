@@ -553,6 +553,15 @@ export const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("beta workflow durable runs automation steps schedule webhook folder")],
   },
   {
+    id: "native-ai-loop-experimental",
+    title: msg("Built-in AI loop (OpenCode)"),
+    to: "/settings/labs",
+    scope: "environment",
+    searchTerms: [
+      msg("experimental beta opencode harness native ai loop 9router provider backend"),
+    ],
+  },
+  {
     id: "workflow-skipped-runs",
     title: msg("Skipped runs kept"),
     to: "/settings/labs",

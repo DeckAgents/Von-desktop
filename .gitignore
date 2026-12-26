@@ -32,3 +32,10 @@ __screenshots__/
 apps/mobile/.generated/
 apps/mobile/.android-cache/
 /.generated/
+
+# Vendored 9Router build outputs and deps
+vendor/9router/node_modules/
+vendor/9router/.next/
+vendor/9router/.next-cli-build/
+vendor/9router/logs/
+vendor/9router/tests/node_modules/

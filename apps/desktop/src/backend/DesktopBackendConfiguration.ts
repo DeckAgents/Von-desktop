@@ -581,6 +581,7 @@ const resolvePrimaryStartConfig = Effect.fn("desktop.backendConfiguration.resolv
           environment.resourcesPath,
           "speech-models",
         ),
+        VON_NINEROUTER_DIR: environment.path.join(environment.resourcesPath, "9router"),
         [DESKTOP_HOST_SCOPE_ENV]: input.hostScope,
       },
       extendEnv: true,

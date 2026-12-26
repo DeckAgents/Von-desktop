@@ -683,14 +683,18 @@ function TreemapNodeView({
             {showCompactIcon ? (
               showCompactPct ? (
                 <div className="flex size-full flex-col justify-between overflow-hidden px-1.5 py-1.5">
-                  <Icon className="size-3.5 shrink-0" style={{ color: meta.iconColor }} />
+                  <span className="inline-flex shrink-0" style={{ color: meta.iconColor }}>
+                    <Icon className="size-3.5 shrink-0" />
+                  </span>
                   <span className="truncate text-xs font-medium tracking-tight text-foreground tabular-nums">
                     {pctText}
                   </span>
                 </div>
               ) : (
                 <div className="flex size-full items-center justify-center">
-                  <Icon className="size-3.5" style={{ color: meta.iconColor }} />
+                  <span className="inline-flex" style={{ color: meta.iconColor }}>
+                    <Icon className="size-3.5" />
+                  </span>
                 </div>
               )
             ) : null}
@@ -703,7 +707,9 @@ function TreemapNodeView({
                 )}
               >
                 <div className="flex min-w-0 items-center gap-1">
-                  <Icon className="size-3 shrink-0" style={{ color: meta.iconColor }} />
+                  <span className="inline-flex shrink-0" style={{ color: meta.iconColor }}>
+                    <Icon className="size-3 shrink-0" />
+                  </span>
                   <span className="truncate text-2xs font-medium text-foreground">{label}</span>
                 </div>
                 {showVal ? (
@@ -1115,13 +1121,15 @@ function LedgerSection({
                   isFocus && !(isSel || isSelGroup) && "bg-accent/40",
                 )}
               >
-                <Icon
-                  className="size-3.5 shrink-0 transition-opacity duration-150"
+                <span
+                  className="inline-flex shrink-0 transition-opacity duration-150"
                   style={{
                     color: isFocus ? "var(--foreground)" : meta.iconColor,
                     opacity: dimAlpha,
                   }}
-                />
+                >
+                  <Icon className="size-3.5 shrink-0" />
+                </span>
                 <span
                   className={cn(
                     "min-w-0 flex-1 truncate text-foreground transition-opacity duration-150",

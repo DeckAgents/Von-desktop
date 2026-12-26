@@ -755,6 +755,7 @@ const WindowsPackagedPayloadValidationReason = Schema.Literals([
   "sidecar-invalid",
   "unpacked-native-missing",
   "resource-monitor-missing",
+  "nine-router-missing",
   "wsl-runtime-missing",
   "wsl-runtime-invalid",
   "file-limit-exceeded",
@@ -780,6 +781,9 @@ export class WindowsPackagedPayloadValidationError extends Schema.TaggedError<
     }
     if (this.reason === "resource-monitor-missing") {
       return "Windows packaged payload is missing the resource monitor executable.";
+    }
+    if (this.reason === "nine-router-missing") {
+      return "Windows packaged payload is missing the bundled headless 9Router engine under resources/9router.";
     }
     if (this.reason === "wsl-runtime-missing") {
       return "Windows packaged payload is missing the WSL runtime archive or SHA-256 sidecar.";
@@ -1140,6 +1144,9 @@ export const MAC_APPLE_SPEECH_EXTRA_RESOURCES = [
 ] as const;
 export const BUNDLED_OPENCODE_EXTRA_RESOURCES = [
   { from: "apps/desktop/prod-resources/opencode", to: "opencode" },
+] as const;
+export const BUNDLED_NINE_ROUTER_EXTRA_RESOURCES = [
+  { from: "apps/desktop/prod-resources/9router", to: "9router" },
 ] as const;
 
 export interface MacPasskeySigningConfiguration {
@@ -2734,6 +2741,126 @@ export const stageBundledOpenCode = Effect.fn("stageBundledOpenCode")(function* 
   return { bundled: true as const, sizeBytes: bytes.byteLength };
 });
 
+export class NineRouterStageError extends Schema.TaggedError<
+  NineRouterStageError,
+  { readonly brand: unique symbol }
+>()("NineRouterStageError", {
+  detail: Schema.String,
+  cause: Schema.optionalKey(Schema.Defect()),
+}) {
+  override get message(): string {
+    return `Failed to stage headless 9Router backend: ${this.detail}`;
+  }
+}
+
+export const stageNineRouter = Effect.fn("stageNineRouter")(function* (input: {
+  readonly repoRoot: string;
+  readonly stageResourcesDir: string;
+  readonly verbose: boolean;
+}) {
+  const fs = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const vendorDir = path.join(input.repoRoot, "vendor", "9router");
+  const standaloneDir = path.join(vendorDir, ".next", "standalone");
+  const standaloneCustom = path.join(standaloneDir, "custom-server.js");
+  const standaloneServer = path.join(standaloneDir, "server.js");
+
+  if (!(yield* fs.exists(path.join(vendorDir, "package.json")))) {
+    return yield* new NineRouterStageError({
+      detail: `vendor/9router/package.json not found at ${vendorDir}`,
+    });
+  }
+
+  // Build standalone 9Router with an isolated temp DATA_DIR so user-home dirs are never touched.
+  if (!(yield* fs.exists(standaloneCustom)) || !(yield* fs.exists(standaloneServer))) {
+    const tmpDataDir = yield* fs.makeTempDirectory({ prefix: "von-9router-build-" });
+    const buildResult = yield* Effect.tryPromise({
+      try: async () => {
+        // oxlint-disable-next-line deckcode/no-global-process-runtime -- build script host platform
+        const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
+        const resolved = resolveSpawnCommand(npmCmd, ["run", "build"]);
+        const child = (await import("node:child_process")).spawn(resolved.command, resolved.args, {
+          cwd: vendorDir,
+          env: {
+            ...process.env,
+            DATA_DIR: tmpDataDir,
+            VON_ROUTER_HEADLESS: "1",
+            NEXT_TELEMETRY_DISABLED: "1",
+            NODE_OPTIONS: process.env.NODE_OPTIONS || "--max-old-space-size=8192",
+          },
+          stdio: input.verbose ? "inherit" : "pipe",
+          windowsHide: true,
+        });
+        let stderr = "";
+        child.stderr?.on("data", (chunk) => {
+          stderr = (stderr + String(chunk)).slice(-4000);
+        });
+        const code = await new Promise<number | null>((resolve, reject) => {
+          child.once("error", reject);
+          child.once("exit", resolve);
+        });
+        return { code, stderr };
+      },
+      catch: (cause) =>
+        new NineRouterStageError({
+          detail: cause instanceof Error ? cause.message : String(cause),
+          cause,
+        }),
+    }).pipe(Effect.ensuring(fs.remove(tmpDataDir, { recursive: true }).pipe(Effect.ignore)));
+    if (buildResult.code !== 0) {
+      return yield* new NineRouterStageError({
+        detail: `npm run build failed (exit ${String(buildResult.code)}): ${buildResult.stderr.trim()}`,
+      });
+    }
+  }
+
+  if (!(yield* fs.exists(standaloneServer)) || !(yield* fs.exists(standaloneCustom))) {
+    return yield* new NineRouterStageError({
+      detail: `Expected standalone server.js and custom-server.js in ${standaloneDir}`,
+    });
+  }
+
+  const targetDir = path.join(input.stageResourcesDir, "9router");
+  yield* fs.remove(targetDir, { recursive: true }).pipe(Effect.ignore);
+  yield* fs.makeDirectory(targetDir, { recursive: true });
+  yield* fs.copy(standaloneDir, targetDir);
+
+  // Ensure the latest headless custom-server.js wrapper is staged alongside standalone output.
+  const srcCustomServer = path.join(vendorDir, "custom-server.js");
+  if (yield* fs.exists(srcCustomServer)) {
+    yield* fs.copyFile(srcCustomServer, path.join(targetDir, "custom-server.js"));
+  }
+
+  // Include MIT license and provenance note alongside the bundled engine.
+  for (const docFile of ["LICENSE", "README.md"]) {
+    const src = path.join(vendorDir, docFile);
+    if (yield* fs.exists(src)) {
+      yield* fs.copyFile(src, path.join(targetDir, docFile));
+    }
+  }
+
+  // Ensure .next/static is present inside the standalone resource dir.
+  const staticSrc = path.join(vendorDir, ".next", "static");
+  const staticDst = path.join(targetDir, ".next", "static");
+  if ((yield* fs.exists(staticSrc)) && !(yield* fs.exists(staticDst))) {
+    yield* fs.copy(staticSrc, staticDst);
+  }
+
+  // Verify required runtime files survived staging.
+  for (const reqFile of ["custom-server.js", "server.js", "LICENSE"]) {
+    if (!(yield* fs.exists(path.join(targetDir, reqFile)))) {
+      return yield* new NineRouterStageError({
+        detail: `Staged 9Router resource is missing ${reqFile}`,
+      });
+    }
+  }
+
+  yield* Effect.log(
+    `[desktop-artifact] Staged headless 9Router standalone engine at ${targetDir}.`,
+  );
+  return { staged: true as const, targetDir };
+});
+
 async function downloadBundledSpeechModel(input: {
   readonly url: string;
   readonly filename: string;
@@ -3120,6 +3247,7 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
       : { asarUnpack: ["**/node_modules/@transcribe-cpp/**/*.{dylib,so,so.*}"] }),
     extraResources: [
       ...DESKTOP_EXTRA_RESOURCES,
+      ...BUNDLED_NINE_ROUTER_EXTRA_RESOURCES,
       { from: "apps/desktop/prod-resources/speech-models", to: "speech-models" },
       ...(openCodeBundled ? BUNDLED_OPENCODE_EXTRA_RESOURCES : []),
       ...(platform === "linux" ? LINUX_CAPTURE_EXTRA_RESOURCES : []),
@@ -3525,15 +3653,18 @@ function collectUnpackedAsarFiles(
 const countPayloadFiles = Effect.fn("desktopArtifact.countPayloadFiles")(function* (root: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
+  const nineRouterDir = path.join(root, "resources", "9router");
   const pendingDirectories = [root];
   let count = 0;
 
   while (pendingDirectories.length > 0) {
     const directory = pendingDirectories.pop();
     if (directory === undefined) break;
+    if (directory === nineRouterDir) continue;
     const entries = yield* fs.readDirectory(directory);
     for (const entry of entries) {
       const entryPath = path.join(directory, entry);
+      if (entryPath === nineRouterDir) continue;
       const stat = yield* fs.stat(entryPath);
       if (stat.type === "Directory") {
         pendingDirectories.push(entryPath);
@@ -3752,6 +3883,20 @@ export const validateWindowsPackagedPayload = Effect.fn(
       reason: "resource-monitor-missing",
       packagedAppDir,
       missingFiles: ["resource-monitor/deck-resource-monitor.exe"],
+    });
+  }
+
+  const missingNineRouterFiles: string[] = [];
+  for (const rel of ["custom-server.js", "server.js", "LICENSE"]) {
+    if (!(yield* isFile(path.join(resourcesDir, "9router", rel)))) {
+      missingNineRouterFiles.push(`9router/${rel}`);
+    }
+  }
+  if (missingNineRouterFiles.length > 0) {
+    return yield* new WindowsPackagedPayloadValidationError({
+      reason: "nine-router-missing",
+      packagedAppDir,
+      missingFiles: missingNineRouterFiles,
     });
   }
 
@@ -4173,6 +4318,11 @@ const buildDesktopArtifactUnlocked = Effect.fn("buildDesktopArtifactUnlocked")(f
   const stagedOpenCode = yield* stageBundledOpenCode({
     stageResourcesDir,
     platform: options.platform,
+  });
+  yield* stageNineRouter({
+    repoRoot,
+    stageResourcesDir,
+    verbose: options.verbose,
   });
 
   yield* assertPlatformBuildResources(

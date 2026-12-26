@@ -48,6 +48,7 @@
     "@napi-rs/canvas": "1.0.13",
     "@von/issue-tracker-jira": "workspace:*",
     "@von/issue-tracker-linear": "workspace:*",
+    "@von/opencode-loop": "workspace:*",
     "@von/provider-acp": "workspace:*",
     "@von/provider-acp-registry": "workspace:*",
     "@von/provider-core": "workspace:*",

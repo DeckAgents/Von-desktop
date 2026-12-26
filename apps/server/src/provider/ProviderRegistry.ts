@@ -32,6 +32,9 @@ import * as HostProcess from "@von/shared/HostProcess";
 
 import * as ProviderLatestVersions from "@von/provider-core/server/ProviderLatestVersions";
 import * as ModelManifest from "./ModelManifest.ts";
+import { NineRouterService } from "./NineRouterService.ts";
+import { buildNineRouterProviderSnapshots } from "./NineRouterProviderSnapshots.ts";
+import { ServerSettingsService } from "../runtime/serverSettings.ts";
 import { applyProviderCompatibility } from "./providerCompatibility.ts";
 import * as ServerConfig from "../config.ts";
 import { refreshPathFromLoginShell, refreshWindowsPath } from "../runtime/os-jank.ts";
@@ -479,6 +482,23 @@ export const layer = Layer.effect(
     const config = yield* ServerConfig.ServerConfig;
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
+    const settingsServiceOption = yield* Effect.serviceOption(ServerSettingsService);
+    const nineRouterOption = yield* Effect.serviceOption(NineRouterService);
+    const nineRouterSnapshotsRef = yield* Ref.make<ReadonlyArray<ServerProvider>>([]);
+
+    const isLoopModeEnabled: Effect.Effect<boolean> = Option.isSome(settingsServiceOption)
+      ? settingsServiceOption.value.getSettings.pipe(
+          Effect.map((s) => s.nativeAiLoopEnabled === true),
+          Effect.orElseSucceed(() => false),
+        )
+      : Effect.succeed(false);
+
+    const publishProvidersIfLegacy = (providers: ReadonlyArray<ServerProvider>) =>
+      isLoopModeEnabled.pipe(
+        Effect.flatMap((loopOn) =>
+          loopOn ? Effect.void : PubSub.publish(changesPubSub, providers),
+        ),
+      );
 
     const changesPubSub = yield* Effect.acquireRelease(
       PubSub.unbounded<ReadonlyArray<ServerProvider>>(),
@@ -676,7 +696,7 @@ export const layer = Layer.effect(
         }
         if (options?.publish !== false) {
           // A newer upsert may have committed and published during the cache write; never republish an older array.
-          yield* PubSub.publish(changesPubSub, yield* Ref.get(providersRef));
+          yield* publishProvidersIfLegacy(yield* Ref.get(providersRef));
         }
       }
 
@@ -1071,7 +1091,7 @@ export const layer = Layer.effect(
             },
           );
           if (haveProvidersChanged(previousProviders, providers)) {
-            yield* PubSub.publish(changesPubSub, providers);
+            yield* publishProvidersIfLegacy(providers);
           }
         }
 
@@ -1152,7 +1172,7 @@ export const layer = Layer.effect(
           },
         );
         if (haveProvidersChanged(previousProviders, providers)) {
-          yield* PubSub.publish(changesPubSub, providers);
+          yield* publishProvidersIfLegacy(providers);
         }
         yield* Ref.update(maintenanceActionStatesRef, (previous) => {
           const next = new Map(previous);
@@ -1212,7 +1232,7 @@ export const layer = Layer.effect(
       }).pipe(
         Effect.tap(([previousProviders, nextProviders]) =>
           haveProvidersChanged(previousProviders, nextProviders)
-            ? PubSub.publish(changesPubSub, nextProviders)
+            ? publishProvidersIfLegacy(nextProviders)
             : Effect.void,
         ),
         Effect.map(([, nextProviders]) => nextProviders),
@@ -1428,10 +1448,42 @@ export const layer = Layer.effect(
       }
     });
 
+    const refreshNineRouterSnapshots = Effect.gen(function* () {
+      if (Option.isNone(nineRouterOption)) return [];
+      const snapshots = yield* buildNineRouterProviderSnapshots(nineRouterOption.value);
+      yield* Ref.set(nineRouterSnapshotsRef, snapshots);
+      yield* PubSub.publish(changesPubSub, snapshots);
+      return snapshots;
+    });
+
+    if (Option.isSome(settingsServiceOption)) {
+      const settingsChanges = yield* settingsServiceOption.value.subscribeChanges;
+      yield* Stream.runForEach(settingsChanges, (next) =>
+        next.nativeAiLoopEnabled
+          ? refreshNineRouterSnapshots.pipe(Effect.asVoid)
+          : Ref.get(providersRef).pipe(
+              Effect.flatMap((legacy) => PubSub.publish(changesPubSub, legacy)),
+              Effect.asVoid,
+            ),
+      ).pipe(Effect.forkScoped);
+      yield* isLoopModeEnabled.pipe(
+        Effect.flatMap((loopOn) =>
+          loopOn ? refreshNineRouterSnapshots.pipe(Effect.forkScoped, Effect.asVoid) : Effect.void,
+        ),
+      );
+    }
+
     return {
-      getProviders: Ref.get(providersRef),
+      getProviders: isLoopModeEnabled.pipe(
+        Effect.flatMap((loopOn) =>
+          loopOn ? Ref.get(nineRouterSnapshotsRef) : Ref.get(providersRef),
+        ),
+      ),
       refresh: (provider?: ProviderDriverKind) =>
-        refresh(provider).pipe(Effect.catchCause(recoverRefreshFailure)),
+        isLoopModeEnabled.pipe(
+          Effect.flatMap((loopOn) => (loopOn ? refreshNineRouterSnapshots : refresh(provider))),
+          Effect.catchCause(recoverRefreshFailure),
+        ),
       refreshInstance: (instanceId: ProviderInstanceId) =>
         refreshInstance(instanceId).pipe(Effect.catchCause(recoverRefreshFailure)),
       reloadSecretsAndRefresh: (instanceId?: ProviderInstanceId) =>

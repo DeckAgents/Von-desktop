@@ -1410,6 +1410,49 @@ export const CloudSpeechCredentials = Schema.Struct({
   openrouter: CloudSpeechCredential,
 });
 
+export const LoopMcpServerConfig = Schema.Struct({
+  id: Schema.String.check(Schema.isMaxLength(128)),
+  name: Schema.String.check(Schema.isMaxLength(128)),
+  type: Schema.Literals(["stdio", "sse", "http"]),
+  enabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
+  command: Schema.optionalKey(Schema.String),
+  args: Schema.optionalKey(Schema.Array(Schema.String)),
+  env: Schema.optionalKey(Schema.Record(Schema.String, Schema.String)),
+  url: Schema.optionalKey(Schema.String),
+  headers: Schema.optionalKey(Schema.Record(Schema.String, Schema.String)),
+  timeoutMs: Schema.optionalKey(Schema.Number),
+  oauthEnabled: Schema.optionalKey(Schema.Boolean),
+  allowedAgents: Schema.optionalKey(Schema.Array(Schema.String)),
+});
+export type LoopMcpServerConfig = typeof LoopMcpServerConfig.Type;
+
+export const LoopCapabilitiesSettings = Schema.Struct({
+  maxSubagentDepth: Schema.Number.pipe(Schema.withDecodingDefault(Effect.succeed(3))),
+  maxConcurrentSubagents: Schema.Number.pipe(Schema.withDecodingDefault(Effect.succeed(4))),
+  formattersEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
+  compactionEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
+  webSearchProvider: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(""))),
+  webFetchProvider: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(""))),
+  imageProvider: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(""))),
+  videoProvider: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(""))),
+  mcpServers: Schema.Array(LoopMcpServerConfig).pipe(
+    Schema.withDecodingDefault(Effect.succeed([])),
+  ),
+});
+export type LoopCapabilitiesSettings = typeof LoopCapabilitiesSettings.Type;
+
+const DEFAULT_LOOP_CAPABILITIES_SETTINGS: LoopCapabilitiesSettings = {
+  maxSubagentDepth: 3,
+  maxConcurrentSubagents: 4,
+  formattersEnabled: true,
+  compactionEnabled: true,
+  webSearchProvider: "",
+  webFetchProvider: "",
+  imageProvider: "",
+  videoProvider: "",
+  mcpServers: [],
+};
+
 export const ServerSettings = Schema.Struct({
   // Null means unmigrated; empty is authoritative and must not resurrect cleared preferences.
   favorites: Schema.NullOr(ModelFavorites).pipe(Schema.withDecodingDefault(Effect.succeed(null))),
@@ -1544,6 +1587,37 @@ export const ServerSettings = Schema.Struct({
   linkedEnvironmentsEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
   /** Beta: durable workflows from the workflows folder of the Deck home. Off runs none of them. */
   workflowsEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
+  /** Single switch: run turns through Von's built-in OpenCode AI loop backed by the managed headless 9Router engine. */
+  nativeAiLoopEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
+  /**
+   * @deprecated Migration compatibility only. `nativeAiLoopEnabled` is the sole switch;
+   * legacy `enabled`/`managed`/`baseUrl`/`apiKey`/`rtkEnabled` fields are ignored by the UI and runtime.
+   */
+  nineRouter: Schema.Struct({
+    enabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
+    managed: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
+    port: Schema.Number.pipe(Schema.withDecodingDefault(Effect.succeed(0))),
+    rtkEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
+    baseUrl: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(""))),
+    apiKey: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(""))),
+    defaultModel: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(""))),
+  }).pipe(
+    Schema.withDecodingDefault(
+      Effect.succeed({
+        enabled: false,
+        managed: true,
+        port: 0,
+        rtkEnabled: false,
+        baseUrl: "",
+        apiKey: "",
+        defaultModel: "",
+      }),
+    ),
+  ),
+  /** Internal configuration for the built-in OpenCode AI loop (subagents, formatters, MCP servers, media/web defaults). */
+  loopCapabilities: LoopCapabilitiesSettings.pipe(
+    Schema.withDecodingDefault(Effect.succeed(DEFAULT_LOOP_CAPABILITIES_SETTINGS)),
+  ),
   /** Skipped top-level runs kept per workflow; older ones are deleted. */
   workflowSkippedRunsKept: WorkflowSkippedRunsKept.pipe(
     Schema.withDecodingDefault(Effect.succeed(DEFAULT_WORKFLOW_SKIPPED_RUNS_KEPT)),
@@ -1988,6 +2062,31 @@ export const ServerSettingsPatch = Schema.Struct({
   guestSharingEnabled: Schema.optionalKey(Schema.Boolean),
   linkedEnvironmentsEnabled: Schema.optionalKey(Schema.Boolean),
   workflowsEnabled: Schema.optionalKey(Schema.Boolean),
+  nativeAiLoopEnabled: Schema.optionalKey(Schema.Boolean),
+  nineRouter: Schema.optionalKey(
+    Schema.Struct({
+      enabled: Schema.optionalKey(Schema.Boolean),
+      managed: Schema.optionalKey(Schema.Boolean),
+      port: Schema.optionalKey(Schema.Number),
+      rtkEnabled: Schema.optionalKey(Schema.Boolean),
+      baseUrl: Schema.optionalKey(Schema.String),
+      apiKey: Schema.optionalKey(Schema.String),
+      defaultModel: Schema.optionalKey(Schema.String),
+    }),
+  ),
+  loopCapabilities: Schema.optionalKey(
+    Schema.Struct({
+      maxSubagentDepth: Schema.optionalKey(Schema.Number),
+      maxConcurrentSubagents: Schema.optionalKey(Schema.Number),
+      formattersEnabled: Schema.optionalKey(Schema.Boolean),
+      compactionEnabled: Schema.optionalKey(Schema.Boolean),
+      webSearchProvider: Schema.optionalKey(Schema.String),
+      webFetchProvider: Schema.optionalKey(Schema.String),
+      imageProvider: Schema.optionalKey(Schema.String),
+      videoProvider: Schema.optionalKey(Schema.String),
+      mcpServers: Schema.optionalKey(Schema.Array(LoopMcpServerConfig)),
+    }),
+  ),
   workflowSkippedRunsKept: Schema.optionalKey(WorkflowSkippedRunsKept),
   promptSuggestionsEnabled: Schema.optionalKey(Schema.Boolean),
   backgroundActivity: Schema.optionalKey(

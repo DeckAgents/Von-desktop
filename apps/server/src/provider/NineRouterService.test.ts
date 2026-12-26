@@ -1,0 +1,403 @@
+/* oxlint-disable deckcode/no-manual-effect-runtime-in-tests deckcode/no-real-time-wait-in-tests deckcode/no-global-process-runtime -- spawns real loopback HTTP test sidecar */
+// @effect-diagnostics nodeBuiltinImport:off globalTimers:off globalFetch:off
+import * as NodeFS from "node:fs";
+import * as NodeHttp from "node:http";
+import * as NodeOS from "node:os";
+import * as NodePath from "node:path";
+
+import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@von/contracts";
+import * as Effect from "effect/Effect";
+import { describe, expect, it } from "vite-plus/test";
+
+import { enrichCatalogResponse, groupRouterModels } from "./NineRouterCatalog.ts";
+import { runOneTimeMigration } from "./NineRouterMigration.ts";
+import { NineRouterOAuthManager } from "./NineRouterOAuth.ts";
+import {
+  assertSafeNineRouterDataDir,
+  buildSanitizedRouterEnv,
+  redactRouterSecrets,
+} from "./NineRouterRuntime.ts";
+import {
+  collectSeedEntriesFromSettings,
+  detectNineRouterEntrypoint,
+  makeNineRouterService,
+} from "./NineRouterService.ts";
+
+describe("NineRouterService", () => {
+  it("collects API-key entries, custom OpenAI-compatible nodes, and OAuth reconnect hints", () => {
+    const settings: ServerSettings = {
+      ...DEFAULT_SERVER_SETTINGS,
+      providerInstances: {
+        codex: {
+          driver: "codex",
+          displayName: "My OpenAI",
+          config: { apiKey: "sk-openai-test-123" },
+        },
+        claude: {
+          driver: "claude",
+          displayName: "Claude Account",
+          enabled: true,
+          config: {},
+        },
+        localOllama: {
+          driver: "openaiCompatible",
+          displayName: "Local Ollama",
+          config: { baseUrl: "http://127.0.0.1:11434/v1" },
+        },
+      } as ServerSettings["providerInstances"],
+    };
+
+    const { entries, skippedOAuth } = collectSeedEntriesFromSettings(settings, {
+      OPENAI_API_KEY: "sk-openai-test-123", // duplicate of codex
+      GROQ_API_KEY: "gsk-groq-test-789",
+    });
+
+    expect(entries.map((e) => e.kind)).toEqual(["provider", "custom-node", "provider"]);
+    expect(entries.map((e) => e.provider)).toEqual(["openai", "openai-compatible", "groq"]);
+    expect(skippedOAuth).toHaveLength(1);
+    expect(skippedOAuth[0]?.instanceId).toBe("claude");
+  });
+
+  it("runs one-time migration idempotently and skips second run", async () => {
+    const tmp = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "von-9r-mig-"));
+    try {
+      const createdNodes: Array<unknown> = [];
+      const createdConns: Array<unknown> = [];
+      const settings: ServerSettings = {
+        ...DEFAULT_SERVER_SETTINGS,
+        providerInstances: {
+          custom: {
+            driver: "openaiCompatible",
+            displayName: "My VLLM",
+            config: { baseUrl: "http://127.0.0.1:8000/v1", apiKey: "sk-vllm-123456" },
+          },
+          codex: {
+            driver: "codex",
+            displayName: "Codex OAuth",
+            enabled: true,
+            config: {},
+          },
+        } as ServerSettings["providerInstances"],
+      };
+      const first = await runOneTimeMigration({
+        dataDir: tmp,
+        settings,
+        env: {},
+        createNode: async (n) => {
+          createdNodes.push(n);
+          return { node: { id: "openai-compatible-chat-1" } };
+        },
+        createConnection: async (c) => {
+          createdConns.push(c);
+          return { id: "c1" };
+        },
+      });
+      expect(first.skipped).toBe(false);
+      expect(createdNodes).toHaveLength(1);
+      expect(createdConns).toHaveLength(1);
+      expect(first.skippedOAuth).toHaveLength(1);
+
+      const second = await runOneTimeMigration({
+        dataDir: tmp,
+        settings,
+        env: {},
+        createNode: async () => ({ node: { id: "should-not-run" } }),
+        createConnection: async () => ({}),
+      });
+      expect(second.skipped).toBe(true);
+      expect(second.skippedOAuth).toHaveLength(1);
+    } finally {
+      NodeFS.rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
+  it("refuses unsafe user-home 9Router data directories", () => {
+    expect(() =>
+      assertSafeNineRouterDataDir(NodePath.join(NodeOS.homedir(), ".9router")),
+    ).toThrow();
+    expect(() =>
+      assertSafeNineRouterDataDir(NodePath.join(NodeOS.homedir(), ".9router", "nested")),
+    ).toThrow();
+    if (process.platform === "win32") {
+      const appData =
+        process.env["APPDATA"] ?? NodePath.join(NodeOS.homedir(), "AppData", "Roaming");
+      expect(() => assertSafeNineRouterDataDir(NodePath.join(appData, "9router"))).toThrow();
+    }
+    const safeDir = NodePath.join(NodeOS.tmpdir(), "von-state", "9router");
+    expect(assertSafeNineRouterDataDir(safeDir)).toBe(NodePath.resolve(safeDir));
+  });
+
+  it("sanitizes child env, strips global proxies, and sets ELECTRON_RUN_AS_NODE when requested", () => {
+    const env = buildSanitizedRouterEnv({
+      port: 43210,
+      dataDir: NodePath.join(NodeOS.tmpdir(), "von-9r-env"),
+      token: "secret-tok-123456",
+      useElectronAsNode: true,
+      baseEnv: {
+        PATH: "/usr/bin",
+        HTTP_PROXY: "http://evil-proxy:8080",
+        HTTPS_PROXY: "http://evil-proxy:8080",
+        ALL_PROXY: "socks5://evil-proxy:1080",
+        OPENAI_API_KEY: "sk-leak-should-not-pass",
+      },
+    });
+    expect(env["HOSTNAME"]).toBe("127.0.0.1");
+    expect(env["PORT"]).toBe("43210");
+    expect(env["VON_ROUTER_HEADLESS"]).toBe("1");
+    expect(env["ELECTRON_RUN_AS_NODE"]).toBe("1");
+    expect(env["HTTP_PROXY"]).toBeUndefined();
+    expect(env["HTTPS_PROXY"]).toBeUndefined();
+    expect(env["ALL_PROXY"]).toBeUndefined();
+    expect(env["OPENAI_API_KEY"]).toBeUndefined();
+  });
+
+  it("redacts bearer tokens and API keys from logs/errors", () => {
+    const raw =
+      "Authorization: Bearer abcdef1234567890 token=mysecretval sk-proj-123456789012345678";
+    const redacted = redactRouterSecrets(raw, ["mysecretval"]);
+    expect(redacted).not.toContain("abcdef1234567890");
+    expect(redacted).not.toContain("mysecretval");
+    expect(redacted).not.toContain("sk-proj-123456789012345678");
+  });
+
+  it("classifies catalog auth flows and strips combos when grouping models", () => {
+    const catalog = enrichCatalogResponse({
+      providers: [
+        {
+          id: "github",
+          alias: "gh",
+          name: "GitHub Copilot",
+          category: "oauth",
+          authModes: ["oauth"],
+          hasOAuth: true,
+          hidden: false,
+          serviceKinds: ["llm"],
+        },
+        {
+          id: "opencode",
+          alias: "oc",
+          name: "OpenCode Free",
+          category: "free",
+          authModes: ["none"],
+          hasOAuth: false,
+          noAuth: true,
+          hidden: false,
+          serviceKinds: ["llm"],
+        },
+      ],
+      customNodeTypes: [],
+    });
+    expect(catalog.providers[0]?.oauthFlow).toBe("device_code");
+    expect(catalog.providers[1]?.oauthFlow).toBeNull();
+
+    const grouped = groupRouterModels({
+      data: [
+        { id: "fast-combo", owned_by: "combo" },
+        { id: "oc/union-alpha", owned_by: "oc" },
+        { id: "openai/gpt-4o", owned_by: "openai" },
+      ],
+    });
+    expect(grouped.models.map((m) => m.id)).toEqual(["oc/union-alpha", "openai/gpt-4o"]);
+    expect(grouped.groups.map((g) => g.providerKey)).toEqual(["oc", "openai"]);
+  });
+
+  it("drives device-code OAuth polling and loopback authorization-code completion", async () => {
+    let pollCalls = 0;
+    const manager = new NineRouterOAuthManager(async (path, init) => {
+      if (path.startsWith("/api/oauth/github/device-code")) {
+        return {
+          device_code: "dev_123",
+          user_code: "ABCD-EFGH",
+          verification_uri: "https://github.com/login/device",
+          interval: 0.05,
+          expires_in: 30,
+        };
+      }
+      if (path === "/api/oauth/github/poll") {
+        pollCalls += 1;
+        if (pollCalls >= 2) {
+          return { success: true, connection: { id: "gh_conn", provider: "github" } };
+        }
+        return { success: false, pending: true, error: "authorization_pending" };
+      }
+      if (path.startsWith("/api/oauth/claude/authorize")) {
+        const u = new URL(`http://127.0.0.1${path}`);
+        return {
+          authUrl: "https://claude.ai/oauth/authorize",
+          state: "st_abc",
+          codeVerifier: "ver_123",
+          redirectUri: u.searchParams.get("redirect_uri"),
+        };
+      }
+      if (path === "/api/oauth/claude/exchange") {
+        expect((init?.body as Record<string, unknown> | undefined)?.["code"]).toBe("code_xyz");
+        return { success: true, connection: { id: "cl_conn", provider: "claude" } };
+      }
+      return { success: true };
+    });
+
+    try {
+      const device = await manager.start({ provider: "github" });
+      expect(device.flow).toBe("device_code");
+      expect(device.userCode).toBe("ABCD-EFGH");
+      await new Promise((r) => setTimeout(r, 260));
+      const deviceStatus = manager.getStatus("github", device.sessionId);
+      expect(deviceStatus?.status).toBe("done");
+      expect(deviceStatus?.connection?.["id"]).toBe("gh_conn");
+
+      const authCode = await manager.start({ provider: "claude" });
+      expect(authCode.flow).toBe("authorization_code");
+      expect(authCode.redirectUri).toMatch(/^http:\/\/localhost:\d+\/callback$/);
+      const cbRes = await fetch(`${authCode.redirectUri}?code=code_xyz&state=st_abc`);
+      expect(cbRes.status).toBe(200);
+      expect(manager.getStatus("claude", authCode.sessionId)?.status).toBe("done");
+    } finally {
+      await manager.cancelAll();
+    }
+  });
+
+  it("detects missing entrypoint cleanly when vendor dir has no server files", () => {
+    const tmp = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "von-9r-empty-"));
+    try {
+      expect(detectNineRouterEntrypoint(tmp)).toEqual({
+        mode: "missing",
+        scriptPath: null,
+        cwd: null,
+      });
+    } finally {
+      NodeFS.rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
+  it("ignores legacy nineRouter.enabled and stays stopped when nativeAiLoopEnabled is false", async () => {
+    const tmp = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "von-9r-off-"));
+    try {
+      const legacyEnabled: ServerSettings = {
+        ...DEFAULT_SERVER_SETTINGS,
+        nativeAiLoopEnabled: false,
+        nineRouter: {
+          ...DEFAULT_SERVER_SETTINGS.nineRouter,
+          enabled: true,
+        },
+      };
+      await Effect.runPromise(
+        Effect.scoped(
+          Effect.gen(function* () {
+            const service = yield* makeNineRouterService({
+              stateDir: tmp,
+              getSettings: () => Effect.succeed(legacyEnabled),
+            });
+            const ep = yield* service.resolveEndpoint("gpt-4o");
+            expect(ep).toBeUndefined();
+            const status = yield* service.getStatus();
+            expect(status.enabled).toBe(false);
+            expect(status.state).toBe("stopped");
+            expect(status.pid).toBeNull();
+          }),
+        ),
+      );
+    } finally {
+      NodeFS.rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
+  it("manages a loopback HTTP sidecar lifecycle, restart, and bearer auth", async () => {
+    const tmp = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "von-9r-mock-"));
+    const vendorTmp = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "von-9r-vendor-"));
+    try {
+      const mockScript = `
+const http = require("node:http");
+const port = Number(process.env.PORT);
+const token = process.env.VON_ROUTER_TOKEN;
+const server = http.createServer((req, res) => {
+  if (req.url === "/api/health") {
+    res.writeHead(200, { "content-type": "application/json" });
+    res.end(JSON.stringify({ ok: true }));
+    return;
+  }
+  const auth = req.headers.authorization || "";
+  if (auth !== "Bearer " + token) {
+    res.writeHead(401, { "content-type": "application/json" });
+    res.end(JSON.stringify({ error: "Unauthorized" }));
+    return;
+  }
+  if (req.url === "/v1/models" && req.method === "GET") {
+    res.writeHead(200, { "content-type": "application/json" });
+    res.end(JSON.stringify({ object: "list", data: [{ id: "oc/union-alpha", owned_by: "oc" }] }));
+    return;
+  }
+  res.writeHead(200, { "content-type": "application/json" });
+  res.end(JSON.stringify({ ok: true }));
+});
+server.listen(port, "127.0.0.1");
+process.on("SIGTERM", () => server.close(() => process.exit(0)));
+`;
+      NodeFS.writeFileSync(
+        NodePath.join(vendorTmp, "package.json"),
+        JSON.stringify({ name: "mock-9r" }),
+      );
+      NodeFS.writeFileSync(NodePath.join(vendorTmp, "custom-server.js"), mockScript);
+
+      const settings: ServerSettings = {
+        ...DEFAULT_SERVER_SETTINGS,
+        nativeAiLoopEnabled: true,
+      };
+
+      let origin = "";
+      await Effect.runPromise(
+        Effect.scoped(
+          Effect.gen(function* () {
+            const service = yield* makeNineRouterService({
+              stateDir: tmp,
+              vendorDir: vendorTmp,
+              getSettings: () => Effect.succeed(settings),
+              startupTimeoutMs: 10_000,
+            });
+            const ep = yield* service.resolveEndpoint("oc/union-alpha");
+            expect(ep?.baseUrl).toMatch(/^http:\/\/127\.0\.0\.1:\d+\/v1$/);
+            expect(ep?.apiKey).toBeTruthy();
+
+            const status = yield* service.getStatus();
+            expect(status.state).toBe("running");
+            expect(status.pid).toBeTypeOf("number");
+            origin = status.origin ?? "";
+
+            const models = yield* service.listModels();
+            expect(models.data).toHaveLength(1);
+
+            const unauthStatus = yield* Effect.promise(
+              () =>
+                new Promise<number>((resolve) => {
+                  NodeHttp.get(`${origin}/v1/models`, (res) => {
+                    res.resume();
+                    resolve(res.statusCode ?? 0);
+                  }).on("error", () => resolve(0));
+                }),
+            );
+            expect(unauthStatus).toBe(401);
+
+            const restarted = yield* service.restart();
+            expect(restarted.state).toBe("running");
+            origin = restarted.origin ?? "";
+
+            expect(NodeFS.existsSync(NodePath.join(tmp, "9router", "von-migrated.json"))).toBe(
+              true,
+            );
+          }),
+        ),
+      );
+
+      const afterClose = await new Promise<boolean>((resolve) => {
+        const req = NodeHttp.get(`${origin}/api/health`, (res) => {
+          res.resume();
+          resolve(true);
+        });
+        req.on("error", () => resolve(false));
+      });
+      expect(afterClose).toBe(false);
+    } finally {
+      NodeFS.rmSync(tmp, { recursive: true, force: true });
+      NodeFS.rmSync(vendorTmp, { recursive: true, force: true });
+    }
+  });
+});

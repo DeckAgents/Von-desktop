@@ -3,7 +3,7 @@ import type { EnvironmentId } from "@von/contracts";
 import { runAtomCommand } from "@von/client-runtime/state/runtime";
 import { serverEnvironment } from "../../../state/server";
 import { appAtomRegistry } from "../../../rpc/atomRegistry";
-import type { WorkLogEntry } from "../../../types";
+import type { WorkLogEntry } from "../../../utils/session-logic";
 
 const MAX_CONTEXT_CHARS = 700;
 const aiTitleCache = new Map<string, string>();

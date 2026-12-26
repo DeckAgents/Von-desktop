@@ -111,6 +111,9 @@ import { readCodexSetupMode } from "./CodexSetupSection.logic";
 import { providerClients } from "./providerDriverMeta";
 import { useSearchableSetting } from "../layout/settingsSearch";
 import { SettingsPageContainer, SettingsRow, SettingsSection } from "../layout/settingsLayout";
+import { NativeAiLoopRow } from "../diagnostics/LabsSettingsPanel";
+import { NineRouterProvidersPanel } from "./NineRouterProvidersPanel";
+import { useScopedSettings } from "../layout/useScopedSettings";
 import {
   buildProviderEnvironmentOptions,
   buildProviderInstanceOverridePatch,
@@ -274,12 +277,25 @@ interface ProviderSettingsTarget {
 }
 
 export function ProviderSettingsPanel(target: ProviderSettingsTarget) {
+  const gt = useGT();
+  const scopedSettings = useScopedSettings();
+  const showRouterProviders =
+    target.instanceId === undefined && scopedSettings.nativeAiLoopEnabled === true;
   return (
     <SettingsPageContainer className="@container/providers gap-8">
-      <ProviderSettingsPanelContent
-        key={`${target.environmentId ?? ""}:${target.instanceId ?? ""}`}
-        {...target}
-      />
+      {showRouterProviders ? (
+        <NineRouterProvidersPanel />
+      ) : (
+        <ProviderSettingsPanelContent
+          key={`${target.environmentId ?? ""}:${target.instanceId ?? ""}`}
+          {...target}
+        />
+      )}
+      {target.instanceId === undefined ? (
+        <SettingsSection id="experimental-ai-loop" title={gt("Experimental")}>
+          <NativeAiLoopRow />
+        </SettingsSection>
+      ) : null}
     </SettingsPageContainer>
   );
 }
