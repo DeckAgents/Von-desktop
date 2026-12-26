@@ -77,28 +77,25 @@ function buildProviderModel(
 }
 
 export const buildNineRouterProviderSnapshots = Effect.fn("NineRouterProviderSnapshots.build")(
-  function* (nineRouter: NineRouterServiceShape) {
+  function* (nineRouter: NineRouterServiceShape, options?: { readonly refreshModels?: boolean }) {
+    const refreshModels = options?.refreshModels === true;
     const [provRes, catalogRes, modelsRes, nodesRes] = yield* Effect.all([
       nineRouter.listProviders(false).pipe(Effect.orElseSucceed(() => ({ connections: [] }))),
-      nineRouter
-        .getCatalog(false)
-        .pipe(
-          Effect.orElseSucceed(() => ({
-            providers: [],
-            customNodeTypes: [],
-            counts: { total: 0, visible: 0, llm: 0 },
-          })),
-        ),
-      nineRouter
-        .listModels({ kind: "llm" })
-        .pipe(
-          Effect.orElseSucceed(() => ({
-            object: "list" as const,
-            data: [],
-            models: [],
-            groups: [],
-          })),
-        ),
+      nineRouter.getCatalog(false).pipe(
+        Effect.orElseSucceed(() => ({
+          providers: [],
+          customNodeTypes: [],
+          counts: { total: 0, visible: 0, llm: 0 },
+        })),
+      ),
+      nineRouter.listModels({ kind: "llm", refresh: refreshModels }).pipe(
+        Effect.orElseSucceed(() => ({
+          object: "list" as const,
+          data: [],
+          models: [],
+          groups: [],
+        })),
+      ),
       nineRouter.listNodes().pipe(Effect.orElseSucceed(() => ({ nodes: [] }))),
     ]);
 

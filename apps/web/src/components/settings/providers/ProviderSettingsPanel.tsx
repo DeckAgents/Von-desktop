@@ -114,6 +114,7 @@ import { SettingsPageContainer, SettingsRow, SettingsSection } from "../layout/s
 import { NativeAiLoopRow } from "../diagnostics/LabsSettingsPanel";
 import { NineRouterProvidersPanel } from "./NineRouterProvidersPanel";
 import { useScopedSettings } from "../layout/useScopedSettings";
+import { useSettingsScope } from "../layout/SettingsScopeContext";
 import {
   buildProviderEnvironmentOptions,
   buildProviderInstanceOverridePatch,
@@ -278,9 +279,21 @@ interface ProviderSettingsTarget {
 
 export function ProviderSettingsPanel(target: ProviderSettingsTarget) {
   const gt = useGT();
+  const { environment } = useSettingsScope();
   const scopedSettings = useScopedSettings();
-  const showRouterProviders =
-    target.instanceId === undefined && scopedSettings.nativeAiLoopEnabled === true;
+  const awaitingConfig = environment !== null && environment.serverConfig === null;
+  const loopEnabled =
+    (environment?.serverConfig?.settings.nativeAiLoopEnabled ??
+      scopedSettings.nativeAiLoopEnabled) === true;
+  if (awaitingConfig) {
+    return (
+      <SettingsPageContainer className="@container/providers gap-8">
+        <div className="flex items-center justify-center py-12">
+          <Spinner tone="muted" size="sm" />
+        </div>
+      </SettingsPageContainer>
+    );
+  }
   return (
     <SettingsPageContainer className="@container/providers gap-8">
       {target.instanceId === undefined ? (
@@ -288,8 +301,10 @@ export function ProviderSettingsPanel(target: ProviderSettingsTarget) {
           <NativeAiLoopRow />
         </SettingsSection>
       ) : null}
-      {showRouterProviders ? (
-        <NineRouterProvidersPanel />
+      {loopEnabled ? (
+        <NineRouterProvidersPanel
+          initialInstanceId={target.instanceId ? String(target.instanceId) : undefined}
+        />
       ) : (
         <ProviderSettingsPanelContent
           key={`${target.environmentId ?? ""}:${target.instanceId ?? ""}`}

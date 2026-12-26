@@ -71,7 +71,11 @@ type SelectedDetail =
       readonly mode: NineRouterPrimaryAuthMode;
     };
 
-export function NineRouterProvidersPanel() {
+export function NineRouterProvidersPanel({
+  initialInstanceId,
+}: {
+  readonly initialInstanceId?: string | undefined;
+} = {}) {
   const gt = useGT();
   const searchableSetting = useSearchableSetting();
   const [status, setStatus] = useState<NineRouterStatus | null>(null);
@@ -86,6 +90,7 @@ export function NineRouterProvidersPanel() {
   const deferredSearch = useDeferredValue(searchQuery);
   const [activeListIndex, setActiveListIndex] = useState<number>(-1);
   const [selectedDetail, setSelectedDetail] = useState<SelectedDetail | null>(null);
+  const appliedInitialRef = useRef<string | null>(null);
   const [navDirection, setNavDirection] = useState<"none" | "forward" | "back">("none");
   const [customDialogOpen, setCustomDialogOpen] = useState(false);
   const [testingId, setTestingId] = useState<string | null>(null);
@@ -117,39 +122,62 @@ export function NineRouterProvidersPanel() {
   };
 
   // oxlint-disable-next-line deckcode/no-manual-memo -- stable loader reused by mount effect and actions
-  const loadAll = useCallback(async (forceRefresh = false) => {
-    if (!forceRefresh) setLoading(true);
-    setError(null);
-    try {
-      const [nextStatus, catalog, provData, nodeData, modelsData] = await Promise.all([
-        nineRouterApi.getStatus(),
-        nineRouterApi.getCatalog(forceRefresh),
-        nineRouterApi.getProviders(),
-        nineRouterApi.getNodes(),
-        nineRouterApi.getModels({ refresh: forceRefresh }).catch(() => ({
-          object: "list" as const,
-          data: [],
-          models: [],
-          groups: [],
-        })),
-      ]);
-      setStatus(nextStatus);
-      setProviders(catalog.providers);
-      setConnections(provData.connections ?? []);
-      setReconnectHints(provData.reconnectHints ?? nextStatus.reconnectHints ?? []);
-      setNodes(nodeData.nodes ?? []);
+  const loadAll = useCallback(
+    async (forceRefresh = false) => {
+      if (!forceRefresh) setLoading(true);
+      setError(null);
+      try {
+        const [nextStatus, catalog, provData, nodeData, modelsData] = await Promise.all([
+          nineRouterApi.getStatus(),
+          nineRouterApi.getCatalog(forceRefresh),
+          nineRouterApi.getProviders(),
+          nineRouterApi.getNodes(),
+          nineRouterApi.getModels({ refresh: true }).catch(() => ({
+            object: "list" as const,
+            data: [],
+            models: [],
+            groups: [],
+          })),
+        ]);
+        setStatus(nextStatus);
+        setProviders(catalog.providers);
+        const nextConnections = provData.connections ?? [];
+        const nextNodes = nodeData.nodes ?? [];
+        setConnections(nextConnections);
+        setReconnectHints(provData.reconnectHints ?? nextStatus.reconnectHints ?? []);
+        setNodes(nextNodes);
 
-      const grouped: Record<string, ReadonlyArray<string>> = {};
-      for (const group of modelsData.groups ?? []) {
-        grouped[group.providerKey] = group.models.map((m) => m.id);
+        const grouped: Record<string, ReadonlyArray<string>> = {};
+        for (const group of modelsData.groups ?? []) {
+          grouped[group.providerKey] = group.models.map((m) => m.id);
+        }
+        setModelsByGroup(grouped);
+
+        if (initialInstanceId && appliedInitialRef.current !== initialInstanceId) {
+          appliedInitialRef.current = initialInstanceId;
+          const normalized = initialInstanceId.startsWith("nr-")
+            ? initialInstanceId.slice(3)
+            : initialInstanceId;
+          const matchingConn = nextConnections.find(
+            (c) => c.provider === normalized || c.id === normalized,
+          );
+          if (matchingConn) {
+            setSelectedDetail({ kind: "connection", id: matchingConn.id });
+          } else {
+            const matchingNode = nextNodes.find((n) => n.id === normalized);
+            if (matchingNode) {
+              setSelectedDetail({ kind: "node", id: matchingNode.id });
+            }
+          }
+        }
+      } catch (err) {
+        setError(err instanceof Error ? err.message : String(err));
+      } finally {
+        setLoading(false);
       }
-      setModelsByGroup(grouped);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+    },
+    [initialInstanceId],
+  );
 
   // oxlint-disable-next-line deckcode/no-unreasoned-state-sync -- loads live 9Router catalog and connections when panel mounts
   useEffect(() => {

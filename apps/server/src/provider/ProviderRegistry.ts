@@ -1450,7 +1450,9 @@ export const layer = Layer.effect(
 
     const refreshNineRouterSnapshots = Effect.gen(function* () {
       if (Option.isNone(nineRouterOption)) return [];
-      const snapshots = yield* buildNineRouterProviderSnapshots(nineRouterOption.value);
+      const snapshots = yield* buildNineRouterProviderSnapshots(nineRouterOption.value, {
+        refreshModels: true,
+      });
       yield* Ref.set(nineRouterSnapshotsRef, snapshots);
       yield* PubSub.publish(changesPubSub, snapshots);
       return snapshots;
@@ -1485,7 +1487,12 @@ export const layer = Layer.effect(
           Effect.catchCause(recoverRefreshFailure),
         ),
       refreshInstance: (instanceId: ProviderInstanceId) =>
-        refreshInstance(instanceId).pipe(Effect.catchCause(recoverRefreshFailure)),
+        isLoopModeEnabled.pipe(
+          Effect.flatMap((loopOn) =>
+            loopOn ? refreshNineRouterSnapshots : refreshInstance(instanceId),
+          ),
+          Effect.catchCause(recoverRefreshFailure),
+        ),
       reloadSecretsAndRefresh: (instanceId?: ProviderInstanceId) =>
         reloadSecretsAndRefresh(instanceId).pipe(Effect.catchCause(recoverRefreshFailure)),
       rebuildMissingAndRefresh: rebuildMissingAndRefresh().pipe(

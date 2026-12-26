@@ -721,7 +721,11 @@ export function makeNineRouterService(
                 }),
         }),
       getOAuthStatus: (provider, sessionId) =>
-        Effect.sync(() => oauthManager.getStatus(provider, sessionId)),
+        Effect.sync(() => {
+          const snap = oauthManager.getStatus(provider, sessionId);
+          if (snap?.status === "done") modelsCache.clear();
+          return snap;
+        }),
       completeOAuth: (provider, input) =>
         Effect.tryPromise({
           try: () => oauthManager.complete(provider, input),
