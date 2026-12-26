@@ -16,19 +16,26 @@ export const writeTool: ToolRegistration = {
   definition: {
     name: "write",
     description:
-      "Create or overwrite a file with the provided content. Creates parent directories, captures undo snapshots, and formats when configured.",
+      "Create, overwrite, or append to a file. Use mode='append' to build large files cleanly in multiple chunks without shelling out. Creates parent directories and captures undo snapshots.",
     parameters: {
       type: "object",
       properties: {
         file_path: { type: "string", description: "Absolute or workspace-relative file path." },
-        content: { type: "string", description: "Full file contents to write." },
+        content: { type: "string", description: "Text content to write or append." },
+        mode: {
+          type: "string",
+          enum: ["overwrite", "append"],
+          description:
+            "Write mode: 'overwrite' (default) replaces the file; 'append' adds to the end.",
+        },
       },
       required: ["file_path", "content"],
     },
   },
   execute: async (input, ctx) => {
-    const rawPath = input["file_path"] ?? input["path"];
+    const rawPath = input["file_path"] ?? input["path"] ?? input["filePath"];
     const content = input["content"];
+    const mode = input["mode"] === "append" ? "append" : "overwrite";
     if (typeof rawPath !== "string" || !rawPath.trim()) {
       throw new ToolError("write requires a non-empty file_path");
     }
@@ -37,13 +44,14 @@ export const writeTool: ToolRegistration = {
     }
     const resolved = resolvePath(ctx.cwd, rawPath);
     const before = await NodeFSP.readFile(resolved, "utf8").catch(() => "");
+    const next = mode === "append" ? `${before}${content}` : content;
+
     ctx.recordSnapshot?.(resolved);
     await NodeFSP.mkdir(NodePath.dirname(resolved), { recursive: true });
-    await NodeFSP.writeFile(resolved, content, "utf8");
-    const formatted = await runFormatterForFile(ctx.cwd, resolved, ctx.formatOnWrite !== false);
-    const after = formatted
-      ? await NodeFSP.readFile(resolved, "utf8").catch(() => content)
-      : content;
+    await NodeFSP.writeFile(resolved, next, "utf8");
+    const shouldFormat = ctx.formatOnWrite !== false && !ctx.deferFormat;
+    const formatted = shouldFormat ? await runFormatterForFile(ctx.cwd, resolved, true) : false;
+    const after = formatted ? await NodeFSP.readFile(resolved, "utf8").catch(() => next) : next;
     const diffInfo = createUnifiedDiff(resolved, before, after);
     ctx.onFileChanged?.({
       path: resolved,
@@ -55,8 +63,9 @@ export const writeTool: ToolRegistration = {
       deletions: diffInfo.deletions,
     });
     const note = formatted ? " (formatted)" : "";
+    const verb = mode === "append" ? "Appended" : "Wrote";
     return truncateToolOutput(
-      `Wrote ${after.length} bytes to ${resolved}${note} (+${diffInfo.additions} -${diffInfo.deletions}).`,
+      `${verb} ${content.length} bytes to ${resolved}${note} (total ${after.length} bytes, +${diffInfo.additions} -${diffInfo.deletions}).`,
     );
   },
 };

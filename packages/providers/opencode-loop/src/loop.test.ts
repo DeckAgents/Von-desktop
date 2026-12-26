@@ -33,6 +33,7 @@ import { LoopSessionStore } from "./session/store.ts";
 import { discoverSkills, loadSkillContent } from "./skills/discovery.ts";
 import { classifyHttpError, completeText, streamLLM } from "./stream-client.ts";
 import { SubagentRuntime } from "./subagents/runtime.ts";
+import { extractPatchTargetPaths } from "./tools/patch.ts";
 import { buildToolRegistry, CORE_TOOLS, ToolRegistry } from "./tools/registry.ts";
 import type { LoopMessage, ModelEndpointConfig, TodoItem } from "./types.ts";
 
@@ -226,6 +227,246 @@ describe("OpenCode loop built-in tools", () => {
       await expect(NodeFSP.access(NodePath.join(dir, "src/main.ts"))).rejects.toThrow();
       const restoredBin = await NodeFSP.readFile(NodePath.join(dir, "bin.dat"));
       expect(restoredBin.length).toBe(4);
+    });
+  });
+
+  it("handles bulletproof edit matching, CRLF preservation, atomic edits[], and miss hints", async () => {
+    await withTempDir(async (dir) => {
+      const registry = new ToolRegistry(CORE_TOOLS);
+      const ctx = { cwd: dir, formatOnWrite: false };
+
+      // 1. CRLF preservation + mixed EOL preservation
+      const crlfPath = NodePath.join(dir, "crlf.txt");
+      await NodeFSP.writeFile(crlfPath, "alpha\r\nbeta\r\ngamma\r\n", "utf8");
+      await registry.execute(
+        "edit",
+        {
+          filePath: "crlf.txt",
+          oldString: "alpha\nbeta",
+          newString: "ALPHA\nBETA",
+        },
+        ctx,
+      );
+      expect(await NodeFSP.readFile(crlfPath, "utf8")).toBe("ALPHA\r\nBETA\r\ngamma\r\n");
+
+      const mixedPath = NodePath.join(dir, "mixed.txt");
+      await NodeFSP.writeFile(mixedPath, "one\r\ntwo\nthree\r\n", "utf8");
+      await registry.execute(
+        "edit",
+        {
+          file_path: "mixed.txt",
+          old_string: "one\ntwo\nthree",
+          new_string: "one\nTWO\nthree",
+        },
+        ctx,
+      );
+      expect(await NodeFSP.readFile(mixedPath, "utf8")).toBe("one\r\nTWO\nthree\r\n");
+
+      // 2. Unicode typography normalization (smart quotes, en/em dash, NBSP)
+      const uniPath = NodePath.join(dir, "uni.txt");
+      await NodeFSP.writeFile(
+        uniPath,
+        "const msg = \u201CHello \u2014 world\u00A0!\u201D;\n",
+        "utf8",
+      );
+      const uniRes = await registry.execute(
+        "edit",
+        {
+          file_path: "uni.txt",
+          old_string: 'const msg = "Hello - world !";',
+          new_string: 'const msg = "Hi world!";',
+        },
+        ctx,
+      );
+      expect(uniRes).toContain("unicode-normalized");
+      expect(await NodeFSP.readFile(uniPath, "utf8")).toBe('const msg = "Hi world!";\n');
+
+      // 3. Trailing-whitespace-trimmed line match
+      const wsPath = NodePath.join(dir, "ws.txt");
+      await NodeFSP.writeFile(wsPath, "line1   \nline2\t\nline3\n", "utf8");
+      const wsRes = await registry.execute(
+        "edit",
+        {
+          file_path: "ws.txt",
+          old_string: "line1\nline2",
+          new_string: "LINE1\nLINE2",
+        },
+        ctx,
+      );
+      expect(wsRes).toContain("line-trimmed-end");
+      expect(await NodeFSP.readFile(wsPath, "utf8")).toBe("LINE1\nLINE2\nline3\n");
+
+      // 4. Indentation-flexible block match preserving nested indentation
+      const indPath = NodePath.join(dir, "ind.js");
+      await NodeFSP.writeFile(
+        indPath,
+        "function demo() {\n    if (ok) {\n        return 1;\n    }\n}\n",
+        "utf8",
+      );
+      const indRes = await registry.execute(
+        "edit",
+        {
+          file_path: "ind.js",
+          old_string: "if (ok) {\n  return 1;\n}",
+          new_string: "if (ok) {\n  return 2;\n}",
+        },
+        ctx,
+      );
+      expect(indRes).toContain("indent-flexible");
+      expect(await NodeFSP.readFile(indPath, "utf8")).toBe(
+        "function demo() {\n    if (ok) {\n      return 2;\n    }\n}\n",
+      );
+
+      // 5. Actionable missHint() cases
+      await NodeFSP.writeFile(
+        NodePath.join(dir, "hints.txt"),
+        "const title = 'Hearth & Hollow Coffee Shop';\nconst city = 'Portland';\n",
+        "utf8",
+      );
+      await expect(
+        registry.execute(
+          "edit",
+          {
+            file_path: "hints.txt",
+            old_string: "missing old line here",
+            new_string: "const title = 'Hearth & Hollow Coffee Shop';",
+          },
+          ctx,
+        ),
+      ).rejects.toThrow("already present");
+      await expect(
+        registry.execute(
+          "edit",
+          {
+            file_path: "hints.txt",
+            old_string: "1: const title = 'Nope';",
+            new_string: "const title = 'Yes';",
+          },
+          ctx,
+        ),
+      ).rejects.toThrow("line-number prefixes");
+      await expect(
+        registry.execute(
+          "edit",
+          {
+            file_path: "hints.txt",
+            old_string: "const title = 'Hearth & Hollow Coffee Shop';\nconst city = 'Seattle';",
+            new_string: "const title = 'X';",
+          },
+          ctx,
+        ),
+      ).rejects.toThrow("Closest matching lines");
+
+      // 6. Atomic edits: [...] array (all succeed, and partial failure writes nothing)
+      const batchPath = NodePath.join(dir, "batch.txt");
+      await NodeFSP.writeFile(batchPath, "A=1\nB=2\nC=3\n", "utf8");
+      const batchRes = await registry.execute(
+        "edit",
+        {
+          file_path: "batch.txt",
+          edits: [
+            { old_string: "A=1", new_string: "A=10" },
+            { old_string: "B=2", new_string: "B=20" },
+            { old_string: "C=3", new_string: "C=30" },
+          ],
+        },
+        ctx,
+      );
+      expect(batchRes).toContain("3 edit(s)");
+      expect(await NodeFSP.readFile(batchPath, "utf8")).toBe("A=10\nB=20\nC=30\n");
+
+      await expect(
+        registry.execute(
+          "edit",
+          {
+            file_path: "batch.txt",
+            edits: [
+              { old_string: "A=10", new_string: "A=999" },
+              { old_string: "DOES_NOT_EXIST", new_string: "X" },
+            ],
+          },
+          ctx,
+        ),
+      ).rejects.toThrow("edits[1] failed (no changes written)");
+      expect(await NodeFSP.readFile(batchPath, "utf8")).toBe("A=10\nB=20\nC=30\n");
+    });
+  });
+
+  it("supports write mode='append' with snapshot revert and CRLF/trimmed patch matching", async () => {
+    await withTempDir(async (dir) => {
+      const snapshots = new TurnSnapshotManager();
+      snapshots.beginTurn("turn_append");
+      const registry = new ToolRegistry(CORE_TOOLS);
+      const ctx = {
+        cwd: dir,
+        formatOnWrite: false,
+        recordSnapshot: (fp: string) => snapshots.recordBeforeChange(fp),
+      };
+
+      const bigPath = NodePath.join(dir, "chunked.html");
+      await registry.execute("write", { file_path: "chunked.html", content: "<main>" }, ctx);
+      await registry.execute(
+        "write",
+        { filePath: "chunked.html", mode: "append", content: "<h1>Hi</h1>" },
+        ctx,
+      );
+      const appendRes = await registry.execute(
+        "write",
+        { path: "chunked.html", mode: "append", content: "</main>" },
+        ctx,
+      );
+      expect(appendRes).toContain("Appended");
+      expect(await NodeFSP.readFile(bigPath, "utf8")).toBe("<main><h1>Hi</h1></main>");
+
+      // Snapshot reverts back to non-existent state
+      snapshots.endTurn();
+      snapshots.revertTo({ turnId: "turn_append" });
+      await expect(NodeFSP.access(bigPath)).rejects.toThrow();
+
+      // Patch target extraction includes Move to
+      const patchMove = [
+        "*** Begin Patch",
+        "*** Update File: src/old.ts",
+        "*** Move to: src/new.ts",
+        "@@",
+        " const x = 1;",
+        "-const y = 2;",
+        "+const y = 3;",
+        "*** Add File: src/added.ts",
+        "+export const z = 1;",
+        "*** End Patch",
+      ].join("\n");
+      expect(extractPatchTargetPaths(patchMove)).toEqual([
+        "src/old.ts",
+        "src/new.ts",
+        "src/added.ts",
+      ]);
+
+      // Patch preserves CRLF and matches trailing-whitespace-trimmed context
+      await NodeFSP.mkdir(NodePath.join(dir, "src"), { recursive: true });
+      await NodeFSP.writeFile(
+        NodePath.join(dir, "src/old.ts"),
+        "const x = 1;   \r\nconst y = 2;\r\n",
+        "utf8",
+      );
+      await registry.execute("patch", { patch: patchMove }, ctx);
+      expect(await NodeFSP.readFile(NodePath.join(dir, "src/new.ts"), "utf8")).toBe(
+        "const x = 1;\r\nconst y = 3;\r\n",
+      );
+
+      // Patch mismatch gives closest lines hint
+      const badPatch = [
+        "*** Begin Patch",
+        "*** Update File: src/new.ts",
+        "@@",
+        " const x = 1;",
+        "-const y = 999;",
+        "+const y = 4;",
+        "*** End Patch",
+      ].join("\n");
+      await expect(registry.execute("patch", { patch: badPatch }, ctx)).rejects.toThrow(
+        "Closest lines in file:",
+      );
     });
   });
 });
@@ -576,6 +817,228 @@ describe("Stream client, errors, compaction, and multi-step runTurn", () => {
         await server.close();
       }
     });
+  });
+
+  it("serializes 4 parallel same-file edits in numeric index order, defers formatting, handles malformed JSON, and emits synthetic results for unsettled tool calls", async () => {
+    await withTempDir(async (dir) => {
+      const target = NodePath.join(dir, "multi.txt");
+      await NodeFSP.writeFile(target, "STATE=0\n", "utf8");
+      const other = NodePath.join(dir, "other.txt");
+      await NodeFSP.writeFile(other, "OTHER=init\n", "utf8");
+
+      const observedDeferFlags: boolean[] = [];
+      const customRegistry = new ToolRegistry([
+        ...CORE_TOOLS.filter((t) => t.definition.name !== "edit"),
+        {
+          ...CORE_TOOLS.find((t) => t.definition.name === "edit")!,
+          execute: async (input, ctx) => {
+            observedDeferFlags.push(ctx.deferFormat === true);
+            return CORE_TOOLS.find((t) => t.definition.name === "edit")!.execute(input, ctx);
+          },
+        },
+      ]);
+
+      const server = await startMockOpenAiServer((body, res, _req, idx) => {
+        if (idx === 0) {
+          // Deliberately stream index 2, 0, 3, 1 out of order plus index 4 (other file)
+          // and index 5 (truncated/malformed JSON arguments).
+          // Each edit chains onto the previous state so any out-of-order execution or race fails!
+          writeSse(res, [
+            {
+              choices: [
+                {
+                  delta: {
+                    tool_calls: [
+                      {
+                        index: 2,
+                        id: "e2",
+                        function: {
+                          name: "edit",
+                          arguments: JSON.stringify({
+                            file_path: "multi.txt",
+                            old_string: "STATE=2",
+                            new_string: "STATE=3",
+                          }),
+                        },
+                      },
+                      {
+                        index: 0,
+                        id: "e0",
+                        function: {
+                          name: "edit",
+                          arguments: JSON.stringify({
+                            file_path: "multi.txt",
+                            old_string: "STATE=0",
+                            new_string: "STATE=1",
+                          }),
+                        },
+                      },
+                      {
+                        index: 3,
+                        id: "e3",
+                        function: {
+                          name: "edit",
+                          arguments: JSON.stringify({
+                            file_path: "multi.txt",
+                            old_string: "STATE=3",
+                            new_string: "STATE=4",
+                          }),
+                        },
+                      },
+                      {
+                        index: 1,
+                        id: "e1",
+                        function: {
+                          name: "edit",
+                          arguments: JSON.stringify({
+                            file_path: "multi.txt",
+                            old_string: "STATE=1",
+                            new_string: "STATE=2",
+                          }),
+                        },
+                      },
+                      {
+                        index: 4,
+                        id: "o0",
+                        function: {
+                          name: "edit",
+                          arguments: JSON.stringify({
+                            file_path: "other.txt",
+                            old_string: "OTHER=init",
+                            new_string: "OTHER=done",
+                          }),
+                        },
+                      },
+                      {
+                        index: 5,
+                        id: "bad_json",
+                        function: {
+                          name: "edit",
+                          arguments: '{"file_path":"multi.txt","old_string":"unterminated',
+                        },
+                      },
+                    ],
+                  },
+                  finish_reason: "tool_calls",
+                },
+              ],
+              usage: { prompt_tokens: 30, completion_tokens: 20 },
+            },
+            "[DONE]",
+          ]);
+          return;
+        }
+        const messagesJson = JSON.stringify(body["messages"]);
+        expect(messagesJson).toContain("malformed or truncated");
+        expect(messagesJson).toContain("did not complete");
+        writeSse(res, [
+          {
+            choices: [
+              { delta: { content: "All sequential edits landed." }, finish_reason: "stop" },
+            ],
+            usage: { prompt_tokens: 50, completion_tokens: 6 },
+          },
+          "[DONE]",
+        ]);
+      });
+
+      try {
+        // Seed history with an unsettled tool call from a previously aborted turn
+        const history: LoopMessage[] = [
+          { role: "user", id: "u0", text: "prior" },
+          {
+            role: "assistant",
+            id: "a0",
+            content: [
+              {
+                type: "tool",
+                id: "stale_call",
+                name: "read",
+                input: { file_path: "multi.txt" },
+                status: "running",
+              },
+            ],
+          },
+          { role: "user", id: "u1", text: "Run 4 chained edits on multi.txt" },
+        ];
+        const res = await Effect.runPromise(
+          runTurn({
+            endpoint: { protocol: "openai-chat", baseUrl: server.baseUrl, model: "m" },
+            cwd: dir,
+            history,
+            toolRegistry: customRegistry,
+            permissionRules: rulesForRuntimeMode("full-access"),
+            sessionApprovedTools: new Set(),
+            formatOnWrite: false,
+          }),
+        );
+        expect(res.steps).toBe(2);
+        expect(await NodeFSP.readFile(target, "utf8")).toBe("STATE=4\n");
+        expect(await NodeFSP.readFile(other, "utf8")).toBe("OTHER=done\n");
+        expect(observedDeferFlags).toHaveLength(5);
+        expect(observedDeferFlags.every(Boolean)).toBe(true);
+      } finally {
+        await server.close();
+      }
+    });
+  });
+
+  it("groups streamed tool call deltas without explicit index by id transitions", async () => {
+    const server = await startMockOpenAiServer((_body, res) => {
+      writeSse(res, [
+        {
+          choices: [
+            {
+              delta: {
+                tool_calls: [{ id: "tc_a", function: { name: "read", arguments: '{"path":' } }],
+              },
+            },
+          ],
+        },
+        {
+          choices: [
+            {
+              delta: {
+                tool_calls: [{ function: { arguments: '"a.txt"}' } }],
+              },
+            },
+          ],
+        },
+        {
+          choices: [
+            {
+              delta: {
+                tool_calls: [
+                  { id: "tc_b", function: { name: "read", arguments: '{"path":"b.txt"}' } },
+                ],
+              },
+              finish_reason: "tool_calls",
+            },
+          ],
+          usage: { prompt_tokens: 10, completion_tokens: 5 },
+        },
+        "[DONE]",
+      ]);
+    });
+    try {
+      const calls = [];
+      for await (const ch of streamLLM({
+        endpoint: { protocol: "openai-chat", baseUrl: server.baseUrl, model: "m" },
+        system: "",
+        messages: [{ role: "user", id: "u1", text: "go" }],
+        tools: [],
+        maxTokens: 100,
+      })) {
+        if (ch.type === "tool-call") calls.push(ch);
+      }
+      expect(calls).toHaveLength(2);
+      expect(calls[0]!.id).toBe("tc_a");
+      expect(calls[0]!.input).toEqual({ path: "a.txt" });
+      expect(calls[1]!.id).toBe("tc_b");
+      expect(calls[1]!.input).toEqual({ path: "b.txt" });
+    } finally {
+      await server.close();
+    }
   });
 });
 

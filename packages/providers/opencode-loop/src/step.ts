@@ -10,6 +10,7 @@ import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as Option from "effect/Option";
 
+import { runFormatterForFile } from "./config/formatter.ts";
 import {
   PermissionCancelledError,
   PermissionDeclinedError,
@@ -19,7 +20,8 @@ import {
   type PermissionRule,
 } from "./permission.ts";
 import { streamLLM } from "./stream-client.ts";
-import { ToolError, truncateToolOutput } from "./tools/common.ts";
+import { normalizePathKey, ToolError, truncateToolOutput } from "./tools/common.ts";
+import { extractPatchTargetPaths } from "./tools/patch.ts";
 import { CORE_TOOLS, ToolRegistry } from "./tools/registry.ts";
 import {
   AIError,
@@ -143,6 +145,49 @@ export interface StepAttemptInput {
   readonly interruption?: (() => "user" | "shutdown" | undefined) | undefined;
 }
 
+const extractMutatedFilePaths = (cwd: string, call: ToolCall): ReadonlyArray<string> => {
+  const keys = new Set<string>();
+  if (call.name === "write" || call.name === "edit") {
+    const raw = call.input["file_path"] ?? call.input["path"] ?? call.input["filePath"];
+    if (typeof raw === "string" && raw.trim().length > 0) {
+      keys.add(normalizePathKey(cwd, raw.trim()));
+    }
+  } else if (call.name === "patch") {
+    const rawPatch = call.input["patch"] ?? call.input["patchText"];
+    if (typeof rawPatch === "string" && rawPatch.trim().length > 0) {
+      for (const target of extractPatchTargetPaths(rawPatch)) {
+        if (target.trim().length > 0) {
+          keys.add(normalizePathKey(cwd, target.trim()));
+        }
+      }
+    }
+  }
+  return Array.from(keys).sort();
+};
+
+const awaitLocksInterruptibly = (
+  prevLocks: ReadonlyArray<Promise<void>>,
+  signal: AbortSignal,
+): Promise<boolean> => {
+  if (prevLocks.length === 0) return Promise.resolve(!signal.aborted);
+  if (signal.aborted) return Promise.resolve(false);
+  return new Promise<boolean>((resolve) => {
+    let settled = false;
+    const finish = (acquired: boolean) => {
+      if (settled) return;
+      settled = true;
+      signal.removeEventListener("abort", onAbort);
+      resolve(acquired);
+    };
+    const onAbort = () => finish(false);
+    signal.addEventListener("abort", onAbort, { once: true });
+    Promise.all(prevLocks).then(
+      () => finish(!signal.aborted),
+      () => finish(!signal.aborted),
+    );
+  });
+};
+
 const toSessionError = (err: unknown): SessionError => {
   if (err instanceof AIError) {
     return { type: err.reason._tag.toLowerCase(), message: err.message };
@@ -169,6 +214,8 @@ export const attemptStep = Effect.fn("SessionStep.attempt")(function* (input: St
   let finish: { finish: FinishReason; rawFinish?: string | undefined; usage: Usage } | undefined;
   let streamError: AIError | undefined;
   const toolParts = new Map<string, Extract<MessagePart, { type: "tool" }>>();
+  const fileLocks = new Map<string, Promise<void>>();
+  const mutatedFiles = new Map<string, string>();
 
   const toolRuns: Array<{
     readonly call: ToolCall;
@@ -206,6 +253,14 @@ export const attemptStep = Effect.fn("SessionStep.attempt")(function* (input: St
     call: ToolCall,
     abortController: AbortController,
   ) {
+    const jsonParseError = call.input["_jsonParseError"];
+    if (typeof jsonParseError === "string" && jsonParseError.length > 0) {
+      return yield* Effect.fail(
+        new ToolError(
+          `Tool call JSON arguments were malformed or truncated (${jsonParseError}). Retry with valid JSON (for large files, use write with mode='append' or edit with edits[]).`,
+        ),
+      );
+    }
     if (input.lastStep && call.name !== input.endsTurnTool) {
       return yield* Effect.fail(new ToolError("Tools are disabled on the last step."));
     }
@@ -263,8 +318,14 @@ export const attemptStep = Effect.fn("SessionStep.attempt")(function* (input: St
           sessionId: input.sessionId,
           signal: abortController.signal,
           formatOnWrite: input.formatOnWrite,
+          deferFormat: true,
           recordSnapshot: input.recordSnapshot,
-          onFileChanged: (change) => callbacks?.onFileChanged?.(change),
+          onFileChanged: (change) => {
+            if (change.operation !== "delete") {
+              mutatedFiles.set(normalizePathKey(input.cwd, change.path), change.path);
+            }
+            callbacks?.onFileChanged?.(change);
+          },
           getTodos: input.getTodos,
           setTodos: (todos) => {
             input.setTodos?.(todos);
@@ -354,8 +415,37 @@ export const attemptStep = Effect.fn("SessionStep.attempt")(function* (input: St
     const call: ToolCall = { id: toolPart.id, name: toolPart.name, input: toolPart.input };
     const abortController = new AbortController();
     const cancel = makeCancel();
+    const lockKeys = extractMutatedFilePaths(input.cwd, call);
+    const prevLocks: Array<Promise<void>> = [];
+    const releaseFns: Array<() => void> = [];
+    for (const key of lockKeys) {
+      const prev = fileLocks.get(key);
+      if (prev) prevLocks.push(prev);
+      let release!: () => void;
+      const next = new Promise<void>((resolve) => {
+        release = resolve;
+      });
+      fileLocks.set(key, next);
+      releaseFns.push(release);
+    }
+    const releaseAll = () => {
+      for (const release of releaseFns) release();
+    };
+    const runLocked =
+      prevLocks.length === 0
+        ? executeToolCall(call, abortController)
+        : Effect.promise(() => awaitLocksInterruptibly(prevLocks, abortController.signal)).pipe(
+            Effect.flatMap((acquired) =>
+              acquired
+                ? executeToolCall(call, abortController)
+                : Effect.fail(
+                    new ToolError("Tool execution cancelled while waiting for file lock."),
+                  ),
+            ),
+          );
     const fiber = yield* Effect.uninterruptibleMask((restore) =>
-      restore(executeToolCall(call, abortController)).pipe(
+      restore(runLocked).pipe(
+        Effect.ensuring(Effect.sync(releaseAll)),
         Effect.map((output) => truncateToolOutput(output)),
         Effect.tap((output) =>
           Effect.sync(() => {
@@ -409,6 +499,14 @@ export const attemptStep = Effect.fn("SessionStep.attempt")(function* (input: St
       : Exit.isSuccess(joinedExit)
         ? joinedExit.value
         : yield* Fiber.awaitAll(fibers);
+
+  if (input.formatOnWrite !== false && mutatedFiles.size > 0) {
+    yield* Effect.promise(async () => {
+      for (const filePath of mutatedFiles.values()) {
+        await runFormatterForFile(input.cwd, filePath, true).catch(() => {});
+      }
+    });
+  }
 
   const interactions: Array<{ call: ToolCall; user: boolean; message: string }> = [];
   for (let i = 0; i < exits.length; i++) {

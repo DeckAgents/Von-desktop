@@ -195,8 +195,11 @@ function safeJsonParse(raw: string): Record<string, unknown> {
     return parsed && typeof parsed === "object" && !Array.isArray(parsed)
       ? (parsed as Record<string, unknown>)
       : { value: parsed };
-  } catch {
-    return { _raw: raw };
+  } catch (err) {
+    return {
+      _raw: raw,
+      _jsonParseError: err instanceof Error ? err.message : String(err),
+    };
   }
 }
 
@@ -311,6 +314,12 @@ function buildOpenAIMessages(
             content:
               tc.status === "success" ? (tc.output ?? "") : `Error: ${tc.error ?? "Tool failed"}`,
           });
+        } else {
+          out.push({
+            role: "tool",
+            tool_call_id: tc.id,
+            content: "Error: Tool execution did not complete.",
+          });
         }
       }
     }
@@ -419,6 +428,7 @@ async function* streamOpenAIChat(request: LLMRequest): AsyncGenerator<StreamChun
 
   const pendingCalls = new Map<number, { id: string; name: string; args: string }>();
   const usedIds = new Set<string>();
+  let lastToolIndex = -1;
   let finish: FinishReason = "unknown";
   let rawFinish: string | undefined;
   let usage: Usage = { inputTokens: 0, outputTokens: 0 };
@@ -498,7 +508,23 @@ async function* streamOpenAIChat(request: LLMRequest): AsyncGenerator<StreamChun
               id?: string;
               function?: { name?: string; arguments?: string };
             };
-            const idx = typeof tc.index === "number" ? tc.index : 0;
+            let idx: number;
+            if (typeof tc.index === "number") {
+              idx = tc.index;
+              lastToolIndex = idx;
+            } else if (
+              tc.id &&
+              tc.id.trim().length > 0 &&
+              lastToolIndex >= 0 &&
+              pendingCalls.get(lastToolIndex)?.id &&
+              pendingCalls.get(lastToolIndex)?.id !== tc.id.trim()
+            ) {
+              lastToolIndex += 1;
+              idx = lastToolIndex;
+            } else {
+              if (lastToolIndex < 0) lastToolIndex = 0;
+              idx = lastToolIndex;
+            }
             const existing = pendingCalls.get(idx) ?? {
               id: tc.id || `call_${idx}_${Date.now()}`,
               name: "",
@@ -522,7 +548,8 @@ async function* streamOpenAIChat(request: LLMRequest): AsyncGenerator<StreamChun
     return;
   }
 
-  for (const [idx, tc] of pendingCalls.entries()) {
+  const orderedCalls = Array.from(pendingCalls.entries()).sort((a, b) => a[0] - b[0]);
+  for (const [idx, tc] of orderedCalls) {
     if (!tc.name.trim()) continue;
     let id = tc.id.trim() || `call_${idx}`;
     if (usedIds.has(id)) id = `${id}_${idx}`;

@@ -55,6 +55,18 @@ export function buildSystemPrompt(input: BuildSystemPromptInput): string {
   ];
   sections.push(envLines.join("\n"));
 
+  sections.push(
+    [
+      "<tool_guidelines>",
+      "- Inspect files and folders with `read`, `glob`, and `grep` instead of shell commands like `Get-Content`, `cat`, or `Select-String`.",
+      "- Create and modify files with `write`, `edit`, or `patch` instead of shell redirects or PowerShell here-strings (`@' ... '@`).",
+      '- For large new files, write the initial chunk with `write` (`mode: "overwrite"`) and append subsequent chunks with `write` (`mode: "append"`).',
+      "- For multiple edits to the same file, either pass `edits: [{ old_string, new_string, replace_all? }, ...]` in one `edit` call or emit multiple `edit` calls on the same file in one turn (same-file mutations run safely in order).",
+      "- Omit line-number prefixes (e.g. `12: `) copied from `read` output when specifying `old_string`, `new_string`, or patch lines.",
+      "</tool_guidelines>",
+    ].join("\n"),
+  );
+
   if (input.planMode) {
     sections.push(
       [

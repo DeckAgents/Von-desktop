@@ -20,11 +20,13 @@ import {
 } from "@von/contracts";
 import * as ProviderAdapter from "@von/provider-core/server/ProviderAdapter";
 import { turnScopedSelectionTransition } from "@von/provider-core/server/selectionTransition";
+import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
+import * as Option from "effect/Option";
 import * as Queue from "effect/Queue";
 import * as Stream from "effect/Stream";
 
@@ -642,10 +644,34 @@ export function wrapAdapterWithOpenCodeLoop(
           const messageCreatedAt = new Map<string, DateTime.Utc>();
           const msgItemIds = new Map<string, string>();
           const reasoningItemIds = new Map<string, string>();
+          const toolInputs = new Map<string, Record<string, unknown>>();
           const planId = `plan_${NodeCrypto.randomUUID()}`;
           const todoItemId = `todo_${NodeCrypto.randomUUID()}`;
           let deltaTimer: ReturnType<typeof setTimeout> | undefined;
           let pendingText: { msgId: string; text: string } | undefined;
+          let reasoningTimer: ReturnType<typeof setTimeout> | undefined;
+          let pendingReasoning: { msgId: string; text: string } | undefined;
+
+          const flushReasoning = () => {
+            if (reasoningTimer) {
+              clearTimeout(reasoningTimer);
+              reasoningTimer = undefined;
+            }
+            if (pendingReasoning) {
+              const { msgId, text } = pendingReasoning;
+              pendingReasoning = undefined;
+              const itemId = reasoningItemIds.get(msgId) ?? `rsn_${msgId}`;
+              emitSync(
+                makeReasoningTurnItemEvent(
+                  ctx,
+                  itemId,
+                  toolOrdinals.get(itemId) ?? nextOrdinal(),
+                  text,
+                  true,
+                ),
+              );
+            }
+          };
 
           const flushText = () => {
             if (deltaTimer) {
@@ -753,18 +779,20 @@ export function wrapAdapterWithOpenCodeLoop(
                   reasoningItemIds.set(msgId, itemId);
                   toolOrdinals.set(itemId, nextOrdinal());
                 }
-                emitSync(
-                  makeReasoningTurnItemEvent(
-                    ctx,
-                    itemId,
-                    toolOrdinals.get(itemId) ?? nextOrdinal(),
-                    fullText,
-                    true,
-                  ),
-                );
+                pendingReasoning = { msgId, text: fullText };
+                if (!reasoningTimer) reasoningTimer = setTimeout(flushReasoning, 100);
               },
               onReasoningEnd: (msgId, fullText) => {
+                if (reasoningTimer) {
+                  clearTimeout(reasoningTimer);
+                  reasoningTimer = undefined;
+                }
+                pendingReasoning = undefined;
                 const itemId = reasoningItemIds.get(msgId) ?? `rsn_${msgId}`;
+                if (!reasoningItemIds.has(msgId)) {
+                  reasoningItemIds.set(msgId, itemId);
+                  toolOrdinals.set(itemId, nextOrdinal());
+                }
                 emitSync(
                   makeReasoningTurnItemEvent(
                     ctx,
@@ -778,6 +806,7 @@ export function wrapAdapterWithOpenCodeLoop(
               onToolCalled: (_msgId, call) => {
                 const itemId = `tool_${call.id}`;
                 toolItemIds.set(call.id, itemId);
+                toolInputs.set(call.id, call.input);
                 const ord = nextOrdinal();
                 toolOrdinals.set(itemId, ord);
                 if (call.name === "bash" || call.name === "shell") {
@@ -806,6 +835,7 @@ export function wrapAdapterWithOpenCodeLoop(
               onToolSuccess: (_msgId, callId, name, output) => {
                 const itemId = toolItemIds.get(callId) ?? `tool_${callId}`;
                 const ord = toolOrdinals.get(itemId) ?? nextOrdinal();
+                const origInput = toolInputs.get(callId) ?? {};
                 if (name === "bash" || name === "shell") {
                   const exitMatch = output.match(/^Command exited with code (\d+)/);
                   const exitCode = exitMatch ? Number(exitMatch[1]) : 0;
@@ -814,24 +844,11 @@ export function wrapAdapterWithOpenCodeLoop(
                       ctx,
                       itemId,
                       ord,
-                      name,
+                      String(origInput["command"] ?? name),
                       exitCode === 0 ? "completed" : "failed",
                       output,
                       exitCode,
                     ),
-                  );
-                } else {
-                  emitSync(
-                    makeDynamicToolTurnItemEvent(ctx, itemId, ord, name, "completed", {}, output),
-                  );
-                }
-              },
-              onToolFailed: (_msgId, callId, name, error) => {
-                const itemId = toolItemIds.get(callId) ?? `tool_${callId}`;
-                const ord = toolOrdinals.get(itemId) ?? nextOrdinal();
-                if (name === "bash" || name === "shell") {
-                  emitSync(
-                    makeCommandTurnItemEvent(ctx, itemId, ord, name, "failed", error.message, 1),
                   );
                 } else {
                   emitSync(
@@ -840,10 +857,34 @@ export function wrapAdapterWithOpenCodeLoop(
                       itemId,
                       ord,
                       name,
-                      "failed",
-                      {},
-                      { error: error.message },
+                      "completed",
+                      origInput,
+                      output,
                     ),
+                  );
+                }
+              },
+              onToolFailed: (_msgId, callId, name, error) => {
+                const itemId = toolItemIds.get(callId) ?? `tool_${callId}`;
+                const ord = toolOrdinals.get(itemId) ?? nextOrdinal();
+                const origInput = toolInputs.get(callId) ?? {};
+                if (name === "bash" || name === "shell") {
+                  emitSync(
+                    makeCommandTurnItemEvent(
+                      ctx,
+                      itemId,
+                      ord,
+                      String(origInput["command"] ?? name),
+                      "failed",
+                      error.message,
+                      1,
+                    ),
+                  );
+                } else {
+                  emitSync(
+                    makeDynamicToolTurnItemEvent(ctx, itemId, ord, name, "failed", origInput, {
+                      error: error.message,
+                    }),
                   );
                 }
               },
@@ -870,6 +911,7 @@ export function wrapAdapterWithOpenCodeLoop(
             },
           }).pipe(Effect.exit);
 
+          flushReasoning();
           flushText();
           snapshots.endTurn();
           persisted.sessionApprovedTools = [...sessionApprovedTools];
@@ -889,7 +931,12 @@ export function wrapAdapterWithOpenCodeLoop(
             );
             yield* emit(makeTerminalSuccessEvent(ctx, "completed"));
           } else {
-            const errMsg = String(turnExit.cause);
+            const errOpt = Exit.findErrorOption(turnExit);
+            const errMsg = Option.isSome(errOpt)
+              ? errOpt.value instanceof Error
+                ? errOpt.value.message
+                : String(errOpt.value)
+              : Cause.pretty(turnExit.cause);
             const isAbort = activeInterruptionReason === "user" || abortController.signal.aborted;
             yield* emit(
               makeProviderTurnEvent(

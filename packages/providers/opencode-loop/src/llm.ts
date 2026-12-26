@@ -117,7 +117,8 @@ export async function compactLoopHistory(input: {
 }
 
 export const runTurn = Effect.fn("SessionRunnerLLM.runTurn")(function* (input: RunTurnInput) {
-  const system = input.system ?? DEFAULT_SYSTEM_PROMPT;
+  const system =
+    input.system ?? `${DEFAULT_SYSTEM_PROMPT}\n\n<env>\nWorking directory: ${input.cwd}\n</env>`;
   const registry = input.toolRegistry ?? defaultRegistry;
   const tools = input.tools ?? registry.getDefinitions();
   const messages = input.history;

@@ -41,6 +41,12 @@ export function resolvePath(cwd: string, rawPath: string): string {
     : NodePath.resolve(cwd, rawPath);
 }
 
+export function normalizePathKey(cwd: string, rawPath: string): string {
+  const resolved = resolvePath(cwd, rawPath);
+  // oxlint-disable-next-line deckcode/no-global-process-runtime -- Windows paths are case-insensitive
+  return process.platform === "win32" ? resolved.toLowerCase() : resolved;
+}
+
 export function isBinaryBuffer(buffer: Buffer): boolean {
   const len = Math.min(buffer.length, 4096);
   for (let i = 0; i < len; i++) {
@@ -153,6 +159,7 @@ export interface ToolExecutionContext {
   readonly sessionId?: string | undefined;
   readonly signal?: AbortSignal | undefined;
   readonly formatOnWrite?: boolean | undefined;
+  readonly deferFormat?: boolean | undefined;
   readonly recordSnapshot?: ((filePath: string) => void) | undefined;
   readonly onFileChanged?: ((change: FileChangeEvent) => void) | undefined;
   readonly getTodos?: (() => ReadonlyArray<TodoItem>) | undefined;

@@ -33,7 +33,7 @@ export const readTool: ToolRegistration = {
     },
   },
   execute: async (input, ctx) => {
-    const rawPath = input["file_path"] ?? input["path"];
+    const rawPath = input["file_path"] ?? input["path"] ?? input["filePath"];
     if (typeof rawPath !== "string" || !rawPath.trim()) {
       throw new ToolError("read requires a non-empty file_path");
     }
