@@ -2774,22 +2774,35 @@ export const stageNineRouter = Effect.fn("stageNineRouter")(function* (input: {
   // Build standalone 9Router with an isolated temp DATA_DIR so user-home dirs are never touched.
   if (!(yield* fs.exists(standaloneCustom)) || !(yield* fs.exists(standaloneServer))) {
     const tmpDataDir = yield* fs.makeTempDirectory({ prefix: "von-9router-build-" });
+    const hostPlatform = yield* HostProcess.Platform;
+    const nodeOptions = yield* Config.String("NODE_OPTIONS").pipe(
+      Config.withDefault("--max-old-space-size=8192"),
+    );
+    const npmCmd = hostPlatform === "win32" ? "npm.cmd" : "npm";
+    const nextBin = path.join(vendorDir, "node_modules", ".bin", "next");
+    const needsInstall = !(yield* fs.exists(nextBin)) && !(yield* fs.exists(`${nextBin}.cmd`));
+    const hasLockfile = yield* fs.exists(path.join(vendorDir, "package-lock.json"));
+    const installArgs = hasLockfile
+      ? ["ci", "--no-audit", "--no-fund"]
+      : ["install", "--no-audit", "--no-fund"];
+    const installCmd = yield* resolveSpawnCommand(npmCmd, installArgs);
+    const buildCmd = yield* resolveSpawnCommand(npmCmd, ["run", "build"]);
+
     const buildResult = yield* Effect.tryPromise({
       try: async () => {
-        // oxlint-disable-next-line deckcode/no-global-process-runtime -- build script host platform
-        const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
         const { spawn } = await import("node:child_process");
-        const nodeFs = await import("node:fs");
         const buildEnv = {
           ...process.env,
           DATA_DIR: tmpDataDir,
           VON_ROUTER_HEADLESS: "1",
           NEXT_TELEMETRY_DISABLED: "1",
-          NODE_OPTIONS: process.env.NODE_OPTIONS || "--max-old-space-size=8192",
+          NODE_OPTIONS: nodeOptions || "--max-old-space-size=8192",
         };
-        const runNpm = async (args: ReadonlyArray<string>) => {
-          const resolved = resolveSpawnCommand(npmCmd, [...args]);
-          const child = spawn(resolved.command, resolved.args, {
+        const runNpm = async (cmd: {
+          readonly command: string;
+          readonly args: ReadonlyArray<string>;
+        }) => {
+          const child = spawn(cmd.command, [...cmd.args], {
             cwd: vendorDir,
             env: buildEnv,
             stdio: input.verbose ? "inherit" : "pipe",
@@ -2807,13 +2820,8 @@ export const stageNineRouter = Effect.fn("stageNineRouter")(function* (input: {
         };
 
         // Fresh CI checkouts do not have vendor/9router/node_modules (it is outside the pnpm workspace).
-        const nextBin = path.join(vendorDir, "node_modules", ".bin", "next");
-        if (!nodeFs.existsSync(nextBin) && !nodeFs.existsSync(`${nextBin}.cmd`)) {
-          const hasLockfile = nodeFs.existsSync(path.join(vendorDir, "package-lock.json"));
-          const installArgs = hasLockfile
-            ? ["ci", "--no-audit", "--no-fund"]
-            : ["install", "--no-audit", "--no-fund"];
-          const installRes = await runNpm(installArgs);
+        if (needsInstall) {
+          const installRes = await runNpm(installCmd);
           if (installRes.code !== 0) {
             return {
               code: installRes.code,
@@ -2822,7 +2830,7 @@ export const stageNineRouter = Effect.fn("stageNineRouter")(function* (input: {
           }
         }
 
-        return await runNpm(["run", "build"]);
+        return await runNpm(buildCmd);
       },
       catch: (cause) =>
         new NineRouterStageError({
