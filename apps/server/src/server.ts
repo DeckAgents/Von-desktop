@@ -140,6 +140,7 @@ import * as ProviderInstanceRegistry from "./provider/ProviderInstanceRegistry.t
 import * as NineRouterService from "./provider/NineRouterService.ts";
 import * as NineRouterHttp from "./provider/nineRouterHttp.ts";
 import * as ProviderAdapterRegistry from "./orchestration-v2/ProviderAdapterRegistry.ts";
+import { LoopAutomationsBridge } from "./orchestration-v2/makeLoopHostServices.ts";
 import * as ProviderRegistry from "./provider/ProviderRegistry.ts";
 import * as UsageLimitSources from "./usage/UsageLimitSources.ts";
 import * as ProjectFaviconResolver from "./project/ProjectFaviconResolver.ts";
@@ -832,6 +833,7 @@ const layerRuntimeCoreDependenciesBase = Layer.mergeAll(
     Layer.provideMerge(Layer.mergeAll(Keybindings.layer, UsageLimitSources.layer)),
     Layer.provideMerge(ProviderRegistry.layer),
     Layer.provideMerge(NineRouterService.layer.pipe(Layer.provide(layerServerSettings))),
+    Layer.provideMerge(LoopAutomationsBridge.layer),
     Layer.provideMerge(
       ProviderInstanceRegistryHydration.layer.pipe(
         Layer.provide(SqlitePersistence.layerConfig),

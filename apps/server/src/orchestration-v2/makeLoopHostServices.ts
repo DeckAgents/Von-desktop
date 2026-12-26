@@ -5,17 +5,49 @@ import * as NodeChildProcess from "node:child_process";
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
 
-import { ScheduledTaskId, TrimmedString } from "@von/contracts";
+import { TrimmedString } from "@von/contracts";
 import type { HostServices } from "@von/opencode-loop/server";
+import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
+import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 
 import * as ServerConfig from "../config.ts";
-import { WorktreeMcpService } from "../mcp/WorktreeMcpService.ts";
+import { GitWorkflowService } from "../git/GitWorkflowService.ts";
 import { NineRouterService } from "../provider/NineRouterService.ts";
 import { ServerSettingsService } from "../runtime/serverSettings.ts";
-import { ScheduledTaskService } from "../scheduledTasks/ScheduledTaskService.ts";
 import { ThreadSearch } from "./ThreadSearch.ts";
+
+export interface LoopAutomationsHost {
+  readonly listAutomations: NonNullable<HostServices["listAutomations"]>;
+  readonly runAutomationNow: NonNullable<HostServices["runAutomationNow"]>;
+  readonly setAutomationEnabled: NonNullable<HostServices["setAutomationEnabled"]>;
+}
+
+/**
+ * Late-binding bridge so lower-level ProviderAdapterRegistry can expose scheduled-task tools
+ * without importing ScheduledTaskService (which depends on Orchestrator -> ProviderAdapterRegistry).
+ */
+export class LoopAutomationsBridge extends Context.Service<
+  LoopAutomationsBridge,
+  {
+    readonly get: () => LoopAutomationsHost | undefined;
+    readonly set: (host: LoopAutomationsHost | undefined) => void;
+  }
+>()("von/orchestration-v2/makeLoopHostServices/LoopAutomationsBridge") {
+  static readonly layer: Layer.Layer<LoopAutomationsBridge> = Layer.sync(
+    LoopAutomationsBridge,
+    () => {
+      let current: LoopAutomationsHost | undefined;
+      return LoopAutomationsBridge.of({
+        get: () => current,
+        set: (host) => {
+          current = host;
+        },
+      });
+    },
+  );
+}
 
 function stripHtmlToText(html: string): string {
   return html
@@ -55,8 +87,8 @@ export const buildLoopHostServices = Effect.gen(function* () {
   const configOpt = yield* Effect.serviceOption(ServerConfig.ServerConfig);
   const settingsOpt = yield* Effect.serviceOption(ServerSettingsService);
   const nineRouterOpt = yield* Effect.serviceOption(NineRouterService);
-  const worktreeOpt = yield* Effect.serviceOption(WorktreeMcpService);
-  const scheduledOpt = yield* Effect.serviceOption(ScheduledTaskService);
+  const gitWorkflowOpt = yield* Effect.serviceOption(GitWorkflowService);
+  const automationsBridgeOpt = yield* Effect.serviceOption(LoopAutomationsBridge);
   const searchOpt = yield* Effect.serviceOption(ThreadSearch);
 
   const host: HostServices = {
@@ -208,13 +240,12 @@ export const buildLoopHostServices = Effect.gen(function* () {
       }
       return { branch, worktreePath: cwd };
     },
-    ...(Option.isSome(worktreeOpt)
+    ...(Option.isSome(gitWorkflowOpt)
       ? {
           worktreeListRefs: async ({ cwd, limit }) => {
             const res = await run(
-              worktreeOpt.value.listRefs({
-                worktreePath: cwd,
-                workspaceRoot: cwd,
+              gitWorkflowOpt.value.listRefs({
+                cwd,
                 limit: limit ?? 50,
               }),
             );
@@ -222,25 +253,28 @@ export const buildLoopHostServices = Effect.gen(function* () {
           },
         }
       : {}),
-    ...(Option.isSome(scheduledOpt)
+    ...(Option.isSome(automationsBridgeOpt)
       ? {
           listAutomations: async () => {
-            const res = await run(scheduledOpt.value.list());
-            return res.tasks.map((t) => ({
-              id: String(t.id),
-              name: t.title,
-              enabled: t.enabled,
-              schedule: JSON.stringify(t.schedule),
-              prompt: t.prompt,
-            }));
+            const bridge = automationsBridgeOpt.value.get();
+            if (!bridge) {
+              throw new Error("Scheduled task service is not initialized yet.");
+            }
+            return bridge.listAutomations();
           },
           runAutomationNow: async (id) => {
-            const res = await run(scheduledOpt.value.runNow({ id: ScheduledTaskId.make(id) }));
-            return `Triggered automation ${id} (thread=${res.threadId ?? "none"})`;
+            const bridge = automationsBridgeOpt.value.get();
+            if (!bridge) {
+              throw new Error("Scheduled task service is not initialized yet.");
+            }
+            return bridge.runAutomationNow(id);
           },
           setAutomationEnabled: async (id, enabled) => {
-            await run(scheduledOpt.value.setEnabled({ id: ScheduledTaskId.make(id), enabled }));
-            return `Automation ${id} is now ${enabled ? "enabled" : "disabled"}.`;
+            const bridge = automationsBridgeOpt.value.get();
+            if (!bridge) {
+              throw new Error("Scheduled task service is not initialized yet.");
+            }
+            return bridge.setAutomationEnabled(id, enabled);
           },
         }
       : {}),

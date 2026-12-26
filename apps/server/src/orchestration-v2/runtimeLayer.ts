@@ -1,8 +1,12 @@
+import { ScheduledTaskId } from "@von/contracts";
+import * as Effect from "effect/Effect";
+import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import * as WorktreeBranchSync from "./WorktreeBranchSync.ts";
+import { LoopAutomationsBridge } from "./makeLoopHostServices.ts";
 import * as GuestShareService from "../guest/GuestShareService.ts";
 import * as UsageLimitRecoveryWorker from "./UsageLimitRecoveryWorker.ts";
 import * as Scheduler from "../scheduling/Scheduler.ts";
-import * as Layer from "effect/Layer";
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
 import * as OrchestrationCommandReceipts from "../persistence/OrchestrationCommandReceipts.ts";
 import * as OrchestrationEventStore from "../persistence/OrchestrationEventStore.ts";
@@ -466,6 +470,44 @@ export const layer = Layer.mergeAll(
   layerLegacyV1ThreadImporterProvided,
 );
 
+const layerLoopAutomationsWiring = Layer.effectDiscard(
+  Effect.gen(function* () {
+    const bridgeOpt = yield* Effect.serviceOption(LoopAutomationsBridge);
+    if (Option.isNone(bridgeOpt)) return;
+    const scheduled = yield* ScheduledTaskService.ScheduledTaskService;
+    const ctx = yield* Effect.context<never>();
+    const run = Effect.runPromiseWith(ctx);
+    yield* Effect.acquireRelease(
+      Effect.sync(() => {
+        bridgeOpt.value.set({
+          listAutomations: async () => {
+            const res = await run(scheduled.list());
+            return res.tasks.map((t) => ({
+              id: String(t.id),
+              name: t.title,
+              enabled: t.enabled,
+              schedule: JSON.stringify(t.schedule),
+              prompt: t.prompt,
+            }));
+          },
+          runAutomationNow: async (id) => {
+            const res = await run(scheduled.runNow({ id: ScheduledTaskId.make(id) }));
+            return `Triggered automation ${id} (thread=${res.threadId ?? "none"})`;
+          },
+          setAutomationEnabled: async (id, enabled) => {
+            await run(scheduled.setEnabled({ id: ScheduledTaskId.make(id), enabled }));
+            return `Automation ${id} is now ${enabled ? "enabled" : "disabled"}.`;
+          },
+        });
+      }),
+      () =>
+        Effect.sync(() => {
+          bridgeOpt.value.set(undefined);
+        }),
+    );
+  }),
+).pipe(Layer.provide(layerScheduledTaskProvided));
+
 export const layerProduction = Layer.mergeAll(
   WorktreeBranchSync.layer.pipe(
     Layer.provide(Layer.merge(layerThreadManagementProvided, ProjectionStore.layer)),
@@ -475,6 +517,7 @@ export const layerProduction = Layer.mergeAll(
   layerManagedProjectFoldersProvided,
   layerThreadLaunchProvided,
   layerScheduledTaskProvided,
+  layerLoopAutomationsWiring,
   layerWorkflowsProvided,
   layerScratchThreadPromotionProvided,
   layerSecretRequestsProvided,
