@@ -283,6 +283,11 @@ export function ProviderSettingsPanel(target: ProviderSettingsTarget) {
     target.instanceId === undefined && scopedSettings.nativeAiLoopEnabled === true;
   return (
     <SettingsPageContainer className="@container/providers gap-8">
+      {target.instanceId === undefined ? (
+        <SettingsSection id="experimental-ai-loop" title={gt("Experimental")}>
+          <NativeAiLoopRow />
+        </SettingsSection>
+      ) : null}
       {showRouterProviders ? (
         <NineRouterProvidersPanel />
       ) : (
@@ -291,11 +296,6 @@ export function ProviderSettingsPanel(target: ProviderSettingsTarget) {
           {...target}
         />
       )}
-      {target.instanceId === undefined ? (
-        <SettingsSection id="experimental-ai-loop" title={gt("Experimental")}>
-          <NativeAiLoopRow />
-        </SettingsSection>
-      ) : null}
     </SettingsPageContainer>
   );
 }

@@ -555,7 +555,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "native-ai-loop-experimental",
     title: msg("Built-in AI loop (OpenCode)"),
-    to: "/settings/labs",
+    to: "/settings/providers",
     scope: "environment",
     searchTerms: [
       msg("experimental beta opencode harness native ai loop 9router provider backend"),
