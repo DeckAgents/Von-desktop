@@ -20,7 +20,8 @@ This directory vendors a stripped, headless derivative of [decolua/9router](http
 5. **Models & catalog:**
    - `src/app/api/von/catalog/route.js` exposes authenticated full registry metadata (`providers`, `customNodeTypes`, `counts`).
    - `src/app/api/v1/models/route.js` excludes combos and unconfigured providers in headless mode and supports optional `?kind=` filtering.
-6. **Startup guard:** `src/shared/services/initializeApp.js` keeps background OAuth token refresh active while skipping tunnels, MITM, DNS, and auto-ping in headless mode.
+6. **Lossless tool results in headless mode:** `open-sse/handlers/chatCore.js` forces `tokenSaverEnabled = false` when `VON_ROUTER_HEADLESS=1` so RTK, Headroom, Caveman, and Ponytail never compress or alter `read`/`edit`/`bash` tool outputs.
+7. **Startup guard:** `src/shared/services/initializeApp.js` keeps background OAuth token refresh active while skipping tunnels, MITM, DNS, and auto-ping in headless mode.
 
 ## Building
 

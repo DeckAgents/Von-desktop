@@ -120,8 +120,11 @@ export async function handleChatCore({ body, modelInfo, credentials, accountChan
 
   const upstreamModel = getModelUpstreamId(alias, model, body);
 
-  // Per-request opt-out: client can bypass all token savers via header
-  const tokenSaverEnabled = clientRawRequest?.headers?.[TOKEN_SAVER_HEADER]?.toLowerCase() !== "off";
+  // Per-request opt-out: client can bypass all token savers via header.
+  // In headless Von mode, keep tool outputs lossless (never mangle read/edit/bash results with RTK).
+  const tokenSaverEnabled =
+    process.env.VON_ROUTER_HEADLESS !== "1" &&
+    clientRawRequest?.headers?.[TOKEN_SAVER_HEADER]?.toLowerCase() !== "off";
 
   // Cursor's translator rewrites tool_result into user text, so RTK must run on
   // the source body before translation. Every other pair translates the tool
