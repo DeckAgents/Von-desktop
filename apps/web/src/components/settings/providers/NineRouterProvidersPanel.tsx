@@ -27,7 +27,13 @@ import { toastManager } from "../../ui/toast";
 import { SettingsGroup } from "../layout/SettingsGroup";
 import { SettingsSection } from "../layout/settingsLayout";
 import { useSearchableSetting } from "../layout/settingsSearch";
-import { NineRouterConnectDialog } from "./NineRouterConnectDialog";
+import {
+  NineRouterConnectPanel,
+  needsLocalBaseUrl,
+  openExternalUrl,
+  primaryAuthMode,
+  type NineRouterPrimaryAuthMode,
+} from "./NineRouterConnectPanel";
 import { NineRouterCustomNodeDialog } from "./NineRouterCustomNodeDialog";
 import { NineRouterProviderIcon } from "./NineRouterProviderIcon";
 import {
@@ -35,6 +41,7 @@ import {
   type NineRouterCatalogProvider,
   type NineRouterConnection,
   type NineRouterNode,
+  type NineRouterOAuthSession,
   type NineRouterReconnectHint,
   type NineRouterStatus,
 } from "./nineRouterApi";
@@ -56,7 +63,13 @@ const POPULAR_PROVIDER_INDEX = new Map<string, number>(
 
 type SelectedDetail =
   | { readonly kind: "connection"; readonly id: string }
-  | { readonly kind: "node"; readonly id: string };
+  | { readonly kind: "node"; readonly id: string }
+  | {
+      readonly kind: "connect";
+      readonly provider: NineRouterCatalogProvider;
+      readonly connection: NineRouterConnection | null;
+      readonly mode: NineRouterPrimaryAuthMode;
+    };
 
 export function NineRouterProvidersPanel() {
   const gt = useGT();
@@ -74,11 +87,34 @@ export function NineRouterProvidersPanel() {
   const [activeListIndex, setActiveListIndex] = useState<number>(-1);
   const [selectedDetail, setSelectedDetail] = useState<SelectedDetail | null>(null);
   const [navDirection, setNavDirection] = useState<"none" | "forward" | "back">("none");
-  const [activeProvider, setActiveProvider] = useState<NineRouterCatalogProvider | null>(null);
   const [customDialogOpen, setCustomDialogOpen] = useState(false);
   const [testingId, setTestingId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [oauthSession, setOauthSession] = useState<NineRouterOAuthSession | null>(null);
+  const [oauthStarting, setOauthStarting] = useState(false);
+  const [oauthError, setOauthError] = useState<string | null>(null);
+  const pollRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const activeOAuthRef = useRef<{ provider: string; sessionId: string } | null>(null);
   const listViewportRef = useRef<HTMLDivElement | null>(null);
+
+  const stopOAuthPolling = () => {
+    if (pollRef.current) {
+      clearTimeout(pollRef.current);
+      pollRef.current = null;
+    }
+  };
+
+  const cancelActiveOAuth = () => {
+    stopOAuthPolling();
+    const active = activeOAuthRef.current;
+    activeOAuthRef.current = null;
+    if (active) {
+      void nineRouterApi.cancelOAuth(active.provider, active.sessionId).catch(() => {});
+    }
+    setOauthSession(null);
+    setOauthStarting(false);
+    setOauthError(null);
+  };
 
   // oxlint-disable-next-line deckcode/no-manual-memo -- stable loader reused by mount effect and actions
   const loadAll = useCallback(async (forceRefresh = false) => {
@@ -119,6 +155,18 @@ export function NineRouterProvidersPanel() {
   useEffect(() => {
     // oxlint-disable-next-line react/set-state-in-effect -- initial catalog load on mount
     void loadAll(false);
+    return () => {
+      if (pollRef.current) {
+        clearTimeout(pollRef.current);
+        pollRef.current = null;
+      }
+      const active = activeOAuthRef.current;
+      activeOAuthRef.current = null;
+      if (active) {
+        void nineRouterApi.cancelOAuth(active.provider, active.sessionId).catch(() => {});
+      }
+    };
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- pollRef and activeOAuthRef are stable refs
   }, [loadAll]);
 
   const connectionByProvider = new Map<string, NineRouterConnection>();
@@ -135,8 +183,147 @@ export function NineRouterProvidersPanel() {
   };
 
   const backToList = () => {
+    cancelActiveOAuth();
     setNavDirection("back");
     setSelectedDetail(null);
+  };
+
+  const startPollingOAuth = (provider: NineRouterCatalogProvider, sessionId: string) => {
+    stopOAuthPolling();
+    const tick = async () => {
+      if (activeOAuthRef.current?.sessionId !== sessionId) return;
+      try {
+        const nextStatus = await nineRouterApi.getOAuthStatus(provider.id, sessionId);
+        if (activeOAuthRef.current?.sessionId !== sessionId) return;
+        setOauthSession(nextStatus);
+        if (nextStatus.status === "done") {
+          activeOAuthRef.current = null;
+          stopOAuthPolling();
+          toastManager.add({
+            type: "success",
+            title: gt("Connected {name}", { name: provider.name }),
+          });
+          setOauthSession(null);
+          setOauthStarting(false);
+          setOauthError(null);
+          setNavDirection("back");
+          setSelectedDetail(null);
+          await loadAll(true);
+          return;
+        }
+        if (nextStatus.status === "error" || nextStatus.status === "cancelled") {
+          activeOAuthRef.current = null;
+          stopOAuthPolling();
+          setOauthError(nextStatus.error ?? gt("Sign-in did not complete."));
+          return;
+        }
+      } catch (err) {
+        activeOAuthRef.current = null;
+        stopOAuthPolling();
+        setOauthError(err instanceof Error ? err.message : String(err));
+        return;
+      }
+      pollRef.current = setTimeout(() => void tick(), 1500);
+    };
+    pollRef.current = setTimeout(() => void tick(), 1500);
+  };
+
+  const beginOAuthFlow = async (
+    provider: NineRouterCatalogProvider,
+    existingConnection: NineRouterConnection | null,
+  ) => {
+    cancelActiveOAuth();
+    setOauthStarting(true);
+    setOauthError(null);
+    setNavDirection("forward");
+    setSelectedDetail({
+      kind: "connect",
+      provider,
+      connection: existingConnection,
+      mode: "oauth",
+    });
+    try {
+      const session = await nineRouterApi.startOAuth(
+        provider.id,
+        existingConnection?.id ? { reconnectConnectionId: existingConnection.id } : {},
+      );
+      setOauthSession(session);
+      setOauthStarting(false);
+      activeOAuthRef.current = { provider: provider.id, sessionId: session.sessionId };
+      const urlToOpen = session.verificationUrl || session.authUrl;
+      if (urlToOpen) {
+        void openExternalUrl(urlToOpen);
+      }
+      startPollingOAuth(provider, session.sessionId);
+    } catch (err) {
+      setOauthStarting(false);
+      setOauthError(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const handleManualOAuthComplete = async (provider: NineRouterCatalogProvider, input: string) => {
+    const res = await nineRouterApi.completeOAuth(provider.id, {
+      ...(oauthSession?.sessionId ? { sessionId: oauthSession.sessionId } : {}),
+      input,
+    });
+    if (res.status === "done") {
+      cancelActiveOAuth();
+      toastManager.add({
+        type: "success",
+        title: gt("Connected {name}", { name: provider.name }),
+      });
+      setNavDirection("back");
+      setSelectedDetail(null);
+      await loadAll(true);
+      return;
+    }
+    throw new Error(res.error ?? gt("Authorization could not be completed."));
+  };
+
+  const connectProvider = (
+    provider: NineRouterCatalogProvider,
+    existingConnection: NineRouterConnection | null = null,
+  ) => {
+    const mode = primaryAuthMode(provider);
+    if (mode === "oauth") {
+      void beginOAuthFlow(provider, existingConnection);
+      return;
+    }
+    if (mode === "none" && !needsLocalBaseUrl(provider)) {
+      void (async () => {
+        try {
+          await nineRouterApi.createProvider({
+            ...(existingConnection?.id ? { id: existingConnection.id } : {}),
+            provider: provider.id,
+            apiKey: "",
+            name: existingConnection?.name ?? provider.name,
+            allowOverwrite: true,
+          });
+          toastManager.add({
+            type: "success",
+            title: gt("Connected {name}", { name: provider.name }),
+          });
+          setNavDirection("back");
+          setSelectedDetail(null);
+          await loadAll(true);
+        } catch (err) {
+          toastManager.add({
+            type: "error",
+            title: gt("Could not connect {name}", { name: provider.name }),
+            description: err instanceof Error ? err.message : String(err),
+          });
+        }
+      })();
+      return;
+    }
+    cancelActiveOAuth();
+    setNavDirection("forward");
+    setSelectedDetail({
+      kind: "connect",
+      provider,
+      connection: existingConnection,
+      mode,
+    });
   };
 
   const handleTest = async (conn: NineRouterConnection) => {
@@ -285,14 +472,25 @@ export function NineRouterProvidersPanel() {
     serviceProviders.length > 0 ||
     showCustomEndpointEntry;
 
-  const rowActions: Array<() => void> = [];
-  const registerIndex = (action: () => void) => {
-    const idx = rowActions.length;
-    rowActions.push(action);
+  type RowItem =
+    | { readonly kind: "connection"; readonly id: string }
+    | { readonly kind: "node"; readonly id: string }
+    | { readonly kind: "provider"; readonly provider: NineRouterCatalogProvider }
+    | { readonly kind: "custom" };
+  const rowItems: RowItem[] = [];
+  const registerItem = (item: RowItem) => {
+    const idx = rowItems.length;
+    rowItems.push(item);
     return idx;
   };
+  const activateRowItem = (item: RowItem) => {
+    if (item.kind === "connection") openDetail({ kind: "connection", id: item.id });
+    else if (item.kind === "node") openDetail({ kind: "node", id: item.id });
+    else if (item.kind === "provider") connectProvider(item.provider);
+    else setCustomDialogOpen(true);
+  };
   const clampedActiveIndex =
-    activeListIndex >= 0 && activeListIndex < rowActions.length ? activeListIndex : -1;
+    activeListIndex >= 0 && activeListIndex < rowItems.length ? activeListIndex : -1;
 
   const scrollRowIntoView = (index: number) => {
     const row = listViewportRef.current?.querySelector<HTMLElement>(`[data-row-index="${index}"]`);
@@ -301,21 +499,22 @@ export function NineRouterProvidersPanel() {
 
   const handleSearchKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "ArrowDown") {
-      if (rowActions.length === 0) return;
+      if (rowItems.length === 0) return;
       event.preventDefault();
-      const next = (clampedActiveIndex + 1) % rowActions.length;
+      const next = (clampedActiveIndex + 1) % rowItems.length;
       setActiveListIndex(next);
       scrollRowIntoView(next);
     } else if (event.key === "ArrowUp") {
-      if (rowActions.length === 0) return;
+      if (rowItems.length === 0) return;
       event.preventDefault();
-      const next = clampedActiveIndex <= 0 ? rowActions.length - 1 : clampedActiveIndex - 1;
+      const next = clampedActiveIndex <= 0 ? rowItems.length - 1 : clampedActiveIndex - 1;
       setActiveListIndex(next);
       scrollRowIntoView(next);
     } else if (event.key === "Enter") {
-      if (clampedActiveIndex >= 0) {
+      const target = rowItems[clampedActiveIndex];
+      if (target) {
         event.preventDefault();
-        rowActions[clampedActiveIndex]?.();
+        activateRowItem(target);
       }
     } else if (event.key === "Escape" && searchQuery) {
       event.preventDefault();
@@ -344,7 +543,7 @@ export function NineRouterProvidersPanel() {
         >
           {inDetailView ? (
             <div
-              key={`detail:${selectedDetail.kind}:${selectedDetail.id}`}
+              key={`detail:${selectedDetail.kind}:${selectedDetail.kind === "connect" ? selectedDetail.provider.id : selectedDetail.id}`}
               data-provider-detail
               className="animate-von-drill-right min-w-0"
             >
@@ -353,173 +552,199 @@ export function NineRouterProvidersPanel() {
                 chainVerticalScroll
                 className="max-h-[min(44rem,calc(100dvh-10rem))]"
               >
-                <div className="space-y-5 p-5 sm:p-6">
-                  <Button type="button" size="xs" variant="ghost-muted" onClick={backToList}>
-                    <ArrowLeftIcon className="size-3.5" />
-                    <T>Back to providers</T>
-                  </Button>
+                {selectedDetail.kind === "connect" ? (
+                  <NineRouterConnectPanel
+                    key={`${selectedDetail.provider.id}:${selectedDetail.mode}`}
+                    provider={selectedDetail.provider}
+                    existingConnection={selectedDetail.connection}
+                    initialMode={selectedDetail.mode}
+                    oauthSession={oauthSession}
+                    oauthStarting={oauthStarting}
+                    oauthError={oauthError}
+                    onRetryOAuth={() =>
+                      void beginOAuthFlow(selectedDetail.provider, selectedDetail.connection)
+                    }
+                    onManualOAuthComplete={(input) =>
+                      handleManualOAuthComplete(selectedDetail.provider, input)
+                    }
+                    onCancelOAuth={cancelActiveOAuth}
+                    onBack={backToList}
+                    onConnected={() => {
+                      backToList();
+                      void loadAll(true);
+                    }}
+                  />
+                ) : (
+                  <div className="space-y-5 p-5 sm:p-6">
+                    <Button type="button" size="xs" variant="ghost-muted" onClick={backToList}>
+                      <ArrowLeftIcon className="size-3.5" />
+                      <T>Back to providers</T>
+                    </Button>
 
-                  {selectedConnection ? (
-                    (() => {
-                      const cat = catalogById.get(selectedConnection.provider);
-                      const displayName =
-                        cat?.name ?? selectedConnection.name ?? selectedConnection.provider;
-                      const alias =
-                        cat?.alias ??
-                        (typeof selectedConnection.providerSpecificData?.prefix === "string"
-                          ? selectedConnection.providerSpecificData.prefix
-                          : selectedConnection.provider);
-                      const models =
-                        modelsByGroup[alias] ?? modelsByGroup[selectedConnection.provider] ?? [];
-                      const statusBadge =
-                        selectedConnection.email ||
-                        selectedConnection.testStatus ||
-                        gt("Connected");
-                      const isDisconnecting = deletingId === selectedConnection.id;
-                      const isTesting = testingId === selectedConnection.id;
-                      return (
-                        <div className="space-y-5">
-                          <div className="flex flex-wrap items-center justify-between gap-3">
-                            <div className="flex min-w-0 items-center gap-3">
-                              <NineRouterProviderIcon
-                                providerId={selectedConnection.provider}
-                                name={displayName}
-                                color={cat?.color}
-                                textIcon={cat?.textIcon}
-                                className="size-6 rounded-md text-3xs"
-                              />
-                              <div className="min-w-0">
-                                <h3 className="truncate text-base font-semibold text-foreground">
-                                  {displayName}
-                                </h3>
-                                <p className="truncate text-xs text-muted-foreground">
-                                  {statusBadge}
-                                </p>
+                    {selectedConnection ? (
+                      (() => {
+                        const cat = catalogById.get(selectedConnection.provider);
+                        const displayName =
+                          cat?.name ?? selectedConnection.name ?? selectedConnection.provider;
+                        const alias =
+                          cat?.alias ??
+                          (typeof selectedConnection.providerSpecificData?.prefix === "string"
+                            ? selectedConnection.providerSpecificData.prefix
+                            : selectedConnection.provider);
+                        const models =
+                          modelsByGroup[alias] ?? modelsByGroup[selectedConnection.provider] ?? [];
+                        const statusBadge =
+                          selectedConnection.email ||
+                          selectedConnection.testStatus ||
+                          gt("Connected");
+                        const isDisconnecting = deletingId === selectedConnection.id;
+                        const isTesting = testingId === selectedConnection.id;
+                        return (
+                          <div className="space-y-5">
+                            <div className="flex flex-wrap items-center justify-between gap-3">
+                              <div className="flex min-w-0 items-center gap-3">
+                                <NineRouterProviderIcon
+                                  providerId={selectedConnection.provider}
+                                  name={displayName}
+                                  color={cat?.color}
+                                  textIcon={cat?.textIcon}
+                                  className="size-6 rounded-md text-3xs"
+                                />
+                                <div className="min-w-0">
+                                  <h3 className="truncate text-base font-semibold text-foreground">
+                                    {displayName}
+                                  </h3>
+                                  <p className="truncate text-xs text-muted-foreground">
+                                    {statusBadge}
+                                  </p>
+                                </div>
                               </div>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <Button
-                                type="button"
-                                size="xs"
-                                variant="outline"
-                                disabled={isTesting}
-                                onClick={() => void handleTest(selectedConnection)}
-                              >
-                                {isTesting ? (
-                                  <Spinner size="sm" />
-                                ) : (
-                                  <CheckCircle2Icon className="size-3.5" />
-                                )}
-                                <T>Test</T>
-                              </Button>
-                              {cat ? (
+                              <div className="flex items-center gap-2">
                                 <Button
                                   type="button"
                                   size="xs"
                                   variant="outline"
-                                  onClick={() => setActiveProvider(cat)}
+                                  disabled={isTesting}
+                                  onClick={() => void handleTest(selectedConnection)}
                                 >
-                                  <T>Reconnect</T>
+                                  {isTesting ? (
+                                    <Spinner size="sm" />
+                                  ) : (
+                                    <CheckCircle2Icon className="size-3.5" />
+                                  )}
+                                  <T>Test</T>
                                 </Button>
-                              ) : null}
-                              <Button
-                                type="button"
-                                size="xs"
-                                variant="ghost-destructive"
-                                disabled={isDisconnecting}
-                                onClick={() => void handleDeleteConnection(selectedConnection)}
-                              >
-                                {isDisconnecting ? (
-                                  <Spinner size="sm" />
-                                ) : (
-                                  <UnplugIcon aria-hidden />
-                                )}
-                                <T>Disconnect</T>
-                              </Button>
-                            </div>
-                          </div>
-
-                          {selectedConnection.lastError ? (
-                            <p
-                              role="alert"
-                              className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive"
-                            >
-                              {selectedConnection.lastError}
-                            </p>
-                          ) : null}
-
-                          {models.length > 0 ? (
-                            <div className="space-y-2">
-                              <h4 className="text-xs font-medium text-muted-foreground">
-                                {gt("{count} models", { count: models.length })}
-                              </h4>
-                              <div className="flex flex-wrap gap-1.5">
-                                {models.map((modelId) => (
-                                  <span
-                                    key={modelId}
-                                    className="rounded border border-border/60 bg-muted/50 px-2 py-0.5 font-mono text-2xs text-foreground"
+                                {cat ? (
+                                  <Button
+                                    type="button"
+                                    size="xs"
+                                    variant="outline"
+                                    onClick={() => connectProvider(cat, selectedConnection)}
                                   >
-                                    {modelId}
-                                  </span>
-                                ))}
+                                    <T>Reconnect</T>
+                                  </Button>
+                                ) : null}
+                                <Button
+                                  type="button"
+                                  size="xs"
+                                  variant="ghost-destructive"
+                                  disabled={isDisconnecting}
+                                  onClick={() => void handleDeleteConnection(selectedConnection)}
+                                >
+                                  {isDisconnecting ? (
+                                    <Spinner size="sm" />
+                                  ) : (
+                                    <UnplugIcon aria-hidden />
+                                  )}
+                                  <T>Disconnect</T>
+                                </Button>
                               </div>
                             </div>
-                          ) : null}
+
+                            {selectedConnection.lastError ? (
+                              <p
+                                role="alert"
+                                className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive"
+                              >
+                                {selectedConnection.lastError}
+                              </p>
+                            ) : null}
+
+                            {models.length > 0 ? (
+                              <div className="space-y-2">
+                                <h4 className="text-xs font-medium text-muted-foreground">
+                                  {gt("{count} models", { count: models.length })}
+                                </h4>
+                                <div className="flex flex-wrap gap-1.5">
+                                  {models.map((modelId) => (
+                                    <span
+                                      key={modelId}
+                                      className="rounded border border-border/60 bg-muted/50 px-2 py-0.5 font-mono text-2xs text-foreground"
+                                    >
+                                      {modelId}
+                                    </span>
+                                  ))}
+                                </div>
+                              </div>
+                            ) : null}
+                          </div>
+                        );
+                      })()
+                    ) : selectedNode ? (
+                      <div className="space-y-5">
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                          <div className="flex min-w-0 items-center gap-3">
+                            <NineRouterProviderIcon
+                              providerId={
+                                selectedNode.type === "anthropic-compatible"
+                                  ? "anthropic"
+                                  : "openai"
+                              }
+                              name={selectedNode.name}
+                              className="size-6 rounded-md text-3xs"
+                            />
+                            <div className="min-w-0">
+                              <h3 className="truncate text-base font-semibold text-foreground">
+                                {selectedNode.name}
+                              </h3>
+                              <p className="truncate text-xs text-muted-foreground">
+                                {selectedNode.baseUrl}
+                              </p>
+                            </div>
+                          </div>
+                          <Button
+                            type="button"
+                            size="xs"
+                            variant="ghost-destructive"
+                            disabled={deletingId === selectedNode.id}
+                            onClick={() => void handleDeleteNode(selectedNode)}
+                          >
+                            {deletingId === selectedNode.id ? (
+                              <Spinner size="sm" />
+                            ) : (
+                              <UnplugIcon aria-hidden />
+                            )}
+                            <T>Disconnect</T>
+                          </Button>
                         </div>
-                      );
-                    })()
-                  ) : selectedNode ? (
-                    <div className="space-y-5">
-                      <div className="flex flex-wrap items-center justify-between gap-3">
-                        <div className="flex min-w-0 items-center gap-3">
-                          <NineRouterProviderIcon
-                            providerId={
-                              selectedNode.type === "anthropic-compatible" ? "anthropic" : "openai"
-                            }
-                            name={selectedNode.name}
-                            className="size-6 rounded-md text-3xs"
-                          />
-                          <div className="min-w-0">
-                            <h3 className="truncate text-base font-semibold text-foreground">
-                              {selectedNode.name}
-                            </h3>
-                            <p className="truncate text-xs text-muted-foreground">
-                              {selectedNode.baseUrl}
-                            </p>
+                        <div className="grid gap-2 text-xs text-muted-foreground sm:grid-cols-2">
+                          <div>
+                            <span className="font-medium text-foreground">{gt("Prefix")}: </span>
+                            <span className="font-mono">{selectedNode.prefix}</span>
+                          </div>
+                          <div>
+                            <span className="font-medium text-foreground">{gt("Type")}: </span>
+                            <span>{selectedNode.type}</span>
                           </div>
                         </div>
-                        <Button
-                          type="button"
-                          size="xs"
-                          variant="ghost-destructive"
-                          disabled={deletingId === selectedNode.id}
-                          onClick={() => void handleDeleteNode(selectedNode)}
-                        >
-                          {deletingId === selectedNode.id ? (
-                            <Spinner size="sm" />
-                          ) : (
-                            <UnplugIcon aria-hidden />
-                          )}
-                          <T>Disconnect</T>
-                        </Button>
                       </div>
-                      <div className="grid gap-2 text-xs text-muted-foreground sm:grid-cols-2">
-                        <div>
-                          <span className="font-medium text-foreground">{gt("Prefix")}: </span>
-                          <span className="font-mono">{selectedNode.prefix}</span>
-                        </div>
-                        <div>
-                          <span className="font-medium text-foreground">{gt("Type")}: </span>
-                          <span>{selectedNode.type}</span>
-                        </div>
-                      </div>
-                    </div>
-                  ) : (
-                    <p className="text-sm text-muted-foreground">
-                      <T>This provider instance is no longer available on this device.</T>
-                    </p>
-                  )}
-                </div>
+                    ) : (
+                      <p className="text-sm text-muted-foreground">
+                        <T>This provider instance is no longer available on this device.</T>
+                      </p>
+                    )}
+                  </div>
+                )}
               </ScrollArea>
             </div>
           ) : (
@@ -600,9 +825,7 @@ export function NineRouterProvidersPanel() {
                                   ? gt("Reconnect")
                                   : gt("Connected"));
                               const isDisconnecting = deletingId === conn.id;
-                              const rowIndex = registerIndex(() =>
-                                openDetail({ kind: "connection", id: conn.id }),
-                              );
+                              const rowIndex = registerItem({ kind: "connection", id: conn.id });
                               return (
                                 <div
                                   key={conn.id}
@@ -660,9 +883,7 @@ export function NineRouterProvidersPanel() {
 
                             {visibleNodes.map((node) => {
                               const isDisconnecting = deletingId === node.id;
-                              const rowIndex = registerIndex(() =>
-                                openDetail({ kind: "node", id: node.id }),
-                              );
+                              const rowIndex = registerItem({ kind: "node", id: node.id });
                               return (
                                 <div
                                   key={node.id}
@@ -729,10 +950,9 @@ export function NineRouterProvidersPanel() {
                           <div className="space-y-0.5">
                             {unmigratedHints.map((hint) => {
                               const cat = catalogById.get(hint.provider);
-                              const openConnect = () => {
-                                if (cat) setActiveProvider(cat);
-                              };
-                              const rowIndex = registerIndex(openConnect);
+                              const rowIndex = cat
+                                ? registerItem({ kind: "provider", provider: cat })
+                                : -1;
                               return (
                                 <button
                                   key={hint.instanceId}
@@ -741,7 +961,9 @@ export function NineRouterProvidersPanel() {
                                   data-row-index={rowIndex}
                                   data-highlighted={clampedActiveIndex === rowIndex || undefined}
                                   disabled={!cat}
-                                  onClick={openConnect}
+                                  onClick={() => {
+                                    if (cat) connectProvider(cat);
+                                  }}
                                   className="relative z-10 flex w-full cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:opacity-60"
                                 >
                                   <NineRouterProviderIcon
@@ -770,8 +992,7 @@ export function NineRouterProvidersPanel() {
                           </h3>
                           <div className="space-y-0.5">
                             {popularProviders.map((provider) => {
-                              const openConnect = () => setActiveProvider(provider);
-                              const rowIndex = registerIndex(openConnect);
+                              const rowIndex = registerItem({ kind: "provider", provider });
                               return (
                                 <button
                                   key={provider.id}
@@ -779,7 +1000,7 @@ export function NineRouterProvidersPanel() {
                                   data-provider-row
                                   data-row-index={rowIndex}
                                   data-highlighted={clampedActiveIndex === rowIndex || undefined}
-                                  onClick={openConnect}
+                                  onClick={() => connectProvider(provider)}
                                   className="relative z-10 flex w-full cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                                 >
                                   <NineRouterProviderIcon
@@ -805,8 +1026,7 @@ export function NineRouterProvidersPanel() {
                           </h3>
                           <div className="space-y-0.5">
                             {serviceProviders.map((provider) => {
-                              const openConnect = () => setActiveProvider(provider);
-                              const rowIndex = registerIndex(openConnect);
+                              const rowIndex = registerItem({ kind: "provider", provider });
                               return (
                                 <button
                                   key={provider.id}
@@ -814,7 +1034,7 @@ export function NineRouterProvidersPanel() {
                                   data-provider-row
                                   data-row-index={rowIndex}
                                   data-highlighted={clampedActiveIndex === rowIndex || undefined}
-                                  onClick={openConnect}
+                                  onClick={() => connectProvider(provider)}
                                   className="relative z-10 flex w-full cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                                 >
                                   <NineRouterProviderIcon
@@ -831,8 +1051,7 @@ export function NineRouterProvidersPanel() {
                             })}
                             {showCustomEndpointEntry
                               ? (() => {
-                                  const openCustom = () => setCustomDialogOpen(true);
-                                  const rowIndex = registerIndex(openCustom);
+                                  const rowIndex = registerItem({ kind: "custom" });
                                   return (
                                     <button
                                       type="button"
@@ -841,7 +1060,7 @@ export function NineRouterProvidersPanel() {
                                       data-highlighted={
                                         clampedActiveIndex === rowIndex || undefined
                                       }
-                                      onClick={openCustom}
+                                      onClick={() => setCustomDialogOpen(true)}
                                       className="relative z-10 flex w-full cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                                     >
                                       <PlusIcon className="size-4 shrink-0" aria-hidden />
@@ -872,16 +1091,6 @@ export function NineRouterProvidersPanel() {
           )}
         </SettingsGroup>
       </SettingsSection>
-
-      <NineRouterConnectDialog
-        open={activeProvider !== null}
-        provider={activeProvider}
-        existingConnection={
-          activeProvider ? (connectionByProvider.get(activeProvider.id) ?? null) : null
-        }
-        onClose={() => setActiveProvider(null)}
-        onConnected={() => void loadAll(true)}
-      />
 
       <NineRouterCustomNodeDialog
         open={customDialogOpen}
