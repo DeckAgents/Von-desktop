@@ -375,6 +375,9 @@ async function* streamOpenAIChat(request: LLMRequest): AsyncGenerator<StreamChun
   if (request.endpoint.temperature !== undefined) {
     body["temperature"] = request.endpoint.temperature;
   }
+  if (request.endpoint.reasoningEffort && request.endpoint.reasoningEffort.trim().length > 0) {
+    body["reasoning_effort"] = request.endpoint.reasoningEffort.trim().toLowerCase();
+  }
   if (request.tools.length > 0) {
     body["tools"] = request.tools.map((t) => ({
       type: "function",

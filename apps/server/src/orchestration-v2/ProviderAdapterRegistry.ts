@@ -16,8 +16,9 @@ import { wrapAdapterWithOpenCodeLoop } from "@von/opencode-loop/server";
 import { buildLoopHostServices } from "./makeLoopHostServices.ts";
 import * as ModelManifest from "../provider/ModelManifest.ts";
 import {
+  hydrateNineRouterEffortRoutes,
   isNineRouterInstanceId,
-  resolveNineRouterEffortModel,
+  resolveNineRouterEffortRoute,
 } from "../provider/NineRouterProviderSnapshots.ts";
 import { NineRouterService } from "../provider/NineRouterService.ts";
 import { brokenRuntimeError } from "../provider/providerCompatibility.ts";
@@ -227,16 +228,34 @@ export const layerFromProviderInstanceRegistry: Layer.Layer<
                         });
                       }
                       const effortOpt = modelOptions?.find(
-                        (opt) => opt.id === "effort" && typeof opt.value === "string",
+                        (opt) =>
+                          (opt.id === "effort" || opt.id === "reasoningEffort") &&
+                          typeof opt.value === "string",
                       );
-                      const routedModel = resolveNineRouterEffortModel(
-                        instanceId,
-                        model,
+                      const effort =
                         effortOpt && typeof effortOpt.value === "string"
                           ? effortOpt.value
-                          : undefined,
-                      );
-                      return yield* nineRouterOption.value.resolveEndpoint(routedModel);
+                          : undefined;
+                      let route = resolveNineRouterEffortRoute(instanceId, model, effort);
+                      if (!route.cacheHit && effort) {
+                        const slash = model.indexOf("/");
+                        const prefix = slash >= 0 ? model.slice(0, slash) : "";
+                        const modelsRes = yield* nineRouterOption.value
+                          .listModels({ kind: "llm", refresh: false })
+                          .pipe(Effect.orElseSucceed(() => ({ models: [] })));
+                        const matching = prefix
+                          ? modelsRes.models.filter(
+                              (m) => m.owned_by === prefix || m.id.startsWith(`${prefix}/`),
+                            )
+                          : modelsRes.models;
+                        hydrateNineRouterEffortRoutes(instanceId, matching);
+                        route = resolveNineRouterEffortRoute(instanceId, model, effort);
+                      }
+                      const endpoint = yield* nineRouterOption.value.resolveEndpoint(route.model);
+                      if (!endpoint) return undefined;
+                      return effort && !route.usedSlugVariant
+                        ? { ...endpoint, reasoningEffort: effort }
+                        : endpoint;
                     },
                   ),
                 });
@@ -263,16 +282,34 @@ export const layerFromProviderInstanceRegistry: Layer.Layer<
                           });
                         }
                         const effortOpt = modelOptions?.find(
-                          (opt) => opt.id === "effort" && typeof opt.value === "string",
+                          (opt) =>
+                            (opt.id === "effort" || opt.id === "reasoningEffort") &&
+                            typeof opt.value === "string",
                         );
-                        const routedModel = resolveNineRouterEffortModel(
-                          instanceId,
-                          model,
+                        const effort =
                           effortOpt && typeof effortOpt.value === "string"
                             ? effortOpt.value
-                            : undefined,
-                        );
-                        return yield* nineRouterOption.value.resolveEndpoint(routedModel);
+                            : undefined;
+                        let route = resolveNineRouterEffortRoute(instanceId, model, effort);
+                        if (!route.cacheHit && effort) {
+                          const slash = model.indexOf("/");
+                          const prefix = slash >= 0 ? model.slice(0, slash) : "";
+                          const modelsRes = yield* nineRouterOption.value
+                            .listModels({ kind: "llm", refresh: false })
+                            .pipe(Effect.orElseSucceed(() => ({ models: [] })));
+                          const matching = prefix
+                            ? modelsRes.models.filter(
+                                (m) => m.owned_by === prefix || m.id.startsWith(`${prefix}/`),
+                              )
+                            : modelsRes.models;
+                          hydrateNineRouterEffortRoutes(instanceId, matching);
+                          route = resolveNineRouterEffortRoute(instanceId, model, effort);
+                        }
+                        const endpoint = yield* nineRouterOption.value.resolveEndpoint(route.model);
+                        if (!endpoint) return undefined;
+                        return effort && !route.usedSlugVariant
+                          ? { ...endpoint, reasoningEffort: effort }
+                          : endpoint;
                       },
                     ),
                   })

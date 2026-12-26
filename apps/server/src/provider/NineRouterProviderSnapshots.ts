@@ -72,6 +72,16 @@ const WORD_CASING: Readonly<Record<string, string>> = {
   codestral: "Codestral",
   minimax: "MiniMax",
   grok: "Grok",
+  llama: "Llama",
+  gemma: "Gemma",
+  glm: "GLM",
+  kimi: "Kimi",
+  phi: "Phi",
+  nova: "Nova",
+  codex: "Codex",
+  opus: "Opus",
+  sonnet: "Sonnet",
+  haiku: "Haiku",
 };
 
 const VARIANT_WORDS = new Set([
@@ -106,21 +116,94 @@ const VARIANT_WORDS = new Set([
 const TIERED_EFFORT_SUFFIX_RE = /^(.+?)-tiered-(none|minimal|low|medium|high|xhigh|max)$/i;
 const TRAILING_EFFORT_SUFFIX_RE = /^(.+?)-(none|minimal|low|medium|high|xhigh|max)$/i;
 const TRAILING_EFFORT_PAREN_RE = /\s*\((?:none|minimal|low|medium|high|xhigh|max)\)\s*$/i;
+const TRAILING_DATE_SUFFIX_RE = /-(?:20\d{2}-\d{2}-\d{2}|20\d{6}|20\d{4})$/;
 const VERSION_TOKEN_RE = /^v?\d+(?:\.\d+)*[a-z]?$/i;
 
 // Maps `${instanceId}::${canonicalOrAliasSlug}` -> `{ effortLevel: actualUpstreamSlug }`
 // so picking "Helium" + effort "High" routes to `ag/gemini-helium-high`.
 const effortSlugRoutes = new Map<string, Readonly<Record<string, string>>>();
+const hydratedEffortInstances = new Set<string>();
+
+export interface NineRouterEffortRoute {
+  readonly model: string;
+  readonly usedSlugVariant: boolean;
+  readonly cacheHit: boolean;
+}
+
+export function resolveNineRouterEffortRoute(
+  instanceId: string | ProviderInstanceId,
+  modelSlug: string,
+  effort: string | undefined,
+): NineRouterEffortRoute {
+  if (!effort) {
+    return { model: modelSlug, usedSlugVariant: false, cacheHit: true };
+  }
+  const key = `${String(instanceId)}::${modelSlug}`;
+  const routes = effortSlugRoutes.get(key);
+  if (routes) {
+    const routed = routes[effort.toLowerCase()];
+    return routed
+      ? { model: routed, usedSlugVariant: true, cacheHit: true }
+      : { model: modelSlug, usedSlugVariant: false, cacheHit: true };
+  }
+  return {
+    model: modelSlug,
+    usedSlugVariant: false,
+    cacheHit: hydratedEffortInstances.has(String(instanceId)),
+  };
+}
 
 export function resolveNineRouterEffortModel(
   instanceId: string | ProviderInstanceId,
   modelSlug: string,
   effort: string | undefined,
 ): string {
-  if (!effort) return modelSlug;
-  const routes = effortSlugRoutes.get(`${String(instanceId)}::${modelSlug}`);
-  if (!routes) return modelSlug;
-  return routes[effort.toLowerCase()] ?? modelSlug;
+  return resolveNineRouterEffortRoute(instanceId, modelSlug, effort).model;
+}
+
+export function hydrateNineRouterEffortRoutes(
+  instanceId: ProviderInstanceId,
+  models: ReadonlyArray<{ readonly id: string; readonly owned_by?: string }>,
+): void {
+  const keyPrefix = `${String(instanceId)}::`;
+  for (const existingKey of effortSlugRoutes.keys()) {
+    if (existingKey.startsWith(keyPrefix)) effortSlugRoutes.delete(existingKey);
+  }
+  const groups = new Map<
+    string,
+    Array<{ readonly id: string; readonly effort: string | undefined; readonly isTiered: boolean }>
+  >();
+  for (const raw of models) {
+    const slash = raw.id.indexOf("/");
+    const displayPart = slash >= 0 ? raw.id.slice(slash + 1) : raw.id;
+    const { familyKey, effort, isTiered } = parseModelVariant(displayPart);
+    const normKey = familyKey.toLowerCase();
+    let list = groups.get(normKey);
+    if (!list) {
+      list = [];
+      groups.set(normKey, list);
+    }
+    list.push({ id: raw.id, effort, isTiered });
+  }
+  for (const members of groups.values()) {
+    if (!members.some((m) => m.effort !== undefined)) continue;
+    const effortToSlug: Record<string, string> = {};
+    const effortIsTiered: Record<string, boolean> = {};
+    for (const member of members) {
+      if (!member.effort) continue;
+      if (
+        effortToSlug[member.effort] === undefined ||
+        (effortIsTiered[member.effort] === true && !member.isTiered)
+      ) {
+        effortToSlug[member.effort] = member.id;
+        effortIsTiered[member.effort] = member.isTiered;
+      }
+    }
+    for (const member of members) {
+      effortSlugRoutes.set(`${keyPrefix}${member.id}`, effortToSlug);
+    }
+  }
+  hydratedEffortInstances.add(String(instanceId));
 }
 
 function formatEffortLabel(level: string): string {
@@ -154,19 +237,34 @@ function parseModelVariant(displayPart: string): {
 function humanizeToken(token: string): string {
   const lower = token.toLowerCase();
   if (WORD_CASING[lower]) return WORD_CASING[lower];
-  if (VERSION_TOKEN_RE.test(token)) return token;
   if (/^\d+[bmk]$/i.test(token)) return token.toUpperCase();
+  if (VERSION_TOKEN_RE.test(token)) return token;
   return token.charAt(0).toUpperCase() + token.slice(1);
 }
 
 function humanizeModelFamily(familyKey: string): string {
-  const cleaned = familyKey.replace(/-tiered$/i, "");
+  // For multi-segment slugs like "openrouter/anthropic/claude-sonnet-4.5:free",
+  // strip inner vendor prefixes and normalize ":free" / ":extended" tags.
+  let cleaned = familyKey.replace(/-tiered$/i, "");
+  const innerSlash = cleaned.lastIndexOf("/");
+  if (innerSlash >= 0) cleaned = cleaned.slice(innerSlash + 1);
+  let tagSuffix = "";
+  const colonIdx = cleaned.indexOf(":");
+  if (colonIdx > 0) {
+    const tag = cleaned.slice(colonIdx + 1).trim();
+    cleaned = cleaned.slice(0, colonIdx);
+    if (tag) tagSuffix = ` ${humanizeToken(tag)}`;
+  }
+  cleaned = cleaned.replace(TRAILING_DATE_SUFFIX_RE, "");
+  // Merge Anthropic-style hyphenated versions like "claude-sonnet-4-5" -> "claude-sonnet-4.5".
+  cleaned = cleaned.replace(/^(claude-(?:opus|sonnet|haiku)-)(\d+)-(\d+)$/i, "$1$2.$3");
+  cleaned = cleaned.replace(/^(claude-)(\d+)-(\d+)(-(?:opus|sonnet|haiku))$/i, "$1$2.$3$4");
   const rawTokens = cleaned.split(/[-_]+/).filter((t) => t.length > 0);
   const words = rawTokens.map(humanizeToken);
-  const joined = words
+  const joined = `${words
     .join(" ")
     .replace(/\bGPT (\d+(?:\.\d+)*)\b/g, "GPT-$1")
-    .trim();
+    .trim()}${tagSuffix}`.trim();
   return joined || familyKey;
 }
 
@@ -222,6 +320,16 @@ function buildGroupedProviderModels(
   for (const existingKey of effortSlugRoutes.keys()) {
     if (existingKey.startsWith(keyPrefix)) effortSlugRoutes.delete(existingKey);
   }
+  hydratedEffortInstances.add(String(instanceId));
+
+  // Deduplicate exact duplicate raw model ids before grouping.
+  const seenIds = new Set<string>();
+  const uniqueModels: RawRouterModel[] = [];
+  for (const raw of models) {
+    if (seenIds.has(raw.id)) continue;
+    seenIds.add(raw.id);
+    uniqueModels.push(raw);
+  }
 
   interface FamilyGroup {
     readonly familyKey: string;
@@ -234,7 +342,7 @@ function buildGroupedProviderModels(
   }
 
   const groups = new Map<string, FamilyGroup>();
-  for (const raw of models) {
+  for (const raw of uniqueModels) {
     const slash = raw.id.indexOf("/");
     const displayPart = slash >= 0 ? raw.id.slice(slash + 1) : raw.id;
     const { familyKey, effort, isTiered } = parseModelVariant(displayPart);

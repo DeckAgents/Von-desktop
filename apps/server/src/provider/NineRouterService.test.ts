@@ -25,7 +25,9 @@ import {
 } from "./NineRouterRuntime.ts";
 import {
   buildNineRouterProviderSnapshots,
+  hydrateNineRouterEffortRoutes,
   resolveNineRouterEffortModel,
+  resolveNineRouterEffortRoute,
 } from "./NineRouterProviderSnapshots.ts";
 import {
   collectSeedEntriesFromSettings,
@@ -824,5 +826,114 @@ process.on("SIGTERM", () => server.close(() => process.exit(0)));
     );
     expect(oc!.models[0]?.name).toBe("Big Pickle");
     expect(oc!.models[0]?.shortName).toBe("Big Pickle");
+  });
+
+  it("formats, deduplicates, and routes models cleanly across all provider families", async () => {
+    const stubRouter = {
+      listProviders: () =>
+        Effect.succeed({
+          connections: [
+            { id: "c_oai", provider: "openai", isActive: true, authType: "apikey" },
+            { id: "c_ant", provider: "anthropic", isActive: true, authType: "apikey" },
+            { id: "c_or", provider: "openrouter", isActive: true, authType: "apikey" },
+            { id: "c_cx", provider: "codex", isActive: true, authType: "oauth" },
+          ],
+        }),
+      getCatalog: () =>
+        Effect.succeed({
+          providers: [
+            { id: "openai", alias: "openai", name: "OpenAI" },
+            { id: "anthropic", alias: "anthropic", name: "Anthropic" },
+            { id: "openrouter", alias: "openrouter", name: "OpenRouter" },
+            { id: "codex", alias: "cx", name: "Codex" },
+          ],
+          customNodeTypes: [],
+          counts: { total: 4, visible: 4, llm: 4 },
+        }),
+      listModels: () =>
+        Effect.succeed({
+          object: "list" as const,
+          data: [],
+          models: [
+            {
+              id: "openai/gpt-4.1-mini-2025-04-14",
+              owned_by: "openai",
+            },
+            {
+              id: "openai/gpt-4.1-mini-2025-04-14",
+              owned_by: "openai",
+            },
+            {
+              id: "openai/o3-mini",
+              owned_by: "openai",
+              thinking_levels: ["low", "medium", "high"],
+            },
+            {
+              id: "anthropic/claude-sonnet-4-5-20250929",
+              owned_by: "anthropic",
+              thinking_levels: ["low", "medium", "high"],
+            },
+            {
+              id: "anthropic/claude-opus-4-6",
+              owned_by: "anthropic",
+            },
+            {
+              id: "openrouter/deepseek/deepseek-r1:free",
+              owned_by: "openrouter",
+            },
+            {
+              id: "openrouter/meta-llama/llama-3.3-70b-instruct:free",
+              owned_by: "openrouter",
+            },
+            { id: "cx/gpt-5-codex-low", owned_by: "cx" },
+            { id: "cx/gpt-5-codex-medium", owned_by: "cx" },
+            { id: "cx/gpt-5-codex-high", owned_by: "cx" },
+          ],
+          groups: [],
+        }),
+      listNodes: () => Effect.succeed({ nodes: [] }),
+    } as unknown as NineRouterServiceShape;
+
+    const snapshots = await Effect.runPromise(buildNineRouterProviderSnapshots(stubRouter));
+    const openai = snapshots.find((s) => s.instanceId === "nr-openai")!;
+    const anthropic = snapshots.find((s) => s.instanceId === "nr-anthropic")!;
+    const openrouter = snapshots.find((s) => s.instanceId === "nr-openrouter")!;
+    const codex = snapshots.find((s) => s.instanceId === "nr-codex")!;
+
+    expect(openai.models.map((m) => m.name)).toEqual(["GPT-4.1 Mini", "o3 Mini"]);
+    expect(anthropic.models.map((m) => m.name)).toEqual(["Sonnet 4.5", "Opus 4.6"]);
+    expect(openrouter.models.map((m) => m.name)).toEqual([
+      "DeepSeek R1 Free",
+      "Llama 3.3 70B Instruct Free",
+    ]);
+    expect(codex.models.map((m) => m.name)).toEqual(["GPT-5 Codex"]);
+    expect(resolveNineRouterEffortRoute("nr-codex", "cx/gpt-5-codex-medium", "high")).toEqual({
+      model: "cx/gpt-5-codex-high",
+      usedSlugVariant: true,
+      cacheHit: true,
+    });
+    // Non-suffixed thinking models keep the same slug and report usedSlugVariant: false
+    // so the loop forwards `reasoning_effort` in the request payload instead.
+    expect(resolveNineRouterEffortRoute("nr-openai", "openai/o3-mini", "high")).toEqual({
+      model: "openai/o3-mini",
+      usedSlugVariant: false,
+      cacheHit: true,
+    });
+
+    // Cold-start lazy hydration works for an instance not yet built via snapshots.
+    const coldInstance = ProviderInstanceId.make("nr-cold-test");
+    expect(resolveNineRouterEffortRoute(coldInstance, "ct/model-medium", "high").cacheHit).toBe(
+      false,
+    );
+    hydrateNineRouterEffortRoutes(coldInstance, [
+      { id: "ct/model-low" },
+      { id: "ct/model-medium" },
+      { id: "ct/model-high" },
+    ]);
+    expect(resolveNineRouterEffortRoute(coldInstance, "ct/model-medium", "high")).toEqual({
+      model: "ct/model-high",
+      usedSlugVariant: true,
+      cacheHit: true,
+    });
   });
 });

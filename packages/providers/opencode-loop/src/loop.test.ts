@@ -1232,4 +1232,44 @@ rl.on("line", (line) => {
       }
     });
   });
+
+  it("forwards reasoningEffort as reasoning_effort only when set", async () => {
+    const server = await startMockOpenAiServer((_body, res) => {
+      res.writeHead(200, { "content-type": "text/event-stream" });
+      res.write(
+        `data: ${JSON.stringify({ choices: [{ delta: { content: "ok" }, finish_reason: "stop" }], usage: { prompt_tokens: 5, completion_tokens: 2 } })}\n\n`,
+      );
+      res.write("data: [DONE]\n\n");
+      res.end();
+    });
+    try {
+      const base: ModelEndpointConfig = {
+        protocol: "openai-chat",
+        baseUrl: server.baseUrl,
+        model: "openai/o3-mini",
+      };
+      for await (const _chunk of streamLLM({
+        endpoint: { ...base, reasoningEffort: "high" },
+        system: "sys",
+        messages: [{ role: "user", id: "u1", text: "hi" }],
+        tools: [],
+        maxTokens: 64,
+      })) {
+        /* drain */
+      }
+      for await (const _chunk of streamLLM({
+        endpoint: base,
+        system: "sys",
+        messages: [{ role: "user", id: "u2", text: "hi" }],
+        tools: [],
+        maxTokens: 64,
+      })) {
+        /* drain */
+      }
+      expect(server.calls[0]?.["reasoning_effort"]).toBe("high");
+      expect(server.calls[1]?.["reasoning_effort"]).toBeUndefined();
+    } finally {
+      await server.close();
+    }
+  });
 });

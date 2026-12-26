@@ -281,6 +281,7 @@ export interface ModelEndpointConfig {
   readonly contextWindow?: number | undefined;
   readonly maxOutputTokens?: number | undefined;
   readonly temperature?: number | undefined;
+  readonly reasoningEffort?: string | undefined;
 }
 
 export interface LLMRequest {
