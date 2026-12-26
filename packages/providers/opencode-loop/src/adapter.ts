@@ -81,6 +81,7 @@ export interface WrapAdapterOptions {
   readonly baseAdapter: ProviderAdapter.ProviderAdapterV2["Service"];
   readonly resolveEndpoint: (
     model: string,
+    options?: ReadonlyArray<{ readonly id: string; readonly value: string | boolean }>,
   ) => Effect.Effect<ModelEndpointConfig | undefined, { readonly message: string }>;
   readonly host?: HostServices | undefined;
 }
@@ -385,7 +386,7 @@ export function wrapAdapterWithOpenCodeLoop(
           const startedAt = yield* DateTime.now;
           yield* emit(makeProviderTurnEvent(ctx, "running", startedAt, null));
 
-          const resolved = yield* resolveEndpoint(model).pipe(
+          const resolved = yield* resolveEndpoint(model, req.modelSelection?.options).pipe(
             Effect.map((endpoint) => ({ ok: true as const, endpoint })),
             Effect.catch((error) => Effect.succeed({ ok: false as const, error })),
           );

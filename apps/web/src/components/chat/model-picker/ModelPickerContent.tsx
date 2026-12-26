@@ -156,6 +156,7 @@ function ModelGroupDivider({ header }: { header: SectionDividerHeader }) {
       <span className="flex shrink-0 items-center gap-1.5 text-xs font-medium leading-none tracking-wide text-muted-foreground/80">
         {header.entry ? (
           <ProviderInstanceIcon
+            instanceId={header.entry.instanceId}
             driverKind={header.entry.driverKind}
             displayName={header.entry.displayName}
             accentColor={header.entry.accentColor}

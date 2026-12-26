@@ -15,7 +15,10 @@ import * as Scope from "effect/Scope";
 import { wrapAdapterWithOpenCodeLoop } from "@von/opencode-loop/server";
 import { buildLoopHostServices } from "./makeLoopHostServices.ts";
 import * as ModelManifest from "../provider/ModelManifest.ts";
-import { isNineRouterInstanceId } from "../provider/NineRouterProviderSnapshots.ts";
+import {
+  isNineRouterInstanceId,
+  resolveNineRouterEffortModel,
+} from "../provider/NineRouterProviderSnapshots.ts";
 import { NineRouterService } from "../provider/NineRouterService.ts";
 import { brokenRuntimeError } from "../provider/providerCompatibility.ts";
 import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
@@ -216,14 +219,24 @@ export const layerFromProviderInstanceRegistry: Layer.Layer<
                   baseAdapter: stubBase,
                   host: loopHostServices,
                   resolveEndpoint: Effect.fn("ProviderAdapterRegistryV2.resolveNineRouterEndpoint")(
-                    function* (model) {
+                    function* (model, modelOptions) {
                       if (Option.isNone(nineRouterOption)) {
                         return yield* Effect.fail({
                           message:
                             "Built-in AI loop is enabled, but the managed 9Router service is unavailable.",
                         });
                       }
-                      return yield* nineRouterOption.value.resolveEndpoint(model);
+                      const effortOpt = modelOptions?.find(
+                        (opt) => opt.id === "effort" && typeof opt.value === "string",
+                      );
+                      const routedModel = resolveNineRouterEffortModel(
+                        instanceId,
+                        model,
+                        effortOpt && typeof effortOpt.value === "string"
+                          ? effortOpt.value
+                          : undefined,
+                      );
+                      return yield* nineRouterOption.value.resolveEndpoint(routedModel);
                     },
                   ),
                 });
@@ -242,14 +255,24 @@ export const layerFromProviderInstanceRegistry: Layer.Layer<
                     baseAdapter,
                     host: loopHostServices,
                     resolveEndpoint: Effect.fn("ProviderAdapterRegistryV2.resolveEndpoint")(
-                      function* (model) {
+                      function* (model, modelOptions) {
                         if (Option.isNone(nineRouterOption)) {
                           return yield* Effect.fail({
                             message:
                               "Built-in AI loop is enabled, but the managed 9Router service is unavailable.",
                           });
                         }
-                        return yield* nineRouterOption.value.resolveEndpoint(model);
+                        const effortOpt = modelOptions?.find(
+                          (opt) => opt.id === "effort" && typeof opt.value === "string",
+                        );
+                        const routedModel = resolveNineRouterEffortModel(
+                          instanceId,
+                          model,
+                          effortOpt && typeof effortOpt.value === "string"
+                            ? effortOpt.value
+                            : undefined,
+                        );
+                        return yield* nineRouterOption.value.resolveEndpoint(routedModel);
                       },
                     ),
                   })

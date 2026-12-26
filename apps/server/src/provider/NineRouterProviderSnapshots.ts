@@ -29,11 +29,8 @@ export function nineRouterInstanceIdForProvider(providerId: string): ProviderIns
   return ProviderInstanceId.make(`${NINE_ROUTER_INSTANCE_PREFIX}${sanitized || "provider"}`);
 }
 
-function validHexAccent(raw: string | null | undefined): string | undefined {
-  if (typeof raw !== "string") return undefined;
-  const trimmed = raw.trim();
-  return /^#[0-9a-fA-F]{6}$/.test(trimmed) ? trimmed : undefined;
-}
+const EFFORT_ORDER = ["none", "minimal", "low", "medium", "high", "xhigh", "max"] as const;
+const PREFERRED_DEFAULT_EFFORTS = ["medium", "high", "low", "xhigh", "minimal", "max", "none"];
 
 const EFFORT_LABELS: Readonly<Record<string, string>> = {
   none: "None",
@@ -106,23 +103,52 @@ const VARIANT_WORDS = new Set([
   "tiered",
 ]);
 
-const TRAILING_EFFORT_SUFFIX_RE = /-(none|minimal|low|medium|high|xhigh|max)$/i;
+const TIERED_EFFORT_SUFFIX_RE = /^(.+?)-tiered-(none|minimal|low|medium|high|xhigh|max)$/i;
+const TRAILING_EFFORT_SUFFIX_RE = /^(.+?)-(none|minimal|low|medium|high|xhigh|max)$/i;
 const TRAILING_EFFORT_PAREN_RE = /\s*\((?:none|minimal|low|medium|high|xhigh|max)\)\s*$/i;
 const VERSION_TOKEN_RE = /^v?\d+(?:\.\d+)*[a-z]?$/i;
+
+// Maps `${instanceId}::${canonicalOrAliasSlug}` -> `{ effortLevel: actualUpstreamSlug }`
+// so picking "Helium" + effort "High" routes to `ag/gemini-helium-high`.
+const effortSlugRoutes = new Map<string, Readonly<Record<string, string>>>();
+
+export function resolveNineRouterEffortModel(
+  instanceId: string | ProviderInstanceId,
+  modelSlug: string,
+  effort: string | undefined,
+): string {
+  if (!effort) return modelSlug;
+  const routes = effortSlugRoutes.get(`${String(instanceId)}::${modelSlug}`);
+  if (!routes) return modelSlug;
+  return routes[effort.toLowerCase()] ?? modelSlug;
+}
 
 function formatEffortLabel(level: string): string {
   return EFFORT_LABELS[level.toLowerCase()] ?? level.charAt(0).toUpperCase() + level.slice(1);
 }
 
-function extractEffortSuffix(displayPart: string): {
-  readonly base: string;
+function parseModelVariant(displayPart: string): {
+  readonly familyKey: string;
   readonly effort: string | undefined;
+  readonly isTiered: boolean;
 } {
-  const match = TRAILING_EFFORT_SUFFIX_RE.exec(displayPart);
-  if (!match || !match[1]) return { base: displayPart, effort: undefined };
-  const base = displayPart.slice(0, match.index);
-  if (!base) return { base: displayPart, effort: undefined };
-  return { base, effort: match[1].toLowerCase() };
+  const tieredMatch = TIERED_EFFORT_SUFFIX_RE.exec(displayPart);
+  if (tieredMatch && tieredMatch[1] && tieredMatch[2]) {
+    return {
+      familyKey: tieredMatch[1],
+      effort: tieredMatch[2].toLowerCase(),
+      isTiered: true,
+    };
+  }
+  const effortMatch = TRAILING_EFFORT_SUFFIX_RE.exec(displayPart);
+  if (effortMatch && effortMatch[1] && effortMatch[2]) {
+    return {
+      familyKey: effortMatch[1],
+      effort: effortMatch[2].toLowerCase(),
+      isTiered: false,
+    };
+  }
+  return { familyKey: displayPart, effort: undefined, isTiered: false };
 }
 
 function humanizeToken(token: string): string {
@@ -133,21 +159,20 @@ function humanizeToken(token: string): string {
   return token.charAt(0).toUpperCase() + token.slice(1);
 }
 
-function humanizeModelSlug(displayPart: string): string {
-  const { base, effort } = extractEffortSuffix(displayPart);
-  const rawTokens = base.split(/[-_]+/).filter((t) => t.length > 0);
+function humanizeModelFamily(familyKey: string): string {
+  const cleaned = familyKey.replace(/-tiered$/i, "");
+  const rawTokens = cleaned.split(/[-_]+/).filter((t) => t.length > 0);
   const words = rawTokens.map(humanizeToken);
   const joined = words
     .join(" ")
     .replace(/\bGPT (\d+(?:\.\d+)*)\b/g, "GPT-$1")
     .trim();
-  const baseLabel = joined || displayPart;
-  return effort ? `${baseLabel} (${formatEffortLabel(effort)})` : baseLabel;
+  return joined || familyKey;
 }
 
 function formatModelShortName(fullName: string): string {
   let short = fullName.replace(TRAILING_EFFORT_PAREN_RE, "").trim();
-  // Strip leading family prefix (and Gemini generation number when followed by a codename such as Helium/Hydrogen).
+  // Strip leading family prefix (and Gemini generation digits before codenames like Helium/Hydrogen).
   const geminiMatch = /^Gemini\s+(?:(\d+(?:\.\d+)*)\s+)?(.+)$/i.exec(short);
   if (geminiMatch && geminiMatch[2]) {
     const version = geminiMatch[1];
@@ -172,72 +197,159 @@ function formatModelShortName(fullName: string): string {
   return finalShort.length > 48 ? `${finalShort.slice(0, 45)}...` : finalShort;
 }
 
-function ensureTieredQualifier(name: string, displayPart: string): string {
-  if (!/(?:^|-)tiered(?:$|-)/i.test(displayPart) || /\btiered\b/i.test(name)) {
-    return name;
-  }
-  const effortMatch = TRAILING_EFFORT_PAREN_RE.exec(name);
-  if (effortMatch) {
-    return `${name.slice(0, effortMatch.index).trim()} Tiered ${effortMatch[0].trim()}`;
-  }
-  return `${name} Tiered`;
+interface RawRouterModel {
+  readonly id: string;
+  readonly owned_by: string;
+  readonly thinking_levels?: ReadonlyArray<string>;
 }
 
-function buildProviderModel(
-  raw: {
-    readonly id: string;
-    readonly owned_by: string;
-    readonly thinking_levels?: ReadonlyArray<string>;
-  },
-  defaultModel: string | null,
-  catalogModelNames: ReadonlyMap<string, string>,
-): ServerProviderModel {
-  const slug = raw.id;
-  const slash = slug.indexOf("/");
-  const displayPart = slash >= 0 ? slug.slice(slash + 1) : slug;
-  const { effort: slugEffort } = extractEffortSuffix(displayPart);
-  const catalogName = catalogModelNames.get(displayPart);
-  const rawFullName =
-    catalogName && catalogName.trim().length > 0 && catalogName.trim() !== displayPart
-      ? catalogName.trim()
-      : humanizeModelSlug(displayPart);
-  const name = ensureTieredQualifier(rawFullName, displayPart);
-  const shortName = formatModelShortName(name);
-  const thinkingLevels = raw.thinking_levels;
-  const hasSlugEffort =
-    slugEffort !== undefined &&
-    Array.isArray(thinkingLevels) &&
-    thinkingLevels.some((lvl) => lvl.toLowerCase() === slugEffort);
-  const capabilities = createModelCapabilities({
-    optionDescriptors:
-      Array.isArray(thinkingLevels) && thinkingLevels.length > 0
-        ? [
-            {
-              id: "effort",
-              label: "Reasoning",
-              type: "select",
-              role: "reasoning",
-              ...(hasSlugEffort ? { currentValue: slugEffort } : {}),
-              options: thinkingLevels.map((lvl) => ({
-                id: lvl,
-                label: formatEffortLabel(lvl),
-                ...(hasSlugEffort && lvl.toLowerCase() === slugEffort ? { isDefault: true } : {}),
-              })),
-            },
-          ]
-        : [],
+function sortEffortLevels(levels: Iterable<string>): ReadonlyArray<string> {
+  const unique = [...new Set([...levels].map((l) => l.toLowerCase()))];
+  return unique.sort((a, b) => {
+    const ia = EFFORT_ORDER.indexOf(a as (typeof EFFORT_ORDER)[number]);
+    const ib = EFFORT_ORDER.indexOf(b as (typeof EFFORT_ORDER)[number]);
+    return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
   });
+}
 
-  return {
-    slug,
-    name: name || slug,
-    shortName,
-    isCustom: false,
-    ...(defaultModel && (displayPart === defaultModel || slug === defaultModel)
-      ? { isDefault: true }
-      : {}),
-    capabilities,
-  };
+function buildGroupedProviderModels(
+  instanceId: ProviderInstanceId,
+  models: ReadonlyArray<RawRouterModel>,
+  defaultModel: string | null,
+): ReadonlyArray<ServerProviderModel> {
+  // Clear prior routes for this instance so refreshes stay exact.
+  const keyPrefix = `${String(instanceId)}::`;
+  for (const existingKey of effortSlugRoutes.keys()) {
+    if (existingKey.startsWith(keyPrefix)) effortSlugRoutes.delete(existingKey);
+  }
+
+  interface FamilyGroup {
+    readonly familyKey: string;
+    readonly members: Array<{
+      readonly raw: RawRouterModel;
+      readonly displayPart: string;
+      readonly effort: string | undefined;
+      readonly isTiered: boolean;
+    }>;
+  }
+
+  const groups = new Map<string, FamilyGroup>();
+  for (const raw of models) {
+    const slash = raw.id.indexOf("/");
+    const displayPart = slash >= 0 ? raw.id.slice(slash + 1) : raw.id;
+    const { familyKey, effort, isTiered } = parseModelVariant(displayPart);
+    const normKey = familyKey.toLowerCase();
+    let group = groups.get(normKey);
+    if (!group) {
+      group = { familyKey, members: [] };
+      groups.set(normKey, group);
+    }
+    group.members.push({ raw, displayPart, effort, isTiered });
+  }
+
+  const results: ServerProviderModel[] = [];
+  for (const group of groups.values()) {
+    const hasEffortVariants = group.members.some((m) => m.effort !== undefined);
+    const displayName = formatModelShortName(humanizeModelFamily(group.familyKey));
+
+    if (!hasEffortVariants) {
+      for (const member of group.members) {
+        const thinkingLevels = member.raw.thinking_levels;
+        const capabilities = createModelCapabilities({
+          optionDescriptors:
+            Array.isArray(thinkingLevels) && thinkingLevels.length > 0
+              ? [
+                  {
+                    id: "effort",
+                    label: "Reasoning",
+                    type: "select",
+                    role: "reasoning",
+                    options: thinkingLevels.map((lvl) => ({
+                      id: lvl,
+                      label: formatEffortLabel(lvl),
+                    })),
+                  },
+                ]
+              : [],
+        });
+        results.push({
+          slug: member.raw.id,
+          name: displayName || member.displayPart || member.raw.id,
+          shortName: displayName || member.displayPart || member.raw.id,
+          isCustom: false,
+          ...(defaultModel &&
+          (member.displayPart === defaultModel || member.raw.id === defaultModel)
+            ? { isDefault: true }
+            : {}),
+          capabilities,
+        });
+      }
+      continue;
+    }
+
+    // Consolidate all effort variants (preferring non-tiered over tiered duplicates) into ONE model entry.
+    const effortToSlug: Record<string, string> = {};
+    const effortIsTiered: Record<string, boolean> = {};
+    for (const member of group.members) {
+      if (!member.effort) continue;
+      if (
+        effortToSlug[member.effort] === undefined ||
+        (effortIsTiered[member.effort] === true && !member.isTiered)
+      ) {
+        effortToSlug[member.effort] = member.raw.id;
+        effortIsTiered[member.effort] = member.isTiered;
+      }
+    }
+    const availableEfforts = sortEffortLevels(Object.keys(effortToSlug));
+    const defaultEffort =
+      PREFERRED_DEFAULT_EFFORTS.find((lvl) => effortToSlug[lvl] !== undefined) ??
+      availableEfforts[0];
+    const canonicalSlug =
+      (defaultEffort ? effortToSlug[defaultEffort] : undefined) ?? group.members[0]!.raw.id;
+    const aliases = group.members
+      .map((m) => m.raw.id)
+      .filter((id, idx, arr) => id !== canonicalSlug && arr.indexOf(id) === idx);
+    const matchesDefault =
+      defaultModel !== null &&
+      group.members.some((m) => m.displayPart === defaultModel || m.raw.id === defaultModel);
+
+    effortSlugRoutes.set(`${keyPrefix}${canonicalSlug}`, effortToSlug);
+    for (const alias of aliases) {
+      effortSlugRoutes.set(`${keyPrefix}${alias}`, effortToSlug);
+    }
+
+    const capabilities = createModelCapabilities({
+      optionDescriptors:
+        availableEfforts.length > 0
+          ? [
+              {
+                id: "effort",
+                label: "Reasoning",
+                type: "select",
+                role: "reasoning",
+                ...(defaultEffort ? { currentValue: defaultEffort } : {}),
+                options: availableEfforts.map((lvl) => ({
+                  id: lvl,
+                  label: formatEffortLabel(lvl),
+                  ...(defaultEffort === lvl ? { isDefault: true } : {}),
+                })),
+              },
+            ]
+          : [],
+    });
+
+    results.push({
+      slug: canonicalSlug,
+      name: displayName || group.familyKey,
+      shortName: displayName || group.familyKey,
+      ...(aliases.length > 0 ? { aliases } : {}),
+      isCustom: false,
+      ...(matchesDefault ? { isDefault: true } : {}),
+      capabilities,
+    });
+  }
+
+  return results;
 }
 
 export const buildNineRouterProviderSnapshots = Effect.fn("NineRouterProviderSnapshots.build")(
@@ -301,15 +413,14 @@ export const buildNineRouterProviderSnapshots = Effect.fn("NineRouterProviderSna
         cat?.alias ||
         providerId;
 
-      const catalogModelNames = new Map<string, string>();
-      for (const cm of cat?.models ?? []) {
-        if (cm.id && cm.name) catalogModelNames.set(cm.id, cm.name);
-      }
+      const instanceId = nineRouterInstanceIdForProvider(providerId);
       const matchingModels = modelsRes.models.filter(
         (m) => m.owned_by === prefix || m.owned_by === cat?.alias || m.owned_by === providerId,
       );
-      const mappedModels = matchingModels.map((m) =>
-        buildProviderModel(m, cat?.defaultModel ?? null, catalogModelNames),
+      const mappedModels = buildGroupedProviderModels(
+        instanceId,
+        matchingModels,
+        cat?.defaultModel ?? null,
       );
       const testStatus = typeof conn["testStatus"] === "string" ? conn["testStatus"] : "unknown";
       const status = testStatus === "error" || testStatus === "unavailable" ? "warning" : "ready";
@@ -319,7 +430,6 @@ export const buildNineRouterProviderSnapshots = Effect.fn("NineRouterProviderSna
         (typeof conn["displayName"] === "string" && conn["displayName"]) ||
         (typeof conn["name"] === "string" && conn["name"]) ||
         providerId;
-      const accentColor = validHexAccent(cat?.color);
       const lastError =
         typeof conn["lastError"] === "string" && conn["lastError"].trim().length > 0
           ? conn["lastError"].trim()
@@ -330,10 +440,9 @@ export const buildNineRouterProviderSnapshots = Effect.fn("NineRouterProviderSna
           : undefined;
 
       snapshots.push({
-        instanceId: nineRouterInstanceIdForProvider(providerId),
+        instanceId,
         driver: ProviderDriverKind.make("openaiCompatible"),
         displayName,
-        ...(accentColor ? { accentColor } : {}),
         showInteractionModeToggle: true,
         reportsContextWindow: true,
         supportedRuntimeModes: ["approval-required", "auto", "auto-accept-edits", "full-access"],

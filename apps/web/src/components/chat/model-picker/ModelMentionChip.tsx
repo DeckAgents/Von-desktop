@@ -1,6 +1,6 @@
 import { useGT } from "gt-react";
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId, ProviderDriverKind } from "@von/contracts";
+import { type EnvironmentId, type ProviderDriverKind, ProviderInstanceId } from "@von/contracts";
 import * as Option from "effect/Option";
 import { Atom } from "effect/reactivity";
 
@@ -108,6 +108,7 @@ export function ModelMentionChip(props: {
       accent={accent}
       icon={
         <ProviderInstanceIcon
+          instanceId={ProviderInstanceId.make(props.instanceId)}
           driverKind={presentation.driverKind}
           displayName={presentation.providerDisplayName}
           acpRegistryAgentId={presentation.acpRegistryAgentId}

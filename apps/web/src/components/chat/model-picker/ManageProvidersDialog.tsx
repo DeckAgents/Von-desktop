@@ -237,6 +237,7 @@ function SortableProviderCard(props: {
           className="flex min-w-0 flex-1 cursor-default items-center gap-2 rounded-md py-0.5 text-left outline-none focus-visible:bg-foreground/[0.05]"
         >
           <ProviderInstanceIcon
+            instanceId={props.entry.instanceId}
             driverKind={props.entry.driverKind}
             displayName={props.entry.displayName}
             accentColor={props.entry.accentColor}

@@ -23,7 +23,10 @@ import {
   buildSanitizedRouterEnv,
   redactRouterSecrets,
 } from "./NineRouterRuntime.ts";
-import { buildNineRouterProviderSnapshots } from "./NineRouterProviderSnapshots.ts";
+import {
+  buildNineRouterProviderSnapshots,
+  resolveNineRouterEffortModel,
+} from "./NineRouterProviderSnapshots.ts";
 import {
   collectSeedEntriesFromSettings,
   detectNineRouterEntrypoint,
@@ -591,7 +594,7 @@ process.on("SIGTERM", () => server.close(() => process.exit(0)));
     ).toBe(false);
   });
 
-  it("formats 9Router model display names and short trigger names cleanly", async () => {
+  it("consolidates effort variants into single clean models with effort routing and no badge accent", async () => {
     const stubRouter = {
       listProviders: () =>
         Effect.succeed({
@@ -637,8 +640,8 @@ process.on("SIGTERM", () => server.close(() => process.exit(0)));
               defaultBaseUrl: null,
               defaultModel: "gemini-helium-medium",
               models: [
-                { id: "gemini-helium-tiered-high", name: "Gemini Helium (High)", kind: "llm" },
-                { id: "gemini-4-hydrogen-high", name: "Gemini 4 Hydrogen (High)", kind: "llm" },
+                { id: "gemini-2.5-flash", name: "Gemini 3.5 Flash Lite", kind: "llm" },
+                { id: "gemini-2.5-flash-lite", name: "Gemini 3.5 Flash Lite", kind: "llm" },
               ],
               hasModelsFetcher: true,
             },
@@ -687,34 +690,23 @@ process.on("SIGTERM", () => server.close(() => process.exit(0)));
           object: "list" as const,
           data: [],
           models: [
-            {
-              id: "ag/gemini-helium-medium",
-              owned_by: "ag",
-              thinking_levels: ["low", "medium", "high", "xhigh"],
-            },
-            {
-              id: "ag/gemini-helium-tiered-high",
-              owned_by: "ag",
-              thinking_levels: ["low", "medium", "high", "xhigh"],
-            },
-            {
-              id: "ag/gemini-4-hydrogen-high",
-              owned_by: "ag",
-              thinking_levels: ["low", "medium", "high", "xhigh"],
-            },
-            {
-              id: "ag/gemini-4-hydrogen-sonar",
-              owned_by: "ag",
-              thinking_levels: ["low", "medium", "high", "xhigh"],
-            },
-            {
-              id: "ag/gemini-3.5-flash-lite",
-              owned_by: "ag",
-            },
-            {
-              id: "oc/big-pickle",
-              owned_by: "oc",
-            },
+            { id: "ag/gemini-helium-tiered-high", owned_by: "ag" },
+            { id: "ag/gemini-helium-low", owned_by: "ag" },
+            { id: "ag/gemini-helium-medium", owned_by: "ag" },
+            { id: "ag/gemini-helium-high", owned_by: "ag" },
+            { id: "ag/gemini-helium-xhigh", owned_by: "ag" },
+            { id: "ag/gemini-helium-tiered-xhigh", owned_by: "ag" },
+            { id: "ag/gemini-4-hydrogen-tiered-high", owned_by: "ag" },
+            { id: "ag/gemini-4-hydrogen-low", owned_by: "ag" },
+            { id: "ag/gemini-4-hydrogen-medium", owned_by: "ag" },
+            { id: "ag/gemini-4-hydrogen-high", owned_by: "ag" },
+            { id: "ag/gemini-4-hydrogen-xhigh", owned_by: "ag" },
+            { id: "ag/gemini-4-hydrogen-sonar", owned_by: "ag" },
+            { id: "ag/gemini-3.8-flash-tiered", owned_by: "ag" },
+            { id: "ag/gemini-3.5-flash-lite", owned_by: "ag" },
+            { id: "ag/gemini-2.5-flash", owned_by: "ag" },
+            { id: "ag/gemini-2.5-flash-lite", owned_by: "ag" },
+            { id: "oc/big-pickle", owned_by: "oc" },
           ],
           groups: [],
         }),
@@ -726,19 +718,54 @@ process.on("SIGTERM", () => server.close(() => process.exit(0)));
     const oc = snapshots.find((s) => s.instanceId === "nr-opencode");
     expect(ag).toBeDefined();
     expect(oc).toBeDefined();
+    expect(ag!.accentColor).toBeUndefined();
 
-    const bySlug = new Map(ag!.models.map((m) => [m.slug, m]));
-    expect(bySlug.get("ag/gemini-helium-medium")?.name).toBe("Gemini Helium (Medium)");
-    expect(bySlug.get("ag/gemini-helium-medium")?.shortName).toBe("Helium");
-    expect(bySlug.get("ag/gemini-helium-medium")?.capabilities?.optionDescriptors?.[0]).toEqual(
-      expect.objectContaining({ id: "effort", role: "reasoning", currentValue: "medium" }),
+    // 16 raw Antigravity models collapse into 7 distinct entries (1 Helium, 1 Hydrogen, etc.).
+    expect(ag!.models.map((m) => m.name)).toEqual([
+      "Helium",
+      "Hydrogen",
+      "Hydrogen Sonar",
+      "3.8 Flash",
+      "3.5 Flash Lite",
+      "2.5 Flash",
+      "2.5 Flash Lite",
+    ]);
+
+    const helium = ag!.models.find((m) => m.name === "Helium")!;
+    expect(helium.slug).toBe("ag/gemini-helium-medium");
+    expect(helium.shortName).toBe("Helium");
+    expect(helium.isDefault).toBe(true);
+    expect(helium.aliases).toHaveLength(5);
+    expect(helium.capabilities?.optionDescriptors?.[0]).toEqual(
+      expect.objectContaining({
+        id: "effort",
+        role: "reasoning",
+        currentValue: "medium",
+        options: [
+          { id: "low", label: "Low" },
+          { id: "medium", label: "Medium", isDefault: true },
+          { id: "high", label: "High" },
+          { id: "xhigh", label: "XHigh" },
+        ],
+      }),
     );
-    expect(bySlug.get("ag/gemini-helium-tiered-high")?.name).toBe("Gemini Helium Tiered (High)");
-    expect(bySlug.get("ag/gemini-helium-tiered-high")?.shortName).toBe("Helium Tiered");
-    expect(bySlug.get("ag/gemini-4-hydrogen-high")?.name).toBe("Gemini 4 Hydrogen (High)");
-    expect(bySlug.get("ag/gemini-4-hydrogen-high")?.shortName).toBe("Hydrogen");
-    expect(bySlug.get("ag/gemini-4-hydrogen-sonar")?.shortName).toBe("Hydrogen Sonar");
-    expect(bySlug.get("ag/gemini-3.5-flash-lite")?.shortName).toBe("3.5 Flash Lite");
+
+    // Non-tiered slugs win over tiered duplicates when routing effort selections.
+    expect(resolveNineRouterEffortModel("nr-antigravity", helium.slug, "low")).toBe(
+      "ag/gemini-helium-low",
+    );
+    expect(resolveNineRouterEffortModel("nr-antigravity", helium.slug, "high")).toBe(
+      "ag/gemini-helium-high",
+    );
+    expect(resolveNineRouterEffortModel("nr-antigravity", helium.slug, "xhigh")).toBe(
+      "ag/gemini-helium-xhigh",
+    );
+
+    const hydrogen = ag!.models.find((m) => m.name === "Hydrogen")!;
+    expect(hydrogen.slug).toBe("ag/gemini-4-hydrogen-medium");
+    expect(resolveNineRouterEffortModel("nr-antigravity", hydrogen.slug, "high")).toBe(
+      "ag/gemini-4-hydrogen-high",
+    );
     expect(oc!.models[0]?.name).toBe("Big Pickle");
     expect(oc!.models[0]?.shortName).toBe("Big Pickle");
   });
