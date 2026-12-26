@@ -486,11 +486,13 @@ export function NineRouterProvidersPanel({
       !needle || matchesQuery(node.name) || matchesQuery(node.prefix) || matchesQuery(node.baseUrl),
   );
 
-  const unmigratedHints = reconnectHints.filter(
-    (h) =>
-      !connectionByProvider.has(h.provider) &&
-      (matchesQuery(h.displayName) || matchesQuery(h.provider)),
-  );
+  const seenHintProviders = new Set<string>();
+  const unmigratedHints = reconnectHints.filter((h) => {
+    if (connectionByProvider.has(h.provider) || seenHintProviders.has(h.provider)) return false;
+    if (!matchesQuery(h.displayName) && !matchesQuery(h.provider)) return false;
+    seenHintProviders.add(h.provider);
+    return true;
+  });
 
   const availableProviders = providers.filter((p) => {
     if (connectionByProvider.has(p.id)) return false;

@@ -16,7 +16,7 @@ import * as Effect from "effect/Effect";
 import { describe, expect, it } from "vite-plus/test";
 
 import { enrichCatalogResponse, groupRouterModels } from "./NineRouterCatalog.ts";
-import { runOneTimeMigration } from "./NineRouterMigration.ts";
+import { readMigrationMarker, runOneTimeMigration } from "./NineRouterMigration.ts";
 import { NineRouterOAuthManager } from "./NineRouterOAuth.ts";
 import {
   assertSafeNineRouterDataDir,
@@ -50,6 +50,18 @@ describe("NineRouterService", () => {
           enabled: true,
           config: {},
         },
+        antigravity: {
+          driver: "antigravity",
+          displayName: "Antigravity",
+          enabled: true,
+          config: {},
+        },
+        antigravity_2: {
+          driver: "antigravity",
+          displayName: "antigravity_2",
+          enabled: true,
+          config: {},
+        },
         localOllama: {
           driver: "openaiCompatible",
           displayName: "Local Ollama",
@@ -65,8 +77,52 @@ describe("NineRouterService", () => {
 
     expect(entries.map((e) => e.kind)).toEqual(["provider", "custom-node", "provider"]);
     expect(entries.map((e) => e.provider)).toEqual(["openai", "openai-compatible", "groq"]);
-    expect(skippedOAuth).toHaveLength(1);
+    expect(skippedOAuth).toHaveLength(2);
     expect(skippedOAuth[0]?.instanceId).toBe("claude");
+    expect(skippedOAuth[0]?.provider).toBe("claude");
+    expect(skippedOAuth[1]?.instanceId).toBe("antigravity");
+    expect(skippedOAuth[1]?.provider).toBe("antigravity");
+  });
+
+  it("normalizes and deduplicates legacy skippedOAuth entries in readMigrationMarker", () => {
+    const tmp = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "von-9r-marker-"));
+    try {
+      NodeFS.writeFileSync(
+        NodePath.join(tmp, "von-migrated.json"),
+        JSON.stringify({
+          migratedAt: "2026-12-26T09:06:28.067Z",
+          skippedOAuth: [
+            {
+              instanceId: "antigravity",
+              driver: "antigravity",
+              provider: "gemini",
+              displayName: "Antigravity",
+              reason: "Sign in again",
+            },
+            {
+              instanceId: "antigravity_2",
+              driver: "antigravity",
+              provider: "gemini",
+              displayName: "antigravity_2",
+              reason: "Sign in again",
+            },
+          ],
+        }),
+        "utf8",
+      );
+      const marker = readMigrationMarker(tmp);
+      expect(marker?.skippedOAuth).toHaveLength(1);
+      expect(marker?.skippedOAuth?.[0]).toEqual(
+        expect.objectContaining({
+          instanceId: "antigravity",
+          driver: "antigravity",
+          provider: "antigravity",
+          displayName: "Antigravity",
+        }),
+      );
+    } finally {
+      NodeFS.rmSync(tmp, { recursive: true, force: true });
+    }
   });
 
   it("runs one-time migration idempotently and skips second run", async () => {

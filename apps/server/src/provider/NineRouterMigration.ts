@@ -16,6 +16,18 @@ const VON_DRIVER_TO_9ROUTER_PROVIDER: Readonly<Record<string, string>> = {
   opencode: "openrouter",
 };
 
+const VON_DRIVER_TO_9ROUTER_OAUTH_PROVIDER: Readonly<Record<string, string>> = {
+  codex: "codex",
+  claude: "claude",
+  claudeAgent: "claude",
+  antigravity: "antigravity",
+  cursor: "cursor",
+  grok: "grok-cli",
+  kiro: "kiro",
+  muse: "muse",
+  opencode: "opencode",
+};
+
 const OAUTH_ONLY_DRIVERS = new Set([
   "codex",
   "claude",
@@ -154,13 +166,16 @@ export function collectSeedEntriesFromSettings(
     if (!apiKey) {
       // OAuth/subscription instances are never silently migrated; surface them as "sign in again".
       if (OAUTH_ONLY_DRIVERS.has(driver) && instance.enabled !== false) {
-        skippedOAuth.push({
-          instanceId,
-          driver,
-          provider: mapped ?? driver,
-          displayName: instance.displayName ?? instanceId,
-          reason: "Sign in again to connect this account to the built-in router.",
-        });
+        const oauthProvider = VON_DRIVER_TO_9ROUTER_OAUTH_PROVIDER[driver] ?? driver;
+        if (!skippedOAuth.some((h) => h.provider === oauthProvider)) {
+          skippedOAuth.push({
+            instanceId,
+            driver,
+            provider: oauthProvider,
+            displayName: instance.displayName ?? instanceId,
+            reason: "Sign in again to connect this account to the built-in router.",
+          });
+        }
       }
       continue;
     }
@@ -213,7 +228,25 @@ export function readMigrationMarker(dataDir: string): {
   const markerPath = NodePath.join(dataDir, "von-migrated.json");
   if (!NodeFS.existsSync(markerPath)) return null;
   try {
-    return JSON.parse(NodeFS.readFileSync(markerPath, "utf8")) as Record<string, unknown>;
+    const raw = JSON.parse(NodeFS.readFileSync(markerPath, "utf8")) as {
+      migratedAt?: string;
+      imported?: ReadonlyArray<string>;
+      nodesCreated?: ReadonlyArray<string>;
+      skippedOAuth?: ReadonlyArray<NineRouterReconnectHint>;
+      errors?: ReadonlyArray<string>;
+    };
+    if (!Array.isArray(raw.skippedOAuth)) return raw;
+    // Normalize legacy markers that mapped OAuth drivers to API-key ids (e.g. antigravity -> gemini)
+    // and deduplicate by provider since 9Router uses one connection per provider.
+    const seenProviders = new Set<string>();
+    const normalizedHints: NineRouterReconnectHint[] = [];
+    for (const hint of raw.skippedOAuth) {
+      const provider = VON_DRIVER_TO_9ROUTER_OAUTH_PROVIDER[hint.driver] ?? hint.provider;
+      if (seenProviders.has(provider)) continue;
+      seenProviders.add(provider);
+      normalizedHints.push(provider === hint.provider ? hint : { ...hint, provider });
+    }
+    return { ...raw, skippedOAuth: normalizedHints };
   } catch {
     return null;
   }
