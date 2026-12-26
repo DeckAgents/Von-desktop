@@ -850,8 +850,8 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
 
   const visibleModels = unifiedList.visibleModels;
   const filteredItemKeys = unifiedList.itemKeys;
-  const showRowProviderIcons =
-    isSearching || pickerEntries.length > 1 || unifiedList.hasFavoritesGroup;
+  // Always show the bare provider logo on each row since the popup has no provider tab bar.
+  const showRowProviderIcons = true;
 
   const providerSetupEntries =
     !isSearching && canOpenProviderSetup
