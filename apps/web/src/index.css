@@ -828,6 +828,12 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(deck-mob
   initial-value: 0;
 }
 
+/* Softly reduce glass blur cost on runtime-detected constrained CPU-only devices
+ * while preserving the translucent surface aesthetic. */
+html[data-oc-perf="constrained"] {
+  --glass-blur: 4px;
+}
+
 @layer base {
   ::highlight(deck-assistant-citation) {
     background-color: color-mix(

@@ -96,3 +96,48 @@ export function splitMarkdownBlocks(text: string): string[] | null {
   blocks.push(text.slice(blockStart));
   return blocks;
 }
+
+/**
+ * Incrementally splits growing streamed markdown by reusing closed prefix blocks from the
+ * previous split when the newly appended tail cannot alter earlier block boundaries or
+ * introduce document-wide syntax. Falls back to `splitMarkdownBlocks` whenever unsure.
+ */
+export function splitMarkdownBlocksIncremental(
+  text: string,
+  prevText: string,
+  prevBlocks: ReadonlyArray<string> | null,
+): string[] | null {
+  if (
+    prevBlocks === null ||
+    prevBlocks.length <= 1 ||
+    prevText.length === 0 ||
+    text.length < prevText.length ||
+    !text.startsWith(prevText)
+  ) {
+    return splitMarkdownBlocks(text);
+  }
+  if (text.length === prevText.length) {
+    return prevBlocks as string[];
+  }
+  const lastBlock = prevBlocks[prevBlocks.length - 1]!;
+  const openStart = prevText.length - lastBlock.length;
+  const openSlice = text.slice(openStart);
+  // Check the whole open block (not just `appended`) so delimiters split across chunk
+  // boundaries (`$` + `$`, `[ref]` + `:`, `[` + `^1]`) or new headings fall back cleanly.
+  if (
+    openSlice.includes("\r") ||
+    openSlice.includes("#") ||
+    DOCUMENT_WIDE_SYNTAX.test(openSlice) ||
+    SETEXT_UNDERLINE_PATTERN.test(openSlice)
+  ) {
+    return splitMarkdownBlocks(text);
+  }
+  const tailBlocks = splitMarkdownBlocks(openSlice);
+  if (tailBlocks === null) return splitMarkdownBlocks(text);
+  if (tailBlocks.length === 1) {
+    const next = prevBlocks.slice();
+    next[next.length - 1] = tailBlocks[0]!;
+    return next;
+  }
+  return [...prevBlocks.slice(0, -1), ...tailBlocks];
+}

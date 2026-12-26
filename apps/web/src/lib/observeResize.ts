@@ -4,6 +4,7 @@ type ResizeCallback = (entries: readonly ResizeObserverEntry[]) => void;
 
 interface Subscription {
   readonly callback: ResizeCallback;
+  readonly flush: boolean;
   active: boolean;
 }
 
@@ -41,7 +42,7 @@ function deliver(entries: readonly ResizeObserverEntry[]) {
     }
   }
   if (batches.size === 0) return;
-  flushSync(() => {
+  const run = () => {
     for (const [subscription, batch] of batches) {
       if (!subscription.active) continue;
       try {
@@ -52,17 +53,27 @@ function deliver(entries: readonly ResizeObserverEntry[]) {
         });
       }
     }
-  });
+  };
+  let needsFlush = false;
+  for (const subscription of batches.keys()) {
+    if (subscription.flush) {
+      needsFlush = true;
+      break;
+    }
+  }
+  if (needsFlush) flushSync(run);
+  else run();
 }
 
-/** Flushes callbacks together before paint; ordinary React updates would leave a stale frame. */
+/** Flushes callbacks together before paint; pass `{ flush: false }` for DOM-only observers. */
 export function observeResize(
   elements: Element | readonly Element[],
   callback: ResizeCallback,
+  options?: { readonly flush?: boolean },
 ): () => void {
   if (typeof ResizeObserver === "undefined") return () => {};
   const shared = (observer ??= new ResizeObserver(deliver));
-  const subscription: Subscription = { callback, active: true };
+  const subscription: Subscription = { callback, flush: options?.flush !== false, active: true };
   const observed: readonly Element[] = Array.isArray(elements) ? elements : [elements as Element];
   for (const element of observed) {
     const target = targets.get(element);

@@ -529,14 +529,23 @@
 }
 
 /* ── Shimmer Sweep (sweep.rs + knobs.rs:265-275: 140pt band, 145pt/s, 85% intensity) ── */
-@keyframes oc-shimmer-sweep {
-  0% {
-    -webkit-mask-position: calc(-1 * var(--oc-shimmer-band, 140px)) 0;
-    mask-position: calc(-1 * var(--oc-shimmer-band, 140px)) 0;
+/* Compositor-only transform + counter-transform with a static feathered mask so CPU-only
+ * renderers never animate `mask-position` or repaint pixels on every frame. */
+@keyframes oc-shimmer-slide {
+  from {
+    transform: translate3d(0, 0, 0);
   }
-  100% {
-    -webkit-mask-position: var(--oc-shimmer-end, 100%) 0;
-    mask-position: var(--oc-shimmer-end, 100%) 0;
+  to {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+@keyframes oc-shimmer-counter {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-100%, 0, 0);
   }
 }
 
@@ -547,23 +556,45 @@
   color: var(--oc-muted);
 }
 
-.oc-shimmer::after {
-  content: attr(data-text);
+.oc-shimmer-window {
   position: absolute;
   inset: 0;
-  color: color-mix(in srgb, var(--oc-text) 85%, var(--oc-muted));
+  overflow: hidden;
   pointer-events: none;
   user-select: none;
+}
+
+.oc-shimmer-sweep {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(-1 * var(--oc-shimmer-band, 140px));
+  width: calc(100% + var(--oc-shimmer-band, 140px));
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 50%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0%, #000 50%, transparent 100%);
   -webkit-mask-size: var(--oc-shimmer-band, 140px) 100%;
   mask-size: var(--oc-shimmer-band, 140px) 100%;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
-  animation: oc-shimmer-sweep var(--oc-shimmer-dur, 1.4s) linear infinite;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+  animation: oc-shimmer-slide var(--oc-shimmer-dur, 1.4s) linear infinite;
+  will-change: transform;
 }
 
-.oc-shimmer[data-once="true"]::after {
+.oc-shimmer-text {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding-left: var(--oc-shimmer-band, 140px);
+  color: color-mix(in srgb, var(--oc-text) 85%, var(--oc-muted));
+  animation: oc-shimmer-counter var(--oc-shimmer-dur, 1.4s) linear infinite;
+  will-change: transform;
+}
+
+.oc-shimmer[data-once="true"] .oc-shimmer-sweep,
+.oc-shimmer[data-once="true"] .oc-shimmer-text {
   animation-iteration-count: 1;
 }
 
@@ -992,14 +1023,25 @@
 }
 
 /* ── OpenCode ROW_GROWTH + FEATHER (knobs.rs:62, experiments.rs:12) ── */
+/* Uses a cheap 14px bottom gradient overlay instead of mask-image so CPU-only software
+ * renderers never re-rasterize the entire message bitmap through an alpha mask per frame. */
 .oc-stream-reveal {
   position: relative;
 }
 
 .oc-stream-reveal[data-oc-revealing="true"] {
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 14px), transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 14px), transparent 100%);
+  contain: layout paint;
+}
+
+.oc-stream-reveal[data-oc-revealing="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 14px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent 0%, var(--oc-reveal-bg, var(--oc-bg)) 100%);
 }
 
 /* ── Live Stream Per-Word Ink Fade (experiments.rs:17 WORD_FADE_S = 0.18s) ── */
@@ -1113,21 +1155,21 @@
   line-height: 21px;
 }
 
-/* OpenCode prompt-send launch entrance (composer/mod.rs: smooth rise & settle, zero bounce). */
+/* Smooth prompt-send entrance fallback (when no composer-to-bubble flight is active). */
 @keyframes oc-user-send-enter-kf {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.97);
+    transform: translate3d(0, 12px, 0) scale(0.985);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
 .oc-user-send-enter {
   transform-origin: bottom right;
-  animation: oc-user-send-enter-kf 320ms var(--oc-ease-out) both;
+  animation: oc-user-send-enter-kf 280ms var(--oc-ease-out) both;
   will-change: opacity, transform;
 }
 
@@ -1346,7 +1388,13 @@
     animation: none !important;
   }
 
-  .oc-shimmer::after {
+  .oc-shimmer-sweep,
+  .oc-shimmer-text {
+    animation: none !important;
+    display: none !important;
+  }
+
+  .oc-shimmer-window {
     display: none !important;
   }
 

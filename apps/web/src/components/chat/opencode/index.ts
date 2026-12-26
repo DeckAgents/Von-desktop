@@ -53,5 +53,8 @@ export {
   OC_STREAM_WORD_CLASS,
   OC_STREAM_WORD_DATA_PROP,
   countProseChars,
+  pruneWordBirths,
   wrapStreamingWords,
 } from "./streamingWords";
+export { getStreamPerfTier, getStreamCommitIntervalMs, recordStreamFrame } from "./streamPerf";
+export type { StreamPerfTier } from "./streamPerf";

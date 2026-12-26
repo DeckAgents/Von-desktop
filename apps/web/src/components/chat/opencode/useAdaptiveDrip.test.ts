@@ -9,7 +9,24 @@ import {
   snapMarkdownBoundary,
 } from "./useAdaptiveDrip";
 import { OC_SPRINGS, OC_TIMING } from "./spring";
-import { OC_STREAM_WORD_CLASS, countProseChars, wrapStreamingWords } from "./streamingWords";
+import {
+  OC_STREAM_WORD_CLASS,
+  OC_STREAM_WORD_DATA_PROP,
+  type WordBirthEntry,
+  countProseChars,
+  pruneWordBirths,
+  wrapStreamingWords,
+} from "./streamingWords";
+import {
+  splitMarkdownBlocks,
+  splitMarkdownBlocksIncremental,
+} from "../markdown/markdownStreamBlocks";
+import {
+  getStreamCommitIntervalMs,
+  getStreamPerfTier,
+  recordStreamFrame,
+  resetStreamPerfForTests,
+} from "./streamPerf";
 
 describe("OpenCode live streaming helpers", () => {
   it("seeds the first displayable word instead of a fixed 48-char slice", () => {
@@ -150,5 +167,132 @@ describe("OpenCode live streaming helpers", () => {
     expect(OC_TIMING.COMPOSER_FADE_PX).toBe(20);
     expect(OC_TIMING.DRIP_SEED_MAX_LEN).toBe(256);
     expect(OC_SPRINGS.ROW_GROWTH).toEqual({ duration: 0.32, bounce: 0 });
+  });
+
+  it("folds settled words into plain text and preserves active fade keys without re-fading", () => {
+    const settledParagraph: Element = {
+      type: "element",
+      tagName: "p",
+      properties: {},
+      children: [{ type: "text", value: "Already settled paragraph." }],
+    };
+    const activeParagraph: Element = {
+      type: "element",
+      tagName: "p",
+      properties: {},
+      children: [{ type: "text", value: "Hello world foo" }],
+    };
+    const tree: Root = { type: "root", children: [settledParagraph, activeParagraph] };
+    const births = new Map<number, WordBirthEntry>();
+    const settledOffset = "Already settled paragraph.".length;
+
+    // Render 1 at t=1000: "Hello" and "world" arrive and get offset-keyed fading spans.
+    const r1 = wrapStreamingWords(
+      {
+        type: "root",
+        children: [
+          settledParagraph,
+          {
+            type: "element",
+            tagName: "p",
+            properties: {},
+            children: [{ type: "text", value: "Hello world" }],
+          },
+        ],
+      },
+      settledOffset,
+      { omitSettledSpans: true, wordBirths: births, nowMs: 1000, settleAgeMs: 260 },
+    );
+    // Completely settled paragraph keeps exact node identity (zero cloning).
+    expect(r1.children[0]).toBe(settledParagraph);
+    const p1 = r1.children[1] as Element;
+    const spans1 = p1.children.filter((c): c is Element => c.type === "element");
+    expect(spans1).toHaveLength(2);
+    expect(spans1[0]!.properties[OC_STREAM_WORD_DATA_PROP]).toBe(String(settledOffset));
+    expect(spans1[1]!.properties[OC_STREAM_WORD_DATA_PROP]).toBe(String(settledOffset + 6));
+
+    // Render 2 at t=1150: "foo" arrives while "Hello" and "world" are still mid-fade.
+    const settled2 = pruneWordBirths(births, 1150, 260, settledOffset);
+    expect(settled2).toBe(settledOffset);
+    const r2 = wrapStreamingWords(tree, settled2, {
+      omitSettledSpans: true,
+      wordBirths: births,
+      nowMs: 1150,
+      settleAgeMs: 260,
+    });
+    const spans2 = (r2.children[1] as Element).children.filter(
+      (c): c is Element => c.type === "element",
+    );
+    expect(spans2).toHaveLength(3);
+
+    // Render 3 at t=1300: "Hello" and "world" expired, only "foo" stays fading.
+    const settled3 = pruneWordBirths(births, 1300, 260, settled2);
+    expect(settled3).toBe(settledOffset + "Hello world".length);
+    const r3 = wrapStreamingWords(tree, settled3, {
+      omitSettledSpans: true,
+      wordBirths: births,
+      nowMs: 1300,
+      settleAgeMs: 260,
+    });
+    expect(r3.children[0]).toBe(settledParagraph);
+    const p3 = r3.children[1] as Element;
+    expect(p3.children[0]).toEqual({ type: "text", value: "Hello world " });
+    const spans3 = p3.children.filter((c): c is Element => c.type === "element");
+    expect(spans3).toHaveLength(1);
+    expect(spans3[0]!.properties[OC_STREAM_WORD_DATA_PROP]).toBe(String(settledOffset + 12));
+    expect(spans3[0]!.properties.className).toEqual([OC_STREAM_WORD_CLASS]);
+
+    // Render 4 at t=1500: "foo" also expired; full tree returns identical reference.
+    const settled4 = pruneWordBirths(births, 1500, 260, settled3);
+    expect(settled4).toBe(settledOffset + "Hello world foo".length);
+    expect(births.size).toBe(0);
+    const r4 = wrapStreamingWords(tree, settled4, {
+      omitSettledSpans: true,
+      wordBirths: births,
+      nowMs: 1500,
+      settleAgeMs: 260,
+    });
+    expect(r4).toBe(tree);
+  });
+
+  it("incrementally splits growing markdown and falls back on document-wide delimiters", () => {
+    const step1 = "First paragraph.\n\nSecond paragraph";
+    const blocks1 = splitMarkdownBlocks(step1);
+    expect(blocks1).toEqual(["First paragraph.\n\n", "Second paragraph"]);
+
+    const step2 = `${step1} keeps growing.\n\nThird`;
+    const blocks2 = splitMarkdownBlocksIncremental(step2, step1, blocks1);
+    expect(blocks2).toEqual(splitMarkdownBlocks(step2));
+    // Reuses the closed prefix block unchanged.
+    expect(blocks2?.[0]).toBe(blocks1?.[0]);
+
+    // Cross-chunk display math delimiter falls back cleanly to full split.
+    const math1 = "First paragraph.\n\n$";
+    const mathBlocks1 = splitMarkdownBlocks(math1);
+    const math2 = `${math1}$\nx^2\n$$`;
+    expect(splitMarkdownBlocks(math2)).toBeNull();
+    expect(splitMarkdownBlocksIncremental(math2, math1, mathBlocks1)).toBeNull();
+  });
+
+  it("adapts streaming commit tier on sustained slow frames and ignores tab-switch spikes", () => {
+    resetStreamPerfForTests("full");
+    expect(getStreamPerfTier()).toBe("full");
+    expect(getStreamCommitIntervalMs()).toBe(32);
+
+    // Tab-switch spike (> 250ms) is ignored.
+    for (let i = 0; i < 12; i++) recordStreamFrame(500);
+    expect(getStreamPerfTier()).toBe("full");
+
+    // Sustained slow frames degrade cleanly.
+    for (let i = 0; i < 20; i++) recordStreamFrame(35);
+    expect(getStreamPerfTier()).toBe("constrained");
+    expect(getStreamCommitIntervalMs()).toBe(56);
+
+    // Sustained fast frames recover cleanly.
+    for (let i = 0; i < 40; i++) recordStreamFrame(10);
+    expect(getStreamPerfTier()).toBe("full");
+    expect(getStreamCommitIntervalMs()).toBe(32);
+
+    resetStreamPerfForTests(null);
   });
 });

@@ -1,12 +1,11 @@
 import { useLayoutEffect, useRef } from "react";
-import { cn } from "~/lib/utils";
 import { observeResize } from "~/lib/observeResize";
+import { cn } from "~/lib/utils";
 import { OC_TIMING, prefersReducedMotion } from "./spring";
 
 /**
- * 1:1 port of OpenCode's shimmer sweep (`session-view/src/working/sweep.rs` + `knobs.rs:265-275`):
- * 140pt soft band sweeping left -> right at constant 145pt/s (190pt/s for waiting), peak at
- * 85% intensity (`mix(muted, text, 0.85)`).
+ * 1:1 port of OpenCode's shimmer sweep (`sweep.rs` + `knobs.rs:265-275`): 140pt band at
+ * 145pt/s using transform + counter-transform with a static mask to avoid repainting.
  */
 export function OcShimmer({
   text,
@@ -37,10 +36,9 @@ export function OcShimmer({
       const durationS = (w + band) / speed;
       el.style.setProperty("--oc-shimmer-band", `${band}px`);
       el.style.setProperty("--oc-shimmer-dur", `${durationS.toFixed(3)}s`);
-      el.style.setProperty("--oc-shimmer-end", `${w}px`);
     };
     update();
-    return observeResize(el, update);
+    return observeResize(el, update, { flush: false });
   }, [active, reduced, text, speedPxS, bandPx]);
 
   if (!active || reduced || !text) {
@@ -50,13 +48,13 @@ export function OcShimmer({
   }
 
   return (
-    <span
-      ref={ref}
-      className={cn("oc-shimmer", className)}
-      data-text={text}
-      data-once={once ? "true" : undefined}
-    >
+    <span ref={ref} className={cn("oc-shimmer", className)} data-once={once ? "true" : undefined}>
       {text}
+      <span aria-hidden className="oc-shimmer-window">
+        <span className="oc-shimmer-sweep">
+          <span className="oc-shimmer-text">{text}</span>
+        </span>
+      </span>
     </span>
   );
 }

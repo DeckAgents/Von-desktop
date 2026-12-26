@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { observeResize } from "~/lib/observeResize";
 import { OC_SPRINGS, OcSpring, prefersReducedMotion } from "./spring";
+import { getStreamPerfTier, recordStreamFrame } from "./streamPerf";
 
 const SETTLE_EPS_PX = 0.75;
 
@@ -10,8 +11,9 @@ interface RevealRefs {
 }
 
 /**
- * 1:1 port of OpenCode's `ROW_GROWTH` (0.32s critically damped spring) + `FEATHER` (14px
- * vertical bottom soft edge) from `knobs.rs:62` and `experiments.rs:12-40`.
+ * OpenCode's `ROW_GROWTH` (0.32s spring) + `FEATHER` (14px bottom soft edge).
+ * Uses non-flushing resize observation and disables per-frame height reflows when
+ * constrained CPU-only frame pacing is detected.
  */
 export function useSmoothStreamReveal(active: boolean, skipInitial: boolean): RevealRefs {
   const outerRef = useRef<HTMLDivElement>(null);
@@ -38,17 +40,28 @@ export function useSmoothStreamReveal(active: boolean, skipInitial: boolean): Re
       }
     };
 
-    if (prefersReducedMotion()) {
+    const resetToAuto = () => {
       cancelRaf();
       springRef.current = null;
       outer.style.height = "auto";
       outer.removeAttribute("data-oc-revealing");
+    };
+
+    if (prefersReducedMotion()) {
+      resetToAuto();
       return;
     }
 
     if (!active && springRef.current === null) {
       outer.style.height = "auto";
       outer.removeAttribute("data-oc-revealing");
+      return;
+    }
+
+    // On constrained CPU-only devices, avoid per-frame height reflows and let the
+    // natural block growth + per-word ink fade carry the streaming motion smoothly.
+    if (active && getStreamPerfTier() === "constrained") {
+      resetToAuto();
       return;
     }
 
@@ -86,8 +99,13 @@ export function useSmoothStreamReveal(active: boolean, skipInitial: boolean): Re
 
     let last = performance.now();
     const step = (now: number) => {
-      const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+      const deltaMs = Math.max(0, now - last);
+      const dt = Math.min(0.05, deltaMs / 1000);
       last = now;
+      if (recordStreamFrame(deltaMs) === "constrained" && activeRef.current) {
+        settle();
+        return;
+      }
       const spring = springRef.current;
       if (!spring) {
         rafRef.current = null;
@@ -114,6 +132,10 @@ export function useSmoothStreamReveal(active: boolean, skipInitial: boolean): Re
     };
 
     const wake = () => {
+      if (activeRef.current && getStreamPerfTier() === "constrained") {
+        settle();
+        return;
+      }
       const spring = springRef.current;
       if (!spring) return;
       const goal = inner.scrollHeight;
@@ -130,7 +152,7 @@ export function useSmoothStreamReveal(active: boolean, skipInitial: boolean): Re
     };
 
     wake();
-    const stopResize = observeResize(inner, wake);
+    const stopResize = observeResize(inner, wake, { flush: false });
     return () => {
       stopResize();
       cancelRaf();

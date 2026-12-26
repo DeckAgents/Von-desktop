@@ -5,6 +5,7 @@ import { m } from "~/i18n/messages";
 import { isClearComposerCommand, parseSideChatCommand } from "@von/shared/composerTrigger";
 import { readWorktreeBaseBranch } from "../../../stores/worktreeRepositoryChoiceStore";
 import { armFreshSession, disarmFreshSession, readFreshSessionArm } from "./freshSessionArms";
+import { launchMessageSendFlight } from "../timeline/sendFlight";
 import {
   mergeDirectPreviewAnnotation,
   resolveBackgroundDraftWorkspaceOptions,
@@ -1478,6 +1479,9 @@ export function useComposerSend(input: ComposerSendInput) {
     // message is never shown, so tracking them would keep them alive past the thread.
     if (currentRouteThreadKeyRef.current === routeThreadKey) {
       optimisticBlobPreviews.track(optimisticMessage);
+      if (!shouldQueueBehindActiveRun) {
+        launchMessageSendFlight(messageIdForSend, outgoingMessageText);
+      }
     } else {
       optimisticBlobPreviews.release(optimisticMessage);
     }

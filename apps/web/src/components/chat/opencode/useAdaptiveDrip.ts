@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { OC_TIMING, OcSlotStore, prefersReducedMotion } from "./spring";
+import { getStreamCommitIntervalMs, recordStreamFrame } from "./streamPerf";
 
 interface DiagramCursorState {
   scannedTo: number;
@@ -19,6 +20,7 @@ interface DripCursorState {
   lastArrival: number;
   emaBatchDt: number;
   lastTick: number;
+  lastCommitMs: number;
   wasBehind: boolean;
   drainStartedAt: number | null;
   drainFrom: number;
@@ -420,16 +422,20 @@ export function useAdaptiveDrip(
   text: string,
   isStreaming: boolean,
   streamId: string | undefined,
-): { visibleText: string; isDraining: boolean } {
+): { visibleText: string; isDraining: boolean; commitTimeMs: number } {
   const reduced = prefersReducedMotion();
   const key = streamId ?? "";
-  const [shownLen, setShownLen] = useState<number>(() => {
-    if (!isStreaming || reduced || !key) return text.length;
-    const saved = dripStore.get(key);
-    if (saved && saved.lastLen <= text.length) return saved.shown;
-    if (text.length > OC_TIMING.DRIP_SEED_MAX_LEN) return text.length;
-    return initialStreamSeed(text);
+  const [shownState, setShownState] = useState<{ len: number; commitTimeMs: number }>(() => {
+    const initialLen = (() => {
+      if (!isStreaming || reduced || !key) return text.length;
+      const saved = dripStore.get(key);
+      if (saved && saved.lastLen <= text.length) return saved.shown;
+      if (text.length > OC_TIMING.DRIP_SEED_MAX_LEN) return text.length;
+      return initialStreamSeed(text);
+    })();
+    return { len: initialLen, commitTimeMs: 0 };
   });
+  const shownLen = shownState.len;
   const [inking, setInking] = useState(false);
   const rafRef = useRef<number | null>(null);
   const inkTimerRef = useRef<number | null>(null);
@@ -499,6 +505,7 @@ export function useAdaptiveDrip(
         lastArrival: now,
         emaBatchDt: 0.065,
         lastTick: now,
+        lastCommitMs: 0,
         wasBehind: false,
         drainStartedAt: null,
         drainFrom: start,
@@ -564,6 +571,11 @@ export function useAdaptiveDrip(
       }
 
       const dt = Math.min(OC_TIMING.DRIP_MAX_STREAM_DT_S, Math.max(0.004, t - current.lastTick));
+      const frameDeltaMs = Math.max(0, (t - current.lastTick) * 1000);
+      // Sample frame pacing only while advancing mid-stream so idle gaps never degrade the tier.
+      if (current.wasBehind) {
+        recordStreamFrame(frameDeltaMs);
+      }
       // Exact OpenCode `drip.rs:263`: only stall-snap when already behind and frozen.
       const stalled = current.wasBehind && t - current.lastTick > OC_TIMING.DRIP_STALL_SNAP_S;
       current.lastTick = t;
@@ -614,9 +626,21 @@ export function useAdaptiveDrip(
               snapMarkdownBoundary(fullText, target, quietRelease, current.diagram),
             );
 
-      if (snapped !== current.shown) {
+      // Throttle React/WASM markdown commits to match the active performance tier
+      // (~31 Hz on fast hardware, ~18 Hz on constrained CPU-only laptops) while keeping
+      // the leaky-bucket cursor advancing smoothly every frame and flushing immediately
+      // when the stream ends, stalls, or catches up.
+      const isFinalCatchUp = !live || stalled || snapped >= total;
+      const commitIntervalMs = getStreamCommitIntervalMs();
+      const canCommit =
+        isFinalCatchUp ||
+        current.lastCommitMs === 0 ||
+        rafNowMs - current.lastCommitMs >= commitIntervalMs;
+
+      if (snapped !== current.shown && canCommit) {
         current.shown = snapped;
-        setShownLen(snapped);
+        current.lastCommitMs = rafNowMs;
+        setShownState({ len: snapped, commitTimeMs: rafNowMs });
       }
 
       if (current.shown < total) {
@@ -631,14 +655,15 @@ export function useAdaptiveDrip(
   }, [text, isStreaming, key, reduced]);
 
   if (reduced || !key) {
-    return { visibleText: text, isDraining: false };
+    return { visibleText: text, isDraining: false, commitTimeMs: 0 };
   }
   const behind = shownLen < text.length;
   if (!isStreaming && !behind && !inking) {
-    return { visibleText: text, isDraining: false };
+    return { visibleText: text, isDraining: false, commitTimeMs: shownState.commitTimeMs };
   }
   return {
     visibleText: text.slice(0, Math.min(text.length, shownLen)),
     isDraining: behind || inking,
+    commitTimeMs: shownState.commitTimeMs,
   };
 }

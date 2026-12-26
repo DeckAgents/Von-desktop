@@ -18,7 +18,7 @@ import { useEnvironment } from "../../../state/environments";
 import { useEnvironmentQuery } from "../../../state/query";
 import { serverEnvironment } from "../../../state/server";
 import { replaceComposerContextReferences } from "@von/shared/composerContextReferences";
-import { memo, use, useState, type ReactNode } from "react";
+import { memo, use, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import {
   createMessageAttachmentPreviewProjector,
   selectMessageImageResources,
@@ -98,6 +98,7 @@ import {
   userMessageFileLabel,
 } from "./TimelineUserMessageRow.logic";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
+import { claimMessageSendFlight, hasPendingSendFlight } from "./sendFlight";
 
 // Drawn inside the media so dark screenshots keep an edge on the dark background.
 const MEDIA_EDGE_CLASS_NAME =
@@ -897,16 +898,26 @@ function UserTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "message" 
       </div>
     </div>
   );
+  const bubbleRef = useRef<HTMLDivElement>(null);
   const isExiting = ctx.exitingMessageIds?.has(row.message.id) === true;
   const [freshArrival] = useState(
     () => !folded && claimFreshUserArrival(row.message.id, row.message.createdAt),
   );
+  const [flightPending] = useState(() => !folded && hasPendingSendFlight(row.message.id));
   const shouldAnimateArrival = freshArrival && !isExiting;
+  const shouldUseCssEntrance = shouldAnimateArrival && !flightPending;
+  // oxlint-disable-next-line deckcode/no-unreasoned-state-sync -- claims the live DOM flight overlay before first paint and restores inline opacity on unmount
+  useLayoutEffect(() => {
+    if (!flightPending || isExiting) return;
+    const bubble = bubbleRef.current;
+    if (!bubble) return;
+    return claimMessageSendFlight(row.message.id, bubble);
+  }, [flightPending, isExiting, row.message.id]);
   const content = (
     <div
       className={cn(
         "group @container flex flex-col items-end gap-1",
-        shouldAnimateArrival && "oc-user-send-enter",
+        shouldUseCssEntrance && "oc-user-send-enter",
       )}
       data-user-message-attribution={folded ? "agent" : undefined}
     >
@@ -942,6 +953,7 @@ function UserTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "message" 
         </div>
       ) : null}
       <div
+        ref={bubbleRef}
         className={cn(
           "oc-user-bubble relative min-w-0 max-w-[min(82%,570.5px)] text-message-foreground",
           BUBBLE_CHIP_CLASS_NAME,
@@ -955,7 +967,7 @@ function UserTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "message" 
         data-grouped-next={row.groupedWithNext ? "true" : undefined}
         data-user-message-bubble=""
       >
-        {shouldAnimateArrival ? <span aria-hidden className="oc-arrival-glow" /> : null}
+        {shouldUseCssEntrance ? <span aria-hidden className="oc-arrival-glow" /> : null}
         {/* Outside the fold so a collapsed message still has a heading to navigate to. */}
         {mediaAboveText ? null : (
           <MessageAuthorHeading>
@@ -1152,18 +1164,25 @@ function UserTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "message" 
 
 const ACTIONS_REVEAL_CLASS_NAME = "oc-hover-actions items-center gap-1 h-5 text-xs tabular-nums";
 
-const animatedArrivalIds = new Set<string>();
+const animatedArrivalIds = new Map<string, number>();
+const STRICT_MODE_RECLAIM_WINDOW_MS = 250;
 
 function claimFreshUserArrival(id: string, createdAt: string): boolean {
-  if (animatedArrivalIds.has(id)) return false;
+  const now = Date.now();
+  const previousClaim = animatedArrivalIds.get(id);
+  if (previousClaim !== undefined) {
+    // Allow React StrictMode's immediate second state-initializer call to keep the arrival
+    // animation active, while still blocking replays after list recycling or thread re-open.
+    return now - previousClaim < STRICT_MODE_RECLAIM_WINDOW_MS;
+  }
   const createdMs = Date.parse(createdAt);
   if (!Number.isFinite(createdMs)) return false;
-  const ageMs = Date.now() - createdMs;
+  const ageMs = now - createdMs;
   // Allow modest server/client clock skew so freshly sent prompts never skip their entrance.
   if (ageMs < -5_000 || ageMs >= 4_000) return false;
-  animatedArrivalIds.add(id);
+  animatedArrivalIds.set(id, now);
   if (animatedArrivalIds.size > 256) {
-    const oldest = animatedArrivalIds.values().next().value;
+    const oldest = animatedArrivalIds.keys().next().value;
     if (oldest !== undefined) animatedArrivalIds.delete(oldest);
   }
   return true;

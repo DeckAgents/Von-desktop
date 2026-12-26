@@ -138,14 +138,51 @@ interface Plan {
   readonly ancestors: Set<Element>;
 }
 
+const STREAM_WORD_DATA_PROP = "dataOcStreamWord";
+const STREAM_WORD_CLASS = "oc-stream-word";
+
+function isStreamWordElement(node: Element): boolean {
+  return node.tagName === "span" && node.properties[STREAM_WORD_DATA_PROP] !== undefined;
+}
+
+function streamWordText(node: Element): string {
+  let out = "";
+  for (const child of node.children) {
+    if (child.type === "text") out += child.value;
+  }
+  return out;
+}
+
 function renderContent(
   node: RootContent,
-  key: number,
+  key: number | string,
   options: MarkdownIslandOptions,
   plan: Plan,
 ): ReactNode {
   if (node.type === "text") return node.value;
   if (node.type !== "element") return null;
+  // Fast path for live streaming word fades: bypass toJsxRuntime and keep a stable
+  // offset-based key so earlier fading words folding into plain text never restart
+  // or snap animations on still-fading words.
+  if (isStreamWordElement(node)) {
+    const rawKey = node.properties[STREAM_WORD_DATA_PROP];
+    const wordKey = typeof rawKey === "string" && rawKey.length > 0 ? `sw-${rawKey}` : key;
+    const classNames = node.properties.className;
+    const className = Array.isArray(classNames)
+      ? classNames.join(" ")
+      : typeof classNames === "string"
+        ? classNames
+        : undefined;
+    return createElement(
+      "span",
+      {
+        key: wordKey,
+        "data-oc-stream-word": "",
+        ...(className ? { className } : {}),
+      },
+      streamWordText(node),
+    );
+  }
   if (plan.islands.has(node)) {
     return createElement(
       ReactFragment,
@@ -156,10 +193,27 @@ function renderContent(
   const element = options.staticElement(node);
   const props: Record<string, unknown> = { ...shallowProps(element, options.components), key };
   if (plan.ancestors.has(node)) {
+    let elementOrdinal = 0;
     return createElement(
       element.tagName,
       props,
-      ...element.children.map((child, index) => renderContent(child, index, options, plan)),
+      ...element.children.map((child, index) => {
+        if (child.type === "element") {
+          if (isStreamWordElement(child)) {
+            const rawKey = child.properties[STREAM_WORD_DATA_PROP];
+            const childKey =
+              typeof rawKey === "string" && rawKey.length > 0 ? `sw-${rawKey}` : index;
+            return renderContent(child, childKey, options, plan);
+          }
+          return renderContent(child, `e-${elementOrdinal++}`, options, plan);
+        }
+        if (child.type === "text") {
+          // Keep text siblings keyed relative to adjacent elements so folding a settled
+          // word span into the leading text node never remounts trailing links/code.
+          return child.value;
+        }
+        return renderContent(child, index, options, plan);
+      }),
     );
   }
   if (element.children.length > 0 && !VOID_ELEMENTS.has(element.tagName)) {
@@ -181,6 +235,17 @@ export function renderHastWithIslands(tree: Root, options: MarkdownIslandOptions
     for (const child of node.children) {
       if (child.type !== "element") continue;
       const island = options.isIsland(child);
+      if (isStreamWordElement(child)) {
+        const rawKey = child.properties[STREAM_WORD_DATA_PROP];
+        const cls = child.properties.className;
+        const animated = Array.isArray(cls)
+          ? cls.includes(STREAM_WORD_CLASS)
+          : cls === STREAM_WORD_CLASS;
+        signature += `w${animated ? "1" : "0"}${typeof rawKey === "string" ? rawKey : ""}`;
+        plan.islands.add(child);
+        below = true;
+        continue;
+      }
       signature += island ? "1" : "0";
       if (island) {
         plan.islands.add(child);
